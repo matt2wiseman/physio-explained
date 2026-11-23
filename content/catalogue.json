@@ -1012,5 +1012,35 @@
   "name": "Peripheral nerve injury (Seddon/Sunderland)",
   "region": "general",
   "agent": "SP6"
+ },
+ {
+  "id": "inguinal-hernia",
+  "name": "Inguinal hernia (direct and indirect)",
+  "region": "chest-abdomen",
+  "agent": "SP4"
+ },
+ {
+  "id": "femoral-hernia",
+  "name": "Femoral hernia",
+  "region": "chest-abdomen",
+  "agent": "SP4"
+ },
+ {
+  "id": "umbilical-epigastric-hernia",
+  "name": "Umbilical and epigastric hernia",
+  "region": "chest-abdomen",
+  "agent": "SP4"
+ },
+ {
+  "id": "incisional-hernia",
+  "name": "Incisional hernia",
+  "region": "chest-abdomen",
+  "agent": "SP4"
+ },
+ {
+  "id": "diastasis-recti",
+  "name": "Diastasis recti abdominis",
+  "region": "chest-abdomen",
+  "agent": "SP4"
  }
 ]

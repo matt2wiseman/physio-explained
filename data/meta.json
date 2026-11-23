@@ -1,8 +1,8 @@
 {
- "builtAt": "2026-11-19T00:17:41.058Z",
- "injuries": 123,
- "planned": 169,
- "references": 1977,
+ "builtAt": "2026-11-23T22:42:54.178Z",
+ "injuries": 131,
+ "planned": 174,
+ "references": 2126,
  "regions": {
   "hip-groin": 12,
   "lower-leg": 9,
@@ -17,6 +17,7 @@
   "foot": 8,
   "wrist-hand": 12,
   "elbow": 8,
+  "chest-abdomen": 8,
   "pelvis": 2
  }
 }
