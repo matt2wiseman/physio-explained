@@ -49,7 +49,7 @@ export default {
       "If the fascia is weak, infected, poorly nourished or closed with unfavourable technique, the edges separate (microscopic failure and then a gap) [r5,r9].",
       "Fat, omentum or bowel pass through the gap and form a bulge at the scar, which may only show on standing or cough.",
       "The defect and sac enlarge with time; the hernia rate keeps rising over at least 3 years [r1].",
-      "Bowel can become trapped (incarceration) or ischaemic (strangulation), an emergency [r10]."
+      "Bowel can become trapped (incarceration) or ischaemic (strangulation), an emergency; in a series of incarcerated hernias, bowel incarceration carried higher major morbidity [r10]."
     ],
     variants: [
       { name: "Midline laparotomy hernia", description: "Defect along the linea alba after open abdominal surgery. The rate rose from 12.6% at 1 year to 22.4% at 3 years in two trials [r1]." },
@@ -72,7 +72,7 @@ export default {
   },
 
   pathophysiology: {
-    tissueDamage: "Incisional hernia is a failure of the surgical fascial repair. The sutured fascia is weakest in the early weeks. Technique matters: in the STITCH randomised trial of 560 patients, small tissue bites of 5 mm every 5 mm gave a lower 1-year hernia rate than large bites of 1 cm every 1 cm (13% versus 21%; adjusted OR 0.52, 95% CI 0.31–0.87) [r9]. Risk also depends on patient factors, including poor nutritional status and age [r5].\n\nOnce a gap opens, the defect tends to enlarge, and the rate of detection keeps rising for years [r1]. The danger is incarceration: bowel incarceration was associated with a markedly higher rate of major morbidity in emergency surgery for incarcerated hernia (OR 14.04) [r10]. Recurrence after repair lowers quality of life across SF-36 dimensions [r8].",
+    tissueDamage: "Incisional hernia is a failure of the surgical fascial repair. The sutured fascia is weakest in the early weeks. Technique matters: in the STITCH randomised trial of 560 patients, small tissue bites of 5 mm every 5 mm gave a lower 1-year hernia rate than large bites of 1 cm every 1 cm (13% versus 21%; adjusted OR 0.52, 95% CI 0.31–0.87) [r9]. Risk also depends on patient factors, including poor nutritional status and age [r5].\n\nOnce a gap opens, the defect tends to enlarge, and the rate of detection keeps rising for years [r1]. The danger is incarceration: in a retrospective series of emergency surgery for incarcerated hernia (mostly inguinal, femoral and umbilical, not incisional), bowel incarceration was associated with a higher rate of major morbidity (OR 14.04) [r10]. Recurrence after repair lowers quality of life across SF-36 dimensions [r8].",
     structures: [
       { name: "Fascial suture line / scar", effect: "Gap or attenuation allows protrusion; the scar can fail slowly, so detection rates rise over 3 years [r1]" },
       { name: "Hernial sac and contents", effect: "Fat, omentum or bowel protrude; trapped bowel causes obstruction or ischaemia [r10]" },
@@ -104,7 +104,7 @@ export default {
     grades: [
       { grade: "Midline laparotomy hernia", description: "Defect along the linea alba after open surgery; the most common type [r1]", prognosis: "Rate rises over at least 3 years [r1]" },
       { grade: "Trocar-site hernia", description: "Defect at a port site, usually at least 10 mm and often at the umbilicus [r6]", prognosis: "Closing the fascia at ports of at least 10 mm is advised by the guideline [r2,r3]" },
-      { grade: "Complicated hernia", description: "Incarcerated or strangulated bowel with irreducibility, pain, vomiting or discolouration", prognosis: "Emergency surgery; bowel incarceration was associated with higher morbidity (OR 14.04) [r10]" }
+      { grade: "Complicated hernia", description: "Incarcerated or strangulated bowel with irreducibility, pain, vomiting or discolouration", prognosis: "Emergency surgery; bowel incarceration was associated with higher morbidity (OR 14.04) in a mixed series of incarcerated hernias [r10]" }
     ]
   },
 
@@ -151,7 +151,7 @@ export default {
       "Pain: severity, whether constant, and any recent change toward tenderness (red flag)",
       "Bowel symptoms: vomiting, distension, constipation or no flatus",
       "Post-operative course: wound infection, delayed healing, collection or mesh use",
-      "Risk factors: obesity, smoking, diabetes, poor nutrition, age, chronic cough or constipation [r5,r7]",
+      "Risk factors: poor nutrition and older age [r5]; higher BMI [r7]; smoking, diabetes, chronic cough and constipation are commonly cited (clinical convention)",
       "What activity advice the surgeon gave, and the person's work and lifting demands"
     ],
     observation: [
@@ -213,8 +213,8 @@ export default {
     { name: "Recurrent intra-abdominal pathology, adhesions or tumour", distinguishing: "New pain with weight loss, altered bowel habit or a mass; refer medically." }
   ],
   redFlags: [
-    "A hernia that is irreducible, newly tender, hard or fixed: possible incarceration. Arrange same-day emergency surgical assessment; never force reduction [r10].",
-    "Overlying skin red, purple or dusky with severe constant pain: possible strangulated bowel. Send to the emergency department immediately [r10].",
+    "A hernia that is irreducible, newly tender, hard or fixed: possible incarceration. Arrange same-day emergency surgical assessment; never force reduction (clinical convention).",
+    "Overlying skin red, purple or dusky with severe constant pain: possible strangulated bowel. Send to the emergency department immediately (clinical convention).",
     "Vomiting, abdominal distension, absolute constipation (no stool or flatus) or colicky pain with a hernia: possible bowel obstruction. Same-day emergency referral.",
     "Fever, rapid pulse, hypotension or feeling systemically unwell with a tender lump: possible strangulation with sepsis. Emergency department.",
     "Fever, redness, discharge or swelling of the wound after recent surgery or mesh repair: possible infection or collection. Same-day surgical review.",
@@ -228,7 +228,7 @@ export default {
       { name: "Prophylactic mesh augmentation at midline laparotomy", description: "A meta-analysis of 12 RCTs (1815 patients) found a risk ratio of 0.35 (0.21–0.57) for incisional hernia, with onlay or retromuscular mesh; seroma was higher with onlay mesh and surgical-site infection was not increased [r19]. A meta-analysis of 15 trials (2344 patients) found OR 0.29 for hernia with no significant increase in surgical-site occurrence [r20]. A 2025 meta-analysis of 8 RCTs of retromuscular mesh found OR 0.37 (0.17–0.80) with high heterogeneity (I2 74%) and limited evidence in contaminated or emergency settings [r11]. The 2022 guideline says mesh augmentation can be considered, with permanent synthetic mesh in the onlay or retromuscular position (weak recommendation) [r3]. A different meta-analysis noted a possible increase in chronic wound pain [r13].", evidence: "moderate", recommendation: "consider", refs: ["r19", "r20", "r11", "r3", "r13"] },
       { name: "Fascial closure of trocar sites of at least 10 mm; laparoscopic and non-midline approaches where safe", description: "The 2015 and 2022 guidelines advise suturing fascial defects of trocars of at least 10 mm, especially after single-incision laparoscopic surgery and at the umbilicus, and suggest non-midline and laparoscopic approaches when safe and feasible (weak recommendations) [r2,r3]. Trocar-site hernia was more frequent when fascia was not sutured [r6].", evidence: "limited", recommendation: "recommended", refs: ["r2", "r3", "r6"] },
       { name: "Elective surgical repair of symptomatic or enlarging incisional hernia", description: "Surgery reduced pain and physical impairment in a single-centre follow-up, but recurrence reduced quality of life [r8]. In an expert consensus, sublay mesh was preferred for open elective incisional hernia repair, and open IPOM had poorer outcomes than laparoscopic IPOM [r16]. Watchful waiting appeared safe in a cohort of ventral hernias (about 19% later needed repair at 5 years) [r17].", evidence: "limited", recommendation: "recommended", refs: ["r8", "r16", "r17"] },
-      { name: "Emergency surgery for incarcerated or strangulated hernia", description: "Needed for irreducible, obstructed or ischaemic hernias; bowel incarceration was associated with major morbidity (OR 14.04) [r10].", evidence: "moderate", recommendation: "recommended", refs: ["r10"] },
+      { name: "Emergency surgery for incarcerated or strangulated hernia", description: "Needed for irreducible, obstructed or ischaemic hernias; bowel incarceration was associated with major morbidity (OR 14.04) in a series of incarcerated inguinal, femoral and umbilical hernias [r10].", evidence: "limited", recommendation: "recommended", refs: ["r10"] },
       { name: "Pre-operative optimisation (weight, smoking, diabetes, nutrition, respiratory function)", description: "A single-surgeon series concluded that patient optimisation is key, with attention to pre-operative weight loss, diabetic control and smoking cessation [r21]. Poor nutrition was associated with early hernia in a cohort [r5].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r21", "r5"] },
       { name: "Abdominal binder after open repair", description: "In a pilot RCT of 51 patients (40 per-protocol) a binder for 2 weeks did not change pain or seroma; early SSI was lower (4.8% versus 27.8%) but needs confirmation. It is not a treatment for the hernia [r12].", evidence: "very-limited", recommendation: "consider", refs: ["r12"] }
     ],
@@ -335,7 +335,7 @@ export default {
     ],
     tests: ["Standing and supine inspection and palpation of the scar during cough, Valsalva and head-lift", "Progressive lifting test while watching the repair site", "Plank and side plank endurance without doming", "Pain numeric rating scale during task-specific loading"]
   },
-  prognosis: "Incisional hernia is common and keeps emerging: the rate after midline laparotomy rose from 12.6% at 1 year to 22.4% at 3 years in two trials [r1]. Recurrence after repair is associated with a significant reduction in quality of life, and surgery reduces pain and physical impairment [r8]. In a Danish cohort, about 19% of incisional hernia patients managed by watchful waiting later needed repair at 5 years, and 4% needed emergency repair [r17]. Complications of incarceration carry high morbidity (OR 14.04 for major morbidity with bowel incarceration) [r10].",
+  prognosis: "Incisional hernia is common and keeps emerging: the rate after midline laparotomy rose from 12.6% at 1 year to 22.4% at 3 years in two trials [r1]. Recurrence after repair is associated with a significant reduction in quality of life, and surgery reduces pain and physical impairment [r8]. In a Danish cohort, about 19% of incisional hernia patients managed by watchful waiting later needed repair at 5 years, and 4% needed emergency repair [r17]. Complications of incarceration carry high morbidity (OR 14.04 for major morbidity with bowel incarceration, in a series of incarcerated inguinal, femoral and umbilical hernias) [r10].",
   prevention: [
     "Surgical teams can reduce risk with continuous small-bites fascial closure using a slowly absorbable suture for elective midline laparotomy (weak recommendation; RCT and meta-analysis support) [r3,r9,r18].",
     "Prophylactic mesh augmentation can be considered, especially in high-risk patients (weak recommendation; meta-analyses of RCTs show lower hernia rates, with more seroma with onlay mesh) [r3,r19].",
@@ -365,7 +365,7 @@ export default {
     { id: "r8", citation: "Langbach O, Bukholm I, Benth JŠ, et al. Long-term quality of life and functionality after ventral hernia mesh repair. Surg Endosc. 2016;30(11):5023-33.", pmid: "26969665", doi: "10.1007/s00464-016-4850-9", type: "cohort", year: 2016 },
     { id: "r9", citation: "Deerenberg EB, Harlaar JJ, Steyerberg EW, et al. Small bites versus large bites for closure of abdominal midline incisions (STITCH): a double-blind, multicentre, randomised controlled trial. Lancet. 2015;386(10000):1254-60.", pmid: "26188742", doi: "10.1016/S0140-6736(15)60459-7", type: "rct", year: 2015 },
     { id: "r10", citation: "Venara A, Hubner M, Le Naoures P, et al. Surgery for incarcerated hernia: short-term outcome with or without mesh. Langenbecks Arch Surg. 2014;399(5):571-7.", pmid: "24789811", doi: "10.1007/s00423-014-1202-x", type: "cohort", year: 2014 },
-    { id: "r11", citation: "Lagger M, Sguinzi R, Buhler L, et al. Retromuscular prophylactic mesh reinforcement after midline laparotomy: a systematic review and meta-analysis. Hernia. 2025;30(1):45.", pmid: "41454018", doi: "10.1007/s10029-025-03533-2", type: "meta-analysis", year: 2025 },
+    { id: "r11", citation: "Lagger M, Sguinzi R, Buhler L, et al. Retromuscular prophylactic mesh reinforcement after midline laparotomy: a systematic review and meta-analysis. Hernia. 2026;30(1):45.", pmid: "41454018", doi: "10.1007/s10029-025-03533-2", type: "meta-analysis", year: 2026 },
     { id: "r12", citation: "Ortiz PR, Lorenz E, Meyer F, et al. The effect of an abdominal binder on postoperative outcome after open incisional hernia repair in sublay technique: a multicenter, randomized pilot trial (ABIHR-II). Hernia. 2023;27(5):1263-71.", pmid: "37466732", doi: "10.1007/s10029-023-02838-4", type: "rct", year: 2023 },
     { id: "r13", citation: "Borab ZM, Shakir S, Lanni MA, et al. Does prophylactic mesh placement in elective, midline laparotomy reduce the incidence of incisional hernia? A systematic review and meta-analysis. Surgery. 2017;161(4):1149-63.", pmid: "28040255", doi: "10.1016/j.surg.2016.09.036", type: "meta-analysis", year: 2017 },
     { id: "r14", citation: "Schaaf S, Schwab R, Güsgen C, et al. Recommendations on postoperative activities after abdominal operations and incisional hernia repair: a national and international survey. Front Surg. 2021;8:713138.", pmid: "34660675", doi: "10.3389/fsurg.2021.713138", type: "cross-sectional", year: 2021 },

@@ -45,12 +45,12 @@ export default {
       "Intra-abdominal pressure rises with coughing, straining at stool or lifting.",
       "Preperitoneal fat, omentum or bowel enters the femoral ring and sits in the femoral canal.",
       "A small lump appears below and lateral to the pubic tubercle. It may be tiny and easy to miss, particularly in an obese or older patient (clinical teaching).",
-      "The narrow neck traps the contents. Venous return is compromised first, then arterial inflow, producing tenderness, irreducibility and ischaemia [r1].",
+      "The narrow neck traps the contents. Venous return is compromised first, then arterial inflow, producing tenderness, irreducibility and ischaemia (pathophysiological convention).",
       "Only part of the bowel wall may be trapped (Richter hernia), which can produce strangulation without classic obstruction [r7]."
     ],
     variants: [
       { name: "Elective (reducible or minimally symptomatic) femoral hernia", description: "A groin lump or dragging discomfort found on examination. It still needs timely surgical review because the strangulation risk is high [r1,r3]." },
-      { name: "Incarcerated or strangulated femoral hernia", description: "An irreducible, tender lump with or without bowel obstruction. Emergency repair carries a 10-fold higher mortality risk than elective repair [r1]." },
+      { name: "Incarcerated or strangulated femoral hernia", description: "An irreducible, tender lump with or without bowel obstruction. An emergency femoral operation was associated with a 10-fold increase in mortality risk, whereas elective repair did not exceed the general population risk [r1]." },
       { name: "Richter hernia", description: "Partial bowel wall entrapment. In a retrospective series, strangulated Richter hernias were most commonly femoral or inguinal, and carried greater preoperative delay, resection rate and mortality than other strangulated hernias. Signs may be innocuous and misleading [r7]." },
       { name: "Missed femoral hernia", description: "A femoral hernia misdiagnosed as inguinal. In women diagnosed with a direct or indirect hernia at primary operation, a femoral hernia was found at reoperation in 41.6% [r4]." }
     ]
@@ -98,12 +98,12 @@ export default {
   },
 
   grading: {
-    system: "Clinical status (practical triage). Femoral hernias are classed as F in the EHS classification suggested by HerniaSurge [r3]",
+    system: "Clinical status (practical triage). HerniaSurge suggests the EHS classification to stratify inguinal hernia patients [r3]; this triage is a clinical convention",
     grades: [
       { grade: "Reducible femoral hernia", description: "Lump below and lateral to the pubic tubercle that returns when lying down. No bowel symptoms.", prognosis: "Urgent (not routine) surgical referral. The emergency rate for femoral repair was far higher than for inguinal repair, so watchful waiting is not supported by the evidence in this page [r1,r3]." },
       { grade: "Irreducible (incarcerated)", description: "The lump cannot be pushed back. May be tender or painless.", prognosis: "Emergency assessment. Do not attempt forceful reduction." },
       { grade: "Obstructed", description: "Colicky pain, vomiting, distension, no stool or flatus.", prognosis: "Emergency. Bowel obstruction increases the odds of bowel resection about threefold in one series of incarcerated groin hernias [r10]." },
-      { grade: "Strangulated", description: "Tender, tense, red or dusky lump with severe pain and often systemic upset.", prognosis: "Emergency surgery. Emergency femoral repair carries about 10-fold higher mortality risk than elective repair [r1]." }
+      { grade: "Strangulated", description: "Tender, tense, red or dusky lump with severe pain and often systemic upset.", prognosis: "Emergency surgery. An emergency femoral operation was associated with a 10-fold increase in mortality risk, whereas elective repair did not exceed the general population risk [r1]." }
     ]
   },
 
@@ -173,7 +173,7 @@ export default {
       "Trunk and hip strength baselines are for post-repair rehabilitation, not diagnosis"
     ],
     neuro: [
-      "Sensation over the anteromedial thigh and genital region (ilioinguinal and genitofemoral territories), especially after repair [r3]",
+      "Sensation over the anteromedial thigh and genital region (ilioinguinal and genitofemoral territories), especially after repair (clinical convention)",
       "Leg swelling or venous congestion if a large hernia compresses the femoral vein"
     ],
     functional: [
@@ -225,10 +225,10 @@ export default {
   management: {
     principles: "Recognise, refer urgently and rehabilitate after repair. Femoral hernias are at high risk of strangulation, particularly in women, so a suspected femoral hernia should be referred for timely surgery rather than observed [r1,r3]. The registry data supporting this are observational, but the size of the difference in emergency rate and mortality is consistent across studies [r1,r2,r4,r5]. After repair, rehabilitation is a criteria-based return to activity. HerniaSurge recommends resuming normal activity as soon as comfortable after repair [r3]. There is no evidence that exercise, manual therapy, taping or a truss closes or controls a femoral hernia, and none should be promised.",
     medical: [
-      { name: "Urgent or timely surgical repair with mesh", description: "HerniaSurge suggests timely mesh repair by a laparo-endoscopic approach for femoral hernias when expertise is available [r3]. In Swedish register data on elective femoral repair, laparoscopic (HR 0.31) and open preperitoneal mesh (HR 0.28) techniques had fewer reoperations than suture repair, and the authors concluded femoral hernias should be operated on with high priority and repaired with a mesh [r1]. Observational evidence.", evidence: "moderate", recommendation: "recommended", refs: ["r1", "r3"] },
-      { name: "Emergency surgery for incarcerated, obstructed or strangulated hernia", description: "Urgent repair with bowel assessment and resection if non-viable. Emergency repair carries a higher mortality risk than elective repair [r1,r2]. In a UK series, emergency groin hernia repair achieved low resection and mortality rates when carried out promptly [r9].", evidence: "strong", recommendation: "recommended", refs: ["r1", "r2", "r9"] },
-      { name: "Watchful waiting", description: "The randomised trials of watchful waiting enrolled men with minimally symptomatic inguinal hernias [r3]. HerniaSurge's watchful-waiting suggestion applies to inguinal hernia in men, not to femoral hernia, which has a high strangulation risk [r3]. There is no evidence supporting watchful waiting for femoral hernia in the sources read.", evidence: "very-limited", recommendation: "not-recommended", refs: ["r3"] },
-      { name: "Laparo-endoscopic repair in women", description: "HerniaSurge suggests that women with groin hernias undergo laparo-endoscopic repair, provided expertise is available, to reduce chronic pain and avoid missing a femoral hernia [r3]. In Swedish register data, 41.6% of women with an apparent direct or indirect hernia at primary operation had a femoral hernia at reoperation [r4].", evidence: "moderate", recommendation: "consider", refs: ["r3", "r4"] },
+      { name: "Urgent or timely surgical repair with mesh", description: "HerniaSurge suggests timely mesh repair by a laparo-endoscopic approach for femoral hernias when expertise is available [r3]. In Swedish register data on elective femoral repair, laparoscopic (HR 0.31) and open preperitoneal mesh (HR 0.28) techniques had fewer reoperations than suture repair, and the authors concluded femoral hernias should be operated on with high priority and repaired with a mesh [r1]. Observational evidence.", evidence: "limited", recommendation: "recommended", refs: ["r1", "r3"] },
+      { name: "Emergency surgery for incarcerated, obstructed or strangulated hernia", description: "Urgent repair with bowel assessment and resection if non-viable. Emergency repair carries a higher mortality risk than elective repair [r1,r2]. In a UK series, emergency groin hernia repair achieved low resection and mortality rates when carried out promptly [r9].", evidence: "limited", recommendation: "recommended", refs: ["r1", "r2", "r9"] },
+      { name: "Watchful waiting", description: "HerniaSurge suggests watchful waiting only for asymptomatic or minimally symptomatic male inguinal hernia patients [r3]. This suggestion applies to inguinal hernia in men, not to femoral hernia, which has a high strangulation risk [r3]. There is no evidence supporting watchful waiting for femoral hernia in the sources read.", evidence: "very-limited", recommendation: "not-recommended", refs: ["r3"] },
+      { name: "Laparo-endoscopic repair in women", description: "HerniaSurge suggests that women with groin hernias undergo laparo-endoscopic repair, provided expertise is available, to reduce chronic pain and avoid missing a femoral hernia [r3]. In Swedish register data, 41.6% of women with an apparent direct or indirect hernia at primary operation had a femoral hernia at reoperation [r4].", evidence: "limited", recommendation: "consider", refs: ["r3", "r4"] },
       { name: "Mesh versus non-mesh repair in general", description: "A Cochrane review of mesh versus non-mesh repair found mesh probably reduces recurrence (RR 0.46; one recurrence prevented per 46 mesh repairs). All included studies specified inguinal hernias and only two reported including femoral hernias, so evidence specific to femoral repair is limited [r14].", evidence: "limited", recommendation: "consider", refs: ["r14", "r1"] },
       { name: "Truss or external hernia support", description: "A truss does not treat a femoral hernia, and a hard-to-reduce femoral lump is a hazard under pressure. No evidence supporting a truss for femoral hernia was identified in the sources read.", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
     ],
@@ -335,7 +335,7 @@ export default {
     "Women with a groin lump have a femoral hernia far more often than men. Femoral repairs were 22.4% of groin hernia operations in women versus 1.1% in men, and 41.6% of women with an apparent inguinal hernia at first operation had a femoral hernia at reoperation [r2,r4].",
     "Painless does not mean safe. Richter hernia can strangulate with innocuous signs and no obstruction [r7].",
     "In any patient with bowel obstruction, examine the groin. In Swedish data, groin examination was not documented in 37% of patients admitted with obstruction who died after hernia surgery, and women and femoral hernia were less likely to be examined [r6].",
-    "The watchful-waiting trials do not apply here. They enrolled men with minimally symptomatic inguinal hernias. Refer a suspected femoral hernia for timely surgery [r1,r3].",
+    "Watchful waiting does not apply here. HerniaSurge suggests it only for asymptomatic or minimally symptomatic male inguinal hernia patients. Refer a suspected femoral hernia for timely surgery [r1,r3].",
     "After repair, advise a positive, non-restrictive return to normal activity as soon as it is comfortable [r3,r11], but follow the surgeon's limits after emergency surgery, bowel resection or laparotomy."
   ],
   related: ["inguinal-hernia", "inguinal-related-groin-pain", "adductor-related-groin-pain", "umbilical-epigastric-hernia", "incisional-hernia"],

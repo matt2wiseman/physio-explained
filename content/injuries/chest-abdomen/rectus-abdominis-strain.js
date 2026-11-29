@@ -127,7 +127,7 @@ export default {
 
   clinicalPresentation: {
     symptoms: [
-      "Sudden sharp pain in the anterior abdominal wall during a serve, twist, sit-up or lift, or a gradual overuse onset [r2]",
+      "Sudden sharp pain in the anterior abdominal wall during a twist, sit-up or lift, or a gradual overuse onset; in tennis, during the cocking phase of the serve [r2]",
       "Pain with trunk flexion, sit-ups, coughing, laughing, sneezing and getting out of bed",
       "Localised pain, often to one side of the midline and below the umbilicus in tennis [r3]",
       "Possible sensation of a tear or pop, and a bruise appearing over hours to days",
@@ -160,7 +160,7 @@ export default {
       "Rectus abdominis along its length from the pubis to the costal margin, comparing sides; the deep lower fibres below the umbilicus are the usual tennis site [r3]",
       "Pubic tubercle, symphysis and the rectus insertion; pain here suggests pubic- or inguinal-related groin pain [r14,r17]",
       "Carnett-type test: compare tenderness with the abdominal wall relaxed and tensed (head raised). Tenderness that persists or worsens when the wall is tensed points to the wall rather than a visceral cause (clinical convention)",
-      "Inguinal canal, femoral canal and umbilicus for hernia (impulse on cough) [r14]"
+      "Inguinal canal, femoral canal and umbilicus for hernia (impulse on cough; clinical convention)"
     ],
     rangeOfMotion: [
       "Trunk extension and rotation: pain when lengthening the rectus (clinical)",
@@ -168,7 +168,7 @@ export default {
     ],
     strength: [
       "Resisted curl-up or sit-up: pain on the injured side; symptoms can also be reproduced by a resisted sit-up in athletic pubalgia, which does not separate the two conditions [r14]",
-      "Resisted trunk rotation and side flexion for the oblique muscles (a side strain gives pain here) [r15]",
+      "Resisted trunk rotation and side flexion for the oblique muscles (a side strain gives pain here; clinical convention)",
       "Trunk flexor endurance and strength symmetry, compared with the other side"
     ],
     neuro: [
@@ -208,11 +208,11 @@ export default {
     { name: "Pubic-related groin pain (osteitis pubis)", id: "pubic-related-groin-pain", distinguishing: "Pain centred on the pubic symphysis, aggravated by running, adduction and loading of the rectus; MRI may show pubic bone stress [r17,r6]." },
     { name: "Adductor-related groin pain", id: "adductor-related-groin-pain", distinguishing: "Adductor tenderness and pain on resisted adduction and adductor squeeze, rather than rectus belly tenderness [r6]." },
     { name: "Iliopsoas-related groin pain", id: "iliopsoas-related-groin-pain", distinguishing: "Anterior hip or groin pain on resisted hip flexion and hip flexor stretch, rather than abdominal flexion [r6]." },
-    { name: "Inguinal hernia", id: "inguinal-hernia", distinguishing: "Groin bulge or impulse on cough, with a dragging or aching groin pain; assessed by examination of the inguinal canal and confirmed by imaging when uncertain [r14]." },
+    { name: "Inguinal hernia", id: "inguinal-hernia", distinguishing: "Groin bulge or impulse on cough, with a dragging or aching groin pain; assessed by examination of the inguinal canal and confirmed by imaging when uncertain (clinical convention)." },
     { name: "Femoral hernia", id: "femoral-hernia", distinguishing: "Lump below the inguinal ligament, more often in women, with a risk of strangulation; urgent review if tender, irreducible or associated with bowel symptoms." },
     { name: "Umbilical or epigastric hernia", id: "umbilical-epigastric-hernia", distinguishing: "Midline bulge at or above the umbilicus that enlarges on straining or standing, rather than a tender muscle belly." },
     { name: "Diastasis recti abdominis", id: "diastasis-recti", distinguishing: "Painless midline bulge or widened linea alba with a coning or doming when curling up; no focal tenderness or tear." },
-    { name: "Side strain (internal oblique)", id: "side-strain", distinguishing: "Lateral lower chest wall and flank pain at the lower ribs, with pain on resisted side flexion toward the painful side, rather than anterior abdominal wall pain [r15,r18]." },
+    { name: "Side strain (internal oblique)", id: "side-strain", distinguishing: "Pain in the lateral lower chest wall and flank, where imaging typically shows a tear of the internal oblique from the lower ribs [r15], rather than anterior abdominal wall pain; pain on resisted side flexion is a clinical convention. Oblique strains are listed among atraumatic trunk injuries in athletes [r18]." },
     { name: "Anterior cutaneous nerve entrapment or visceral pain", distinguishing: "A small localised tender spot with altered sensation that persists when the wall is tensed (nerve), or pain not changed by wall tension with systemic or bowel, urinary or gynaecological symptoms (visceral)." }
   ],
   redFlags: [
