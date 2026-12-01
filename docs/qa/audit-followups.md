@@ -159,3 +159,17 @@ Defects found and fixed: 90 across 8 pages, and every page had some. A, label to
 Caveats: auditors were Sonnet; several lowered labels are judgement calls that need a second reviewer; no full texts were read, so claims resting on papers with no abstract (concussion r4/r5, lumbar-disc-herniation r20 JOSPT guideline) are unconfirmed; the other 115 older pages have not had this pass.
 
 Safety items fixed: hip-fracture (log roll listed without the "only after fracture excluded" caution), cauda-equina-syndrome (patient line "good news" could delay presentation), lumbar-disc-herniation (education line undercut the progressive-deficit warning).
+
+## Step 2: high-risk older pages (QC, 1 Dec 2026), 12 pages
+
+Same method as the pilot (categories A label too strong, B claim cited to a paper that does not contain it, C safety wording, D inconsistent wording), plus open-access full text via Europe PMC where an abstract could not settle a claim. Pages: scaphoid-fracture, proximal-humerus-fracture, femoral-neck-stress-fracture, traumatic-hip-dislocation, knee-dislocation, acute-compartment-syndrome, tibial-plateau-fracture, degenerative-meniscal-tear, acute-low-back-pain, cervical-radiculopathy, lumbar-spinal-stenosis, lateral-ankle-sprain.
+
+Defects found and fixed: about 166 across the 12 pages (A 28, B 110, C 11, D 17); every page had some. Per page: tibial-plateau-fracture about 23, proximal-humerus-fracture 19, knee-dislocation 18, traumatic-hip-dislocation 16, acute-compartment-syndrome 15, femoral-neck-stress-fracture 13, cervical-radiculopathy 13, scaphoid-fracture 12, degenerative-meniscal-tear 11, lumbar-spinal-stenosis 10, acute-low-back-pain 9, lateral-ankle-sprain 7. Pilot plus step 2: about 256 defects on 20 pages (A 47, B 165, C 14, D 30).
+
+Safety fixes: femoral-neck-stress-fracture (no provocation hop test when suspicion is high), knee-dislocation (hard vascular signs go straight to vascular surgery), acute-compartment-syndrome (escalate immediately for urgent fasciotomy), acute-low-back-pain (bladder symptoms and cauda equina flag now same-day emergency care), cervical-radiculopathy (Canadian C-spine rule corrected; cardiac and dissection emergency advice added), lateral-ankle-sprain (DVT/PE red flag now same-day assessment), tibial-plateau-fracture (do not force range of motion).
+
+Kept after check: degenerative-meniscal-tear "arthroscopic partial meniscectomy first-line" and "lavage/debridement" not-recommended labels (sham-controlled RCTs, meta-analysis, BMJ guideline); exercise therapy lowered from strong to moderate.
+
+Paywalled or unconfirmed (abstract only, claims softened or labelled clinical convention): 7430591, 25455395, Neer 1970 (5455339), 25103133, 19796765, 12634533, 12851341, 3597467, 10943182, 26849386, 14850515, 13475403, 22955332, 32740459, 9431634, 8186959, 12544957, tibial-plateau r1 and r2, degenerative-meniscal-tear r18. The Europe PMC extractor returned HTTP 500 or timed out intermittently; it also did not return the PMC copy of the JOSPT 2021 guideline (PMID 34719942), which the PubMed full-text tool did (PMC10508241).
+
+Open: traumatic-hip-dislocation quotes 9.6% osteonecrosis from r9, whose abstract gives 5 patients; 5 of 62 is 8.1%, so the denominator is unclear. The remaining older pages have not had this pass.
