@@ -15,7 +15,7 @@ export default {
     { label: "Typical recovery", value: "After repair, in a meta-analysis flexion strength reached 94.7% and supination strength 89.2% of the other arm, versus 83.0% and 62.6% without surgery" },
     { label: "Return to sport", value: "Criteria-based, set by the surgeon's protocol; lifting is typically restricted for about 3–6 months (clinical convention)" },
     { label: "Key test", value: "Hook test: abnormal in 33 of 33 complete avulsions and normal in 45 of 45 uninjured arms (sensitivity and specificity both 100% in one surgeon's 45-patient cohort)" },
-    { label: "Imaging", value: "Not needed if the hook test is clear. MRI is used to separate partial from complete tears (sensitivity 92%, specificity 85% in the same cohort)" },
+    { label: "Imaging", value: "Not needed if the hook test is clear. MRI is used for uncertain cases but is less accurate than the hook test (sensitivity 92%, specificity 85% in the same cohort; it read 11 of 12 partial tears as complete)" },
     { label: "Peak age", value: "Mean age about 46 years; about 95% of cases are in men" },
     { label: "Incidence", value: "About 2.55 per 100,000 patient-years in a US national insurance database" }
   ],
@@ -61,11 +61,11 @@ export default {
   anatomy: {
     text: "The biceps brachii is a strong forearm supinator and elbow flexor. Its distal tendon passes through the antecubital fossa and inserts on the radial tuberosity, where it wraps around the radius as the forearm rotates; the bicipital aponeurosis (lacertus fibrosus) fans medially from the tendon over the flexor-pronator mass. The tendon has proximal and distal vascular zones separated by a hypovascular zone averaging 2.14 cm. In full pronation the tendon occupied 85% of the proximal radioulnar space on sectioning [r3]. The brachialis, which inserts on the ulna, continues to flex the elbow after rupture (standard anatomy), and flexion strength was better preserved than supination strength without surgery (83.0% versus 62.6%) [r5]. The lateral antebrachial cutaneous nerve and the posterior interosseous nerve lie close to the insertion (standard anatomy), and transient sensory and motor nerve injuries occur after repair [r5].",
     structures: [
-      { name: "Distal biceps tendon", role: "Transmits biceps force to the radial tuberosity for forearm supination and elbow flexion [r3]" },
+      { name: "Distal biceps tendon", role: "Transmits biceps force to the radial tuberosity for forearm supination and elbow flexion (standard anatomy)" },
       { name: "Radial tuberosity", role: "Bony insertion on the radius; the site of avulsion" },
       { name: "Bicipital aponeurosis (lacertus fibrosus)", role: "Fascial expansion from the tendon over the forearm flexors; if intact it may limit retraction of the muscle belly (clinical observation)" },
       { name: "Biceps brachii muscle belly", role: "Retracts proximally after complete rupture, forming the Popeye deformity" },
-      { name: "Brachialis", role: "Elbow flexor inserting on the ulna; it keeps flexion relatively strong after biceps rupture [r5]" },
+      { name: "Brachialis", role: "Elbow flexor inserting on the ulna; it probably helps keep flexion relatively strong after biceps rupture (standard anatomy)" },
       { name: "Lateral antebrachial cutaneous and posterior interosseous nerves", role: "Lie near the insertion; transient sensory nerve injury (10%) and transient motor nerve injury (1.6%) occurred after surgical repair in a meta-analysis [r5]" }
     ]
   },
@@ -80,7 +80,7 @@ export default {
     ],
     muscles: [
       { name: "Biceps brachii", effect: "Retracts proximally and loses its distal anchor, so supination and flexion strength fall; supination strength was 62.6% of the uninjured arm without surgery [r5]" },
-      { name: "Brachialis", effect: "Continues to flex the elbow, which explains why flexion is better preserved (83.0% without surgery versus 62.6% for supination) [r5]" },
+      { name: "Brachialis", effect: "Continues to flex the elbow (standard anatomy), consistent with flexion being better preserved (83.0% without surgery versus 62.6% for supination) [r5]" },
       { name: "Supinator and pronator group", effect: "The supinator and forearm muscles compensate partly for the lost biceps supination (clinical reasoning)" },
       { name: "Forearm and shoulder girdle", effect: "Substitution patterns develop with a weak arm; address them in rehabilitation (clinical reasoning)" }
     ],
@@ -102,7 +102,7 @@ export default {
   grading: {
     system: "Clinical classification: partial versus complete rupture, with or without retraction",
     grades: [
-      { grade: "Partial tear or tendinopathy", description: "Part of the tendon remains attached; the hook test is intact but can be painful (painful in 9 of 12 partial detachments) [r4]. MRI helps to separate partial from complete tears.", prognosis: "MRI-confirmed partial tears can be managed non-operatively with immobilisation [r6]; surgery is considered if they fail to settle." },
+      { grade: "Partial tear or tendinopathy", description: "Part of the tendon remains attached; the hook test is intact but can be painful (painful in 9 of 12 partial detachments) [r4]. MRI is often used to look for a partial tear but can over-call it as complete [r4].", prognosis: "MRI-confirmed partial tears can be managed non-operatively with immobilisation [r6]; surgery is considered if they fail to settle." },
       { grade: "Complete rupture, aponeurosis intact (limited retraction)", description: "The tendon has avulsed but the bicipital aponeurosis limits retraction, so the Popeye deformity is subtle and the ruptured tendon is easy to miss (clinical observation). The hook test is abnormal [r4].", prognosis: "Same indications for repair as a complete rupture [r6]" },
       { grade: "Complete rupture with retraction", description: "The tendon and aponeurosis have failed, the muscle belly retracts proximally and the Popeye sign is obvious (clinical observation). Hook test abnormal and biceps squeeze test positive [r9].", prognosis: "Primary repair within about 3–4 weeks is recommended [r6]; later repair is possible but more complex (clinical observation)." }
     ]
@@ -129,7 +129,7 @@ export default {
 
   clinicalPresentation: {
     symptoms: [
-      "A sudden pop or tearing sensation at the front of the elbow during a heavy lift or when catching a load [r1]",
+      "A sudden pop or tearing sensation at the front of the elbow during a heavy lift or when catching a load (clinical observation; the mechanism was eccentric tension in every patient in one cohort [r1])",
       "Sharp pain in the antecubital fossa that settles to a dull ache over days",
       "Bruising at the front of the elbow and forearm within 1–3 days",
       "Weakness of forearm supination (turning a screwdriver, opening a jar) and, to a lesser degree, elbow flexion [r5]",
@@ -146,13 +146,13 @@ export default {
 
   assessment: {
     subjective: [
-      "Mechanism: eccentric load on a flexed elbow, with a pop, which was described by every patient in a defined cohort [r1]",
+      "Mechanism: eccentric load on a flexed elbow (described by every patient in a defined cohort [r1]), usually with a pop (clinical observation)",
       "Hand dominance: the dominant arm was involved in 86% [r1]",
       "Smoking, body mass index and occupational or gym lifting load [r2]",
       "Previous pain in the antecubital fossa (suggests pre-existing tendinopathy) [r6]",
       "Function: loss of supination and weight-bearing strength, and the patient's work, sport and goals",
       "Time since injury: the 3–4 week window and the 21-day threshold for chronic repair [r6,r7]",
-      "Medication and health history: steroids, anabolic agents and fluoroquinolones (clinical convention), diabetes and smoking [r2]"
+      "Medication and health history: steroids, anabolic agents and fluoroquinolones (clinical convention), smoking and body mass index [r2]; diabetes was not associated with rupture [r2]"
     ],
     observation: [
       "Contour of the arm: proximal bunching of the biceps belly (Popeye deformity), compared with the other arm",
@@ -200,13 +200,13 @@ export default {
     ],
     imaging: [
       { modality: "Plain radiograph", indication: "After trauma or if a bony avulsion is suspected, and later for heterotopic ossification", findings: "Usually normal at presentation; heterotopic ossification occurred in 10% of surgical patients in a meta-analysis [r5]" },
-      { modality: "MRI", indication: "Uncertain clinical diagnosis, suspected partial tear, or a delay in presentation", findings: "In one cohort MRI had a sensitivity of 92% and a specificity of 85%, lower than the hook test (100% for both) [r4]" },
+      { modality: "MRI", indication: "Uncertain clinical diagnosis, suspected partial tear, or a delay in presentation", findings: "In one cohort MRI had a sensitivity of 92% and a specificity of 85%, lower than the hook test (100% for both). It read 11 of 12 partial tears as complete, so interpret MRI alongside the hook test [r4]" },
       { modality: "Ultrasound", indication: "Dynamic assessment when MRI is not available", findings: "May show tendon discontinuity and a retracted stump. Accuracy was not examined in the sources reviewed." }
     ]
   },
 
   differentials: [
-    { name: "Partial distal biceps tear or tendinopathy", distinguishing: "Pain at the antecubital fossa and with resisted supination, with an intact hook test that is often painful; MRI confirms partial tear [r4]. MRI-confirmed partial tears can be treated non-operatively [r6]." },
+    { name: "Partial distal biceps tear or tendinopathy", distinguishing: "Pain at the antecubital fossa and with resisted supination, with an intact hook test that is often painful [r4]. MRI is used to look for a partial tear, but in one cohort it read 11 of 12 partial tears as complete [r4]. MRI-confirmed partial tears can be treated non-operatively [r6]." },
     { name: "Proximal (long head) biceps rupture", id: "proximal-biceps-rupture", distinguishing: "Popeye deformity of the upper arm with an intact distal tendon and a normal hook test; pain and bruising are at the shoulder or upper arm." },
     { name: "Triceps tendon rupture", id: "triceps-tendon-rupture", distinguishing: "Pain and a palpable defect at the back of the elbow after a fall or eccentric load, with weak elbow extension." },
     { name: "Brachialis strain or tear", distinguishing: "Anterior elbow pain and swelling after a load, with an intact biceps tendon and normal hook test; pain on resisted flexion rather than supination." },
@@ -227,7 +227,7 @@ export default {
     principles: "Decide between surgical repair and non-operative care early and with the patient, using age, activity, dominance and supination demands. In a meta-analysis of 53 studies (1380 patients), surgery gave better DASH and Mayo Elbow Performance scores and better flexion (94.7% vs 83.0%) and supination (89.2% vs 62.6%) strength than non-operative care; the evidence was level 4, so the comparison is mostly observational [r5]. For complete ruptures, primary repair within 3–4 weeks of injury is recommended [r6], and an acute-versus-chronic comparison found similar function after delayed repair [r7]. Non-operative care is a reasonable choice for low-demand or older patients who accept the loss of supination strength (clinical judgement). Physiotherapists play three roles: recognising a rupture and referring early, preparing the patient, and delivering rehabilitation that follows the surgeon's protocol, because no consensus protocol exists [r8].",
     medical: [
       { name: "Surgical repair (anatomic single- or double-incision, button, anchor or screw fixation)", description: "Re-attaches the tendon to the radial tuberosity. In a systematic review and meta-analysis surgery was superior to non-operative care for DASH (p = .02), Mayo Elbow Performance Index (p < .001), flexion strength (94.7% vs 83.0%) and supination strength (89.2% vs 62.6%). Complications: heterotopic ossification 10%, transient sensory nerve injury 10%, transient motor nerve injury 1.6% and persistent motor deficit 0.1%. Fixation methods gave similar results, and the single-incision technique had slightly better pronation (81.5° vs 76.1°) [r5].", evidence: "limited", recommendation: "recommended", refs: ["r5", "r6"] },
-      { name: "Early versus delayed repair", description: "Primary repair within 3–4 weeks is recommended for complete ruptures [r6]. In a retrospective case-control study of 75 chronic (over 21 days) and 135 acute repairs, functional results and strength recovery were similar, and heterotopic ossification was higher in the acute group [r7]. Do not treat late presentation as a reason not to refer.", evidence: "limited", recommendation: "consider", refs: ["r6", "r7"] },
+      { name: "Early versus delayed repair", description: "Primary repair within 3–4 weeks is recommended for complete ruptures [r6]. In a retrospective case-control study of 75 chronic (over 21 days) and 135 acute repairs, functional results and strength recovery were similar, and heterotopic ossification was higher in the acute group [r7]. Do not treat late presentation as a reason not to refer.", evidence: "conflicting", recommendation: "consider", refs: ["r6", "r7"] },
       { name: "Non-operative management of a complete rupture", description: "Acceptable for low-demand, older or medically unfit patients who accept weaker supination. In the meta-analysis non-operative supination strength was 62.6% and flexion strength 83.0% of the uninjured arm, versus 89.2% and 94.7% after surgery [r5]. Two patients who declined surgery did not regain supination on the squeeze test at 3 months [r9].", evidence: "limited", recommendation: "consider", refs: ["r5", "r9"] },
       { name: "Immobilisation for MRI-confirmed partial tears", description: "MRI-confirmed partial ruptures can be treated non-operatively with immobilisation; complete ruptures should be repaired [r6]. Surgery is considered if a partial tear does not settle.", evidence: "expert-opinion", recommendation: "consider", refs: ["r6"] },
       { name: "Analgesia, ice and a sling before surgery", description: "Short-term symptom control while awaiting surgical review (clinical convention). It does not alter the need for early referral.", evidence: "expert-opinion", recommendation: "consider", refs: [] }
@@ -331,8 +331,8 @@ export default {
     "The hook test is the key bedside test. It was abnormal in 33 of 33 complete avulsions and normal in 45 of 45 uninjured arms, but in a single surgeon's cohort of patients undergoing exploration, so combine it with the squeeze test and the history [r4,r9].",
     "An intact but painful hook test points to a partial tear (9 of 12 partial detachments were painful), so painful resisted supination with a hookable tendon still needs MRI and an orthopaedic opinion [r4].",
     "Supination is the casualty. Non-operative supination strength was 62.6% versus flexion 83.0% of the uninjured arm, because the brachialis keeps the elbow flexing, so test supination, not just flexion [r5].",
-    "Do not rely on the Popeye sign. It can be subtle when the aponeurosis is intact, and a complete rupture can look like a minor arm injury [r4].",
-    "Refer early. Repair is recommended within 3–4 weeks [r6]. Earlier studies reported more complications after repairs delayed beyond 21 days, although one retrospective series found similar results [r7].",
+    "Do not rely on the Popeye sign. It can be subtle when the aponeurosis is intact, and a complete rupture can look like a minor arm injury (clinical observation); complete avulsions are frequently missed on clinical examination [r4].",
+    "Refer early. A narrative review recommends repair within 3–4 weeks [r6]. Earlier studies reported more complications after repairs delayed beyond 21 days, although one retrospective series found similar results [r7].",
     "Document sensation over the lateral forearm and finger and thumb extension before surgery, because transient nerve injury is common after repair (10% sensory, 1.6% motor) [r5]."
   ],
   related: ["proximal-biceps-rupture", "triceps-tendon-rupture", "elbow-dislocation", "medial-elbow-tendinopathy", "radial-tunnel-syndrome", "long-head-biceps-tendinopathy"],

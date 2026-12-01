@@ -17,12 +17,12 @@ export default {
     { label: "Key sign", value: "Hip held in external rotation as it is flexed, with reduced internal rotation" },
     { label: "Imaging", value: "Both hips: AP plus frog-leg (stable) or cross-table lateral (unstable) radiographs" },
     { label: "Stability", value: "Unstable slips (cannot bear weight) had 47% AVN vs 0% in stable slips" },
-    { label: "Pitfall", value: "Knee or thigh pain doubles the diagnostic delay; always examine the hip" }
+    { label: "Pitfall", value: "Knee or distal-thigh pain more than doubled the median diagnostic delay (15 vs 6 weeks); always examine the hip" }
   ],
   overview: "Slipped capital femoral epiphysis (SCFE) is the most common hip disorder of adolescence and one of the most commonly missed diagnoses in children [r1]. The proximal femoral growth plate (physis) fails in shear, so the femoral neck moves forwards and upwards while the capital epiphysis stays in the acetabulum; relative to the neck, the head slips posteriorly and inferiorly. It is strongly linked to obesity, the growth spurt and, less often, endocrine disorders [r1,r3].\n\nThe single most important prognostic factor is physeal stability. In stable slips the child can bear weight; in unstable slips they cannot, even with crutches, and the risk of avascular necrosis (AVN) is far higher [r4]. Delayed diagnosis is common, particularly when pain is felt in the knee or distal thigh, and longer delays are linked with more severe slips [r5]. Any child or adolescent with a limp and hip, thigh or knee pain needs a hip examination; if SCFE is suspected the child should stop weight-bearing and be referred the same day. Treatment is surgical (usually in situ screw fixation), and physiotherapy supports protected mobilisation, recovery of strength and gait, return to activity and long-term hip health [r1].",
 
   epidemiology: {
-    text: "Using US national inpatient data, the incidence of SCFE in children aged 9–16 years was 10.80 per 100,000, higher in boys (13.35) than girls (8.07), and 3.94 times higher in black and 2.53 times higher in Hispanic children than in white children; seasonal and latitude variation suggests environmental factors [r2]. In a Scottish cohort of almost 600,000 children, each unit increase in BMI score at age 5–6 years increased SCFE risk 1.7-fold; severe obesity at 5–6 years gave a 5.9-fold and at 11–12 years a 17.0-fold higher risk [r3]. After a unilateral slip, 14% of patients develop a symptomatic contralateral slip and a further 38% an asymptomatic one [r9].",
+    text: "Using US national inpatient data, the incidence of SCFE in children aged 9–16 years was 10.80 per 100,000, higher in boys (13.35) than girls (8.07), and 3.94 times higher in black and 2.53 times higher in Hispanic children than in white children; seasonal and latitude variation suggests environmental factors [r2]. In a Scottish cohort of almost 600,000 children, each unit increase in BMI z score at age 5–6 years increased SCFE risk 1.7-fold; severe obesity at 5–6 years gave a 5.9-fold and at 11–12 years a 17.0-fold higher risk [r3]. After a unilateral slip, 14% of patients develop a symptomatic contralateral slip and a further 38% an asymptomatic one [r9].",
     riskFactors: {
       intrinsic: [
         "Obesity, with a strong dose–response relationship (modifiable) [r3]",
@@ -39,20 +39,20 @@ export default {
   },
 
   mechanism: {
-    summary: "SCFE is a mechanical failure of the proximal femoral physis under shear. During the growth spurt the physis is thicker and its hypertrophic zone weaker; excess body weight raises the shear force across it, and a more vertical physis or retroverted femoral neck increases that shear [r1,r10]. The physis gradually gives way (stable slip) or fails suddenly after minor trauma (unstable slip). The epiphysis stays in the acetabulum while the neck displaces anteriorly and rotates externally.",
+    summary: "SCFE is a mechanical failure of the proximal femoral physis under shear. During the growth spurt the physis is thicker and its hypertrophic zone weaker; excess body weight raises the shear force across it, and a more vertical physis or retroverted femoral neck is thought to increase that shear (biomechanical reasoning, not tested in the cited papers). The physis gradually gives way (stable slip) or fails suddenly after minor trauma (unstable slip). The epiphysis stays in the acetabulum while the neck displaces anteriorly and rotates externally.",
     sequence: [
       "During the adolescent growth spurt the proximal femoral physis widens and its hypertrophic zone is mechanically weakest.",
-      "Body weight and muscle forces apply shear across the physis with every step; obesity multiplies this load [r3].",
-      "Microscopic failure in the physis causes vague hip, thigh or knee pain and a limp, often for weeks [r5].",
+      "Body weight and muscle forces apply shear across the physis with every step; obesity increases this load (biomechanical reasoning; obesity is strongly associated with SCFE [r3]).",
+      "Microscopic failure in the physis is thought to cause vague hip, thigh or knee pain and a limp; the median delay from symptom onset to diagnosis was 8 weeks [r5].",
       "The metaphysis (femoral neck) gradually moves anteriorly and externally rotates relative to the epiphysis (stable slip) [r1].",
       "A minor fall, twist or sporting movement can complete the failure suddenly, so the child cannot bear weight (unstable slip) [r4].",
-      "Displacement can kink or tear the retinacular vessels to the epiphysis, causing AVN, especially in unstable slips [r4,r8].",
+      "Displacement can kink or tear the retinacular vessels to the epiphysis (the presumed mechanism of AVN), which is far more frequent in unstable slips [r4,r8].",
       "The residual metaphyseal prominence acts as a cam and can cause femoroacetabular impingement later [r1]."
     ],
     variants: [
       { name: "Stable (chronic) slip", description: "Gradual onset over weeks or months; the child can walk with or without crutches. Low AVN risk [r4]." },
       { name: "Unstable (acute or acute-on-chronic) slip", description: "Sudden severe pain, unable to bear weight even with crutches. High AVN risk [r4]." },
-      { name: "Atypical SCFE", description: "Presentation outside the usual age range of about 8 to 15 years should prompt consideration of an underlying endocrine cause [r1]." },
+      { name: "Atypical SCFE", description: "Presentation outside the usual age range of about 8 to 15 years should prompt consideration of an underlying endocrine cause (clinical convention; endocrine abnormalities are an occasional association [r1])." },
       { name: "Contralateral slip", description: "Develops later in a substantial proportion, more often in younger children with endocrine disorders or a high posterior sloping angle [r9,r10]." }
     ]
   },
@@ -63,16 +63,16 @@ export default {
       { name: "Proximal femoral physis", role: "Growth plate; fails in shear through the hypertrophic zone" },
       { name: "Capital femoral epiphysis (femoral head)", role: "Stays in the acetabulum; displaces posteriorly and inferiorly relative to the neck" },
       { name: "Femoral neck (metaphysis)", role: "Moves anteriorly and externally rotates; its anterior prominence can later cause cam impingement" },
-      { name: "Retinacular vessels", role: "Main blood supply to the epiphysis; at risk in unstable slips [r4]" },
-      { name: "Obturator and femoral nerves", role: "Shared hip and knee innervation, so pain is often referred to the knee [r5]" },
+      { name: "Retinacular vessels", role: "Main blood supply to the epiphysis; at risk in unstable slips (AVN is far more frequent in unstable slips [r4])" },
+      { name: "Obturator and femoral nerves", role: "Shared hip and knee innervation, so pain is often referred to the knee (knee or distal-thigh pain presentations were diagnosed later [r5])" },
       { name: "Hip abductors and external rotators", role: "Weakness and altered mechanics cause a Trendelenburg, out-toeing gait" }
     ]
   },
 
   pathophysiology: {
-    tissueDamage: "The physis fails through its hypertrophic zone, where columns of enlarging chondrocytes and a thin matrix make it weakest in shear. Hormonal changes in the growth spurt (and endocrine disorders) widen and weaken this zone, while obesity increases the shear force and is associated with a more retroverted neck [r1,r3]. In stable slips, gradual displacement allows periosteal new bone to form along the posterior neck. In unstable slips, sudden failure tears the periosteum and can disrupt the retinacular vessels, leading to AVN: 47% of unstable versus none of the stable hips in Loder's series [r4], and 18.5–27.6% after pinning in situ or closed reduction in a later meta-analysis [r8].\n\nThe residual deformity — a posteriorly and inferiorly displaced head with an anterior metaphyseal prominence — reduces head–neck offset. This behaves like cam morphology, can damage the labrum and anterosuperior cartilage, and is associated with later impingement and osteoarthritis [r1,r9]. Chondrolysis (rapid loss of joint cartilage) is a further serious complication [r1].",
+    tissueDamage: "The physis fails through its hypertrophic zone, where columns of enlarging chondrocytes and a thin matrix make it weakest in shear. Hormonal changes in the growth spurt (and endocrine disorders) widen and weaken this zone, while obesity increases the shear force and is thought to be associated with a more retroverted neck (anatomical reasoning, not tested in the cited papers). In stable slips, gradual displacement allows periosteal new bone to form along the posterior neck. In unstable slips, sudden failure tears the periosteum and can disrupt the retinacular vessels, leading to AVN: 47% of unstable versus none of the stable hips in Loder's series [r4], and 18.5–27.6% after pinning in situ or closed reduction in a later meta-analysis [r8].\n\nThe residual deformity — a posteriorly and inferiorly displaced head with an anterior metaphyseal prominence — reduces head–neck offset. This behaves like cam morphology, can damage the labrum and anterosuperior cartilage, and is associated with later impingement and osteoarthritis [r1,r9]. Chondrolysis (rapid loss of joint cartilage) is a further serious complication [r1].",
     structures: [
-      { name: "Proximal femoral physis", effect: "Widening and irregularity (pre-slip), then shear failure (Salter–Harris I-type) [r1]" },
+      { name: "Proximal femoral physis", effect: "Widening and irregularity (pre-slip), then shear failure (Salter–Harris I-type)" },
       { name: "Capital epiphysis", effect: "Posterior and inferior displacement relative to the neck; AVN risk, especially in unstable slips [r4,r8]" },
       { name: "Femoral neck", effect: "Anterior metaphyseal prominence (cam-like deformity) and remodelling" },
       { name: "Hip joint", effect: "Synovitis and effusion; later labral and chondral damage from impingement; chondrolysis [r1]" }
@@ -89,8 +89,8 @@ export default {
       { phase: "Physeal closure and remodelling", timing: "Months after fixation", description: "Screw fixation promotes physeal closure; the neck remodels partly, but the deformity usually persists." }
     ],
     systems: [
-      { system: "Endocrine / metabolic", effect: "Obesity and endocrine disorders (hypothyroidism, growth hormone, hypogonadism) weaken the physis or raise shear; atypical cases need endocrine screening [r1,r3]." },
-      { system: "Nervous system", effect: "Pain referred along the obturator and femoral nerves to the thigh and knee delays diagnosis (median delay 15 vs 6 weeks for knee vs hip pain) [r5]." },
+      { system: "Endocrine / metabolic", effect: "Obesity and endocrine disorders (hypothyroidism, growth hormone, hypogonadism) weaken the physis or raise shear; atypical cases are usually screened for endocrine disease (clinical convention)." },
+      { system: "Nervous system", effect: "Pain referred along the obturator and femoral nerves to the thigh and knee delays diagnosis (median delay 15 vs 6 weeks for knee/distal-thigh vs hip/proximal-thigh pain [r5])." },
       { system: "Vascular", effect: "Retinacular vessel injury in unstable slips causes AVN [r4,r8]." },
       { system: "Musculoskeletal chain", effect: "External rotation deformity, leg-length difference and abductor weakness alter gait; the other hip is at risk of slipping [r9]." },
       { system: "Psychological / social", effect: "Weight stigma, reduced activity and time off school or sport; family-centred, non-judgemental education is needed." }
@@ -109,7 +109,7 @@ export default {
   },
 
   timeframes: {
-    summary: "After in situ fixation, the physis closes over months and the child returns to activity gradually. Weight-bearing and sport timelines depend on slip stability and the surgeon's protocol; contralateral surveillance continues until skeletal maturity [r9].",
+    summary: "After in situ fixation, the physis closes over months and the child returns to activity gradually. Weight-bearing and sport timelines depend on slip stability and the surgeon's protocol; contralateral surveillance continues until skeletal maturity (clinical convention; contralateral slips are common [r9]).",
     healing: [
       { phase: "Post-operative recovery", startDay: 0, endDay: 14, description: "Pain and inflammation settle; crutch walking as allowed" },
       { phase: "Physeal stabilisation", startDay: 14, endDay: 90, description: "Screw holds the epiphysis while the physis begins to close" },
@@ -118,8 +118,8 @@ export default {
     ],
     milestones: [
       { label: "Surgery (in situ fixation)", day: 1, note: "Urgent; unstable slips as emergencies" },
-      { label: "Full weight-bearing (stable slip)", day: 21, note: "Typical clinical range 0–6 weeks, per surgeon" },
-      { label: "Full weight-bearing (unstable slip)", day: 56, note: "Typical clinical range 6–8+ weeks, per surgeon" },
+      { label: "Full weight-bearing (stable slip)", day: 21, note: "Clinical convention: typically 0–6 weeks, per surgeon" },
+      { label: "Full weight-bearing (unstable slip)", day: 56, note: "Clinical convention: typically 6–8+ weeks, per surgeon" },
       { label: "Return to non-contact activity", day: 90, note: "Typical clinical range 3–4 months" },
       { label: "Return to contact sport", day: 150, note: "Surgeon-dependent; often after evidence of physeal closure" }
     ],
@@ -159,8 +159,8 @@ export default {
     neuro: [],
     functional: ["Ability to walk and bear weight (do not ask a child with suspected unstable SCFE to walk or hop)", "After treatment: single-leg stance, squat and hop tests before sport"],
     specialTests: [
-      { name: "Drehmann sign", purpose: "Detect SCFE or other hip pathology reducing internal rotation", procedure: "Child supine. Passively flex the hip and knee and watch the thigh.", positive: "The thigh rolls into obligatory external rotation and abduction as the hip flexes.", refs: [] },
-      { name: "Internal rotation comparison", purpose: "Detect loss of hip internal rotation", procedure: "Measure internal rotation with the hip flexed to 90° and in prone, comparing sides.", positive: "Marked reduction or pain on the affected side.", refs: [] },
+      { name: "Drehmann sign", purpose: "Detect SCFE or other hip pathology reducing internal rotation", procedure: "Child supine. Gently and passively flex the hip and knee and watch the thigh. Omit if the child cannot bear weight or unstable SCFE is suspected (clinical convention); stop at pain and refer.", positive: "The thigh rolls into obligatory external rotation and abduction as the hip flexes.", refs: [] },
+      { name: "Internal rotation comparison", purpose: "Detect loss of hip internal rotation", procedure: "Gently measure internal rotation with the hip flexed to 90° and in prone, comparing sides. Omit if the child cannot bear weight or unstable SCFE is suspected, and never force range.", positive: "Marked reduction or pain on the affected side.", refs: [] },
       { name: "Log roll", purpose: "Low-load test for an irritable hip", procedure: "Child supine, legs straight. Gently roll the thigh inwards and outwards.", positive: "Pain or guarding; avoid further provocative testing and refer.", refs: [] }
     ],
     clinicalRules: [
@@ -203,14 +203,14 @@ export default {
       { name: "Surgical management of unstable SCFE", description: "Usually urgent fixation; options include pinning in situ, closed or open reduction and subcapital realignment (e.g. modified Dunn). Pooled AVN prevalence was 18.5% after pinning in situ and 23.0–27.6% after pinning with closed reduction [r8].", evidence: "limited", recommendation: "recommended", refs: ["r8"] },
       { name: "Prophylactic fixation of the contralateral hip", description: "After a unilateral slip, 14% develop a symptomatic and 38% an asymptomatic contralateral slip; the advantages of prophylactic pinning seem to outweigh the risks in many patients [r9]. Younger age and a higher posterior sloping angle predict a contralateral slip [r10].", evidence: "limited", recommendation: "consider", refs: ["r9", "r10"] },
       { name: "Endocrine assessment", description: "For atypical presentations (outside the usual 8–15 year age range, or in a child who is not overweight) or bilateral slips [r1].", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
-      { name: "Non-operative management (casting, bed rest)", description: "Does not reliably prevent slip progression and risks complications; surgery is standard [r1].", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
+      { name: "Non-operative management (casting, bed rest)", description: "Does not reliably prevent slip progression and risks complications; surgery is standard (clinical convention).", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
     ],
     physio: [
-      { name: "Recognition, protected weight-bearing and urgent referral", description: "Examine the hip in every child with thigh or knee pain and a limp; if SCFE is suspected, stop weight-bearing and arrange same-day referral. Knee pain doubles diagnostic delay, and longer delay is linked to more severe slips [r5].", evidence: "limited", recommendation: "recommended", refs: ["r5"] },
+      { name: "Recognition, protected weight-bearing and urgent referral", description: "Examine the hip in every child with thigh or knee pain and a limp; if SCFE is suspected, stop weight-bearing and arrange same-day referral. Knee or distal-thigh pain was linked to a longer diagnostic delay (15 vs 6 weeks), and longer delay to more severe slips [r5].", evidence: "limited", recommendation: "recommended", refs: ["r5"] },
       { name: "Post-operative staged rehabilitation", description: "Protected weight-bearing per the surgeon, then restoration of gait, range of motion, hip and quadriceps strength and functional tasks, progressing to running and sport [r1].", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Physical activity and healthy-weight support", description: "Obesity is strongly associated with SCFE [r3]. Encourage enjoyable, joint-friendly activity and family-based healthy-lifestyle support, using non-stigmatising language.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Education on contralateral hip symptoms", description: "Teach the child and family to report any pain in the other hip, thigh or knee promptly [r9].", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
-      { name: "Treating knee pain without examining the hip", description: "Physiotherapy for 'knee pain' in a limping adolescent without a hip examination delays diagnosis and allows the slip to progress [r5].", evidence: "limited", recommendation: "not-recommended", refs: ["r5"] },
+      { name: "Treating knee pain without examining the hip", description: "Physiotherapy for 'knee pain' in a limping adolescent without a hip examination risks prolonging diagnostic delay, which was linked to more severe slips [r5].", evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r5"] },
       { name: "Stretching or mobilising to 'restore' internal rotation", description: "Loss of internal rotation reflects bony deformity; forced stretching does not correct it and may stress the fixation or the joint.", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
     ],
     education: [
@@ -234,7 +234,7 @@ export default {
           { name: "Quadriceps sets", dosage: "10 × 5 s, 3×/day", figure: { pose: "ex-quad-set", view: "lateral", props: ["mat"] } },
           { name: "Gluteal sets and supine isometric abduction", dosage: "10 × 5 s, 3×/day" },
           { name: "Supine heel slides", dosage: "2 × 10, 2×/day", figure: { pose: "ex-heel-slide", view: "lateral", props: ["mat"] } },
-          { name: "Seated upper-body and core activity (e.g. dead bug)", dosage: "2–3 × 8–10", figure: { pose: "ex-dead-bug", view: "lateral", props: ["mat"] } },
+          { name: "Upper-body and gentle supine core activity (e.g. dead bug, arms only until the surgeon allows hip flexion loading)", dosage: "2–3 × 8–10", figure: { pose: "ex-dead-bug", view: "lateral", props: ["mat"] } },
           { name: "Crutch walking and stairs practice", dosage: "Daily", figure: { pose: "walk-heel-strike", view: "lateral" } }
         ],
         progressionCriteria: ["Surgeon clearance for full weight-bearing", "Pain-free crutch walking", "No signs of AVN or contralateral symptoms"]

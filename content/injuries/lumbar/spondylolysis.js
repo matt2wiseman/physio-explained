@@ -45,10 +45,10 @@ export default {
       "An adolescent athlete repeats extension-and-rotation movements many times a week, such as gymnastic arching, overhead serving or throwing, fast bowling or rowing [r4].",
       "Each repetition loads the pars interarticularis at the lower lumbar levels, most often L5 [r2].",
       "Bone microdamage accumulates faster than the adolescent skeleton can remodel it, producing a stress reaction with marrow oedema in the pars or adjacent pedicle on MRI [r8,r9].",
-      "An early, incomplete stress fracture develops and the athlete notices extension-provoked, often one-sided, low back pain [r8].",
+      "An early, incomplete stress fracture develops and the athlete notices extension-provoked, often one-sided, low back pain (clinical description; no examination feature reliably identified early lesions [r8]).",
       "If loading continues, the fracture becomes complete (progressive stage) and, ultimately, a sclerotic non-union (terminal stage) with a lower chance of bony healing [r9].",
       "A unilateral defect shifts stress to the contralateral pars and pedicle, which can develop a stress reaction or fracture in rotation sports [r12].",
-      "With modified loading, relative rest and, in suitable lesions, a brace, early and some progressive lesions can unite in about 3 to 6 months [r9]."
+      "With a hard brace in one prospective series, early lesions united in a mean of 3.2 months and progressive lesions that healed in 5.4–5.7 months [r9]; healing times with relative rest alone or a functional programme are less well defined."
     ],
     variants: [
       { name: "Unilateral lesion with contralateral stress", description: "In 13 athletes under 20 years with unilateral spondylolysis, 3 (23.1%) had a contralateral stress fracture and 4 more had sclerosis at the contralateral pedicle; a finite element model showed contralateral stresses up to 12.6 times those of an intact spine [r12]. Monitor the opposite side in torsion sports." },
@@ -64,7 +64,7 @@ export default {
       { name: "Pars interarticularis", role: "Bridge between the superior and inferior articular processes; resists bending and shear and is the site of stress injury" },
       { name: "Pedicle", role: "Connects the vertebral body to the posterior arch; marrow oedema in the adjacent pedicle on MRI marks a more active lesion [r9]" },
       { name: "Facet (zygapophyseal) joints", role: "Guide extension and rotation and limit anterior shear; loaded in the movements that cause spondylolysis" },
-      { name: "L5–S1 disc", role: "Resists forward shear of L5 on S1; degenerates or slips if bilateral defects destabilise the segment [r2]" },
+      { name: "L5–S1 disc", role: "Resists forward shear of L5 on S1; the segment may slip if bilateral defects destabilise it (spondylolisthesis was common with bilateral defects [r2]); disc degeneration is a clinical expectation, not tested in the sources reviewed" },
       { name: "Multifidus and erector spinae", role: "Control segmental extension and rotation; guard when the lesion is painful" },
       { name: "Contralateral pars and pedicle", role: "Take extra stress when one side is deficient, and are at risk of stress reaction or fracture [r12]" }
     ]
@@ -85,8 +85,8 @@ export default {
       { name: "Deconditioned trunk and hip muscles during rest", effect: "Prolonged rest leads to loss of capacity that must be rebuilt before return to sport" }
     ],
     cellular: [
-      { phase: "Loading and microdamage", timing: "Weeks of repetitive training", description: "Repeated tensile and shear strain produce microcracks in cortical and trabecular bone of the pars [r1]." },
-      { phase: "Resorption exceeds formation (stress reaction)", timing: "Weeks", description: "Osteoclastic resorption outpaces osteoblastic formation at the site of microdamage; marrow oedema appears on MRI before a fracture line is visible [r8,r9]." },
+      { phase: "Loading and microdamage", timing: "Weeks of repetitive training", description: "Repeated tensile and shear strain produce microcracks in cortical and trabecular bone of the pars (mechanistic reasoning; the review regards the lesion as a fatigue fracture [r1])." },
+      { phase: "Resorption exceeds formation (stress reaction)", timing: "Weeks", description: "Osteoclastic resorption outpaces osteoblastic formation at the site of microdamage (mechanistic reasoning); marrow oedema on MRI and a pars defect not yet visible on plain radiographs are described in [r8,r9]." },
       { phase: "Stress fracture", timing: "Weeks to months", description: "Microcracks coalesce into an incomplete, then complete, fracture through the pars; the adjacent pedicle may show high STIR signal [r9]." },
       { phase: "Union or non-union", timing: "About 3–6 months", description: "Early defects unite in a mean of 3.2 months and progressive defects in 5.4–5.7 months when they heal; terminal defects form a fibrous or cartilaginous non-union with sclerotic margins [r9]." }
     ],
@@ -216,12 +216,12 @@ export default {
       { name: "Immediate functional progression programme", description: "A single-arm trial in 12 adolescent athletes reported that 11 (92%) returned to sport in a median of 75 days, MRI showed lesion improvement in all but one, and one athlete had an adverse reaction with significant recurrence of pain [r10]. The evidence is preliminary.", evidence: "very-limited", recommendation: "consider", refs: ["r10"] },
       { name: "Trunk, gluteal and hip rehabilitation", description: "Progressive strength and control training for the trunk and hip, with sport-specific progression, forms part of the rehabilitation recommended in reviews [r1,r10]. The specific content is based on clinical convention.", evidence: "limited", recommendation: "recommended", refs: ["r1", "r10"] },
       { name: "Monitoring for contralateral stress and recurrence", description: "Review symptoms and, if pain recurs, consider repeat imaging: 3 of 13 athletes with a unilateral lesion had a contralateral stress fracture [r12], and 45.5% reported recurrent symptoms over a mean of 3.4 years [r11].", evidence: "limited", recommendation: "recommended", refs: ["r12", "r11"] },
-      { name: "Continuing full sport participation through pain", description: "Continued loading of an active lesion risks progression to a terminal defect and contralateral overload in rotation sports [r12,r9].", evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r12", "r9"] }
+      { name: "Continuing full sport participation through pain", description: "Continued loading of an active lesion is thought to risk progression (clinical reasoning; stage predicts union [r9]) and contralateral overload in rotation sports [r12].", evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r12", "r9"] }
     ],
     education: [
       "A stress fracture of this kind is common in young athletes, and early ones often heal if the loading that caused it is reduced.",
       "A scan or X-ray cannot always see it early. A normal X-ray does not rule it out, and an MRI or CT may be needed.",
-      "Healing takes about 3 to 6 months for many lesions, but you can often return to sport earlier as symptoms and function allow. Your physio will guide each step.",
+      "In braced studies, healing took about 3 to 6 months for lesions that united, but you can often return to sport earlier as symptoms and function allow. Your physio will guide each step.",
       "Pushing through pain can make the break worse or put extra stress on the other side of the bone.",
       "Cross-training, strength and sport-specific technique work will keep you fit during recovery.",
       "Go to an emergency department the same day if you develop numbness around the genitals, trouble passing urine or controlling your bowels, or leg weakness."
@@ -249,7 +249,7 @@ export default {
         name: "Restore control",
         timeframe: "Weeks 4–8",
         goals: ["Segmental and global trunk control in neutral and light loading", "Hip hinge and squat patterns without lumbar extension", "Single-leg control"],
-        precautions: ["Progress a new demand only if symptoms are 2/10 or lower and settle by the next day (clinical convention)", "Keep sport-specific extension and rotation out of training"],
+        precautions: ["Progress a new general demand only if symptoms are 2/10 or lower and settle by the next day, but stop any exercise that provokes extension-related pain (clinical convention)", "Keep sport-specific extension and rotation out of training"],
         exercises: [
           { name: "Forearm plank", dosage: "3 holds of 20–40 seconds (clinical convention)", cues: "Straight line from head to heels; squeeze the glutes", figure: { pose: "ex-plank", view: "lateral", props: ["mat"] } },
           { name: "Bird-dog (neutral spine)", dosage: "3 sets of 8 repetitions per side with 5-second holds (clinical convention)", cues: "Reach long, not high; keep the pelvis level and avoid arching", figure: { pose: "ex-bird-dog", view: "lateral", props: ["mat"] } },
@@ -413,7 +413,7 @@ export default {
           { t: 3.6, text: "Resorption outpaces new bone formation at the site of damage, weakening the bone." },
           { t: 5.0, text: "A stress reaction develops: marrow oedema on MRI, with no fracture line yet." },
           { t: 6.4, text: "Microcracks join into a stress fracture through the pars." },
-          { t: 8.0, text: "With load reduction and sometimes a brace, early lesions unite over about 3 to 6 months." }
+          { t: 8.0, text: "In a braced series, early lesions united in about 3 months and progressive ones in 5 to 6 months." }
         ]
       }
     ]

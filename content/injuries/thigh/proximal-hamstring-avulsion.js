@@ -145,12 +145,12 @@ export default {
 
   assessment: {
     subjective: [
-      "Mechanism: forced hip flexion with the knee extended (slip, water-skiing, splits) suggests avulsion rather than strain [r1]",
+      "Mechanism: forced hip flexion with the knee extended (slip, water-skiing, splits) suggests avulsion rather than strain (clinical convention; water-skiing was the most frequent cause in one surgical series [r1])",
       "'Pop' or tearing sensation at the ischial tuberosity and immediate loss of function",
       "Sitting pain and difficulty walking",
       "Neural symptoms: paraesthesia or weakness below the knee (sciatic involvement) [r2]",
       "Previous hamstring injury or tendinopathy; general health, anticoagulants and DVT risk",
-      "Patient goals, activity level and preferences regarding surgery [r4]"
+      "Patient goals, activity level and preferences regarding surgery; the consensus lists athlete demands among the factors for surgery [r3]"
     ],
     observation: ["Extensive posterior thigh bruising", "Stiff-legged, short-stride gait", "Asymmetry of the gluteal fold or a distal bulge on contraction"],
     palpation: [
@@ -201,7 +201,7 @@ export default {
     { name: "Ischial (ischiogluteal) bursitis or contusion", distinguishing: "Direct fall onto the buttock; local tenderness without a gap or major weakness." }
   ],
   redFlags: [
-    "Suspected complete avulsion (forced hip flexion with knee extension, ischial pain, gap, extensive bruising, marked weakness): arrange MRI and orthopaedic review within days. Delayed repair is more difficult and outcomes may be poorer [r1,r8].",
+    "Suspected complete avulsion (forced hip flexion with knee extension, ischial pain, gap, extensive bruising, marked weakness): arrange MRI and orthopaedic review within days. Delayed repair is more technically difficult [r1], but studies disagree on whether timing changes outcomes [r8,r9].",
     "New or progressive sciatic nerve deficit (foot drop, numbness below the knee): refer urgently for surgical review.",
     "Calf pain and swelling or breathlessness during the braced or non-weight-bearing period: suspect DVT/PE and arrange same-day medical review.",
     "After surgery: fever, wound discharge or increasing redness (infection), or sudden loss of strength with a new 'pop' (re-rupture): refer back to the surgeon promptly.",
@@ -213,14 +213,14 @@ export default {
     medical: [
       { name: "Surgical reattachment (suture anchors)", description: "Open reinsertion of the tendons to the ischial tuberosity. After repair, 76–100% returned to sport with a low re-rupture rate (3%), but residual pain was reported by 8–61% [r9]. Overall complications were 23% in pooled data [r8]. All studies in the systematic review were of low methodological quality [r9]. The consensus indications are gapping or loss of tension, symptomatic displaced bony avulsion, and free-tendon injury that fails non-operative care [r3].", evidence: "limited", recommendation: "consider", refs: ["r9", "r8", "r3", "r10"] },
       { name: "Early versus delayed repair", description: "Acute repairs had better satisfaction, pain and strength than chronic repairs in one meta-analysis [r8], whereas another found little difference [r9]. In 204 cases, later surgery correlated with lower PHAT scores (mean time to surgery 5.7 weeks), but MRI stump retraction did not [r5]. Decide early to keep both options open.", evidence: "conflicting", recommendation: "consider", refs: ["r8", "r9", "r5"] },
-      { name: "Post-operative bracing", description: "Braced protocols had slightly fewer complications and re-operations than unbraced protocols in a systematic review of observational studies (complications 10.9% vs 12.7%; reoperation for retear 0.05% vs 3.1%) [r15]. Follow the surgeon's protocol.", evidence: "limited", recommendation: "consider", refs: ["r15"] },
+      { name: "Post-operative bracing", description: "Braced protocols had slightly fewer complications and re-operations than unbraced protocols in a systematic review of observational studies (complications 10.9% vs 12.7%; reoperation for retear 0.05% vs 3.1%) [r15]. Follow the surgeon's protocol.", evidence: "very-limited", recommendation: "consider", refs: ["r15"] },
       { name: "Analgesia and VTE prophylaxis", description: "Simple analgesia; thromboprophylaxis per medical assessment during immobilisation or after surgery.", evidence: "expert-opinion", recommendation: "consider", refs: [] },
       { name: "Corticosteroid injection", description: "Not supported for acute hamstring injury by consensus [r3].", evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r3"] }
     ],
     physio: [
-      { name: "Structured non-operative rehabilitation", description: "Staged, progressive loading from isometrics through heavy strength, running and sport-specific work. Non-inferior to surgery for PHAT at 2 years in 30–70-year-olds [r4]. In a case series of 14 recreational athletes with MRI-confirmed single-tendon retracted avulsions managed non-operatively, mean LEFS was 84%, and strength and hop distance did not differ between limbs in the five who completed testing [r16].", evidence: "moderate", recommendation: "recommended", refs: ["r4", "r16"] },
+      { name: "Structured non-operative rehabilitation", description: "Staged, progressive loading from isometrics through heavy strength, running and sport-specific work. Non-inferior to surgery for PHAT at 2 years in 30–70-year-olds [r4]. In a case series of 14 recreational athletes with MRI-confirmed single-tendon retracted avulsions managed non-operatively, mean LEFS was 84%, and strength and hop distance did not differ between limbs in the five who completed testing [r16].", evidence: "limited", recommendation: "consider", refs: ["r4", "r16"] },
       { name: "Post-operative staged rehabilitation", description: "Protect the repair for about 6 weeks (avoid combined hip flexion and knee extension; weight-bearing as instructed), then progress strength and running by criteria. The consensus advises avoiding high strain loads and rates in early-stage hamstring rehabilitation [r12]; the 6-week figure and weight-bearing limits follow typical surgeon protocols (clinical convention).", evidence: "expert-opinion", recommendation: "recommended", refs: ["r12"] },
-      { name: "Progressive strength training", description: "Isometric, then isotonic, then eccentric hamstring and gluteal strengthening, moving from short to long muscle lengths as healing allows [r12].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r12"] },
+      { name: "Progressive strength training", description: "Isometric, then isotonic, then eccentric hamstring and gluteal strengthening, moving from short to long muscle lengths as healing allows (clinical convention). The consensus recommends progressing by capacity and symptoms [r12].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r12"] },
       { name: "Graded running and sprint exposure", description: "Return to running after strength criteria are met; sprinting should be pain-free before return [r12].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r12"] },
       { name: "Neural mobility and sciatic monitoring", description: "Gentle sciatic nerve sliders if mechanosensitivity develops, while monitoring for progressive deficits.", evidence: "expert-opinion", recommendation: "consider", refs: [] },
       { name: "Early aggressive stretching", description: "Stretching into combined hip flexion and knee extension stresses the healing enthesis or repair and should be avoided in the first weeks.", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
@@ -228,7 +228,7 @@ export default {
     education: [
       "This injury is a tear of the tendon off the bone, not a simple muscle strain, so it needs specific imaging and a treatment plan.",
       "Both surgery and structured rehabilitation can give good results. Your age, activity goals and the injury pattern guide the choice.",
-      "If surgery is chosen, earlier is easier. Decide within the first few weeks.",
+      "If surgery is chosen, earlier is technically easier, although studies disagree on whether the timing changes your final result. Decide within the first few weeks.",
       "Avoid deep forward bending with straight knees and stretching the back of the thigh until your clinician advises.",
       "Recovery takes months; most people who have a repair return to sport at around 6 months."
     ]
@@ -311,7 +311,7 @@ export default {
     "Treat proximal hamstring tendinopathy and strains fully before returning to high-load activities."
   ],
   clinicalPearls: [
-    "A middle-aged person who slips into the splits, feels a 'pop' in the buttock and then bruises down the thigh has an avulsion until MRI proves otherwise [r2].",
+    "A middle-aged person who slips into the splits, feels a 'pop' in the buttock and then bruises down the thigh should be treated as having an avulsion until MRI shows otherwise (clinical convention). Avulsions are frequently misdiagnosed [r2].",
     "Palpate the origin with the knee bent and ask for a gentle contraction; loss of tendon tension is easier to feel than a gap.",
     "Get the MRI early. Delay makes repair more technically challenging [r1]. Remember that MRI can overestimate retraction, particularly when a Cobra sign is present [r13].",
     "Surgery is not automatic: in 30–70-year-olds, good rehabilitation achieved non-inferior function to repair [r4].",
