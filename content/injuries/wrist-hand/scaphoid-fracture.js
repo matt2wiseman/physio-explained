@@ -48,12 +48,12 @@ export default {
       "Bending forces concentrate at the waist, and the palmar cortex fails in tension first, then the dorsal cortex (clinical biomechanics).",
       "The fracture line crosses the waist. If the proximal fragment is small, its blood supply, which enters distally, is cut off [r3].",
       "Swelling and pain appear in the radial wrist and anatomical snuffbox; many people keep using the hand, and the first radiograph can look normal [r4].",
-      "Without diagnosis and immobilisation, the fracture may fail to unite, and the proximal pole can become avascular [r7]."
+      "Without diagnosis and immobilisation, the fracture may fail to unite [r7], and the proximal pole can become avascular if its blood supply is lost [r3]."
     ],
     variants: [
       { name: "High-energy injury", description: "Road accidents, falls from height and sports collisions cause displaced or unstable fractures, more often in younger people [r2]." },
       { name: "Axial load through the thumb", description: "A direct load along the thumb ray (for example a punch or a ball striking the hand) can fracture the scaphoid without a fall (clinical)." },
-      { name: "Proximal pole fracture", description: "The proximal fragment depends on retrograde blood flow, so these fractures carry the greatest AVN and nonunion risk [r3]." },
+      { name: "Proximal pole fracture", description: "The proximal fragment depends on retrograde blood flow, so the vascular anatomy suggests these fractures carry the greatest AVN and nonunion risk (an inference from a cadaver study of vascularity, which did not measure fracture outcomes) [r3]." },
       { name: "Tuberosity and distal pole fractures", description: "Fractures of the distal pole or tubercle have a more reliable blood supply and generally heal more readily (clinical)." },
       { name: "Trans-scaphoid perilunate fracture-dislocation", description: "A high-energy injury in which the scaphoid fractures and the carpus dislocates around the lunate (Herbert B4). It is an emergency (clinical)." }
     ]
@@ -74,7 +74,7 @@ export default {
   pathophysiology: {
     tissueDamage: "A fall on an outstretched hand loads the scaphoid in bending and compression, and the bone breaks at the waist. The scaphoid is largely covered by cartilage and its vessels enter at limited sites, mostly through the dorsal ridge. A fracture through the waist or proximal third can therefore interrupt the supply to the proximal fragment, which depends on flow that travels back through the bone from the distal end [r3]. Gelberman and Menon proposed this vascular anatomy as the explanation for scaphoid necrosis [r3].\n\nIf the fracture is missed, inadequately immobilised or displaced, the fragments may not unite [r1,r7]. A nonunion can progress to carpal collapse, with a humpback deformity and dorsal intercalated segment instability (DISI), and later to wrist arthritis (the scaphoid nonunion advanced collapse pattern; clinical knowledge). In a systematic review of bone grafting for nonunion, reduced contrast uptake in the proximal fragment on MRI and a humpback deformity or DISI were associated with a higher risk of graft failure [r11].",
     structures: [
-      { name: "Scaphoid waist (most commonly) and proximal pole", effect: "Fracture of cortex and trabeculae; displacement is the main driver of instability and the decision to operate [r1,r5]" },
+      { name: "Scaphoid waist (most commonly) and proximal pole", effect: "Fracture of cortex and trabeculae; displacement is a recognised reason to operate [r1]; SWIFFT enrolled only fractures displaced by 2 mm or less [r5]" },
       { name: "Intraosseous blood supply", effect: "Vessels entering through the dorsal ridge are interrupted at a waist or proximal pole fracture, which threatens the proximal fragment [r3]" },
       { name: "Scapholunate ligament and other carpal ligaments", effect: "May be injured with higher-energy mechanisms (clinical)" },
       { name: "Adjacent articular cartilage (radioscaphoid and midcarpal)", effect: "Chondral damage and later arthritis if nonunion causes carpal collapse (clinical)" },
@@ -87,8 +87,8 @@ export default {
     ],
     cellular: [
       { phase: "Haematoma and inflammation", timing: "Hours to about 1 week", description: "Bleeding at the fracture and inflammatory cell recruitment (standard fracture biology)." },
-      { phase: "Soft callus and early repair", timing: "About 1–4 weeks", description: "Fibrocartilage forms across the fracture; limited blood supply may slow this, particularly at the proximal pole [r3]." },
-      { phase: "Hard callus and union", timing: "About 4–12 weeks or longer", description: "Mineralisation bridges the fracture. Union of the scaphoid is generally slower than in many bones, and proximal fractures take longest (clinical range)." },
+      { phase: "Soft callus and early repair", timing: "About 1–5 weeks", description: "Fibrocartilage forms across the fracture; limited blood supply may slow this, particularly at the proximal pole [r3]." },
+      { phase: "Hard callus and union", timing: "About 5–17 weeks or longer", description: "Mineralisation bridges the fracture. Union of the scaphoid is generally slower than in many bones, and proximal fractures take longest (clinical range, matching the timeframes above)." },
       { phase: "Remodelling, or failure of union", timing: "Months", description: "In successful healing, the bone remodels. In nonunion, a fibrous or sclerotic gap persists and the proximal fragment may become necrotic [r3,r7]." }
     ],
     systems: [
@@ -103,7 +103,7 @@ export default {
     system: "Herbert classification (clinical convention) with a displacement threshold of 2 mm",
     grades: [
       { grade: "Type A: stable acute fractures", description: "A1 tubercle fracture; A2 incomplete fracture through the waist.", prognosis: "Usually treated in a cast (clinical)" },
-      { grade: "Type B: unstable acute fractures", description: "B1 distal oblique; B2 complete waist (the most common pattern, 36.4% in one series [r2]); B3 proximal pole; B4 trans-scaphoid perilunate fracture-dislocation.", prognosis: "Displaced or proximal pole fractures usually need surgery to reduce the risk of nonunion [r1]" },
+      { grade: "Type B: unstable acute fractures", description: "B1 distal oblique; B2 complete waist (the most common pattern, 36.4% in one series [r2]); B3 proximal pole; B4 trans-scaphoid perilunate fracture-dislocation.", prognosis: "Displaced fractures usually need surgery to reduce the risk of nonunion [r1]; proximal pole fractures are also usually treated surgically (clinical convention)" },
       { grade: "Type C: delayed union", description: "Fracture still not united after the expected period of immobilisation.", prognosis: "Needs imaging and review for fixation (clinical)" },
       { grade: "Type D: established nonunion", description: "Fibrous (D1) or sclerotic (D2) nonunion.", prognosis: "Usually needs fixation with bone grafting; pooled graft failure incidence was 0.08–0.09 in one review [r11]" },
       { grade: "Displaced (more than 2 mm) versus undisplaced or minimally displaced (2 mm or less)", description: "SWIFFT enrolled bicortical waist fractures displaced by 2 mm or less [r5].", prognosis: "Undisplaced or minimally displaced waist fractures are managed initially in a cast [r5]" }
@@ -115,7 +115,7 @@ export default {
     healing: [
       { phase: "Haematoma and inflammation", startDay: 0, endDay: 7, description: "Pain and swelling around the snuffbox; immobilise and confirm the diagnosis" },
       { phase: "Soft callus", startDay: 7, endDay: 35, description: "Early repair under cast protection; vascular supply is limited, particularly proximally [r3]" },
-      { phase: "Hard callus and union", startDay: 35, endDay: 120, description: "Mineralisation across the fracture; union is confirmed clinically and on imaging (CT is helpful) [r7]" },
+      { phase: "Hard callus and union", startDay: 35, endDay: 120, description: "Mineralisation across the fracture; union is confirmed clinically and on imaging (CT is commonly used; clinical convention)" },
       { phase: "Remodelling and functional recovery", startDay: 90, endDay: 365, description: "Range, grip and confidence recover; patient-rated function is followed to 52 weeks in trials [r5]" }
     ],
     milestones: [
@@ -161,7 +161,7 @@ export default {
     neuro: ["Median, ulnar and radial nerve sensation and motor function", "Capillary refill and radial pulse", "Signs of acute carpal tunnel syndrome after a high-energy injury"],
     functional: ["PRWE or QuickDASH items", "Ability to perform daily tasks, push up from a chair and carry loads", "Sport- or work-specific tasks once cleared"],
     specialTests: [
-      { name: "Anatomical snuffbox tenderness", purpose: "Screen for scaphoid fracture", procedure: "Palpate the snuffbox between the tendons of abductor pollicis longus and extensor pollicis longus with the wrist in ulnar deviation.", positive: "Focal tenderness. This is sensitive but not specific, so treat as a fracture until proved otherwise [r1].", sensitivity: "0.87–1.00 (range across 8 studies, 1,164 patients; not pooled because of heterogeneity)", specificity: "0.03–0.98 (range across the same studies)", refs: ["r8"] },
+      { name: "Anatomical snuffbox tenderness", purpose: "Screen for scaphoid fracture", procedure: "Palpate the snuffbox between the tendons of extensor pollicis longus (ulnar border) and abductor pollicis longus and extensor pollicis brevis (radial border) with the wrist in ulnar deviation.", positive: "Focal tenderness. This is sensitive but not specific, so treat as a fracture until proved otherwise [r1].", sensitivity: "0.87–1.00 (range across 8 studies, 1,164 patients; not pooled because of heterogeneity)", specificity: "0.03–0.98 (range across the same studies)", refs: ["r8"] },
       { name: "Scaphoid tubercle tenderness", purpose: "Detect distal pole and waist injury", procedure: "Palpate the palmar prominence at the base of the thenar eminence, on the radial side of the flexor carpi radialis tendon.", positive: "Focal tenderness reproducing the patient's pain.", sensitivity: "0.82–1.00 (range)", specificity: "0.17–0.57 (range)", refs: ["r8"] },
       { name: "Longitudinal thumb compression (axial loading)", purpose: "Provoke pain from the scaphoid by loading it through the thumb ray", procedure: "Gently compress the thumb along its axis towards the scaphoid.", positive: "Pain in the snuffbox or radial wrist.", sensitivity: "0.48–1.00 (range across 8 studies, 961 patients; not pooled)", specificity: "0.22–0.97 (range)", refs: ["r8"] },
       { name: "Painful ulnar deviation", purpose: "Detect radial wrist pain from loading the scaphoid", procedure: "Actively or passively deviate the wrist toward the ulnar side.", positive: "Radial-sided wrist pain.", sensitivity: "0.67–1.00 (range)", specificity: "0.17–0.60 (range)", refs: ["r8"] }
@@ -199,7 +199,7 @@ export default {
   redFlags: [
     "Snuffbox or scaphoid tubercle tenderness, or pain on thumb axial loading, with normal radiographs: manage as a scaphoid fracture. Immobilise, and arrange repeat radiographs or advanced imaging (MRI preferred) [r1,r4]. Do not discharge as a sprain.",
     "Wrist 'sprain' that has not settled by 1–2 weeks: re-image to exclude an occult scaphoid fracture before returning to loading (clinical).",
-    "Displaced fracture, humpback deformity on lateral view, or a proximal pole fracture: refer to hand or orthopaedic surgery promptly, because these usually need fixation to reduce nonunion risk [r1,r3].",
+    "Displaced fracture, humpback deformity on lateral view, or a proximal pole fracture: refer to hand or orthopaedic surgery promptly, because displaced fractures usually need fixation to reduce nonunion risk [r1] and the proximal pole has a vulnerable blood supply [r3].",
     "Gross wrist deformity with severe pain, swelling or median nerve symptoms after high-energy trauma: suspect a perilunate fracture-dislocation. Refer to emergency immediately.",
     "Increasing numbness, severe pain out of proportion, pain on passive finger stretch or pallor after injury or cast: suspect acute carpal tunnel syndrome or compartment syndrome. Release any tight cast, elevate, and refer to emergency.",
     "Persisting wrist pain, reduced grip or loading pain months after the injury: suspect nonunion or AVN. Arrange CT, with contrast-enhanced MRI for fragment vitality [r7].",
@@ -209,7 +209,7 @@ export default {
   management: {
     principles: "Treat all clinically suspected scaphoid fractures as fractures until proved otherwise, confirm the diagnosis, and match treatment to displacement and fracture location [r1]. Displaced fractures are generally fixed to reduce the risk of nonunion, while nondisplaced fractures have high union rates in a cast but need extended immobilisation [r1]. For bicortical waist fractures displaced by 2 mm or less, SWIFFT (439 adults) found no significant difference in PRWE at 52 weeks between early surgery and casting; potentially serious surgical complications occurred in 14% of the surgery group versus 1% of the cast group, and cast-related complications in 18% of the cast group versus 2% of the surgery group [r5]. An economic evaluation found initial casting with fixation of nonunion was less costly with comparable outcomes [r10]. A meta-analysis of eight randomised trials favoured surgery for function, delayed union and return to work, but its authors judged the evidence insufficient to prove that surgery is better [r6]. Decisions should be shared and consider work, sport and the person's preferences.",
     medical: [
-      { name: "Immobilisation and confirmation of a suspected fracture", description: "Immobilise suspected fractures and confirm or exclude with repeat radiographs or advanced imaging. MRI had the highest accuracy in a meta-analysis (sensitivity 94.2%, specificity 97.7%), but positive results in low-prevalence settings include false positives [r1,r4,r9].", evidence: "moderate", recommendation: "recommended", refs: ["r1", "r4", "r9"] },
+      { name: "Immobilisation and confirmation of a suspected fracture", description: "Immobilise suspected fractures and confirm or exclude with repeat radiographs or advanced imaging. MRI had the highest accuracy in a meta-analysis (sensitivity 94.2%, specificity 97.7%), but positive results in low-prevalence settings include false positives [r1,r4,r9]. No trial tested immobilising suspected fractures; this rests on a narrative review and diagnostic accuracy data.", evidence: "limited", recommendation: "recommended", refs: ["r1", "r4", "r9"] },
       { name: "Below-elbow cast for bicortical waist fractures displaced 2 mm or less, with fixation if nonunion is confirmed", description: "In SWIFFT, outcomes at 52 weeks were not significantly different from early surgery (adjusted PRWE difference −2.1, 95% CI −5.8 to 1.6), with fewer serious complications from treatment [r5]. A meta-analysis of eight trials suggested benefits for surgery, but evidence was insufficient to be definitive [r6]. Initial casting was less costly with comparable outcomes [r10].", evidence: "moderate", recommendation: "recommended", refs: ["r5", "r6", "r10"] },
       { name: "Early surgical fixation of an undisplaced or minimally displaced waist fracture", description: "May be considered for selected people who prioritise early return, such as athletes or manual workers [r1]. SWIFFT found no significant difference in PRWE at 52 weeks and a higher rate of potentially serious complications from surgery (14% versus 1%) [r5], while a meta-analysis found better function and shorter time to return to work with surgery but insufficient evidence overall [r6].", evidence: "conflicting", recommendation: "consider", refs: ["r1", "r5", "r6"] },
       { name: "Surgical fixation of displaced or unstable fractures", description: "Nearly all displaced scaphoid fractures should have surgery to reduce the risk of nonunion [r1]. This is a narrative-review recommendation; SWIFFT did not include displaced fractures beyond 2 mm [r5].", evidence: "limited", recommendation: "recommended", refs: ["r1", "r5"] },
@@ -223,12 +223,12 @@ export default {
       { name: "Early active motion after fixation (surgeon-directed)", description: "In a pilot of eight men after open reduction and fixation, an early active motion protocol was followed by CT healing at 8 weeks, near-symmetrical range at 12 weeks and no complications. The sample is tiny and uncontrolled [r12].", evidence: "very-limited", recommendation: "consider", refs: ["r12"] },
       { name: "Protected return to sport", description: "Use a padded cast, splint or taping as allowed, and progress contact exposure once union and strength criteria are met (clinical convention).", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Relying on normal initial radiographs to exclude fracture", description: "Radiographs can miss scaphoid fractures: 21.8% of fractures were missed on X-ray and diagnosed on advanced imaging in one meta-analysis [r4]. A positive snuffbox examination with normal films should be managed as a fracture and re-imaged [r1,r4].", evidence: "moderate", recommendation: "not-recommended", refs: ["r1", "r4"] },
-      { name: "Loading or sport before union is confirmed", description: "Returning to loading or contact exposure in a fracture that has not united risks displacement and nonunion; undiagnosed or inadequately immobilised fractures increase nonunion risk [r7].", evidence: "limited", recommendation: "not-recommended", refs: ["r7"] }
+      { name: "Loading or sport before union is confirmed", description: "Returning to loading or contact exposure in a fracture that has not united risks displacement and nonunion (clinical reasoning); undiagnosed or inadequately immobilised fractures increase nonunion risk [r7].", evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r7"] }
     ],
     education: [
       "Pain in the 'snuffbox' after a fall needs imaging, even if the first X-ray looks normal. Some scaphoid fractures only show up on a later scan.",
       "The scaphoid has a limited blood supply, so it heals slowly and sometimes not at all. Following the immobilisation and review plan lowers that risk.",
-      "A cast and surgery gave similar function at one year for undisplaced waist fractures in the largest trial, with different risks: surgery carries operative complications and a cast carries cast-related problems and a small chance of nonunion needing surgery [r5].",
+      "A cast and surgery gave similar function at one year for undisplaced waist fractures in the largest trial, with different risks: surgery carries operative complications and a cast carries cast-related problems, and fixation is offered if the fracture fails to unite [r5].",
       "Keep your fingers, elbow and shoulder moving while in the cast, and tell us about numbness, severe pain or colour change.",
       "Return to sport depends on proof of union and recovery of strength, not on a set date."
     ]
@@ -298,7 +298,7 @@ export default {
 
   returnToSport: {
     criteria: [
-      "Union confirmed clinically and on imaging by the treating team (CT is helpful) [r7]",
+      "Union confirmed clinically and on imaging by the treating team (CT is commonly used; clinical convention)",
       "Pain-free snuffbox, tubercle and axial thumb loading",
       "Wrist range within about 10% of the other side",
       "Grip strength at least 90% of the other side (a common clinical convention)",
@@ -306,7 +306,7 @@ export default {
       "Protective padding or splinting plan agreed for contact sport",
       "Patient confidence and agreement with the surgeon, coach and physiotherapist"
     ],
-    tests: ["Grip and pinch dynamometry compared with the other hand", "Goniometric wrist and forearm range", "PRWE or QuickDASH", "CT for union where there is doubt [r7]", "Sport-specific loading and contact tests"]
+    tests: ["Grip and pinch dynamometry compared with the other hand", "Goniometric wrist and forearm range", "PRWE or QuickDASH", "CT for union where there is doubt (clinical convention)", "Sport-specific loading and contact tests"]
   },
   prognosis: "Nondisplaced fractures have high union rates in a cast, but the process requires a long period of immobilisation [r1]. In SWIFFT, PRWE at 52 weeks was 11.9 (surgery) versus 14.0 (cast), a non-significant difference [r5]. Long-term follow-up of the trial is ongoing [r5]. Inadequate immobilisation or an undiagnosed fracture increases the risk of nonunion [r7]. Nonunion and AVN can lead to carpal collapse and arthritis (clinical). For established nonunion, grafting had pooled failure incidences of 0.08–0.09 in a systematic review, and reduced contrast uptake in the proximal fragment on MRI predicted failure [r11]. Overall population rates of nonunion and AVN were not available from the retrieved sources.",
   prevention: [
@@ -318,7 +318,7 @@ export default {
   clinicalPearls: [
     "Snuffbox tenderness is sensitive but poorly specific: use it to screen, not to confirm. A negative X-ray does not exclude a fracture [r4,r8].",
     "Combine several tests (snuffbox, tubercle, axial thumb loading, ulnar deviation) rather than relying on one, to raise specificity and limit overtreatment [r8].",
-    "The blood supply enters distally, so a proximal pole fracture is the highest risk for AVN and nonunion [r3].",
+    "The blood supply enters distally [r3], so a proximal pole fracture is thought to carry the highest risk of AVN and nonunion (an inference from the vascular anatomy).",
     "A 'wrist sprain' that is still painful at 1–2 weeks needs re-imaging before loading.",
     "For undisplaced waist fractures, cast and surgery gave similar function at one year, so the choice rests on risk, preference and time off work [r5,r6].",
     "Confirm union before weight-bearing and contact sport: pain with loading months later suggests nonunion [r7]."

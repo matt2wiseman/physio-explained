@@ -10,7 +10,7 @@ export default {
   populations: ["older adults, mostly women aged 60 years or over", "people with osteoporosis or a high falls risk", "younger adults after high-energy trauma"],
   sports: [],
   urgency: "urgent",
-  summary: "A fracture of the upper end of the humerus, most often from a low-energy fall in an older adult. Most heal without surgery, and trials show that surgery for displaced fractures gives no better function than a sling.",
+  summary: "A fracture of the upper humerus, most often from a low-energy fall in an older adult. In mostly older adults with displaced fractures, trials found surgery no better than a sling; younger people are not covered.",
   keyFacts: [
     { label: "Typical recovery", value: "Most function returns by about 6 months and is maintained to 5 years: in operated PROFHER participants the mean Oxford Shoulder Score was 35.8 at 6 months and 40.1 at 5 years" },
     { label: "Return to sport", value: "Mostly an older adult injury, so return to function is the goal; commonly 3 to 6 months for daily and light tasks, longer for heavy tasks (clinical convention)" },
@@ -19,7 +19,7 @@ export default {
     { label: "Peak age", value: "Mostly women aged 60 or over (47 trials, 3179 participants in the Cochrane review); mean age 66 and 77% female in PROFHER" },
     { label: "Incidence", value: "About 4% to 5% of all fractures; about 40% are displaced fractures involving the surgical neck" }
   ],
-  overview: "Proximal humerus fractures (PHF) account for about 4% to 5% of all fractures, and about 40% of them are displaced fractures involving the surgical neck [r1]. Most result from falls from standing height, and the age-specific incidence is increasing as with other fragility fractures [r2]. The trials mostly enrolled women aged 60 or over [r3]. Fractures are classified by Neer into one-part (minimally displaced) fractures and two-, three- and four-part fractures according to the number of displaced segments (head, greater tuberosity, lesser tuberosity and shaft) [r4]. In the Cochrane trials of surgery, 66% of the displaced fractures were three- or four-part [r3].\n\nThe best evidence is the pragmatic PROFHER trial. It randomised 250 adults (mean age 66 years, 77% women) with a displaced fracture involving the surgical neck to surgery (fixation or humeral head replacement) or a sling, with standardised rehabilitation for both. The Oxford Shoulder Score averaged over 2 years was 39.07 after surgery and 38.32 without (difference 0.75, 95% CI −1.33 to 2.84, against a minimal clinically important difference of 5 points); complications, secondary surgery and mortality did not differ significantly [r5]. At 5 years there were still no statistically or clinically significant differences [r6]. Earlier surgery did not improve outcomes: mean time to surgery was 10.5 days, and timing did not affect the Oxford Shoulder Score at any point irrespective of age or fracture type [r7]. The Cochrane review pooled ten trials (717 participants) and found high-certainty evidence of no clinically important difference in function at 1 and 2 years, and low-certainty evidence of more additional surgery with surgery (risk ratio 2.06) [r3]. The limits matter: surgeons excluded 17% of otherwise eligible patients for lack of equipoise, and 56% of eligible patients did not consent, mostly older people who preferred non-surgical care [r8]. The Cochrane review found evidence absent or insufficient for people under 60 years, high-energy trauma, two-part tuberosity fractures, fracture-dislocations and articular surface fractures [r3].\n\nEvidence for reverse shoulder arthroplasty (RSA) in older adults with three- or four-part fractures is mixed. A long-term follow-up of an earlier randomised trial in people aged 80 or over (12 managed conservatively and 17 with RSA available) found a better Constant score with RSA (62 versus 51) at a mean of about 7.5 years, with all non-operatively treated fractures healing in malposition and none requiring revision [r9]. A 2026 randomised trial of 80 people aged 60 to 90 found better 1-year function with RSA (WOOS 76.9 versus 56.2), with 5 crossovers from the non-operative group [r10]. A meta-analysis of six mostly retrospective comparisons reported better forward flexion with RSA (121.5° versus 100°) and no difference in overall complications [r11]. The PROFHER-2 trial of RSA versus hemiarthroplasty versus non-surgical care in people over 65 has a published protocol [r2], but no results were found in PubMed.\n\nFor the physiotherapist, rehabilitation is central whichever pathway is chosen. For non-operatively treated fractures, a meta-analysis of six randomised trials (470 patients) found that mobilisation within a week of injury was safe and gave a short-term functional benefit at 3 months (standardised mean difference 0.4) compared with starting after 3 to 4 weeks [r12], although the Cochrane review rated the evidence for early versus delayed mobilisation as very low certainty [r3]. Two small trials found little difference between instructed home exercises and supervised physiotherapy [r13]. After fixation of valgus-impacted fractures, a retrospective cohort reported better 24-month Constant scores with active exercise from day 1 (88.7 versus 75.3), but this is a low-level study [r14]. Complications include avascular necrosis of the humeral head, found in 6.6% of 121 people after plate fixation of three- and four-part fractures and associated with four-part fractures, medial hinge disruption and tuberosity comminution [r15], and in 11% of 44 people in another series, where Neer four-part fractures had an odds ratio of 8 [r16].",
+  overview: "Proximal humerus fractures (PHF) account for about 4% to 5% of all fractures, and about 40% of them are displaced fractures involving the surgical neck [r1]. Most result from falls from standing height, and the age-specific incidence is increasing as with other fragility fractures [r2]. The trials mostly enrolled women aged 60 or over [r3]. Fractures are classified by Neer into one-part (minimally displaced) fractures and two-, three- and four-part fractures according to the number of displaced segments (head, greater tuberosity, lesser tuberosity and shaft) [r4]. In the Cochrane trials of surgery, 66% of the displaced fractures were three- or four-part [r3].\n\nThe best evidence is the pragmatic PROFHER trial. It randomised 250 adults (mean age 66 years, 77% women) with a displaced fracture involving the surgical neck to surgery (fixation or humeral head replacement) or a sling, with standardised rehabilitation for both. The Oxford Shoulder Score averaged over 2 years was 39.07 after surgery and 38.32 without (difference 0.75, 95% CI −1.33 to 2.84, against a minimal clinically important difference of 5 points); complications, secondary surgery and mortality did not differ significantly [r5]. At 5 years there were still no statistically or clinically significant differences [r6]. Earlier surgery did not improve outcomes: mean time to surgery was 10.5 days, and timing did not affect the Oxford Shoulder Score at any point irrespective of age or fracture type [r7]. The Cochrane review pooled ten trials (717 participants) and found high-certainty evidence of no clinically important difference in function at 1 and 2 years, and low-certainty evidence of more additional surgery with surgery (risk ratio 2.06) [r3]. The limits matter: surgeons excluded 17% of otherwise eligible patients for lack of equipoise, and 56% of eligible patients did not consent; these patients tended to be older and 74% preferred non-surgical care [r8]. The Cochrane review found evidence absent or insufficient for people under 60 years, high-energy trauma, two-part tuberosity fractures, fracture-dislocations and articular surface fractures [r3].\n\nEvidence for reverse shoulder arthroplasty (RSA) in older adults with three- or four-part fractures is mixed. A long-term follow-up of an earlier randomised trial in people aged 80 or over (12 managed conservatively and 17 with RSA available) found a better Constant score with RSA (62 versus 51) at a mean of about 7.5 years, with all non-operatively treated fractures healing in malposition and none requiring revision [r9]. A 2026 randomised trial of 80 people aged 60 to 90 found better 1-year function with RSA (WOOS 76.9 versus 56.2), with 5 crossovers from the non-operative group [r10]. A meta-analysis of six mostly retrospective comparisons reported better forward flexion with RSA (121.5° versus 100°) and no difference in overall complications [r11]. The PROFHER-2 trial of RSA versus hemiarthroplasty versus non-surgical care in people over 65 has a published protocol [r2], but no results were found in PubMed.\n\nFor the physiotherapist, rehabilitation is central whichever pathway is chosen. For non-operatively treated fractures, a meta-analysis of six randomised trials (470 patients) found that mobilisation within a week of injury was safe and gave a short-term functional benefit at 3 months (standardised mean difference 0.4) compared with starting after 3 to 4 weeks [r12], although the Cochrane review rated the evidence for early versus delayed mobilisation as very low certainty [r3]. Two small trials found little difference between instructed home exercises and supervised physiotherapy [r13]. After fixation of valgus-impacted fractures, a retrospective cohort reported better 24-month Constant scores with active exercise from day 1 (88.7 versus 75.3), but this is a low-level study [r14]. Complications include avascular necrosis of the humeral head, found in 6.6% of 121 people after plate fixation of three- and four-part fractures and associated with four-part fractures, medial hinge disruption and tuberosity comminution [r15], and in 11% of 44 people in another series, where Neer four-part fractures had an odds ratio of 8 [r16].",
 
   epidemiology: {
     text: "Proximal humeral fractures account for about 4% to 5% of all fractures, and about 40% of them are displaced fractures involving the surgical neck [r1]. Most result from falls from standing height, and age-specific incidence is increasing, as with other fragility fractures [r2]. In the Cochrane review of 47 trials (3179 participants), participants were mostly women and mainly aged 60 years or over [r3]. In PROFHER, the mean age was 66 years (range 24–92), 77% were women, and the trial recruited within 3 weeks of injury [r5]. In the surgical trials pooled by the Cochrane review, 66% of the displaced fractures were three- or four-part [r3]. No population incidence rate was extracted from the sources reviewed.",
@@ -27,40 +27,40 @@ export default {
       intrinsic: [
         "Older age, especially 60 years or over [r3]",
         "Female sex: most participants in the trials were women [r3,r5]",
-        "Osteoporosis and other causes of bone fragility, as in other fragility fractures [r2]",
+        "Osteoporosis and other causes of bone fragility (clinical convention); incidence is increasing, as with other fragility fractures [r2]",
         "Falls risk factors such as poor balance, reduced strength, medicines and poor vision (clinical convention)"
       ],
       extrinsic: [
         "A fall from standing height, the commonest mechanism [r2]",
         "Slippery or uneven surfaces, stairs and low light (clinical convention)",
-        "High-energy trauma in younger people, such as a road crash or a fall from height, with more complex fractures [r3]",
+        "High-energy trauma in younger people, such as a road crash or a fall from height (clinical convention); randomised evidence for high-energy trauma is absent or insufficient [r3]",
         "Direct impact in sport or from a seizure or syncope (clinical convention)"
       ]
     }
   },
 
   mechanism: {
-    summary: "The usual mechanism is a low-energy fall from standing height onto the side of the shoulder or onto the outstretched arm in a person with fragile bone [r2]. Force is transmitted through the humerus and the proximal end fails at the surgical neck or the tuberosities, where the cortex is thin. The cuff muscles then pull the fragments apart, and the displacement pattern defines the Neer type [r4]. In younger people the same fracture usually follows high-energy trauma and is more complex [r3].",
+    summary: "The usual mechanism is a low-energy fall from standing height onto the side of the shoulder or onto the outstretched arm [r2], often in a person with fragile bone (clinical convention). Force is transmitted through the humerus and the proximal end fails at the surgical neck or the tuberosities, where the cortex is thin. The cuff muscles then pull the fragments apart, and the displacement pattern defines the Neer type [r4]. In younger people the fracture more often follows high-energy trauma (clinical convention); randomised evidence for this group is absent or insufficient [r3].",
     sequence: [
       "An older person trips or slips and falls from standing height, reaching out with the arm [r2].",
       "The hand or the side of the shoulder strikes the ground, and the force passes up the arm into the humeral head and neck.",
       "Osteoporotic metaphyseal bone gives way at the surgical neck, often with impaction or a split of the greater tuberosity.",
       "The rotator cuff pulls the tuberosity fragments (greater tuberosity upward and backward, lesser tuberosity inward) and the pectoralis major pulls the shaft inward (classic description).",
       "A haematoma forms; bruising tracks down the arm and chest wall over the following days.",
-      "The fracture is classified by the number of displaced segments (two-, three- or four-part) and by the vascularity of the humeral head [r4,r16]."
+      "The fracture is classified by the number of displaced segments (two-, three- or four-part) [r4]; Hertel's criteria, which relate to head perfusion, are used to predict avascular necrosis [r16]."
     ],
     variants: [
-      { name: "Minimally displaced or impacted fracture", description: "Often managed with a sling and early motion; the Cochrane trials of early mobilisation were mainly in minimally displaced fractures [r3,r13]." },
+      { name: "Minimally displaced or impacted fracture", description: "Often managed with a sling and early motion; the Cochrane trials of early mobilisation were mainly in minimally displaced fractures [r13]." },
       { name: "Displaced two-part surgical neck fracture", description: "The commonest displaced pattern; included with other displaced fractures in PROFHER [r5]." },
       { name: "Three- and four-part fractures", description: "66% of the displaced fractures in the Cochrane surgical trials; four-part fractures carry higher avascular necrosis risk [r3,r16]." },
       { name: "Fracture-dislocation and head-splitting fractures", description: "Evidence from randomised trials is absent or insufficient [r3]; these are usually referred to orthopaedics." },
-      { name: "Isolated greater tuberosity fracture", description: "Often follows a fall or an anterior dislocation; can be mistaken for a rotator cuff tear (clinical convention) [r3]." },
+      { name: "Isolated greater tuberosity fracture", description: "Often follows a fall or an anterior dislocation; can be mistaken for a rotator cuff tear (clinical convention)." },
       { name: "Fracture in a younger adult after high-energy trauma", description: "Evidence from randomised trials is absent or insufficient for people under 60 and for high-energy trauma [r3]." }
     ]
   },
 
   anatomy: {
-    text: "The proximal humerus comprises the articular head, the greater and lesser tuberosities, the surgical neck and the upper shaft. The tuberosities carry the rotator cuff insertions (supraspinatus, infraspinatus and teres minor on the greater tuberosity; subscapularis on the lesser tuberosity), and the long head of biceps lies in the groove between them. The head is supplied by the anterior and posterior circumflex humeral arteries, so fractures that disrupt the medial hinge and the head's blood supply carry a higher risk of avascular necrosis [r15,r16]. The axillary nerve winds around the surgical neck and supplies deltoid and the skin over the lateral shoulder, and the axillary artery lies close to the medial side. The proximal humeral physis (growth plate) is a separate issue in children.",
+    text: "The proximal humerus comprises the articular head, the greater and lesser tuberosities, the surgical neck and the upper shaft. The tuberosities carry the rotator cuff insertions (supraspinatus, infraspinatus and teres minor on the greater tuberosity; subscapularis on the lesser tuberosity), and the long head of biceps lies in the groove between them. The head is supplied by the anterior and posterior circumflex humeral arteries (clinical anatomy). In plate-fixation series, avascular necrosis was associated with four-part fractures, medial hinge disruption and tuberosity comminution [r15,r16]. The axillary nerve winds around the surgical neck and supplies deltoid and the skin over the lateral shoulder, and the axillary artery lies close to the medial side. The proximal humeral physis (growth plate) is a separate issue in children.",
     structures: [
       { name: "Humeral head (articular segment)", role: "Articulates with the glenoid; its blood supply determines the risk of avascular necrosis [r15,r16]" },
       { name: "Greater and lesser tuberosities", role: "Rotator cuff insertions; their displacement defines the Neer part count [r4]" },
@@ -95,7 +95,7 @@ export default {
       { phase: "Avascular necrosis (a minority)", timing: "Months to years", description: "Bone of the head dies if its blood supply is lost; half of AVN cases occurred within the first 15 months in one series, so later cases occur [r15]." }
     ],
     systems: [
-      { system: "Musculoskeletal and bone health", effect: "A fragility fracture signals poor bone strength and a high risk of further fractures; ask about bone density testing and falls [r2]" },
+      { system: "Musculoskeletal and bone health", effect: "A fragility fracture signals poor bone strength and a high risk of further fractures; ask about bone density testing and falls (clinical convention)" },
       { system: "Nervous system", effect: "Acute nociceptive pain; axillary nerve and brachial plexus injury should be screened; chronic pain and stiffness can follow (clinical convention)" },
       { system: "Vascular", effect: "Axillary artery injury is rare but important; bruising is extensive and swelling can track far from the fracture (clinical convention)" },
       { system: "Geriatric and functional", effect: "Loss of independence in dressing, bathing and cooking; sleep disturbance; a fall indicates broader frailty (clinical convention)" },
@@ -106,7 +106,7 @@ export default {
   grading: {
     system: "Neer classification (by number of displaced parts), with fracture-dislocation and head-splitting variants",
     grades: [
-      { grade: "One-part (minimally displaced or impacted)", description: "No segment is displaced beyond Neer's thresholds (conventionally more than 1 cm or 45° angulation) even if there are fracture lines [r4].", prognosis: "Usually managed with a sling and early mobilisation; the early mobilisation trials were mostly in minimally displaced fractures [r13]." },
+      { grade: "One-part (minimally displaced or impacted)", description: "No segment is displaced beyond Neer's thresholds (conventionally more than 1 cm or 45° angulation; clinical convention) even if there are fracture lines.", prognosis: "Usually managed with a sling and early mobilisation; the early mobilisation trials were mostly in minimally displaced fractures [r13]." },
       { grade: "Two-part", description: "One segment is displaced: most often the surgical neck, less often the greater tuberosity, lesser tuberosity or anatomical neck [r4].", prognosis: "Evidence from randomised trials is absent or insufficient for two-part tuberosity fractures [r3]." },
       { grade: "Three-part", description: "Two segments are displaced from the head, usually the shaft and the greater tuberosity [r4].", prognosis: "Included in the displaced fractures in the trials; the Cochrane surgical trials had 66% three- or four-part fractures with no benefit from surgery for function [r3]." },
       { grade: "Four-part", description: "The head, both tuberosities and the shaft are all displaced [r4].", prognosis: "Higher avascular necrosis risk after fixation (odds ratio 8 in one series) [r16]; the RSA trials focus on three- and four-part fractures [r9,r10]." },
@@ -201,7 +201,7 @@ export default {
     clinicalRules: [
       { name: "Decide with the evidence for the group in front of you", description: "High-certainty evidence for no clinically important difference between surgery and non-surgical treatment comes from mostly older adults with displaced fractures; evidence is absent or insufficient for people under 60 years, high-energy trauma, two-part tuberosity fractures, fracture-dislocations and articular surface fractures [r3]." },
       { name: "Patient preferences matter", description: "In PROFHER, patients randomised to their preferred treatment had better follow-up (94% versus 84% at 2 years) and adherence to home exercises (90% versus 83%), and those not randomised to their preferred treatment were more likely to change preference by 24 months (60% versus 26%) [r8]." },
-      { name: "Examine for associated injuries and falls risk", description: "Check the neurovascular status, the chest and ribs, the neck and any head injury, and assess why the person fell and their bone health [r2]." }
+      { name: "Examine for associated injuries and falls risk", description: "Check the neurovascular status, the chest and ribs, the neck and any head injury, and assess why the person fell and their bone health (clinical convention)." }
     ],
     outcomeMeasures: [
       { name: "Oxford Shoulder Score (OSS)", use: "Primary outcome in PROFHER (range 0–48; minimal clinically important difference 5 points) [r5]" },
@@ -219,7 +219,7 @@ export default {
   },
 
   differentials: [
-    { name: "Anterior shoulder dislocation", id: "anterior-shoulder-dislocation", distinguishing: "Loss of the round shoulder contour with fixed external rotation; a fracture of the tuberosity or neck often accompanies it, so radiograph before and after reduction [r3]." },
+    { name: "Anterior shoulder dislocation", id: "anterior-shoulder-dislocation", distinguishing: "Loss of the round shoulder contour with fixed external rotation; a fracture of the tuberosity or neck often accompanies it, so radiograph before and after reduction (clinical convention)." },
     { name: "Traumatic rotator cuff tear", id: "traumatic-rotator-cuff-tear", distinguishing: "Weakness after a fall or dislocation, usually in people over 40, with lag signs and less bony tenderness; may coexist with a greater tuberosity fracture." },
     { name: "Clavicle fracture", id: "clavicle-fracture", distinguishing: "Tenderness and deformity over the clavicle rather than the upper arm; confirmed on radiograph." },
     { name: "Humeral shaft fracture", id: "humeral-shaft-fracture", distinguishing: "Pain and deformity in the mid-arm with possible radial nerve palsy (wrist drop)." },
@@ -237,7 +237,7 @@ export default {
     "Fracture after minimal trauma with night pain, weight loss or known cancer: consider a pathological fracture. Refer for imaging and medical review.",
     "Increasing pain, loss of function or catching months after fixation or healing: possible avascular necrosis, implant problems or cuff failure; refer to the treating surgeon [r15].",
     "Fever, a hot red swollen shoulder or wound drainage after surgery: infection. Same-day medical review.",
-    "A fragility fracture with no assessment of bone health or falls: refer for osteoporosis and falls assessment to reduce the risk of further fractures [r2]."
+    "A fragility fracture with no assessment of bone health or falls: refer for osteoporosis and falls assessment to reduce the risk of further fractures (clinical convention)."
   ],
 
   management: {
@@ -245,13 +245,13 @@ export default {
     medical: [
       {
         name: "Non-operative treatment with a sling for comfort and early rehabilitation",
-        description: "For most displaced fractures in older adults, the Cochrane review found high-certainty evidence that surgery gives no clinically important functional advantage at 1 and 2 years [r3], and in PROFHER the average Oxford Shoulder Score over 2 years was 38.32 without surgery compared with 39.07 with it (difference 0.75, 95% CI −1.33 to 2.84) [r5]. The non-surgical treatment in PROFHER was sling immobilisation with standardised rehabilitation [r5]. Fractures are expected to heal, often in some malposition [r9]. The five-year results were unchanged [r6].",
+        description: "For most displaced fractures in older adults, the Cochrane review found high-certainty evidence that surgery gives no clinically important functional advantage at 1 and 2 years [r3], and in PROFHER the average Oxford Shoulder Score over 2 years was 38.32 without surgery compared with 39.07 with it (difference 0.75, 95% CI −1.33 to 2.84) [r5]. The non-surgical treatment in PROFHER was sling immobilisation with standardised rehabilitation [r5]. In a long-term follow-up of people aged 80 or over, all non-operatively treated fractures healed in malposition [r9]. The five-year results were unchanged [r6].",
         evidence: "strong", recommendation: "recommended", refs: ["r3", "r5", "r6", "r9"]
       },
       {
         name: "Routine surgical fixation or hemiarthroplasty of displaced fractures in older adults",
-        description: "The Cochrane review found no better function with surgery (high certainty) and more additional surgery (risk ratio 2.06) [r3]. In PROFHER, complications related to surgery or fracture occurred in 30 patients in the surgical group and 23 in the non-surgical group (not significant), secondary shoulder surgery in 11 patients in each group, and 10 medical complications occurred in the surgical group during the hospital stay [r5]. Earlier surgery did not improve the Oxford Shoulder Score, with a mean time to surgery of 10.5 days [r7].",
-        evidence: "strong", recommendation: "not-recommended", refs: ["r3", "r5", "r7"]
+        description: "The Cochrane review found no better function with surgery (high certainty) and more additional surgery (risk ratio 2.06) [r3]. In PROFHER, complications related to surgery or fracture occurred in 30 patients in the surgical group and 23 in the non-surgical group (not significant), secondary shoulder surgery in 11 patients in each group, and 10 medical complications occurred in the surgical group during the hospital stay [r5]. Earlier surgery did not improve the Oxford Shoulder Score, with a mean time to surgery of 10.5 days [r7]. The no-benefit finding is high certainty, but the evidence of harm (more additional surgery) is low certainty, so the label is moderate.",
+        evidence: "moderate", recommendation: "not-recommended", refs: ["r3", "r5", "r7"]
       },
       {
         name: "Reverse shoulder arthroplasty for selected older adults with three- or four-part fractures",
@@ -265,7 +265,7 @@ export default {
       },
       {
         name: "Analgesia, bone health and falls assessment",
-        description: "Simple analgesia and short-term opioid use under medical supervision for severe pain; assess bone health and falls risk after any fragility fracture [r2]. No trial of these measures after proximal humerus fracture was found in the sources reviewed.",
+        description: "Simple analgesia and short-term opioid use under medical supervision for severe pain; assess bone health and falls risk after any fragility fracture (clinical convention). No trial of these measures after proximal humerus fracture was found in the sources reviewed.",
         evidence: "expert-opinion", recommendation: "recommended", refs: ["r2"]
       }
     ],
@@ -292,7 +292,7 @@ export default {
       },
       {
         name: "Falls prevention and bone health education",
-        description: "Screen for falls risk, advise on balance and strength exercise, home hazards and referral for osteoporosis assessment, because most fractures follow a fall from standing height in a person with fragile bone [r2].",
+        description: "Screen for falls risk, advise on balance and strength exercise, home hazards and referral for osteoporosis assessment (clinical convention), because most fractures follow a fall from standing height [r2].",
         evidence: "expert-opinion", recommendation: "recommended", refs: ["r2"]
       },
       {
@@ -303,10 +303,10 @@ export default {
     ],
     education: [
       "Most broken shoulders in older adults heal well in a sling without an operation. In a large trial, people who had surgery did no better after 2 years than people who did not [r5].",
-      "The bone often heals slightly out of position, and this usually does not stop you using the arm for daily tasks [r9].",
+      "The bone often heals out of position without surgery. In one long-term study of people aged 80 or over, function was lower than after reverse shoulder replacement, so discuss your goals with your team [r9].",
       "Start gentle movement as advised, and keep your elbow, wrist and hand moving from the first day. Movement within about a week is considered safe for many fractures, but follow your team's advice [r12].",
-      "Surgery is an option for some people, including some very active or younger people and those with particular fracture patterns. Ask your surgeon about the risks, including more operations in the future [r3].",
-      "Bone health matters. A shoulder fracture from a fall can be a sign of fragile bone, so ask about bone density, calcium, vitamin D and balance or strength exercise [r2].",
+      "Surgery is an option for some people, including some younger people and those with particular fracture patterns, where trial evidence is lacking [r3]. Ask your surgeon about the risks, including more operations in the future [r3].",
+      "Bone health matters. A shoulder fracture from a fall can be a sign of fragile bone, so ask about bone density, calcium, vitamin D and balance or strength exercise.",
       "Seek urgent help for a cold, pale or numb hand, a rapidly swelling arm, chest pain or breathlessness, fever after surgery, or a sudden increase in pain."
     ]
   },
@@ -318,7 +318,7 @@ export default {
         name: "Protect and start gentle movement",
         timeframe: "Weeks 0–3 (stable fractures may start within about 1 week) [r12]",
         goals: ["Control pain and swelling", "Maintain elbow, wrist and hand movement", "Begin gentle pendulum and assisted movement when the fracture is stable", "Educate about the fracture, sleep and falls"],
-        precautions: ["Sling for comfort, weaned over about 2–4 weeks (clinical convention)", "No lifting, pushing or pulling with the injured arm", "Avoid active shoulder elevation and rotation against resistance until the fracture is stable", "Report numbness, a cold hand or increasing swelling"],
+        precautions: ["Sling for comfort, weaned over about 3–6 weeks (clinical convention)", "No lifting, pushing or pulling with the injured arm", "Avoid active shoulder elevation and rotation against resistance until the fracture is stable", "Report numbness, a cold hand or increasing swelling"],
         exercises: [
           { name: "Elbow, wrist and hand range of motion and grip", dosage: "3 × 15, hourly while awake", cues: "Keep the shoulder relaxed", figure: { pose: "ex-grip", view: "lateral" } },
           { name: "Pendulum swings", dosage: "3 × 30–60 s, 3 times daily", cues: "Let the arm hang and swing from the trunk", figure: { pose: "ex-pendulum", view: "lateral" } },
@@ -391,7 +391,7 @@ export default {
   prognosis: "Most displaced fractures in older adults recover well without surgery. In PROFHER, the average Oxford Shoulder Score over 2 years was 38.32 without surgery, 39.07 with it (difference 0.75, 95% CI −1.33 to 2.84) [r5], and there were no significant differences at 3, 4 or 5 years [r6]. In operated participants, most had their maximum functional outcome at 6 months and maintained it at 5 years [r7]. Fractures managed non-operatively often heal in malposition: all 12 non-operatively treated fractures healed in malposition at a mean of 7.4 years in people aged 80 or over, with none needing revision to RSA, although function was lower with the Constant score 51 versus 62 after RSA [r9]. Surgery is associated with more additional operations (risk ratio 2.06) [r3]. Avascular necrosis occurred in 6.6% and 11% in two surgical series, more often in four-part fractures [r15,r16], and it can appear late. Rarely, a malunited fracture can lead to biceps tendon rupture [r17]. The findings come mainly from older adults with displaced fractures, and outcomes in people under 60 or after high-energy trauma are less certain [r3].",
   prevention: [
     "Reduce falls risk in older adults: balance and strength training, vision and medicine review, and home hazard assessment (reasonable principle; trial evidence for fracture reduction is not covered in the sources reviewed)",
-    "Assess bone health after any fragility fracture and treat osteoporosis (reasonable principle) [r2]",
+    "Assess bone health after any fragility fracture and treat osteoporosis (reasonable principle)",
     "Support smoking cessation, adequate nutrition including calcium and vitamin D, and regular weight-bearing activity (reasonable principle)",
     "Review medicines that increase falls (sedatives, antihypertensives) (clinical convention)",
     "For younger people, use protective equipment and safe practices in cycling, snow sports and horse riding (reasonable principle)"
@@ -399,7 +399,7 @@ export default {
   clinicalPearls: [
     "Most displaced proximal humerus fractures in older adults do not need surgery: the Cochrane review found high-certainty evidence of no clinically important functional difference at 1 and 2 years, and low-certainty evidence of more additional operations with surgery [r3].",
     "PROFHER is the benchmark trial: no difference in Oxford Shoulder Score at 2 years (39.07 versus 38.32, minimal clinically important difference 5) [r5] or at 5 years [r6], and earlier surgery did not help [r7].",
-    "Know the limits of the evidence: under 60 years, high-energy trauma, two-part tuberosity fractures and fracture-dislocations are not covered by the trials [r3], and over half of eligible patients declined randomisation, mainly older patients preferring non-surgical care [r8].",
+    "Know the limits of the evidence: under 60 years, high-energy trauma, two-part tuberosity fractures and fracture-dislocations are not covered by the trials [r3], and over half of eligible patients declined randomisation, tending to be older and to prefer non-surgical care [r8].",
     "The RSA story is moving: a 2026 randomised trial found better 1-year function with RSA (WOOS 76.9 versus 56.2) [r10], while long-term follow-up of an earlier trial in people aged 80 or over showed a Constant score of 62 versus 51 but included only 29 people [r9]; PROFHER-2 is the trial to watch [r2].",
     "Early mobilisation is reasonable for stable fractures: a meta-analysis found it safe with a short-term benefit at 3 months [r12], but the Cochrane review rated the evidence very low certainty [r3]. Confirm stability first.",
     "Watch for avascular necrosis and plan for stiffness: AVN was 6.6% to 11% after plate fixation and half of cases appeared within the first 15 months, so symptoms can return later [r15,r16]. Always test the axillary nerve once safe."
