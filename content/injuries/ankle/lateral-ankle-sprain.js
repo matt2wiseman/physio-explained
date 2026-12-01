@@ -25,10 +25,10 @@ export default {
     text: "A meta-analysis of 181 prospective studies found a higher ankle sprain incidence in females than males (13.6 vs 6.94 per 1,000 exposures), and a higher incidence in children than adolescents (2.85 vs 1.94 per 1,000 exposures) and in adolescents than adults (1.94 vs 0.72 per 1,000 exposures). Indoor and court sports had the highest incidence (7 per 1,000 exposures). Lateral sprains were significantly more common than syndesmotic or medial sprains, and low-quality studies tended to under-report incidence [r8]. The most common predisposing factor for a sprain is a history of a previous sprain [r2].",
     riskFactors: {
       intrinsic: [
-        "A previous ankle sprain, the strongest predisposing factor for a further sprain [r2]",
+        "A previous ankle sprain, the most common predisposing factor for a further sprain [r2]",
         "Female sex (higher incidence per exposure) [r8]",
         "Younger age: incidence is highest in children and adolescents [r8]",
-        "Residual balance and postural-control deficits after an earlier sprain (modifiable), present in both limbs [r9]",
+        "Residual balance and postural-control deficits after an earlier sprain (modifiable; plausible contributor, as the source shows only that balance is impaired in both limbs after a sprain) [r9]",
         "Incomplete rehabilitation: LAS is often under-treated, which leads to frequent recurrence [r2]"
       ],
       extrinsic: [
@@ -253,7 +253,7 @@ export default {
     "Tenderness over the proximal fibula, a widened mortise, or severe pain with external rotation: suspect syndesmosis disruption or a Maisonneuve fracture and refer for imaging and orthopaedic review.",
     "Absent pulses, cold or pale foot, severe swelling with pain on passive stretch, or progressive numbness: suspect neurovascular compromise or compartment syndrome and send to emergency.",
     "A palpable calf or Achilles gap, a positive Thompson test or weak plantarflexion: suspect Achilles rupture, which can be mistaken for an ankle sprain.",
-    "Calf pain, swelling or breathlessness, especially after a boot or cast: consider DVT and pulmonary embolism. In an RCT of mechanical supports, DVT and pulmonary embolus were each reported in a small number of participants [r17].",
+    "Calf pain, swelling or breathlessness, especially after a boot or cast: consider DVT and pulmonary embolism, with same-day medical assessment (emergency care if breathless or with chest pain). In an RCT of mechanical supports, DVT and pulmonary embolus were each reported in a small number of participants [r17].",
     "Pain, swelling or giving way that has not improved by about 6 weeks: re-assess for osteochondral lesion, syndesmosis, peroneal or occult fracture, and arrange MRI."
   ],
 
@@ -263,7 +263,7 @@ export default {
       {
         name: "Radiographs for Ottawa-positive injuries",
         description: "Ordered by a clinician when the Ottawa rules are positive. Weight-bearing views help assess the mortise. The rules are sensitive but not specific, so a positive result does not mean a fracture is present [r16].",
-        evidence: "strong", recommendation: "recommended", refs: ["r16"]
+        evidence: "moderate", recommendation: "recommended", refs: ["r16"]
       },
       {
         name: "Short-term mechanical support (boot, brace or below-knee cast) for severe sprains",
@@ -272,7 +272,7 @@ export default {
       },
       {
         name: "Oral NSAIDs for short-term pain and swelling",
-        description: "An overview of systematic reviews found strong evidence for NSAIDs on combined pain, swelling and function after acute sprain [r10]. The guideline cautions that NSAIDs may suppress natural healing and carry complications, so use them for a short course [r6]. A doctor or pharmacist should confirm suitability.",
+        description: "An overview of systematic reviews found strong evidence for NSAIDs on combined pain, swelling and function after acute sprain [r10]. The guideline cautions that NSAIDs may suppress natural healing and carry complications, so use them for a short course [r6]. The label is set at moderate because of that caution. A doctor or pharmacist should confirm suitability.",
         evidence: "moderate", recommendation: "consider", refs: ["r10", "r6"]
       },
       {
@@ -294,7 +294,7 @@ export default {
       },
       {
         name: "Sensorimotor and balance training on both limbs",
-        description: "Screen with the ROAST framework and train balance and landing control early [r5]. Balance is impaired in both limbs after acute trauma, so train both legs [r9]. Failing a single-leg drop landing and drop vertical jump at 2 weeks was a predictor of CAI, which supports early screening [r15].",
+        description: "Screen with the ROAST framework and train balance and landing control early [r5]. Balance is impaired in both limbs after acute trauma, so train both legs [r9]. Failing a single-leg drop landing and drop vertical jump at 2 weeks was a predictor of CAI, which supports early screening [r15]. An overview of reviews found moderate evidence that neuromuscular training prevents recurrent sprain [r10].",
         evidence: "moderate", recommendation: "recommended", refs: ["r5", "r9", "r15"]
       },
       {
@@ -309,7 +309,7 @@ export default {
       },
       {
         name: "Therapeutic ultrasound",
-        description: "An overview of systematic reviews found insufficient evidence to support ultrasound in acute ankle sprain [r10].",
+        description: "An overview of systematic reviews found insufficient evidence to support ultrasound in acute ankle sprain [r10]; it is not routine (clinical judgement, as the review did not recommend against it).",
         evidence: "very-limited", recommendation: "not-recommended", refs: ["r10"]
       },
       {

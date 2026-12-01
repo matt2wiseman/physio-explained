@@ -41,12 +41,12 @@ export default {
     summary: "Lumbar spinal stenosis has no injury moment. Years of disc dehydration and bulging, facet hypertrophy and ligamentum flavum thickening reduce the cross-sectional area of the canal and recesses at one or more levels, and a canal that is only just adequate at rest becomes inadequate when the spine extends or is loaded. In patients with sciatica or neurogenic claudication, axial loading in slight extension reduced the dural sac area in 66 of 84 patients [r13], which fits the clinical pattern that upright standing and walking provoke symptoms while sitting or bending forward relieves them [r2].",
     sequence: [
       "Over years the disc loses water and height and its annulus bulges posteriorly into the canal.",
-      "Loss of disc height shifts load to the facet joints, which develop osteoarthritis, enlarge and project into the canal and lateral recesses [r1].",
-      "The ligamentum flavum thickens through fibrosis (scar) and may calcify, and it buckles into the canal when the segment extends [r1,r14].",
+      "The facet joints degenerate and hypertrophy and project into the canal and lateral recesses [r1]; transfer of load to them after disc height loss is the usual clinical explanation (clinical teaching).",
+      "The ligamentum flavum thickens through fibrosis (scar) [r14] and may calcify [r1]; it is also taught to buckle into the canal when the segment extends (clinical teaching).",
       "The central canal, lateral recesses and foramina narrow, often together in older adults, and a congenitally narrow canal has less reserve [r1,r11].",
       "Standing upright and walking increase lumbar extension and axial load, so the canal area falls further and the cauda equina or roots are compressed [r13].",
       "The compressed roots produce bilateral or unilateral buttock and leg pain, heaviness, numbness or weakness. Impaired blood flow to the roots during walking is a proposed contributor (not tested in the sources reviewed).",
-      "The person stops, sits or leans forward on a trolley. Lumbar flexion enlarges the canal and symptoms ease over minutes [r2].",
+      "The person stops, sits or leans forward on a trolley, and symptoms ease on bending forward [r2]; flexion is taught to enlarge the canal (clinical teaching).",
       "Over months to years walking tolerance shrinks, the person avoids activity and deconditioning compounds the disability."
     ],
     variants: [
@@ -62,7 +62,7 @@ export default {
     text: "The lumbar canal is bounded in front by the posterior vertebral body, the disc and the posterior longitudinal ligament, behind by the laminae and the ligamentum flavum, and at the sides by the pedicles and the facet joints. Below the end of the spinal cord the thecal sac contains the cauda equina, the bundle of lumbar and sacral roots. Each root leaves the sac, crosses the lateral recess under the superior articular process and exits through the foramen; the lateral recess and foramen are therefore separate sites where a root can be compressed. The ligamentum flavum is an elastic ligament joining adjacent laminae that lies directly behind the thecal sac and buckles forward when the segment extends. In flexion the canal and foramina are larger than in extension, so posture changes the space available to the roots [r13].",
     structures: [
       { name: "Cauda equina and thecal sac", role: "Lumbar and sacral nerve roots bathed in cerebrospinal fluid; they need space and blood supply to conduct normally" },
-      { name: "Ligamentum flavum", role: "Elastic ligament bridging the laminae behind the sac; it is thin in youth and thickens with degeneration, then buckles into the canal in extension [r14]" },
+      { name: "Ligamentum flavum", role: "Elastic ligament bridging the laminae behind the sac; it thickens with degeneration through fibrosis [r14] and is taught to buckle into the canal in extension (clinical teaching)" },
       { name: "Facet (zygapophyseal) joints", role: "Paired synovial joints behind each disc that limit flexion, rotation and shear; their hypertrophy narrows the lateral recess and foramen [r1]" },
       { name: "Intervertebral disc", role: "Spaces the vertebrae and forms the anterior boundary of the canal; a bulge and height loss both reduce canal and foraminal dimensions [r1]" },
       { name: "Lateral recess and intervertebral foramen", role: "The corridors in which each root travels and exits; compression here causes root-level (radicular) symptoms" },
@@ -75,25 +75,25 @@ export default {
     structures: [
       { name: "Intervertebral disc", effect: "Dehydrates, loses height and bulges posteriorly, reducing canal and foraminal area [r1]" },
       { name: "Facet joints", effect: "Osteoarthritic degeneration with osteophytes and capsular hypertrophy narrows the lateral recess and foramen [r1]" },
-      { name: "Ligamentum flavum", effect: "Fibrotic thickening, with calcification in some, projects into the canal; it buckles further in extension [r1,r14]" },
+      { name: "Ligamentum flavum", effect: "Fibrotic thickening [r14], with calcification in some [r1], projects into the canal; it is taught to buckle further in extension (clinical teaching)" },
       { name: "Cauda equina and nerve roots", effect: "Compressed, with posture-dependent narrowing; chronic compression is thought to cause ischaemia, demyelination and, late, axonal injury (proposed; not tested in the sources reviewed)" },
       { name: "Vertebral alignment", effect: "A forward slip (degenerative spondylolisthesis) adds to narrowing and is common enough to be studied as a separate group [r12]" }
     ],
     muscles: [
       { name: "Multifidus and erector spinae", effect: "Reduced endurance and guarded movement are common clinically with chronic back and leg pain; their changes were not tested in the sources reviewed" },
       { name: "Hip flexors and hamstrings", effect: "Adaptive shortening develops with a flexed, stooped posture adopted for relief (clinical observation)" },
-      { name: "Lower limb myotomes (L5, S1)", effect: "Mild weakness of ankle dorsiflexion, great toe extension or plantarflexion can develop with sustained root compression; examination is often normal at rest [r2]" },
+      { name: "Lower limb myotomes (L5, S1)", effect: "Mild weakness of ankle dorsiflexion, great toe extension or plantarflexion can develop with sustained root compression; examination is often normal at rest (clinical observation)" },
       { name: "Gluteals and global lower limb muscle", effect: "Deconditioning from reduced walking lowers strength and endurance, which further limits walking tolerance (clinical observation)" }
     ],
     cellular: [
-      { phase: "Disc degeneration", timing: "Years to decades", description: "Water and proteoglycan loss, annular fissuring and height loss reduce the disc's load sharing and begin canal narrowing [r1]." },
+      { phase: "Disc degeneration", timing: "Years to decades", description: "Water and proteoglycan loss, annular fissuring and height loss reduce the disc's load sharing and begin canal narrowing (clinical teaching); disc degeneration contributes to stenosis [r1]." },
       { phase: "Ligamentum flavum fibrosis", timing: "Years", description: "Fibrosis and scar accumulate in the ligament, with expression of inflammation-related genes, and the ligament thickens [r14]." },
       { phase: "Facet joint osteoarthritis", timing: "Years", description: "Cartilage loss, osteophyte formation and capsular thickening enlarge the articular processes into the recess and foramen [r1]." },
       { phase: "Positional root compression", timing: "Minutes (reversible)", description: "In extension and loading the canal narrows and the roots are squeezed; flexion releases them [r13,r2]." },
       { phase: "Chronic root injury (proposed)", timing: "Months to years", description: "Prolonged compression is thought to impair intraneural blood flow and myelin, and late axonal integrity; mostly animal and surgical-specimen evidence, not tested in the sources reviewed." }
     ],
     systems: [
-      { system: "Nervous system (peripheral)", effect: "Positional compression of the cauda equina or roots produces bilateral or unilateral leg symptoms with walking; sensory and motor signs may only appear after walking [r2,r13]" },
+      { system: "Nervous system (peripheral)", effect: "Positional compression of the cauda equina or roots produces bilateral or unilateral leg symptoms with walking; sensory and motor signs may only appear after walking (clinical observation) [r13]" },
       { system: "Nervous system (central)", effect: "Persistent pain with low back pain, which is associated with absolute stenosis (OR 3.16 in a community sample) [r11]; pain processing and fear of walking can amplify disability (clinical observation)" },
       { system: "Vascular", effect: "Impaired nerve root blood flow during walking is a proposed mechanism for claudication; peripheral arterial disease is a common competing cause of walking-related leg pain and must be excluded [r1]" },
       { system: "Musculoskeletal chain", effect: "A flexed posture, reduced hip extension and a wide-based gait develop; wide-based gait raised the likelihood of the syndrome (LR 13) [r2]" },
@@ -139,7 +139,7 @@ export default {
       "Leg weakness or a feeling of the legs giving way on walking [r3]"
     ],
     signs: [
-      "Neurological examination is often normal at rest; symptoms may only be reproduced after walking [r2]",
+      "Neurological examination is often normal at rest; symptoms may only be reproduced after walking (clinical observation)",
       "Wide-based gait (LR 13) and an abnormal Romberg test (LR 4.2) increased the likelihood of the syndrome [r2]",
       "Flexed, stooped posture and an upright extension posture that reproduces symptoms (clinical observation)",
       "Mild myotomal weakness, reduced ankle reflex or distal sensory change, in a minority (clinical observation)",
@@ -161,7 +161,7 @@ export default {
     palpation: ["Paraspinal tenderness and guarding (nonspecific)", "Pedal pulses (dorsalis pedis, posterior tibial) and skin changes, to screen for peripheral arterial disease [r3]", "Spinous process step or tenderness suggesting spondylolisthesis"],
     rangeOfMotion: ["Lumbar extension is often limited and provokes buttock or leg symptoms; flexion usually relieves them", "Sustained extension for 30 to 60 seconds to reproduce symptoms (clinical convention; no accuracy figures identified)", "Hip range of motion, especially extension and rotation, to exclude hip osteoarthritis as the source of leg pain"],
     strength: ["Myotomes L2–S1 bilaterally, including heel and toe walking, before and after a walking test", "Single-leg stance and sit-to-stand repetitions as general lower limb strength measures", "Hip extensor and abductor strength"],
-    neuro: ["Dermatomes, reflexes and myotomes, often normal at rest", "Re-test after provoking walking or standing extension if the resting examination is normal [r2]", "Romberg test: abnormal result increased the likelihood of the syndrome (LR 4.2) [r2]", "Perineal sensation and bladder, bowel and sexual function screen in anyone with new or progressive symptoms", "Upper motor neuron signs (clonus, extensor plantar response) suggest a co-existing myelopathy and need referral"],
+    neuro: ["Dermatomes, reflexes and myotomes, often normal at rest", "Re-test after provoking walking or standing extension if the resting examination is normal (clinical convention)", "Romberg test: abnormal result increased the likelihood of the syndrome (LR 4.2) [r2]", "Perineal sensation and bladder, bowel and sexual function screen in anyone with new or progressive symptoms", "Upper motor neuron signs (clonus, extensor plantar response) suggest a co-existing myelopathy and need referral"],
     functional: ["Self-paced walking test (distance or time to symptom onset) as a baseline [r17]", "Sit-to-stand, timed up and go and balance screens appropriate to older adults", "Standing tolerance in extension versus leaning on a bench or trolley", "Stationary cycling tolerance compared with walking"],
     specialTests: [
       { name: "History: no pain when seated", purpose: "Increase the probability of the clinical syndrome of lumbar spinal stenosis in older adults with leg pain", procedure: "Ask whether the leg pain is absent when sitting, and whether any amount of sitting reproduces it.", positive: "Absence of pain when seated", lrPositive: "7.4 (95% CI 1.9–30)", refs: ["r2"] },
@@ -204,7 +204,7 @@ export default {
   redFlags: [
     "EMERGENCY: possible cauda equina syndrome. New urinary retention or loss of bladder sensation, faecal incontinence, saddle (perineal) numbness, new sexual dysfunction or rapidly progressive bilateral leg weakness need same-day emergency department referral for urgent MRI and surgical review. Stenosis does not exclude it, and a narrow canal may have less reserve (clinical reasoning).",
     "Progressive or severe motor deficit (for example a new foot drop or loss of a grade of power on serial testing): arrange urgent spinal surgical review.",
-    "Absent pedal pulses, rest pain, ulceration or colour change: peripheral arterial disease or critical limb ischaemia needs urgent vascular assessment [r3].",
+    "Absent pedal pulses, rest pain, ulceration or colour change: peripheral arterial disease or critical limb ischaemia needs urgent vascular assessment (clinical convention).",
     "Constant or night pain, unexplained weight loss, fever, a history of cancer or severe trauma: consider malignancy, infection or fracture and investigate.",
     "Upper motor neuron signs (hyper-reflexia, clonus, extensor plantar response) or gait ataxia out of proportion to the lumbar findings: consider cervical or thoracic myelopathy."
   ],
@@ -216,13 +216,13 @@ export default {
       { name: "Serotonin–noradrenaline reuptake inhibitors or tricyclic antidepressants", description: "The guideline said clinicians and patients may consider a trial, based on very low-quality evidence [r7]. A medical decision.", evidence: "very-limited", recommendation: "consider", refs: ["r7"] },
       { name: "Epidural corticosteroid injection", description: "In 400 patients with central stenosis, glucocorticoid plus lidocaine offered minimal or no short-term benefit over lidocaine alone at 6 weeks (Roland-Morris difference −1.0 points, 95% CI −2.1 to 0.1; leg pain −0.2, 95% CI −0.8 to 0.4) [r4]. The 2021 guideline recommended against epidural steroid injection (high-quality evidence), while an updated review found a statistically but not clinically important benefit over lidocaine alone in the short term [r7,r8].", evidence: "moderate", recommendation: "not-recommended", refs: ["r4", "r7", "r8"] },
       { name: "Decompressive surgery (laminectomy or laminotomy)", description: "Evidence conflicts. In SPORT, the intention-to-treat analysis showed a benefit for bodily pain (7.8, 95% CI 1.5–14.1) but not physical function or ODI, with 67% of the surgical arm operated and 43% of the non-surgical arm crossing over; the as-treated analysis favoured surgery at 2 years [r19]. In a Finnish randomised trial of 94 patients, ODI favoured surgery by 11.3 points at 1 year and 7.8 at 2 years, with no difference in walking ability [r16]. In a trial of physical therapy versus decompression, 2-year physical function gains were similar (difference 0.9, 95% CI −7.9 to 9.6) [r9]. A Cochrane review had very little confidence in any conclusion and noted surgical complication rates of 10–24% [r10].", evidence: "conflicting", recommendation: "consider", refs: ["r19", "r16", "r9", "r10"] },
-      { name: "Fusion added to decompression", description: "In 247 patients, decompression plus fusion did not give better ODI or 6-minute walk results than decompression alone at 2 or 5 years, with longer hospital stay (7.4 versus 4.1 days) and similar reoperation (22% versus 21%). Results were similar with and without spondylolisthesis [r18].", evidence: "moderate", recommendation: "not-recommended", refs: ["r18"] },
+      { name: "Fusion added to decompression", description: "In 247 patients, decompression plus fusion did not give better ODI or 6-minute walk results than decompression alone at 2 or 5 years, with longer hospital stay (7.4 versus 4.1 days) and similar reoperation (22% versus 21%). Results were similar with and without spondylolisthesis [r18]. One trial only.", evidence: "limited", recommendation: "not-recommended", refs: ["r18"] },
       { name: "Post-operative rehabilitation", description: "The guideline suggested a supervised exercise program and/or educational materials encouraging activity, with cognitive-behavioural therapy, starting 12 weeks after surgery (low-quality evidence) [r7].", evidence: "limited", recommendation: "consider", refs: ["r7"] }
     ],
     physio: [
       { name: "Multimodal program (education, advice, home exercise, manual therapy and rehabilitation)", description: "The core first-line package. In moderate-quality evidence from three trials, manual therapy and exercise gave superior short-term symptom and function improvement compared with medical care or community-based group exercise, and manual therapy, education and exercise delivered with a cognitive-behavioural approach improved walking distance more than self-directed home exercise [r8]. The guideline conditionally recommended this approach [r7].", evidence: "moderate", recommendation: "recommended", refs: ["r7", "r8"] },
       { name: "Flexion-biased exercise, strengthening and cycling", description: "Among 13 trials (23 interventions, 1440 participants), most interventions included supervision and flexion-based exercises. Stretches, strength and trunk exercises, fitness exercise (especially cycling) and psychologically informed approaches featured more often in successful interventions, but no conclusions could be drawn about supervision or dose [r15].", evidence: "limited", recommendation: "consider", refs: ["r15"] },
-      { name: "Education, activity advice and pacing", description: "Explain that stenosis on a scan does not mean damage is occurring, that walking in a flexion-tolerant way is safe, and teach pacing and relieving positions. Education and advice are part of the guideline's multimodal package [r7,r6].", evidence: "moderate", recommendation: "recommended", refs: ["r7", "r6"] },
+      { name: "Education, activity advice and pacing", description: "Explain that stenosis on a scan does not mean damage is occurring, that walking in a flexion-tolerant way is safe, and teach pacing and relieving positions. Education and advice are part of the guideline's multimodal package [r7]; the trials tested education within the package, not alone, and the scan-severity point comes from one surgical cohort [r6].", evidence: "limited", recommendation: "consider", refs: ["r7", "r6"] },
       { name: "Manual therapy", description: "Used within the multimodal program as short-term symptom relief to enable exercise; the supporting trials tested manual therapy combined with exercise, not manual therapy alone [r8].", evidence: "limited", recommendation: "consider", refs: ["r8"] },
       { name: "Traditional acupuncture", description: "The guideline said acupuncture could be tried on a trial basis, with very low-quality evidence [r7].", evidence: "very-limited", recommendation: "consider", refs: ["r7"] },
       { name: "Prolonged rest or avoidance of walking", description: "Avoiding activity worsens deconditioning and was not supported by any source reviewed; the guideline favours advice and activity [r7].", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
@@ -326,7 +326,7 @@ export default {
     "Ask about sitting. Pain-free sitting (LR 7.4) and relief on bending forward (LR 6.4) are the most useful history items, and the absence of neurogenic claudication lowers the probability (LR 0.23) [r2].",
     "A big scan does not mean a big problem. Radiological stenosis occurs in a pooled 11% of asymptomatic people, and its severity did not track disability, pain or outcome in surgical patients [r5,r6]. Treat the person, not the picture.",
     "Palpate the pulses before you label it neurogenic. Peripheral arterial disease is a competing and sometimes co-existing cause of walking-related leg pain, so normal symmetric pulses support the neurogenic diagnosis [r1,r3].",
-    "Cycling is an easy early win. People with neurogenic claudication often tolerate cycling longer than walking, and fitness exercise especially cycling featured in successful exercise programs [r3,r15].",
+    "Cycling is an easy early win. People with neurogenic claudication often report relief when cycling [r3], and fitness exercise especially cycling featured in successful exercise programs [r15].",
     "Be honest in the surgical conversation. Exercise-based care and surgery both improved function at 2 years in trials, the evidence is low to moderate quality, and 57% of surgical candidates assigned to physical therapy crossed over to surgery [r9,r10].",
     "Measure walking, not just pain. A self-paced walking test and the ODI walk item are recommended measures, so repeat them at each review [r17]."
   ],
