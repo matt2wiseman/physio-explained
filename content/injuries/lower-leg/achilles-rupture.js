@@ -7,19 +7,19 @@ export default {
   tissues: ["tendon"],
   onset: "acute",
   mechanismType: ["non-contact", "degenerative"],
-  populations: ["middle-aged recreational athletes ('weekend athletes')", "men aged 30–50", "people over 50", "basketball and football players", "people taking fluoroquinolone antibiotics"],
+  populations: ["middle-aged recreational athletes ('weekend athletes')", "middle-aged men", "people over 50", "basketball and football players", "people taking fluoroquinolone antibiotics"],
   sports: ["basketball", "soccer", "football", "tennis", "badminton", "squash", "netball", "volleyball", "australian football", "running"],
   urgency: "urgent",
   summary: "A complete tear of the Achilles tendon, usually in the mid-portion, from a sudden push-off or forced dorsiflexion in a degenerate tendon. It causes a pop, weak push-off and a palpable gap.",
   keyFacts: [
     { label: "Typical recovery", value: "Function returns over 6–12 months; calf strength and size deficits can persist beyond a year" },
-    { label: "Return to sport", value: "80% return to play (95% CI 75–85%) in a meta-analysis, usually after 6–12 months; criteria-based" },
+    { label: "Return to sport", value: "80% return to play (95% CI 75–85%) in a meta-analysis; timing is criteria-based (often 6–12 months, a clinical range)" },
     { label: "Key test", value: "Calf squeeze (Thompson) test: Sn 96%, Sp 93%; Matles Sn 88%, Sp 85%" },
     { label: "Imaging", value: "Not needed if the clinical tests are clearly positive; ultrasound or MRI if uncertain, partial or chronic" },
     { label: "Peak age", value: "Mean age about 45 in a Danish registry; men three times as often as women" },
     { label: "Incidence", value: "About 27–31 per 100,000 per year in Denmark (1994–2013), rising in people over 50" }
   ],
-  overview: "Achilles tendon rupture is a complete tear of the tendon, most often in the mid-portion, during sudden explosive loading such as accelerating from standing, cutting or jumping. Most ruptures are non-contact and occur in a tendon that already shows degenerative change, often without prior symptoms [r1,r2]. The person feels a pop or a blow to the back of the leg, loses push-off and cannot rise onto the toes on that side.\n\nA complete rupture can be managed non-operatively or surgically. In a large randomised trial of 526 analysed adults, non-operative treatment, open repair and minimally invasive repair gave similar patient-reported outcomes at 12 months, while re-rupture was more common without surgery (6.2% versus 0.6% in each surgical group) and surgery carried more nerve injuries and infections [r3,r4]. In both pathways, early functional rehabilitation with weight-bearing and early range of motion is the standard of care, and the physiotherapist leads a long, criteria-based rehabilitation to return to sport (RTS) [r5,r6].",
+  overview: "Achilles tendon rupture is a complete tear of the tendon, most often in the mid-portion, during sudden explosive loading such as accelerating from standing, cutting or jumping. Most ruptures are non-contact and occur in a tendon that already shows degenerative change [r1,r2]; the tendon may have been symptom-free beforehand (clinical observation). The person feels a pop or a blow to the back of the leg, loses push-off and cannot rise onto the toes on that side.\n\nA complete rupture can be managed non-operatively or surgically. In a large randomised trial of 526 analysed adults, non-operative treatment, open repair and minimally invasive repair gave similar patient-reported outcomes at 12 months, while re-rupture was more common without surgery (6.2% versus 0.6% in each surgical group) and surgery carried more nerve injuries and infections [r3,r4]. In both pathways, early functional rehabilitation with weight-bearing and early range of motion is central to care, and the physiotherapist leads a long, criteria-based rehabilitation to return to sport (RTS) [r5,r6].",
 
   epidemiology: {
     text: "In a Danish national registry of 33,160 acute ruptures from 1994 to 2013, incidence ranged from 26.95 to 31.17 per 100,000 per year and increased over time, driven by people over 50. The male-to-female ratio was 3:1, and the average age was 45 years in men and 44 in women [r7]. In video analyses most ruptures in professional athletes were non-contact (83%) [r2,r8]. Degenerative changes are common in the tendons of people over 35 years of age and are associated with spontaneous rupture [r1].",
@@ -27,7 +27,7 @@ export default {
       intrinsic: [
         "Male sex (3:1 male-to-female ratio in a national registry) [r7]",
         "Age over 35 years: degenerative tendon change is common and is associated with spontaneous rupture [r1]",
-        "Pre-existing tendon degeneration, which may be symptom-free (no healthy structure was found in any of the spontaneously ruptured tendons studied) [r1]",
+        "Pre-existing tendon degeneration (no healthy structure was found in any of the spontaneously ruptured tendons studied) [r1]; it may be symptom-free (clinical observation)",
         "Intermittent, unconditioned participation in explosive sport ('weekend athlete'): a common clinical observation, not quantified in the sources reviewed"
       ],
       extrinsic: [
@@ -39,7 +39,7 @@ export default {
   },
 
   mechanism: {
-    summary: "Most ruptures are non-contact and happen during an explosive push-off: forward acceleration from standing, cross-over cutting or jumping [r2]. At the injury frame in professional footballers the ankle was at end-range dorsiflexion (about 40°), the hip extended and the trunk slightly flexed, with the knee near extension or early flexion (about 22°) and the foot pronated [r2]. The calf contracts forcefully against a tendon that is being lengthened, and the load exceeds the capacity of a degenerate mid-portion [r1].",
+    summary: "Most ruptures are non-contact and happen during an explosive push-off: forward acceleration from standing, cross-over cutting or jumping [r2]. At the injury frame in professional footballers the ankle was at end-range dorsiflexion (about 40°), the hip extended and the trunk slightly flexed, with the knee near extension or early flexion (about 22°) and the foot pronated [r2]. The calf contracts forcefully against a tendon that is being lengthened, and the load is thought to exceed the capacity of a degenerate mid-portion (inferred; degeneration is described in [r1]).",
     sequence: [
       "The athlete accelerates hard from standing, or cuts or jumps, often after a period of low activity and with a tendon that is already degenerate [r1].",
       "The forefoot is planted and the tibia drives forward over it, taking the ankle toward end-range dorsiflexion (about 40° in football players) [r2].",
@@ -66,7 +66,7 @@ export default {
       { name: "Soleus", role: "Plantarflexor that stabilises the stance phase and dominates with the knee bent" },
       { name: "Plantaris tendon", role: "Thin tendon on the medial side of the Achilles; may remain intact and produce weak residual plantarflexion" },
       { name: "Deep flexors and peroneals", role: "Produce residual plantarflexion after rupture, so the ability to plantarflex does not exclude a tear" },
-      { name: "Sural nerve", role: "Sensory nerve close to the lateral edge of the tendon; at risk during surgical repair, mainly with percutaneous techniques [r3]" }
+      { name: "Sural nerve", role: "Sensory nerve close to the lateral edge of the tendon; at risk during surgical repair; nerve injury was most frequent after minimally invasive repair in one trial [r3]" }
     ]
   },
 
@@ -200,19 +200,19 @@ export default {
   ],
 
   management: {
-    principles: "The decision between non-operative and operative treatment should be shared and based on patient factors. Re-rupture is lower with surgery but complications are higher, and the difference in re-rupture is small in programs that use accelerated functional rehabilitation [r4,r6]. In the largest RCT, ATRS change at 12 months did not differ between non-operative treatment, open repair and minimally invasive repair [r3]. Whichever pathway is chosen, early functional rehabilitation with weight-bearing and early range of motion is central, and the physiotherapist must follow the surgeon's protocol where one exists [r5]. Then a long, criteria-based program of calf strengthening and graded return to sport follows, because deficits can persist for a year or more [r11].",
+    principles: "The decision between non-operative and operative treatment should be shared and based on patient factors. Re-rupture is lower with surgery but complications are higher, and the difference in re-rupture is small in programs that use accelerated functional rehabilitation [r4,r6]. In the largest RCT, ATRS change at 12 months did not differ between non-operative treatment, open repair and minimally invasive repair [r3]. Whichever pathway is chosen, early functional rehabilitation with weight-bearing and early range of motion is central, and the physiotherapist must follow the surgeon's protocol where one exists (clinical convention). Then a long, criteria-based program of calf strengthening and graded return to sport follows, because deficits can persist for a year or more [r11].",
     medical: [
       { name: "Early orthopaedic assessment and shared decision-making", description: "Present both pathways with their trade-offs. In a meta-analysis of 29 studies, re-rupture was 2.3% after operative treatment and 3.9% after non-operative treatment, but complications were 4.9% versus 1.6%, with infection (2.8%) driving the difference. The authors advise a decision based on patient factors [r4].", evidence: "moderate", recommendation: "recommended", refs: ["r4","r3"] },
       { name: "Non-operative treatment with early functional rehabilitation", description: "Boot or brace with early weight-bearing and range of motion. In a randomised trial of 144 patients, re-rupture occurred in 3 of 72 treated non-operatively and 2 of 72 operated on, with similar strength, range, calf circumference and Leppilahti scores and fewer complications without surgery [r5]. In a meta-analysis, re-rupture rates were equal when early range of motion was used (risk difference 1.7%, p = 0.45) [r6]. In the NEJM trial re-rupture was 6.2% non-operatively versus 0.6% after surgery, with similar ATRS at 12 months [r3].", evidence: "moderate", recommendation: "recommended", refs: ["r5","r6","r3"] },
       { name: "Surgical repair (open or minimally invasive)", description: "Lowers re-rupture risk but adds wound, infection and nerve complications. In the NEJM trial nerve injuries were 5.2% after minimally invasive repair, 2.8% after open repair and 0.6% non-operatively, with no better ATRS change at 12 months [r3]. Pooled complication rate was 4.9% with surgery versus 1.6% without [r4]. Surgery returned people to work 19 days sooner in a meta-analysis [r6].", evidence: "moderate", recommendation: "consider", refs: ["r3","r4","r6"] },
-      { name: "Prolonged immobilisation without early movement", description: "Where early range of motion is not used, surgery cut re-rupture by an absolute 8.8%, so a non-operative protocol without early movement carries a higher re-rupture risk. Without early weight-bearing and motion, non-operative treatment is a weaker choice [r6].", evidence: "moderate", recommendation: "not-recommended", refs: ["r6"] },
+      { name: "Prolonged immobilisation without early movement", description: "Where early range of motion is not used, surgery cut re-rupture by an absolute 8.8% in a subgroup analysis, so a non-operative protocol without early movement carries a higher re-rupture risk [r6].", evidence: "limited", recommendation: "not-recommended", refs: ["r6"] },
       { name: "Venous thromboembolism assessment and prophylaxis", description: "DVT frequently occurs after Achilles rupture. The treating doctor decides on thromboprophylaxis according to local protocol and patient risk [r13].", evidence: "expert-opinion", recommendation: "consider", refs: ["r13"] },
       { name: "Analgesia", description: "Simple analgesics in the early phase, and early review if pain escalates.", evidence: "expert-opinion", recommendation: "consider", refs: [] },
       { name: "Corticosteroid injection near the tendon and fluoroquinolone review", description: "Avoid local corticosteroid injection near the tendon (a cadaver study and case reports link retrocalcaneal injection with rupture) and ask the prescriber to review fluoroquinolones in people with Achilles symptoms [r10,r9].", evidence: "very-limited", recommendation: "not-recommended", refs: ["r10","r9"] }
     ],
     physio: [
       { name: "Early functional (accelerated) rehabilitation", description: "Early protected weight-bearing and early range of motion, as used in the trials. In 68 patients after minimally invasive repair, early weight-bearing gave better ATRS (91.1 vs 88.9, P = 0.03) and a shorter time to return to work (4.5 vs 7.5 weeks) at 3 months, with no differences later and no increase in complications [r14]. Meta-analyses link early range of motion with re-rupture rates similar to surgery [r6,r4].", evidence: "moderate", recommendation: "recommended", refs: ["r5","r14","r6","r4"] },
-      { name: "Progressive calf strengthening and monitoring of limb symmetry", description: "At least a year after open repair, isometric triceps surae force, calf circumference and heel-to-floor distance were still significantly lower than on the other side, and the authors call for better monitoring of calf recovery [r11]. Build load progressively through the program.", evidence: "limited", recommendation: "recommended", refs: ["r11"] },
+      { name: "Progressive calf strengthening and monitoring of limb symmetry", description: "At least a year after open repair, isometric triceps surae force, calf circumference and heel-to-floor distance were still significantly lower than on the other side, and the authors call for better monitoring of calf recovery [r11]. Build load progressively through the program (clinical convention; the cohort measured deficits, not the effect of strengthening).", evidence: "expert-opinion", recommendation: "recommended", refs: ["r11"] },
       { name: "Graded return to running and sport with objective criteria", description: "Return to play was 80% overall, but studies that measured readiness reported lower rates, and a standardised, valid measure is lacking [r15]. Use strength, endurance, hop and patient-reported criteria rather than time alone.", evidence: "limited", recommendation: "recommended", refs: ["r15"] },
       { name: "Boot with heel wedges, weaned in steps", description: "Common practice to protect the tendon in a shortened position while early weight-bearing proceeds. The detailed schedule varies by protocol and was not standardised in the sources reviewed.", evidence: "expert-opinion", recommendation: "consider", refs: [] },
       { name: "Early passive calf stretching or dorsiflexion beyond neutral", description: "Risks lengthening the healing tendon and weakening push-off. Avoid until the treating team clears it (clinical convention).", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] },
@@ -311,7 +311,7 @@ export default {
       "Plantarflexion force and hop tests at or near limb symmetry; deficits in force and calf size can persist beyond a year [r11]",
       "Pain-free running, acceleration, jumping and cutting with no next-day swelling or pain",
       "Patient-reported function (ATRS) and confidence suitable for the sport [r3]",
-      "Shared decision with the athlete, coach and treating doctor, with a defined plan for load management [r15]"
+      "Shared decision with the athlete, coach and treating doctor, with a defined plan for load management (clinical convention)"
     ],
     tests: ["Single-leg heel-rise endurance and height", "Isometric or isokinetic plantarflexion force compared with the other side", "Single, triple and repeated hop tests and countermovement or drop jumps", "ATRS and VISA-A questionnaires", "Sport-specific running and cutting assessment"]
   },
@@ -323,7 +323,7 @@ export default {
     "Maintain calf strength and endurance with regular heavy calf work as part of a general conditioning program (clinical practice)."
   ],
   clinicalPearls: [
-    "The ability to plantarflex does not exclude rupture. The toe flexors and peroneals can produce weak plantarflexion, so use the squeeze and Matles tests and look for the gap [r16].",
+    "The ability to plantarflex does not exclude rupture. The toe flexors and peroneals can produce weak plantarflexion, so use the squeeze and Matles tests and look for the gap; the squeeze test was the most sensitive in one series [r16].",
     "Combine tests. In one series every patient with a complete rupture had at least two positive tests, and the calf squeeze test had the highest sensitivity (96%) and specificity (93%) [r16,r17].",
     "A palpable gap may fill with haematoma after the first few hours. Do not rely on palpation alone: gap palpation had a sensitivity of 73% [r16].",
     "Check the whole ankle. A medial malleolar fracture was missed in a reported rupture [r12].",

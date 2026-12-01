@@ -13,25 +13,25 @@ export default {
   urgency: "urgent",
   summary: "A partial or complete tear of the ACL, usually from a non-contact deceleration, landing or cutting movement with the knee near extension and collapsing into valgus.",
   keyFacts: [
-    { label: "Typical recovery", value: "9–12 months after reconstruction; rehab-first pathway 3–6 months to stable function" },
+    { label: "Typical recovery", value: "Rehabilitation continues 9–12 months after reconstruction; the rehab-first pathway uses the same criteria-based approach" },
     { label: "Return to sport", value: "Not before 9 months post-reconstruction and only once criteria are met" },
     { label: "Key test", value: "Lachman (Sn 85%, Sp 94%); pivot shift (Sp 98%)" },
     { label: "Imaging", value: "MRI confirms and identifies associated meniscal, chondral and bone injuries" },
-    { label: "Peak age", value: "15–25 years" },
+    { label: "Typical age", value: "Adolescents and young adults" },
     { label: "Mechanism", value: "~70% non-contact" }
   ],
-  overview: "The anterior cruciate ligament (ACL) is the primary restraint to anterior translation of the tibia on the femur and a secondary restraint to internal rotation and valgus. Rupture is one of the most consequential injuries in pivoting sports: it causes immediate instability, a haemarthrosis and profound quadriceps inhibition, and it significantly increases the long-term risk of knee osteoarthritis [r1,r19].\n\nMost ruptures are non-contact, occurring within milliseconds of foot strike as an athlete decelerates, lands or changes direction with the knee close to extension [r2,r3]. Management is either rehabilitation first (with reconstruction only if instability persists) or reconstruction plus rehabilitation; in young active adults the two pathways produce similar patient-reported outcomes at two years [r10,r11]. Whichever pathway is chosen, the physiotherapist leads a long, criteria-based rehabilitation that determines function, return to sport (RTS) and re-injury risk [r12,r14].",
+  overview: "The anterior cruciate ligament (ACL) is the primary restraint to anterior translation of the tibia on the femur and a secondary restraint to internal rotation and valgus. Rupture is one of the most consequential injuries in pivoting sports: it causes immediate instability, a haemarthrosis and profound quadriceps inhibition, and it significantly increases the long-term risk of knee osteoarthritis [r19].\n\nMost ruptures are non-contact, occurring within milliseconds of foot strike as an athlete decelerates, lands or changes direction with the knee close to extension [r2,r3]. Management is either rehabilitation first (with reconstruction only if instability persists) or reconstruction plus rehabilitation; in young active adults the two pathways produce similar patient-reported outcomes at two years [r10,r11]. Whichever pathway is chosen, the physiotherapist leads a long, criteria-based rehabilitation that determines function, return to sport (RTS) and re-injury risk [r12,r14].",
 
   epidemiology: {
-    text: "A meta-analysis of 58 studies found that 1 in 29 female athletes (3.5%) and 1 in 50 male athletes (2.0%) sustained an ACL injury over follow-up periods from one season to 25 years; the incidence rate in female athletes was about 1.7 times that of males (1.5 vs 0.9 per 10,000 athlete-exposures) [r1]. Roughly 70% of ruptures occur without contact with another player [r2]. Rupture is most common between 15 and 25 years of age, in sports requiring deceleration, landing and cutting.",
+    text: "A meta-analysis of 58 studies found that 1 in 29 female athletes (3.5%) and 1 in 50 male athletes (2.0%) sustained an ACL injury over follow-up periods from one season to 25 years; the incidence rate in female athletes was about 1.7 times that of males (1.5 vs 0.9 per 10,000 athlete-exposures) [r1]. Roughly 70% of ruptures occur without contact with another player [r2]. Rupture is most common in adolescents and young adults, in sports requiring deceleration, landing and cutting.",
     riskFactors: {
       intrinsic: [
-        "Female sex (higher incidence rate, influenced by neuromuscular, anatomical and hormonal factors) [r1]",
+        "Female sex (higher incidence rate [r1]; neuromuscular, anatomical and hormonal contributions are proposed but were not tested in that review)",
         "Dynamic knee valgus and high knee abduction moment on landing (modifiable) [r4]",
         "Previous ACL injury or reconstruction, on either knee [r18]",
         "Young age (<25 years) at return to high-level sport [r18]",
         "Narrow intercondylar notch and increased posterior tibial slope",
-        "Generalised joint hypermobility and above-average hamstring flexibility [r2]"
+        "Above-average hamstring flexibility (greater laxity in injured athletes than controls in one study) [r2]; generalised joint hypermobility is also proposed"
       ],
       extrinsic: [
         "Pivoting, cutting and jumping sports (soccer, basketball, netball, handball, football codes)",
@@ -43,10 +43,10 @@ export default {
   },
 
   mechanism: {
-    summary: "The classic non-contact ACL rupture happens about 40 ms after initial foot contact during a deceleration, side-step cut or one-leg landing. The knee is only slightly flexed (≈20–30°) and collapses into valgus coupled with internal tibial rotation while ground-reaction forces peak at about three times body weight [r3]. A strong quadriceps contraction near extension adds anterior tibial shear, which the ACL must resist [r2].",
+    summary: "The classic non-contact ACL rupture happens about 40 ms after initial foot contact during a deceleration, side-step cut or one-leg landing. The knee is only slightly flexed (mean about 23° in one video series of female handball and basketball players) and collapses into valgus coupled with internal tibial rotation while ground-reaction forces peak at about three times body weight [r3]. A strong quadriceps contraction near extension adds anterior tibial shear, which the ACL must resist [r2].",
     sequence: [
       "The athlete decelerates sharply to land or change direction, planting the foot flat or heel-first ahead of the body.",
-      "At initial contact the knee is near extension (≈20–30° flexion) and the trunk is upright or leaning over the stance leg.",
+      "At initial contact the knee is near extension (about 23° flexion on average in one video series) and the trunk is upright or leaning over the stance leg.",
       "Within ~40 ms the knee collapses into valgus (≈12°) as the hip adducts and internally rotates — 'knee-in, toe-out' [r3,r5].",
       "The tibia rotates internally and is sheared forward by quadriceps pull and ground-reaction force (≈3 × body weight) [r3].",
       "The ACL is loaded beyond its failure strength and ruptures, usually in mid-substance or near its femoral attachment.",
@@ -89,7 +89,7 @@ export default {
       { name: "Gluteals and calf", effect: "Altered recruitment and disuse weakness. Proximal (hip) control deficits persist and contribute to re-injury risk." }
     ],
     cellular: [
-      { phase: "Haemarthrosis & inflammation", timing: "0–3 weeks", description: "Torn vessels bleed into the joint, and platelets release growth factors and cytokines. Neutrophils and then macrophages infiltrate the ligament remnants [r6]." },
+      { phase: "Haemarthrosis & inflammation", timing: "0–3 weeks", description: "Torn vessels bleed into the joint, and platelets release growth factors and cytokines. Inflammatory cells infiltrate the ligament remnants [r6]." },
       { phase: "Epiligamentous repair", timing: "3–8 weeks", description: "A synovial layer containing α-smooth-muscle-actin cells forms over the stumps (resynovialisation) instead of a bridging scar [r6]." },
       { phase: "Proliferation & neovascularisation", timing: "8–20 weeks", description: "Cell density and blood vessels increase within the remnants, but tissue never bridges the femoral and tibial ends [r6]." },
       { phase: "Remodelling / graft ligamentisation", timing: "5 months to >1 year", description: "The remnants remodel or are resorbed. After reconstruction, the tendon graft undergoes necrosis, revascularisation and remodelling toward a ligament-like tissue ('ligamentisation'). The timeframe of this process in humans is uncertain [r13]." }
@@ -200,18 +200,18 @@ export default {
   management: {
     principles: "Use shared decision-making between two evidence-based pathways [r11]. The first is rehabilitation first, with optional delayed reconstruction if functional instability persists. The second is early reconstruction followed by rehabilitation, ideally after a pre-operative phase that restores a quiet knee, full extension and quadriceps control. In young active adults, rehab-first and early reconstruction gave similar KOOS outcomes at two years, and about 60% of the rehab-first group avoided surgery [r10]. Reconstruction is generally favoured for people who want to return to high-level pivoting sport, who have recurrent giving way despite good rehabilitation, or who have a repairable meniscal tear. Every pathway needs a long, criteria-based rehabilitation program [r12].",
     medical: [
-      { name: "ACL reconstruction (hamstring, patellar tendon or quadriceps tendon graft)", description: "Arthroscopic replacement of the ACL with an autograft (or allograft). Indicated for persistent functional instability, high-level pivoting sport, or repairable meniscal injury. Early surgery was not superior to rehab with optional delayed surgery at two years [r10].", evidence: "moderate", recommendation: "consider", refs: ["r10", "r11"] },
+      { name: "ACL reconstruction (hamstring, patellar tendon or quadriceps tendon graft)", description: "Arthroscopic replacement of the ACL with an autograft (or allograft). Indicated for persistent functional instability, high-level pivoting sport, or repairable meniscal injury. Early surgery was not superior to rehab with optional delayed surgery at two years [r10].", evidence: "limited", recommendation: "consider", refs: ["r10", "r11"] },
       { name: "Analgesia and short-term anti-inflammatory medication", description: "Simple analgesia and short NSAID courses to control pain and effusion in the acute phase. They may help limit inflammation-driven AMI [r7].", evidence: "limited", recommendation: "consider", refs: ["r7"] },
       { name: "Aspiration of a tense haemarthrosis", description: "Performed by a doctor for a very tense, painful effusion that is limiting quadriceps activation. It reduces pain and inhibition.", evidence: "expert-opinion", recommendation: "consider", refs: [] },
       { name: "Hinged knee brace", description: "Short-term use when a concomitant MCL injury or meniscal repair needs protection, per surgeon protocol. There is no routine benefit for an isolated ACL reconstruction.", evidence: "expert-opinion", recommendation: "consider", refs: [] }
     ],
     physio: [
-      { name: "Structured, criteria-based progressive exercise therapy", description: "Combined strength and neuromuscular training progressed by objective criteria rather than time, continued for 9–12 months after reconstruction or as first-line treatment [r11,r12].", evidence: "strong", recommendation: "recommended", refs: ["r11", "r12"] },
+      { name: "Structured, criteria-based progressive exercise therapy", description: "Combined strength and neuromuscular training progressed by objective criteria rather than time, continued for 9–12 months after reconstruction or as first-line treatment [r11,r12].", evidence: "moderate", recommendation: "recommended", refs: ["r11", "r12"] },
       { name: "Pre-operative rehabilitation (prehabilitation)", description: "Restore full extension, resolve effusion and build quadriceps strength and normal gait before surgery. Pre-operative function predicts post-operative outcome [r12].", evidence: "moderate", recommendation: "recommended", refs: ["r12"] },
-      { name: "Open and closed kinetic chain quadriceps strengthening", description: "Closed-chain from day 1. Open-chain knee extension is introduced within a restricted range and progressed to full range and heavy loading later, guided by criteria rather than the calendar alone [r12].", evidence: "moderate", recommendation: "recommended", refs: ["r12"] },
-      { name: "Neuromuscular electrical stimulation (NMES) and strategies for AMI", description: "Use NMES alongside exercise. Cryotherapy and effusion control may help disinhibit the quadriceps early [r7,r12].", evidence: "moderate", recommendation: "consider", refs: ["r7", "r12"] },
-      { name: "Cryotherapy", description: "Short-term relief of post-operative pain. It has limited effect on long-term outcomes [r12].", evidence: "limited", recommendation: "consider", refs: ["r12"] },
-      { name: "Neuromuscular injury-prevention training (secondary prevention)", description: "Landing, cutting, balance and strength programs integrated into training before and after RTS. They roughly halve ACL injury risk [r20].", evidence: "strong", recommendation: "recommended", refs: ["r20"] },
+      { name: "Open and closed kinetic chain quadriceps strengthening", description: "Closed-chain from day 1. Open-chain knee extension is introduced within a restricted range and progressed to full range and heavy loading later, guided by criteria rather than the calendar alone (clinical convention; the guideline abstract names the topic without stating a conclusion).", evidence: "limited", recommendation: "recommended", refs: ["r12"] },
+      { name: "Neuromuscular electrical stimulation (NMES) and strategies for AMI", description: "Use NMES alongside exercise. Cryotherapy and effusion control may help disinhibit the quadriceps early [r7]; the guideline reviewed electrostimulation without a conclusion in its abstract [r12].", evidence: "limited", recommendation: "consider", refs: ["r7", "r12"] },
+      { name: "Cryotherapy", description: "Short-term relief of pain and effusion; may help overcome quadriceps inhibition early [r7]. Long-term benefit is unclear.", evidence: "limited", recommendation: "consider", refs: ["r7"] },
+      { name: "Neuromuscular injury-prevention training", description: "Landing, cutting, balance and strength programs integrated into training, including after RTS (clinical convention). In athletes generally they roughly halve ACL injury risk [r20].", evidence: "strong", recommendation: "recommended", refs: ["r20"] },
       { name: "Psychological readiness and education", description: "Screen with the ACL-RSI and address fear of re-injury with graded exposure and goal setting. Frame RTS as a continuum [r15,r16].", evidence: "limited", recommendation: "recommended", refs: ["r15", "r16"] }
     ],
     education: [
@@ -273,7 +273,7 @@ export default {
         name: "Return to sport & performance",
         timeframe: "Months 6–12+",
         goals: ["Sport-specific change of direction and reactive agility", "Graded return to training then competition", "Psychological readiness", "Ongoing injury-prevention program"],
-        precautions: ["No return to competitive pivoting sport before 9 months post-reconstruction [r14]", "Monitor workload as training volume increases"],
+        precautions: ["Avoid return to competitive pivoting sport before 9 months post-reconstruction (reinjury fell with each month of delay up to 9 months [r14])", "Monitor workload as training volume increases"],
         exercises: [
           { name: "Planned then unplanned cutting drills", dosage: "2–3 sessions/week, progressing speed and angle", cues: "Lower the centre of mass and keep the knee over the foot", figure: { pose: "cut-plant", view: "anterior" } },
           { name: "Reactive agility and decision-making drills", dosage: "Within team training", cues: "Respond to a ball or opponent cue" },
@@ -296,7 +296,7 @@ export default {
     ],
     tests: ["Isokinetic or hand-held dynamometry quadriceps/hamstring LSI", "Single, triple, crossover and 6 m timed hop tests", "Drop vertical jump / landing error scoring", "ACL-RSI questionnaire"]
   },
-  prognosis: "After reconstruction, 81% of people return to some sport, but only 65% return to their pre-injury level and 55% return to competitive sport [r17]. Second ACL injuries (graft or contralateral) occur in about 15% overall and in about 23% of athletes under 25 who return to sport. Most of these occur early after return [r18]. Meeting objective RTS criteria and delaying return until 9 months both markedly reduce re-injury: re-injury occurred in 38.2% of those who failed the criteria versus 5.6% of those who passed [r14]. About half of people develop knee osteoarthritis within 10–20 years, and surgery does not appear to prevent this [r19].",
+  prognosis: "After reconstruction, 81% of people return to some sport, but only 65% return to their pre-injury level and 55% return to competitive sport [r17]. Second ACL injuries (graft or contralateral) occur in about 15% overall and in about 23% of athletes under 25 who return to sport. Most of these occur early after return [r18]. Delaying return until 9 months and better quadriceps symmetry reduced knee reinjury; reinjury occurred in 38.2% of those who failed the RTS criteria versus 5.6% of those who passed, although that difference was borderline (p=0.075) [r14]. About half of people develop knee osteoarthritis within 10–20 years, and surgery does not appear to prevent this [r19].",
   prevention: [
     "Neuromuscular training programs (landing, cutting, balance, strength, plyometrics) reduce all ACL injuries by about 50% and non-contact ACL injuries in females by about 67% [r20].",
     "Coach landing with hip and knee flexion and avoidance of dynamic valgus ('knee over toe') [r3,r4].",
@@ -360,7 +360,7 @@ export default {
         slowmo: [{ t: [1.8, 3.0], rate: 0.3 }],
         captions: [
           { t: 0, text: "A basketball player decelerates hard to side-step off the right foot." },
-          { t: 1.3, text: "The foot plants ahead of the body with the knee only about 20° bent." },
+          { t: 1.3, text: "The foot plants ahead of the body with the knee only slightly bent." },
           { t: 2.0, text: "Within ~40 ms the knee collapses into valgus as the tibia rotates internally." },
           { t: 3.0, text: "Quadriceps pull and ground force shear the tibia forward, and the ACL fails." },
           { t: 4.3, text: "A 'pop', the knee gives way, and the athlete goes down." }

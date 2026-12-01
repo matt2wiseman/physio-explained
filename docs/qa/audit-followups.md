@@ -149,3 +149,13 @@ Still open: turf-toe 50–60° dorsiflexion (r1 Najefi), calf-strain item 36 (3�
 - cervicogenic-headache rehab principles: "Review response at 4–6 weeks" is an uncited review interval.
 - calf-strain: 30 repetitions and 10% asymmetry kept as a prevention benchmark from one expert; replace with "close to the other side" if a number-free criterion is preferred.
 - hip-fracture: two uncited statements softened.
+
+## Pilot audit of evidence labels, claim attribution and safety wording (QC, 1 Dec 2026), 8 older pages
+
+The 17 Nov number audit judged cited numbers and reference metadata. It did not test whether an evidence label or recommendation is stronger than its source, whether a claim with no number is cited to a paper that contains it, or whether safety wording is consistent. A pilot of 8 pages (acl-rupture [Opus-written control], achilles-rupture, concussion, cauda-equina-syndrome, rotator-cuff-related-shoulder-pain, hip-fracture, mortons-neuroma, lumbar-disc-herniation) was audited by Sonnet auditors against PubMed abstracts (PMC full text only when no abstract existed).
+
+Defects found and fixed: 90 across 8 pages, and every page had some. A, label too strong: 19. B, claim cited to a paper that does not contain it: 55. C, safety wording: 3. D, inconsistent wording: 13. Per page: hip-fracture 23, acl-rupture 15, achilles-rupture 12, cauda-equina-syndrome 13, concussion 11, lumbar-disc-herniation 7, mortons-neuroma 6, rotator-cuff-related-shoulder-pain 3. The Opus-written acl-rupture page had 15.
+
+Caveats: auditors were Sonnet; several lowered labels are judgement calls that need a second reviewer; no full texts were read, so claims resting on papers with no abstract (concussion r4/r5, lumbar-disc-herniation r20 JOSPT guideline) are unconfirmed; the other 115 older pages have not had this pass.
+
+Safety items fixed: hip-fracture (log roll listed without the "only after fracture excluded" caution), cauda-equina-syndrome (patient line "good news" could delay presentation), lumbar-disc-herniation (education line undercut the progressive-deficit warning).

@@ -46,7 +46,7 @@ export default {
       "The skull stops or is driven backwards, but the brain, floating in cerebrospinal fluid, lags and then strikes the skull under the point of impact (coup).",
       "The brain rebounds and strikes the opposite pole (contrecoup). Rotation strains the white matter, including the brainstem [r13].",
       "Axons and cell membranes are stretched, and ions flow across the membranes with release of glutamate [r6].",
-      "The injured brain meets a high energy demand in a period of metabolic crisis, which produces headache, dizziness, fogginess, slowed thinking and balance impairment [r6].",
+      "The injured brain meets a high energy demand in a period of metabolic crisis, which is linked to migrainous symptoms and cognitive impairment [r6]. Headache, dizziness, fogginess and balance impairment are the typical clinical picture.",
       "Consciousness may be lost briefly in a minority, but most concussions occur without loss of consciousness, and the athlete may continue playing unless the injury is recognised."
     ],
     variants: [
@@ -58,7 +58,7 @@ export default {
   },
 
   anatomy: {
-    text: "The brain sits inside the skull, cushioned by a thin layer of cerebrospinal fluid and held by the meninges. The cerebral hemispheres are joined by the corpus callosum, and the brainstem passes through the foramen magnum to the upper cervical spine. The head rests on the cervical spine, whose muscles and joints control head motion, so a head impact is also a neck loading event. The vestibular labyrinth and the oculomotor system share central pathways with the brain and are frequently affected [r16].",
+    text: "The brain sits inside the skull, cushioned by a thin layer of cerebrospinal fluid and held by the meninges. The cerebral hemispheres are joined by the corpus callosum, and the brainstem passes through the foramen magnum to the upper cervical spine. The head rests on the cervical spine, whose muscles and joints control head motion, so a head impact is also a neck loading event. The vestibular labyrinth and the oculomotor system are frequently assessed in acute concussion, with 76 studies of oculomotor, cervical and vestibular tests in one systematic review [r16].",
     structures: [
       { name: "Cerebral cortex and subcortical white matter", role: "Cognition, attention and memory. Axons here are stretched during rotational acceleration [r13]" },
       { name: "Corpus callosum", role: "Interhemispheric white matter tract. A central, midline structure in sagittal section where rotational strain concentrates" },
@@ -80,15 +80,15 @@ export default {
       { name: "Cervical spine", effect: "May be injured in the same event. Dizziness, neck pain and headache can have a cervical source [r18]" }
     ],
     muscles: [
-      { name: "Neck muscles", effect: "Protective guarding and neck pain after the impact, which contributes to headache and dizziness. Cervical physiotherapy was part of the intervention that shortened time to clearance in the persistent-symptom trial [r18]" },
-      { name: "Oculomotor muscles and control", effect: "Oculomotor, cervical and vestibular impairments were assessed in 76 studies in the acute-evaluation review, which supports screening of these systems in every athlete [r16]" },
+      { name: "Neck muscles", effect: "Neck pain and guarding after the impact are common and can contribute to headache and dizziness (clinical observation). Cervical physiotherapy was part of the intervention that shortened time to clearance in the persistent-symptom trial [r18]" },
+      { name: "Oculomotor muscles and control", effect: "Oculomotor, cervical and vestibular tests were assessed in 76 studies in the acute-evaluation review [r16]. Screening these systems in every athlete is a clinical convention." },
       { name: "General deconditioning", effect: "Strict rest for 5 days gave no benefit and was followed by more daily symptoms than usual care, so prolonged inactivity is not protective [r8]" }
     ],
     cellular: [
       { phase: "Mechanical stretch and ionic flux", timing: "Seconds to minutes", description: "Stretch of axons and membranes allows ionic flux and release of glutamate, the start of the neurometabolic cascade [r6]." },
       { phase: "Energy mismatch and metabolic crisis", timing: "Hours to days (timing varies)", description: "The ionic flux creates a high energy demand and a period of metabolic crisis in the injured brain [r6]." },
       { phase: "Barrier and axonal changes (animal data)", timing: "6–72 hours and about 7 days in swine", description: "Blood-brain barrier disruption was seen at 6–72 hours and axonal pathology at 7 days in swine models [r17,r13]." },
-      { phase: "Clinical recovery", timing: "Days to weeks", description: "Mean time to symptom-free was 14.0 days in a meta-analysis, with wide variation. Biological recovery has not been shown to track symptom resolution in the sources reviewed [r7]." }
+      { phase: "Clinical recovery", timing: "Days to weeks", description: "Mean time to symptom-free was 14.0 days in a meta-analysis, with wide variation. Whether biological recovery tracks symptom resolution was not assessed in the sources reviewed." }
     ],
     systems: [
       { system: "Nervous system and autonomic function", effect: "Early exercise intolerance after concussion: a lower heart-rate threshold at symptom exacerbation on the Buffalo Concussion Treadmill Test on visit 1 was strongly associated with prolonged recovery [r19]." },
@@ -108,7 +108,7 @@ export default {
       { phase: "Symptom-limited rest and early light activity", startDay: 0, endDay: 14, description: "Brief relative rest, then gradual return to normal activity; subsymptom aerobic exercise started within 10 days speeds recovery in adolescents [r21,r9]" },
       { phase: "Typical clinical recovery", startDay: 0, endDay: 28, description: "Mean 14.0 days to symptom-free, with wide variation; most are recovered within weeks [r7]" },
       { phase: "Return to learn then graded return to sport", startDay: 3, endDay: 30, description: "Mean 8.3 days to return to learn and 19.8 days to return to sport [r7]" },
-      { phase: "Persisting symptoms", startDay: 28, endDay: 90, description: "Symptoms beyond the expected window; persistent post-concussion symptoms at 28 days occurred in 30–31% of children and adolescents in two cohorts [r11,r22]" }
+      { phase: "Persisting symptoms", startDay: 28, endDay: 90, description: "Symptoms beyond the expected window; persistent post-concussion symptoms at 28 days occurred in about 30–31% of children and adolescents in one Canadian emergency-department cohort (analysed in two papers) [r11,r22]" }
     ],
     milestones: [
       { label: "SCAT6 most useful", day: 3, note: "Maximal utility in the first 72 hours, diminishing up to 7 days [r16]" },
@@ -169,7 +169,7 @@ export default {
       "Cranial nerves, including pupils and eye movements, and facial symmetry",
       "Limb power, sensation, reflexes and coordination (finger-nose, heel-shin) for focal deficit",
       "Cognitive screen: orientation, immediate and delayed recall, and concentration (the SCAT6 uses a 10-word list because the 5-word list showed a ceiling effect) [r16]",
-      "Balance testing (modified Balance Error Scoring System) and tandem gait [r11]",
+      "Balance testing (modified Balance Error Scoring System) and tandem gait; tandem-stance errors were one predictor in the paediatric risk score [r11]",
       "Vestibular and oculomotor screen: smooth pursuit, saccades, near point of convergence, vestibulo-ocular reflex and visual motion sensitivity [r16]"
     ],
     functional: [
@@ -220,7 +220,7 @@ export default {
       { name: "Adult outpatient TBI guideline", description: "Recommendations include confirming the diagnosis, determining whether emergency department evaluation is required, requesting imaging and neuropsychological assessment when indicated, assessing the risk of persistent symptoms and guiding return to usual activities [r3]." }
     ],
     outcomeMeasures: [
-      { name: "Graded symptom scale (SCAT6 symptom score; Post-Concussion Symptom Inventory)", use: "Track symptom burden. Three or more new or worsening symptoms at 28 days defined persistent post-concussion symptoms in the paediatric cohorts [r11,r22]." },
+      { name: "Graded symptom scale (SCAT6 symptom score; Post-Concussion Symptom Inventory)", use: "Track symptom burden. Three or more new or worsening symptoms at 28 days defined persistent post-concussion symptoms in the paediatric emergency-department cohort [r11,r22]." },
       { name: "Buffalo Concussion Treadmill Test heart-rate threshold", use: "Exercise tolerance and recovery marker; normalisation of exercise tolerance was part of the recovery definition in the aerobic exercise trials [r21,r19]" },
       { name: "Days to symptom-free, return to learn and return to sport", use: "Record each milestone. The reference means were 14.0, 8.3 and 19.8 days [r7]." },
       { name: "Paediatric persistent-symptom risk score (5P)", use: "A 12-point score using sex, age, migraine history, prior concussion, headache, noise sensitivity, fatigue, slowed answers and tandem-stance errors. Discrimination was modest (AUC 0.68–0.71), so use it to prompt closer follow-up, not to decide care [r11]." }
@@ -243,11 +243,11 @@ export default {
   ],
   redFlags: [
     "Deteriorating level of consciousness, increasing drowsiness, or loss of consciousness with deterioration, confusion that worsens, or a GCS fall: this is an emergency. Call an ambulance, protect the airway, keep the neck still and do not leave the athlete alone [r1,r2].",
-    "Worsening or severe headache, or repeated vomiting: arrange emergency department assessment and CT the same day. Both are components of the PECARN rule for children aged 2 years and older [r1].",
+    "Worsening or severe headache, or repeated vomiting: arrange urgent emergency department assessment, where a doctor decides on CT. Vomiting and severe headache are both PECARN predictors in children aged 2 years and older [r1].",
     "Seizure, or a focal neurological sign (unequal pupils, limb weakness or numbness, facial droop, speech disturbance, double vision, loss of coordination): emergency transfer.",
     "Neck pain or tenderness, or neurological symptoms in the limbs after the impact: suspect cervical spine injury. Immobilise the spine, do not remove a helmet unless trained, and arrange emergency assessment.",
     "Signs of skull fracture or CSF leak (clear fluid from the nose or ear, bruising behind the ear or around the eyes, blood behind the eardrum, palpable skull depression): emergency department assessment [r1].",
-    "Anticoagulant, antiplatelet or bleeding-disorder use, older age, or a high-energy mechanism (fall from height, vehicle, bicycle): CT and medical review, even if symptoms are mild [r3].",
+    "Anticoagulant, antiplatelet or bleeding-disorder use, older age, or a high-energy mechanism (fall from height, vehicle, bicycle): CT and medical review, even if symptoms are mild (clinical convention).",
     "Intoxication with alcohol or drugs, which confounds assessment: do not diagnose or clear the athlete. Arrange observation with a responsible adult and review when sober.",
     "Symptoms that worsen over hours to days, new neurological signs on re-check, or persisting symptoms with a red flag at any time: urgent medical review."
   ],
@@ -288,14 +288,14 @@ export default {
       {
         name: "Brief relative rest then early symptom-limited activity",
         description: "Rest for the first 24–48 hours (clinical convention), then return to daily activity and light movement within symptom tolerance. Adolescents told to rest strictly for 5 days did no better, and reported more daily symptoms (total score 187.9 versus 131.9) than those given usual care [r8]. In a large cohort, physical activity within 7 days was associated with a lower risk of persistent symptoms at 28 days (24.6% versus 43.5% unadjusted; RR 0.74, 95% CI 0.65–0.84 after weighting), although this was observational [r22].",
-        evidence: "moderate",
+        evidence: "limited",
         recommendation: "recommended",
         refs: ["r8", "r22", "r21"]
       },
       {
         name: "Subsymptom-threshold aerobic exercise (adolescents, within 10 days)",
         description: "Individualised aerobic exercise about 20 minutes a day below the symptom threshold, with the threshold set by treadmill test. In 103 adolescents, median recovery was 13 versus 17 days with stretching (P = .009) [r21]. In a replication of 118 adolescents, those on aerobic exercise were more likely to recover within 4 weeks, with a 48% reduced risk of persistent symptoms (hazard ratio for stretching versus aerobic 0.52, 95% CI 0.28–0.97) and no adverse events [r9]. Both trials are from one research group in adolescents only.",
-        evidence: "moderate",
+        evidence: "limited",
         recommendation: "consider",
         refs: ["r21", "r9", "r19"]
       },
