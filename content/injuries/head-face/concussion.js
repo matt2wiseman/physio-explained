@@ -39,7 +39,7 @@ export default {
   },
 
   mechanism: {
-    summary: "Concussion follows a direct blow to the head, or an impulsive force transmitted to the head from a blow to the face, neck or body [r4,r5]. The head accelerates both linearly and in rotation. The brain floats in cerebrospinal fluid, so it lags the skull, strikes the inner table under the impact (coup), then rebounds against the opposite pole (contrecoup). Rotational acceleration also strains the white matter [r13]. The common trigger is a head-to-head, head-to-shoulder or head-to-ground collision.",
+    summary: "Concussion follows a direct blow to the head, or an impulsive force transmitted to the head from a blow to the face, neck or body (consensus definition, clinical convention). The head accelerates both linearly and in rotation. The brain floats in cerebrospinal fluid, so it lags the skull, strikes the inner table under the impact (coup), then rebounds against the opposite pole (contrecoup). Rotational acceleration also strains the white matter [r13]. The common trigger is a head-to-head, head-to-shoulder or head-to-ground collision.",
     sequence: [
       "Two players collide at speed, or an athlete falls, and the head is struck or abruptly stopped.",
       "An impulsive force is transmitted to the head, which accelerates linearly and rotates around the neck [r14].",
@@ -51,7 +51,7 @@ export default {
     ],
     variants: [
       { name: "Direct blow to the head", description: "Head-to-head, head-to-shoulder or head-to-ground contact. The force is delivered at the point of impact, with the coup and contrecoup motion of the brain." },
-      { name: "Impulsive force from the body", description: "A blow to the chest, trunk or neck, or sudden deceleration, can transmit an impulsive force to the head without any head contact [r4,r5]." },
+      { name: "Impulsive force from the body", description: "A blow to the chest, trunk or neck, or sudden deceleration, can transmit an impulsive force to the head without any head contact (clinical convention)." },
       { name: "Rotational acceleration", description: "In a swine model scaled from human concussion thresholds, head rotation caused widespread axonal pathology. Rotation in the axial plane (transverse to the brainstem) produced more brainstem pathology and a 10–35 minute loss of consciousness, whereas coronal rotation did not [r13]." },
       { name: "Repetitive head impacts", description: "Repeated sub-concussive impacts occur in collision sports. A systematic review of case-control and cohort studies found no increased risk of mental health or neurological disease in former amateur athletes, with some signals in former professionals that need higher-quality confirmation [r15]." }
     ]
@@ -227,7 +227,7 @@ export default {
     ],
     imaging: [
       { modality: "CT head", indication: "Red flags, a failed clinical decision rule, anticoagulation, a high-risk mechanism or deterioration; follow the PECARN criteria in children and the local adult rule", findings: "Normal in concussion. Used to exclude fracture and intracranial haemorrhage [r1,r3]." },
-      { modality: "MRI brain", indication: "Not routine. Consider for persisting or atypical symptoms, new focal signs or when another diagnosis is suspected", findings: "Usually normal. Research techniques are not part of routine diagnosis [r4]." },
+      { modality: "MRI brain", indication: "Not routine. Consider for persisting or atypical symptoms, new focal signs or when another diagnosis is suspected", findings: "Usually normal (clinical convention). Research techniques are not part of routine diagnosis (clinical convention)." },
       { modality: "Cervical spine imaging", indication: "Neck pain, tenderness, neurological symptoms or a high-risk mechanism; follow the local cervical spine rule", findings: "Excludes fracture or instability before any neck movement is tested" }
     ]
   },
@@ -280,7 +280,7 @@ export default {
     physio: [
       {
         name: "Immediate removal from play and no same-day return",
-        description: "Any athlete with suspected concussion is removed from play and not allowed to return that day. Continuing to play was associated with longer recovery in a meta-analysis [r7].",
+        description: "Any athlete with suspected concussion is removed from play and not allowed to return that day (clinical convention). Continuing to play was associated with longer recovery in a meta-analysis [r7].",
         evidence: "limited",
         recommendation: "recommended",
         refs: ["r7", "r5"]
@@ -315,7 +315,7 @@ export default {
       },
       {
         name: "Staged return-to-sport protocol",
-        description: "A stepwise progression from symptom-limited activity through aerobic, sport-specific, non-contact and full-contact training to match play, with progression only when symptom-free at each step. The consensus statements endorse graded return to sport [r5,r4].",
+        description: "A stepwise progression from symptom-limited activity through aerobic, sport-specific, non-contact and full-contact training to match play, with progression only when symptom-free at each step. Graded return to sport is standard consensus practice (clinical convention).",
         evidence: "expert-opinion",
         recommendation: "recommended",
         refs: ["r5", "r4"]
@@ -418,7 +418,7 @@ export default {
   returnToSport: {
     criteria: [
       "Free of concussion symptoms at rest and with graded exertion (a common clinical convention)",
-      "Back to full school or work, or full study load, first [r5,r7]",
+      "Back to full school or work, or full study load, first (clinical convention) [r7]",
       "Normal neurological examination, balance, cervical and vestibular-oculomotor screens (or back to baseline if tested)",
       "Exercise tolerance normal, for example a normal result on a symptom-limited treadmill test where one was used [r21,r19]",
       "Staged return completed with no symptom return after any step, with at least 24 hours at each step (clinical convention)",
@@ -443,8 +443,8 @@ export default {
   ],
   clinicalPearls: [
     "Lead with red flags. Any worsening headache, repeated vomiting, drowsiness, seizure or focal sign changes the pathway to emergency care before any concussion advice [r1].",
-    "Loss of consciousness is not required and its absence is not reassuring. Most concussions occur without it, and the diagnosis is clinical [r4].",
-    "Do not rely on imaging to rule concussion in or out. Imaging excludes bleeding and fracture; concussion is a functional injury with normal CT and MRI [r4,r1].",
+    "Loss of consciousness is not required and its absence is not reassuring. Most concussions occur without it, and the diagnosis is clinical (clinical convention).",
+    "Do not rely on imaging to rule concussion in or out. Imaging excludes bleeding and fracture [r1]; concussion is a functional injury and CT and MRI are usually normal (clinical convention).",
     "Avoid long strict rest. A 5-day strict rest group fared no better and had more symptoms than usual care, and early subsymptom aerobic exercise sped recovery in adolescents [r8,r21].",
     "Always screen the neck, vestibular and oculomotor systems. If dizziness, neck pain or headache last beyond 10 days, begin cervicovestibular rehabilitation [r20].",
     "The SCAT6 is for the first 72 hours to 7 days. Beyond that it has limited value as a clearance tool, so base return-to-sport decisions on a full clinical assessment and a staged return [r16]."

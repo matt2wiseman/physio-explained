@@ -95,7 +95,7 @@ export default {
     ],
     systems: [
       { system: "Nervous system and pain", effect: "Burning, shooting pain and paraesthesia into the toes suggest neuropathic pain from an irritated sensory nerve; a thick, mechanically sensitive nerve is easily provoked by squeezing [r1]." },
-      { system: "Vascular", effect: "Arterial degeneration and ischaemia of the nerve are described and may contribute [r4,r3]." },
+      { system: "Vascular", effect: "Arterial degeneration is described in histology [r4]; ischaemia of the nerve is proposed and may contribute [r3]." },
       { system: "Musculoskeletal chain", effect: "Forefoot load, toe splay and footwear fit influence the squeeze on the web space; toe divergence was more common in affected feet in one case-control study [r11]; footwear fit is discussed in [r10]." },
       { system: "Inflammatory", effect: "Intermetatarsal bursitis and synovitis of adjacent joints can coexist and are differentials on imaging [r6,r3]." },
       { system: "Psychological and quality of life", effect: "Pain on weightbearing and in footwear limits activity and quality of life [r1]; effects on mood were not examined in the sources reviewed." }
