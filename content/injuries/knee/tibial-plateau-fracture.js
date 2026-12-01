@@ -10,7 +10,7 @@ export default {
   populations: ["women over 50 (low-energy falls)", "men under 50 (high-energy trauma)", "pedestrians struck by vehicles", "skiers"],
   sports: ["skiing", "motorcycling", "horse riding"],
   urgency: "emergency",
-  summary: "An intra-articular fracture of the proximal tibia caused by axial load combined with valgus or varus, from a low-energy fall in older adults or high-energy trauma. Compartment syndrome and soft tissue injury are common.",
+  summary: "An intra-articular proximal tibial fracture from axial load with valgus or varus, after a low-energy fall in older adults or high-energy trauma. Soft tissue injury is very common; watch for compartment syndrome.",
   keyFacts: [
     { label: "Incidence", value: "About 10 per 100,000 per year; peaks at 40–60 years" },
     { label: "Classification", value: "Schatzker I–VI (lateral split → bicondylar)" },
@@ -25,8 +25,8 @@ export default {
     text: "In a population-based Danish study, the incidence of tibial plateau fractures was 10.3 per 100,000 per year, the mean age was 52.6 years, and the most common pattern was the lateral split-depression (AO 41-B3, 35%). Men under 50 had a higher incidence than women, but incidence rose sharply in women over 50, consistent with osteoporotic fractures from low-energy falls [r1]. In an MRI study of operatively treated fractures, the lateral split-depression (Schatzker II) was the most common pattern (60%) [r3]. Plateau fractures also accompany a quarter of multiligament knee injuries in major trauma [r12].",
     riskFactors: {
       intrinsic: [
-        "Female sex and age over 50 (osteoporosis; potentially modifiable through bone health) [r1]",
-        "Male sex under 50 (high-energy exposure) [r1]",
+        "Female sex and age over 50 (incidence rises markedly [r1]; osteoporosis is the likely reason, potentially modifiable through bone health)",
+        "Male sex under 50 (higher incidence than women [r1]; high-energy exposure is the likely reason)",
         "Low bone mineral density and falls risk (modifiable)"
       ],
       extrinsic: [
@@ -50,15 +50,15 @@ export default {
       "A lipohaemarthrosis forms as marrow fat and blood leak into the joint; the person cannot weight-bear."
     ],
     variants: [
-      { name: "Low-energy fall in older adults", description: "A fall from standing height with a valgus twist in osteoporotic bone, typically producing depression or split-depression fractures [r1]." },
+      { name: "Low-energy fall in older adults", description: "A fall from standing height with a valgus twist in osteoporotic bone, typically producing depression or split-depression fractures (clinical convention)." },
       { name: "Bumper (fender) injury", description: "A car bumper strikes the lateral knee of a standing pedestrian, driving it into valgus with axial load." },
       { name: "High-energy axial load", description: "Falls from height or vehicle crashes producing bicondylar fractures (Schatzker V–VI) with high compartment syndrome risk [r4]." },
-      { name: "Varus / fracture-dislocation", description: "Medial plateau fractures (Schatzker IV) from varus load behave like knee dislocations and carry neurovascular risk [r12]." }
+      { name: "Varus / fracture-dislocation", description: "Medial plateau fractures (Schatzker IV) from varus load can be fracture-dislocations and may carry neurovascular risk (clinical convention). In a series of multiligament knee injuries, 25% had an ipsilateral tibial plateau fracture and 21% had arterial injury [r12]." }
     ]
   },
 
   anatomy: {
-    text: "The tibial plateau consists of the medial and lateral condyles separated by the intercondylar eminence (tibial spines), where the cruciates attach. The medial plateau is larger, concave and stronger; the lateral plateau is smaller, convex and higher, and more often fractures. Each plateau is covered by hyaline cartilage and a meniscus, which together share load. Beneath the thin subchondral plate lies cancellous metaphyseal bone that compacts easily under load, which is why depressed fragments stay depressed and need elevation and bone graft or substitute. The anterior and lateral compartments of the leg lie just below the plateau and the common peroneal nerve winds around the fibular neck [r2,r4].",
+    text: "The tibial plateau consists of the medial and lateral condyles separated by the intercondylar eminence (tibial spines), where the cruciates attach. The medial plateau is larger, concave and stronger; the lateral plateau is smaller, convex and higher, and more often fractures. Each plateau is covered by hyaline cartilage and a meniscus, which together share load. Beneath the thin subchondral plate lies cancellous metaphyseal bone that compacts easily under load, which is why depressed fragments stay depressed and need elevation and bone graft or substitute. The anterior and lateral compartments of the leg lie just below the plateau and the common peroneal nerve winds around the fibular neck (standard anatomy). Compartment syndrome is a recognised complication [r4].",
     structures: [
       { name: "Lateral tibial plateau", role: "Convex weight-bearing surface of the lateral compartment; the most commonly fractured part [r3]" },
       { name: "Medial tibial plateau", role: "Larger, stronger surface carrying most load; fractures here imply higher energy [r2]" },
@@ -70,7 +70,7 @@ export default {
   },
 
   pathophysiology: {
-    tissueDamage: "The plateau fails when compressive and shear loads exceed the strength of the subchondral plate and cancellous bone. Cortical splitting and articular depression disrupt joint congruity; a step or gap in the cartilage surface and malalignment both concentrate load and accelerate degeneration. The impact also kills chondrocytes and damages cartilage matrix beyond the visible fracture. Fracture healing in this metaphyseal bone is generally reliable when fragments are reduced and stabilised, but depressed fragments can subside if loaded too early, and articular damage remains [r2,r10].\n\nSoft tissue injury is the rule rather than the exception. In 103 operatively treated fractures, only 1% had no soft tissue injury on MRI; 77% had a complete tear or avulsion of at least one cruciate or collateral ligament, 91% had lateral meniscus pathology, 44% medial meniscus tears and 68% posterolateral corner injury [r3]. Bleeding and swelling within the tight leg compartments can raise pressure enough to cause acute compartment syndrome, which occurred in 3.1% of 1119 fractures and was associated with younger age and Schatzker VI fractures [r4].",
+    tissueDamage: "The plateau fails when compressive and shear loads exceed the strength of the subchondral plate and cancellous bone. Cortical splitting and articular depression disrupt joint congruity; a step or gap in the cartilage surface and malalignment both concentrate load and accelerate degeneration. The impact also kills chondrocytes and damages cartilage matrix beyond the visible fracture. Fracture healing in this metaphyseal bone is generally reliable when fragments are reduced and stabilised, but depressed fragments can subside if loaded too early, and articular damage remains (clinical convention). Joint damage matters long term: arthroplasty risk after operative fixation was raised in a matched cohort [r10].\n\nSoft tissue injury is the rule rather than the exception. In 103 operatively treated fractures, only 1% had no soft tissue injury on MRI; 77% had a complete tear or avulsion of at least one cruciate or collateral ligament, 91% had lateral meniscus pathology, 44% medial meniscus tears and 68% posterolateral corner injury [r3]. Bleeding and swelling within the tight leg compartments can raise pressure enough to cause acute compartment syndrome, which occurred in 3.1% of 1119 fractures and was associated with younger age and Schatzker VI fractures [r4].",
     structures: [
       { name: "Tibial plateau (bone)", effect: "Split, depression or both; bicondylar fractures may separate the metaphysis from the diaphysis [r2]" },
       { name: "Articular cartilage", effect: "Impact injury, steps and gaps; long-term risk of osteoarthritis and arthroplasty [r10]" },
@@ -79,7 +79,7 @@ export default {
       { name: "Leg compartments", effect: "Acute compartment syndrome in about 3%, more often with Schatzker VI fractures [r4]" }
     ],
     muscles: [
-      { name: "Quadriceps", effect: "Marked arthrogenic muscle inhibition and atrophy from haemarthrosis, pain, surgery and weeks of protected weight-bearing [r11]." },
+      { name: "Quadriceps", effect: "Arthrogenic muscle inhibition can follow knee injury and surgery [r11]; atrophy is expected with pain and weeks of protected weight-bearing (clinical convention)." },
       { name: "Calf and hip muscles", effect: "Disuse atrophy during non-weight-bearing; calf weakness contributes to gait deficits." },
       { name: "Anterior and lateral compartment muscles", effect: "Ischaemic injury if compartment syndrome develops; necrosis and contracture if decompression is delayed [r4]." }
     ],
@@ -92,8 +92,8 @@ export default {
       { system: "Vascular", effect: "Compartment syndrome, popliteal artery injury in fracture-dislocations, and venous thromboembolism during immobilisation [r4,r12]." },
       { system: "Nervous system", effect: "Pain, quadriceps inhibition [r11] and, in high-energy fractures, common peroneal nerve injury." },
       { system: "Musculoskeletal chain", effect: "Weeks of protected weight-bearing cause generalised lower-limb deconditioning, reduced balance and altered gait." },
-      { system: "Endocrine / bone health", effect: "In older adults, the fracture is often a fragility fracture and should prompt osteoporosis assessment [r1]." },
-      { system: "Psychological", effect: "Fear of falling, prolonged time off work and uncertainty about return to sport affect recovery [r9]." }
+      { system: "Endocrine / bone health", effect: "In older adults, a low-energy plateau fracture may be a fragility fracture and should prompt osteoporosis assessment (clinical convention; incidence rises in women over 50 [r1])." },
+      { system: "Psychological", effect: "Fear of falling, prolonged time off work and uncertainty about return to sport may affect recovery (clinical convention)." }
     ]
   },
 
@@ -103,9 +103,9 @@ export default {
       { grade: "Schatzker I", description: "Lateral plateau split without depression; typically younger patients with dense bone [r2].", prognosis: "Good if undisplaced (non-operative) or well fixed" },
       { grade: "Schatzker II", description: "Lateral split with depression of the articular surface; the most common type [r3].", prognosis: "Usually ORIF with elevation and grafting; meniscal injury common [r3]" },
       { grade: "Schatzker III", description: "Pure central depression of the lateral plateau, typically in osteoporotic bone; MRI suggests pure depression without any cortical split is rare [r3].", prognosis: "Elevation and support; risk of subsidence" },
-      { grade: "Schatzker IV", description: "Medial plateau fracture, often higher energy; may be a fracture-dislocation with ligament and neurovascular injury [r12].", prognosis: "Guarded; screen pulses and nerves" },
+      { grade: "Schatzker IV", description: "Medial plateau fracture, often higher energy; may be a fracture-dislocation with ligament and neurovascular injury (clinical convention).", prognosis: "Guarded; screen pulses and nerves" },
       { grade: "Schatzker V", description: "Bicondylar fracture with the metaphysis and diaphysis still in continuity.", prognosis: "Operative; higher complication risk" },
-      { grade: "Schatzker VI", description: "Bicondylar fracture with metaphyseal–diaphyseal dissociation; highest energy.", prognosis: "Strongest predictor of compartment syndrome [r4]; higher arthroplasty risk for bicondylar fractures [r10]" }
+      { grade: "Schatzker VI", description: "Bicondylar fracture with metaphyseal–diaphyseal dissociation; highest energy.", prognosis: "Schatzker VI was a predictor of compartment syndrome [r4]; higher arthroplasty risk for bicondylar fractures [r10]" }
     ]
   },
 
@@ -152,7 +152,7 @@ export default {
     ],
     observation: ["Swelling, bruising, fracture blisters and skin integrity", "Alignment (valgus/varus)", "After fixation: wound healing and gait with aids"],
     palpation: ["Proximal tibia, joint lines and fibular head", "Compartment tension in the leg", "Distal pulses and capillary refill"],
-    rangeOfMotion: ["Not tested acutely before imaging", "After fixation: measure flexion and extension at each session; aim for ≥ 90° flexion by about 4 weeks (clinical convention)"],
+    rangeOfMotion: ["Do not force range acutely before imaging (the Ottawa rules only ask whether the patient can flex to 90°)", "After fixation: measure flexion and extension at each session; aim for ≥ 90° flexion by about 4 weeks (clinical convention)"],
     strength: ["Quadriceps activation and lag", "Hip and ankle strength during protected weight-bearing", "Later: quadriceps and hamstring limb symmetry"],
     neuro: ["Common peroneal nerve function (dorsiflexion, eversion, dorsal foot sensation) in high-energy fractures"],
     functional: ["Gait with aids within weight-bearing limits", "Sit-to-stand, stairs, balance", "Later: single-leg squat, hop tests if returning to sport"],
@@ -186,33 +186,33 @@ export default {
   ],
   redFlags: [
     "Severe or escalating leg pain, pain on passive toe stretch and tense compartments, especially with Schatzker VI or high-energy fractures: suspect acute compartment syndrome. Emergency surgical review for fasciotomy [r4].",
-    "Absent or weak pulses, cold foot or ABI < 0.90 with a medial or bicondylar fracture: suspect popliteal artery injury. Emergency vascular assessment [r12].",
+    "Absent or weak pulses, cold foot or ABI < 0.90 with a medial or bicondylar fracture: suspect popliteal artery injury. Emergency vascular assessment (arterial injury occurred in 21% of knees in one multiligament injury series [r12]).",
     "Foot drop or numbness on the dorsum of the foot: common peroneal nerve injury; document and refer urgently.",
     "Open wound over the fracture: open fracture requiring emergency antibiotics and surgery.",
     "After fixation: wound redness, discharge, fever or rising pain (infection); calf swelling or breathlessness (DVT/PE); new deformity or loss of range (loss of reduction). Arrange urgent medical review."
   ],
 
   management: {
-    principles: "Undisplaced, stable fractures are treated non-operatively with early motion and protected weight-bearing. Displaced, depressed or unstable fractures are usually fixed to restore the articular surface, alignment and stability, with timing dictated by the soft tissues (temporary external fixation is common in high-energy fractures) [r2]. Associated meniscal and ligament injuries are frequent and may be addressed at surgery [r3]. After fixation, early range of motion should be encouraged, post-operative immobilisation appears to offer no benefit, and early weight-bearing is increasingly used in selected cases; the surgeon's fixation determines the loading plan [r7,r8]. Older adults also need falls and bone-health assessment [r1].",
+    principles: "Undisplaced, stable fractures are treated non-operatively with early motion and protected weight-bearing. Displaced, depressed or unstable fractures are usually fixed to restore the articular surface, alignment and stability, with timing dictated by the soft tissues (temporary external fixation is common in high-energy fractures; clinical convention) [r2]. Associated meniscal and ligament injuries are frequent, so the surgeon should be aware of them [r3]. After fixation, early range of motion should be encouraged, post-operative immobilisation appears to offer no benefit, and early weight-bearing is increasingly used in selected cases; the surgeon's fixation determines the loading plan [r7,r8]. Older adults also need falls and bone-health assessment (clinical convention).",
     medical: [
-      { name: "Open reduction and internal fixation (ORIF)", description: "Elevation of depressed fragments with bone graft or substitute and plate/screw fixation for displaced or unstable fractures; the most common operative treatment [r2,r9].", evidence: "moderate", recommendation: "recommended", refs: ["r2", "r9"] },
+      { name: "Open reduction and internal fixation (ORIF)", description: "Elevation of depressed fragments with bone graft or substitute and plate/screw fixation for displaced or unstable fractures; the most common operative treatment in the return-to-sport review [r9]. Support is observational (the 1979 case series [r2] had no readable abstract).", evidence: "limited", recommendation: "recommended", refs: ["r2", "r9"] },
       { name: "Arthroscopically assisted reduction and internal fixation (ARIF)", description: "For selected lateral split/depression fractures; associated with higher return-to-sport rates (83%) than ORIF (60%) in a systematic review of mainly observational studies [r9].", evidence: "limited", recommendation: "consider", refs: ["r9"] },
-      { name: "Temporary spanning external fixation and staged surgery", description: "Used in high-energy fractures with poor soft tissues or compartment syndrome until definitive fixation is safe [r4].", evidence: "limited", recommendation: "consider", refs: ["r4"] },
-      { name: "Non-operative treatment", description: "Hinged brace, early range of motion and protected weight-bearing for undisplaced, stable fractures or patients unfit for surgery [r2].", evidence: "limited", recommendation: "consider", refs: ["r2"] },
-      { name: "Fasciotomy for compartment syndrome", description: "Emergency decompression when compartment syndrome is diagnosed [r4].", evidence: "moderate", recommendation: "recommended", refs: ["r4"] },
-      { name: "Osteoporosis assessment and VTE prophylaxis", description: "Bone-health investigation and treatment in older adults with low-energy fractures [r1], and thromboprophylaxis per protocol during reduced mobility.", evidence: "expert-opinion", recommendation: "recommended", refs: [] }
+      { name: "Temporary spanning external fixation and staged surgery", description: "Used in high-energy fractures with poor soft tissues or compartment syndrome until definitive fixation is safe (clinical convention).", evidence: "expert-opinion", recommendation: "consider", refs: [] },
+      { name: "Non-operative treatment", description: "Hinged brace, early range of motion and protected weight-bearing for undisplaced, stable fractures or patients unfit for surgery (clinical convention; the only source, r2, had no readable abstract).", evidence: "very-limited", recommendation: "consider", refs: ["r2"] },
+      { name: "Fasciotomy for compartment syndrome", description: "Emergency decompression when compartment syndrome is diagnosed (clinical convention; r4 notes prompt fasciotomy but did not test it).", evidence: "expert-opinion", recommendation: "recommended", refs: ["r4"] },
+      { name: "Osteoporosis assessment and VTE prophylaxis", description: "Bone-health investigation and treatment in older adults with low-energy fractures (clinical convention), and thromboprophylaxis per protocol during reduced mobility.", evidence: "expert-opinion", recommendation: "recommended", refs: [] }
     ],
     physio: [
       { name: "Early range-of-motion exercise", description: "Active and active-assisted knee flexion and extension started early after fixation (or as allowed in a brace), progressing range as the surgeon's protocol allows [r8].", evidence: "limited", recommendation: "recommended", refs: ["r8"] },
-      { name: "Protected, progressive weight-bearing", description: "Traditionally touch- or partial weight-bearing for 6–12 weeks; early weight-bearing appears safe in selected fixation constructs. Follow the surgeon's instructions [r7,r8].", evidence: "limited", recommendation: "recommended", refs: ["r7", "r8"] },
+      { name: "Protected, progressive weight-bearing", description: "Traditionally touch- or partial weight-bearing for about 6–12 weeks (clinical convention); early weight-bearing can be considered safe and effective in selected cases [r7,r8]. Follow the surgeon's instructions.", evidence: "limited", recommendation: "recommended", refs: ["r7", "r8"] },
       { name: "Quadriceps strengthening and proprioceptive training", description: "Isometric then progressive quadriceps strengthening and balance training throughout rehabilitation [r8]. NMES may help overcome inhibition early [r11].", evidence: "limited", recommendation: "recommended", refs: ["r8", "r11"] },
-      { name: "Prolonged post-operative immobilisation", description: "Immobilisation after plate fixation does not appear to benefit patients and increases stiffness risk [r8].", evidence: "limited", recommendation: "not-recommended", refs: ["r8"] },
+      { name: "Prolonged post-operative immobilisation", description: "Immobilisation after plate fixation does not appear to benefit patients [r8]; stiffness is a recognised risk (clinical convention).", evidence: "limited", recommendation: "not-recommended", refs: ["r8"] },
       { name: "Gait retraining with aids and falls prevention", description: "Teach safe gait within weight-bearing limits and address falls risk in older adults (expert opinion).", evidence: "expert-opinion", recommendation: "recommended", refs: [] }
     ],
     education: [
       "This is a break into the knee joint itself, so the bone, cartilage and often the meniscus or ligaments are involved.",
       "Moving the knee early is safe and important, but loading must follow your surgeon's plan so the joint surface does not sink.",
-      "Bone usually heals in about 3–4 months, but full recovery of strength and function often takes 6–12 months.",
+      "Bone usually takes around 3 months or more to unite, but full recovery of strength and function often takes much longer (clinical convention).",
       "Report increasing leg pain, numbness, a cold foot, wound problems or calf swelling straight away.",
       "Some people develop knee arthritis years later; staying strong and active and keeping a healthy weight help."
     ]
@@ -289,7 +289,7 @@ export default {
   },
   prognosis: "Most fractures unite, but function is often not fully restored. About 70% return to sport overall, with lower rates after ORIF and frame fixation [r9]. Post-traumatic osteoarthritis is a major long-term concern: 10 years after operative fixation, 7.3% had undergone total knee arthroplasty compared with 1.8% of matched controls (hazard ratio 5.29), with higher risk in older patients and bicondylar fractures [r10]. Associated meniscal and ligament injuries are common and may contribute to later symptoms [r3]. Compartment syndrome, infection and loss of reduction are the main early complications [r4].",
   prevention: [
-    "Falls prevention and osteoporosis assessment and treatment in older adults with low-energy fractures [r1].",
+    "Falls prevention and osteoporosis assessment and treatment in older adults with low-energy fractures (clinical convention).",
     "Road safety measures for pedestrians and motorcyclists (general advice)."
   ],
   clinicalPearls: [

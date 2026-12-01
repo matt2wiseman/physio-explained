@@ -17,9 +17,9 @@ export default {
     { label: "Imaging", value: "Weight-bearing radiographs if needed; MRI is usually not indicated first-line" },
     { label: "Prevalence", value: "Present on MRI in 19–56% of people aged 50–90; most are asymptomatic" },
     { label: "Peak age", value: "Over 35 years; most common from 50 onwards" },
-    { label: "Typical recovery", value: "Improvement over 3–6 months, continuing to 2 years" }
+    { label: "Typical recovery", value: "Gradual improvement over months; trial follow-up to 2 years" }
   ],
-  overview: "A degenerative meniscal lesion develops slowly, without significant trauma, in a person older than 35 years; it typically involves a horizontal cleavage of the medial posterior horn [r1]. Meniscal tears are a common incidental finding on MRI in middle-aged and older adults and frequently do not cause symptoms [r2]. In this age group meniscal damage is better viewed as a feature of early knee osteoarthritis than as an isolated injury [r3].\n\nHigh-quality trials have changed practice. Arthroscopic partial meniscectomy (APM) was no better than sham surgery, including for patients with catching or locking [r4,r5], and was not superior to supervised exercise therapy [r6,r7]. The ESSKA consensus states that APM should not be offered as first-line treatment [r1], and a BMJ Rapid Recommendation advises against arthroscopy for degenerative knee disease [r8]. The physiotherapist therefore leads first-line care: education, progressive exercise therapy and load management.",
+  overview: "A degenerative meniscal lesion develops slowly, without significant trauma, in a person older than 35 years; it typically involves a horizontal cleavage of the meniscus, most commonly in the body or posterior horn of the medial meniscus [r1]. Meniscal tears are a common incidental finding on MRI in middle-aged and older adults and frequently do not cause symptoms [r2]. In this age group meniscal damage is better viewed as a feature of early knee osteoarthritis than as an isolated injury [r3].\n\nHigh-quality trials have changed practice. Arthroscopic partial meniscectomy (APM) was no better than sham surgery, including for patients with catching or locking [r4,r5], and was not superior to supervised exercise therapy [r6,r7]. The ESSKA consensus states that APM should not be offered as first-line treatment [r1], and a BMJ Rapid Recommendation advises against arthroscopy for degenerative knee disease [r8]. The physiotherapist therefore leads first-line care: education, progressive exercise therapy and load management.",
 
   epidemiology: {
     text: "In a population-based MRI study of 991 adults aged 50–90 years, the prevalence of a meniscal tear or destruction ranged from 19% in women aged 50–59 to 56% in men aged 70–90, and 61% of people with a tear had no knee pain, aching or stiffness in the previous month [r2]. Among people with radiographic osteoarthritis, tears were equally common with and without symptoms (63% vs 60%) [r2]. A meta-analysis found strong evidence that age over 60, male sex, work-related kneeling and squatting, and climbing more than 30 flights of stairs a day are risk factors for degenerative tears [r9].",
@@ -77,7 +77,7 @@ export default {
       { name: "Meniscal roots", effect: "Posterior root tears cause extrusion and rapid compartment overload" }
     ],
     muscles: [
-      { name: "Quadriceps", effect: "Weakness and arthrogenic muscle inhibition from effusion and pain; strength deficits improve with exercise therapy [r6,r12]" },
+      { name: "Quadriceps", effect: "Weakness and arthrogenic muscle inhibition from effusion and pain; strength improves with exercise therapy [r6]; effusion and pain also inhibit quadriceps activation [r12]" },
       { name: "Hip abductors", effect: "Weakness increases knee adduction moment and medial compartment load" },
       { name: "Hamstrings and calf", effect: "Guarding and reduced use; contribute to stiffness and altered gait" }
     ],
@@ -89,7 +89,7 @@ export default {
     ],
     systems: [
       { system: "Nervous system", effect: "Pain arises from synovium, capsule, subchondral bone and innervated meniscal horns. Central sensitisation and pain beliefs influence symptom severity, so MRI findings correlate poorly with pain [r2]." },
-      { system: "Immune / inflammatory", effect: "Synovitis is common and fluctuates, explaining intermittent swelling and pain flares [r11]." },
+      { system: "Immune / inflammatory", effect: "Effusion-synovitis is common in people with meniscal tear and osteoarthritis [r11]; its fluctuation is a plausible explanation for intermittent swelling and pain flares (clinical reasoning)." },
       { system: "Musculoskeletal chain", effect: "Reduced knee flexion and extension moments, weaker hip abductors and avoidance of stairs and squatting further decondition the limb." },
       { system: "Psychological", effect: "Being told the knee has a 'tear' encourages fear of movement and expectation of surgery; reassurance and explanation of normal age-related findings are therapeutic." },
       { system: "Long-term joint health", effect: "Meniscal damage is a marker and driver of incipient osteoarthritis; removing meniscal tissue may add to that risk [r3]." }
@@ -107,7 +107,7 @@ export default {
   },
 
   timeframes: {
-    summary: "There is no tissue-healing timeline: improvement comes from settling synovitis, restoring muscle function and managing load. Expect gradual improvement over 3–6 months with exercise therapy, continuing to 2 years.",
+    summary: "There is no tissue-healing timeline: improvement comes from settling synovitis, restoring muscle function and managing load. Expect gradual improvement over months with exercise therapy; trials followed people for 2 years.",
     healing: [
       { phase: "Flare & synovitis settling", startDay: 0, endDay: 28, description: "Pain and effusion settle with load modification and early exercise" },
       { phase: "Neuromuscular adaptation", startDay: 14, endDay: 84, description: "Early gains in function and confidence; quadriceps activation improves" },
@@ -127,7 +127,7 @@ export default {
       "Gradual onset of medial (less often lateral) knee pain without significant trauma, sometimes after a minor twist or rising from a squat",
       "Pain with squatting, kneeling, stairs and turning",
       "Intermittent swelling and stiffness, especially after activity",
-      "Catching or clicking sensations (these are common and do not predict benefit from surgery) [r5]",
+      "Catching or occasional locking sensations (common, and in a sham-controlled trial they did not predict benefit from surgery) [r5]",
       "Night pain or pain at rest during flares"
     ],
     signs: [
@@ -185,21 +185,21 @@ export default {
     "Sudden severe knee pain without trauma, night pain or inability to weight-bear in an older adult: suspect subchondral insufficiency fracture or osteonecrosis. Arrange MRI and medical review; protect weight-bearing.",
     "Hot, red, swollen knee with fever or systemic illness: suspect septic arthritis or crystal arthropathy. Refer for same-day aspiration.",
     "Unremitting night pain, weight loss or a history of cancer: arrange imaging to exclude tumour [r1].",
-    "After arthroscopy, calf pain, swelling or breathlessness: suspect DVT or PE, which occur after about 4 per 1000 procedures, and refer urgently [r15]."
+    "After arthroscopy, calf pain, swelling or breathlessness: suspect DVT or PE and refer urgently. A meta-analysis reported symptomatic DVT in about 4 per 1000 procedures, with pulmonary embolism also reported [r15]."
   ],
 
   management: {
-    principles: "Start with explanation, reassurance and supervised, progressive exercise therapy. Explain that meniscal tears are common, often painless findings with age [r2] and that surgery offers no extra benefit for most people [r4,r6,r7]. APM should not be the first line of treatment [r1], and the BMJ Rapid Recommendation makes a strong recommendation against arthroscopy for degenerative knee disease, including people with mechanical symptoms [r8]. ESSKA suggests that APM can be considered only after a standardised clinical and radiological evaluation and an unsatisfactory response to about 3 months of non-operative care [r1,r13]. Even then, placebo-controlled data show no added benefit in people with catching, locking or failed conservative care [r5,r16]. Address body weight, activity levels and coexisting osteoarthritis.",
+    principles: "Start with explanation, reassurance and supervised, progressive exercise therapy. Explain that meniscal tears are common, often painless findings with age [r2] and that surgery offers no extra benefit for most people [r4,r6,r7]. APM should not be the first line of treatment [r1], and the BMJ Rapid Recommendation makes a strong recommendation against arthroscopy for degenerative knee disease, including people with catching or other mechanical symptoms; the only possible exception is a true locked knee (cannot fully extend), which needs orthopaedic review [r8]. ESSKA suggests that APM can be considered only after a standardised clinical and radiological evaluation and an unsatisfactory response to about 3 months of non-operative care [r1,r13]. Even then, placebo-controlled data show no added benefit in people with catching, locking or failed conservative care [r5,r16]. Address body weight, activity levels and coexisting osteoarthritis.",
     medical: [
       { name: "Arthroscopic partial meniscectomy as first-line treatment", description: "No better than sham surgery at 12 and 24 months [r4,r16] and not superior to exercise therapy [r6,r7,r17]. Small, short-lived benefit at best, with harms including DVT, pulmonary embolism, infection and death [r15].", evidence: "strong", recommendation: "not-recommended", refs: ["r4", "r16", "r6", "r7", "r15", "r8"] },
       { name: "APM after failed non-operative care", description: "ESSKA allows consideration after about 3 months of unsatisfactory non-operative care with persistent symptoms [r1,r13]. However, the BMJ guideline recommends against it [r8], and sham-controlled data show no extra benefit in those with mechanical symptoms or failed conservative care [r5,r16].", evidence: "conflicting", recommendation: "consider", refs: ["r1", "r13", "r8", "r5", "r16"] },
       { name: "Arthroscopic lavage and debridement", description: "Part of 'arthroscopy for degenerative knee'; no meaningful benefit and recognised harms [r15,r8].", evidence: "strong", recommendation: "not-recommended", refs: ["r15", "r8"] },
       { name: "Simple analgesia and topical or oral NSAIDs", description: "Short courses to manage flares and allow exercise participation; consider comorbidities.", evidence: "expert-opinion", recommendation: "consider", refs: [] },
-      { name: "Intra-articular corticosteroid injection", description: "For a painful flare with effusion and synovitis, to settle inflammation and quadriceps inhibition so exercise can progress [r12].", evidence: "limited", recommendation: "consider", refs: ["r12"] }
+      { name: "Intra-articular corticosteroid injection", description: "For a painful flare with effusion and synovitis, to settle inflammation and quadriceps inhibition so exercise can progress. A narrative review states it may be effective when inflammation is prominent; it is not specific to meniscal tears [r12].", evidence: "very-limited", recommendation: "consider", refs: ["r12"] }
     ],
     physio: [
-      { name: "Supervised progressive exercise therapy", description: "12 weeks of neuromuscular and strength training, 2–3 sessions per week, progressed by pain and effusion response. Equivalent to APM for function at 2 years, with better short-term thigh strength [r6,r7,r17,r18].", evidence: "strong", recommendation: "recommended", refs: ["r6", "r7", "r17", "r18"] },
-      { name: "Education and reassurance", description: "Explain that tears are common age-related findings, that pain is not a measure of damage, and that exercise is the evidence-based first step. Discuss the evidence on surgery honestly [r2,r3].", evidence: "moderate", recommendation: "recommended", refs: ["r2", "r3"] },
+      { name: "Supervised progressive exercise therapy", description: "12 weeks of neuromuscular and strength training, 2–3 sessions per week, progressed by pain and effusion response. Equivalent to APM for function at 2 years, with better short-term thigh strength [r6,r7,r17,r18]. The evidence is mainly equivalence trials against surgery; the clinical practice guideline (r18) could not be read beyond its abstract.", evidence: "moderate", recommendation: "recommended", refs: ["r6", "r7", "r17", "r18"] },
+      { name: "Education and reassurance", description: "Explain that tears are common age-related findings, that pain is not a measure of damage, and that exercise is the evidence-based first step. Discuss the evidence on surgery honestly [r2,r3]. Support is epidemiological and from a narrative review rather than trials of education itself.", evidence: "limited", recommendation: "recommended", refs: ["r2", "r3"] },
       { name: "Load and activity management", description: "Temporarily reduce deep loaded flexion, kneeling and prolonged stairs during flares while staying active; return gradually.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Strategies for arthrogenic muscle inhibition", description: "Effusion control, cryotherapy, TENS or NMES to support quadriceps activation when inhibition limits training [r12].", evidence: "limited", recommendation: "consider", refs: ["r12"] },
       { name: "Weight management and general physical activity", description: "Support weight loss and aerobic activity in people who are overweight, as for knee osteoarthritis.", evidence: "expert-opinion", recommendation: "recommended", refs: [] }
@@ -207,7 +207,7 @@ export default {
     education: [
       "Meniscal tears are very common in people over 50, including many with no knee pain at all. The tear on your scan may not be the source of your pain.",
       "Keyhole surgery to trim the meniscus works no better than a sham operation or a good exercise program for most people.",
-      "A 12-week exercise program improves pain and function and makes your thigh muscles stronger than surgery does.",
+      "A 12-week exercise program improved function about as much as surgery in trials, and thigh strength was better in the short term.",
       "Some pain during exercise is acceptable if it settles within 24 hours and swelling does not increase.",
       "Clicking and catching are common and usually settle; true locking, where the knee cannot straighten, needs review."
     ]
@@ -280,7 +280,7 @@ export default {
     ],
     tests: ["30 s chair stand", "Single-leg step-down quality", "Hop tests in younger or athletic patients"]
   },
-  prognosis: "Most people improve over 3–12 months with exercise therapy. In trials, 19% of people allocated to exercise crossed over to surgery by 2 years without additional benefit [r6], 29% in the ESCAPE trial [r7], and 30% within 6 months in people with osteoarthritis [r17]. Outcomes after APM were no better than sham surgery at 24 months [r16]. Degenerative meniscal damage is part of the osteoarthritis process, so some people will progress over years; staying strong and active, and managing body weight, are the main modifiable factors [r3].",
+  prognosis: "Most people improve gradually over months with exercise therapy. In trials, 19% of people allocated to exercise crossed over to surgery by 2 years without additional benefit [r6], 29% in the ESCAPE trial [r7], and 30% within 6 months in people with osteoarthritis [r17]. Outcomes after APM were no better than sham surgery at 24 months [r16]. Degenerative meniscal damage is part of the osteoarthritis process, so some people will progress over years; staying strong and active, and managing body weight, are the main modifiable factors [r3].",
   prevention: [
     "Maintain quadriceps and hip strength and healthy body weight through middle age.",
     "Limit prolonged occupational kneeling and squatting where possible, or use knee protection and breaks [r9]."
