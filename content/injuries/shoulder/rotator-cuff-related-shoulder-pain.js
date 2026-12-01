@@ -15,7 +15,7 @@ export default {
     { label: "Typical recovery", value: "Usually months of progressive loading; symptoms can persist or recur" },
     { label: "Return to sport", value: "Criteria-based, commonly about 3–6 months for overhead athletes (clinical convention)" },
     { label: "Key test", value: "Cluster of findings: painful arc, pain on resisted tests, Hawkins–Kennedy and Neer (no single test is diagnostic)" },
-    { label: "Imaging", value: "Not routine; ultrasound if no improvement after about 6 weeks or a full-thickness tear is suspected" },
+    { label: "Imaging", value: "Not routine; ultrasound can be considered after about 6 weeks of symptoms or if a full-thickness tear is suspected" },
     { label: "Peak age", value: "About 50 years (peak consultation incidence for shoulder conditions)" },
     { label: "Incidence", value: "1.47% of UK adults consult yearly for any shoulder condition" }
   ],
@@ -26,7 +26,7 @@ export default {
     riskFactors: {
       intrinsic: [
         "Age: consultation incidence for shoulder conditions peaks at about 50 years and then plateaus at about 2% [r2]",
-        "Age-related tendon change: structural cuff abnormality is common in people without symptoms, so it indicates susceptibility rather than a cause on its own [r9]",
+        "Age-related tendon change: structural cuff abnormality is common in people without symptoms, so a scan abnormality alone does not show that it is the cause of pain [r9]",
         "Low cuff and scapular-muscle capacity relative to task demands (proposed contributor; prospective evidence is limited)",
         "Poor sleep, high stress, low mood and unhelpful beliefs about the shoulder (proposed modifiers of pain and recovery; modifiable)",
         "Thoracic stiffness or altered scapular motion are often seen, but their causal role is uncertain"
@@ -265,8 +265,8 @@ export default {
       },
       {
         name: "Education, reassurance and activity advice",
-        description: "Explain that cuff changes are common, that pain does not equal damage, and how to modify and progress provocative tasks. Best-practice advice from a physiotherapist produced outcomes similar to a progressive exercise program in GRASP [r8], and the guideline pairs exercise with education [r4].",
-        evidence: "moderate", recommendation: "recommended", refs: ["r8", "r4"]
+        description: "Explain that cuff changes are common, that pain does not equal damage, and how to modify and progress provocative tasks. Best-practice advice from a physiotherapist produced outcomes similar to a progressive exercise program in GRASP [r8], and the guideline pairs exercise with education [r4]. Evidence for education alone rests mainly on this one trial arm.",
+        evidence: "limited", recommendation: "recommended", refs: ["r8", "r4"]
       },
       {
         name: "Motor control or scapular-focused exercise",

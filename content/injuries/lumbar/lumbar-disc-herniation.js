@@ -12,7 +12,7 @@ export default {
   urgency: "routine",
   summary: "Displacement of disc material through a fissured annulus, usually posterolaterally at L4–5 or L5–S1, irritating a nerve root and causing leg-dominant pain. Most cases settle without surgery.",
   keyFacts: [
-    { label: "Typical recovery", value: "Most improve with non-surgical care; 95% of trial patients reported recovery at 1 year, with or without early surgery" },
+    { label: "Typical recovery", value: "Most improve with non-surgical care; In one trial of severe sciatica lasting 6 to 12 weeks, 95% reported recovery at 1 year, with or without early surgery" },
     { label: "Natural history", value: "Herniations often resorb: pooled 70.4% overall, higher for extrusion and sequestration" },
     { label: "Key test", value: "Straight leg raise (pooled sensitivity 0.92, specificity 0.28 in surgical samples); crossed SLR specificity 0.90" },
     { label: "Imaging", value: "MRI only if surgery or injection is planned, or red flags are present; protrusions are seen in 29–43% of pain-free adults" },
@@ -32,7 +32,7 @@ export default {
       ],
       extrinsic: [
         "Repetitive or sustained lumbar flexion under load, the pattern that produced herniation in a laboratory disc model [r7]",
-        "Physically demanding work with heavy or repeated lifting [r6]",
+        "Physically demanding work (a risk factor for low back pain in general; lifting specifically was not examined) [r6]",
         "Smoking (a risk factor for low back pain in general) [r6]",
         "Prolonged slouched sitting and sudden unprepared loading (common clinical association; not tested in the sources reviewed)"
       ]
@@ -200,7 +200,7 @@ export default {
   redFlags: [
     "EMERGENCY: possible cauda equina syndrome. New urinary retention or loss of bladder sensation, faecal incontinence, saddle (perineal) numbness, new sexual dysfunction, or bilateral leg pain or weakness. Send to an emergency department the same day for urgent MRI and surgical review; incomplete cauda equina syndrome (without retention) has a better prognosis if decompressed before it progresses to retention [r14].",
     "Progressive or severe motor deficit (for example foot drop, or loss of one grade of power on serial testing): arrange urgent spinal surgical review, ideally within 24 hours (clinical convention).",
-    "Features of fracture, malignancy or infection: history of cancer, age over about 50 with unexplained pain, prolonged corticosteroid use, severe trauma, fever, weight loss, intravenous drug use, or constant night pain. Few individual flags are strongly informative, so look for combinations [r11].",
+    "Features of fracture, malignancy or infection: history of cancer, age over about 50 with unexplained pain, prolonged corticosteroid use, severe trauma, fever, weight loss, intravenous drug use, or constant night pain (clinical convention). For fracture and malignancy, few individual flags are strongly informative, so look for combinations [r11].",
     "Severe, intractable radicular pain not controlled with appropriate analgesia: seek medical review for analgesic escalation and early specialist opinion.",
     "Bilateral or multi-level neurological signs, or upper motor neuron signs (clonus, extensor plantar): consider myelopathy or central pathology and refer."
   ],
@@ -215,23 +215,23 @@ export default {
       { name: "Microdiscectomy", description: "In severe sciatica of 6–12 weeks, early surgery relieved leg pain faster than prolonged conservative care with surgery if needed, but outcomes at 1 year were similar [r5]. In sciatica lasting 4–12 months, leg pain at 6 months was 2.8 after surgery versus 5.2 after non-operative care (adjusted difference 2.4, 95% CI 1.4–3.4); 34% of the non-operative group crossed over to surgery [r2]. Urgent decompression is indicated for cauda equina syndrome and progressive deficit.", evidence: "moderate", recommendation: "consider", refs: ["r5", "r2"] }
     ],
     physio: [
-      { name: "Education and reassurance on natural history", description: "Explain that most herniations improve, that hurt does not equal harm, and that scan findings are common in pain-free people. Active, individual education that addresses biopsychosocial contributors and self-management is preferred over handing out leaflets [r3,r16,r4].", evidence: "moderate", recommendation: "recommended", refs: ["r3", "r4", "r16"] },
+      { name: "Education and reassurance on natural history", description: "Explain that most herniations improve [r4] and that scan findings are common in pain-free people [r3]. Guidelines recommend education that supports self-management and resumption of normal activities [r16]; delivering it individually rather than as a leaflet is clinical convention.", evidence: "moderate", recommendation: "recommended", refs: ["r3", "r4", "r16"] },
       { name: "Staying active and graded walking", description: "Resume normal activities within symptom limits instead of prolonged rest. Guidelines recommend resumption of normal activities, and the Lancet series lists rest as one of the inappropriately overused responses [r16].", evidence: "moderate", recommendation: "recommended", refs: ["r16"] },
       { name: "Exercise therapy (trunk muscle activation, strengthening and endurance)", description: "The 2021 JOSPT guideline states that physical therapists may use exercise, including trunk strengthening and endurance and specific trunk muscle activation, to reduce pain and disability in acute low back pain with leg pain [r20]. The evidence relates to low back pain with leg pain rather than imaging-confirmed herniation.", evidence: "limited", recommendation: "consider", refs: ["r20"] },
       { name: "Mechanical Diagnosis and Therapy (directional preference exercises)", description: "Repeated movements to find a direction that centralises or reduces leg symptoms, then prescribing that direction (often extension) and avoiding the provocative direction. The JOSPT guideline says physical therapists can use MDT for acute low back pain; the evidence is not specific to radiculopathy [r20].", evidence: "limited", recommendation: "consider", refs: ["r20"] },
       { name: "Neural mobilisation (sliders)", description: "Gentle sliders, not tensioners, once irritability is low. The guideline says physical therapists may use neural mobilisation with other treatments for short-term benefit in chronic low back pain with leg pain; there is no direct evidence for acute radiculopathy in the sources reviewed [r20].", evidence: "limited", recommendation: "consider", refs: ["r20"] },
       { name: "Joint mobilisation or manipulation and soft tissue work", description: "The guideline recommends thrust or non-thrust mobilisation for acute low back pain and says it may be used in chronic low back pain with leg pain. Use for symptom relief to enable movement and avoid forceful end-range techniques into a clearly irritable radiculopathy [r20].", evidence: "limited", recommendation: "consider", refs: ["r20"] },
       { name: "Mechanical traction", description: "The guideline recommends against mechanical traction for chronic low back pain with leg pain because of a lack of benefit when added to other interventions. Acute radiculopathy was not addressed separately [r20].", evidence: "limited", recommendation: "not-recommended", refs: ["r20"] },
-      { name: "Psychosocial screening and pacing", description: "Identify distress, fear of movement and multi-site pain, which increase the risk of persistent disabling low back pain, and address them with graded exposure and activity pacing [r6,r16].", evidence: "moderate", recommendation: "recommended", refs: ["r6", "r16"] },
+      { name: "Psychosocial screening and pacing", description: "Identify distress and multi-site pain, which increase the risk of persistent disabling low back pain [r6]; guidelines recommend psychological programmes for those with persistent symptoms [r16]. Graded exposure and activity pacing for fear of movement are clinical convention.", evidence: "limited", recommendation: "recommended", refs: ["r6", "r16"] },
       { name: "Post-discectomy rehabilitation", description: "The guideline says physical therapists can use general exercise for low back pain after lumbar spine surgery and may use general education covering postsurgical precautions and resuming activity; follow the surgeon's protocol [r20].", evidence: "limited", recommendation: "consider", refs: ["r20"] }
     ],
     education: [
-      "Most disc herniations improve on their own over weeks to months, and the herniated material often shrinks. Your nerve is irritated, not permanently damaged.",
+      "Most disc herniations improve on their own over weeks to months, and the herniated material often shrinks. Your nerve is irritated, and most people recover; tell us promptly if weakness is getting worse.",
       "A scan finding does not equal damage. Many pain-free people have bulges and protrusions, so we treat you and not the picture.",
       "Staying gently active is safer and faster than bed rest. Walk in short, frequent bouts and change position often; avoid sitting for long periods early on.",
       "Leg pain usually reduces before back pain, and numbness can lag behind. The leg pain moving higher up the leg (centralising) is a good sign.",
       "Contact us or go to an emergency department the same day if you develop numbness around the genitals or buttocks, difficulty passing urine, loss of bowel control, or weakness that is getting worse.",
-      "Surgery is an option if severe leg pain does not settle, but it speeds recovery rather than changing the final outcome for most people."
+      "Surgery is an option if severe leg pain does not settle, but it speeds recovery in severe sciatica, with similar 1-year outcomes in one trial; for sciatica lasting 4 to 12 months, another trial found less leg pain at 6 months after surgery."
     ]
   },
 

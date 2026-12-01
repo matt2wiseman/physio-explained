@@ -12,14 +12,14 @@ export default {
   urgency: "emergency",
   summary: "A fracture of the femoral neck or trochanteric region, usually from a sideways fall onto the hip in an older adult with fragile bone. Treated with early surgery, mobilisation within 36 h and multidisciplinary rehab.",
   keyFacts: [
-    { label: "Typical recovery", value: "Most mobility gains in 3–6 months; many never regain pre-fracture mobility" },
+    { label: "Typical recovery", value: "Recovery takes months; mobility gains often continue over 6–12 months, and many people do not regain pre-fracture mobility (clinical teaching)" },
     { label: "Key priority", value: "Surgery within 24–48 h and mobilisation within 36 h of surgery" },
     { label: "Imaging", value: "AP pelvis and lateral hip radiograph; MRI if clinical suspicion persists despite normal films" },
     { label: "Peak age", value: "Mean about 85 years; about 75% women" },
     { label: "Mortality", value: "Roughly 1 in 5 die within a year; 5–8× higher risk of death in the first 3 months" },
     { label: "Mechanism", value: "Sideways fall with impact on the greater trochanter" }
   ],
-  overview: "Hip fracture is a fracture of the proximal femur, either inside the joint capsule (femoral neck) or outside it (intertrochanteric and subtrochanteric). It is the archetypal fragility fracture: most occur when an older person with osteoporosis falls sideways onto the greater trochanter [r1,r3]. Hip fracture causes a sudden loss of mobility and independence, and older adults have a 5–8-fold higher risk of death in the first 3 months afterwards [r2].\n\nNearly all patients are treated surgically, ideally within 24–48 hours [r4]. The physiotherapist's role starts on the day after surgery: mobilisation within 36 hours roughly doubles the odds of discharge within 30 days [r6], and weight-bearing restrictions should be avoided [r7]. Multidisciplinary, orthogeriatric rehabilitation reduces death or loss of independence [r8], and structured gait, balance, functional and progressive resistance training improve mobility in hospital and after discharge [r9,r10]. Secondary prevention of falls and fractures is part of every plan [r11].",
+  overview: "Hip fracture is a fracture of the proximal femur, either inside the joint capsule (femoral neck) or outside it (intertrochanteric and subtrochanteric). It is the archetypal fragility fracture: most occur when an older person with osteoporosis falls sideways onto the greater trochanter [r3]; osteoporosis as the underlying bone fragility is clinical teaching. Hip fracture causes a sudden loss of mobility and independence, and older adults have a 5–8-fold higher risk of death in the first 3 months afterwards [r2].\n\nNearly all patients are treated surgically, ideally within 24–48 hours [r4]. The physiotherapist's role starts on the day of or day after surgery: mobilisation within 36 hours roughly doubles the odds of discharge within 30 days [r6], and weight-bearing restrictions should be avoided [r7]. Multidisciplinary, orthogeriatric rehabilitation reduces death or loss of independence [r8], and structured gait, balance, functional and progressive resistance training improve mobility in hospital and after discharge [r9,r10]. Secondary prevention of falls and fractures is part of every plan [r11].",
 
   epidemiology: {
     text: "An international study of over 4.1 million hip fractures in people aged 50 years and older found age- and sex-standardised incidence rates from 95.1 per 100,000 in Brazil to 315.9 per 100,000 in Denmark. Rates are falling in most countries, but the annual number of hip fractures is projected to nearly double from 2018 to 2050 as populations age; 1-year all-cause mortality ranged from 14.4% to 28.3% [r1]. A meta-analysis of Spanish registries (55,680 patients) reported a mean age of 84.6 years, 75% women, 58% extracapsular fractures, delirium in 42% and 1-year mortality of 18% [r5]. Ninety-eight per cent of hip fractures result from a fall [r3].",
@@ -28,8 +28,8 @@ export default {
         "Older age and female sex [r4]",
         "Osteoporosis or other metabolic bone disease (modifiable with treatment) [r4,r11]",
         "Previous fragility fracture [r4]",
-        "Low body mass index and reduced trochanteric soft tissue (modifiable) [r4]",
-        "Falls risk: sarcopenia, impaired balance, slow protective responses, cognitive impairment, visual impairment (partly modifiable) [r3,r4]"
+        "Low body mass index (modifiable) [r4]; thin trochanteric soft tissue is a proposed contributor (clinical teaching)",
+        "Increased falls risk is a modifiable risk factor [r4]; contributors such as sarcopenia, impaired balance, slow protective responses, cognitive and visual impairment are clinical teaching"
       ],
       extrinsic: [
         "Medications that increase falls risk (sedatives, antihypertensives) or reduce bone density (corticosteroids) (modifiable) [r4]",
@@ -48,7 +48,7 @@ export default {
       "The greater trochanter strikes the floor with little soft-tissue padding to absorb the energy [r3].",
       "Impact force passes medially through the trochanter into the femoral neck and intertrochanteric region.",
       "Osteoporotic cortical and trabecular bone fails: an intracapsular (neck) or extracapsular (trochanteric) fracture results.",
-      "The patient is usually unable to stand; the leg lies shortened and externally rotated as muscle pull displaces the fragments [r4].",
+      "The patient is usually unable to stand; the leg lies shortened and externally rotated [r4].",
       "If the person cannot get up, a 'long lie' adds risks of dehydration, pressure injury, hypothermia and rhabdomyolysis."
     ],
     variants: [
@@ -82,7 +82,7 @@ export default {
     muscles: [
       { name: "Hip abductors", effect: "Pain inhibition, surgical trauma (lateral approaches, nail insertion) and disuse cause weakness and a Trendelenburg gait" },
       { name: "Quadriceps and hip extensors", effect: "Rapid disuse atrophy in already sarcopenic muscle reduces sit-to-stand and stair ability" },
-      { name: "Iliopsoas and adductors", effect: "Spasm and muscle pull shorten and externally rotate the limb before fixation [r4]" }
+      { name: "Iliopsoas and adductors", effect: "Muscle spasm and pull are thought to contribute to the shortened, externally rotated limb before fixation (clinical teaching)" }
     ],
     cellular: [
       { phase: "Haematoma and inflammation", timing: "0–7 days", description: "Bleeding forms a fracture haematoma; platelets, neutrophils and macrophages release cytokines and growth factors." },
@@ -105,7 +105,7 @@ export default {
     grades: [
       { grade: "Intracapsular, undisplaced", description: "Femoral neck fracture with preserved alignment (including impacted valgus fractures).", prognosis: "Usually internal fixation with screws; risk of later displacement, nonunion or AVN" },
       { grade: "Intracapsular, displaced", description: "Femoral neck fracture with displacement; head blood supply likely disrupted.", prognosis: "Usually hemiarthroplasty or total hip arthroplasty" },
-      { grade: "Extracapsular, trochanteric", description: "Intertrochanteric or pertrochanteric fracture, stable or unstable depending on comminution [r5].", prognosis: "Sliding hip screw or intramedullary nail; union usual" },
+      { grade: "Extracapsular, trochanteric", description: "Intertrochanteric or pertrochanteric fracture, stable or unstable depending on comminution (clinical teaching).", prognosis: "Sliding hip screw or intramedullary nail; union usual" },
       { grade: "Extracapsular, subtrochanteric", description: "Fracture just below the lesser trochanter.", prognosis: "Intramedullary nail; higher implant stresses and slower recovery" }
     ]
   },
@@ -138,7 +138,7 @@ export default {
     ],
     signs: [
       "Shortened and externally rotated leg (displaced fractures) [r4]",
-      "Pain on any hip movement, especially log roll and axial loading",
+      "Pain on any hip movement (do not provoke it with log roll or axial loading before imaging has excluded a fracture)",
       "Bruising or haematoma over the greater trochanter [r3]",
       "Unable to perform an active straight-leg raise",
       "Signs of a long lie: pressure areas, dehydration, hypothermia"
@@ -148,7 +148,7 @@ export default {
   assessment: {
     subjective: [
       "Fall details: direction, cause (trip, dizziness, syncope, chest pain, weakness), witnessed or not, time on the floor",
-      "Pre-fracture mobility, aids, falls history, home set-up, stairs and support [r9]",
+      "Pre-fracture mobility, aids, falls history, home set-up, stairs and support",
       "Cognition and delirium screen (e.g. 4AT); history of dementia [r5]",
       "Medications affecting falls and bone (sedatives, antihypertensives, corticosteroids, osteoporosis treatment) [r4]",
       "Comorbidities: cardiac, respiratory, renal, diabetes, malignancy (pathological fracture)",
@@ -167,14 +167,14 @@ export default {
     ],
     specialTests: [
       { name: "Active straight-leg raise", purpose: "Screen for hip fracture when radiographs are pending or equivocal", procedure: "Patient supine. Ask them to lift the straight leg off the bed.", positive: "Inability to lift the leg or severe groin pain suggests fracture; image before mobilising.", refs: [] },
-      { name: "Log roll", purpose: "Low-load test for intra-articular or femoral neck pathology", procedure: "Gently roll the extended leg into internal and external rotation.", positive: "Groin pain or guarding.", refs: [] },
+      { name: "Log roll", purpose: "Low-load test for intra-articular or femoral neck pathology once a fracture has been excluded on imaging; not for a suspected, unimaged fracture", procedure: "Gently roll the extended leg into internal and external rotation.", positive: "Groin pain or guarding.", refs: [] },
       { name: "4AT delirium screen", purpose: "Rapid screen for delirium, the commonest post-operative complication [r5]", procedure: "Assess alertness, orientation (AMT4), attention (months backwards) and acute change or fluctuating course.", positive: "Score ≥4 suggests possible delirium; inform the medical team.", refs: [] }
     ],
     clinicalRules: [],
     outcomeMeasures: [
       { name: "Cumulated Ambulation Score (CAS)", use: "Basic mobility in the first post-operative days" },
       { name: "New Mobility Score / Parker Mobility Score", use: "Pre-fracture and post-fracture mobility; reduced by weight-bearing restrictions [r7]" },
-      { name: "Timed Up and Go and gait speed", use: "Mobility and falls risk during rehabilitation [r9]" },
+      { name: "Timed Up and Go and gait speed", use: "Mobility and falls risk during rehabilitation" },
       { name: "Six-minute walk test", use: "Walking endurance; improved by resistance training after discharge [r9]" },
       { name: "Short Physical Performance Battery", use: "Lower-limb function (balance, gait speed, chair stands)" }
     ],
@@ -203,27 +203,27 @@ export default {
   ],
 
   management: {
-    principles: "Hip fracture care is multidisciplinary and time-critical. Patients should have surgery within 24–48 hours, with analgesia (including regional nerve blocks), fluid and delirium management, VTE prophylaxis and antibiotic prophylaxis [r4]. Orthogeriatric, multidisciplinary rehabilitation reduces the combined risk of death or deterioration in residential status (RR 0.88; 25 patients treated to avoid one poor outcome) [r8].\n\nThe physiotherapist mobilises the patient as soon as possible, ideally the day of or day after surgery and within 36 hours [r6], with weight-bearing as tolerated because restrictions reduce mobility without reducing load through the limb [r7]. In hospital and after discharge, structured programs of gait, balance and functional training, with progressive resistance training, improve mobility [r9,r10]. Every patient needs secondary prevention: osteoporosis treatment, a falls risk assessment and exercise [r11]. Discuss goals early and honestly with patients and families; recovery is often incomplete.",
+    principles: "Hip fracture care is multidisciplinary and time-critical. Patients should have surgery within 24–48 hours [r4], with analgesia, delirium management, VTE prophylaxis and antibiotic prophylaxis [r4]; regional nerve blocks are common practice (clinical teaching). Orthogeriatric, multidisciplinary rehabilitation reduces the combined risk of death or deterioration in residential status (RR 0.88; 25 patients treated to avoid one poor outcome) [r8].\n\nThe physiotherapist mobilises the patient as soon as possible, ideally the day of or day after surgery and within 36 hours [r6], with weight-bearing as tolerated because restrictions reduce mobility without reducing load through the limb [r7]. In hospital and after discharge, structured programs of gait, balance and functional training, with progressive resistance training, improve mobility [r9,r10]. Every patient needs secondary prevention: osteoporosis treatment [r11], a falls risk assessment and exercise (clinical teaching). Discuss goals early and honestly with patients and families; recovery is often incomplete.",
     medical: [
-      { name: "Early surgery (within 24–48 h)", description: "Internal fixation for undisplaced intracapsular fractures; hemiarthroplasty or total hip arthroplasty for displaced intracapsular fractures; sliding hip screw or intramedullary nail for extracapsular fractures [r4].", evidence: "moderate", recommendation: "recommended", refs: ["r4"] },
-      { name: "Analgesia including regional nerve block", description: "Fascia iliaca or femoral nerve block plus multimodal analgesia limits opioid use and helps prevent delirium [r4].", evidence: "moderate", recommendation: "recommended", refs: ["r4"] },
-      { name: "VTE and antibiotic prophylaxis; delirium prevention", description: "Standard peri-operative bundle: thromboprophylaxis, antistaphylococcal antibiotics, and multicomponent delirium prevention [r4].", evidence: "moderate", recommendation: "recommended", refs: ["r4"] },
+      { name: "Early surgery (within 24–48 h)", description: "The surgical approach is based on fracture type and location [r4]. Typically internal fixation for undisplaced intracapsular fractures, hemiarthroplasty or total hip arthroplasty for displaced intracapsular fractures, and sliding hip screw or intramedullary nail for extracapsular fractures (clinical teaching).", evidence: "limited", recommendation: "recommended", refs: ["r4"] },
+      { name: "Analgesia including regional nerve block", description: "Fascia iliaca or femoral nerve block plus multimodal analgesia is common practice to limit opioid use and delirium risk (clinical teaching; not covered in the cited review abstract).", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
+      { name: "VTE and antibiotic prophylaxis; delirium prevention", description: "Standard peri-operative bundle: thromboprophylaxis and antistaphylococcal antibiotics, with alertness for delirium [r4].", evidence: "limited", recommendation: "recommended", refs: ["r4"] },
       { name: "Orthogeriatric multidisciplinary care", description: "Rehabilitation led by a geriatrician or rehabilitation physician with a multidisciplinary team reduced death or deterioration in residential status at 6–12 months (RR 0.88, 95% CI 0.80–0.98) [r8].", evidence: "moderate", recommendation: "recommended", refs: ["r8"] },
-      { name: "Osteoporosis treatment after hip fracture", description: "Annual intravenous zoledronic acid started within 90 days of surgery reduced new clinical fractures by 35% and all-cause deaths by 28% [r11]. Treatment rates vary widely internationally [r1].", evidence: "strong", recommendation: "recommended", refs: ["r11", "r1"] },
-      { name: "Non-operative management", description: "Reserved for patients too unwell for anaesthesia or at the end of life; associated with worse pain and mobility [r4].", evidence: "limited", recommendation: "consider", refs: ["r4"] }
+      { name: "Osteoporosis treatment after hip fracture", description: "Annual intravenous zoledronic acid started within 90 days of surgery reduced new clinical fractures by 35% and all-cause deaths by 28% [r11]. Treatment rates vary widely internationally [r1]. Based on one placebo-controlled trial.", evidence: "moderate", recommendation: "recommended", refs: ["r11", "r1"] },
+      { name: "Non-operative management", description: "Can be considered for patients who are not good surgical candidates [r4]; reserved in practice for those too unwell for anaesthesia or at the end of life (clinical teaching).", evidence: "limited", recommendation: "consider", refs: ["r4"] }
     ],
     physio: [
-      { name: "Mobilisation within 36 h of surgery", description: "Sit out of bed and stand or walk with an aid on the day of or day after surgery. Early mobilisation was associated with twice the adjusted odds of discharge by 30 days (OR 2.08, 95% CI 2.00–2.16) in 135,105 patients [r6].", evidence: "moderate", recommendation: "recommended", refs: ["r6"] },
+      { name: "Mobilisation within 36 h of surgery", description: "Sit out of bed and stand or walk with an aid on the day of or day after surgery. Early mobilisation was associated with twice the adjusted odds of discharge by 30 days (OR 2.08, 95% CI 2.00–2.16) in 135,105 patients in an observational registry analysis [r6].", evidence: "limited", recommendation: "recommended", refs: ["r6"] },
       { name: "Weight-bearing as tolerated", description: "Older adults cannot reliably limit load: patients told to partial weight-bear walked more slowly and had lower mobility scores without any difference in actual limb load [r7].", evidence: "limited", recommendation: "recommended", refs: ["r7"] },
       { name: "In-hospital gait, balance and functional training", description: "Mobility strategies in hospital may moderately improve mobility (SMD 0.53); gait, balance and functional training probably improve mobility (SMD 0.57) [r9].", evidence: "moderate", recommendation: "recommended", refs: ["r9"] },
-      { name: "Post-hospital structured exercise with progressive resistance training", description: "After discharge, mobility programs improve mobility (SMD 0.32) and walking speed with high-certainty evidence; resistance training increased 6-minute walk distance by about 56 m, and multicomponent programs had the largest effect [r9]. Programs including progressive resistance exercise were more effective in meta-regression [r10].", evidence: "strong", recommendation: "recommended", refs: ["r9", "r10"] },
+      { name: "Post-hospital structured exercise with progressive resistance training", description: "After discharge, mobility programs improve mobility (SMD 0.32) and walking speed with high-certainty evidence; training classified as primarily resistance exercise may increase 6-minute walk distance by about 56 m (low-certainty evidence), and multicomponent programs probably had the largest effect on mobility (moderate certainty) [r9]. Programs including progressive resistance exercise were more effective in meta-regression [r10].", evidence: "strong", recommendation: "recommended", refs: ["r9", "r10"] },
       { name: "Hip protectors in residential care", description: "Reduce hip fracture risk slightly in nursing or residential care (RR 0.82, 95% CI 0.67–1.00), but not in community-dwelling people; adherence is poor [r12].", evidence: "moderate", recommendation: "consider", refs: ["r12"] },
-      { name: "Restricted weight-bearing or delayed mobilisation", description: "Bed rest and weight-bearing restrictions reduce mobility and delay discharge in older adults [r6,r7].", evidence: "moderate", recommendation: "not-recommended", refs: ["r6", "r7"] },
+      { name: "Restricted weight-bearing or delayed mobilisation", description: "Weight-bearing restrictions were associated with lower mobility scores and gait speed in a small pre-post study [r7], and late mobilisation was associated with lower odds of discharge in a registry analysis [r6].", evidence: "limited", recommendation: "not-recommended", refs: ["r6", "r7"] },
       { name: "Hip protectors for community-dwelling older adults", description: "Little or no effect on hip fracture risk in the community (RR 1.15, 95% CI 0.84–1.58) [r12].", evidence: "moderate", recommendation: "not-recommended", refs: ["r12"] }
     ],
     education: [
       "Getting up and walking soon after surgery is safe and speeds recovery. The repair or new joint is designed to take your weight.",
-      "Recovery takes months. Most improvement happens in the first 3–6 months, and continuing exercise after you go home makes a real difference.",
+      "Recovery takes months. Improvement often continues for 6–12 months, and continuing exercise after you go home makes a real difference.",
       "Strength and balance exercises reduce the chance of another fall. Keep doing them long term.",
       "Bone-strengthening medicine after a hip fracture reduces the risk of another fracture; ask your doctor about it.",
       "Tell staff or family if you feel muddled, very drowsy or unusually confused, or notice calf swelling or breathlessness."
@@ -303,18 +303,18 @@ export default {
   },
   prognosis: "Hip fracture carries high mortality: older adults have a 5–8-fold higher risk of death in the first 3 months, and excess mortality persists for years [r2]. One-year mortality ranges from about 14% to 28% internationally [r1] and was 18% in pooled Spanish registries [r5]. Many survivors lose mobility or move to higher-level care; multidisciplinary rehabilitation reduces this risk [r8], and structured exercise improves mobility after discharge [r9,r10]. A first hip fracture signals high risk of further fractures; zoledronic acid after hip fracture reduced new clinical fractures by 35% and deaths by 28% [r11].",
   prevention: [
-    "Strength and balance exercise programs reduce falls in older adults; continue them after a fracture [r9,r10].",
-    "Treat osteoporosis after any fragility fracture; bisphosphonates reduce further fractures and mortality after hip fracture [r11].",
+    "Strength and balance exercise are widely recommended to reduce falls (clinical teaching); continue them after a fracture, where they also improve mobility [r9,r10].",
+    "Treat osteoporosis after any fragility fracture; in one trial, annual zoledronic acid after hip fracture reduced new clinical fractures and deaths [r11].",
     "Hip protectors reduce hip fractures in residential care but not in community-dwelling people, and adherence is poor [r12].",
     "Review medications that increase falls risk, correct vision, and address home hazards and footwear [r4].",
     "Most hip fractures follow a sideways fall onto the trochanter, so falls prevention is fracture prevention [r3]."
   ],
   clinicalPearls: [
-    "Get them up. Mobilisation within 36 h is one of the most powerful things a physio can do after hip fracture [r6].",
-    "Do not prescribe partial weight-bearing for older adults; they cannot comply and it only slows them down [r7].",
-    "Screen for delirium every session. A suddenly 'uncooperative' patient may be delirious, not unmotivated [r5].",
+    "Get them up. Mobilisation within 36 h of surgery was associated with about double the odds of discharge by 30 days in a large registry analysis [r6].",
+    "Avoid prescribing partial weight-bearing for older adults; they generally struggle to comply, and restriction was associated with lower mobility [r7].",
+    "Screen for delirium every session. Delirium is the commonest post-operative complication [r5], so a suddenly 'uncooperative' patient may be delirious, not unmotivated.",
     "Ask why they fell. Treat the cause (dizziness, syncope, weakness, medications), not just the fracture.",
-    "Rehabilitation does not end at discharge. Progressive resistance training in the community produces some of the largest gains [r9,r10].",
+    "Rehabilitation does not end at discharge. Trials that included progressive resistance exercise showed greater effects on mobility [r10], and multicomponent programs probably had the largest effect [r9].",
     "Check that bone health medication has been started before the patient leaves your care [r11]."
   ],
   related: ["femoral-neck-stress-fracture", "osteoporotic-vertebral-fracture", "pubic-ramus-stress-fracture", "traumatic-hip-dislocation", "sacral-stress-fracture"],
