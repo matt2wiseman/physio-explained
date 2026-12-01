@@ -10,7 +10,7 @@ export default {
   populations: ["young men with tibial fractures", "contact-sport athletes", "people taking anticoagulants", "trauma and crush injury patients"],
   sports: ["soccer", "rugby", "australian football", "skiing", "cycling", "motorsport"],
   urgency: "emergency",
-  summary: "SURGICAL EMERGENCY. Rising pressure in a closed leg compartment after fracture, crush or reperfusion causes ischaemia and necrosis. Suspect it early and send for same-day fasciotomy.",
+  summary: "SURGICAL EMERGENCY. Rising pressure in a closed leg compartment after fracture, crush or reperfusion causes ischaemia and necrosis. Suspect it early and escalate immediately for urgent fasciotomy.",
   keyFacts: [
     { label: "Urgency", value: "Surgical emergency: send to the emergency department now; decompression (fasciotomy) is the treatment" },
     { label: "Typical recovery", value: "Depends on timing: normal function followed 68% of fasciotomies done within 12 h of onset versus 8% of later ones (1976 series)" },
@@ -42,9 +42,9 @@ export default {
     summary: "ACS follows an injury, usually a tibial fracture, direct crush or a reperfusion event. Bleeding or oedema accumulates in a closed osteofascial compartment, so tissue pressure rises toward the diastolic blood pressure and perfusion falls [r2,r10]. Ischaemic muscle and nerve swell and leak, which raises pressure further. Without decompression the cycle ends in necrosis [r2].",
     sequence: [
       "An injury occurs: a tibial fracture from a tackle, fall, vehicle crash or ski accident; a crush; or revascularisation after arterial occlusion [r3,r2].",
-      "Bleeding from the fracture or damaged muscle, and oedema, accumulate inside a closed compartment bounded by bone, interosseous membrane and deep fascia [r2].",
+      "Bleeding from the fracture or damaged muscle, and oedema, accumulate inside a closed compartment bounded by bone, interosseous membrane and deep fascia (anatomy).",
       "Compartment pressure rises toward the diastolic blood pressure, and the perfusion pressure (diastolic minus compartment pressure, delta p) falls [r10].",
-      "Venous outflow and capillary perfusion fall, producing muscle and nerve ischaemia [r2].",
+      "Venous outflow and capillary perfusion fall, producing muscle and nerve ischaemia (clinical teaching).",
       "Ischaemic cells swell and leak, so pressure rises further in a vicious cycle; nerve function is disturbed first, producing paraesthesia, and then muscle weakness develops.",
       "Arterial pulses are often preserved for some time, so a palpable pulse does not exclude ACS; loss of pulses, pallor and paralysis are late signs.",
       "Without decompression, muscle necrosis, limb loss, and in severe cases renal failure and death follow [r2]; contracture is a late sequela."
@@ -73,13 +73,13 @@ export default {
     tissueDamage: "ACS is caused by bleeding or oedema in a closed muscle compartment surrounded by fascia and bone, which leads to muscle and nerve ischaemia [r2]. Perfusion of the compartment depends on the difference between the diastolic blood pressure and the intracompartmental pressure (delta p); a delta p below 30 mmHg is the commonly used threshold for fasciotomy [r10]. In a prospective series of 116 patients with tibial diaphyseal fractures, 53 patients had absolute pressures above 30 mmHg in the first 12 hours, and a decompression threshold of 30 mmHg absolute pressure would have led to fasciotomy in 43% of patients, whereas a delta p threshold of 30 mmHg missed no cases [r8].\n\nUntreated ACS usually leads to muscle necrosis, limb amputation and, in severe cases of large compartments, renal failure and death [r2]. Fasciotomy itself carries a risk of long-term complications, which is why the decision depends on a reliable diagnosis [r4]. In a meta-analysis of 11 studies (2,504 patients) after fasciotomy for lower limb ACS, the pooled amputation rate was 10.5% and mortality 7.7% [r7].",
     structures: [
       { name: "Muscle in the affected compartments", effect: "Ischaemia, swelling, then necrosis if pressure is not relieved [r2]" },
-      { name: "Nerves (deep peroneal, superficial peroneal, tibial)", effect: "Ischaemic dysfunction: paraesthesia and numbness first, then weakness and paralysis [r2]" },
+      { name: "Nerves (deep peroneal, superficial peroneal, tibial)", effect: "Ischaemic dysfunction: paraesthesia and numbness first, then weakness and paralysis (clinical teaching)" },
       { name: "Capillaries and veins", effect: "Perfusion falls as compartment pressure approaches diastolic pressure; delta p below 30 mmHg is the trigger for decompression [r10]" },
       { name: "Fascia and interosseous membrane", effect: "Inelastic boundary that converts bleeding and oedema into pressure [r2]" },
       { name: "Tibia and fibula (when fractured)", effect: "Source of bleeding into the compartment; about half of fracture-associated cases involve the tibial shaft [r3]" }
     ],
     muscles: [
-      { name: "Tibialis anterior, EDL and EHL (anterior compartment)", effect: "Ischaemia causes pain, weakness of dorsiflexion and toe extension, and pain on passive stretch; necrosis causes permanent loss [r2]" },
+      { name: "Tibialis anterior, EDL and EHL (anterior compartment)", effect: "Ischaemia causes pain, weakness of dorsiflexion and toe extension, and pain on passive stretch; necrosis causes permanent loss (clinical teaching)" },
       { name: "Peroneals (lateral compartment)", effect: "Weak eversion; sensory loss from the superficial peroneal nerve" },
       { name: "Gastrocnemius and soleus (superficial posterior)", effect: "Calf swelling and pain on passive dorsiflexion" },
       { name: "Tibialis posterior and long toe flexors (deep posterior)", effect: "Pain with passive toe extension and weak toe flexion; easily missed because the compartment is deep" }
@@ -87,12 +87,12 @@ export default {
     cellular: [
       { phase: "Injury and bleeding or oedema", timing: "Minutes to hours", description: "Fracture, crush or reperfusion produces bleeding and oedema inside a closed compartment [r2]." },
       { phase: "Pressure rise and falling perfusion", timing: "Hours", description: "Compartment pressure approaches diastolic pressure, venous outflow and capillary perfusion fall [r10]." },
-      { phase: "Ischaemia", timing: "Hours", description: "Muscle and nerve become ischaemic; ischaemic cells swell and leak, pressure rises further [r2]." },
+      { phase: "Ischaemia", timing: "Hours", description: "Muscle and nerve become ischaemic; ischaemic cells swell and leak, pressure rises further (clinical teaching)." },
       { phase: "Necrosis if undecompressed", timing: "From hours; late fasciotomy rarely restores function", description: "In a classic series, only 8% of limbs with late fasciotomy had normal function, versus 68% when fasciotomy was within 12 hours [r6]." }
     ],
     systems: [
-      { system: "Vascular", effect: "Venous outflow and capillary perfusion fall as pressure rises, producing muscle and nerve ischaemia [r2]; arterial pulses are often present until late (clinical teaching)." },
-      { system: "Nervous", effect: "Ischaemic nerve dysfunction causes paraesthesia, then weakness and paralysis [r2]." },
+      { system: "Vascular", effect: "Venous outflow and capillary perfusion fall as pressure rises, producing muscle and nerve ischaemia (clinical teaching); arterial pulses are often present until late (clinical teaching)." },
+      { system: "Nervous", effect: "Ischaemic nerve dysfunction causes paraesthesia, then weakness and paralysis (clinical teaching)." },
       { system: "Renal and metabolic", effect: "In severe cases of large compartments, muscle necrosis can lead to renal failure and death [r2]; check creatine kinase, potassium and creatinine (clinical practice)." },
       { system: "Immune and inflammatory", effect: "Reperfusion after treatment of acute arterial obstruction can itself cause ACS [r2]; inflammation and oedema add to the pressure." },
       { system: "Psychological and behavioural", effect: "Severe pain, delayed diagnosis, large wounds and permanent deficits cause substantial distress; plan psychological support." }
@@ -111,7 +111,7 @@ export default {
       { phase: "Return to impact and sport", startDay: 120, endDay: 365, description: "Running, plyometrics and sport-specific work if muscle and nerve function recovered" }
     ],
     milestones: [
-      { label: "Fasciotomy (target within 6 h of recognition)", day: 0, note: "Early decompression within 6 h was associated with lower amputation odds [r7]" },
+      { label: "Fasciotomy (as early as possible)", day: 0, note: "Fasciotomy within 6 h was associated with lower amputation odds in observational data; no guideline time target is quoted in the sources reviewed [r7]" },
       { label: "Wound closure or skin graft", day: 7, note: "Typical clinical range; varies with swelling and technique" },
       { label: "Weight-bearing as permitted by fracture fixation", day: 42, note: "Orthopaedic decision" },
       { label: "Return to running (if function recovered)", day: 150, note: "Typical clinical range; not trial-derived" },
@@ -124,7 +124,7 @@ export default {
     symptoms: [
       "Pain out of proportion to the injury that escalates despite analgesia (the cardinal early symptom)",
       "A deep, tight, burning ache in the leg that is worse with movement and with stretch of the involved muscles",
-      "Paraesthesia or numbness from nerve ischaemia [r2], for example in the first web space of the foot (deep peroneal nerve)",
+      "Paraesthesia or numbness from nerve ischaemia (clinical teaching), for example in the first web space of the foot (deep peroneal nerve)",
       "A sense of tightness or pressure in the leg",
       "Late: weakness or paralysis of the foot and toes, and pale, cool or pulseless foot (late, not reliable early signs)"
     ],
@@ -141,7 +141,7 @@ export default {
     subjective: [
       "Mechanism and time of injury: tibial fracture, crush, direct blow, reperfusion event, or tight cast, splint or bandage",
       "Pain behaviour: escalating pain despite appropriate analgesia, and increasing analgesia requirement",
-      "Neurological symptoms: numbness, pins and needles, or weakness developing after injury [r2]",
+      "Neurological symptoms: numbness, pins and needles, or weakness developing after injury",
       "Anticoagulants, bleeding disorders or antiplatelet drugs, which raise risk [r3]",
       "Patients who cannot report pain (unconscious, sedated, intoxicated, very young or under nerve block) need risk-based assessment and may need pressure measurement [r1,r10]"
     ],
@@ -188,7 +188,7 @@ export default {
       },
       {
         name: "Serial neurovascular observation", purpose: "Detect evolving ACS in at-risk limb injuries",
-        procedure: "Examine pain, compartments, stretch pain, sensation and motor function at regular intervals (for example hourly) in a high-risk limb, and document each time.",
+        procedure: "Examine pain, compartments, stretch pain, sensation and motor function at regular intervals (for example hourly; clinical convention) in a high-risk limb, and document each time.",
         positive: "A change in pain, new sensory loss or increasing tension should prompt immediate senior review. Accuracy of serial examination alone was not found in the sources reviewed.",
         refs: []
       }
@@ -207,7 +207,7 @@ export default {
     imaging: [
       { modality: "Plain radiograph", indication: "Identify and classify fracture; it does not diagnose ACS", findings: "Tibial and fibular fractures, which are the most common association [r3]" },
       { modality: "Compartment pressure monitoring (not imaging)", indication: "At-risk limb, high-energy injury, or a patient who cannot report pain; follow local protocol [r10,r4]", findings: "Absolute pressure and delta p; delta p below 30 mmHg supports decompression [r10]" },
-      { modality: "Duplex ultrasound, CT or MRI", indication: "Only for other questions (arterial injury, DVT, haematoma); do not delay decompression for imaging when suspicion is high", findings: "These tests do not exclude ACS; there is no consensus on a diagnostic imaging test [r4]" },
+      { modality: "Duplex ultrasound, CT or MRI", indication: "Only for other questions (arterial injury, DVT, haematoma); do not delay decompression for imaging when suspicion is high", findings: "These tests do not exclude ACS; there is no consensus on how ACS should be diagnosed [r4]" },
       { modality: "Blood and urine tests", indication: "Suspected muscle necrosis or after decompression", findings: "Rising creatine kinase, potassium and creatinine, and myoglobinuria, indicate muscle injury and renal risk (clinical practice)" }
     ]
   },
@@ -236,7 +236,7 @@ export default {
     medical: [
       { name: "Emergency fasciotomy (open release of the involved compartments)", description: "Open fasciotomy, incising both skin and fascia, is the most reliable method of decompression [r2]. Early fasciotomy matters: normal function followed 68% of fasciotomies within 12 hours versus 8% of later ones [r6], and fasciotomy within 6 hours was associated with lower amputation odds (OR 0.31) [r7]. The evidence is observational and guideline recommendations are largely consensus-based [r1].", evidence: "limited", recommendation: "recommended", refs: ["r2", "r6", "r7", "r1"] },
       { name: "Removal of constrictive casts, bandages and splints; limb at heart level", description: "First-aid and in-hospital step while arranging surgery. Keep the limb at heart level, do not apply ice and do not elevate above the heart (consensus clinical practice; no trial evidence was found).", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
-      { name: "Continuous compartment pressure monitoring (differential pressure)", description: "In 850 monitored patients with tibial diaphyseal fractures, sensitivity was 94%, specificity 98%, PPV 93% and NPV 99% [r9]. Many surgeons suggest monitoring all high-risk limb injuries, others prefer to operate on clinical suspicion, and there is no consensus [r4]. Use delta p below 30 mmHg as the trigger [r10,r8].", evidence: "moderate", recommendation: "consider", refs: ["r9", "r4", "r10", "r8"] },
+      { name: "Continuous compartment pressure monitoring (differential pressure)", description: "In 850 monitored patients with tibial diaphyseal fractures, sensitivity was 94%, specificity 98%, PPV 93% and NPV 99% [r9]. Many surgeons suggest monitoring all high-risk limb injuries, others prefer to operate on clinical suspicion, and there is no consensus [r4]. Use delta p below 30 mmHg as the trigger [r10,r8].", evidence: "limited", recommendation: "consider", refs: ["r9", "r4", "r10", "r8"] },
       { name: "Supportive care: analgesia, fluids, renal and metabolic monitoring", description: "Analgesia, intravenous fluids and monitoring of creatine kinase, potassium and renal function when muscle injury is likely, because necrosis can lead to renal failure [r2].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r2"] },
       { name: "Delaying fasciotomy for repeated observation or imaging when suspicion is high", description: "Delay lowers the chance of normal function (68% within 12 hours versus 8% later) and raises amputation odds [r6,r7].", evidence: "limited", recommendation: "not-recommended", refs: ["r6", "r7"] }
     ],

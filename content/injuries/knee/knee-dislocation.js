@@ -16,21 +16,21 @@ export default {
     { label: "Key test", value: "Ankle–brachial index: <0.90 detected all arterial injuries in one prospective series" },
     { label: "Nerve injury", value: "Common peroneal nerve injury in about 25%" },
     { label: "Classification", value: "Schenck anatomic (KD-I to KD-V, with C and N modifiers)" },
-    { label: "Typical recovery", value: "12–18 months; return to any sport about 54%, high-level sport 22–33%" },
+    { label: "Typical recovery", value: "Often a year or more (clinical convention); return to any sport about 54%, high-level sport 22–33% [r12]" },
     { label: "Imaging", value: "Radiographs, CT angiography if ABI <0.90 or abnormal pulses, then MRI" }
   ],
-  overview: "A knee dislocation is a complete loss of tibiofemoral contact. In practice the term covers any multiligament knee injury (MLKI) that disrupts both cruciates or one cruciate plus a collateral complex, because many dislocated knees reduce spontaneously before assessment and look deceptively normal [r1]. It is a limb-threatening emergency: across pooled studies, vascular injury occurred in 18% and nerve injury in 25%, and 12% of vascular injuries led to amputation [r2].\n\nThe immediate priorities are reduction, splinting and a documented neurovascular examination with an ankle–brachial index (ABI). An ABI below 0.90 identified every arterial injury requiring surgery in a prospective series [r4]. Most patients then undergo staged or single-stage ligament reconstruction; early surgery generally gives better outcomes than non-operative care or delayed surgery [r9,r10]. The physiotherapist leads a long, carefully protected rehabilitation that balances graft protection with the high risk of stiffness, while monitoring the peroneal nerve, which recovers in only about half of complete stretch injuries [r8,r11].",
+  overview: "A knee dislocation is a complete loss of tibiofemoral contact. It typically injures both cruciates, usually with variable collateral involvement, and many dislocated knees reduce spontaneously before assessment, so a knee can look deceptively normal [r1]. Not every multiligament knee injury (MLKI) is a dislocation, but the two are managed with the same vigilance for neurovascular injury [r1]. It is a limb-threatening emergency: across pooled studies, vascular injury occurred in 18% and nerve injury in 25%, and 12% of vascular injuries led to amputation [r2].\n\nThe immediate priorities are reduction, splinting and a documented neurovascular examination with an ankle–brachial index (ABI). An ABI below 0.90 identified every arterial injury requiring surgery in a prospective series [r4]. Most patients then undergo staged or single-stage ligament reconstruction; early surgery generally gives better outcomes than non-operative care or delayed surgery [r9,r10]. The physiotherapist leads a long, carefully protected rehabilitation that balances graft protection with the high risk of stiffness, while monitoring the peroneal nerve, which recovered in about half of complete stretch injuries in one series [r8].",
 
   epidemiology: {
     text: "Knee dislocations are rare but likely under-recognised because many reduce before arrival. In a level I trauma centre series of 106 multiligament knees, the most common pattern (43%) was ACL plus PCL plus posterolateral corner; 25% had an ipsilateral tibial plateau fracture, 19% a femoral fracture, 25% a peroneal nerve injury, 21% an arterial injury and 16% compartment syndrome [r3]. Pooled data from 862 dislocations show vascular injury in 18% and nerve injury in 25%, with the highest vascular rates in KD-IIIL injuries (32%) and posterior dislocations (25%) [r2]. Ultra-low-velocity dislocations from minor falls in people with obesity are increasingly common and carry high neurovascular risk: in one series 27% had popliteal artery injury and 44% peroneal nerve injury [r6,r7].",
     riskFactors: {
       intrinsic: [
         "Obesity (ultra-low-velocity dislocation from a simple fall or misstep) [r6,r7]",
-        "Young adult male (high-energy trauma exposure) [r3]",
+        "Young adult male (high-energy trauma exposure; clinical convention)",
         "Previous multiligament injury or ligamentous laxity (expert opinion)"
       ],
       extrinsic: [
-        "Motor vehicle and motorcycle crashes, pedestrian versus vehicle [r3]",
+        "Motor vehicle and motorcycle crashes, pedestrian versus vehicle (clinical convention)",
         "Falls from height",
         "High-speed contact and collision sports, skiing and motocross"
       ]
@@ -69,9 +69,9 @@ export default {
   },
 
   pathophysiology: {
-    tissueDamage: "Dislocation tears multiple ligaments and the capsule over a large area, usually with bleeding into the joint and surrounding tissues. The popliteal artery may be transected, but more often it is stretched, producing an intimal flap that can thrombose over hours. This is why a normal pulse on arrival does not exclude arterial injury, and why serial examination for at least 48 hours has been advocated after KD-IV injuries [r5]. Warm ischaemia beyond a few hours causes irreversible muscle necrosis and amputation risk, and reperfusion after revascularisation can trigger compartment syndrome [r2,r3].\n\nThe common peroneal nerve suffers a traction injury that ranges from neuropraxia to a long zone of axonal disruption. Complete stretch injuries recovered spontaneously in about half of patients in one series, while transections did not recover without further surgery [r8]. Ligament healing then follows the usual inflammatory, proliferative and remodelling phases, but the extensive capsular injury and the need for protection make arthrofibrosis a major risk, so rehabilitation must balance protection with early motion [r11].",
+    tissueDamage: "Dislocation tears multiple ligaments and the capsule over a large area, usually with bleeding into the joint and surrounding tissues. The popliteal artery may be transected, but more often it is stretched, producing an intimal flap that can thrombose over hours. This is why a normal pulse on arrival does not exclude arterial injury, and why serial examination for at least 48 hours has been advocated after KD-IV injuries [r5]. Prolonged ischaemia causes irreversible muscle necrosis and amputation risk (clinical convention; the sources reviewed give no time limit), and compartment syndrome occurred in 16% of one trauma series [r3]; it can also follow revascularisation (clinical teaching). Amputation followed 12% of vascular injuries in pooled data [r2].\n\nThe common peroneal nerve suffers a traction injury that ranges from neuropraxia to a long zone of axonal disruption. Complete stretch injuries recovered spontaneously in about half of patients in one series, while transections did not recover without further surgery [r8]. Ligament healing then follows the usual inflammatory, proliferative and remodelling phases, but the extensive capsular injury and the need for protection make arthrofibrosis a recognised risk (clinical teaching), and recent evidence suggests clinicians may be providing too much protection from early weight-bearing and motion, although an accelerated approach has not been rigorously tested [r11].",
     structures: [
-      { name: "Cruciate ligaments", effect: "Usually both ruptured (KD-II to KD-IV); the ACL does not heal and the PCL heals poorly when grossly displaced [r1]" },
+      { name: "Cruciate ligaments", effect: "Usually both ruptured (KD-II to KD-IV); the ACL does not heal and the PCL heals poorly when grossly displaced (clinical teaching)" },
       { name: "Collateral complexes and posterolateral corner", effect: "Torn depending on direction of force; ACL + PCL + PLC was the most common pattern (43%) in one trauma series [r3]" },
       { name: "Popliteal artery", effect: "Intimal tear, thrombosis or transection in about 18%; 80% of these need repair [r2]" },
       { name: "Common peroneal nerve", effect: "Stretch injury or rupture in about 25%, especially with posterolateral injury [r2,r3]" },
@@ -110,7 +110,7 @@ export default {
   },
 
   timeframes: {
-    summary: "Recovery is long. After emergency care and reconstruction (often staged), protected rehabilitation lasts months and return to demanding activity typically takes 12–18 months. Many people need work modifications and few return to high-level sport [r12].",
+    summary: "Recovery is long. After emergency care and reconstruction (often staged), protected rehabilitation lasts months and return to demanding activity usually takes a year or more (clinical convention). Many people need work modifications and few return to high-level sport [r12].",
     healing: [
       { phase: "Emergency & inflammation", startDay: 0, endDay: 7, description: "Reduction, splinting, vascular assessment; bleeding and inflammation" },
       { phase: "Protection & early repair", startDay: 7, endDay: 42, description: "Scar and graft incorporation; brace, protected weight-bearing, early controlled motion" },
@@ -163,7 +163,7 @@ export default {
       { name: "Serial pulse examination", purpose: "Detect delayed thrombosis from an intimal tear", procedure: "Palpate distal pulses and check capillary refill, colour and temperature repeatedly, comparing sides.", positive: "Any reduction or asymmetry in pulses or perfusion. Selective arteriography guided by physical examination was safe in a prospective series; serial examination for 48 hours is advised for KD-IV injuries [r5].", refs: [] },
       { name: "Multiplanar laxity examination (once safe)", purpose: "Identify which ligament complexes are torn (Schenck class)", procedure: "Lachman, posterior drawer, varus and valgus stress at 0° and 30°, and dial test, usually under anaesthesia or once pain allows.", positive: "Laxity of both cruciates with or without one or both collateral complexes [r1].", refs: [] }
     ],
-    clinicalRules: [{ name: "ABI-guided vascular imaging", description: "In knee dislocation, measure the ABI in every patient. ABI < 0.90 or abnormal pulses: urgent CT angiography and vascular surgery. ABI ≥ 0.90 with normal pulses: admit for serial examination [r4,r5]." }],
+    clinicalRules: [{ name: "ABI-guided vascular assessment", description: "In knee dislocation, measure the ABI in every patient. Hard signs of arterial injury (absent pulses, cold pale foot, expanding haematoma): go straight to vascular surgery without waiting for imaging (clinical convention). ABI < 0.90 or abnormal pulses: urgent vascular imaging and surgical review. ABI ≥ 0.90 with normal pulses: admit for serial examination [r4,r5]." }],
     outcomeMeasures: [
       { name: "IKDC Subjective Knee Form", use: "Knee function after multiligament reconstruction [r9]" },
       { name: "Lysholm score", use: "Symptoms and function; used in multiligament outcome reviews [r10]" },
@@ -172,14 +172,14 @@ export default {
     ],
     imaging: [
       { modality: "Plain radiographs (before and after reduction)", indication: "All suspected dislocations", findings: "Direction of dislocation, congruent reduction, associated fractures (KD-V), avulsions (Segond, fibular head)" },
-      { modality: "CT angiography (or arteriography)", indication: "ABI < 0.90, abnormal pulses or hard signs of vascular injury", findings: "Popliteal artery occlusion, intimal flap or transection [r4]" },
+      { modality: "CT angiography (or arteriography)", indication: "ABI < 0.90, abnormal pulses or hard signs of vascular injury", findings: "Popliteal artery occlusion, intimal flap or transection (the ABI study used arteriography for ABI < 0.90 [r4]; CT angiography is current clinical practice)" },
       { modality: "MRI", indication: "Once the limb is safe, to map ligament, meniscal and cartilage injuries for surgical planning", findings: "Cruciate, collateral and capsular tears; posterolateral corner injury; bone bruises" },
       { modality: "Nerve conduction studies / EMG", indication: "Persisting peroneal nerve palsy at about 3 months", findings: "Degree of axonal loss and early signs of reinnervation" }
     ]
   },
 
   differentials: [
-    { name: "Isolated PCL injury", id: "pcl-injury", distinguishing: "Posterior laxity alone, with collaterals stable. Grade III posterior laxity (>10–12 mm) should prompt a search for combined injury." },
+    { name: "Isolated PCL injury", id: "pcl-injury", distinguishing: "Posterior laxity alone, with collaterals stable. Marked (grade III) posterior laxity should prompt a search for combined injury." },
     { name: "Posterolateral corner injury", id: "posterolateral-corner-injury", distinguishing: "Varus and external rotation laxity; may be part of a KD-I or KD-IIIL injury." },
     { name: "Tibial plateau fracture", id: "tibial-plateau-fracture", distinguishing: "Bony tenderness and fracture on radiographs. High-energy plateau fractures can be fracture-dislocations (KD-V) with the same neurovascular risks." },
     { name: "Lateral patellar dislocation", id: "patellar-dislocation", distinguishing: "Often confused by patients ('my knee dislocated'). The patella displaces laterally, the tibiofemoral joint is stable and neurovascular injury is rare." },
@@ -187,7 +187,7 @@ export default {
     { name: "Tibial and fibular shaft fracture", id: "tibia-fibula-shaft-fracture", distinguishing: "Deformity is below the joint and radiographs show the fracture; check the knee for associated ligament injury." }
   ],
   redFlags: [
-    "Hard signs of arterial injury (absent pulses, cold pale foot, expanding or pulsatile popliteal haematoma, bruit or thrill): immediate emergency and vascular surgery referral; delays beyond a few hours risk amputation [r2].",
+    "Hard signs of arterial injury (absent pulses, cold pale foot, expanding or pulsatile popliteal haematoma, bruit or thrill): immediate emergency and vascular surgery referral; delay risks limb loss (amputation followed 12% of vascular injuries in pooled data [r2]); no time limit is given in the sources reviewed, so treat as time-critical (clinical convention).",
     "ABI below 0.90, or pulses that weaken over the first 48 hours: urgent CT angiography and vascular review [r4,r5].",
     "Severe pain out of proportion, a tense leg and pain on passive toe stretch, especially after revascularisation: suspect compartment syndrome and arrange emergency fasciotomy assessment [r3].",
     "A skin dimple over the medial joint line or a dislocation that will not reduce: urgent orthopaedic review for open reduction to protect the skin.",
@@ -196,34 +196,34 @@ export default {
   ],
 
   management: {
-    principles: "Emergency management comes first: reduce the knee, splint it, and document a full neurovascular examination with an ABI. ABI < 0.90 or abnormal pulses requires urgent vascular imaging and repair; otherwise the patient is observed with serial examinations [r4,r5]. Ligament management is individualised, but surgical treatment gives better function, return to work and return to sport than non-operative care, and surgery within about 3 weeks gives better outcomes than delayed surgery [r9,r10]. Reconstruction is preferred to repair, especially for the posterolateral corner [r9]. An external fixator is used when reduction cannot be maintained, with vascular repair, or in ultra-low-velocity dislocations in people with obesity [r7]. Rehabilitation protects the reconstructed structures in a hierarchy, with emerging evidence that many patients are over-protected, at the cost of stiffness [r11].",
+    principles: "Emergency management comes first: reduce the knee, splint it, and document a full neurovascular examination with an ABI. ABI < 0.90 or abnormal pulses requires urgent vascular imaging and repair; otherwise the patient is observed with serial examinations [r4,r5]. Ligament management is individualised, but surgical treatment gives better function, return to work and return to sport than non-operative care, and surgery within about 3 weeks gives better outcomes than delayed surgery [r9,r10]. Reconstruction is preferred to repair, especially for the posterolateral corner [r9]. An external fixator is used when reduction cannot be maintained, with vascular repair, or in ultra-low-velocity dislocations in people with obesity, where reduction almost always needs external fixation [r7]. Other indications (vascular repair, open injury) are clinical convention. Rehabilitation protects the reconstructed structures in a hierarchy, with emerging evidence that many patients are over-protected, at the cost of stiffness [r11].",
     medical: [
-      { name: "Urgent reduction, splinting and vascular assessment", description: "Closed reduction as soon as possible, splinting in slight flexion, ABI in all patients and CT angiography for ABI < 0.90 or abnormal pulses [r4].", evidence: "moderate", recommendation: "recommended", refs: ["r4"] },
+      { name: "Urgent reduction, splinting and vascular assessment", description: "Closed reduction as soon as possible, splinting in slight flexion, ABI in all patients and CT angiography for ABI < 0.90 or abnormal pulses [r4].", evidence: "limited", recommendation: "recommended", refs: ["r4"] },
       { name: "Vascular repair and fasciotomy", description: "Popliteal artery repair or bypass for arterial injury (about 80% of vascular injuries are repaired), with prophylactic fasciotomy often performed after revascularisation [r2].", evidence: "limited", recommendation: "recommended", refs: ["r2"] },
       { name: "Multiligament reconstruction (single-stage or staged)", description: "Surgical reconstruction gives better outcomes than non-operative care; early surgery (≤3 weeks) is generally better than delayed surgery, and reconstruction is more reliable than repair [r9,r10].", evidence: "limited", recommendation: "recommended", refs: ["r9", "r10"] },
-      { name: "External fixation", description: "Temporary spanning external fixator when reduction cannot be held, after vascular repair, with open injuries, or in patients with severe obesity [r7].", evidence: "very-limited", recommendation: "consider", refs: ["r7"] },
+      { name: "External fixation", description: "Temporary spanning external fixator; in severely obese patients maintenance of reduction almost always requires one [r7]. Use when reduction cannot be held, after vascular repair or with open injuries (clinical convention).", evidence: "very-limited", recommendation: "consider", refs: ["r7"] },
       { name: "Non-operative treatment (brace or cast)", description: "Associated with lower rates of excellent/good outcomes and return to work and sport than surgery in active patients; reserved for patients unfit for surgery or with low demands [r9].", evidence: "limited", recommendation: "not-recommended", refs: ["r9"] },
-      { name: "VTE prophylaxis", description: "Pharmacological and mechanical prophylaxis per trauma protocol given immobilisation and high-energy injury [r3].", evidence: "expert-opinion", recommendation: "recommended", refs: [] }
+      { name: "VTE prophylaxis", description: "Pharmacological and mechanical prophylaxis per trauma protocol given immobilisation and high-energy injury; symptomatic PE occurred in 5% of one trauma series.", evidence: "expert-opinion", recommendation: "recommended", refs: [] }
     ],
     physio: [
       { name: "Structured, protected post-operative rehabilitation", description: "Phase-based program guided by which structures need most protection (e.g. PCL and posterolateral reconstructions), with early quadriceps activation and controlled range of motion [r11].", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
-      { name: "Early controlled range of motion to prevent arthrofibrosis", description: "Prone or supported passive range of motion from early after surgery within surgeon limits; close monitoring of extension and flexion. Excessive protection may contribute to stiffness [r11].", evidence: "limited", recommendation: "recommended", refs: ["r11"] },
-      { name: "Quadriceps activation strategies (NMES, cryotherapy, compression)", description: "Reduce arthrogenic muscle inhibition early [r13].", evidence: "limited", recommendation: "consider", refs: ["r13"] },
-      { name: "Peroneal palsy management", description: "Ankle–foot orthosis, daily dorsiflexion stretching to prevent equinus, and serial nerve examination; tendon transfer may later be considered if no recovery [r8].", evidence: "limited", recommendation: "recommended", refs: ["r8"] },
+      { name: "Early controlled range of motion to prevent arthrofibrosis", description: "Prone or supported passive range of motion from early after surgery within surgeon limits; close monitoring of extension and flexion. Excessive protection may contribute to stiffness, but an accelerated approach has not been rigorously tested [r11].", evidence: "very-limited", recommendation: "recommended", refs: ["r11"] },
+      { name: "Quadriceps activation strategies (NMES, cryotherapy, compression)", description: "Reduce arthrogenic muscle inhibition early [r13]; a narrative review of knee conditions generally, not MLKI-specific.", evidence: "very-limited", recommendation: "consider", refs: ["r13"] },
+      { name: "Peroneal palsy management", description: "Ankle–foot orthosis, daily dorsiflexion stretching to prevent equinus (clinical convention), and serial nerve examination; a prolonged non-operative trial is recommended, with tendon transfer or orthosis if no recovery [r8].", evidence: "limited", recommendation: "recommended", refs: ["r8"] },
       { name: "Prolonged rigid immobilisation without motion", description: "Increases the risk of stiffness and quadriceps atrophy without clear stability benefit (expert opinion).", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] },
       { name: "Graded return to work and sport", description: "Many patients return to work, often with modifications; return to high-level sport is uncommon, so set goals early and realistically [r12].", evidence: "limited", recommendation: "recommended", refs: ["r12"] }
     ],
     education: [
       "A dislocated knee can damage the main artery behind the knee, so blood flow is checked carefully and repeatedly at first.",
       "Most people need surgery to rebuild several ligaments, usually within the first few weeks.",
-      "Recovery takes at least a year. Early movement within safe limits matters because stiffness is a common problem.",
+      "Recovery often takes a year or more. Early movement within safe limits matters because stiffness is a common problem.",
       "If the nerve to the foot was stretched, recovery is slow and can take months; a foot splint helps you walk safely meanwhile.",
       "Report a cold, pale or painful foot, increasing calf tightness, or breathlessness immediately."
     ]
   },
 
   rehab: {
-    overview: "Rehabilitation follows reconstruction and is guided by the surgeon's protocol and the hierarchy of structures needing protection (PCL and posterolateral or medial reconstructions usually take priority over the ACL) [r11]. Typical early restrictions include a hinged brace, protected weight-bearing for about 6 weeks, prone or supported range of motion to avoid posterior tibial sag, and no resisted hamstring work. Progress on criteria (quiet knee, range, quadriceps control, stable laxity), and watch closely for arthrofibrosis and nerve or vascular complications.",
+    overview: "Rehabilitation follows reconstruction and is guided by the surgeon's protocol and the hierarchy of structures needing protection (PCL and posterolateral or medial reconstructions usually take priority over the ACL) [r11]. Typical early restrictions (clinical convention) include a hinged brace, protected weight-bearing for about 6 weeks, prone or supported range of motion to avoid posterior tibial sag, and no resisted hamstring work. Progress on criteria (quiet knee, range, quadriceps control, stable laxity), and watch closely for arthrofibrosis and nerve or vascular complications.",
     stages: [
       {
         name: "Protect, activate & move",
@@ -284,7 +284,7 @@ export default {
 
   returnToSport: {
     criteria: [
-      "At least 9–12 months after reconstruction and surgeon clearance",
+      "Usually not before about 12 months after reconstruction, and with surgeon clearance (clinical convention)",
       "Full or functional range of motion without effusion",
       "Stable multiplanar laxity examination",
       "Quadriceps and hamstring strength ≥ 90% of the other side",

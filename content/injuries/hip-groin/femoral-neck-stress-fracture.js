@@ -12,14 +12,14 @@ export default {
   urgency: "urgent",
   summary: "A fatigue fracture of the femoral neck from repetitive loading, usually in runners and recruits. Tension-side fractures can displace and cause avascular necrosis, so suspected cases need urgent MRI.",
   keyFacts: [
-    { label: "Typical recovery", value: "Compression-side, low grade: about 6–14 weeks; after fixation: 3–6+ months" },
-    { label: "Return to sport", value: "Graded return to running once walking and hopping are pain-free and imaging shows healing" },
+    { label: "Typical recovery", value: "Compression-side, low grade: about 6–14 weeks to graded running; after fixation: about 3–6+ months, per surgeon (clinical convention)" },
+    { label: "Return to sport", value: "Graded return to running once walking and hopping are pain-free and the treating doctor confirms healing" },
     { label: "Key test", value: "No accurate clinical test; groin pain on hopping or weight-bearing should prompt MRI" },
     { label: "Imaging", value: "Radiographs often normal early; MRI is the definitive investigation" },
     { label: "Incidence", value: "About 3% of sport-related stress fractures" },
     { label: "Risk", value: "High-risk site: delayed diagnosis increases displacement, AVN and career-ending outcomes" }
   ],
-  overview: "A femoral neck stress fracture (FNSF) is a bone stress injury caused by repetitive loading of a generally normal femoral neck. It accounts for about 3% of sport-related stress fractures and is seen mostly in long-distance runners, marathoners and military recruits [r1]. Bone stress injuries sit on a continuum from stress reaction to stress fracture and, if loading continues, complete fracture [r2]. The femoral neck is a high-risk site because the superolateral (tension) cortex heals poorly and a displaced fracture threatens the blood supply to the femoral head [r3,r4].\n\nThe typical presentation is exercise-related groin or anterior hip pain that is easily mistaken for a muscle strain or FAI. Diagnosis is often delayed, and delay increases the likelihood of displacement and poor sporting outcome [r1]. Management is guided by fracture location and extent: compression-side, incomplete fractures are usually managed with protected weight-bearing and graded loading, while tension-side, complete or extensive fractures are fixed surgically [r2,r4]. The physiotherapist's roles are early recognition and urgent referral, then a criteria-based return to loading that addresses the cause, including low energy availability [r5,r7].",
+  overview: "A femoral neck stress fracture (FNSF) is a bone stress injury caused by repetitive loading of a generally normal femoral neck. It accounts for about 3% of sport-related stress fractures and is seen mostly in long-distance runners, marathoners and military recruits [r1]. Bone stress injuries sit on a continuum from stress reaction to stress fracture and, if loading continues, complete fracture [r2]. The femoral neck is a high-risk site because the superolateral (tension) cortex heals poorly [r4], and a displaced fracture can lead to avascular necrosis of the femoral head [r1,r12].\n\nThe typical presentation is exercise-related groin or anterior hip pain that is easily mistaken for a muscle strain or FAI. Diagnosis is often delayed, and delay increases the likelihood of displacement and poor sporting outcome [r1]. Management is guided by fracture location and extent: compression-side, incomplete fractures are usually managed with protected weight-bearing and graded loading, while tension-side, complete or extensive fractures are fixed surgically [r2,r4]. The physiotherapist's roles are early recognition and urgent referral, then a criteria-based return to loading that addresses the cause, including low energy availability [r5,r7].",
 
   epidemiology: {
     text: "FNSFs account for about 3% of sport-related stress fractures, most commonly from marathon and long-distance running [r1]. In a 4-year prospective military series, 54 femoral neck stress fractures occurred among 1,049 stress fractures of all types [r3]. Military recruits in basic training are a high-risk group, and a previous stress fracture increases the risk of another [r6]. Low energy availability (REDs) affects bone health in both female and male athletes [r7]. In collegiate track and field athletes, women with oligomenorrhoea or amenorrhoea had higher-grade bone stress injuries, and injuries at trabecular-rich sites such as the femoral neck took longer to return to sport [r8].",
@@ -28,14 +28,14 @@ export default {
         "Low energy availability (REDs), menstrual dysfunction and low bone mineral density (modifiable) [r7,r8]",
         "Female sex and lower aerobic fitness at the start of training [r6]",
         "Previous bone stress injury [r6]",
-        "Low vitamin D and calcium intake (modifiable) [r5]",
+        "Low vitamin D and calcium intake (modifiable; clinical convention)",
         "Coxa vara or other hip morphology that increases neck bending (proposed)"
       ],
       extrinsic: [
         "Rapid increase in running volume or intensity, or marching and load carriage in recruits [r5,r6]",
         "Long-distance and marathon running [r1]",
         "Inadequate recovery between sessions",
-        "Hard surfaces and high-impact running technique (low step rate, high impact loading) [r5]"
+        "Hard surfaces (proposed) and high-impact running technique (low step rate, high impact loading) [r5]"
       ]
     }
   },
@@ -49,12 +49,12 @@ export default {
       "Microcracks accumulate. Remodelling starts by resorbing damaged bone, which briefly makes the neck weaker [r2,r5].",
       "A stress reaction (marrow oedema, periosteal response) develops and causes deep groin pain with running.",
       "If loading continues, a fracture line forms: on the compression side it tends to stay stable; on the tension side it can propagate across the neck [r4].",
-      "Complete fracture and displacement can follow, disrupting the femoral head's blood supply [r12]."
+      "Complete fracture and displacement can follow, disrupting the femoral head's blood supply and risking avascular necrosis [r1]."
     ],
     variants: [
       { name: "Compression-side (inferomedial)", description: "The commonest type in young athletes. Starts as endosteal sclerosis or a small fracture line on the inferior neck. Lower risk, usually managed non-operatively if the line is limited." },
       { name: "Tension-side (superolateral)", description: "Starts on the superior neck, where tensile stresses and poor healing favour progression. Usually managed with internal fixation [r4,r6]." },
-      { name: "Displaced fracture", description: "A complete, displaced fracture is an orthopaedic emergency with high rates of avascular necrosis, nonunion and career-ending outcomes [r12]." },
+      { name: "Displaced fracture", description: "A complete, displaced fracture is an orthopaedic emergency with a risk of avascular necrosis, nonunion and career-ending outcomes [r1,r12]." },
       { name: "Insufficiency fracture", description: "In older or osteoporotic adults, normal loads cause a femoral neck fracture through weakened bone." }
     ]
   },
@@ -72,12 +72,12 @@ export default {
   },
 
   pathophysiology: {
-    tissueDamage: "Bone adapts to load through targeted remodelling: osteoclasts remove microdamaged bone and osteoblasts replace it. A bone stress injury develops when microdamage accumulates faster than it can be removed and replaced [r2]. Because resorption precedes formation by weeks, a sudden increase in load can transiently weaken the bone just as loading rises [r5]. The result is a continuum from stress reaction (marrow oedema, periosteal reaction) to a stress fracture line and, eventually, complete fracture [r5].\n\nAt the femoral neck, tensile forces and relative avascularity at the superolateral cortex lead to poor healing, making tension-side fractures prone to progression [r4]. In military trainees who needed surgery, the fracture line progressed on repeat imaging in 39%, and the extent of oedema on initial T1-weighted MRI combined with a hip effusion correlated with the final fracture extent (r = 0.62) [r11]. Low energy availability suppresses bone formation and lowers bone mineral density, so the same training load causes more damage [r7,r8].",
+    tissueDamage: "Bone adapts to load through targeted remodelling: osteoclasts remove microdamaged bone and osteoblasts replace it. A bone stress injury develops when microdamage accumulates faster than it can be removed and replaced [r2]. Because resorption precedes formation, a sudden increase in load can transiently weaken the bone just as loading rises (biological convention). The result is a continuum from stress reaction (marrow oedema, periosteal reaction) to a stress fracture line and, eventually, complete fracture [r5].\n\nAt the femoral neck, tensile forces and relative avascularity at the superolateral cortex lead to poor healing, making tension-side fractures prone to progression [r4]. In military trainees who needed surgery, the fracture line progressed on repeat imaging in 39%, and the extent of oedema on initial T1-weighted MRI combined with a hip effusion correlated with the final fracture extent (r = 0.62) [r11]. Low energy availability suppresses bone formation and lowers bone mineral density, so the same training load causes more damage [r7,r8].",
     structures: [
       { name: "Femoral neck cortex and trabeculae", effect: "Microdamage, marrow oedema, then a fracture line on the compression or tension side [r2]" },
       { name: "Periosteum and endosteum", effect: "Reactive new bone formation (endosteal sclerosis, periosteal callus) seen on later radiographs" },
       { name: "Hip joint", effect: "Reactive effusion with more extensive injury; associated with a larger final fracture extent [r11]" },
-      { name: "Femoral head blood supply", effect: "Threatened if the fracture displaces, leading to avascular necrosis [r12]" }
+      { name: "Femoral head blood supply", effect: "Threatened if the fracture displaces, leading to avascular necrosis [r1]" }
     ],
     muscles: [
       { name: "Hip abductors (gluteus medius/minimus)", effect: "Pain inhibition and disuse during protected weight-bearing cause rapid weakness and an antalgic or Trendelenburg gait" },
@@ -93,8 +93,8 @@ export default {
     ],
     systems: [
       { system: "Endocrine / metabolic", effect: "Low energy availability lowers oestrogen (or testosterone), IGF-1 and other bone-anabolic signals, reducing bone formation and density (REDs) [r7]." },
-      { system: "Nervous system", effect: "Periosteal and marrow nociceptors produce deep, poorly localised groin pain that is often misattributed to muscle [r1]." },
-      { system: "Vascular", effect: "Retinacular vessels supplying the femoral head are vulnerable to displacement, leading to avascular necrosis [r12]." },
+      { system: "Nervous system", effect: "Periosteal and marrow nociceptors produce deep, poorly localised groin pain that is often misattributed to muscle (diagnostic delay is common [r1])." },
+      { system: "Vascular", effect: "Retinacular vessels supplying the femoral head are vulnerable to displacement, leading to avascular necrosis [r1]." },
       { system: "Psychological", effect: "Enforced unloading, threat to selection or career, and possible disordered eating require sensitive screening and support [r7]." },
       { system: "Musculoskeletal chain", effect: "Weeks of protected weight-bearing cause widespread deconditioning that must be rebuilt before impact loading resumes [r5]." }
     ]
@@ -105,7 +105,7 @@ export default {
     grades: [
       { grade: "Compression-side (inferomedial), incomplete", description: "Stress reaction or fracture line on the inferior neck not crossing the neck [r3]. Kaeding–Miller grade II (pain, no fracture line) or III (non-displaced fracture) [r9].", prognosis: "Usually heals with protected weight-bearing; extensive lines (>50% neck width) are often fixed [r11]" },
       { grade: "Tension-side (superolateral)", description: "Fracture line or cortical lucency on the superior neck [r3].", prognosis: "High risk of progression; internal fixation usually recommended [r4,r6]" },
-      { grade: "Displaced", description: "Complete fracture with displacement (Kaeding–Miller grade IV) [r3,r9].", prognosis: "Emergency fixation; high rates of AVN, nonunion and career loss [r12]" }
+      { grade: "Displaced", description: "Complete fracture with displacement (Kaeding–Miller grade IV) [r3,r9].", prognosis: "Emergency fixation; risk of AVN, nonunion and career loss [r1,r12]" }
     ]
   },
 
@@ -123,7 +123,7 @@ export default {
       { label: "Return to full training (compression-side)", day: 105, note: "Typical clinical range 3–4 months" },
       { label: "Return to running after fixation", day: 120, note: "Typical clinical range 3–6 months, per surgeon" }
     ],
-    returnToSport: "Compression-side, low-grade injuries: typically 6–14 weeks to graded running and 3–4 months to full training. Tension-side or fixed fractures: often 4–6+ months. Higher MRI grade, low bone density and trabecular sites prolong recovery [r8]."
+    returnToSport: "Compression-side, low-grade injuries: typically 6–14 weeks to graded running and 3–4 months to full training. Tension-side or fixed fractures: often 3–6+ months, per surgeon (clinical convention). Higher MRI grade, low bone density and trabecular sites prolong recovery [r8]."
   },
 
   clinicalPresentation: {
@@ -157,9 +157,9 @@ export default {
     rangeOfMotion: ["Hip flexion and internal rotation: end-range pain is common", "Log roll: pain suggests intra-articular or femoral neck pathology", "Do not force painful end range if FNSF is suspected"],
     strength: ["Gentle isometric testing only if FNSF is suspected; pain inhibition is common", "Once healed, hand-held dynamometry of hip abduction, extension and flexion"],
     neuro: [],
-    functional: ["Single-leg stance and single-leg hop: pain in the groin is a strong reason to stop and image (do not repeat if painful)", "Walking tolerance and step count"],
+    functional: ["Single-leg stance first; avoid hopping if FNSF is strongly suspected. Groin pain on stance or hop is a strong reason to stop and image (do not repeat if painful)", "Walking tolerance and step count"],
     specialTests: [
-      { name: "Single-leg hop test", purpose: "Provoke pain from a lower-limb bone stress injury", procedure: "Ask the patient to hop gently on the affected leg a few times. Stop at the first sign of pain.", positive: "Reproduction of groin or hip pain. A positive test warrants imaging before any further loading.", refs: [] },
+      { name: "Single-leg hop test", purpose: "Provoke pain from a lower-limb bone stress injury", procedure: "Do not perform if a femoral neck stress fracture is strongly suspected (night or rest pain, pain walking, antalgic gait); arrange imaging first. If suspicion is low, ask for a few gentle hops and stop at the first sign of pain. Never repeat a painful hop.", positive: "Reproduction of groin or hip pain. A positive test warrants imaging before any further loading.", refs: [] },
       { name: "Log roll", purpose: "Low-load test for femoral neck or intra-articular pathology", procedure: "Patient supine with legs straight. Gently roll the thigh into internal and external rotation.", positive: "Groin pain or guarding.", refs: [] },
       { name: "Therapeutic ultrasound and tuning-fork tests", purpose: "Proposed bedside tests for lower-limb stress fractures", procedure: "Apply therapeutic ultrasound or a vibrating tuning fork over the suspected site.", positive: "Reproduction of local pain. These tests are not accurate enough to rule a stress fracture in or out; use imaging.", sensitivity: "Ultrasound pooled 64% (95% CI 55–73%)", specificity: "Ultrasound pooled 63% (95% CI 54–71%)", lrPositive: "2.1 (95% CI 1.1–3.5)", lrNegative: "0.3 (95% CI 0.1–0.9)", refs: ["r10"] }
     ],
@@ -200,8 +200,8 @@ export default {
     medical: [
       { name: "Protected weight-bearing and activity restriction (compression-side, incomplete)", description: "Crutches with toe-touch or partial weight-bearing until pain-free walking, then progressive loading; repeat imaging if pain persists or worsens [r2,r6]. A typical duration of about 3–6 weeks is a clinical convention.", evidence: "limited", recommendation: "recommended", refs: ["r2", "r6"] },
       { name: "Internal fixation (cannulated screws or sliding hip screw)", description: "Indicated for tension-side, complete or displaced fractures and high-risk compression-side fractures (generally >50% of neck width) or fracture-line progression [r4,r11].", evidence: "limited", recommendation: "recommended", refs: ["r4", "r11"] },
-      { name: "Emergency reduction and fixation of a displaced fracture", description: "Urgent surgery to reduce and stabilise the fracture and protect the femoral head blood supply. Complications (AVN, nonunion, refracture) are common [r12].", evidence: "limited", recommendation: "recommended", refs: ["r12"] },
-      { name: "Treatment of REDs and bone health", description: "Restore energy availability, address menstrual dysfunction, ensure adequate calcium and vitamin D, and assess bone density where indicated [r7].", evidence: "moderate", recommendation: "recommended", refs: ["r7"] },
+      { name: "Emergency reduction and fixation of a displaced fracture", description: "Urgent surgery to reduce and stabilise the fracture and protect the femoral head blood supply. Complications (AVN, nonunion, refracture) occurred in one case series of delayed diagnosis [r12]. Urgency is clinical convention.", evidence: "expert-opinion", recommendation: "recommended", refs: ["r12"] },
+      { name: "Treatment of REDs and bone health", description: "Restore energy availability, address menstrual dysfunction, ensure adequate calcium and vitamin D, and assess bone density where indicated [r7].", evidence: "limited", recommendation: "recommended", refs: ["r7"] },
       { name: "NSAIDs for bone pain", description: "May impair bone healing; simple analgesia (paracetamol) is preferred during the healing phase.", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
     ],
     physio: [
@@ -252,7 +252,7 @@ export default {
           { name: "Double- then single-leg calf raise", dosage: "3 × 15 / 3 × 10–15", figure: { pose: "ex-single-leg-calf-raise", view: "lateral", props: ["step"] } },
           { name: "Stationary cycling", dosage: "20–45 min, 3–5×/week", cues: "Pain-free" }
         ],
-        progressionCriteria: ["Pain-free brisk walking for 45–60 min", "Hip strength ≥80% of the other side", "Pain-free single-leg squat", "Pain-free single-leg hopping 10–20 times (test only when cleared)"]
+        progressionCriteria: ["Pain-free brisk walking for 45–60 min", "Hip strength ≥80% of the other side", "Pain-free single-leg squat", "Pain-free single-leg hopping 10–20 times (test only when cleared by the treating doctor)"]
       },
       {
         name: "Impact & return to running",
@@ -265,7 +265,7 @@ export default {
           { name: "Split squat", dosage: "3–4 × 8 each side", figure: { pose: "ex-split-squat", view: "lateral", props: ["dumbbell"] } },
           { name: "Romanian deadlift", dosage: "3 × 8", figure: { pose: "ex-rdl", view: "lateral", props: ["dumbbell"] } }
         ],
-        progressionCriteria: ["30 min continuous easy running pain-free on alternate days", "No pain the next morning", "Hip strength ≥90% of the other side", "Healing confirmed by the medical team where required"]
+        progressionCriteria: ["30 min continuous easy running pain-free on alternate days", "No pain the next morning", "Hip strength ≥90% of the other side", "Healing confirmed by the treating doctor (clinical ± imaging)"]
       },
       {
         name: "Return to performance",
@@ -293,7 +293,7 @@ export default {
     ],
     tests: ["Single-leg hop test (pain-free, repeated)", "Hand-held dynamometry of hip muscles", "Running log with symptom monitoring", "REDs CAT2"]
   },
-  prognosis: "Early-diagnosed compression-side fractures generally heal with non-operative care and have good return-to-sport rates [r1]. Outcomes are much worse after displacement: in one series of 23 athletes with a mean diagnostic delay of 14 weeks, 30% developed complications needing major surgery, three developed avascular necrosis and every elite athlete ended their career [r12]. In military trainees who required surgery, 58% were medically separated from service [r11]. Higher MRI grade, lower bone density and trabecular-rich sites such as the femoral neck predict longer recovery [r8]. Recurrence is common unless underlying causes such as training errors and low energy availability are corrected [r5,r7].",
+  prognosis: "Early-diagnosed compression-side fractures generally heal with non-operative care and have good return-to-sport rates [r1]. Sporting outcomes are considerably worse after displacement [r1]. In one series of 23 athletes with a mean diagnostic delay of 14 weeks, 30% developed complications needing major surgery (mostly displaced fractures), three developed avascular necrosis and all seven elite athletes ended their career [r12]. In military trainees who required surgery, 58% (33 of 57) left military service [r11]. Higher MRI grade, lower bone density and trabecular-rich sites such as the femoral neck predict longer recovery [r8]. Recurrence is common unless underlying causes such as training errors and low energy availability are corrected [r5,r7].",
   prevention: [
     "Plan gradual increases in training volume and intensity, with recovery weeks, and avoid sudden load spikes [r5].",
     "Ensure adequate energy availability, calcium and vitamin D; screen at-risk athletes for REDs [r7].",

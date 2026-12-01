@@ -12,25 +12,25 @@ export default {
   urgency: "emergency",
   summary: "The femoral head is forced out of the acetabulum, usually posteriorly when a flexed, adducted hip is driven backwards along the femur (dashboard injury). Reduction within 6 hours limits avascular necrosis.",
   keyFacts: [
-    { label: "Typical recovery", value: "Protected weight-bearing about 6–8 weeks; return to sport often 3–6 months if no AVN" },
-    { label: "Key priority", value: "Emergency reduction: AVN risk rises sharply with delay (OR 5.6 if reduced after 12 h)" },
-    { label: "Imaging", value: "AP pelvis, then post-reduction CT; MRI at about 6 weeks to screen for AVN" },
+    { label: "Typical recovery", value: "Protected weight-bearing about 6 weeks in one subluxation series (full weight-bearing averaged 8 weeks in a mixed series); return to sport often 3–6 months if no AVN (clinical convention)" },
+    { label: "Key priority", value: "Emergency reduction: AVN risk rises with delay (more often after 6 h in one cohort; OR 5.6 if reduced after 12 h in a meta-analysis)" },
+    { label: "Imaging", value: "AP pelvis, then post-reduction CT; MRI to screen for AVN (6 weeks in one small subluxation series; follow the surgeon's plan)" },
     { label: "Direction", value: "About 90% posterior: leg shortened, flexed, adducted and internally rotated" },
     { label: "Nerve injury", value: "About 10% of adults, mainly the sciatic (peroneal division)" },
     { label: "Long-term", value: "AVN and post-traumatic arthritis are common, especially with associated fractures" }
   ],
-  overview: "Traumatic hip dislocation is a high-energy injury in which the femoral head is displaced from the acetabulum. Because the hip is deep and strongly stabilised, dislocation usually follows road traffic crashes, falls from height or high-impact sport, and it is often accompanied by acetabular or femoral head fractures and injuries elsewhere [r1,r9]. Most dislocations are posterior, typically when the knee of a seated occupant strikes the dashboard and drives the flexed, adducted femur backwards out of the socket [r1,r2].\n\nThe hip should be reduced as an emergency. The longer the femoral head stays out, the greater the risk of avascular necrosis (AVN) from stretched or torn retinacular vessels: in a classic series 88% of hips reduced within 6 hours had a good or excellent long-term result compared with 42% of those reduced later [r6], and reduction after 12 hours increased the odds of AVN more than fivefold [r5]. About 10% of adults sustain a nerve injury, usually of the sciatic nerve [r8]. Physiotherapy guides protected loading, monitors for AVN and nerve recovery, and rebuilds hip strength and confidence over several months.",
+  overview: "Traumatic hip dislocation is a high-energy injury in which the femoral head is displaced from the acetabulum. Because the hip is deep and strongly stabilised, dislocation usually follows road traffic crashes, falls from height or high-impact sport, and it is often accompanied by acetabular or femoral head fractures and injuries elsewhere [r1,r9]. Most dislocations are posterior, typically when the knee of a seated occupant strikes the dashboard and drives the flexed, adducted femur backwards out of the socket (clinical convention); posterior is the commonest direction [r2].\n\nThe hip should be reduced as an emergency. The longer the femoral head stays out, the greater the risk of avascular necrosis (AVN) from stretched or torn retinacular vessels: in a classic series 88% of hips reduced within 6 hours had a good or excellent long-term result compared with 42% of those reduced later [r6], and reduction after 12 hours increased the odds of AVN more than fivefold [r5]. About 10% of adults sustain a nerve injury, usually of the sciatic nerve [r8]. Physiotherapy guides protected loading, monitors for AVN and nerve recovery, and rebuilds hip strength and confidence over several months.",
 
   epidemiology: {
     text: "Traumatic hip dislocations appear to be increasing in North America and mostly result from motor vehicle crashes [r1]. In a long-term series of 62 patients (mean age 34.5 years, 76% male), 83.9% of dislocations followed traffic accidents and 71% had associated injuries [r9]. Posterior dislocations are by far the commonest type [r2]. Lower-energy posterior subluxation also occurs in sport, classically from a fall onto a flexed, adducted hip in American football [r10].",
     riskFactors: {
       intrinsic: [
-        "Seated position with the hip flexed and adducted at the moment of impact (e.g. crossed legs) [r1,r2]",
+        "Seated position with the hip flexed and adducted at the moment of impact (e.g. crossed legs) (clinical convention)",
         "Acetabular retroversion or reduced posterior coverage (proposed)",
         "Male sex and young adulthood, reflecting exposure to high-energy trauma [r9]"
       ],
       extrinsic: [
-        "Motor vehicle crashes, especially unrestrained front-seat occupants (modifiable: seat belts) [r9]",
+        "Motor vehicle crashes, the leading cause in one series; the authors judged that routine seat belt use could have prevented many injuries (modifiable) [r9]",
         "Motorcycle crashes and falls from height",
         "Collision sports, with falls or tackles onto a flexed, adducted hip [r10]"
       ]
@@ -38,19 +38,19 @@ export default {
   },
 
   mechanism: {
-    summary: "Posterior dislocation occurs when an axial force travels along the femoral shaft with the hip flexed and adducted, as when the knee strikes a car dashboard. The force levers the femoral head over the posterior acetabular rim, tearing the posterior capsule and labrum. With less flexion or more abduction at impact, the posterior wall of the acetabulum fractures (fracture-dislocation) [r1,r2]. Anterior dislocation results from forced abduction and external rotation, with the hip extended (pubic type) or flexed (obturator type) [r2].",
+    summary: "Posterior dislocation occurs when an axial force travels along the femoral shaft with the hip flexed and adducted, as when the knee strikes a car dashboard. The force levers the femoral head over the posterior acetabular rim, tearing the posterior capsule and labrum. With less flexion or more abduction at impact, the posterior wall of the acetabulum fractures (fracture-dislocation). Anterior dislocation results from forced abduction and external rotation, with the hip extended (pubic type) or flexed (obturator type). These mechanisms are clinical convention; the cited reviews' abstracts confirm only that posterior is commonest and that reduction technique differs by direction [r2].",
     sequence: [
       "A car occupant sits with the right hip flexed about 90° and slightly adducted.",
       "In a frontal crash the body continues forward and the knee strikes the dashboard.",
       "The impact drives the femur backwards along its long axis, loading the posterior acetabulum.",
-      "With the hip flexed and adducted, the femoral head levers over the posterior rim, tearing the posterior capsule, labrum and ligamentum teres [r1].",
+      "With the hip flexed and adducted, the femoral head levers over the posterior rim, tearing the posterior capsule, labrum and ligamentum teres.",
       "The head comes to rest behind the acetabulum, where it can stretch or compress the sciatic nerve [r8].",
-      "Retinacular vessels to the femoral head are kinked or torn; ischaemia continues until the hip is reduced [r5,r6].",
-      "Associated injuries are common: posterior wall or femoral head fractures, patellar fracture and posterior cruciate ligament injury of the same knee [r9]."
+      "Retinacular vessels to the femoral head are kinked or torn; ischaemia is thought to continue until the hip is reduced, and AVN is more common after delayed reduction [r5,r6].",
+      "Associated injuries are common: posterior wall or femoral head fractures, patellar fracture and posterior cruciate ligament injury of the same knee (71% had associated injuries [r9])."
     ],
     variants: [
       { name: "Posterior dislocation (dashboard)", description: "Most common. Leg shortened, flexed, adducted and internally rotated. May include posterior wall fracture (Thompson–Epstein II–V) [r3]." },
-      { name: "Anterior dislocation", description: "Forced abduction and external rotation. Leg abducted and externally rotated; femoral nerve and vessels at risk [r2]." },
+      { name: "Anterior dislocation", description: "Forced abduction and external rotation. Leg abducted and externally rotated; femoral nerve and vessels at risk (clinical convention)." },
       { name: "Sport-related posterior subluxation", description: "Lower-energy fall onto a flexed, adducted hip (e.g. American football). Triad of posterior acetabular lip fracture, iliofemoral ligament disruption and haemarthrosis; AVN can still occur [r10]." },
       { name: "Fracture-dislocation with femoral head fracture", description: "Shear of the femoral head against the rim; graded by Pipkin type [r4]." }
     ]
@@ -69,14 +69,14 @@ export default {
   },
 
   pathophysiology: {
-    tissueDamage: "Dislocating a hip requires large forces. The posterior capsule, ischiofemoral ligament, labrum and ligamentum teres tear, and in many cases the posterior acetabular wall or femoral head fractures as it is driven over the rim [r1,r3,r4]. Articular cartilage is contused at impact, which predisposes to post-traumatic arthritis. While the head is dislocated, the retinacular vessels are stretched, kinked or torn; the longer they remain occluded, the more bone and marrow die. In a meta-analysis, AVN occurred in 10.6–43.0% and post-traumatic arthritis in 19.4–58.6% of posterior dislocations, increasing with injury severity [r5].\n\nThe displaced head can stretch, compress or (rarely) lacerate the sciatic nerve, usually affecting the peroneal division and causing foot drop [r8]. Reduction relieves nerve distortion and restores blood flow, but injured tissues then heal over months: the capsule scars, fractures unite, and dead bone may be replaced by creeping substitution or may collapse, which can take up to 2 years to declare itself.",
+    tissueDamage: "Dislocating a hip requires large forces. The posterior capsule, ischiofemoral ligament, labrum and ligamentum teres tear, and in many cases the posterior acetabular wall or femoral head fractures as it is driven over the rim. Articular cartilage is contused at impact, which predisposes to post-traumatic arthritis. While the head is dislocated, the retinacular vessels are stretched, kinked or torn; the longer they remain occluded, the more bone and marrow die. In a meta-analysis, AVN occurred in 10.6–43.0% and post-traumatic arthritis in 19.4–58.6% of posterior dislocations, increasing with injury severity [r5].\n\nThe displaced head can stretch, compress or (rarely) lacerate the sciatic nerve, usually affecting the peroneal division and causing foot drop [r8]. Reduction relieves nerve distortion and restores blood flow, but injured tissues then heal over months: the capsule scars, fractures unite, and dead bone may be replaced by creeping substitution or may collapse, which can take up to 2 years to declare itself.",
     structures: [
       { name: "Posterior capsule, ischiofemoral ligament, ligamentum teres", effect: "Torn; heal by scar during protected loading" },
       { name: "Posterior acetabular wall", effect: "Fracture in fracture-dislocations; large or unstable fragments need fixation [r3]" },
       { name: "Femoral head", effect: "Cartilage contusion, impaction or shear fracture (Pipkin I–IV) [r4]; AVN in 10–43% [r5]" },
-      { name: "Labrum", effect: "Tear or entrapment; an incarcerated fragment can block concentric reduction [r7]" },
+      { name: "Labrum", effect: "Tear or entrapment; an incarcerated fragment can block concentric reduction (occasionally the hip is irreducible [r7])" },
       { name: "Sciatic nerve", effect: "Neurapraxia or axonotmesis in about 10% of adults, mostly the peroneal division [r8]" },
-      { name: "Ipsilateral knee", effect: "Dashboard impact can cause patellar fracture or PCL injury [r9]" }
+      { name: "Ipsilateral knee", effect: "Dashboard impact can cause patellar fracture or PCL injury (clinical convention); check the knee as associated injuries are common [r9]" }
     ],
     muscles: [
       { name: "Hip abductors and external rotators", effect: "Torn or stretched short rotators, pain inhibition and weeks of protected loading cause marked weakness and Trendelenburg gait" },
@@ -84,10 +84,10 @@ export default {
       { name: "Ankle dorsiflexors and evertors", effect: "Weak or paralysed with sciatic (peroneal) nerve injury; risk of equinus contracture [r8]" }
     ],
     cellular: [
-      { phase: "Ischaemia and inflammation", timing: "0–7 days", description: "Haemarthrosis and torn capsule trigger inflammation. Femoral head osteocytes begin to die within hours if flow is not restored [r5,r6]." },
+      { phase: "Ischaemia and inflammation", timing: "0–7 days", description: "Haemarthrosis and torn capsule trigger inflammation. Femoral head osteocytes are thought to begin to die within hours if flow is not restored; AVN is more common after delayed reduction [r5,r6]." },
       { phase: "Capsular and ligament repair", timing: "1–6 weeks", description: "Fibroblasts lay down type III collagen scar in the capsule; fractures form callus." },
       { phase: "Remodelling", timing: "6 weeks–12 months", description: "Capsular scar matures and strengthens; fracture callus remodels; nerve axons regrow at about 1 mm per day after axonotmesis." },
-      { phase: "AVN evolution (if present)", timing: "Months–2 years", description: "Necrotic bone is resorbed and replaced; subchondral collapse and secondary arthritis may follow [r5,r10]." }
+      { phase: "AVN evolution (if present)", timing: "Months–2 years", description: "Necrotic bone is resorbed and replaced; subchondral collapse and secondary arthritis may follow; AVN and arthritis rates are reported in [r5]." }
     ],
     systems: [
       { system: "Vascular", effect: "Kinking or tearing of retinacular vessels causes femoral head ischaemia; time to reduction is the main modifiable factor [r5,r6]." },
@@ -110,7 +110,7 @@ export default {
   },
 
   timeframes: {
-    summary: "Soft tissues and any fractures heal over 6–12 weeks, but the femoral head must be monitored for AVN for up to 2 years. Full weight-bearing was resumed at 2–10 weeks (average 8) in one long-term series [r9].",
+    summary: "Soft tissues and any fractures heal over 6–12 weeks, but the femoral head must be monitored for AVN for up to 2 years. Full weight-bearing was resumed at 2–10 weeks (average 8) in one long-term series that was mostly fracture-dislocations, so simple dislocations may differ [r9].",
     healing: [
       { phase: "Acute and post-reduction", startDay: 0, endDay: 7, description: "Reduction, haemarthrosis, pain and inflammation; nerve and vascular checks" },
       { phase: "Capsular repair and fracture union", startDay: 7, endDay: 56, description: "Protected weight-bearing; scar forms in the capsule; fractures unite" },
@@ -120,7 +120,7 @@ export default {
     milestones: [
       { label: "Reduction", day: 0, note: "Ideally within 6 h [r6]" },
       { label: "MRI to screen for AVN", day: 42, note: "Players without AVN at 6 weeks returned safely to sport in one series [r10]" },
-      { label: "Full weight-bearing", day: 56, note: "Average 8 weeks, range 2–10 [r9]" },
+      { label: "Full weight-bearing", day: 56, note: "Average 8 weeks, range 2–10, in a mostly fracture-dislocation series [r9]" },
       { label: "Return to running", day: 100, note: "Typical clinical range 12–16 weeks for simple dislocations" },
       { label: "Return to contact sport", day: 150, note: "Typical clinical range 3–6 months if no AVN" }
     ],
@@ -139,7 +139,7 @@ export default {
       "Anterior: leg abducted and externally rotated, sometimes flexed [r2]",
       "Palpable femoral head in the buttock (posterior) or groin (anterior)",
       "Foot drop or reduced sensation in the peroneal distribution in sciatic injury [r8]",
-      "Knee bruising, patellar fracture or posterior sag from dashboard impact [r9]"
+      "Knee bruising, patellar fracture or posterior sag from dashboard impact (clinical convention)"
     ]
   },
 
@@ -194,16 +194,16 @@ export default {
   ],
 
   management: {
-    principles: "Management is led by the orthopaedic and trauma team. The priorities are emergency concentric reduction under sedation or anaesthesia, a neurovascular check before and after reduction, and post-reduction CT to detect fragments or fractures that need open treatment [r7]. Delayed reduction is associated with AVN [r5,r6,r7].\n\nAfter reduction of a simple dislocation, patients usually use crutches with protected weight-bearing for about 6 weeks and avoid the position of dislocation. MRI at about 6 weeks screens for AVN before load and sport are increased [r10]. The physiotherapist teaches safe mobility and precautions, preserves range, prevents equinus if there is a sciatic palsy [r8], and then progresses strength, balance and sport-specific training. Fracture-dislocations follow the surgeon's fixation protocol and progress more slowly.",
+    principles: "Management is led by the orthopaedic and trauma team. The priorities are emergency concentric reduction under sedation or anaesthesia, a neurovascular check before and after reduction, and post-reduction CT to detect fragments or fractures that need open treatment [r7]. Delayed reduction is associated with AVN [r5,r6,r7].\n\nAfter reduction of a simple dislocation, patients usually use crutches with protected weight-bearing and avoid the position of dislocation; the length is set by the surgeon, and one small series of football subluxations used 6 weeks of toe-touch weight-bearing followed by MRI to screen for AVN before sport [r10]. The physiotherapist teaches safe mobility and precautions, preserves range, prevents equinus if there is a sciatic palsy [r8], and then progresses strength, balance and sport-specific training. Fracture-dislocations follow the surgeon's fixation protocol and progress more slowly.",
     medical: [
-      { name: "Emergency closed reduction", description: "Reduction under sedation or general anaesthesia using traction with internal rotation for posterior dislocations, or traction and external rotation for anterior dislocations [r2,r7]. Reduce as soon as possible; AVN is more common after delays of more than 6–12 hours [r5,r6].", evidence: "moderate", recommendation: "recommended", refs: ["r2", "r5", "r6", "r7"] },
+      { name: "Emergency closed reduction", description: "Reduction under sedation or general anaesthesia using traction with internal rotation for posterior dislocations, or traction and external rotation for anterior dislocations [r2,r7]. Reduce as soon as possible; AVN is more common after delays of more than 6–12 hours [r5,r6]. The evidence is observational.", evidence: "limited", recommendation: "recommended", refs: ["r2", "r5", "r6", "r7"] },
       { name: "Post-reduction CT and open reduction or fixation if indicated", description: "CT identifies incarcerated fragments, posterior wall or femoral head fractures that require open reduction and fixation [r7].", evidence: "limited", recommendation: "recommended", refs: ["r7"] },
-      { name: "Aspiration of large haemarthrosis (subluxation)", description: "Recommended for large haemarthroses on MRI after posterior subluxation to reduce intracapsular pressure [r10].", evidence: "very-limited", recommendation: "consider", refs: ["r10"] },
+      { name: "Aspiration of large haemarthrosis (subluxation)", description: "Suggested by the authors of one small case series for large haemarthroses on MRI after posterior subluxation (two of eight players were aspirated) [r10].", evidence: "very-limited", recommendation: "consider", refs: ["r10"] },
       { name: "MRI surveillance for AVN", description: "MRI at about 6 weeks; patients without AVN can progress to sport, while those with AVN should avoid high-impact activity [r10].", evidence: "very-limited", recommendation: "recommended", refs: ["r10"] },
       { name: "Total hip arthroplasty for AVN collapse or arthritis", description: "Salvage for symptomatic AVN with collapse or post-traumatic arthritis [r10].", evidence: "very-limited", recommendation: "consider", refs: ["r10"] }
     ],
     physio: [
-      { name: "Protected weight-bearing with dislocation-position precautions", description: "Crutches with toe-touch or partial weight-bearing for about 6 weeks (or per surgeon), avoiding deep flexion with adduction and internal rotation after posterior dislocation [r10]. Progress to full weight-bearing (average 8 weeks in one series) [r9].", evidence: "very-limited", recommendation: "recommended", refs: ["r9", "r10"] },
+      { name: "Protected weight-bearing with dislocation-position precautions", description: "Crutches with toe-touch or partial weight-bearing for about 6 weeks (the regimen used in one small series of football subluxations [r10]; follow the surgeon's protocol), avoiding deep flexion with adduction and internal rotation after posterior dislocation (clinical convention). Progress to full weight-bearing (average 8 weeks in one series) [r9].", evidence: "very-limited", recommendation: "recommended", refs: ["r9", "r10"] },
       { name: "Early rehabilitation for sciatic nerve palsy", description: "Begin as early as possible: ankle range of motion, stretching and an ankle–foot orthosis to prevent equinus; monitor recovery, which is at least partial in 60–70% [r8].", evidence: "limited", recommendation: "recommended", refs: ["r8"] },
       { name: "Progressive hip strengthening and neuromuscular training", description: "From 6 weeks (once MRI excludes AVN), progressive abductor, extensor and rotator strengthening, balance and gait retraining.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Graded return to running and sport", description: "Criteria-based progression from 3 months for simple dislocations without AVN [r10].", evidence: "very-limited", recommendation: "recommended", refs: ["r10"] },
@@ -298,7 +298,7 @@ export default {
     "Time is femoral head. Reduction within 6 hours gives the best chance of a good long-term hip [r6].",
     "Document the neurological examination before and after reduction; sciatic injury affects about 10% of adults [r8].",
     "A posterior acetabular lip fracture with haemarthrosis after a sports fall may be a subluxation, not a 'hip sprain' [r10].",
-    "New groin pain months after a dislocation is AVN until proven otherwise [r5].",
+    "New groin pain months after a dislocation is AVN until proven otherwise (clinical convention; AVN is a common complication [r5]).",
     "With foot drop, prevent equinus early. A stiff ankle limits function even if the nerve recovers [r8]."
   ],
   related: ["hip-labral-tear", "hip-fracture", "pcl-injury", "patella-fracture", "peripheral-nerve-injury", "fai-syndrome"],
