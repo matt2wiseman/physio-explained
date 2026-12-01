@@ -47,9 +47,9 @@ export default {
       "The nerve is squeezed against the fibula or stretched around it.",
       "Blood flow to the nerve falls and conduction fails at the injury site (mechanistic model).",
       "In neurapraxia the axon is intact and conduction below the lesion is preserved [r8].",
-      "With greater force or time, axons are disrupted and the part of the nerve below the lesion degenerates (Wallerian degeneration) [r7,r8].",
+      "With greater force or time, axons are disrupted and the part of the nerve below the lesion degenerates (Wallerian degeneration; standard teaching) [r7].",
       "The ankle dorsiflexors, toe extensors and evertors lose their input and weaken, and the dorsum of the foot goes numb, so the foot drops [r1].",
-      "If the pathway is intact, axons regrow at about 1 mm a day (a figure measured in rat studies); a divided nerve or large gap needs surgery [r9,r7]."
+      "If the pathway is intact, axons regrow at a conventionally quoted rate of about 1 mm a day (quoted as background in a rat study [r9]); a divided nerve or large gap needs surgery [r7]."
     ],
     variants: [
       { name: "Compression at the fibular head", description: "From a blow, a tight cast, splint or bandage, or a sustained posture such as prolonged squatting or leg crossing; the commonest cause and site [r1]." },
@@ -71,12 +71,12 @@ export default {
   },
 
   pathophysiology: {
-    tissueDamage: "In neurapraxia there is a local conduction block with the axon intact, so conduction distal to the lesion is maintained and there is no Wallerian degeneration [r8]. In axonotmesis the axon is disrupted and the part beyond the lesion degenerates; in neurotmesis the nerve is divided, and these degrees are subdivided by Sunderland into five degrees (the Sunderland paper has no abstract in PubMed) [r7,r10]. Neurapraxia is presumed to recover within about 8 to 12 weeks, a figure given in a facial nerve series and used here as a rough guide only [r11].\n\nThe CPN is a vulnerable nerve: CPN injuries have a poor prognosis compared with other peripheral nerve injuries, and the nerve is highly vulnerable to stretch during varus stress [r2]. The severity of the injury determines the outcome after surgery: in a series of 318 operated lesions, longer grafts correlated with more severe injuries and poorer outcomes [r6]. Denervated muscle atrophies within weeks in rat studies [r9], so a lack of recovery should prompt reassessment and referral [r8].",
+    tissueDamage: "In neurapraxia there is a local conduction block with the axon intact, so conduction distal to the lesion is maintained and, by the usual teaching, no Wallerian degeneration (standard teaching) [r8]. In axonotmesis the axon is disrupted and the part beyond the lesion degenerates; in neurotmesis the nerve is divided, and these degrees are subdivided by Sunderland into five degrees (the Sunderland paper has no abstract in PubMed) [r7,r10]. Neurapraxia is presumed to recover within about 8 to 12 weeks, a figure given in a facial nerve series and used here as a rough guide only [r11].\n\nThe CPN is a vulnerable nerve: CPN injuries have a poor prognosis compared with other peripheral nerve injuries, and the nerve is highly vulnerable to stretch during varus stress [r2]. The severity of the injury determines the outcome after surgery: in a series of 318 operated lesions, longer grafts correlated with more severe injuries and poorer outcomes [r6]. Denervated muscle atrophies within weeks in rat studies [r9], so a lack of recovery should prompt reassessment and referral [r8].",
     structures: [
-      { name: "Axon and myelin", effect: "Intact in neurapraxia with a local conduction block; disrupted in axonotmesis and neurotmesis, with Wallerian degeneration distally [r8,r7]" },
+      { name: "Axon and myelin", effect: "Intact in neurapraxia with a local conduction block; disrupted in axonotmesis and neurotmesis, with Wallerian degeneration distally (standard teaching) [r8,r7]" },
       { name: "Connective tissue layers", effect: "Preserved in lesser injuries, which supports regrowth; disrupted in the severe Sunderland degrees [r10,r7]" },
-      { name: "Vasa nervorum", effect: "Compression and stretch reduce blood flow to the nerve (mechanistic model) [r8]" },
-      { name: "Dorsiflexor and evertor muscles", effect: "Weakness, then atrophy if denervation persists [r1,r12]" }
+      { name: "Vasa nervorum", effect: "Compression and stretch reduce blood flow to the nerve (mechanistic model)" },
+      { name: "Dorsiflexor and evertor muscles", effect: "Weakness, then atrophy if denervation persists (clinical reasoning)" }
     ],
     muscles: [
       { name: "Tibialis anterior, extensor hallucis longus and extensor digitorum longus", effect: "Weak dorsiflexion and toe extension cause foot drop and a high-stepping gait [r1]." },
@@ -85,9 +85,9 @@ export default {
     ],
     cellular: [
       { phase: "Injury and conduction block", timing: "Immediate", description: "Focal conduction block in neurapraxia; axons disrupted in axonotmesis and neurotmesis [r8]." },
-      { phase: "Wallerian degeneration", timing: "Days", description: "The axon beyond the lesion degenerates and the debris is cleared [r7]." },
+      { phase: "Wallerian degeneration", timing: "Days", description: "The axon beyond the lesion degenerates and the debris is cleared (standard teaching)." },
       { phase: "Muscle denervation atrophy", timing: "Weeks", description: "Denervated muscle atrophies within weeks in rat studies [r9]." },
-      { phase: "Axon regrowth", timing: "Months at about 1 mm per day", description: "Regrowing axons advance at about 1 mm a day in rat studies, so recovery of the dorsiflexors depends on the distance from the lesion [r9]." },
+      { phase: "Axon regrowth", timing: "Months at about 1 mm per day", description: "Regrowing axons are conventionally said to advance at about 1 mm a day (quoted as background in a rat study [r9]), so recovery of the dorsiflexors depends on the distance from the lesion." },
       { phase: "Reinnervation and remodelling", timing: "Months to years", description: "Muscle regains voluntary contraction in sequence; recovery is often incomplete after severe injury [r12,r6]." }
     ],
     systems: [
@@ -103,18 +103,18 @@ export default {
     system: "Seddon classification and Sunderland degrees, with surgical outcome graded by useful function",
     grades: [
       { grade: "Neurapraxia (Sunderland I)", description: "Focal conduction block with the axon intact; conduction distal to the lesion is preserved [r8,r7].", prognosis: "Presumed to recover completely, typically within about 8 to 12 weeks (a figure from a facial nerve series) [r11]" },
-      { grade: "Axonotmesis (Sunderland II)", description: "Axon disrupted with Wallerian degeneration distally; the endoneurium is preserved (classical description) [r10,r7].", prognosis: "Regrowth along intact tubes, with a good prospect of recovery depending on distance [r9]" },
-      { grade: "Axonotmesis (Sunderland III–IV)", description: "Intrafascicular scarring and loss of perineurium, with a neuroma-in-continuity in grade IV (classical description) [r10].", prognosis: "Variable and incomplete recovery; in a surgical series, 88% of 121 lesions with recordable nerve action potentials recovered useful function after neurolysis [r6]" },
+      { grade: "Axonotmesis (Sunderland II)", description: "Axon disrupted with Wallerian degeneration distally; the endoneurium is preserved (classical description) [r10,r7].", prognosis: "Regrowth along intact tubes at the conventional rate of about 1 mm a day, with a good prospect of recovery depending on distance (clinical convention)" },
+      { grade: "Axonotmesis (Sunderland III–IV)", description: "Intrafascicular scarring and loss of perineurium, with a neuroma-in-continuity in grade IV (classical description) [r10].", prognosis: "Variable and incomplete recovery (clinical convention). In a surgical series, which did not grade lesions by Sunderland degree, 88% of 121 knee-level lesions in continuity with recordable nerve action potentials recovered useful function after neurolysis [r6]" },
       { grade: "Neurotmesis (Sunderland V)", description: "Complete transection of the nerve [r7].", prognosis: "No useful recovery without surgery. In a surgical series, 84% of 19 end-to-end repairs had good recovery by 24 months, and grafts under 6 cm achieved grade 3 or better function in 75%, falling to 38% for 6–12 cm grafts and 16% for 13–24 cm grafts [r6]" }
     ]
   },
 
   timeframes: {
-    summary: "The time course depends on the grade and the distance from the lesion to the muscle. Neurapraxia is presumed to recover within about 8 to 12 weeks [r11]. After axonal injury, regrowth is about 1 mm a day, so reinnervation of tibialis anterior and the toe extensors takes months; the distance from the fibular neck to the muscle gives the arithmetic estimate, and function lags behind [r9]. Electrodiagnostic testing is conventionally done about 3 weeks after injury, although useful information can be obtained in the first week [r8].",
+    summary: "The time course depends on the grade and the distance from the lesion to the muscle. Neurapraxia is presumed to recover within about 8 to 12 weeks (a figure from a facial nerve series, used as a rough guide only) [r11]. After axonal injury, regrowth is conventionally about 1 mm a day (quoted as background in a rat study [r9]), so reinnervation of tibialis anterior and the toe extensors takes months; the distance from the fibular neck to the muscle gives the arithmetic estimate, and function lags behind. Electrodiagnostic testing is conventionally done about 3 weeks after injury, although useful information can be obtained in the first week [r8].",
     healing: [
       { phase: "Injury and conduction block / Wallerian degeneration", startDay: 0, endDay: 14, description: "Wallerian degeneration beyond the lesion within days; early electrodiagnostic data can be informative in the first week [r8,r9]" },
-      { phase: "Neurapraxia recovery", startDay: 0, endDay: 84, description: "Presumed recovery within about 8 to 12 weeks [r11]" },
-      { phase: "Axon regrowth (about 1 mm a day)", startDay: 14, endDay: 540, description: "Rate-limited by distance; typical timing depends on the lesion and the target muscle (clinical convention) [r9]" },
+      { phase: "Neurapraxia recovery", startDay: 0, endDay: 84, description: "Presumed recovery within about 8 to 12 weeks (a figure from a facial nerve series) [r11]" },
+      { phase: "Axon regrowth (about 1 mm a day)", startDay: 14, endDay: 540, description: "Rate-limited by distance; typical timing depends on the lesion and the target muscle (clinical convention)" },
       { phase: "Reinnervation and strengthening", startDay: 90, endDay: 730, description: "Dorsiflexors regain contraction in sequence; good recovery after end-to-end repair was assessed at 24 months [r6]" }
     ],
     milestones: [
@@ -137,7 +137,7 @@ export default {
     ],
     signs: [
       "Weak ankle dorsiflexion and great toe extension, with weak eversion, graded on the MRC scale (clinical convention) [r1]",
-      "Normal or near-normal inversion (tibialis posterior) and hip abduction, which separates the lesion from an L5 root problem (clinical convention) [r4]",
+      "Normal or near-normal inversion (tibialis posterior) and hip abduction, which separates the lesion from an L5 root problem (clinical convention)",
       "Sensory loss on the lateral leg and dorsum of the foot, including the first web space for the deep branch (standard anatomy)",
       "Steppage gait and inability to heel walk (clinical convention)",
       "Tinel sign or tenderness over the fibular neck, and tibialis anterior wasting with a longer course (clinical convention) [r8]"
@@ -150,7 +150,7 @@ export default {
       "Onset and course: immediate or delayed foot drop, and whether it is stable, improving or worsening [r3]",
       "Symptoms: numbness, tingling, pain, tripping, and function lost in sport and daily life",
       "Associated injuries and care: ligament or fracture injury, casts, wounds, surgery",
-      "Back and leg pain history, to separate an L5 radiculopathy [r4]",
+      "Back and leg pain history, to separate an L5 radiculopathy (clinical convention)",
       "Medical history: diabetes, alcohol, previous neuropathy, anticoagulants (clinical reasoning)"
     ],
     observation: [
@@ -169,12 +169,12 @@ export default {
     ],
     strength: [
       "Grade ankle dorsiflexion, great toe extension, toe extension and eversion on the MRC 0–5 scale and record all muscles, because an incomplete pattern suggests a partial lesion (clinical convention) [r8]",
-      "Test inversion (tibialis posterior), plantarflexion and hip abduction: if weak, suspect an L5 root or sciatic lesion, not an isolated CPN lesion [r4]",
+      "Test inversion (tibialis posterior), plantarflexion and hip abduction: if weak, suspect an L5 root or sciatic lesion, not an isolated CPN lesion (clinical convention)",
       "Use hand-held dynamometry for serial tracking (clinical convention)"
     ],
     neuro: [
       "Map sensory loss with light touch and pinprick on the lateral leg, dorsum of the foot and first web space, and compare with a dermatome map [r1]",
-      "Reflexes (knee and ankle jerk should be normal in an isolated CPN lesion) and a lumbar neurological screen (clinical convention) [r4]",
+      "Reflexes (knee and ankle jerk should be normal in an isolated CPN lesion) and a lumbar neurological screen (clinical convention)",
       "Test again after any inversion ankle sprain, because delayed palsy is possible [r3]"
     ],
     functional: [
@@ -205,24 +205,24 @@ export default {
       { modality: "Electrodiagnostic studies (nerve conduction and EMG)", indication: "Any suspected CPN injury, to localise the lesion, determine the severity and prognosis, and separate it from L5 radiculopathy", findings: "Neurodiagnostic studies may be helpful for identifying the site of a lesion and determining treatment and prognosis; timing is conventionally about 3 weeks, with useful information at 1 week [r1,r8]" },
       { modality: "Ultrasound", indication: "To show nerve continuity, a neuroma, a ganglion or an entrapment, and to guide surgery", findings: "Identifies compressive masses and nerve discontinuity (clinical convention) [r1]" },
       { modality: "MRI of the knee", indication: "Multiligament knee injury or posterolateral corner injury, and for a mass or surgical planning", findings: "Associated ligament injury, fracture or compressive lesion [r2]" },
-      { modality: "Lumbar spine MRI", indication: "Suspected L5 radiculopathy as the cause of foot drop", findings: "Root compression that explains the foot drop [r4]" }
+      { modality: "Lumbar spine MRI", indication: "Suspected L5 radiculopathy as the cause of foot drop", findings: "Root compression that explains the foot drop (clinical convention)" }
     ]
   },
 
   differentials: [
-    { name: "L5 radiculopathy", id: "lumbar-disc-herniation", distinguishing: "Back or buttock pain, weak inversion and hip abduction, and a root pattern of sensory loss, rather than an isolated peroneal pattern; electrodiagnosis helps [r4]." },
+    { name: "L5 radiculopathy", id: "lumbar-disc-herniation", distinguishing: "Back or buttock pain, weak inversion and hip abduction, and a root pattern of sensory loss, rather than an isolated peroneal pattern; electrodiagnosis helps (clinical convention)." },
     { name: "Sciatic neuropathy (peroneal division)", distinguishing: "Proximal injury, such as after hip surgery or a posterior hip dislocation, with weakness of other sciatic muscles and sensory loss in the sole or heel (clinical convention)." },
     { name: "Acute compartment syndrome", id: "acute-compartment-syndrome", distinguishing: "Pain out of proportion, a tense anterior or lateral compartment and pain on passive stretch; a surgical emergency that can itself cause foot drop (clinical convention)." },
     { name: "Peripheral nerve injury (general)", id: "peripheral-nerve-injury", distinguishing: "The general framework of grading and recovery for nerve injury, of which CPN injury is the commonest lower limb example [r2]." },
     { name: "Posterolateral corner or multiligament knee injury", id: "posterolateral-corner-injury", distinguishing: "Often the cause of the nerve injury: look for varus instability and a rotational laxity pattern [r2]." },
-    { name: "Central causes of foot drop (stroke, multiple sclerosis)", distinguishing: "Upper motor neuron signs, spasticity or other central features; foot drop is common after stroke and in multiple sclerosis [r13]." },
+    { name: "Central causes of foot drop (stroke, multiple sclerosis)", distinguishing: "Upper motor neuron signs, spasticity or other central features; foot drop is one of the most diagnosed symptoms in multiple sclerosis [r13]; central causes also include stroke (clinical convention)." },
     { name: "Tibialis anterior or extensor tendon rupture", distinguishing: "Sudden pain with a palpable defect and preserved sensation; a nerve conduction study is normal (clinical convention)." }
   ],
   redFlags: [
     "Acute foot drop after a knee dislocation or multiligament knee injury: arrange urgent medical review, check the circulation, and document the neurological status, because the CPN is involved in 16% to 40% and has a poor prognosis [r2].",
-    "Open wound or penetrating injury over the nerve with new loss: suspect laceration or transection and arrange urgent surgical assessment [r6].",
+    "Open wound or penetrating injury over the nerve with new loss: suspect laceration or transection and arrange urgent surgical assessment (clinical convention).",
     "Tense or painful anterior or lateral compartment with pain on passive stretch, or severe pain after a fracture or cast: suspect acute compartment syndrome and send to emergency (clinical convention).",
-    "Progressive weakness, spreading numbness or no sign of recovery by about 3 months: refer to a peripheral nerve surgeon or neurologist without delay [r8,r2].",
+    "Progressive weakness, spreading numbness or no sign of recovery by about 3 months: refer to a peripheral nerve surgeon or neurologist without delay (the 3-month point is a clinical convention).",
     "Foot drop with back pain, bilateral symptoms, saddle numbness, or bladder or bowel change: suspect a spinal cause such as cauda equina syndrome and arrange emergency assessment (clinical convention).",
     "A painful, progressive foot drop with a palpable mass: suspect a compressive lesion; tumours were 13% of 318 operative CPN lesions in one series (a referral population) [r6]."
   ],
@@ -245,7 +245,7 @@ export default {
       { name: "Functional electrical stimulation (FES) of the dorsiflexors", description: "A systematic review of AFO and FES for foot drop in multiple sclerosis found that study variability makes the effects of the two devices hard to compare [r13]. Evidence for FES in traumatic CPN injury was not identified in the sources read, so treat it as indirect evidence.", evidence: "very-limited", recommendation: "consider", refs: ["r13"] },
       { name: "Progressive strengthening as the dorsiflexors recover", description: "Low-load isometric then isotonic work as contraction returns, guided by pain and fatigue; heavy resistance too early after repair is not supported (clinical reasoning).", evidence: "expert-opinion", recommendation: "consider", refs: [] },
       { name: "Stretching or forcing the injured or recently repaired nerve", description: "Stretch is a mechanism of nerve injury, and the CPN is highly vulnerable to it [r2]; do not tension an injured or repaired nerve (clinical reasoning).", evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r2"] },
-      { name: "Prolonged watchful waiting without reassessment", description: "Foot drop was historically treated with extended bracing and waiting [r5]; a lack of recovery should prompt reassessment, electrodiagnosis and referral, not simply more time [r8].", evidence: "limited", recommendation: "not-recommended", refs: ["r5", "r8"] }
+      { name: "Prolonged watchful waiting without reassessment", description: "Foot drop was historically treated with extended bracing and waiting [r5]; a lack of recovery should prompt reassessment, electrodiagnosis and referral, not simply more time [r8].", evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r5", "r8"] }
     ],
     education: [
       "The nerve that lifts your foot runs just under the skin at the outside of the knee, so a blow, a tight cast or a stretch can injure it.",
@@ -329,7 +329,7 @@ export default {
     ],
     tests: ["MRC testing of dorsiflexion, toe extension and eversion", "Dynamometry compared with the other side", "Sensory testing of the lateral leg, dorsum and first web space", "Gait, hop and sport-specific tests", "Repeat electrodiagnostic study if recovery is unclear [r8]"]
   },
-  prognosis: "Prognosis depends on the grade of injury, the level and the time to repair. Neurapraxia is presumed to recover within about 8 to 12 weeks [r11]. CPN injuries have a poor prognosis compared with other peripheral nerve injuries in multiligament knee injury [r2]. In a series of 318 operated knee-level lesions, 88% of those with recordable nerve action potentials recovered useful function after neurolysis, 84% of end-to-end repairs had good recovery by 24 months, and the proportion with good function after grafting fell from 75% for grafts under 6 cm to 16% for 13–24 cm grafts; these were selected, referred patients [r6]. In a 12-patient case series, simultaneous nerve repair and tendon transfer gave active dorsiflexion in all seven patients, compared with 40% after tendon transfer alone [r5]. Surgical decompression in suitable cases has typically favourable results [r1]. The evidence is mostly retrospective and case series.",
+  prognosis: "Prognosis depends on the grade of injury, the level and the time to repair. Neurapraxia is presumed to recover within about 8 to 12 weeks (a figure from a facial nerve series, so a rough guide) [r11]. CPN injuries have a poor prognosis compared with other peripheral nerve injuries in multiligament knee injury [r2]. In a series of 318 operated knee-level lesions, 88% of those with recordable nerve action potentials recovered useful function after neurolysis, 84% of end-to-end repairs had good recovery by 24 months, and the proportion with good function after grafting fell from 75% for grafts under 6 cm to 16% for 13–24 cm grafts; these were selected, referred patients [r6]. In a 12-patient case series, simultaneous nerve repair and tendon transfer gave active dorsiflexion in all seven patients, compared with 40% after tendon transfer alone [r5]. Surgical decompression in suitable cases has typically favourable results [r1]. The evidence is mostly retrospective and case series.",
   prevention: [
     "Pad casts, splints and straps over the fibular neck, and check them (clinical reasoning).",
     "Avoid sustained pressure and extreme positions over the fibular neck, such as prolonged squatting, kneeling and leg crossing (clinical reasoning).",
@@ -339,7 +339,7 @@ export default {
     "Refer early when the nerve does not recover [r8,r6]."
   ],
   clinicalPearls: [
-    "Test inversion and hip abduction. A foot drop with strong inversion and hip abduction points to the peroneal nerve; weakness of either points to the L5 root or sciatic nerve [r4].",
+    "Test inversion and hip abduction. A foot drop with strong inversion and hip abduction points to the peroneal nerve; weakness of either points to the L5 root or sciatic nerve (clinical convention).",
     "After any severe knee injury, test dorsiflexion, great toe extension and dorsal foot sensation, and document it. The CPN is injured in 16% to 40% of multiligament knee injuries [r2].",
     "Test the nerve after every inversion ankle sprain, even if the first examination is normal; delayed palsy is possible [r3].",
     "Longer grafts mean poorer outcomes, partly because they reflect worse injuries: 75% had grade 3 or better function with grafts under 6 cm and 16% with 13–24 cm grafts. Do not delay referral when there is no recovery [r6].",
