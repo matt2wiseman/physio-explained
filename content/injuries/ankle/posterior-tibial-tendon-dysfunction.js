@@ -14,12 +14,12 @@ export default {
   keyFacts: [
     { label: "Typical recovery", value: "Early stages improve over about 10–12 weeks of exercise with orthoses in small trials; flexible stage II is often managed with long-term bracing" },
     { label: "Return to sport", value: "Criteria-based; no validated criteria. Return to running needs pain-free single-leg heel rise and arch control (clinical convention)" },
-    { label: "Key test", value: "Single heel-rise test, plus palpation behind the medial malleolus and resisted inversion. These signs were negative in 20–35% of confirmed cases in one series" },
+    { label: "Key test", value: "Single heel-rise test, plus palpation behind the medial malleolus and resisted inversion. In one series of 21 surgically explored feet, 'too many toes' and the single and double heel-rise were negative in 20–35%" },
     { label: "Imaging", value: "Weight-bearing radiographs for alignment; ultrasound or MRI for the tendon" },
     { label: "Peak age", value: "Treated series are mostly women, mean age about 58–64 years" },
     { label: "Incidence", value: "No population incidence found in the sources read" }
   ],
-  overview: "Tibialis posterior tendon dysfunction (PTTD) is a progressive overload and degeneration of the tendon that runs behind the medial malleolus and under the navicular. It is the best-known cause of a collapsing medial arch in adults. In 2020 a consensus group proposed renaming the condition progressive collapsing foot deformity (PCFD), because older terms such as adult acquired flatfoot and PTTD are confusing and many, but not all, deformities are associated with a rupture of the tibialis posterior tendon. PCFD is described as a complex three-dimensional deformity with varying degrees of hindfoot valgus, forefoot abduction and midfoot varus [r1].\n\nPhysiotherapists see the early, flexible stages, when the tendon is painful but the foot can still be corrected. The evidence for conservative care is small. The three randomised trials in a systematic review included 93 participants and combined exercise with orthoses and stretching, so the treatment effect of each part is hard to separate [r2]. Surgery is reserved for failed conservative care, and correcting the hindfoot valgus is thought to matter more than repairing the tendon alone [r3].",
+  overview: "Tibialis posterior tendon dysfunction (PTTD) is a progressive overload and degeneration of the tendon that runs behind the medial malleolus and under the navicular. It is the best-known cause of a collapsing medial arch in adults. In 2020 a consensus group proposed renaming the condition progressive collapsing foot deformity (PCFD), because older terms such as adult acquired flatfoot and PTTD are confusing and many, but not all, deformities are associated with a rupture of the tibialis posterior tendon. PCFD is described as a complex three-dimensional deformity with varying degrees of hindfoot valgus, forefoot abduction and midfoot varus [r1].\n\nPhysiotherapists see the early, flexible stages, when the tendon is painful but the foot can still be corrected. The evidence for conservative care is small. The three randomised trials in a systematic review included 93 participants; strengthening was mostly compared with stretching and orthoses, so the effect of each part is hard to separate [r2]. Surgery is reserved for failed conservative care, and correcting the hindfoot valgus is thought to matter more than repairing the tendon alone [r3].",
 
   epidemiology: {
     text: "No population incidence or prevalence figures were found in the sources read, so the true frequency is unknown. Clinical and surgical series are mostly women of middle age or older: 29 of 32 patients with stage II disease were women with an average age of 58 years [r4], 28 of 32 were women in another series [r5], and the mean age was 64.2 years with 14 of 18 female in a brace series [r6]. Because the tendon is often only part of a three-dimensional deformity, a retrospective study of 25 patients found that tibialis posterior dysfunction was associated only with a worse medial arch collapse, and concluded that the tendon is probably not the main contributor to PCFD [r7]. Risk factors for tendon degeneration are discussed in the sections below; many commonly quoted risks (obesity, diabetes, hypertension, steroid exposure) could not be traced to a source on this page.",
@@ -28,7 +28,7 @@ export default {
         "A congenital valgus calcaneus, the most common cause of tibialis posterior degeneration in one review [r3]",
         "Forefoot supination or abduction and a short gastrocnemius muscle [r3]",
         "Female sex and middle or older age: treated series are mostly women [r4,r5,r6]",
-        "Pes planus: a flat foot reduces selective tibialis posterior activation unless supported by shoes and orthoses [r8]",
+        "Pes planus (flat foot): commonly associated with the condition (clinical teaching). In six asymptomatic adults with flat feet, shoes with orthoses improved selective tibialis posterior activation during exercise [r8]; this is not evidence that a flat foot causes the tendon problem",
         "Obesity, diabetes, hypertension and previous steroid exposure are commonly cited risks (clinical teaching; not traced to a source here)"
       ],
       extrinsic: [
@@ -48,7 +48,7 @@ export default {
       "The tendon becomes reactive and painful, then thickens and disorganises (the continuum model) [r9,r10].",
       "As the tendon degenerates, it elongates or tears, partly or completely, and can no longer lock the foot for push-off.",
       "Passive supports on the medial side (such as the spring ligament and deltoid ligament) are stretched as the arch collapses, and the deformity may involve the midfoot or ankle [r1].",
-      "The heel drifts into valgus, the forefoot abducts and the arch lowers. Patients may see 'too many toes' from the front [r11].",
+      "The heel drifts into valgus, the forefoot abducts and the arch lowers. Viewed from behind, more toes are visible on the outer side ('too many toes') [r11].",
       "In a flexible foot the position can still be corrected and load-bearing is symptomatic; later the foot becomes fixed, and the deformity can progress [r6]."
     ],
     variants: [
@@ -120,10 +120,10 @@ export default {
       { phase: "Reactive and symptom settling", startDay: 0, endDay: 28, description: "Reduce load, support the arch with footwear or orthoses, and begin isometric and low-load exercise." },
       { phase: "Progressive strengthening", startDay: 14, endDay: 84, description: "Eccentric and concentric loading with orthoses and calf stretching, as in the Kulig trials [r12,r15]." },
       { phase: "Capacity and single-leg strength", startDay: 56, endDay: 140, description: "Single-leg heel rise, step-downs and graded walking and running volume" },
-      { phase: "Long-term maintenance", startDay: 112, endDay: 365, description: "Continuing orthoses or bracing as needed and maintenance strength; deformity may progress if support is withdrawn [r13,r6]." }
+      { phase: "Long-term maintenance", startDay: 112, endDay: 365, description: "Continuing orthoses or bracing as needed and maintenance strength; in one series 5 of 33 feet could not wean from the brace [r13]." }
     ],
     milestones: [
-      { label: "Pain-free walking 20 minutes in supportive footwear", day: 28, note: "Typical goal in the first stage (clinical convention)" },
+      { label: "Walking 20 minutes in supportive footwear with pain 3/10 or less", day: 28, note: "Typical goal in the first stage (clinical convention)" },
       { label: "End of the 10–12 week programme in the trials", day: 84, note: "Pain and Foot Function Index scores improved in all groups [r12,r15]" },
       { label: "Single-leg heel rise ≥ 10 repetitions", day: 112, note: "A common clinical target (clinical convention)" },
       { label: "Return to running programme", day: 140, note: "When pain-free and heel-rise criteria are met (clinical convention)" },
@@ -238,9 +238,9 @@ export default {
       { name: "Foot and Ankle Ability Measure (FAAM)", use: "Self-reported function in daily living and sport" }
     ],
     imaging: [
-      { modality: "Weight-bearing radiographs of the foot and ankle (including a hindfoot alignment view)", indication: "To assess the foot under load and stage the deformity", findings: "Hindfoot valgus, talonavicular uncoverage, arch collapse and lateral impingement [r3,r7]" },
-      { modality: "Ultrasound", indication: "Tendon thickening, sheath fluid and tears at the bedside", findings: "Thickened, hypoechoic tendon with fluid in the sheath; neovascularisation on Doppler [r3,r15]" },
-      { modality: "MRI", indication: "Persisting pain, suspected tear or surgical planning", findings: "Tendon degeneration or tear, spring ligament injury, fatty degeneration of the muscle [r3]. Radiographs and MRI were unreliable for diagnosing tibialis posterior dysfunction in one small surgical series [r11]." },
+      { modality: "Weight-bearing radiographs of the foot and ankle (including a hindfoot alignment view)", indication: "To assess the foot under load and stage the deformity", findings: "Hindfoot valgus, talonavicular uncoverage and arch collapse (Meary's angle) [r7]; lateral peroneal impingement is a recognised later finding (clinical convention) [r14]" },
+      { modality: "Ultrasound", indication: "Tendon thickening, sheath fluid and tears at the bedside", findings: "Ultrasound can image the tendon [r3]. Thickening, sheath fluid and tears are the usual findings (clinical convention); Doppler neovascularisation was present before and after an exercise programme in one small study [r15]." },
+      { modality: "MRI", indication: "Persisting pain, suspected tear or surgical planning", findings: "Fatty degeneration of the tibialis posterior muscle can be identified on MRI [r3]; tendon degeneration or tear and spring ligament injury are the usual targets (clinical convention). Radiographs and MRI were unreliable for diagnosing tibialis posterior dysfunction in one small surgical series [r11]." },
       { modality: "Weight-bearing CT", indication: "Specialist assessment of complex deformity", findings: "Three-dimensional alignment. In the 2020 consensus vote, including weight-bearing CT in a classification gained only weak consensus (5 of 9) [r1]." }
     ]
   },
@@ -261,11 +261,11 @@ export default {
     "Swelling with warmth and redness, fever or diabetes with a red, swollen foot: exclude infection or a Charcot foot the same day (clinical reasoning).",
     "Numbness or burning in the sole, or an asymmetric neurological deficit: assess for tarsal tunnel syndrome or neuropathy.",
     "Absent pulses or a cold, pale foot: send to emergency for vascular assessment.",
-    "No improvement after about 3 months of supervised care with orthoses (a clinical convention), or a progressing deformity: refer for MRI and specialist review, since surgery is for failed conservative care [r3,r4]."
+    "No improvement after about 3 months of supervised care with orthoses (a clinical convention), or a progressing deformity: refer for MRI and specialist review, since surgery is reserved for failed conservative care [r3]."
   ],
 
   management: {
-    principles: "Management depends on the stage and on whether the deformity is flexible. For early disease, the best available evidence is a combination of orthoses, calf stretching and progressive tendon loading, with more benefit from eccentric loading in small trials [r2,r12,r15]. Flexible stage II disease is commonly supported with a custom orthosis or brace over the longer term [r13,r6]. Surgery is reserved for failed conservative care, and correction of hindfoot valgus is thought to be the key element, while treatment of the tendon alone has not been proven to succeed [r3]. Evidence overall is small and low quality. The systematic review found only three trials (93 participants), minimal reporting of exercise prescription and no high-quality research [r2].",
+    principles: "Management depends on the stage and on whether the deformity is flexible. For early disease, the best available evidence is a combination of orthoses, calf stretching and progressive tendon loading, with more benefit from eccentric loading than from the other programmes in small trials [r2,r12]. Flexible stage II disease is commonly supported with a custom orthosis or brace over the longer term [r13,r6]. Surgery is reserved for failed conservative care, and correction of hindfoot valgus is thought to be the key element, while treatment of the tendon alone has not been proven to succeed [r3]. Evidence overall is small and low quality. The systematic review found only three trials (93 participants), minimal reporting of exercise prescription and no high-quality research [r2].",
     medical: [
       {
         name: "Foot orthoses with medial support, or an ankle–foot brace for stage II",
@@ -274,8 +274,8 @@ export default {
       },
       {
         name: "Corticosteroid injection of the tendon sheath",
-        description: "A systematic review of tendon sheath injections (including tibialis posterior and peroneal) found low-quality studies with no placebo comparisons, and short-term pain improvement [r16]. Rupture is a recognised concern with injections into a degenerating tendon (clinical reasoning), so any use is a specialist decision.",
-        evidence: "very-limited", recommendation: "consider", refs: ["r16"]
+        description: "A systematic review of tendon sheath injections (including tibialis posterior and peroneal) found low-quality studies with no placebo comparisons, and short-term pain improvement [r16]. Rupture is a recognised concern with injections into a degenerating tendon (clinical reasoning), so it is not part of routine physiotherapy-led care and any use is a specialist decision.",
+        evidence: "very-limited", recommendation: "not-recommended", refs: ["r16"]
       },
       {
         name: "Platelet-rich plasma and other biologics",
@@ -401,12 +401,12 @@ export default {
   prognosis: "Prognosis depends on the stage. In trials of early disease, pain and Foot Function Index scores improved with orthoses, stretching and exercise, with the most improvement with eccentric loading, but trials were small and short [r2,r12]. A 10-week eccentric programme improved symptoms and function, but tendon morphology and neovascularisation remained abnormal [r15]. For flexible stage II disease, 69.7% of 33 feet in a double upright brace were brace-free and had avoided surgery at a mean of 8.6 years, and 5 had surgery [r13]. In a shell-brace series, 3 of 18 (16%) progressed to a fixed deformity over a mean of 61.4 months [r6]. After surgery for failed conservative care, case series report good AOFAS outcomes (48 to 84 after FDL transfer with calcaneal osteotomy; mean 89 after a modified Cobb procedure with osteotomy) [r4,r5]. All of these studies are uncontrolled or small.",
   prevention: [
     "There is no proven prevention for PTTD. Reasonable steps (clinical reasoning) include supportive footwear for people with a flat foot, gradual increases in walking and running load, and early assessment of medial ankle pain.",
-    "Early treatment of tendon pain with load management, orthoses and exercise may reduce the chance of progression, but progression rates are unknown [r13,r6].",
+    "Early treatment of tendon pain with load management, orthoses and exercise may reduce the chance of progression, but reliable progression rates are unknown (3 of 18 progressed to a fixed deformity over a mean of 61 months in one brace series) [r6].",
     "Maintain calf flexibility, because a short gastrocnemius is associated with the deformity [r3].",
     "Review the foot after any medial ankle sprain or persistent medial pain (clinical reasoning)."
   ],
   clinicalPearls: [
-    "New medial ankle pain in a middle-aged person is PTTD until proven otherwise. Look at the heel and arch from behind, palpate behind the medial malleolus and do a single heel rise [r11].",
+    "Consider PTTD in new medial ankle pain in a middle-aged person (clinical convention). Look at the heel and arch from behind, palpate behind the medial malleolus, do a single heel rise and check for a fixed deformity or acute rupture [r11].",
     "A normal heel-rise does not exclude PTTD: in 21 surgically explored feet, the single and double heel-rise and 'too many toes' were negative in 20–35% [r11].",
     "Always check whether the heel corrects passively. A flexible deformity is manageable with conservative care, but a fixed one needs specialist review [r6].",
     "Orthoses are the foundation, and exercise improves on them: all groups in the trial wore orthoses, and the eccentric group improved most [r12].",
