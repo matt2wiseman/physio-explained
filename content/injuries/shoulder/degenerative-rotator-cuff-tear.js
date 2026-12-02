@@ -61,7 +61,7 @@ export default {
   },
 
   anatomy: {
-    text: "The rotator cuff (supraspinatus, infraspinatus, teres minor and subscapularis) forms a tendinous sleeve around the humeral head that compresses and centres the head in the glenoid during elevation, balancing the upward pull of the deltoid. The supraspinatus tendon passes beneath the acromion and coracoacromial ligament, separated from them by the subacromial–subdeltoid bursa, and inserts on the greater tuberosity. The area just proximal to this footprint, often called the critical zone, is a common site of tear initiation. The long head of biceps runs through the rotator interval between supraspinatus and subscapularis. Cuff tendon failure alters the balance of these forces and, if large, allows the humeral head to rise toward the acromion.",
+    text: "The rotator cuff (supraspinatus, infraspinatus, teres minor and subscapularis) forms a tendinous sleeve around the humeral head that compresses and centres the head in the glenoid during elevation, balancing the upward pull of the deltoid. The supraspinatus tendon passes beneath the acromion and coracoacromial ligament, separated from them by the subacromial–subdeltoid bursa, and inserts on the greater tuberosity. The area just proximal to this footprint, often called the critical zone, is a common site of tear initiation (standard anatomical description, uncited). The long head of biceps runs through the rotator interval between supraspinatus and subscapularis. Cuff tendon failure alters the balance of these forces and, if large, allows the humeral head to rise toward the acromion.",
     structures: [
       { name: "Supraspinatus tendon and footprint", role: "Abduction and humeral head compression; the most commonly affected tendon in degenerative tear trials [r5]" },
       { name: "Infraspinatus and teres minor", role: "External rotation and posterior stability; involved as tears extend posteriorly" },
@@ -76,7 +76,7 @@ export default {
     tissueDamage: "The continuum model of tendon pathology proposes that overloaded tendon moves from a reactive stage (tenocyte activation, proteoglycan expression and changes in collagen type) through disrepair to a degenerative stage in which regions of disorganised matrix cannot transmit tensile load. The model was developed from lower limb tendons and has been adapted for the rotator cuff. It is a structural model: it does not propose a direct relationship between structure, pain and dysfunction, and degenerative regions appear to have limited reversibility, so treatment aims to build load capacity in the aligned tissue rather than to regenerate the disorganised region [r11,r12]. Structural pathology is better regarded as a risk factor for symptoms, and progression over time may be a greater risk factor for pain than the absolute extent of pathology [r12].\n\nNon-operatively treated tears can enlarge, and the risk differs by tear type. In an MRI study of 59 shoulders (mean age 58.8 years) monitored for at least six months, tears progressed in 48% of shoulders followed for more than 18 months versus 19% followed for less, in 52% of full-thickness versus 8% of partial-thickness tears, and in 54% of patients over 60 versus 17% of those aged 60 or under; 24% of full-thickness tears had supraspinatus atrophy and fatty infiltration was associated with progression [r13]. In 122 patients followed for a mean of 24.4 months, tear size increased in 41.8% overall, in 82.4% (28 of 34) of full-thickness and 26.1% (23 of 88) of partial-thickness tears, and full-thickness tear was the most reliable risk factor for enlargement [r14]. A pooled estimate from four studies (257 tears) put the rate of progression from partial- to full-thickness tear at 0.26% per month, with no significant difference between symptomatic and asymptomatic tears [r15]. A review of 21 articles (1831 tears) found a progression rate of 26.7% for partial-thickness tears at an average of 2.2 years and 54.9% for full-thickness tears at 3.0 years, but used 5 and 8 different definitions of progression, and tears that became symptomatic progressed more often (33%–63%) than tears that stayed asymptomatic (4%–38%) [r16]. In 79 shoulders with symptomatic tears managed non-operatively, a mediolateral tear size of 20 mm or more at baseline was associated with relevant progression of supraspinatus fatty infiltration (odds ratio 19.0) [r17].",
     structures: [
       { name: "Supraspinatus tendon (footprint and critical zone)", effect: "Matrix disorganisation, then partial- and full-thickness tearing; the usual site in degenerative tear trials [r5]" },
-      { name: "Infraspinatus and subscapularis tendons", effect: "Involved as tears extend; multi-tendon tears carry a worse structural outlook (large to massive tears) [r7]" },
+      { name: "Infraspinatus and subscapularis tendons", effect: "Involved as tears extend; large to massive tears are defined as more than 5 cm or two or more tendons [r7] (a worse structural outlook is a clinical expectation, not shown in the sources)" },
       { name: "Long head of biceps tendon and rotator interval", effect: "Can be affected by tear extension and may contribute to anterior pain (proposed)" },
       { name: "Subacromial–subdeltoid bursa", effect: "Bursal-sided partial tears and bursal inflammation are possible pain contributors (proposed)" },
       { name: "Glenohumeral joint", effect: "Over years, large tears can lead to cuff tear arthropathy [r10]; glenohumeral osteoarthritis progressed in the trial population over 6.2 years whether or not the tear was repaired [r4]" }
@@ -85,7 +85,7 @@ export default {
       { name: "Supraspinatus and infraspinatus", effect: "Atrophy (24% of full-thickness tears versus none of the partial-thickness tears in one MRI study) and fatty infiltration, which is associated with tear progression [r13,r17]; loss of strength reflects both pain inhibition and loss of force transmission through the torn tendon (proposed)" },
       { name: "Deltoid and upper trapezius", effect: "Compensatory overactivity and shoulder hitching on elevation (clinical observation)" },
       { name: "Scapular stabilisers", effect: "Altered recruitment with pain and weakness; tendinopathy is associated with reduced muscle strength and motor control [r12]" },
-      { name: "Subscapularis and teres minor", effect: "Assessed separately; subscapularis involvement changes the prognosis and surgical options [r5]" }
+      { name: "Subscapularis and teres minor", effect: "Assessed separately; six trials excluded tears involving subscapularis, so the trial findings may not apply to these tears [r5]" }
     ],
     cellular: [
       { phase: "Reactive stage (proposed)", timing: "Days to weeks", description: "Tenocytes respond to overload with cell activation, proteoglycan expression and changes in collagen type. The tendon thickens and can regain normal structure with optimal management [r11,r12]." },
@@ -95,7 +95,7 @@ export default {
       { phase: "Muscle remodelling", timing: "Months to years", description: "Atrophy and fatty infiltration of the torn muscle, associated with progression and with a worse treatment outcome [r13,r17]." }
     ],
     systems: [
-      { system: "Nervous system and pain", effect: "Pain does not track structure: the same tear can be painless or painful, and the nociceptive driver in tendon pain remains uncertain; sensitisation and altered motor control are described [r12]" },
+      { system: "Nervous system and pain", effect: "Pain does not track structure: the same tear can be painless or painful [r1,r2]; in tendinopathy generally, associations and dissociations between structure, pain and function are described [r12]" },
       { system: "Ageing and metabolic factors", effect: "Cuff degeneration is common in normal ageing [r1]; smoking and hypercholesterolaemia are associated factors, although causation is not shown [r10]" },
       { system: "Musculoskeletal chain", effect: "Large tears reduce the cuff's ability to centre the head; the scapula compensates by hitching, and in the long term cuff tear arthropathy can develop [r10]" },
       { system: "Psychological", effect: "Being told of a 'tear' can increase fear of movement and avoidance; sleep disturbance from night pain amplifies pain (clinical observation)" },
@@ -104,7 +104,7 @@ export default {
   },
 
   grading: {
-    system: "Descriptive classification by thickness, size and muscle quality (no single universally accepted system)",
+    system: "Descriptive classification by thickness, size and muscle quality (no single universally accepted system). The size bands (small to medium up to about 3 cm, large about 3–5 cm) are clinical convention; only the 3 cm trial entry limit [r6] and the more than 5 cm or two-tendon massive definition [r7] come from the sources.",
     grades: [
       { grade: "Partial-thickness tear", description: "Bursal-sided, articular-sided or intratendinous tear that does not pass completely through the tendon [r10].", prognosis: "In non-operatively treated tears, 8% of partial-thickness tears increased in size in one MRI study, versus 52% of full-thickness tears [r13]; a pooled estimate for progression to full thickness was 0.26% per month [r15]." },
       { grade: "Full-thickness, small to medium (up to about 3 cm)", description: "Complete tear through the tendon thickness, usually isolated supraspinatus. The long-term trial of repair versus physiotherapy enrolled full-thickness tears not exceeding 3 cm [r6]; in the Finnish trial the mean sagittal tear size at baseline was 10 mm [r4].", prognosis: "Exercise outcomes were similar to surgery at 2 and 6.2 years in the Finnish trials [r3,r4], whereas the Norwegian trial favoured repair at 15 years [r6]; the evidence is conflicting." },
@@ -143,7 +143,7 @@ export default {
     signs: [
       "Painful arc through mid-range elevation [r18]",
       "Weakness of resisted external rotation and abduction, which may be pain-limited or true weakness",
-      "External or internal rotation lag signs, or a positive drop-arm test, in larger full-thickness tears [r18]",
+      "External or internal rotation lag signs (full-thickness tears) or a positive drop-arm test (cuff disease) [r18]; these are more likely with larger tears (clinical expectation)",
       "Passive range largely preserved (unless stiffness coexists)",
       "Shoulder hitching and compensatory trunk lean on elevation",
       "Later or in large tears: wasting of the supraspinatus and infraspinatus fossae and superior head migration"
@@ -156,7 +156,7 @@ export default {
       "Behaviour of pain: load-related, night pain, and what the person can and cannot do (dressing, overhead work, sleep)",
       "Previous shoulder pain, injections, imaging reports and any tear on the other side",
       "Age, hand dominance, occupation, recreation and goals, because they shape the choice between exercise and surgery",
-      "Medical history relevant to risk and healing: smoking, lipids, diabetes and medications [r10]",
+      "Medical history relevant to risk and healing: smoking and lipids [r10]; diabetes and medications (clinical convention)",
       "Beliefs and fears about the tear, sleep, mood, and previous response to exercise",
       "Red-flag screen: unexplained weight loss, fever, night pain unrelated to movement, chest symptoms, neurological symptoms"
     ],
@@ -233,7 +233,7 @@ export default {
   ],
   redFlags: [
     "Sudden loss of strength or inability to lift the arm after a fall or pull, with a lag or drop-arm sign: possible acute full-thickness tear. Arrange early imaging and an orthopaedic opinion rather than a long exercise trial.",
-    "Unremitting night or rest pain, unexplained weight loss, a history of cancer or systemic illness: consider malignancy or referred pain. Refer for medical assessment and imaging.",
+    "Constant night or rest pain that does not change with position or movement (unlike the usual night pain of a cuff tear), unexplained weight loss, a history of cancer or systemic illness: consider malignancy or referred pain. Refer for medical assessment and imaging.",
     "Fever, a hot, red, swollen shoulder, or recent injection or surgery: possible septic arthritis. Same-day medical review.",
     "Arm weakness with dermatomal or myotomal loss, neck pain, or bilateral symptoms: consider cervical radiculopathy or myelopathy; refer for spinal assessment.",
     "Chest pain or pressure, breathlessness or sweating with shoulder pain: possible cardiac cause. Seek emergency assessment.",
@@ -266,7 +266,7 @@ export default {
       },
       {
         name: "Subacromial decompression (acromioplasty) as an add-on",
-        description: "In the Finnish trial, adding acromioplasty to physiotherapy did not change outcomes at two years (Constant score change 20.5 versus 18.4 points) [r3], and the guideline does not recommend subacromial decompression for rotator cuff tendinopathy [r8]. It should not be offered to improve pain in a degenerative tear.",
+        description: "In the Finnish trial, adding acromioplasty to physiotherapy did not change outcomes at two years (Constant score change 20.5 versus 18.4 points) [r3], and the guideline does not recommend subacromial decompression for rotator cuff tendinopathy [r8] (it makes no such statement for tears, so applying it to tears is an extrapolation). Adding it is unlikely to improve pain in a degenerative tear.",
         evidence: "limited", recommendation: "not-recommended", refs: ["r3", "r8"]
       }
     ],
@@ -274,16 +274,16 @@ export default {
       {
         name: "Progressive, task-oriented exercise program with education",
         description: "A guideline advises an active, task-oriented rehabilitation program (exercises and education) to reduce pain and disability in adults with cuff disorders [r8]. Lewis concluded that graduated, well-constructed exercise confers at least equivalent benefit to surgery for atraumatic full-thickness tears, with the caveat that outcomes may be incomplete and symptoms may persist or recur [r9]. In the trials, physiotherapy-only groups improved by about 18 Constant points at two years [r3] and at 6.2 years [r4]. In trials of large to massive tears, exercise interventions were poorly reported, so the optimal dosage is unknown [r7].",
-        evidence: "moderate", recommendation: "recommended", refs: ["r8", "r9", "r3", "r4", "r7"]
+        evidence: "limited", recommendation: "recommended", refs: ["r8", "r9", "r3", "r4", "r7"]
       },
       {
         name: "Pain-guided loading targeted at capacity, not at the tear",
         description: "In the continuum model, degenerative regions have limited reversibility, so treatment aims to build load capacity in the aligned tendon and muscle (the 'doughnut', not the 'hole') through progressive loading [r12]. This model was developed in other tendons; cuff-specific evidence for it is limited.",
-        evidence: "limited", recommendation: "consider", refs: ["r12"]
+        evidence: "expert-opinion", recommendation: "consider", refs: ["r12"]
       },
       {
         name: "Education, reassurance and load management",
-        description: "Explain that tears are common with age and often painless [r1,r2], that pain and tear size correlate poorly [r12], and that function can improve while the tear remains. Adjust the load, not necessarily stop it, and address sleep and fear of movement. Education is part of the guideline's recommended program [r8].",
+        description: "Explain that tears are common with age and often painless [r1,r2], that structure, pain and function are only loosely related [r12], and that function can improve while the tear remains. Adjust the load, not necessarily stop it, and address sleep and fear of movement. Education is part of the guideline's recommended program [r8].",
         evidence: "limited", recommendation: "recommended", refs: ["r8", "r1", "r2", "r12"]
       },
       {
@@ -294,12 +294,12 @@ export default {
       {
         name: "Heavy eccentric or provocative loading in an irritable (reactive) tendon",
         description: "In the continuum model, heavy eccentric loading may be highly provocative and deleterious during the reactive stage [r12]. Start with pain-guided isometrics and light isotonic work and progress as irritability settles. This is based on tendinopathy models more generally, not on a cuff trial.",
-        evidence: "limited", recommendation: "not-recommended", refs: ["r12"]
+        evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r12"]
       },
       {
         name: "Passive, pain-only treatment as the sole intervention",
-        description: "Interventions directed solely at pain have a minimal effect on strength deficits and load capacity and may result in recurrence of pain [r12]. Passive modalities can ease symptoms to allow loading but should not replace a loading program.",
-        evidence: "limited", recommendation: "not-recommended", refs: ["r12"]
+        description: "Interventions directed solely at pain have a minimal effect on strength deficits and load capacity and may result in recurrence of pain [r12]. Passive modalities can ease symptoms to allow loading but should not replace a loading program. This is a conceptual statement about tendinopathy in general, not a cuff trial finding.",
+        evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r12"]
       }
     ],
     education: [
@@ -308,7 +308,7 @@ export default {
       "Surgery is still a reasonable option for some people, particularly with larger, enlarging or persistently painful tears. We will review your progress and decide together.",
       "Exercise should be challenging but tolerable. A pain level of up to about 3–4 out of 10 that settles within 24 hours is generally acceptable (a clinical convention).",
       "Strength and comfort usually improve over weeks to months. The tear itself may not change, and some tears enlarge over time, so check in if your strength falls.",
-      "Seek urgent advice for a sudden loss of strength, new numbness, fever or a hot swollen shoulder."
+      "Seek urgent advice for a sudden loss of strength, new numbness, fever or a hot swollen shoulder, constant pain at rest or at night that does not change with position, or chest pain or breathlessness with shoulder pain."
     ]
   },
 
@@ -396,7 +396,7 @@ export default {
   prevention: [
     "There are no trials of preventing degenerative cuff tears, and most risk factors, such as age, are not modifiable [r1]",
     "Maintain shoulder and scapular strength and avoid long periods of deconditioning (reasonable principle; limited evidence)",
-    "Modify repetitive overhead occupational loads where possible and build load gradually after a break [r10]",
+    "Modify repetitive overhead occupational loads where possible and build load gradually after a break (clinical reasoning; occupational demands are only an associated factor [r10])",
     "Support smoking cessation and cardiovascular risk management for general health; a link to cuff tears is an association only [r10]",
     "Seek early assessment if strength drops or night pain persists, particularly with a known full-thickness tear [r13,r14]"
   ],

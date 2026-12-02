@@ -14,12 +14,12 @@ export default {
   keyFacts: [
     { label: "Typical recovery", value: "Supervised rehabilitation over 12 weeks to 6 months: in a randomised trial the Watson program beat the Rockwood program at 12 and 24 weeks (12 weekly sessions plus home exercise)" },
     { label: "Return to sport", value: "No MDI-specific return-to-sport criteria were found; use criteria on strength, scapular control and absence of apprehension" },
-    { label: "Key test", value: "Sulcus sign with Beighton score, apprehension and load-and-shift; sulcus sign and load-and-shift had only moderate intertester reliability (kappa 0.39–0.73 across six tests)" },
+    { label: "Key test", value: "Sulcus sign with Beighton score, apprehension and load-and-shift; intertester reliability ranged from fair to substantial across six instability and laxity tests (kappa 0.39–0.73); the sulcus sign needs standardisation and validity is unstudied" },
     { label: "Imaging", value: "Clinical diagnosis. MRI or MR arthrography for labral tears or to exclude other pathology; imaging does not diagnose MDI" },
     { label: "Peak age", value: "Teens and young adults: median age 24.3 years (range 9–56) across 861 shoulders in a systematic review" },
     { label: "Incidence", value: "No reliable incidence found. After physiotherapy, 21% (52 of 253) needed surgery in a systematic review" }
   ],
-  overview: "Multidirectional instability (MDI) is symptomatic subluxation or dislocation of the glenohumeral joint in at least two directions, often in young, active people [r1]. It can arise from underlying atraumatic laxity, repetitive microtrauma or a traumatic injury, and often occurs with generalised ligamentous laxity or an underlying connective tissue disorder [r2]. The static and dynamic stabilisers become incompetent through congenital or acquired causes, and it is critical to distinguish laxity (a physical finding) from instability (symptoms), and MDI from unidirectional instability with generalised laxity [r3,r2].\n\nRehabilitation is the recommended first treatment, but the evidence is thin. A Cochrane review found no completed randomised trial comparing exercise with placebo, no treatment or usual care, so its benefit and harm are uncertain [r1]. A systematic review of exercise versus surgery found only 4 non-randomised studies, all at high risk of bias, with very low-quality evidence [r4]. The best trial compared two programs: in 41 people with non-traumatic MDI, 12 weekly sessions of the Watson program produced better WOSI, MISS and pain outcomes than the Rockwood program at 24 weeks [r5]. An older uncontrolled series found good or excellent results in 80% of 66 shoulders with atraumatic subluxation but only 16% of 74 with traumatic subluxation [r6].\n\nWhen well-delivered rehabilitation fails, open inferior capsular shift or arthroscopic capsular plication are used. In a systematic review of 24 articles (861 shoulders), 21% of those treated with physiotherapy needed surgery, and redislocation after surgery occurred in 7.5% after open capsular shift and 7.8% after arthroscopic plication, versus 24.5% after thermal shrinkage and 22% after laser-assisted capsulorrhaphy [r7]. Outcomes remain inferior to those of traumatic unidirectional instability [r3], and evidence for the best post-operative rehabilitation is lacking [r8].",
+  overview: "Multidirectional instability (MDI) is symptomatic subluxation or dislocation of the glenohumeral joint in at least two directions, often in young, active people [r1]. It can arise from underlying atraumatic laxity, repetitive microtrauma or a traumatic injury, and often occurs with generalised ligamentous laxity or an underlying connective tissue disorder [r2]. The static and dynamic stabilisers become incompetent through congenital or acquired causes, and it is critical to distinguish laxity (a physical finding) from instability (symptoms), and MDI from unidirectional instability with generalised laxity [r3,r2].\n\nRehabilitation is the recommended first treatment, but the evidence is thin. A Cochrane review found no completed randomised trial comparing exercise with placebo, no treatment or usual care, so its benefit and harm are uncertain [r1]. A systematic review of exercise versus surgery found only 4 non-randomised studies, all at high risk of bias, with very low-quality evidence [r4]. The best trial compared two programs: in 41 people with non-traumatic MDI, 12 weekly sessions of the Watson program produced better WOSI, MISS and pain outcomes than the Rockwood program at 24 weeks [r5]. An older uncontrolled series of recurrent anterior, posterior or multidirectional subluxation (not MDI alone) found good or excellent results in 80% of 66 shoulders with atraumatic subluxation but only 16% of 74 with traumatic subluxation [r6].\n\nWhen well-delivered rehabilitation fails, open inferior capsular shift or arthroscopic capsular plication are used. In a systematic review of 24 articles (861 shoulders), 21% of those treated with physiotherapy needed surgery, and redislocation after surgery occurred in 7.5% after open capsular shift and 7.8% after arthroscopic plication, versus 24.5% after thermal shrinkage and 22% after laser-assisted capsulorrhaphy [r7]. Outcomes remain inferior to those of traumatic unidirectional instability [r3], and evidence for the best post-operative rehabilitation is lacking [r8].",
 
   epidemiology: {
     text: "Reliable population incidence figures for MDI were not found in the sources reviewed. It affects young, active people [r1]. In a systematic review of 24 articles (861 shoulders in 790 patients), the median age was 24.3 years (range 9–56), the dominant side was involved in 58% of shoulders, and median follow-up was 4.2 years [r7]. In a single-group rehabilitation study of 43 people with MDI, the mean age was 19.8 years and 27 were female [r9]. Generalised hypermobility is common in the population and depends on the Beighton cut-off: in 778 school-aged children the prevalence was 19.2% at a Beighton score of 4 or more, 9.5% at 5 or more and 5.7% at 6 or more [r10], so a hypermobility label alone does not make a shoulder unstable. Of 253 patients treated with physiotherapy in the systematic review, 52 (21%) needed surgery [r7].",
@@ -28,7 +28,7 @@ export default {
         "Generalised ligamentous laxity or an underlying connective tissue disorder [r2]",
         "Hypermobile Ehlers-Danlos syndrome or hypermobility spectrum disorder: MDI was the problem treated in a randomised trial of 21 such patients [r11]",
         "Altered scapular kinematics: decreased scapular lateral (upward) rotation, increased scapular internal rotation and antero-inferior decentring of the humeral head [r12]",
-        "Abnormally functioning dynamic stabilisers (poor muscle control), which is why motor-control retraining is the focus of rehabilitation [r2]",
+        "Abnormally functioning dynamic stabilisers (poor muscle control) [r2]; motor-control retraining is the focus of rehabilitation (clinical convention)",
         "Younger age (teens and twenties) and female predominance in rehabilitation cohorts (27 of 43 in one) [r9], although sex differences in incidence were not established"
       ],
       extrinsic: [
@@ -47,22 +47,22 @@ export default {
       "The dynamic stabilisers (rotator cuff and scapular muscles) must centre the head, but their control is often poor: the scapula rotates less and the head sits antero-inferiorly [r12].",
       "With inadequate muscular control, the head translates inferiorly, anteriorly or posteriorly, causing pain, a sense of slipping or subluxation.",
       "Repeated episodes stretch the capsule further and the person guards, which can worsen motor control and loss of confidence (a proposed cycle, not directly measured).",
-      "Symptoms spread across several directions and everyday activities, and the shoulder may sublux or dislocate with minimal force [r1]."
+      "Symptoms spread across several directions and everyday activities, and the shoulder may sublux or dislocate with minimal force (clinical convention); MDI is defined as symptomatic subluxation or dislocation in at least two directions [r1]."
     ],
     variants: [
       { name: "Atraumatic MDI with generalised laxity", description: "Gradual onset in a young person with generalised ligamentous laxity and a positive sulcus sign. The commonest form treated in rehabilitation trials [r5,r9]." },
       { name: "Hypermobile Ehlers-Danlos syndrome or hypermobility spectrum disorder", description: "MDI in people with a connective tissue disorder. In a randomised trial of 21 such people, both home-based programs improved WOSI by 240 points at 12 weeks and 325 at 24 weeks, with no difference between programs and no non-exercise control group [r11]." },
       { name: "Repetitive microtrauma in athletes", description: "Repeated overhead loading in swimmers, throwers and gymnasts can stretch the capsule and produce symptoms in several directions [r2]." },
-      { name: "Post-traumatic MDI", description: "A traumatic episode in a lax shoulder. Traumatic subluxation did far worse with an exercise program (16% good or excellent) than atraumatic subluxation (80%) in an older series [r6]." },
+      { name: "Post-traumatic MDI", description: "A traumatic episode in a lax shoulder. In an older series of recurrent anterior, posterior or multidirectional subluxation (not MDI alone), traumatic subluxation did far worse with an exercise program (16% good or excellent) than atraumatic subluxation (80%) [r6]." },
       { name: "Voluntary or positional instability", description: "Some people can displace the shoulder on demand. This needs a different, behavioural and motor-control approach, and the sources reviewed here do not address it." }
     ]
   },
 
   anatomy: {
-    text: "The glenohumeral joint relies on static and dynamic stabilisers. Static stabilisers are the capsule and glenohumeral ligaments, the labrum, and the shape of the bone; the rotator interval capsule resists inferior translation. Dynamic stabilisers are the rotator cuff, the long head of biceps and the scapular muscles, which centre the head in the glenoid and position the socket. Instability occurs when static and dynamic stabilisers become incompetent from congenital or acquired causes [r3]. In MDI the capsule is lax and the joint volume increased, and scapular kinematics are altered [r12].",
+    text: "The glenohumeral joint relies on static and dynamic stabilisers. Static stabilisers are the capsule and glenohumeral ligaments, the labrum, and the shape of the bone; the rotator interval capsule resists inferior translation. Dynamic stabilisers are the rotator cuff, the long head of biceps and the scapular muscles, which centre the head in the glenoid and position the socket. Instability occurs when static and dynamic stabilisers become incompetent from congenital or acquired causes [r3]. In MDI the capsule is usually described as lax with increased joint volume (clinical convention), and scapular kinematics are altered [r12].",
     structures: [
-      { name: "Glenohumeral capsule and ligaments", role: "Static restraint at end range; lax or redundant in MDI [r3]" },
-      { name: "Rotator interval capsule and coracohumeral ligament", role: "Resists inferior translation; the role of rotator interval plication is controversial in surgery [r3]" },
+      { name: "Glenohumeral capsule and ligaments", role: "Static restraint at end range; thought to be lax or redundant in MDI (clinical convention) [r3]" },
+      { name: "Rotator interval capsule and coracohumeral ligament", role: "Commonly described as resisting inferior translation (clinical convention); the role of rotator interval plication is controversial in surgery [r3]" },
       { name: "Glenoid labrum", role: "Deepens the socket and anchors the capsule; tears can coexist" },
       { name: "Rotator cuff", role: "Dynamic stabiliser that compresses and centres the head; poor control is typical" },
       { name: "Scapular stabilisers (serratus anterior, lower and middle trapezius)", role: "Position the glenoid; scapular lateral rotation is reduced in MDI [r12]" },
@@ -179,7 +179,7 @@ export default {
     ],
     specialTests: [
       { name: "Sulcus sign", purpose: "Inferior laxity", procedure: "With the arm at the side and relaxed, apply downward traction at the elbow or wrist and look for a sulcus below the acromion. Repeat in external rotation.", positive: "A visible sulcus below the acromion that does not reduce in external rotation suggests rotator interval and inferior laxity. In a reliability study of 40 people, the sulcus sign had moderate intertester reliability and needed further standardisation, and the validity of the instability and laxity tests has not been studied [r13]. No accuracy figures are quoted.", refs: ["r13"] },
-      { name: "Load-and-shift test", purpose: "Anterior and posterior translation (laxity)", procedure: "Seated or supine, stabilise the scapula, apply an axial load to centre the head, then translate the head anteriorly and posteriorly and compare with the other side.", positive: "Increased translation compared with the other side, with or without symptoms. Intertester reliability was moderate in one study of 40 people [r13]. Increased translation alone is laxity; reproduction of the person's symptoms indicates instability [r3].", refs: ["r13", "r3"] },
+      { name: "Load-and-shift test", purpose: "Anterior and posterior translation (laxity)", procedure: "Seated or supine, stabilise the scapula, apply an axial load to centre the head, then translate the head anteriorly and posteriorly and compare with the other side.", positive: "Increased translation compared with the other side, with or without symptoms. Kappa was moderate in one study of 40 people, though substantial to almost perfect after prevalence adjustment (PABAK), and the authors judged the test reliable for clinical use [r13]. Increased translation alone is laxity; reproduction of the person's symptoms indicates instability [r3].", refs: ["r13", "r3"] },
       { name: "Apprehension and relocation tests", purpose: "Anterior instability component", procedure: "Supine, arm abducted to 90° and externally rotated; relocation applies a posterior force on the proximal humerus.", positive: "Apprehension or pain relieved by the relocation force. Apprehension showed substantial intertester reliability and relocation only fair reliability in the same study [r13]. No accuracy figures for MDI are quoted.", refs: ["r13"] },
       { name: "Gagey hyperabduction test", purpose: "Inferior capsule laxity", procedure: "With the scapula stabilised, passively abduct the arm in the frontal plane and measure the angle reached, comparing sides.", positive: "Greater abduction than the other side suggests inferior glenohumeral ligament laxity. Intertester reliability was substantial in one study [r13]. No accuracy figures are quoted.", refs: ["r13"] },
       { name: "Beighton score", purpose: "Generalised joint hypermobility", procedure: "Nine-point score (thumb to forearm, little finger extension, elbow and knee hyperextension, and forward flexion with palms to the floor).", positive: "Positive cut-offs vary with age and sex, and prevalence depends strongly on the threshold chosen [r10]. A high score supports a generalised laxity phenotype but does not diagnose shoulder instability.", refs: ["r10"] }
@@ -212,8 +212,8 @@ export default {
     { name: "Cervical radiculopathy", id: "cervical-radiculopathy", distinguishing: "Neck-origin symptoms with dermatomal findings and reproduction with Spurling or neck movement." }
   ],
   redFlags: [
-    "An acute traumatic dislocation that does not reduce, or a pale, cold or pulseless hand: emergency department. Document the axillary nerve and distal pulses before and after reduction.",
-    "A fixed, internally rotated arm after a seizure or electric shock: posterior dislocation. Image and refer urgently; do not force external rotation.",
+    "An acute traumatic dislocation that does not reduce, or a pale, cold or pulseless hand: emergency department. Document the axillary nerve and distal pulses before and after reduction (clinical convention).",
+    "A fixed, internally rotated arm after a seizure or electric shock: posterior dislocation. Image and refer urgently; do not force external rotation (clinical convention).",
     "New neurological deficit (weakness, numbness or reflex change), or symptoms spreading beyond the shoulder: consider cervical or brachial plexus pathology and refer.",
     "Features of a heritable connective tissue disorder with systemic involvement (for example arterial or organ problems, or a strong family history): medical review, because the shoulder may be one expression of a broader condition (clinical convention).",
     "Constant night or rest pain, fever or weight loss: consider infection or tumour and refer for imaging.",
@@ -246,7 +246,7 @@ export default {
       },
       {
         name: "Surgery as first-line treatment",
-        description: "Most people respond to or can manage with rehabilitation: 79% (201 of 253) of those treated with physiotherapy in the systematic review did not need surgery [r7], and 80% of 66 shoulders with atraumatic subluxation had good or excellent results with an exercise program in an older series [r6]. Exercise is the recommended first treatment [r3,r2]. Early surgery in atraumatic MDI exposes people to surgical risks for a condition that often responds to rehabilitation.",
+        description: "Most people respond to or can manage with rehabilitation: 79% (201 of 253) of those treated with physiotherapy in the systematic review did not need surgery [r7], and 80% of 66 shoulders with atraumatic subluxation (anterior, posterior or multidirectional, not MDI alone) had good or excellent results with an exercise program in an older series [r6]. Exercise is the recommended first treatment [r3,r2]. Early surgery in atraumatic MDI exposes people to surgical risks for a condition that often responds to rehabilitation.",
         evidence: "limited", recommendation: "not-recommended", refs: ["r7", "r6", "r3"]
       }
     ],
@@ -254,17 +254,17 @@ export default {
       {
         name: "Supervised, specific exercise program (for example the Watson MDI program)",
         description: "In a randomised trial of 41 people with non-traumatic, non-structural MDI, 12 weekly physiotherapy sessions with a home program of the Watson MDI program were more effective than the Rockwood program: WOSI effect size 11.1 (95% CI 1.9–20.2) at 12 weeks, and at 24 weeks WOSI 12.6 (95% CI 3.4–21.9), MISS 15.4 (95% CI 5.9–24.8) and pain −2.0 [r5]. In an uncontrolled study of 43 people, a 12-week program improved functional scores (WOSI SMD −3.04), scapular upward rotation in 0–60° of abduction, and strength [r9]. There is no randomised trial of exercise against no treatment or usual care [r1], and exercise-versus-surgery evidence is very low quality (surgery better on impairment measures, exercise on patient-reported measures) [r4].",
-        evidence: "limited", recommendation: "recommended", refs: ["r5", "r9", "r1", "r4"]
+        evidence: "very-limited", recommendation: "recommended", refs: ["r5", "r9", "r1", "r4"]
       },
       {
         name: "Home-based exercise therapy in hypermobile Ehlers-Danlos syndrome or hypermobility spectrum disorder",
         description: "In a randomised trial of 21 patients with MDI, two 6-month home-based programs both improved WOSI (240 points at 12 weeks and 325 at 24 weeks), DASH (8.6 points at 24 weeks) and global rating of change, with no difference between programs; kinesiophobia did not change significantly, and the authors suggest supervised multidisciplinary care may be more effective [r11]. There was no non-exercise control group, so improvement cannot be attributed to exercise alone.",
-        evidence: "limited", recommendation: "consider", refs: ["r11"]
+        evidence: "very-limited", recommendation: "consider", refs: ["r11"]
       },
       {
         name: "Scapular and postural motor-control retraining",
         description: "Altered scapular kinematics are typical in MDI [r12]. A non-systematic review of painful shoulders with altered scapular kinematics suggests a scapular and trunk postural-correcting strategy first, then scapulothoracic muscle rehabilitation (especially serratus anterior and lower and middle trapezius), and finally neuromotor techniques to recover upper-limb kinematic patterns [r12]. That guidance was not written for MDI specifically and is expert opinion rather than trial evidence.",
-        evidence: "expert-opinion", recommendation: "recommended", refs: ["r12"]
+        evidence: "expert-opinion", recommendation: "consider", refs: ["r12"]
       },
       {
         name: "Education, load management and kinetic-chain work",
@@ -284,10 +284,10 @@ export default {
     ],
     education: [
       "Your shoulder has more movement than usual, and it is the muscle control, not just the joint, that keeps it steady. Exercise to improve that control is the first treatment.",
-      "The evidence for exercise is limited but encouraging: in the best trial, a specific program improved scores more than a general strengthening program [r5].",
+      "The evidence for exercise is limited but encouraging: in the best trial, the Watson program improved scores more than the Rockwood program [r5].",
       "Surgery is an option if a full, supervised program fails, but outcomes are not as good as for a shoulder that came out after a single injury, and the best rehabilitation after surgery is not established [r3,r8].",
       "Avoid repeatedly pushing the shoulder to the end of its range, and keep up a long-term maintenance program.",
-      "Tell your clinician if you have a fall, a locked shoulder, new numbness or weakness, or your symptoms change."
+      "Go to an emergency department if the shoulder is out and will not go back, or the hand is pale, cold or numb. See your clinician promptly if you have a fall, a locked shoulder, new weakness, or your symptoms change."
     ]
   },
 
@@ -371,7 +371,7 @@ export default {
     ]
   },
 
-  prognosis: "Prognosis depends on the type. In an older series of 140 shoulders, 80% of 66 shoulders with atraumatic subluxation had a good or excellent result with a specific muscle-strengthening exercise program, compared with 16% of 74 shoulders with traumatic subluxation [r6]. In a systematic review of 24 articles (861 shoulders, median follow-up 4.2 years), 21% (52 of 253) of those treated with physiotherapy needed surgery; redislocation occurred in 10% (61 of 608) of shoulders overall after surgery, 7.5% after open capsular shift, 7.8% after arthroscopic plication, 24.5% after thermal shrinkage and 22% after laser-assisted capsulorrhaphy [r7]. Outcomes remain inferior to those of traumatic unidirectional instability [r3]. The randomised comparison of two rehabilitation programs showed gains at 24 weeks [r5], but the longer-term course of rehabilitation-treated MDI, and of MDI in hypermobile patients, was not established in the sources reviewed [r1].",
+  prognosis: "Prognosis depends on the type. In an older series of 140 shoulders with recurrent anterior, posterior or multidirectional subluxation (not MDI alone), 80% of 66 shoulders with atraumatic subluxation had a good or excellent result with a specific muscle-strengthening exercise program, compared with 16% of 74 shoulders with traumatic subluxation [r6]. In a systematic review of 24 articles (861 shoulders, median follow-up 4.2 years), 21% (52 of 253) of those treated with physiotherapy needed surgery; redislocation occurred in 10% (61 of 608) of shoulders overall after surgery, 7.5% after open capsular shift, 7.8% after arthroscopic plication, 24.5% after thermal shrinkage and 22% after laser-assisted capsulorrhaphy [r7]. Outcomes remain inferior to those of traumatic unidirectional instability [r3]. The randomised comparison of two rehabilitation programs showed gains at 24 weeks [r5], but the longer-term course of rehabilitation-treated MDI, and of MDI in hypermobile patients, was not established in the sources reviewed [r1].",
   prevention: [
     "No MDI-specific prevention trial was identified; the following are clinical conventions",
     "Maintain scapular and rotator cuff control and trunk strength, especially in swimmers, gymnasts and overhead athletes",
@@ -381,9 +381,9 @@ export default {
   ],
   clinicalPearls: [
     "Laxity is a finding, instability is symptoms: do not treat a high Beighton score or a sulcus alone [r3,r10].",
-    "The most convincing trial compared two exercise programs: a specific motor-control program beat a general strengthening program at 12 and 24 weeks, but there is still no randomised trial of exercise versus no treatment [r5,r1].",
+    "The most convincing trial compared two exercise programs: the Watson program beat the Rockwood program at 12 and 24 weeks, but there is still no randomised trial of exercise versus no treatment [r5,r1].",
     "In hypermobile Ehlers-Danlos or spectrum disorder, home-based programs improved WOSI by 240 to 325 points but kinesiophobia did not change, so consider supervision and psychological support [r11].",
-    "Sulcus sign and load-and-shift have only moderate reliability and unproven validity: record the direction and the reproduction of symptoms, and re-test with the same method [r13].",
+    "Sulcus sign has only moderate reliability (needs standardisation) and the validity of all these tests is unproven; load-and-shift was judged reliable but still unvalidated: record the direction and the reproduction of symptoms, and re-test with the same method [r13].",
     "Expect different diagnoses from different clinicians: surgeons weight examination, physiotherapists weight history, so agree explicit criteria before referral [r14].",
     "Avoid thermal or laser shrinkage, and counsel that surgical outcomes remain inferior to traumatic unidirectional instability [r7,r3]."
   ],

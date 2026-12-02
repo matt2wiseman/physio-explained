@@ -30,7 +30,7 @@ export default {
         "Individual variation in ligament anatomy and stiffness, which affects the stability of the joint [r10]"
       ],
       extrinsic: [
-        "Contact and collision sports, where falls and blows to the shoulder are common [r2]",
+        "Contact and collision sports, where falls and blows to the shoulder are common (clinical reasoning; the Cochrane review describes a sport-active population [r2])",
         "Cycling and other sports with falls onto the shoulder [r9]",
         "Falls onto the point of the shoulder with the arm adducted, including falls from height and road traffic crashes (high-energy for grades IV–VI)",
         "Absence of protective padding (unproven benefit)"
@@ -60,7 +60,7 @@ export default {
   anatomy: {
     text: "The shoulder girdle consists of three joints and two mobile regions [r11]. The AC joint is statically stabilised by the AC and coracoclavicular capsuloligamentous structures and dynamically stabilised by the trapezius, deltoid and deltotrapezial fascia. During arm elevation, the clavicle elevates, protracts and rotates posteriorly through the sternoclavicular joint while the scapula tilts posteriorly and rotates upward [r11]. The AC capsule and ligaments control mainly horizontal (anteroposterior) stability, while the conoid and trapezoid ligaments from the coracoid to the clavicle control vertical stability. The subclavian vessels and brachial plexus pass behind the clavicle and over the first rib, which is why high-energy injuries need a neurovascular check.",
     structures: [
-      { name: "AC joint capsule and AC ligaments", role: "Static stabilisers, mainly of horizontal (anteroposterior) translation; they fail first [r11]" },
+      { name: "AC joint capsule and AC ligaments", role: "Static stabilisers [r11], mainly of horizontal (anteroposterior) translation; they fail first (standard anatomy and Rockwood convention, not stated in the abstract)" },
       { name: "Conoid and trapezoid (coracoclavicular) ligaments", role: "Suspend the scapula from the clavicle and control vertical stability; conoid and trapezoid stiffness in a cadaveric model were about 34 and 28 N/mm [r10]" },
       { name: "Trapezius, deltoid and deltotrapezial fascia", role: "Dynamic stabilisers of the AC joint and shoulder girdle [r11]" },
       { name: "Clavicle (distal end)", role: "Strut that holds the scapula and arm away from the chest; elevates with arm elevation [r11]" },
@@ -70,42 +70,42 @@ export default {
   },
 
   pathophysiology: {
-    tissueDamage: "The injury is ligament failure under a sudden load that exceeds the capacity of the AC joint capsule and then the coracoclavicular ligaments, graded by how many structures fail and by the direction and amount of displacement [r3,r4]. In a cadaveric and computational model, the conoid, trapezoid and AC ligaments had free lengths of about 13.5, 11.8 and 11.0 mm and stiffnesses of about 34.3, 28.4 and 33.8 N/mm; sequential cutting of the coracoclavicular and AC ligaments produced multidirectional instability, and individual anatomy changed the stability of the joint [r10].\n\nOnce the coracoclavicular and AC ligaments fail, the scapula and arm sag away from the clavicle, which alters the scapulohumeral rhythm. The static stabilisers do not heal back to their original length reliably, so the dynamic stabilisers (trapezius, deltoid and the deltotrapezial fascia) take on the role of controlling the joint [r11]. Non-operative treatment tends to leave some loss of anatomical reduction, whereas surgical treatment was better at maintaining reduction but with more coracoclavicular ligament ossification and lateral clavicle osteolysis in a meta-analysis [r6]. The recurrence rate in a systematic review of surgery was 14% [r12].",
+    tissueDamage: "The injury is ligament failure under a sudden load that exceeds the capacity of the AC joint capsule and then the coracoclavicular ligaments, graded by how many structures fail and by the direction and amount of displacement [r3,r4]. In a cadaveric and computational model, the conoid, trapezoid and AC ligaments had free lengths of about 13.5, 11.8 and 11.0 mm and stiffnesses of about 34.3, 28.4 and 33.8 N/mm; sequential cutting of the coracoclavicular and AC ligaments produced multidirectional instability, and individual anatomy changed the stability of the joint [r10].\n\nOnce the coracoclavicular and AC ligaments fail, the scapula and arm sag away from the clavicle, which alters the scapulohumeral rhythm. The static stabilisers often do not heal back to their original length (clinical convention), so the dynamic stabilisers (trapezius, deltoid and the deltotrapezial fascia), which also stabilise the joint [r11], take on more of the role of controlling it. Non-operative treatment tends to leave some loss of anatomical reduction, whereas surgical treatment was better at maintaining reduction but with more coracoclavicular ligament ossification and lateral clavicle osteolysis in a meta-analysis [r6]. The recurrence rate in a systematic review of surgery was 14% [r12].",
     structures: [
-      { name: "AC joint capsule and AC ligaments", effect: "Stretch (grade I) then tear (grade II onwards), with loss of horizontal restraint [r10]" },
+      { name: "AC joint capsule and AC ligaments", effect: "Stretch (grade I) then tear (grade II onwards) by Rockwood convention, with loss of horizontal restraint; sequential cutting in a cadaveric model produced multidirectional instability [r10]" },
       { name: "Conoid and trapezoid ligaments", effect: "Sprain (grade II) then rupture (grade III onwards), allowing the scapula to drop away from the clavicle [r4]" },
-      { name: "Deltotrapezial fascia", effect: "Stripped from the distal clavicle in higher-grade injuries (grade V), reducing dynamic support [r11]" },
+      { name: "Deltotrapezial fascia", effect: "Stripped from the distal clavicle in higher-grade injuries (grade V, Rockwood convention), reducing dynamic support; the deltotrapezial fascia is a dynamic stabiliser [r11]" },
       { name: "Distal clavicle and acromion", effect: "Bone bruising or fracture can occur; later osteolysis of the lateral clavicle was more common after surgery [r6]" },
       { name: "Sternoclavicular joint, brachial plexus and subclavian vessels", effect: "Occasionally injured in high-energy trauma; screen neurovascular status" }
     ],
     muscles: [
-      { name: "Upper trapezius", effect: "Dynamic stabiliser of the clavicle and scapula; pain inhibition and altered recruitment after injury [r11]" },
-      { name: "Deltoid", effect: "Dynamic stabiliser; its anterior and middle fibres attach near the AC joint and are disrupted in severe injuries [r11]" },
+      { name: "Upper trapezius", effect: "Dynamic stabiliser of the clavicle and scapula [r11]; pain inhibition and altered recruitment after injury (clinical observation)" },
+      { name: "Deltoid", effect: "Dynamic stabiliser [r11]; its anterior and middle fibres attach near the AC joint and are disrupted in severe injuries (standard anatomy)" },
       { name: "Scapular stabilisers (serratus anterior, lower trapezius, rhomboids)", effect: "Altered scapular control; therapy-resistant scapular dysfunction defines the IIIB subtype [r4]" },
       { name: "Rotator cuff", effect: "Pain-related inhibition and reduced elevation; maintained strength matters for return to overhead activity (clinical observation)" }
     ],
     cellular: [
       { phase: "Haemorrhage and inflammation", timing: "Days 0–5", description: "Bleeding at the AC joint and torn ligament ends, then neutrophils and macrophages clear debris." },
       { phase: "Proliferation", timing: "Days 5–42", description: "Fibroblasts and new capillaries lay down disorganised type III collagen across the torn ligaments." },
-      { phase: "Remodelling", timing: "Week 6 to 12+ months", description: "Collagen is slowly replaced by aligned type I fibres, but the ligaments often heal elongated or scarred, and the clavicle may not return to its original position [r6]." },
+      { phase: "Remodelling", timing: "Week 6 to 12+ months", description: "Collagen is slowly replaced by aligned type I fibres, but the ligaments often heal elongated or scarred (clinical convention), and the clavicle may not return to its original position (loss of anatomic reduction was more frequent with conservative treatment [r6])." },
       { phase: "Late sequelae", timing: "Months to years", description: "Heterotopic ossification of the coracoclavicular ligament, lateral clavicle osteolysis and AC joint osteoarthritis can develop [r6]." }
     ],
     systems: [
       { system: "Nervous system", effect: "Acute nociceptive pain at the AC joint and radiating to the trapezius and neck; brachial plexus traction is uncommon but should be screened in high-energy injuries" },
       { system: "Vascular", effect: "Bleeding and swelling over the joint; subclavian vessel injury is rare but possible in high-energy trauma" },
-      { system: "Musculoskeletal chain", effect: "Altered scapular position (drooping shoulder) and rhythm, with the cervical spine and sternoclavicular joint compensating [r11]" },
+      { system: "Musculoskeletal chain", effect: "Altered scapular position (drooping shoulder) and rhythm, with the cervical spine and sternoclavicular joint compensating (clinical reasoning; scapular and clavicular kinematics are described in [r11])" },
       { system: "Psychological", effect: "Athletes may be anxious about re-injury and the visible bump; cosmetic dissatisfaction is uncertain [r2]" },
       { system: "Inflammatory", effect: "Acute synovitis of the AC joint and soft-tissue oedema, which settle over weeks" }
     ]
   },
 
   grading: {
-    system: "Rockwood classification (I–VI), as modified by ISAKOS (type III divided into IIIA and IIIB). Descriptions are the classic Rockwood definitions and were not all re-verified in the abstracts reviewed here.",
+    system: "Rockwood classification (I–VI), as modified by ISAKOS (type III divided into IIIA and IIIB). The descriptions of types I, II and IV–VI are the classic Rockwood definitions (uncited clinical convention); the abstracts reviewed here define only type III and the IIIA/IIIB split [r4].",
     grades: [
       { grade: "Type I", description: "Sprain of the AC ligaments; the coracoclavicular ligaments and deltotrapezial fascia are intact; no displacement.", prognosis: "Grades I and II respond favourably to non-operative management [r1]." },
       { grade: "Type II", description: "AC ligaments torn and the coracoclavicular ligaments sprained or partially torn; the distal clavicle is slightly elevated.", prognosis: "Non-operative management is the consensus [r1,r3]." },
       { grade: "Type IIIA", description: "Both AC and coracoclavicular ligaments are disrupted, but the joint is stable (no overriding of the clavicle on a cross-body adduction view) and there is no significant scapular dysfunction [r4].", prognosis: "Usually managed non-operatively [r4]." },
-      { grade: "Type IIIB", description: "Disruption of both ligament groups with an unstable joint: therapy-resistant scapular dysfunction and an overriding clavicle on a cross-body adduction view [r4].", prognosis: "More likely to need surgery if rehabilitation fails; the best treatment is debated [r2,r4]." },
+      { grade: "Type IIIB", description: "Disruption of both ligament groups with an unstable joint: therapy-resistant scapular dysfunction and an overriding clavicle on a cross-body adduction view [r4].", prognosis: "The best treatment is debated [r2]; surgery is often considered if rehabilitation fails (clinical judgement; the ISAKOS statement defines the subtype but does not state treatment outcomes [r4])." },
       { grade: "Type IV", description: "As for type III, with posterior displacement of the clavicle (best seen on an axillary view), sometimes tenting the trapezius.", prognosis: "Often surgical reconstruction [r1,r3]; few randomised trials included type IV [r8]." },
       { grade: "Type V", description: "As for type III, with marked superior displacement of the clavicle and detachment of the deltotrapezial fascia.", prognosis: "Often surgical reconstruction [r1,r3], but a randomised trial in type V found no difference between hook plate surgery and non-operative care at 24 months (Constant score 91 versus 90) [r7]." },
       { grade: "Type VI", description: "Inferior displacement of the clavicle below the acromion or coracoid; rare and high energy.", prognosis: "Surgical reconstruction; neurovascular injury is possible [r1,r3]." }
@@ -115,7 +115,7 @@ export default {
   timeframes: {
     summary: "Ligament healing follows the usual sequence of inflammation, proliferation and remodelling, but the clinical recovery of function is faster than structural healing. In randomised trials, function was better with non-operative care than with surgery at 6 weeks to 3 months and similar thereafter [r2,r7]. The ranges below are typical clinical ranges, not trial-derived.",
     healing: [
-      { phase: "Inflammation and protection", startDay: 0, endDay: 14, description: "Pain and swelling settle; a sling for comfort for a few days to 2 weeks (clinical convention) with early pain-free movement [r2]." },
+      { phase: "Inflammation and protection", startDay: 0, endDay: 14, description: "Pain and swelling settle; a sling for comfort for a few days to 2 weeks and early pain-free movement (clinical convention; the trials used a sling with exercise-based rehabilitation [r2])." },
       { phase: "Proliferation and range of motion", startDay: 5, endDay: 42, description: "Active motion and scapular control are restored; collagen is laid down but is still weak." },
       { phase: "Remodelling and strengthening", startDay: 42, endDay: 365, description: "Progressive strengthening of trapezius, deltoid and the scapular muscles; collagen remodels over months, and a visible bump can persist [r6]." }
     ],
@@ -123,7 +123,7 @@ export default {
       { label: "Sling weaned (comfort)", day: 14, note: "Typical for grades I–III; follow clinician advice" },
       { label: "Function better with non-operative care than surgery at 6 weeks", day: 42, note: "Low-quality evidence [r2]" },
       { label: "Non-operative better than surgery at 3 months, similar from 6 months", day: 90, note: "Constant score, SSV and QuickDASH in a randomised trial of grade III and V injuries [r7]" },
-      { label: "Return to non-contact training", day: 84, note: "Clinical convention for grades I–II; longer for III" },
+      { label: "Return to non-contact training", day: 42, note: "Clinical convention for grades I–II, before contact; longer for III" },
       { label: "Return to contact sport (grade III)", day: 120, note: "Criteria-based; commonly about 3–4 months" }
     ],
     returnToSport: "Criteria-based, not time-based. Commonly 2–6 weeks for grade I, 6–12 weeks for grade II and about 3–4 months for grade III before contact or collision sport (clinical conventions); after surgery, follow the surgeon's protocol. Return to pre-injury performance can take longer than return to sport [r9]."
@@ -196,7 +196,7 @@ export default {
       { name: "Bilateral comparison of the distal clavicle height and the scapular position", purpose: "To grade vertical displacement and scapular dysfunction", procedure: "Compare both shoulders in standing from the front and behind, at rest and during elevation.", positive: "An elevated distal clavicle or scapular dyskinesis that does not correct with therapy suggests a IIIB injury [r4].", refs: ["r4"] }
     ],
     clinicalRules: [
-      { name: "ISAKOS modification of Rockwood III", description: "IIIA is a stable joint without clavicular override on a cross-body adduction view and without significant scapular dysfunction; IIIB is unstable with therapy-resistant scapular dysfunction and an overriding clavicle [r4]. This subdivision is intended to guide which grade III injuries are more likely to need surgery." },
+      { name: "ISAKOS modification of Rockwood III", description: "IIIA is a stable joint without clavicular override on a cross-body adduction view and without significant scapular dysfunction; IIIB is unstable with therapy-resistant scapular dysfunction and an overriding clavicle [r4]. The ISAKOS committee proposed it to enhance the clinical approach to these injuries; which IIIB injuries benefit from surgery has not been established." },
       { name: "Acute versus chronic", description: "The consensus line between acute and chronic cases is 3 weeks [r5]." },
       { name: "Always exclude an associated injury", description: "Examine the whole clavicle, sternoclavicular joint, coracoid, ribs and neurovascular status after high-energy falls; an apparent AC injury can coexist with a distal clavicle or coracoid fracture." }
     ],
@@ -232,7 +232,7 @@ export default {
     "Chest pain, breathlessness, a thoracic injury or rib fractures after a high-energy fall: emergency department assessment for pneumothorax or other injury.",
     "High-energy mechanism with neck pain or head injury: protect the cervical spine and refer to the emergency department.",
     "Posterior sternoclavicular displacement or signs of airway or vascular compromise (see SC joint injury): emergency.",
-    "Persistent instability with therapy-resistant scapular dysfunction after about 3 months of rehabilitation (IIIB-type): refer to an orthopaedic shoulder specialist [r4].",
+    "Persistent instability with therapy-resistant scapular dysfunction (the IIIB-type picture [r4]) after about 3 months of rehabilitation (clinical convention): refer to an orthopaedic shoulder specialist.",
     "Fever, a hot swollen joint or wound drainage after surgery: infection; same-day review."
   ],
 
@@ -241,13 +241,13 @@ export default {
     medical: [
       {
         name: "Sling for comfort and analgesia",
-        description: "In the trials, non-operative groups used a sling or similar device, with exercise-based rehabilitation [r2]. In a randomised trial of 35 patients with grade III injuries, a brace and a sling gave similar results (Constant score at 12 weeks 81 versus 82; ASES 83 versus 82), with no difference in radiological coracoclavicular index [r13]. Use a sling for comfort for days to about 2 weeks only, with early pain-free movement, plus paracetamol or NSAIDs as needed.",
-        evidence: "limited", recommendation: "consider", refs: ["r2", "r13"]
+        description: "In the trials, non-operative groups used a sling or similar device, with exercise-based rehabilitation [r2]. In a randomised trial of 35 patients with grade III injuries, a brace and a sling gave similar results (Constant score at 12 weeks 81 versus 82; ASES 83 versus 82), with no difference in radiological coracoclavicular index [r13]. Use a sling for comfort for days to about 2 weeks only, with early pain-free movement, plus paracetamol or NSAIDs as needed (clinical convention; no trial compared a sling with no sling).",
+        evidence: "expert-opinion", recommendation: "consider", refs: ["r2", "r13"]
       },
       {
         name: "Initial non-operative management for grades I and II",
         description: "Grade I and II separations respond favourably to conservative management [r1]. There is consensus that grades I–III are managed conservatively, although no randomised trials of conservative treatment for grades I–III were found in one review and little evidence defines what conservative care should contain [r3].",
-        evidence: "limited", recommendation: "recommended", refs: ["r1", "r3"]
+        evidence: "expert-opinion", recommendation: "recommended", refs: ["r1", "r3"]
       },
       {
         name: "Initial non-operative management for grade III",
@@ -256,13 +256,13 @@ export default {
       },
       {
         name: "Surgical stabilisation for grade III (selected patients)",
-        description: "Surgery is a reasonable option for IIIB injuries with therapy-resistant scapular dysfunction and clavicular override [r4], for people who remain symptomatic after rehabilitation, and for heavy overhead or manual workers (clinical judgement). The recurrence rate after surgery was 14% in a systematic review [r12], and adverse events were more frequent (45 of 168 versus 16 of 174), mostly with older devices such as K-wires and hook plates [r2]. In acute cases, the consensus favoured arthroscopically assisted anatomic reconstruction with a suspensory device, without biological augmentation (86.2% and 82.8% agreement) [r5].",
+        description: "Surgery is a reasonable option for IIIB injuries (therapy-resistant scapular dysfunction and clavicular override [r4]), for people who remain symptomatic after rehabilitation, and for heavy overhead or manual workers (clinical judgement; no source reviewed here tested surgery by subtype). The recurrence rate after surgery was 14% in a systematic review [r12], and adverse events were more frequent (45 of 168 versus 16 of 174), mostly with older devices such as K-wires and hook plates [r2]. In acute cases, the consensus favoured arthroscopically assisted anatomic reconstruction with a suspensory device, without biological augmentation (86.2% and 82.8% agreement) [r5].",
         evidence: "conflicting", recommendation: "consider", refs: ["r2", "r4", "r5", "r12"]
       },
       {
         name: "Surgical reconstruction for grades IV to VI",
         description: "Grades IV to VI often require surgical reconstruction [r1,r3]. The evidence is mostly consensus and observational: few randomised trials included grade IV or V injuries [r8], and one randomised trial in grade V found no difference between hook plate surgery and non-operative treatment at 24 months [r7]. Refer early, particularly for posterior displacement, skin compromise or neurovascular signs.",
-        evidence: "limited", recommendation: "consider", refs: ["r1", "r3", "r7", "r8"]
+        evidence: "expert-opinion", recommendation: "consider", refs: ["r1", "r3", "r7", "r8"]
       },
       {
         name: "Chronic AC instability (more than 3 weeks): biological reconstruction",
@@ -293,12 +293,12 @@ export default {
       },
       {
         name: "Brace or strapping to hold the clavicle down",
-        description: "In a randomised trial of grade III injuries, a brace that applied a reduction force to the distal clavicle gave no better clinical or radiological outcomes than a sling [r13]. It is not necessary and has a small evidence base.",
-        evidence: "limited", recommendation: "not-recommended", refs: ["r13"]
+        description: "In a randomised trial of grade III injuries, a brace that applied a reduction force to the distal clavicle gave no better clinical or radiological outcomes than a sling [r13]. It is not necessary and has a small evidence base (one trial of 35 patients, 12 weeks).",
+        evidence: "very-limited", recommendation: "not-recommended", refs: ["r13"]
       },
       {
         name: "Prolonged immobilisation and forced return to contact before function is restored",
-        description: "Early recovery was better with non-operative care, which relies on early movement [r2,r7]. Prolonged immobilisation delays recovery, and early return to collision sport risks re-injury (clinical reasoning).",
+        description: "Early recovery was better with non-operative care than with surgery [r2,r7]. Prolonged immobilisation delaying recovery, and early return to collision sport risking re-injury, are clinical reasoning, not trial findings.",
         evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r2", "r7"]
       }
     ],
@@ -398,7 +398,7 @@ export default {
     "Wear helmets and appropriate protective equipment in cycling and contact sport, which may reduce overall injury severity"
   ],
   clinicalPearls: [
-    "Grade III is not one entity. The ISAKOS IIIA/IIIB split uses clavicular override on a cross-body adduction view and therapy-resistant scapular dysfunction to find the minority who may benefit from surgery [r4,r5].",
+    "Grade III is not one entity. The ISAKOS IIIA/IIIB split uses clavicular override on a cross-body adduction view and therapy-resistant scapular dysfunction to separate stable from unstable injuries [r4,r5]; whether the unstable subtype benefits from surgery is not yet established.",
     "For most grade I to III injuries, start with supervised rehabilitation: trials found no functional advantage of surgery at one to two years, a faster early recovery without it, and more adverse events with surgery [r2,r6,r7].",
     "Be honest about the uncertainty: 18% of non-operative patients in one trial had surgery within 19 months [r7], and a fragility analysis found the non-inferiority finding statistically fragile [r8].",
     "Do not promise a normal-looking shoulder. A prominent distal clavicle often persists, and cosmetic dissatisfaction was uncertain in the evidence [r2].",

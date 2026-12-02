@@ -39,10 +39,10 @@ export default {
   },
 
   mechanism: {
-    summary: "Three mechanisms are described. Compression is a fall onto the outstretched arm with the shoulder abducted and slightly forward flexed, the commonest in the original series [r1]. Traction is a sudden pull on the arm or a forceful biceps contraction that loads the biceps anchor. In throwers, the late-cocking position (about 90° abduction and maximal external rotation) is proposed to produce a torsional peel-back of the posterosuperior labrum by the biceps anchor [r2]. In one series traction accounted for 22% of mechanisms, compression 28% and overhead sport 25% [r3].",
+    summary: "Three mechanisms are described. Compression is a fall onto the outstretched arm with the shoulder abducted and slightly forward flexed, the commonest in the original series [r1]. Traction is a sudden pull on the arm or a forceful biceps contraction that loads the biceps anchor. In throwers, a torsional peel-back of the posterosuperior labrum is proposed [r2], usually placed in the late-cocking position (about 90° abduction and maximal external rotation; clinical convention). In one series traction accounted for 22% of mechanisms, compression 28% and overhead sport 25% [r3].",
     sequence: [
       "The thrower brings the arm into late cocking: abducted to about 90° and maximally externally rotated.",
-      "In this position the biceps anchor transmits torsion to the posterosuperior labrum, which is proposed to peel back off the glenoid rim [r2].",
+      "In this position the biceps anchor is thought to transmit torsion to the posterosuperior labrum (clinical convention), and a torsional peel-back of that labrum is proposed [r2].",
       "Repeated cycles, or one forceful cycle, detach the labrum and biceps anchor from the superior glenoid; the detachment starts posteriorly and can extend anteriorly [r1].",
       "In acceleration and deceleration the biceps and posterior cuff resist the moving arm, so traction loads the already weakened anchor (a proposed contributor, not measured in these sources).",
       "A posterior component allows posterosuperior instability, with a secondary anteroinferior pseudolaxity (the drive-through sign at arthroscopy) [r13].",
@@ -174,7 +174,7 @@ export default {
       "Resisted external and internal rotation, and abduction and scaption, with a hand-held dynamometer if available",
       "Resisted elbow flexion and forearm supination: biceps pain",
       "Scapular strength and endurance (serratus anterior, lower trapezius)",
-      "External rotation lag or drop-arm signs if a cuff tear is suspected, particularly over 40 years [r6]"
+      "External rotation lag or drop-arm signs if a cuff tear is suspected, particularly over 40 years, when cuff tears coexist more often with type II lesions [r6]"
     ],
     neuro: [
       "Cervical screen: Spurling, upper limb tension and dermatomal, myotomal and reflex testing to exclude cervical radiculopathy",
@@ -230,10 +230,10 @@ export default {
     "Constant night or rest pain not related to movement, unexplained weight loss, fever or a history of cancer: possible infection or malignancy. Refer urgently for medical review and imaging.",
     "Neurological deficit (myotomal weakness, dermatomal numbness or reflex change): cervical radiculopathy or brachial plexus problem. If it is isolated infraspinatus wasting and weakness, consider suprascapular nerve compression, for example by a paralabral cyst, and refer for imaging and nerve assessment.",
     "Acute traumatic dislocation or a pale, cold or pulseless hand after injury: emergency department. Document the axillary nerve and distal pulses.",
-    "Sudden loss of elevation or weakness after a fall, particularly over 40 years: possible rotator cuff tear [r6]. Arrange imaging and orthopaedic review.",
+    "Sudden loss of elevation or weakness after a fall, particularly over 40 years: possible rotator cuff tear (clinical convention; cuff tears were associated with type II lesions in people over 40 years [r6]). Arrange imaging and orthopaedic review.",
     "Shoulder pain with chest pressure, breathlessness or sweating, or pain unrelated to shoulder movement: consider cardiac or visceral referral and seek urgent medical assessment.",
     "After surgery: fever, wound drainage, spreading erythema or severe escalating pain suggest infection; refer back to the surgeon the same day. Painful stiffness (capsulitis) occurred in 10 of 118 trial patients (5 after repair, 4 after tenodesis, 1 after sham surgery) [r11].",
-    "No meaningful improvement after about 3 months of well-delivered, adherent rehabilitation: reassess the diagnosis, look for coexisting lesions and refer for a surgical opinion rather than repeating the same program."
+    "No meaningful improvement after about 3 months of well-delivered, adherent rehabilitation: reassess the diagnosis, look for coexisting lesions and refer for a surgical opinion rather than repeating the same program (clinical convention; the review linked longer symptom duration with failure of non-operative care [r10])."
   ],
 
   management: {
@@ -256,8 +256,8 @@ export default {
       },
       {
         name: "Routine repair in people older than about 36 years",
-        description: "In a repair cohort, advanced age was the only factor associated with failure (age over 36 years: relative risk 3.45, 95% CI 2.0–4.9) [r17], and older age was among factors linked with failure of non-operative care too [r10]. The sham-controlled trial found no benefit in a population with a mean age of 40 [r11]. Avoid routine repair; if surgery is chosen, tenodesis is the alternative to discuss.",
-        evidence: "limited", recommendation: "not-recommended", refs: ["r17", "r10", "r11"]
+        description: "In a repair cohort, advanced age was the only factor associated with failure (age over 36 years: relative risk 3.45, 95% CI 2.0–4.9) [r17], and the same review of non-operative care also linked older age with failure of non-operative treatment [r10], so age alone does not settle the choice. The sham-controlled trial found no benefit in a population with a mean age of 40 [r11]. Avoid routine repair; if surgery is chosen, tenodesis is the alternative to discuss.",
+        evidence: "limited", recommendation: "not-recommended", refs: ["r17", "r11"]
       },
       {
         name: "Surgery based on an MRI labral finding alone",
@@ -274,7 +274,7 @@ export default {
       {
         name: "Posterior capsule stretching and rotation range work",
         description: "Included in the reported non-operative program [r14]; its separate effect has not been tested. Use where total rotation arc or internal rotation is reduced, and avoid forcing end-range stretches that provoke pain.",
-        evidence: "limited", recommendation: "consider", refs: ["r14"]
+        evidence: "very-limited", recommendation: "consider", refs: ["r14"]
       },
       {
         name: "Scapular, rotator cuff and kinetic-chain strengthening",
@@ -294,7 +294,7 @@ export default {
     ],
     education: [
       "A torn or frayed labrum on a scan does not always explain pain: many people with no pain have the same finding, so we treat the shoulder you have, not the picture.",
-      "A structured rehabilitation program is the usual first step, and people who finished it did much better than those who stopped early [r10]. Expect about 3–6 months of work.",
+      "A structured rehabilitation program is the usual first step, and people who finished it did much better than those who stopped early [r10]. Return to play was generally within 6 months in the studies that reported it, and the rehabilitation in the trial lasted 3–6 months [r11].",
       "In the best trial so far, people who had repair, tenodesis or a sham operation improved by similar amounts, so surgery is a choice to make together after rehabilitation, not an urgent need [r11].",
       "Throwers: your shoulder, shoulder blade, trunk and legs work as one chain. Part of the program builds this chain and a gradual return to throwing.",
       "See your clinician promptly for night pain that does not ease, new weakness or numbness in the arm, fever or a hot, swollen shoulder."
@@ -496,7 +496,7 @@ export default {
           { t: 2.6, text: "The fibres fail where the anchor meets the glenoid rim." },
           { t: 3.5, text: "Small vessels bleed locally." },
           { t: 4.7, text: "Inflammation clears debris, diluted by synovial fluid." },
-          { t: 6.0, text: "Fibroblasts lay down disorganised collagen, but no bridging scar forms across the gap." },
+          { t: 6.0, text: "Fibroblasts lay down disorganised collagen, but the detached edge may not re-attach firmly." },
           { t: 7.5, text: "The attachment may stay lax, so strength and control carry the load." }
         ]
       }
