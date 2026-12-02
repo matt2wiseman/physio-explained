@@ -16,11 +16,11 @@ export default {
     { label: "Typical recovery", value: "Days to weeks. Mean 20 days to return to full training in elite track and field; central tendon involvement is slower" },
     { label: "Return to sport", value: "Criteria-based: pain-free palpation and resisted tests, strength, sprinting and kicking" },
     { label: "Key test", value: "Localised anterior thigh tenderness with pain on resisted knee extension and hip flexion; a palpable gap suggests a tendon injury" },
-    { label: "Imaging", value: "MRI at 24–72 h grades the injury and shows central tendon involvement, which predicts a longer rehabilitation" },
+    { label: "Imaging", value: "MRI when a tendon injury is suspected or the picture is unclear; central tendon involvement was associated with a longer rehabilitation in a small series" },
     { label: "Mechanism", value: "Repetitive kicking and sprinting; the kicking leg is at higher risk" },
     { label: "Incidence", value: "19% of muscle injuries in male professional footballers; 11% of all injuries in elite women's football" }
   ],
-  overview: "Quadriceps strains are common in sports that need repetitive kicking and sprinting, and the rectus femoris is the muscle involved in most cases [r1,r2]. The rectus femoris is the most commonly injured muscle of the anterior thigh among athletes, especially soccer players [r3]. It crosses both the hip and the knee, and it is most often injured at or near its central tendon (the deep aponeurosis in the proximal to mid belly) or at the musculotendinous junction (MTJ) [r2].\n\nMost injuries recover with planned rehabilitation, but the site matters. In a small MRI study of Australian football players, rectus femoris injuries around the central tendon took a mean of 26.9 days to return to full training, against 9.2 days for injuries in the periphery of the muscle [r2]. Complete tendon injuries and avulsions can need surgery [r4]. No randomised trials of treatment for quadriceps strain were identified, so rehabilitation draws on muscle-injury principles and hamstring-injury consensus [r5,r6].",
+  overview: "Quadriceps strains are common in sports that need repetitive kicking and sprinting, and the rectus femoris is the muscle involved in most cases [r1,r2]. The rectus femoris is the most commonly injured muscle of the anterior thigh among athletes, especially soccer players [r3]. It crosses both the hip and the knee, and the injury often involves the central tendon region (the deep aponeurosis in the proximal to mid belly), which belongs to the proximal musculotendinous junction (MTJ) [r4]. In one small MRI series, 7 of 15 rectus femoris injuries were about the central tendon and 8 were in the periphery [r2].\n\nMost injuries recover with planned rehabilitation, but the site matters. In a small MRI study of Australian football players, rectus femoris injuries around the central tendon took a mean of 26.9 days to return to full training, against 9.2 days for injuries in the periphery of the muscle [r2]. Complete tendon injuries and avulsions can need surgery [r4]. No randomised trials of treatment for quadriceps strain were identified, so rehabilitation draws on muscle-injury principles and hamstring-injury consensus [r5,r6].",
 
   epidemiology: {
     text: "In 2908 muscle injuries recorded in male professional footballers, muscle injuries made up 31% of all injuries and the quadriceps accounted for 19% of them, after the hamstrings (37%) and adductors (23%). Sixteen percent of muscle injuries were re-injuries, and these caused longer absences than index injuries [r7]. In the UEFA Elite Club Injury Study, thigh muscle injuries (anterior and posterior combined) made up 25% of all injuries, 88% of them indirect (strain) injuries with a mean absence of 18.5 days, against 7 days for direct injuries [r8]. In elite women's football, thigh muscle injuries were the most common injury, with quadriceps injuries at 11% (171 of 1527) and hamstring injuries at 12% [r9]. A systematic review of risk factors included 16 studies with 2408 quadriceps injuries in 11,719 athletes [r10].",
@@ -47,7 +47,7 @@ export default {
       "The athlete approaches the ball or accelerates, and the kicking-side rectus femoris is already active.",
       "In the back-swing, the hip extends and the knee flexes, which lengthens the biarticular rectus femoris over both joints (mechanism reasoning).",
       "The muscle then contracts forcefully, driving hip flexion and knee extension towards ball contact, so a lengthened, highly active muscle takes very high load.",
-      "Load exceeds the capacity of the weakest region, typically the fibres near the central tendon or the MTJ in the proximal to mid belly [r2].",
+      "Load exceeds the capacity of the weakest region, often the fibres near the central tendon or the MTJ in the proximal to mid belly [r4].",
       "The athlete feels sudden sharp pain in the front of the thigh and often cannot continue kicking or sprinting.",
       "Bleeding and swelling follow, and pain is provoked by hip flexion and knee extension [r4].",
       "If the tear extends into the central tendon or proximal tendon, recovery is slower and surgical review may be needed [r13,r4]."
@@ -94,20 +94,20 @@ export default {
     ],
     systems: [
       { system: "Nervous system", effect: "Nociception and pain inhibition reduce activation of the quadriceps and hip flexors. Protective guarding may persist after pain settles (clinical reasoning)." },
-      { system: "Vascular / immune", effect: "Intramuscular bleeding and inflammation produce swelling and pain. A large haematoma can lead to later complications such as myositis ossificans [r4]." },
+      { system: "Vascular / immune", effect: "Intramuscular bleeding and inflammation produce swelling and pain. Myositis ossificans is a recognised complication mainly of large contusions rather than strains [r4]." },
       { system: "Musculoskeletal chain", effect: "Kicking and sprint mechanics depend on the whole chain. A previous hamstring injury is a risk factor, and the dominant kicking leg is at higher risk [r10]." },
-      { system: "Psychological", effect: "Fear of re-injury at maximal kicking or sprinting is common and affects return. Psychological readiness is part of return-to-play decision-making in muscle injury consensus [r6]." }
+      { system: "Psychological", effect: "Fear of re-injury at maximal kicking or sprinting is a common clinical concern and psychological readiness is part of return-to-play decision-making (clinical reasoning; not addressed in the cited consensus abstract)." }
     ]
   },
 
   grading: {
-    system: "British Athletics Muscle Injury Classification (BAMIC), based on MRI [r14]",
+    system: "British Athletics Muscle Injury Classification (BAMIC), based on MRI: grades 0–4 with a/b/c site suffixes [r14]. The cited abstract states only that scheme; the wording of each grade below is a common clinical summary",
     grades: [
-      { grade: "Grade 0", description: "MRI-negative (no abnormality despite symptoms) [r14].", prognosis: "Shortest time to return; the 3 MRI-negative quadriceps injuries had a mean rehabilitation of 5.7 days in one series [r2]" },
-      { grade: "Grade 1 (small)", description: "Small injury on MRI [r14].", prognosis: "Grade 1 rectus femoris injuries had a significantly shorter time to return to full training than grades 2 and 3 [r13]" },
-      { grade: "Grade 2 (moderate)", description: "Moderate fibre disruption on MRI [r14].", prognosis: "Longer than grade 1 [r13]" },
-      { grade: "Grade 3 (extensive)", description: "Extensive injury on MRI [r14].", prognosis: "Longer return and a higher repeat-injury rate than other grades in rectus femoris injuries [r13]" },
-      { grade: "Grade 4 (complete)", description: "Complete tear of the muscle or tendon (4c = complete tendon tear) [r14].", prognosis: "Four complete proximal free tendon injuries were reported in female sprinters; surgical management was associated with a longer return to training [r13]" },
+      { grade: "Grade 0", description: "MRI-negative (no abnormality despite symptoms) (clinical summary).", prognosis: "Shortest time to return; the 3 MRI-negative quadriceps injuries had a mean rehabilitation of 5.7 days in one series [r2]" },
+      { grade: "Grade 1 (small)", description: "Small injury on MRI (clinical summary).", prognosis: "Grade 1 rectus femoris injuries had a significantly shorter time to return to full training than grades 2 and 3 [r13]" },
+      { grade: "Grade 2 (moderate)", description: "Moderate fibre disruption on MRI (clinical summary).", prognosis: "Longer than grade 1 [r13]" },
+      { grade: "Grade 3 (extensive)", description: "Extensive injury on MRI (clinical summary).", prognosis: "Longer return and a higher repeat-injury rate than other grades in rectus femoris injuries [r13]" },
+      { grade: "Grade 4 (complete)", description: "Complete tear of the muscle or tendon (4c = complete tendon tear) (clinical summary).", prognosis: "Four complete proximal free tendon injuries were reported in female sprinters; surgical management was associated with a longer return to training [r13]" },
       { grade: "Site suffix a / b / c", description: "a = myofascial, b = musculotendinous junction, c = intratendinous [r14].", prognosis: "Class c (intratendinous) rectus femoris injuries had delayed return, and myofascial (a) injuries had fewer repeat injuries than b or c [r13]" }
     ]
   },
@@ -121,7 +121,7 @@ export default {
       { phase: "Remodelling", startDay: 21, endDay: 120, description: "Fibre maturation and scar realignment under progressive load [r5]" }
     ],
     milestones: [
-      { label: "Normal walking, pain-free isometric contraction", day: 4, note: "Typical clinical range for a small injury" },
+      { label: "Normal walking, pain-free isometric contraction", day: 4, note: "Typical target for a small injury (clinical convention)" },
       { label: "Start jogging", day: 10, note: "Once pain-free walking and strength criteria are met (clinical convention)" },
       { label: "Peripheral rectus femoris injury: return to full training (mean)", day: 9, note: "Mean 9.2 days in 8 Australian football players [r2]" },
       { label: "Rectus femoris injury, rehabilitation managed: return to full training (mean)", day: 20, note: "Mean 20.4 days in elite track and field athletes [r13]" },
@@ -183,7 +183,7 @@ export default {
       { name: "Resisted knee extension and hip flexion", purpose: "Provocation and measure of strength deficit", procedure: "Seated or supine, ask for a maximal isometric contraction of knee extension (and hip flexion with the knee flexed) against resistance and compare sides.", positive: "Pain and weakness in the anterior thigh [r4]. No accuracy data were identified.", refs: [] }
     ],
     clinicalRules: [
-      { name: "Features that raise suspicion of a tendon injury", description: "A palpable gap, marked weakness, retraction or the mechanism of a violent kick or sprint suggests a complete tendon injury or avulsion, which can need operative treatment. MRI identifies retraction [r4]." },
+      { name: "Features that raise suspicion of a tendon injury", description: "A palpable gap, marked weakness, or pain with an audible noise or a feeling that something displaced suggests a tendon structure injury, and a complete tendon injury or avulsion can need operative treatment. MRI identifies retraction [r4]. A violent kick or sprint mechanism raises concern (clinical convention)." },
       { name: "No validated rule for time to return", description: "No validated clinical prediction rule for time to return in quadriceps strain was identified. MRI findings (central tendon or intratendinous involvement, BAMIC grade) have been associated with longer return in small cohorts [r2,r13]." }
     ],
     outcomeMeasures: [
@@ -212,7 +212,7 @@ export default {
     "A palpable gap, marked weakness of knee extension or hip flexion, or retraction after a violent kick or sprint: suspect a complete tendon injury or avulsion. Arrange MRI and orthopaedic review, as these can need surgery [r4].",
     "Adolescent with AIIS pain after kicking or sprinting: radiograph to look for an apophyseal avulsion [r3].",
     "Rapidly increasing tense thigh swelling with severe pain out of proportion, especially on anticoagulants: suspect compartment syndrome or a large haematoma and refer urgently.",
-    "A hard, growing mass or progressive loss of knee flexion weeks after injury: suspect myositis ossificans or, rarely, a tumour masquerading as a haematoma. Arrange imaging [r4].",
+    "A hard, growing mass or progressive loss of knee flexion weeks after injury: suspect myositis ossificans (usually after a contusion) [r4] or, rarely, a tumour masquerading as a haematoma (clinical convention). Arrange imaging.",
     "Calf swelling, pain or breathlessness after injury or immobilisation: suspect DVT or pulmonary embolism and arrange same-day medical review.",
     "Constant or night pain unrelated to activity, weight loss, fever or a history of cancer: suspect bone or soft-tissue pathology and arrange urgent medical review."
   ],
@@ -223,11 +223,11 @@ export default {
       { name: "Acute-phase rest, ice and compression", description: "A short phase of relative rest, ice and compression is suggested for the acute phase, together with a designed return-to-play protocol [r4]. Do not immobilise for long [r5].", evidence: "expert-opinion", recommendation: "consider", refs: ["r4", "r5"] },
       { name: "Analgesia and short-term NSAIDs", description: "Simple analgesia for the first days. NSAIDs may relieve early pain, but their effect on muscle healing is uncertain, so keep courses short. Muscle-healing evidence has largely come from experimental studies [r5].", evidence: "very-limited", recommendation: "consider", refs: ["r5"] },
       { name: "Platelet-rich plasma (PRP) injection", description: "No quadriceps trial was identified. In a double-blind RCT of 80 athletes with acute hamstring injuries, PRP did not accelerate return to play, and at 1 year there was no benefit for re-injury (HR 0.89, 95% CI 0.38–2.13) [r16]. Do not extrapolate a benefit to the quadriceps.", evidence: "very-limited", recommendation: "not-recommended", refs: ["r16"] },
-      { name: "Surgical repair of complete or retracted tendon injuries", description: "Complete tendon injuries and avulsions can need operative treatment, and MRI can identify retraction [r4]. Surgically managed rectus femoris injuries had a longer time to return to full training in elite track and field [r13]. Surgery is not used for intramuscular strains.", evidence: "limited", recommendation: "consider", refs: ["r4", "r13"] }
+      { name: "Surgical repair of complete or retracted tendon injuries", description: "Complete tendon injuries and avulsions can need operative treatment, and MRI can identify retraction [r4]. Surgically managed rectus femoris injuries had a longer time to return to full training in elite track and field [r13]. Surgery is not used for intramuscular strains.", evidence: "expert-opinion", recommendation: "consider", refs: ["r4", "r13"] }
     ],
     physio: [
-      { name: "Staged, criteria-based loading programme", description: "Progress from isometric to isotonic to heavy and long-length loading, then running, acceleration and kicking, using pain and strength criteria rather than time. There are no quadriceps-specific trials. The approach follows muscle-injury principles and hamstring consensus, which supports capacity-based progression and criteria for running and return to sport [r5,r6].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r6", "r5", "r4"] },
-      { name: "Graded kicking and sprint exposure", description: "Rectus femoris injuries occur in repetitive kicking and sprinting [r1]. Build up kicking distance and sprint speed in steps, monitoring pain and quality. The hamstring consensus supports pain-free sprinting before return [r6].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r1", "r6"] },
+      { name: "Staged, criteria-based loading programme", description: "Progress from isometric to isotonic to heavy and long-length loading, then running, acceleration and kicking, using pain and strength criteria rather than time. There are no quadriceps-specific trials. The approach follows muscle-injury principles and hamstring consensus, which supports capacity-based progression and criteria for running and return to sport [r5,r6]. Extrapolated from another muscle, so the strength of recommendation is limited.", evidence: "expert-opinion", recommendation: "consider", refs: ["r6", "r5", "r4"] },
+      { name: "Graded kicking and sprint exposure", description: "Rectus femoris injuries occur in repetitive kicking and sprinting [r1]. Build up kicking distance and sprint speed in steps, monitoring pain and quality. The hamstring consensus supports pain-free sprinting before return [r6]; this is extrapolated to the quadriceps.", evidence: "expert-opinion", recommendation: "consider", refs: ["r1", "r6"] },
       { name: "Long-length (lengthened-state) rectus femoris loading", description: "Include loading of the rectus femoris with the hip extended and the knee flexed (for example rear-foot-elevated split squats or reverse Nordic lowering) in later stages, since this is the length at which the muscle is injured in kicking (mechanism reasoning).", evidence: "expert-opinion", recommendation: "consider", refs: [] },
       { name: "Hip, pelvis and trunk control and kinetic-chain work", description: "Gluteal, hamstring and trunk strengthening and control of pelvic tilt in kicking and sprinting. A recent hamstring strain is a risk factor for quadriceps injury [r10].", evidence: "expert-opinion", recommendation: "consider", refs: ["r10"] },
       { name: "Aggressive early stretching of the quadriceps", description: "Stretching the rectus femoris into pain in the first days can aggravate the injury. Use graded loading instead (clinical reasoning).", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] },
@@ -239,7 +239,8 @@ export default {
       "How long it takes depends on where the tear is. Tears near the central tendon take longer, and an MRI can help to explain this.",
       "Some discomfort during exercise is acceptable if it settles quickly, but sharp pain means the load was too high. Avoid forced stretching in the first days.",
       "Return to kicking and sprinting is decided by tests, not by the date. Returning too early is a common cause of re-injury.",
-      "If you have a gap, a hard lump, or the swelling is increasing quickly, tell your clinician promptly."
+      "If you have a gap, marked weakness or a hard lump, tell your clinician promptly.",
+      "Get urgent medical advice the same day if the thigh swells rapidly and tightly with severe pain, if your calf becomes swollen or painful, if you become short of breath, or if you have constant night pain or fever."
     ]
   },
 
@@ -312,11 +313,11 @@ export default {
       "No pain and no side-to-side deficit on resisted knee extension and hip flexion, and rectus femoris length (Ely test) similar to the other side (clinical convention)",
       "Knee extension and hip flexion strength at least 90% of the other side (clinical convention)",
       "Pain-free maximal sprinting [r6] and full-power kicking",
-      "Completion of sport-specific training, psychological readiness and a shared decision with the athlete and staff [r6]"
+      "Completion of sport-specific training, psychological readiness and a shared decision with the athlete and staff (clinical convention; the cited hamstring consensus abstract does not address these) "
     ],
     tests: ["Palpation and resisted knee extension and hip flexion", "Ely test and Thomas test compared with the other side", "Hand-held or isokinetic dynamometry of knee extension and hip flexion", "Maximal sprint with timing gates or GPS", "Graded kicking test at full power"]
   },
-  prognosis: "Most athletes return to sport, but re-injury is a problem. In male professional footballers 16% of muscle injuries were re-injuries and caused longer absences than index injuries [r7], and re-injuries led to longer absence for quadriceps muscle injuries and five other diagnoses [r15]. Site and grade predict recovery: central tendon and intratendinous injuries took longer [r2,r13], and grade 3 rectus femoris injuries had higher repeat-injury rates [r13]. A previous quadriceps injury is itself the strongest risk factor for a future one [r10]. Long-term outcome data were not identified in the sources reviewed.",
+  prognosis: "Most athletes return to sport, but re-injury is a problem. In male professional footballers 16% of muscle injuries were re-injuries and caused longer absences than index injuries [r7], and re-injuries led to longer absence for quadriceps muscle injuries and five other diagnoses [r15]. Site and grade predict recovery: central tendon and intratendinous injuries took longer [r2,r13], and grade 3 rectus femoris injuries had higher repeat-injury rates [r13]. A previous quadriceps injury is one of the strongest risk factors for a future one, alongside recent hamstring injury, the dominant kicking leg and match play [r10]. Long-term outcome data were not identified in the sources reviewed.",
   prevention: [
     "No quadriceps-specific prevention trials were identified. The measures below come from risk-factor evidence and clinical reasoning.",
     "Pay attention to the highest-risk athletes: those with a previous quadriceps injury, a recent hamstring strain or a patellar tendon ACL graft, and kicking-dominant players [r10,r11].",

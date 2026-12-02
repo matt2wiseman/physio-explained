@@ -13,14 +13,14 @@ export default {
   urgency: "routine",
   summary: "A tear of the hamstring muscle fibres, usually the biceps femoris long head near its proximal musculotendinous junction, during high-speed running or an extreme hip-flexion stretch.",
   keyFacts: [
-    { label: "Typical recovery", value: "Sprint-type 2–8 weeks; stretch-type or intratendinous injuries take much longer" },
+    { label: "Typical recovery", value: "Wide range. Mean 28 days (footballers) to 49 days (sprinters) to full training with a lengthening protocol; stretch-type or tendon-involved injuries take much longer" },
     { label: "Return to sport", value: "Criteria-based: pain-free palpation, strength, flexibility and maximal sprinting" },
     { label: "Key test", value: "Palpation (site and length of tenderness) plus resisted knee flexion; Askling H-test before RTS" },
     { label: "Imaging", value: "Not routine. MRI if avulsion is suspected, in elite athletes, or for recurrent injury" },
     { label: "Incidence", value: "22% of elite male footballers per season" },
     { label: "Recurrence", value: "13.9–63.3% within 2 years" }
   ],
-  overview: "Acute hamstring strain injury (HSI) is the most common muscle injury in sports that involve maximal sprinting. Most injuries affect the long head of biceps femoris (BFlh) during high-speed running, and the rate in elite football is still rising [r1,r2]. A second, less common type occurs during slow, extreme hip flexion with the knee straight. This stretch-type injury usually involves the proximal semimembranosus tendon and recovers much more slowly [r3].\n\nPrevious HSI is the strongest risk factor and recurrence rates are high, so rehabilitation must restore tissue capacity rather than just resolve pain [r4,r5]. Lengthening-type exercise, progressive running and criteria-based return to sport (RTS) are the core of management [r6,r7]. Nordic hamstring exercise in prevention programs roughly halves the injury rate [r8].",
+  overview: "Acute hamstring strain injury (HSI) is the most common muscle injury in sports that involve maximal sprinting. Most injuries affect the long head of biceps femoris (BFlh) during high-speed running [r2]. In elite football, training-related hamstring injury rates rose by 4.0% per year from 2001 to 2014, while match injury rates were stable [r1]. A second, less common type occurs during slow, extreme hip flexion with the knee straight. This stretch-type injury usually involves the proximal semimembranosus tendon and recovers much more slowly [r3].\n\nOlder age and previous HSI are the strongest risk factors and recurrence rates are high, so rehabilitation must restore tissue capacity rather than just resolve pain [r4,r5]. Lengthening-type exercise, progressive running and criteria-based return to sport (RTS) are the core of management [r6,r7]. Nordic hamstring exercise in prevention programs roughly halves the injury rate [r8].",
 
   epidemiology: {
     text: "In the UEFA Elite Club Injury Study (36 clubs, 13 seasons, 1614 hamstring injuries), 22% of players sustained at least one hamstring injury per season. The overall rate was 1.20 injuries per 1000 h, and the match rate (4.77/1000 h) was about nine times the training rate (0.51/1000 h). Training-related hamstring injuries increased by 4.0% per year from 2001 to 2014 [r1]. A 2020 meta-analysis of 78 prospective studies (8319 injuries in 71,324 athletes) found older age and previous HSI to be the strongest risk factors. Risk ratios were 2.7 for any previous HSI and 4.8 for a recent HSI [r4]. Low eccentric knee flexor strength and short BFlh fascicles are the main modifiable factors [r9]. Recurrence ranges from 13.9% to 63.3% in the same season up to 2 years after injury [r5].",
@@ -73,7 +73,7 @@ export default {
   },
 
   pathophysiology: {
-    tissueDamage: "A strain occurs when an actively contracting muscle is lengthened beyond the capacity of its weakest region, which is the muscle fibres next to the MTJ. In sprint-type HSI this is the BFlh proximal MTJ along the intramuscular tendon [r2]. Myofibres rupture and retract, and torn capillaries bleed into the gap. A haematoma forms and the damaged fibre ends become necrotic. Within a few days inflammatory cells clear the debris. Satellite cells then regenerate new myofibres while fibroblasts lay down a connective tissue scar, which matures and contracts over the following weeks [r12].\n\nThe site and extent of the injury influence prognosis. In elite track and field, injuries that extend into the tendon (BAMIC 'c') had a longer time to return to full training and a higher recurrence rate [r11]. In elite sprinters, involvement of the proximal free tendon and tenderness closer to the ischial tuberosity were associated with longer recovery [r2]. After return, the healed muscle–tendon unit often keeps deficits in eccentric strength and fascicle length, which may contribute to re-injury [r9,r13].",
+    tissueDamage: "A strain occurs when an actively contracting muscle is lengthened beyond the capacity of its weakest region, which is the muscle fibres next to the MTJ. In sprint-type HSI this is the BFlh proximal MTJ along the intramuscular tendon [r2]. Myofibres rupture and retract, and torn capillaries bleed into the gap. A haematoma forms and the damaged fibre ends become necrotic. Within a few days inflammatory cells clear the debris. Satellite cells then regenerate new myofibres while fibroblasts lay down a connective tissue scar, which matures and contracts over the following weeks [r12].\n\nThe site and extent of the injury influence prognosis. In elite track and field, injuries that extend into the tendon (BAMIC 'c') had a longer time to return to full training and a higher recurrence rate [r11]. In elite sprinters, involvement of the proximal free tendon and tenderness closer to the ischial tuberosity were associated with longer recovery [r2]. Low eccentric knee flexor strength and short BFlh fascicles are associated with a higher risk of HSI [r9], and in one RCT pain-threshold rehabilitation gave greater isometric strength recovery and better maintenance of BFlh fascicle length than pain-free rehabilitation [r13].",
     structures: [
       { name: "BFlh proximal MTJ", effect: "Fibre disruption and haematoma. The primary site in all first-time sprint injuries in elite sprinters [r2]" },
       { name: "BFlh intramuscular tendon", effect: "Partial or complete disruption in more severe ('c') injuries; slower recovery and more recurrence [r11]" },
@@ -83,7 +83,7 @@ export default {
       { name: "Sciatic nerve", effect: "Rarely irritated by haematoma or scar after extensive proximal injury; consider if neural symptoms appear" }
     ],
     muscles: [
-      { name: "Hamstrings", effect: "Pain inhibition reduces voluntary activation and knee flexor strength. Eccentric strength deficits and BFlh fascicle shortening can persist after RTS, and loading within tolerable pain better maintains strength and fascicle length [r13]." },
+      { name: "Hamstrings", effect: "Pain inhibition is thought to reduce voluntary activation and knee flexor strength (clinical reasoning). Loading within tolerable pain gave greater isometric strength recovery and better maintenance of BFlh fascicle length than pain-free loading in one RCT [r13]." },
       { name: "Gluteus maximus and adductor magnus", effect: "Take over hip extension during early rehabilitation; this compensation can persist if not retrained" },
       { name: "Trunk and lumbopelvic muscles", effect: "Altered control of anterior pelvic tilt during sprinting changes hamstring length; trunk and agility training reduced re-injury in one trial [r14]" },
       { name: "Calf and quadriceps", effect: "Disuse and altered running mechanics; previous calf strain is itself a risk factor for HSI [r4]" }
@@ -103,13 +103,13 @@ export default {
   },
 
   grading: {
-    system: "British Athletics Muscle Injury Classification (BAMIC)",
+    system: "British Athletics Muscle Injury Classification (BAMIC): grades 0–4 from MRI, with a/b/c site suffixes [r16]. The cited abstract states only that scheme; the wording of each grade below is a common clinical summary, and the typical times are clinical convention unless a marker is shown",
     grades: [
-      { grade: "Grade 0 (0a / 0b)", description: "MRI-negative: 0a is a focal neuromuscular injury and 0b a generalised muscle soreness pattern [r16].", prognosis: "Shortest time to return to full training [r11]" },
-      { grade: "Grade 1 (small)", description: "Small injury with a minor area of MRI high signal at the myofascial (a) or musculotendinous (b) site [r16].", prognosis: "Usually days to a few weeks" },
-      { grade: "Grade 2 (moderate)", description: "Moderate injury with clear fibre disruption on MRI [r16].", prognosis: "Typically several weeks" },
-      { grade: "Grade 3 (extensive)", description: "Extensive injury with marked fibre disruption over a large cross-section and length [r16].", prognosis: "Longer return to full training than lower grades [r11]" },
-      { grade: "Grade 4 (complete)", description: "Complete tear of the muscle or tendon (4c = complete tendon tear) [r16].", prognosis: "Specialist review; proximal tendon avulsions may need surgery" },
+      { grade: "Grade 0 (0a / 0b)", description: "MRI-negative: 0a is a focal neuromuscular injury and 0b a generalised muscle soreness pattern (clinical summary).", prognosis: "Shortest time to return to full training [r11]" },
+      { grade: "Grade 1 (small)", description: "Small injury with a minor area of MRI high signal at the myofascial (a) or musculotendinous (b) site (clinical summary).", prognosis: "Usually days to a few weeks (clinical convention)" },
+      { grade: "Grade 2 (moderate)", description: "Moderate injury with clear fibre disruption on MRI (clinical summary).", prognosis: "Typically several weeks (clinical convention)" },
+      { grade: "Grade 3 (extensive)", description: "Extensive injury with marked fibre disruption over a large cross-section and length (clinical summary).", prognosis: "Longer return to full training than lower grades [r11]" },
+      { grade: "Grade 4 (complete)", description: "Complete tear of the muscle or tendon (4c = complete tendon tear) (clinical summary).", prognosis: "Specialist review; proximal tendon avulsions may need surgery" },
       { grade: "Site suffix a / b / c", description: "a = myofascial, b = musculotendinous junction, c = intratendinous.", prognosis: "'c' injuries had delayed return and a higher recurrence rate in elite track and field [r11]" }
     ]
   },
@@ -123,13 +123,13 @@ export default {
       { phase: "Remodelling", startDay: 21, endDay: 120, description: "Myofibre maturation and scar realignment under progressive load" }
     ],
     milestones: [
-      { label: "Normal walking, pain-free isometric contraction", day: 3 },
-      { label: "Start lengthening exercises and jogging", day: 7, note: "Once walking is pain-free" },
-      { label: "Running at ~70–85% maximal speed", day: 14 },
+      { label: "Normal walking, pain-free isometric contraction", day: 3, note: "Typical target (clinical convention)" },
+      { label: "Start lengthening exercises and jogging", day: 5, note: "Once walking is pain-free (clinical convention)" },
+      { label: "Running at ~70–85% maximal speed", day: 14, note: "Typical target (clinical convention)" },
       { label: "Return to full team training (typical sprint-type)", day: 28, note: "Mean 28 days with a lengthening protocol in elite football [r6]" },
       { label: "Tendon-involved or stretch-type injuries", day: 70, note: "Return often takes 2–3 months or more [r18,r3]" }
     ],
-    returnToSport: "Typically 2–8 weeks for sprint-type strains: a mean of 28 days in elite footballers and 49 days in elite sprinters with a lengthening protocol [r6,r18]. Injuries involving the proximal free tendon, and stretch-type injuries, take considerably longer. RTS is criteria-based, not time-based [r7]."
+    returnToSport: "Return times vary widely. With a lengthening protocol the mean was 28 days in elite footballers (range 8–58) and 49 days in elite sprinters and jumpers (range 18–107) [r6,r18]. Injuries involving the proximal free tendon, and stretch-type injuries, take considerably longer. RTS is criteria-based, not time-based [r7]."
   },
 
   clinicalPresentation: {
@@ -182,7 +182,7 @@ export default {
     ],
     functional: ["Single-leg bridge on the heel (pain, endurance)", "Walk–jog–run progression tolerance", "Maximal sprint with timing gates or GPS before RTS"],
     specialTests: [
-      { name: "Taking-off-the-shoe test", purpose: "Identify a hamstring strain", procedure: "Standing, the patient removes the shoe of the injured leg by holding its heel down with the other foot, which needs an active hamstring contraction in a slightly flexed, externally rotated position.", positive: "Posterior thigh pain on the injured side.", sensitivity: "100% (95% CI 97–100)", specificity: "100% (95% CI 97–100); single small study", refs: ["r19"] },
+      { name: "Taking-off-the-shoe test", purpose: "Identify a hamstring strain (low-quality evidence; the review advised further study before independent clinical use [r19])", procedure: "Standing, the patient removes the shoe of the injured leg by holding its heel down with the other foot, which needs an active hamstring contraction in a slightly flexed, externally rotated position.", positive: "Posterior thigh pain on the injured side.", sensitivity: "100% (95% CI 97–100)", specificity: "100% (95% CI 97–100); single small study", refs: ["r19"] },
       { name: "Askling H-test", purpose: "Residual insecurity and active flexibility before RTS", procedure: "Supine with the knee braced straight and the other leg strapped down, the athlete performs a rapid, maximal active straight-leg raise. Record range and self-rated insecurity (0–100).", positive: "Any insecurity or reduced active range compared with the uninjured side. Athletes cleared by standard examination still showed 8% less active range and insecurity averaging 52/100 [r15].", refs: ["r15"] },
       { name: "Resisted knee flexion at 90°", purpose: "Provocation and prognosis", procedure: "Prone or seated with the knee at 90°, the patient resists a knee extension force.", positive: "Pain or weakness. A painful test at baseline was independently associated with longer RTS [r17].", refs: ["r17"] },
       { name: "Slump test", purpose: "Distinguish neural mechanosensitivity or lumbar referral", procedure: "Seated slump with knee extension and ankle dorsiflexion, then release neck flexion.", positive: "Reproduction of posterior thigh symptoms that changes with neck movement.", refs: [] }
@@ -213,7 +213,7 @@ export default {
     { name: "Posterior thigh contusion", distinguishing: "Direct blow; tenderness at the impact site without a stretch or sprint mechanism." }
   ],
   redFlags: [
-    "Sudden pain at the ischial tuberosity during forced hip flexion with the knee extended, a palpable gap, extensive bruising or inability to walk normally: suspect proximal tendon avulsion. Arrange urgent MRI and orthopaedic review, as early repair gives better results.",
+    "Sudden pain at the ischial tuberosity during forced hip flexion with the knee extended, a palpable gap, extensive bruising or inability to walk normally: suspect proximal tendon avulsion. Arrange urgent MRI and orthopaedic review, because early surgical opinion is preferred when repair is considered (clinical convention).",
     "Adolescent with ischial tuberosity pain after a sprint or stretch: radiograph to exclude an apophyseal avulsion fracture.",
     "Calf swelling, pain and tenderness or breathlessness after injury or immobilisation: suspect DVT/PE and arrange same-day medical review.",
     "Saddle anaesthesia, bladder or bowel changes or bilateral neurological symptoms with posterior thigh pain: suspect cauda equina syndrome and refer to emergency immediately.",
@@ -224,30 +224,31 @@ export default {
     principles: "Most acute hamstring strains are managed without surgery through early, progressive loading. After a short period of relative protection (a few days), start graded isometric and lengthening exercise. Running should progress to maximal sprinting, and progression should follow clinical criteria rather than time. Lengthening-type exercise shortened RTS compared with conventional exercise in two RCTs [r6,r18]. Training within tolerable pain did not delay RTS and improved strength recovery [r13]. Return to play should be a shared, criteria-based decision with the athlete, physician, physiotherapist, coach and fitness staff [r7]. Secondary prevention with Nordic hamstring exercise should continue after RTS [r8].",
     medical: [
       { name: "Platelet-rich plasma (PRP) injection", description: "In a double-blind RCT of 80 athletes, PRP did not accelerate return to play, and at 1 year it showed no benefit for re-injury (HR 0.89) or any secondary outcome compared with placebo [r20].", evidence: "moderate", recommendation: "not-recommended", refs: ["r20"] },
-      { name: "Analgesia and short-term NSAIDs", description: "Simple analgesia for the first days. NSAIDs may relieve early pain, but experimental data suggest they could interfere with muscle regeneration, so use short courses only [r12].", evidence: "very-limited", recommendation: "consider", refs: ["r12"] },
+      { name: "Analgesia and short-term NSAIDs", description: "Simple analgesia for the first days. NSAIDs may relieve early pain, but their effect on muscle healing is uncertain, so use short courses only (clinical convention; muscle-healing evidence is largely experimental [r12]).", evidence: "very-limited", recommendation: "consider", refs: ["r12"] },
       { name: "Routine MRI for prognosis", description: "MRI added only 2.8% to the prediction of RTS over history and clinical examination [r17]. Reserve it for suspected avulsion, elite settings, unclear diagnosis or recurrence.", evidence: "moderate", recommendation: "not-recommended", refs: ["r17"] },
       { name: "Surgical referral", description: "For complete (grade 4) proximal tendon injuries or avulsions with retraction, refer for an orthopaedic opinion. Intramuscular strains are not repaired.", evidence: "expert-opinion", recommendation: "consider", refs: [] }
     ],
     physio: [
       { name: "Lengthening-type exercise program (Askling L-protocol)", description: "Three exercises that load the hamstrings at long lengths: the Extender, the Diver and the Glider. Compared with conventional exercise, the L-protocol shortened return in elite footballers (mean 28 vs 51 days) and in elite sprinters and jumpers (49 vs 86 days) [r6,r18].", evidence: "moderate", recommendation: "recommended", refs: ["r6", "r18"] },
-      { name: "Progressive agility and trunk stabilisation (PATS)", description: "Agility, lumbopelvic control and trunk stabilisation exercises progressed from the acute phase. Re-injury at 1 year was 7.7% versus 70% with static stretching and isolated strengthening in a small RCT (n = 24) [r14].", evidence: "limited", recommendation: "recommended", refs: ["r14"] },
+      { name: "Progressive agility and trunk stabilisation (PATS)", description: "Agility, lumbopelvic control and trunk stabilisation exercises progressed from the acute phase. Re-injury at 1 year was 7.7% versus 70% with static stretching and isolated strengthening in a small RCT (n = 24) [r14]; no replication was identified.", evidence: "limited", recommendation: "consider", refs: ["r14"] },
       { name: "Pain-threshold rather than strictly pain-free loading", description: "Allowing tolerable pain during rehabilitation did not change time to RTP (median 17 vs 15 days) but gave 15% greater isometric strength recovery and better maintenance of BFlh fascicle length [r13].", evidence: "limited", recommendation: "consider", refs: ["r13"] },
       { name: "Graded running and sprint exposure", description: "Progress from jogging to repeated maximal sprints, monitoring pain and quality, before RTS. Performance on field testing is a consensus criterion [r7].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r7"] },
-      { name: "Nordic hamstring exercise (late rehab and secondary prevention)", description: "Eccentric knee flexor training. Programs that include it reduce hamstring injuries by up to 51% (RR 0.49) [r8]. Introduce once heavy lengthening exercise is tolerated and continue after RTS.", evidence: "strong", recommendation: "recommended", refs: ["r8"] },
-      { name: "Static stretching with isolated hamstring curls as the main program", description: "This approach had a far higher re-injury rate (70% at 1 year) than an agility and trunk stabilisation program [r14]. Aggressive early stretching into pain can also aggravate the injury.", evidence: "limited", recommendation: "not-recommended", refs: ["r14"] },
-      { name: "Prolonged rest or immobilisation", description: "Only a brief period of relative rest (a few days) is needed; early mobilisation promotes regeneration and alignment of muscle fibres and scar [r12].", evidence: "limited", recommendation: "not-recommended", refs: ["r12"] }
+      { name: "Nordic hamstring exercise (late rehab and secondary prevention)", description: "Eccentric knee flexor training. In a meta-analysis of prevention programs (not of rehabilitation), programs that include it reduced hamstring injuries by up to 51% (RR 0.49) [r8]. Timing in late rehabilitation (once heavy lengthening exercise is tolerated) is clinical convention; continue after RTS.", evidence: "moderate", recommendation: "recommended", refs: ["r8"] },
+      { name: "Static stretching with isolated hamstring curls as the sole program", description: "In one small RCT this approach had a higher re-injury rate (7 of 10 athletes at 1 year) than an agility and trunk stabilisation program [r14]; the groups were not significantly different in time to return. Aggressive early stretching into pain may aggravate the injury (clinical convention).", evidence: "limited", recommendation: "not-recommended", refs: ["r14"] },
+      { name: "Prolonged rest or immobilisation", description: "Only a brief period of relative rest (a few days) is needed; early mobilisation is thought to promote regeneration and alignment of muscle fibres and scar, based largely on experimental data [r12].", evidence: "very-limited", recommendation: "not-recommended", refs: ["r12"] }
     ],
     education: [
       "Most hamstring strains heal well without surgery, but the muscle needs to be retrained to tolerate sprinting before you return.",
       "Some discomfort during exercise is acceptable if it settles quickly; avoid sharp pain and forced stretching in the first week.",
       "No one can give an exact return date on day 1. Progress depends on passing strength, flexibility and running tests.",
       "Returning too early is the main reason hamstrings re-injure; finishing the program protects you.",
-      "Keep doing Nordic hamstring exercise once or twice a week after you return to reduce the risk of another injury."
+      "Keep doing Nordic hamstring exercise once or twice a week after you return to reduce the risk of another injury.",
+      "Get urgent medical advice if you heard or felt a pop with deep buttock pain, a gap or heavy bruising and cannot walk normally; if your calf becomes swollen or painful or you become short of breath; if the thigh swells rapidly and tightly with severe pain; or if you notice numbness around the groin or changes in bladder or bowel control."
     ]
   },
 
   rehab: {
-    overview: "Progression is criteria-based and built around three themes: restoring tolerance to load at long muscle lengths, rebuilding eccentric strength, and graded exposure to high-speed running. The stages follow the Askling lengthening protocol and current RTS consensus [r6,r7]. Timeframes are typical of sprint-type BFlh strains. Expect slower progress for tendon-involved ('c') and stretch-type injuries [r11,r3]. Use a pain-monitoring rule: mild pain during exercise (e.g. ≤ 3/10) is acceptable if it settles within 24 h and does not progressively worsen. Loading within tolerable pain did not delay return in an RCT [r13].",
+    overview: "Progression is criteria-based and built around three themes: restoring tolerance to load at long muscle lengths, rebuilding eccentric strength, and graded exposure to high-speed running. The stages follow the Askling lengthening protocol and current RTS consensus [r6,r7]. Timeframes are typical of sprint-type BFlh strains. Expect slower progress for tendon-involved ('c') and stretch-type injuries [r11,r3]. Use a pain-monitoring rule (clinical convention): mild pain during exercise (e.g. ≤ 3/10) is acceptable if it settles within 24 h and does not progressively worsen. Loading within tolerable pain did not delay return in an RCT [r13]. The doses, percentage thresholds and timeframes in the stages below are adapted clinical convention, not trial-derived, unless a marker is shown.",
     stages: [
       {
         name: "Protect & early loading",
@@ -311,9 +312,9 @@ export default {
     criteria: [
       "No pain on palpation [r7]",
       "No pain during strength and flexibility testing, and flexibility similar to the other side [r7]",
-      "No pain during or after functional and field testing, including maximal sprints [r7]",
-      "Knee flexor strength (isometric and eccentric) close to the uninjured side",
-      "No insecurity on the Askling H-test [r15]",
+      "No pain during or after functional and field testing [r7]; maximal sprinting without pain is a common clinical addition (clinical convention)",
+      "Knee flexor strength (isometric and eccentric) close to the uninjured side (clinical convention; the Delphi panel did not set a strength benchmark [r7])",
+      "No insecurity on the Askling H-test: suggested as a complement to the standard examination in a small study of 11 athletes [r15]; it is not one of the Delphi consensus criteria",
       "Psychological readiness and a shared decision with the athlete and staff [r7]"
     ],
     tests: ["Palpation", "Isometric knee flexor dynamometry (90/90 and near extension)", "Eccentric knee flexor strength (Nordic device)", "Askling H-test", "Maximal sprint with timing gates or GPS", "Sport-specific field test"]
@@ -321,15 +322,15 @@ export default {
   prognosis: "Most athletes return to sport, but recurrence is common: 13.9–63.3% in the same season up to 2 years after injury, often early after return [r5]. A previous HSI is the strongest predictor of another one [r4]. Injuries involving the tendon have longer recovery and more recurrence [r11,r18]. Stretch-type injuries recover slowly, with a median of 50 weeks to pre-injury level in professional dancers compared with 16 weeks in sprinters [r3,r2]. Rehabilitation that includes agility and trunk control was associated with far fewer re-injuries in one small trial [r14].",
   prevention: [
     "Include the Nordic hamstring exercise in prevention programs; it roughly halves hamstring injury rates across sports [r8].",
-    "Build and maintain eccentric knee flexor strength and BFlh fascicle length, especially in older athletes and those with a previous HSI [r9].",
-    "Give regular, progressive exposure to high-speed running in training to prepare for match demands [r1].",
-    "Complete criteria-based rehabilitation before return; premature RTS increases recurrence [r7]."
+    "Low eccentric knee flexor strength and short BFlh fascicles are associated with higher HSI risk, so building both is reasonable, especially in older athletes and those with a previous HSI [r9] (clinical reasoning; risk-factor data, not an intervention trial).",
+    "Give regular, progressive exposure to high-speed running in training to prepare for match demands (clinical convention; training-related injury rates have risen in elite football [r1]).",
+    "Complete criteria-based rehabilitation before return; the consensus aims to avoid recurrence from a premature RTS [r7]."
   ],
   clinicalPearls: [
     "Ask exactly how it happened. Sprint-type and stretch-type injuries have very different prognoses [r2,r3].",
     "The closer the maximal tenderness is to the ischial tuberosity, the longer recovery tends to take; palpate carefully and record the distance [r2].",
     "History and examination predict return about as well as MRI. Avoid quoting a return date at the first visit [r17].",
-    "Normal clinical tests do not equal readiness. The H-test and maximal sprinting often reveal residual deficits [r15].",
+    "Normal clinical tests do not equal readiness. In a small study the H-test found residual deficits in athletes who had passed the standard examination [r15].",
     "Ischial pain plus a forced hip-flexion and knee-extension mechanism means avulsion until proven otherwise."
   ],
   related: ["proximal-hamstring-avulsion", "proximal-hamstring-tendinopathy", "pelvic-apophyseal-avulsion", "quadriceps-strain", "calf-strain", "adductor-longus-strain"],
