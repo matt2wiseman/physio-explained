@@ -31,7 +31,7 @@ export default {
         "Patella alta (Caton-Deschamps index above 1.45) [r8]",
         "Previous dislocation, including on the other side [r8,r9]",
         "Adolescence: incidence peaks at 14–18 years [r1]. Female sex raised risk in one cohort [r9], although a population study found similar incidence in males and females [r1]",
-        "A 'WARPS' pattern (weak, atraumatic, risky anatomy, pain, subluxation) rather than a 'STAID' pattern (strong, traumatic, anatomy normal, instability, dislocation) [r10]"
+        "A 'WARPS' pattern (weak, atraumatic, risky anatomy, pain, subluxation) rather than a 'STAID' pattern (strong, traumatic, anatomy normal, instability, dislocation): a descriptive classification [r10]; the review's abstract does not give its predictive value for recurrence"
       ],
       extrinsic: [
         "Sports with cutting, pivoting and sudden deceleration, such as soccer, basketball, netball and football codes",
@@ -83,7 +83,7 @@ export default {
     ],
     muscles: [
       { name: "Quadriceps (including VMO)", effect: "Swelling and pain inhibit quadriceps activation, causing quadriceps weakness and extensor lag early on. Atrophy follows if exercises are delayed." },
-      { name: "Hip abductors and external rotators", effect: "Poor control of femoral adduction and internal rotation may contribute to dynamic valgus. Strengthening is a standard part of rehabilitation [r12]." },
+      { name: "Hip abductors and external rotators", effect: "Poor control of femoral adduction and internal rotation may contribute to dynamic valgus. Strengthening is a standard part of rehabilitation (clinical convention)." },
       { name: "Hamstrings and gastrocnemius", effect: "Protective guarding and reduced knee range of motion in the acute phase" }
     ],
     cellular: [
@@ -110,19 +110,19 @@ export default {
   },
 
   timeframes: {
-    summary: "Pain and swelling settle over days to weeks, and the medial structures heal over about 6 weeks with remodelling for a year or more. Rehabilitation focuses on restoring strength and control. Time-based return-to-sport targets are widely used, but no consensus exists on timing after surgery, so progression should rest on objective criteria [r13].",
+    summary: "Pain and swelling settle over days to weeks. By general ligament-healing teaching (not MPFL-specific; clinical convention), the medial structures heal over about 6 weeks with remodelling for a year or more. Rehabilitation focuses on restoring strength and control. Time-based return-to-sport targets are widely used, but no consensus exists on timing after surgery, so progression should rest on objective criteria [r13].",
     healing: [
       { phase: "Haemarthrosis and inflammation", startDay: 0, endDay: 7, description: "Swelling, pain and quadriceps inhibition are at their worst; protect and settle the knee" },
       { phase: "Early proliferation and mobilisation", startDay: 5, endDay: 42, description: "Medial structures heal by scar; restore range, quadriceps activation and normal gait" },
       { phase: "Strengthening and neuromuscular control", startDay: 14, endDay: 90, description: "Progressive lower-limb strengthening and control; no apprehension" },
-      { phase: "Remodelling and return to sport", startDay: 42, endDay: 270, description: "Collagen remodels; graded return to running, landing and sport" }
+      { phase: "Remodelling and return to sport", startDay: 42, endDay: 270, description: "Collagen remodels; graded return to running, landing and sport (phase boundaries are clinical convention from general ligament healing, not MPFL-specific)" }
     ],
     milestones: [
       { label: "Walking without aids", day: 7, note: "Typical clinical expectation; varies with effusion" },
       { label: "Full knee extension and 120° of flexion without apprehension", day: 28, note: "Clinical convention" },
       { label: "Start running", day: 70, note: "When criteria are met (clinical convention)" },
       { label: "Cutting and landing drills", day: 112, note: "Clinical convention" },
-      { label: "Earliest return to pivoting sport", day: 150, note: "Criteria-based, not time-based [r13]" }
+      { label: "Earliest return to pivoting sport", day: 150, note: "Clinical convention only; return is criteria-based, and no consensus on timing after surgery was found [r13]" }
     ],
     returnToSport: "Typically 3–6 months after a non-operative first dislocation, and about 4–6 months or more after surgery, but these ranges are clinical convention only. Return is criteria-based. No consensus on timing after surgery was found [r13], and experts did not agree on whether paediatric patients should avoid early return to sport [r14]."
   },
@@ -194,7 +194,7 @@ export default {
     outcomeMeasures: [
       { name: "Kujala Patellofemoral Disorders Score (Anterior Knee Pain Scale)", use: "The most frequently reported function score in trials of patellar dislocation [r7]" },
       { name: "Norwich Patellar Instability Score", use: "Patient-reported instability symptoms (clinical use; no source reviewed)" },
-      { name: "Tegner activity scale and KOOS", use: "Activity level and knee function [r7,r15]" },
+      { name: "Tegner activity scale and KOOS", use: "Activity level and knee function [r7]" },
       { name: "Hop tests and quadriceps limb symmetry index", use: "Objective strength and function before return to sport (clinical convention)" }
     ],
     imaging: [
@@ -218,7 +218,7 @@ export default {
     "Absent or reduced distal pulses, a cold foot or a gross multi-ligament instability: suspect a spontaneously reduced knee dislocation with vascular injury. Refer to emergency immediately.",
     "A locked knee, a palpable loose body or an osteochondral fragment on radiographs: arrange urgent orthopaedic review, since fragment excision or fixation may be needed [r5].",
     "A tense, hot haemarthrosis with inability to bear weight: arrange radiographs and medical review (Ottawa knee rules).",
-    "Inability to perform a straight-leg raise or a palpable gap above or below the patella: suspect extensor mechanism rupture or patellar sleeve fracture, especially in children.",
+    "Inability to perform a straight-leg raise or a palpable gap above or below the patella: suspect extensor mechanism rupture or patellar sleeve fracture, especially in children. Arrange urgent orthopaedic review and avoid loading the knee (clinical convention).",
     "Open physes in a child or adolescent: assess physeal status and consider a physeal injury or sleeve fracture [r11].",
     "Numbness, foot drop or severe leg pain disproportionate to the injury: neurological and vascular assessment and urgent review."
   ],
@@ -226,28 +226,28 @@ export default {
   management: {
     principles: "Most uncomplicated first dislocations are managed non-operatively. The International Patellofemoral Study Group reached full agreement that non-operative management is the standard of care for a first-time dislocation without an osteochondral fragment or loose body requiring surgery. If such a fragment needs excision or repair, patellar instability should be addressed in the same operation [r5]. UK review guidance likewise recommends excluding associated injury, counselling on recurrence risk and referring for conservative treatment, with surgical stabilisation reserved for recurrent instability [r6]. The Cochrane review could not confirm that surgery reduces recurrence because the certainty of evidence was very low [r7]. Risk stratification helps. In children, trochlear dysplasia, skeletal immaturity, high patella and a previous contralateral dislocation each increased recurrence risk [r8,r16]. Rehabilitation should be progressive, with early mobilisation and resistance training once there is no apprehension (unanimous expert consensus) [r11]. There is no consensus on whether immobilisation matters [r11].",
     medical: [
-      { name: "Reduction and initial care", description: "Gentle knee extension with a medially directed force on the patella, if the patella is still displaced. Analgesia and ice. Radiographs to exclude fracture or loose body, and assessment for other injury before conservative care [r6].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r6"] },
+      { name: "Reduction and initial care", description: "If the patella is still displaced, refer to the emergency department for reduction; gentle knee extension with a medially directed force is the usual technique for a trained clinician (clinical convention). Analgesia and ice. Radiographs to exclude fracture or loose body, and assessment for other injury before conservative care [r6].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r6"] },
       { name: "Aspiration of a tense haemarthrosis", description: "Considered by a doctor when a tense effusion is limiting range and quadriceps activation. It may also show fat globules in an osteochondral fracture.", evidence: "expert-opinion", recommendation: "consider", refs: [] },
-      { name: "Brace or short period of protected mobilisation", description: "A hinged or patellar-stabilising brace for comfort, or a short period of protected weight-bearing. There was no consensus on the importance of immobilisation [r11]. Bracing with limited range is a commonly recommended conservative method, although the trials were low quality [r12].", evidence: "limited", recommendation: "consider", refs: ["r11", "r12"] },
+      { name: "Brace or short period of protected mobilisation", description: "A hinged or patellar-stabilising brace for comfort, or a short period of protected weight-bearing. There was no consensus on the importance of immobilisation [r11]. Bracing with limited range is a commonly recommended conservative method, although the trials were low quality and showed no proven efficacy [r12].", evidence: "very-limited", recommendation: "consider", refs: ["r11", "r12"] },
       { name: "Surgical fixation or excision of an osteochondral fragment", description: "For an osteochondral fracture or loose body, with consideration of stabilisation at the same procedure [r5].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r5"] },
-      { name: "MPFL repair or reconstruction after a first dislocation", description: "Considered for selected patients with multiple risk factors or high demands. A meta-analysis of mainly observational studies pooled redislocation rates of 30% with rehabilitation and 7% after MPFL repair [r17]. The Cochrane review found very low certainty, with 157 fewer recurrences per 1000 after surgery in the illustrative estimate (95% CI 209 fewer to 87 fewer) and an uncertain risk of adverse events [r7]. An older RCT of 125 patients found no benefit at 2 years, with 4 serious complications in the surgical group [r18].", evidence: "very-limited", recommendation: "consider", refs: ["r7", "r17", "r18"] },
+      { name: "MPFL repair or reconstruction after a first dislocation", description: "Considered for selected patients with multiple risk factors or high demands. A meta-analysis of mainly observational studies pooled redislocation rates of 30% with rehabilitation and 7% after MPFL repair [r17]. The Cochrane review found very low certainty, with 157 fewer recurrences per 1000 after surgery in the illustrative estimate (95% CI 209 fewer to 87 fewer) and an uncertain risk of adverse events [r7]. An older RCT of proximal realignment procedures (not MPFL repair) in 125 patients found no benefit at 2 years, with 4 serious complications in the surgical group [r18].", evidence: "very-limited", recommendation: "consider", refs: ["r7", "r17", "r18"] },
       { name: "MPFL reconstruction for recurrent instability", description: "Indicated for recurrent dislocation after adequate rehabilitation. Consensus favoured medial reconstruction (77–86% agreement) [r5]. In a meta-analysis of 14 studies, 84.1% of patients returned to sport and 1.2% had recurrent instability [r15]. Bony procedures are added for underlying deformity when needed. No sufficiently powered trial has examined surgery in recurrent dislocation [r7].", evidence: "limited", recommendation: "recommended", refs: ["r5", "r15", "r7"] },
       { name: "Isolated lateral release", description: "Consensus statement: lateral release should not be performed in isolation for patellar instability (89% agreement) [r5]. The lateral retinaculum contributes only about 10% of the restraint to lateral translation in cadavers [r2].", evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r5", "r2"] }
     ],
     physio: [
-      { name: "Progressive quadriceps, hip and lower-limb strengthening", description: "Start as soon as pain and apprehension allow, progressing from isometric and closed-chain work to single-leg and loaded exercise. A systematic review of 7 low-quality RCTs found that an unstructured lower-limb program gave similar outcomes to specific exercises, so there is no evidence that VMO-targeted exercise is needed [r12]. Consensus was unanimous on early mobilisation and resistance training once apprehension settles [r11].", evidence: "limited", recommendation: "recommended", refs: ["r12", "r11"] },
-      { name: "Neuromuscular and balance training", description: "Stretching and neuromuscular exercises were among the most commonly recommended conservative methods in the review [r12].", evidence: "limited", recommendation: "recommended", refs: ["r12"] },
+      { name: "Progressive quadriceps, hip and lower-limb strengthening", description: "Start as soon as pain and apprehension allow, progressing from isometric and closed-chain work to single-leg and loaded exercise. A systematic review of 7 low-quality RCTs found that an unstructured lower-limb program gave similar outcomes to specific exercises, so there is no evidence that VMO-targeted exercise is needed [r12]. Consensus was unanimous on early mobilisation and resistance training once apprehension settles [r11].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r12", "r11"] },
+      { name: "Neuromuscular and balance training", description: "Stretching and neuromuscular exercises were among the most commonly recommended conservative methods in the review, but the review found no demonstrated efficacy [r12].", evidence: "expert-opinion", recommendation: "consider", refs: ["r12"] },
       { name: "Education and recurrence-risk counselling", description: "Explain the injury, the risk factors for recurrence (trochlear dysplasia, skeletal immaturity, previous dislocation) and the pathway to surgical review if instability recurs [r6,r8].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r6", "r8"] },
       { name: "Criteria-based return to sport", description: "Use objective strength, function and confidence criteria instead of fixed dates. A Delphi-based checklist with eight domains has been developed for use after stabilisation surgery [r13].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r13"] },
       { name: "Patellar taping or bracing for sport", description: "Taping or a patellar stabilising brace is sometimes used to reduce apprehension during return to sport. No high-quality evidence was identified in the sources reviewed.", evidence: "expert-opinion", recommendation: "consider", refs: [] },
-      { name: "Prolonged immobilisation or avoiding weight-bearing", description: "No evidence supports prolonged immobilisation or avoiding weight-bearing. Expert consensus supported early mobilisation once apprehension settles, and there was no consensus on the value of immobilisation [r11].", evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r11"] }
+      { name: "Prolonged immobilisation or avoiding weight-bearing", description: "Expert consensus (unanimous) supported early mobilisation once apprehension settles, but there was no consensus on the value of immobilisation [r11]; avoiding prolonged immobilisation or weight-bearing restriction is therefore clinical convention.", evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r11"] }
     ],
     education: [
       "The kneecap usually goes out to the outer side and often goes back by itself. The inner stabilising ligament (MPFL) is usually torn, and it needs time and strength work to recover.",
       "Most people do not need surgery after a first dislocation, but some will dislocate again. Your risk depends on age, your knee shape and whether you have dislocated before [r8,r9].",
       "Rebuilding the thigh, hip and trunk control is the main job of rehabilitation. Do the exercises even when the knee feels fine.",
       "Return to sport depends on strength, control and confidence rather than the calendar.",
-      "See a doctor urgently if the knee locks, will not straighten, or the kneecap will not go back, and tell your physio if the kneecap moves again."
+      "See a doctor urgently if the knee locks, will not straighten, or the kneecap will not go back, and go to the emergency department if the foot becomes numb, cold or pale. Tell your physio if the kneecap moves again."
     ]
   },
 
@@ -302,7 +302,7 @@ export default {
         name: "Running, landing & return to sport",
         timeframe: "Months 3–6",
         goals: ["Return to running", "Landing and cutting control", "Sport-specific agility", "Psychological readiness"],
-        precautions: ["Introduce running gradually (walk–run)", "Practise planned before unplanned cutting", "Monitor effusion and apprehension", "Be cautious with early return to sport in children and adolescents with open physes [r11]"],
+        precautions: ["Introduce running gradually (walk–run)", "Practise planned before unplanned cutting", "Monitor effusion and apprehension", "Check physeal status in children and adolescents [r11]; experts did not agree on whether they should avoid early return to sport [r14], so be cautious (clinical convention)"],
         exercises: [
           { name: "Walk–run program", dosage: "e.g. 1 min run / 1 min walk × 10, then progress as symptoms allow", cues: "Short, quiet steps" },
           { name: "Jump-squat and drop-landing drills", dosage: "3–4 × 5, with full recovery", cues: "Land quietly; knees over toes", figure: { pose: "ex-jump-squat", view: "lateral" } },
@@ -433,7 +433,7 @@ export default {
           { t: 4.6, text: "The patella relocates, often as the knee straightens." },
           { t: 5.3, text: "On relocation the medial patella strikes the lateral femoral condyle, bruising both and sometimes chipping cartilage." },
           { t: 6.6, text: "The VMO is often bruised, and bleeding into the joint causes swelling within hours." },
-          { t: 8.2, text: "MRI after a first dislocation commonly shows all of these injuries." }
+          { t: 8.2, text: "MRI after a first dislocation commonly shows these injuries, though not every knee has all of them." }
         ]
       },
       {

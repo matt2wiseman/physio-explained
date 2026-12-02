@@ -25,7 +25,7 @@ export default {
     text: "In a Danish population study of 756 patellar fractures, the incidence was 13.1 per 100,000 per year. Mean age was 54 years (46 in males and 61 in females) and 56% were female. Incidence rose with age: males peaked at 10–19 years (about 15.4/100,000/year) and females aged 60–80 had the highest rates (about 36/100,000/year). Multifragmentary articular fractures (AO 34-C3, 25%) and simple transverse fractures (34-C1, 23%) were the most common types [r1].",
     riskFactors: {
       intrinsic: [
-        "Female sex and older age (falls and osteoporosis; potentially modifiable) [r1]",
+        "Female sex and older age [r1]; falls and osteoporosis are the usual explanation (clinical interpretation, not tested in the cited study)",
         "Male sex in adolescence and early adulthood (high-energy and sporting injuries) [r1]",
         "Previous knee surgery through the patella (e.g. ACL graft harvest) or arthroplasty (expert opinion)"
       ],
@@ -38,7 +38,7 @@ export default {
   },
 
   mechanism: {
-    summary: "Two mechanisms dominate [r2]. A direct blow to the front of the flexed knee, typically a fall onto a hard surface or a dashboard impact, compresses the patella against the femoral trochlea and tends to produce comminuted (stellate) fractures, often with the retinacula intact. An indirect mechanism, a sudden eccentric quadriceps contraction while the knee is flexed (for example, stumbling and trying to stop a fall), loads the patella in tension like a beam over the trochlea and produces a transverse fracture whose fragments are pulled apart when the medial and lateral retinacula also tear. Many falls combine both.",
+    summary: "Two mechanisms dominate: a direct blow or excessive tension through the extensor mechanism [r2]. The pattern details below are the standard clinical description (clinical convention; the cited review's abstract does not give them). A direct blow to the front of the flexed knee, typically a fall onto a hard surface or a dashboard impact, compresses the patella against the femoral trochlea and tends to produce comminuted (stellate) fractures, often with the retinacula intact. An indirect mechanism, a sudden eccentric quadriceps contraction while the knee is flexed (for example, stumbling and trying to stop a fall), loads the patella in tension like a beam over the trochlea and produces a transverse fracture whose fragments are pulled apart when the medial and lateral retinacula also tear. Many falls combine both.",
     sequence: [
       "The person trips or stumbles and the knee bends under body weight.",
       "The quadriceps fires hard eccentrically to stop the fall, putting the extensor mechanism under high tension.",
@@ -49,9 +49,9 @@ export default {
       "Bleeding into the joint produces a tense haemarthrosis; a palpable gap may be felt between fragments."
     ],
     variants: [
-      { name: "Direct blow", description: "Fall onto the knee or dashboard impact; comminuted or stellate patterns, often with intact retinacula and preserved extension [r2]." },
-      { name: "Indirect (eccentric quadriceps) mechanism", description: "Sudden quadriceps contraction against a flexing knee; transverse fractures that often displace [r2]." },
-      { name: "Patellar sleeve fracture (children)", description: "In children, a sleeve of cartilage and periosteum avulses from the inferior pole; easily underestimated on radiographs [r10]." },
+      { name: "Direct blow", description: "Fall onto the knee or dashboard impact [r2]; comminuted or stellate patterns, often with intact retinacula and preserved extension (clinical convention)." },
+      { name: "Indirect (eccentric quadriceps) mechanism", description: "Sudden quadriceps contraction against a flexing knee [r2]; transverse fractures that often displace (clinical convention)." },
+      { name: "Patellar sleeve fracture (children)", description: "In children, a sleeve of cartilage and periosteum avulses from the inferior pole; easily missed on initial radiographs (two sleeve fractures had delayed diagnosis in one series) [r10]." },
       { name: "Osteochondral fracture", description: "A fragment of patellar or trochlear cartilage and bone shears off during lateral patellar dislocation or relocation." }
     ]
   },
@@ -68,7 +68,7 @@ export default {
   },
 
   pathophysiology: {
-    tissueDamage: "In tension (indirect) injuries, the patella fails transversely across its waist and the fragments are separated by quadriceps pull once the retinacula tear. In compression (direct) injuries, the patella shatters against the trochlea into several fragments, and the articular cartilage of both the patella and the trochlea may be contused. Any step in the articular surface concentrates patellofemoral contact stress [r2]. Bleeding from cancellous bone and torn retinacula fills the joint. Fracture healing follows the usual sequence of haematoma, inflammation, callus and remodelling; with tension-band fixation, the construct is designed to convert quadriceps tension into compression at the articular surface during knee flexion [r2].\n\nThe consequences extend beyond the bone. Quadriceps strength remains reduced years after fixation: in one cohort, isometric extension torque was 26% lower than the uninjured side at a mean of 6.5 years, and KOOS sport and quality-of-life scores were markedly reduced [r7]. Patellar fracture is also associated with an increased lifelong risk of knee arthroplasty and arthroscopy [r8].",
+    tissueDamage: "In tension (indirect) injuries, the patella fails transversely across its waist and the fragments are separated by quadriceps pull once the retinacula tear. In compression (direct) injuries, the patella shatters against the trochlea into several fragments, and the articular cartilage of both the patella and the trochlea may be contused. Any step in the articular surface is thought to concentrate patellofemoral contact stress (clinical convention). Bleeding from cancellous bone and torn retinacula fills the joint. Fracture healing follows the usual sequence of haematoma, inflammation, callus and remodelling; with tension-band fixation, the tension-band construct is designed to convert quadriceps tension into compression at the articular surface during knee flexion (clinical convention).\n\nThe consequences extend beyond the bone. Quadriceps strength remains reduced years after fixation: in one cohort, isometric extension torque was 26% lower than the uninjured side at a mean of 6.5 years, and KOOS sport and quality-of-life scores were markedly reduced [r7]. Patellar fracture is also associated with an increased lifelong risk of knee arthroplasty and arthroscopy [r8].",
     structures: [
       { name: "Patella", effect: "Transverse, comminuted, vertical, polar or osteochondral fracture; displacement depends on retinacular integrity [r2]" },
       { name: "Medial and lateral retinacula", effect: "Torn in displaced fractures, causing loss of active extension" },
@@ -76,20 +76,20 @@ export default {
       { name: "Prepatellar soft tissues", effect: "Abrasion, contusion or open wound over the anterior knee; open fractures have more complications [r2]" }
     ],
     muscles: [
-      { name: "Quadriceps", effect: "Severe arthrogenic muscle inhibition from haemarthrosis and pain [r5], followed by atrophy during immobilisation; persistent weakness of about 25–30% years later [r7]." },
+      { name: "Quadriceps", effect: "Severe arthrogenic muscle inhibition from haemarthrosis and pain [r5], followed by atrophy during immobilisation; persistent isometric weakness of about 26% at a mean of 6.5 years [r7]." },
       { name: "Hamstrings and calf", effect: "Disuse weakness during bracing in extension." },
       { name: "Hip musculature", effect: "Compensatory hip strategies during gait in an extension brace; weakness of the hip abductors and extensors." }
     ],
     cellular: [
       { phase: "Haematoma & inflammation", timing: "0–7 days", description: "Fracture haematoma forms; inflammatory cells and growth factors recruit mesenchymal cells; haemarthrosis inhibits the quadriceps [r5]." },
       { phase: "Repair (callus)", timing: "1–8 weeks", description: "Soft then hard callus bridges the fragments; with stable fixation healing is largely direct. Nonunion is uncommon after surgical fixation (pooled incidence 1.7% in adult studies) [r6]. In a paediatric series, median time to bony healing was 1.7 months with non-operative treatment and 2.8 months after surgery [r10]." },
-      { phase: "Remodelling", timing: "2 months – 2 years", description: "Woven bone remodels to lamellar bone; damaged cartilage does not regenerate, leaving a long-term risk of patellofemoral degeneration [r8]." }
+      { phase: "Remodelling", timing: "2 months – 2 years (clinical convention)", description: "Woven bone remodels to lamellar bone; damaged cartilage does not regenerate, leaving a long-term risk of patellofemoral degeneration (clinical convention); knee arthroplasty risk is increased after fracture [r8]. Timing is a clinical convention." }
     ],
     systems: [
       { system: "Nervous system", effect: "Effusion and pain inhibit quadriceps activation via spinal reflex pathways (arthrogenic muscle inhibition) [r5]." },
       { system: "Musculoskeletal chain", effect: "Weeks in an extension brace produce a stiff-knee gait, hip hitching and generalised lower-limb deconditioning." },
-      { system: "Endocrine / bone health", effect: "In older women, the fracture often follows a simple fall and should prompt falls and osteoporosis assessment [r1]." },
-      { system: "Psychological", effect: "Persistent pain, kneeling difficulty and fear of falling reduce quality of life years after injury [r7]." }
+      { system: "Endocrine / bone health", effect: "In older women, the fracture often follows a simple fall and should prompt falls and osteoporosis assessment (clinical convention); incidence is highest in women aged 60–80 [r1]." },
+      { system: "Psychological", effect: "Persistent pain and kneeling difficulty are common, and quality-of-life scores remain low years after fixation [r7]; fear of falling is a clinical observation." }
     ]
   },
 
@@ -108,15 +108,15 @@ export default {
     summary: "Bone union takes weeks to a few months and varies with age and fixation (a paediatric series gave medians of 1.7 months non-operatively and 2.8 months after surgery [r10]), but recovery of range, quadriceps strength and function is slow (often quoted as 6–12 months; clinical convention), and some deficits persist long term: at a mean of 6.5 years after operative fixation, patients still had significant symptoms and a mean 26% isometric extension deficit [r7].",
     healing: [
       { phase: "Haematoma & inflammation", startDay: 0, endDay: 7, description: "Haemarthrosis, pain and quadriceps inhibition" },
-      { phase: "Repair (callus)", startDay: 7, endDay: 56, description: "Protected loading in an extension brace; progressive range of motion" },
-      { phase: "Remodelling", startDay: 56, endDay: 540, description: "Strength and function rebuilt; cartilage changes persist" }
+      { phase: "Repair (callus)", startDay: 7, endDay: 56, description: "Protected loading in an extension brace; progressive range of motion (typical protocol; clinical convention, not from the cited studies)" },
+      { phase: "Remodelling", startDay: 56, endDay: 540, description: "Strength and function rebuilt; cartilage changes persist (phase boundaries at day 56 and about 18 months are clinical convention, not sourced; deficits can last years [r7])" }
     ],
     milestones: [
-      { label: "Weight-bearing as tolerated in extension brace (typical)", day: 1 },
-      { label: "Flexion to 90° (typical protocol)", day: 42 },
-      { label: "Brace discontinued (typical)", day: 56 },
+      { label: "Weight-bearing as tolerated in extension brace (typical)", day: 1, note: "Clinical convention; follow the surgeon's protocol" },
+      { label: "Flexion to 90° (typical protocol)", day: 42, note: "Clinical convention; follow the surgeon's protocol" },
+      { label: "Brace discontinued (typical)", day: 56, note: "Clinical convention, not from the cited studies; only on surgeon clearance after radiographic healing" },
       { label: "Return to sport, children treated non-operatively (median)", day: 84, note: "2.8 months in a paediatric series [r10]" },
-      { label: "Return to sport after fixation (typical)", day: 180, note: "5.9 months in operatively treated children [r10]; adults often longer" }
+      { label: "Return to sport, children treated operatively (median)", day: 180, note: "5.9 months in a paediatric series [r10]; adults often longer (clinical convention)" }
     ],
     returnToSport: "Return to sport is usually 3–6 months after non-operative or operative management in young people (median 2.8 and 5.9 months respectively in a paediatric series) [r10]; adults often take longer and many have persistent deficits in sport and kneeling [r7]. Progression is criteria-based."
   },
@@ -166,7 +166,7 @@ export default {
     imaging: [
       { modality: "Plain radiographs (AP, lateral, skyline)", indication: "Ottawa rules positive or suspected fracture", findings: "Fracture pattern, displacement and articular step-off on the lateral view; bipartite patella (smooth, usually superolateral, often bilateral) is a normal variant" },
       { modality: "CT", indication: "Comminuted fractures for surgical planning", findings: "Fragment number and articular involvement" },
-      { modality: "MRI", indication: "Suspected sleeve fracture in children, osteochondral fracture or tendon injury", findings: "Cartilage sleeve avulsion, osteochondral fragment, tendon integrity [r10]" }
+      { modality: "MRI", indication: "Suspected sleeve fracture in children, osteochondral fracture or tendon injury", findings: "Cartilage sleeve avulsion, osteochondral fragment, tendon integrity (clinical convention)" }
     ]
   },
 
@@ -180,7 +180,7 @@ export default {
   ],
   redFlags: [
     "Wound over the patella communicating with the fracture: open fracture. Emergency antibiotics and surgical debridement [r2].",
-    "Inability to straight-leg raise after a knee injury: extensor mechanism disruption (fracture or tendon rupture). Same-week orthopaedic review.",
+    "Inability to straight-leg raise after a knee injury: extensor mechanism disruption (fracture or tendon rupture). Urgent orthopaedic review, same day where possible (clinical convention); do not load or force the knee meanwhile.",
     "After fixation: wound redness, discharge, fever or increasing pain (infection, about 3% after surgery); new loss of extension or a palpable gap (fixation failure, about 5%) [r6]. Urgent surgical review.",
     "Calf pain or swelling, or breathlessness, during bracing: assess for DVT or PE.",
     "A simple fall in an older adult: screen falls risk and bone health."
@@ -191,15 +191,15 @@ export default {
     medical: [
       { name: "Open reduction and internal fixation (tension band, screws, plates)", description: "For displaced fractures or a disrupted extensor mechanism; restores the articular surface and extensor continuity [r2].", evidence: "limited", recommendation: "recommended", refs: ["r2"] },
       { name: "Non-operative management in an extension brace or cylinder cast", description: "For undisplaced fractures with an intact extensor mechanism (intact straight-leg raise) [r2]; weight-bearing as tolerated in extension for about 4–6 weeks with progressive range (clinical convention).", evidence: "limited", recommendation: "recommended", refs: ["r2"] },
-      { name: "Implant removal", description: "Symptomatic implants are the most common complication after fixation, leading to removal in about 30% [r6].", evidence: "moderate", recommendation: "consider", refs: ["r6"] },
+      { name: "Implant removal", description: "Symptomatic implants are the most common complication after fixation, leading to removal in about 30% [r6].", evidence: "limited", recommendation: "consider", refs: ["r6"] },
       { name: "Partial patellectomy", description: "Excision of a small unreconstructable pole fragment with tendon reattachment; also an option in some nonunions [r9].", evidence: "very-limited", recommendation: "consider", refs: ["r9"] },
-      { name: "Non-operative treatment of displaced fractures in active patients", description: "Displaced fractures with extensor disruption managed non-operatively risk nonunion and extensor weakness; reserved for frail, low-demand patients [r9].", evidence: "very-limited", recommendation: "not-recommended", refs: ["r9"] }
+      { name: "Non-operative treatment of displaced fractures in active patients", description: "Surgical fixation is recommended when the extensor mechanism is disrupted [r2]; non-operative care of these fractures is reserved for frail, low-demand patients (clinical convention).", evidence: "limited", recommendation: "not-recommended", refs: ["r2"] }
     ],
     physio: [
-      { name: "Early quadriceps activation and effusion control", description: "Isometric quadriceps sets from day 1, with cryotherapy, compression and NMES to reduce arthrogenic inhibition [r5].", evidence: "limited", recommendation: "recommended", refs: ["r5"] },
+      { name: "Early quadriceps activation and effusion control", description: "Isometric quadriceps sets from day 1 are a clinical convention; cryotherapy and NMES were among the most promising ways to counter arthrogenic inhibition in a narrative review [r5].", evidence: "very-limited", recommendation: "consider", refs: ["r5"] },
       { name: "Graded range of motion within protocol limits", description: "Progressive flexion limits (for example, about 0–30° early, increasing to 90° by about 6 weeks) set by the surgeon according to fixation stability (expert opinion).", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
-      { name: "Progressive quadriceps strengthening", description: "Long-term quadriceps deficits of about 26–31% are common after fixation, so strengthening should continue well beyond fracture union and be measured objectively [r7].", evidence: "limited", recommendation: "recommended", refs: ["r7"] },
-      { name: "Early resisted knee extension or forced flexion", description: "High tensile loads on the extensor mechanism before union risk fixation failure (about 5%) [r6]. Avoid resisted extension and aggressive flexion stretching until the surgeon allows.", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] },
+      { name: "Progressive quadriceps strengthening", description: "Long-term quadriceps deficits of about 26–31% are common after fixation, so strengthening should continue well beyond fracture union and be measured objectively (clinical convention; the cohort measured deficits, not a strengthening programme) [r7].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r7"] },
+      { name: "Early resisted knee extension or forced flexion", description: "Fixation failure occurs in about 5% of surgically treated fractures [r6]; protecting the repair from high tensile loads before union is a clinical convention. Avoid resisted extension and aggressive flexion stretching until the surgeon allows.", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] },
       { name: "Gait training and falls prevention", description: "Safe walking with aids in the brace; balance and falls-prevention work in older adults (expert opinion).", evidence: "expert-opinion", recommendation: "recommended", refs: [] }
     ],
     education: [
@@ -212,7 +212,7 @@ export default {
   },
 
   rehab: {
-    overview: "Follow the surgeon's protocol for brace use and range of motion; the principles below apply to both fixed and non-operatively managed fractures. Early stages protect the healing patella from high quadriceps tension while preventing stiffness and inhibition. After union, progressive heavy quadriceps strengthening is essential because strength deficits persist for years in many patients [r7].",
+    overview: "Follow the surgeon's protocol for brace use and range of motion. Dosages, brace durations and progression thresholds below are clinical convention, not drawn from the cited studies; the principles below apply to both fixed and non-operatively managed fractures. Early stages protect the healing patella from high quadriceps tension while preventing stiffness and inhibition. After union, progressive heavy quadriceps strengthening is essential because strength deficits persist for years in many patients [r7].",
     stages: [
       {
         name: "Protect & activate",
@@ -281,14 +281,14 @@ export default {
   },
   prognosis: "Most fractures unite, but full recovery is uncommon. In a pooled analysis of 5659 operatively treated patients, symptomatic implant removal occurred in 29.6%, fixation failure in 5.2%, infection in 3.1% and nonunion in 1.7% [r6]. At a mean of 6.5 years after fixation, patients had a 26% isometric quadriceps deficit, extensor lag > 5° in 20% and markedly reduced KOOS sport (45.2) and quality-of-life (49.6) scores [r7]. In a national cohort, patellar fracture increased the risk of later knee arthroplasty (HR 1.83) and arthroscopy (HR 3.94) [r8]. Children generally do well, with patient-reported outcomes close to normal values [r10].",
   prevention: [
-    "Falls prevention, strength and balance training, and osteoporosis management in older adults [r1].",
+    "Falls prevention, strength and balance training, and osteoporosis management in older adults (clinical convention; most fractures in older women follow a fall [r1]).",
     "Seat belts and correct seating to reduce dashboard impacts (general advice)."
   ],
   clinicalPearls: [
     "Always ask the patient to lift the straight leg. Loss of active extension, not the fracture line, usually decides surgery [r2].",
     "A preserved straight-leg raise does not exclude a fracture; intact retinacula can keep extension going. Radiograph if the Ottawa rules apply [r3].",
     "A smooth superolateral 'fracture' line seen in both knees is likely a bipartite patella, not an injury.",
-    "In children, a small inferior-pole fleck on X-ray may be a large cartilage sleeve fracture; consider MRI [r10].",
+    "In children, a small inferior-pole fleck on X-ray may be a large cartilage sleeve fracture that is easily missed on initial X-rays [r10]; consider MRI (clinical convention).",
     "Quadriceps weakness is the long-term story. Measure it and keep strengthening well after union [r7]."
   ],
   related: ["quadriceps-tendon-rupture", "patellar-tendon-rupture", "patellar-dislocation", "tibial-plateau-fracture", "prepatellar-bursitis", "patellofemoral-pain"],
@@ -356,7 +356,7 @@ export default {
           { t: 5.0, do: "bleed", target: "jointSpace" },
           { t: 5.2, do: "label", target: "jointSpace", text: "Haemarthrosis" },
           { t: 6.2, do: "atrophy", target: "quadriceps", amount: 0.3 },
-          { t: 6.4, do: "label", target: "quadriceps", text: "Quadriceps inhibited, then weak for months" },
+          { t: 6.4, do: "label", target: "quadriceps", text: "Quadriceps inhibited, then often weak for years" },
           { t: 7.6, do: "camera", at: "patellaCentre", zoom: 1.7, dur: 1 },
           { t: 9.2, do: "camera", zoom: 1, dur: 0.8 }
         ],
