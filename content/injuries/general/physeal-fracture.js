@@ -12,7 +12,7 @@ export default {
   urgency: "urgent",
   summary: "A fracture through or involving the growth plate in a skeletally immature child, classified Salter–Harris I to V. Most heal, but growth disturbance and angular deformity can follow, so follow-up matters.",
   keyFacts: [
-    { label: "Typical recovery", value: "Union usually takes weeks (a common clinical convention); high-risk fractures need radiographic monitoring for at least 1 year for growth disturbance" },
+    { label: "Typical recovery", value: "Union usually takes weeks (a common clinical convention); radiographic monitoring for at least 1 year is recommended after Salter-Harris III and IV medial malleolus fractures, and growth surveillance is advised after other high-risk physeal fractures" },
     { label: "Return to sport", value: "Criteria-based, after union and orthopaedic clearance; contact and high-impact sport come last" },
     { label: "Key test", value: "Focal tenderness over an open growth plate after a fall or twist. Among radiograph-negative lateral ankle injuries in children aged 5–12, MRI found a distal fibular Salter-Harris I fracture in only 3.0%; most were ligament sprains" },
     { label: "Imaging", value: "Radiographs in at least two planes (oblique views can show a metaphyseal extension); CT or MRI for intra-articular fractures, occult injury and physeal bars" },
@@ -26,7 +26,7 @@ export default {
     riskFactors: {
       intrinsic: [
         "Skeletal immaturity: the injury occurs only while the physis is open, and adolescents around the growth spurt are most affected [r4,r10]",
-        "Male sex: 789 of 1124 children with epiphyseal fractures were boys [r4]",
+        "Male sex: 789 of 1124 children with epiphyseal fractures were boys [r4]; with no population denominator this shows who presented, not that boys are at higher risk",
         "Younger age or bone age is linked to premature physeal closure after medial malleolus and distal femoral fractures (under 11.5 years in one series) [r12,r8]. At the distal ulna the pattern was different: children with less than 2 years of growth remaining had more growth disturbance [r7]",
         "Fracture type and site: SH III and IV fractures carried more growth disturbance at the distal ulna [r7], and SH I and II distal femoral fractures carried a higher risk of premature closure [r8]",
         "Initial displacement: each extra millimetre of displacement carried a relative risk of 1.15 for premature closure at the distal tibia [r6]"
@@ -35,13 +35,13 @@ export default {
         "Falls, including falls from play equipment, bikes and basketball [r4]",
         "Sport: about half of ankle physeal fractures were sports-related, and the injury peaked in autumn in one centre [r9]",
         "Repetitive loading of a growing physis, for example finger crimping in young climbers, which is modifiable through load management [r10]",
-        "Delay to treatment: some children present more than 72 h after injury, and delayed or poorly reduced fractures are harder to manage [r4]"
+        "Delay to treatment: some children present more than 72 h after injury [r4]; late or poorly reduced fractures are harder to manage (clinical reasoning)"
       ]
     }
   },
 
   mechanism: {
-    summary: "In a growing child the physis is the weakest part of the long bone, weaker than the ligaments and the adjacent bone, so forces that sprain a ligament or break the bone in an adult can instead split the growth plate (standard anatomical teaching). The commonest mechanism is a fall: the child trips, reaches out and lands on an outstretched hand, loading the distal radius physis in compression, bending and shear, which gives a Salter–Harris II fracture of the distal radius in most cases [r4]. At the ankle the pattern depends on the position of the foot at injury, for example supination and plantar flexion in 33.6% of ankle physeal fractures [r9,r13]. The fracture line follows the physis and then exits through the metaphysis (type II), the epiphysis to the joint (type III) or both (type IV) [r14,r2].",
+    summary: "In a growing child the physis is the weakest part of the long bone, weaker than the ligaments and the adjacent bone, so forces that sprain a ligament or break the bone in an adult can instead split the growth plate (standard anatomical teaching). The commonest mechanism is a fall: the child trips, reaches out and lands on an outstretched hand, loading the distal radius physis in compression, bending and shear (clinical reasoning). In the series of epiphyseal fractures, the distal radius was the commonest site and 454 of its 460 fractures were type II [r4]. At the ankle the pattern depends on the position of the foot at injury, for example supination and plantar flexion in 33.6% of ankle physeal fractures [r9]. The fracture line follows the physis and then exits through the metaphysis (type II), the epiphysis to the joint (type III) or both (type IV) (classical description; type IV is defined in [r14]).",
     sequence: [
       "A child with open growth plates runs, jumps or plays and loses balance; falls are the most common cause of physeal fractures [r4].",
       "The child reaches out and lands on an outstretched hand (or the foot is forced into a twisted position at the ankle).",
@@ -62,12 +62,12 @@ export default {
   },
 
   anatomy: {
-    text: "A long bone grows in length at its physes, the cartilage growth plates between the epiphysis (the end of the bone, covered by articular cartilage) and the metaphysis (the flared end of the shaft). The physis has a zonal structure (resting, proliferative, hypertrophic and calcifying cartilage), and the Salter–Harris classification depends on which of these elements and adjacent bone structures are injured [r2]. The growth plate is weaker than the surrounding ligaments and bone (standard anatomical teaching), the periosteum is thick in a child and can become interposed in the fracture gap [r13], and the epiphysis depends on a blood supply that crosses or surrounds the plate (standard anatomy).",
+    text: "A long bone grows in length at its physes, the cartilage growth plates between the epiphysis (the end of the bone, covered by articular cartilage) and the metaphysis (the flared end of the shaft). The physis has a zonal structure (resting, proliferative, hypertrophic and calcifying cartilage), and the Salter–Harris classification depends on which of these elements and adjacent bone structures are injured [r2]. The growth plate is weaker than the surrounding ligaments and bone (standard anatomical teaching), the periosteum is thick in a child (standard anatomical teaching) and can become interposed in the fracture gap [r13], and the epiphysis depends on a blood supply that crosses or surrounds the plate (standard anatomy).",
     structures: [
       { name: "Physis (growth plate)", role: "Cartilage plate producing longitudinal growth; its injury can cause premature closure, a bony bar, a leg-length difference or angular deformity [r2,r5]" },
       { name: "Epiphysis and articular cartilage", role: "The end of the bone; involvement in SH III and IV fractures makes them intra-articular and needs anatomical reduction [r13]" },
       { name: "Metaphysis", role: "The flared shaft end next to the physis; a triangular metaphyseal fragment is the signature of a type II fracture (standard description)" },
-      { name: "Periosteum", role: "Thick and strong in children; it can be interposed in the physeal gap, and a gap over 3 mm after reduction suggests entrapment and a higher risk of premature closure [r13]" },
+      { name: "Periosteum", role: "Thick and strong in children (standard anatomy); it can be interposed in the physeal gap, and a gap over 3 mm after reduction suggests entrapment and a higher risk of premature closure [r13]" },
       { name: "Ligaments and joint capsule", role: "Stronger than the physis in a child, so the growth plate often fails first (standard teaching). Most radiograph-negative lateral ankle injuries in children are ligament sprains, not physeal fractures [r16]" },
       { name: "Surrounding muscles", role: "Wasting and stiffness follow immobilisation; they can be restored after union (clinical reasoning)" }
     ]
@@ -97,7 +97,7 @@ export default {
       { system: "Vascular and neurological", effect: "Severe displaced injuries can threaten the neurovascular supply or lead to compartment syndrome; a thorough clinical examination avoids potentially catastrophic complications [r13]." },
       { system: "Nervous system and pain", effect: "Pain is acute and focal; children may guard or refuse to use the limb." },
       { system: "Psychological and social", effect: "Children and families need clear information about the risk of growth disturbance and the need for long follow-up [r5]. Child abuse should be considered when the history does not fit the injury [r1]." },
-      { system: "Endocrine and growth", effect: "Skeletal age and the growth remaining modify the effect of an arrest on final deformity, and the pubertal growth spurt is the period of greatest vulnerability [r7,r10]." }
+      { system: "Endocrine and growth", effect: "Skeletal age and the growth remaining modify the effect of an arrest on final deformity (children with less than 2 years of growth remaining had more growth disturbance at the distal ulna [r7]); most finger physeal stress injuries in climbers occur during the pubertal growth spurt [r10]." }
     ]
   },
 
@@ -117,8 +117,8 @@ export default {
     healing: [
       { phase: "Reduction and immobilisation", startDay: 0, endDay: 35, description: "Cast, brace or fixation until union; non-displaced fractures can often be managed non-operatively [r13]; duration is a clinical convention that varies by site" },
       { phase: "Early rehabilitation", startDay: 21, endDay: 70, description: "Restore range, strength and function after immobilisation, only where deficits remain (clinical convention) [r17]" },
-      { phase: "Return to sport", startDay: 56, endDay: 140, description: "Graded, criteria-based return after clearance (clinical convention)" },
-      { phase: "Growth surveillance", startDay: 90, endDay: 400, description: "Follow-up radiographs for growth disturbance: 6-month review [r7,r8]; at least 1 year in high-risk fractures [r5]" }
+      { phase: "Return to sport", startDay: 84, endDay: 140, description: "Graded, criteria-based return after clearance (clinical convention)" },
+      { phase: "Growth surveillance", startDay: 90, endDay: 400, description: "Follow-up radiographs for growth disturbance: premature closure was found at the 6-month visit in a distal femoral series [r8], and at least 1 year is recommended after SH III and IV medial malleolus fractures [r5]; the schedule for other sites is a clinical decision for the orthopaedic team" }
     ],
     milestones: [
       { label: "Fracture union and immobilisation ends", day: 35, note: "Typical range 3–6 weeks (a common clinical convention); varies with site and type" },
@@ -138,11 +138,11 @@ export default {
       "Later signs of growth disturbance: an angular deformity, a leg-length difference, or stiffness at the joint [r8,r12]"
     ],
     signs: [
-      "Focal tenderness over the physis (the growth plate), the key clinical sign, even when the radiograph is normal [r13]",
+      "Focal tenderness over the physis (the growth plate), the key clinical sign, even when the radiograph is normal (clinical convention; in radiograph-negative lateral ankle injuries only 3.0% had an MRI-confirmed fibular SH I fracture [r16])",
       "Swelling, bruising and reduced joint movement, with guarding",
       "Deformity or abnormal angulation in displaced fractures",
-      "Neurovascular signs: pulses, capillary refill, sensation and movement distal to the injury, which must be checked first [r13]",
-      "Tense, painful compartments in severe injuries, which suggest compartment syndrome [r13]"
+      "Neurovascular signs: pulses, capillary refill, sensation and movement distal to the injury, which must be checked first (clinical convention; a thorough clinical examination helps avoid catastrophic complications [r13])",
+      "Tense, painful compartments in severe injuries, which suggest compartment syndrome (clinical convention)"
     ]
   },
 
@@ -163,7 +163,7 @@ export default {
       "Later, in follow-up: limb alignment, leg-length asymmetry and angular deformity [r8]"
     ],
     palpation: [
-      "Focal tenderness over the physis (e.g. distal radius, distal fibula, medial malleolus), compared with the other side [r13]",
+      "Focal tenderness over the physis (e.g. distal radius, distal fibula, medial malleolus), compared with the other side (clinical convention)",
       "Neighbouring ligaments, which are the more common source of pain in radiograph-negative ankle injuries [r16]",
       "Compartment feel (soft and compressible versus tense) (clinical reasoning)"
     ],
@@ -176,8 +176,8 @@ export default {
       "After clearance: grip strength or limb strength compared with the other side, and single-leg heel-raise capacity for ankle injuries (clinical convention)"
     ],
     neuro: [
-      "Sensation, power and distal pulses and capillary refill, before and after any manipulation; document findings [r13]",
-      "Screen for evolving compartment syndrome (pain out of proportion, pain on passive stretch, tense compartment) (clinical convention) [r13]"
+      "Sensation, power and distal pulses and capillary refill, before and after any manipulation; document findings (clinical convention)",
+      "Screen for evolving compartment syndrome (pain out of proportion, pain on passive stretch, tense compartment) (clinical convention)"
     ],
     functional: [
       "Weight-bearing and gait in lower-limb injuries; use of the hand for daily tasks in upper-limb injuries",
@@ -203,7 +203,7 @@ export default {
       { modality: "Plain radiographs (at least two planes, oblique if needed)", indication: "First-line imaging of any suspected physeal injury; compare with the other side if uncertain", findings: "Physeal widening or a metaphyseal fragment; extension of a medial malleolus fracture into the metaphysis can be visible only on oblique views [r14]" },
       { modality: "MRI", indication: "Radiograph-negative injuries with persistent focal tenderness, suspected physeal stress injury, or suspected bar", findings: "Occult physeal fractures and ligament injuries; in 135 children with radiograph-negative lateral ankle injuries, only 4 (3.0%) had a fibular SH I fracture [r16]. MRI is usually the diagnostic study in young climbers with physeal stress injuries [r10]" },
       { modality: "CT", indication: "Intra-articular fractures, planning of surgery and mapping of a physeal bar", findings: "Fracture displacement and the area of a bar; CT data were used to map the area of a bar in a series of bar resections [r18]" },
-      { modality: "Follow-up radiographs", indication: "At about 6 months in most displaced or high-risk fractures, and at least 1 year for SH III and IV medial malleolus fractures", findings: "Premature closure, a physeal bar, angulation or leg-length discrepancy [r5,r8]" }
+      { modality: "Follow-up radiographs", indication: "At least 1 year for SH III and IV medial malleolus fractures [r5]; the schedule for other fractures is set by the orthopaedic team", findings: "Premature closure, a physeal bar, angulation or leg-length discrepancy [r5,r8]" }
     ]
   },
 
@@ -218,8 +218,8 @@ export default {
     { name: "Non-accidental injury", distinguishing: "Fractures that do not fit the history or the child's developmental stage, multiple injuries or delay in presentation; follow child-protection procedures [r1]." }
   ],
   redFlags: [
-    "Absent or weak distal pulses, pallor, numbness, or a cold or blue limb after injury: suspect vascular injury and arrange emergency assessment; check neurovascular status before and after any manipulation [r13].",
-    "Severe pain out of proportion, pain on passive stretch or a tense compartment after a physeal injury: suspect compartment syndrome and send to the emergency department [r13].",
+    "Absent or weak distal pulses, pallor, numbness, or a cold or blue limb after injury: suspect vascular injury and arrange emergency assessment; check neurovascular status before and after any manipulation (clinical convention; a thorough clinical examination helps avoid catastrophic complications [r13]).",
+    "Severe pain out of proportion, pain on passive stretch or a tense compartment after a physeal injury: suspect compartment syndrome and send to the emergency department (clinical convention).",
     "Open wound over a suspected fracture, marked deformity or a displaced intra-articular (SH III or IV) fracture: do not mobilise; refer urgently for orthopaedic assessment, because displaced SH III and IV fractures need open reduction to protect the joint surface and the plate [r13].",
     "A history that does not fit the injury or the child's age, multiple injuries or delayed presentation: consider child abuse and follow child-protection procedures [r1].",
     "Focal tenderness over a physis in a child with a normal radiograph, or a delayed presentation: do not dismiss; treat as a possible physeal injury and refer for imaging or paediatric orthopaedic advice, following local protocols [r16,r4].",
@@ -227,14 +227,14 @@ export default {
   ],
 
   management: {
-    principles: "Management is led by paediatric orthopaedic specialists, with physiotherapy supporting recovery. Many injuries can be treated closed because of children's remodelling potential, but fracture patterns that threaten growth need special care [r1]. Non-displaced physeal fractures of the distal tibia and fibula can be safely treated non-operatively; displaced fractures should have a gentle reduction under appropriate anaesthesia, with multiple attempts avoided; and displaced SH III and IV fractures need open reduction to maintain joint congruity and minimise the risk of arrest [r13]. After healing, the key task is growth surveillance: premature closure can be missed in the first months, so radiographic follow-up for 6 months to at least 1 year is recommended in high-risk fractures [r8,r5]. The evidence is mostly retrospective case series, and there are no randomised trials of treatments in physeal fractures in the sources reviewed.",
+    principles: "Management is led by paediatric orthopaedic specialists, with physiotherapy supporting recovery. Many injuries can be treated closed because of children's remodelling potential, but fracture patterns that threaten growth need special care [r1]. Non-displaced physeal fractures of the distal tibia and fibula can be safely treated non-operatively; displaced fractures should have a gentle reduction under appropriate anaesthesia, with multiple attempts avoided; and displaced SH III and IV fractures need open reduction to maintain joint congruity and minimise the risk of arrest [r13]. After healing, the key task is growth surveillance: premature closure can be missed in the first months, so radiographic follow-up for at least 1 year is recommended after SH III and IV medial malleolus fractures [r5], and in distal femoral fractures premature closure was already present at 6 months [r8]. The evidence is mostly retrospective case series, and there are no randomised trials of treatments in physeal fractures in the sources reviewed.",
     medical: [
-      { name: "Immobilisation (cast or brace) for non-displaced fractures", description: "Non-displaced physeal fractures of the distal tibia and fibula can be safely treated non-operatively [r13]. Radiograph-negative lateral ankle injuries in children aged 5–12 were managed with a removable brace and activities as tolerated, with comparable recovery whether MRI showed a fibular fracture or a sprain [r16].", evidence: "limited", recommendation: "recommended", refs: ["r13", "r16"] },
-      { name: "Gentle closed reduction under adequate anaesthesia (displaced fractures)", description: "Displaced fractures should be gently reduced with appropriate anaesthesia, and multiple reduction attempts should be avoided. Gapping of the physis of more than 3 mm after reduction should raise suspicion of entrapped periosteum and a higher risk of premature closure [r13].", evidence: "limited", recommendation: "recommended", refs: ["r13"] },
-      { name: "Open reduction and fixation (displaced SH III and IV, or failed closed reduction)", description: "Open reduction of displaced SH III and IV fractures is critical to maintain joint congruity and minimise the risk of arrest [r13]. Initial displacement and physeal involvement predict the need for surgery and bar formation in medial malleolus fractures [r5].", evidence: "limited", recommendation: "recommended", refs: ["r13", "r5"] },
-      { name: "Radiographic growth surveillance", description: "Follow-up radiographs at about 6 months in distal femoral fractures [r8], at least 6 months in distal ulna fractures [r7], and at least 1 year in SH III and IV medial malleolus fractures [r5], to find premature closure early enough to intervene.", evidence: "limited", recommendation: "recommended", refs: ["r8", "r7", "r5"] },
+      { name: "Immobilisation (cast or brace) for non-displaced fractures", description: "Non-displaced physeal fractures of the distal tibia and fibula can be safely treated non-operatively [r13]. Radiograph-negative lateral ankle injuries in children aged 5–12 were managed with a removable brace and activities as tolerated, with comparable recovery whether MRI showed a fibular fracture or a sprain [r16]. Only 4 of 135 had an SH I fracture and most MRI-detected fractures were small avulsions, so this does not support a brace and self-regulated activity for a radiographically confirmed physeal fracture.", evidence: "limited", recommendation: "recommended", refs: ["r13", "r16"] },
+      { name: "Gentle closed reduction under adequate anaesthesia (displaced fractures)", description: "Displaced fractures should be gently reduced with appropriate anaesthesia, and multiple reduction attempts should be avoided. Gapping of the physis of more than 3 mm after reduction should raise suspicion of entrapped periosteum and a higher risk of premature closure [r13]. This rests on a narrative review.", evidence: "expert-opinion", recommendation: "recommended", refs: ["r13"] },
+      { name: "Open reduction and fixation (displaced SH III and IV, or failed closed reduction)", description: "Open reduction of displaced SH III and IV fractures is critical to maintain joint congruity and minimise the risk of arrest [r13]. Initial displacement and physeal involvement predict the need for surgery and bar formation in medial malleolus fractures [r5]. The recommendation rests on a narrative review; the cohort shows association only.", evidence: "expert-opinion", recommendation: "recommended", refs: ["r13", "r5"] },
+      { name: "Radiographic growth surveillance", description: "Premature closure was identified at the 6-month visit in a distal femoral series [r8], the distal ulna series required 6-month follow-up for inclusion [r7], and at least 1 year of radiographic monitoring is recommended after SH III and IV medial malleolus fractures [r5], to find premature closure early enough to intervene.", evidence: "limited", recommendation: "recommended", refs: ["r8", "r7", "r5"] },
       { name: "Surgery for physeal bar or angular deformity (bar resection, hemiepiphysiodesis, osteotomy)", description: "In 19 children, bar resection with or without hemiepiphysiodesis improved angular deformity by more than 5° in 63.2%, but leg-length discrepancy increased by more than 5 mm in 36.8% [r18]. In 27 children, resection with guided growth gave a mean correction of 7.6° versus −0.77° with resection alone (P = 0.01) [r19]. Eight of 17 children (47%) with bars after medial malleolus fractures needed at least one secondary operation [r5]. Retrospective case series only.", evidence: "limited", recommendation: "consider", refs: ["r18", "r19", "r5"] },
-      { name: "Repeated forceful reduction attempts", description: "Multiple reduction attempts should be avoided, because they may damage the plate and raise the risk of premature closure [r13].", evidence: "limited", recommendation: "not-recommended", refs: ["r13"] },
+      { name: "Repeated forceful reduction attempts", description: "Multiple reduction attempts should be avoided [r13]. In one cohort the number of attempted reductions showed a trend with premature closure that was not statistically significant [r6].", evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r13", "r6"] },
       { name: "Safeguarding assessment", description: "Consider child abuse when the history does not fit the injury, and follow local child-protection procedures [r1].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r1"] }
     ],
     physio: [
@@ -242,7 +242,7 @@ export default {
       { name: "Keep the rest of the body active during immobilisation", description: "Active range and strength of the uninjured joints, core work and lower-body or upper-body training that does not load the injury, to preserve fitness and the child's confidence (clinical practice).", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Targeted rehabilitation after union where deficits remain", description: "Restore range, strength and balance with a graded home program after clearance. A randomised trial of 61 children after supracondylar fracture found that routine physiotherapy did not improve function or motion after about 3 weeks of casting [r17]; so reserve formal physiotherapy for children with persisting deficits or longer immobilisation, or for athletes (clinical reasoning).", evidence: "limited", recommendation: "consider", refs: ["r17"] },
       { name: "Graded return to activity (brace and self-regulated for minor ankle injuries)", description: "Children aged 5–12 with radiograph-negative ankle injuries who returned to activity as tolerated in a removable brace had recovery comparable with those with MRI-detected fractures [r16]. For confirmed physeal fractures, return is staged and cleared by the orthopaedic team.", evidence: "limited", recommendation: "consider", refs: ["r16"] },
-      { name: "Load management and technique review for physeal stress injuries", description: "In young climbers, early diagnosis and education of athlete, coach and parents are crucial; frequent use of the crimp grip increased the risk, and prevention targets this and overall load management [r10]. Return took 2 weeks to 6 months, and 91% returned [r11].", evidence: "limited", recommendation: "recommended", refs: ["r10", "r11"] },
+      { name: "Load management and technique review for physeal stress injuries", description: "In young climbers, early diagnosis and education of athlete, coach and parents are crucial; frequent use of the crimp grip increased the risk, and prevention targets this and overall load management [r10]. Return took 2 weeks to 6 months, and 91% returned [r11]. Neither source tested load management as an intervention.", evidence: "expert-opinion", recommendation: "recommended", refs: ["r10", "r11"] },
       { name: "Routine formal physiotherapy for every child after a short cast period", description: "Routine physiotherapy after a short period of casting gave no benefit in function or motion, and ASK-p scores were worse in the physiotherapy group at 9 and 15 weeks, in children with supracondylar fractures [r17]. The trial was not in physeal fractures.", evidence: "limited", recommendation: "not-recommended", refs: ["r17"] },
       { name: "Loading or forcefully stretching an un-united physeal fracture", description: "Do not load, stretch or mobilise the injured segment before union and clearance, because of the risk of displacement and growth disturbance (clinical reasoning).", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
     ],
@@ -328,19 +328,19 @@ export default {
     ],
     tests: ["Palpation of the physis and pain rating with loading", "Range of motion compared with the other side", "Strength (grip or limb) and single-leg hop or jump tests compared with the other side", "Sport-specific skill tests", "Review of the latest follow-up radiographs by the orthopaedic team [r5]"]
   },
-  prognosis: "Most physeal fractures heal well, because children have an amazing remodelling potential [r1]. Growth disturbance is the main risk and depends on the site, type and displacement. In one series of distal tibial physeal fractures, premature closure occurred in 12.1% [r6]; 19.6% of distal ulna fractures had growth disturbance, 14.3% complete arrest [r7]; 35.4% of surgically treated medial malleolus fractures developed premature closure [r12], and physeal bars formed in 30.4% of SH III and IV medial malleolus fractures, with 47% of those children needing at least one more operation [r5]; and 48% of displaced distal femoral fractures closed prematurely, and half of those with premature closure already had a leg-length difference of at least 1 cm by 6 months [r8]. The evidence is retrospective and single-centre, so risk estimates vary. Surgery for bars gives mixed results: guided growth with resection achieved a larger correction than resection alone (7.6° vs −0.77°) [r19]. Type V crush injuries are rare and are classically diagnosed late [r4]. Many children with a physeal stress injury (for example climbers) return to sport: 91% in a scoping review [r11].",
+  prognosis: "Most physeal fractures heal well, because children have an amazing remodelling potential [r1]. Growth disturbance is the main risk and depends on the site, type and displacement. In one series of distal tibial physeal fractures, premature closure occurred in 12.1% [r6]; 19.6% of distal ulna fractures had growth disturbance, 14.3% complete arrest [r7]; 35.4% of surgically treated medial malleolus fractures developed premature closure [r12], and physeal bars formed in 30.4% of SH III and IV medial malleolus fractures, with 47% of those children needing at least one more operation [r5]; and 48% of displaced distal femoral fractures closed prematurely, and half of those with premature closure already had a leg-length difference of at least 1 cm by 6 months [r8]. The evidence is retrospective and single-centre, so risk estimates vary. Surgery for bars gives mixed results: guided growth with resection achieved a larger correction than resection alone (7.6° vs −0.77°) [r19]. Type V crush injuries are rare [r4] and are classically diagnosed late (classical teaching). Many children with a physeal stress injury (for example climbers) return to sport: 91% in a scoping review [r11].",
   prevention: [
     "Promote safe play and appropriate protective measures in children's sport and play, since falls cause most physeal fractures [r4].",
     "Manage training load in young climbers and gymnasts, and limit repetitive high-stress positions such as the crimp grip, to prevent physeal stress injuries [r10].",
     "Educate athletes, coaches and parents about early symptoms (focal pain over a growth plate) so that early diagnosis avoids chronic injury [r10].",
-    "After any physeal fracture, attend the full growth-surveillance schedule: at least 6 months to 1 year for higher-risk fractures [r8,r5].",
+    "After any physeal fracture, attend the full growth-surveillance schedule set by the orthopaedic team: at least 1 year is recommended after SH III and IV medial malleolus fractures [r5].",
     "Aim for an accurate reduction in displaced fractures, with a minimum of reduction attempts, to reduce the risk of premature closure [r13]."
   ],
   clinicalPearls: [
     "Open physes plus focal tenderness is a physeal injury until shown otherwise. But keep perspective for the radiograph-negative lateral ankle: in children aged 5–12 only 3.0% had an MRI-confirmed fibular SH I fracture, and most had sprains [r16].",
     "Growth disturbance is a late complication. Bars after SH III and IV medial malleolus fractures were diagnosed at a mean of 8.4 months, so the child needs surveillance for at least 1 year [r5].",
     "Site and displacement matter as much as the SH number: each millimetre of initial displacement carried a relative risk of 1.15 at the distal tibia, and a gap above 3 mm after reduction suggests entrapped periosteum [r6,r13].",
-    "A type II fracture is the commonest (1002 of 1147) and the one with the typical metaphyseal fragment. Type V (crush) is rare and often found late, when the child develops growth arrest or an angular deformity [r4].",
+    "A type II fracture is the commonest (1002 of 1147) and the one with the typical metaphyseal fragment. Type V (crush) is rare (1 case in the series [r4]) and classically found late, when the child develops growth arrest or an angular deformity (classical teaching).",
     "In adolescent climbers and gymnasts with finger or wrist pain, think of a physeal stress injury; MRI is usually diagnostic, and early diagnosis and load management give the best outcome [r10,r11].",
     "Do not over-treat. A randomised trial found no benefit from routine physiotherapy after short casting of supracondylar fractures; target physiotherapy to children with deficits [r17]."
   ],

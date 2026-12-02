@@ -39,7 +39,7 @@ export default {
   },
 
   mechanism: {
-    summary: "The classic mechanism is a fall on the outstretched hand with the wrist extended, ulnar deviated and the carpus in intercarpal supination. In cadaver loading studies this combination produced sequential ligament failure, starting with the scapholunate ligament (stage I perilunar instability) and progressing to lunate dislocation (stage IV) [r3]. Smaller loads may tear only part of the SL ligament and leave a wrist that is stable at rest but unstable under load (dynamic instability) [r1,r6].",
+    summary: "The classic mechanism is a fall on the outstretched hand with the wrist extended, ulnar deviated and the carpus in intercarpal supination. In cadaver loading studies this combination produced sequential ligament failure, starting with the scapholunate ligament (stage I perilunar instability) and progressing to lunate dislocation (stage IV) [r3]. Smaller loads may tear only part of the SL ligament and leave a wrist that is stable at rest but unstable under load (dynamic instability; clinical teaching, with dynamic instability named as a recognised pattern in [r6]).",
     sequence: [
       "The hand lands with the wrist extended and ulnar deviated, and the carpus rotates into intercarpal supination (Mayfield mechanism [r3]).",
       "Load passes through the radial column and the scaphoid, which is pushed to flex while the lunate is pulled into extension with the triquetrum (clinical biomechanics).",
@@ -88,7 +88,7 @@ export default {
       { phase: "Acute injury and haemorrhage", timing: "Days 0–7 (clinical range)", description: "Fibre failure, local bleeding and synovitis in the radiocarpal and midcarpal joints (clinical)." },
       { phase: "Window for repair", timing: "To about 6 weeks", description: "After about 6 weeks the ligament is considered unable to heal, which is the basis for the acute versus chronic distinction [r6]." },
       { phase: "Chronic attenuation", timing: "Weeks to months", description: "Ligament remnants attenuate, and abnormal kinematics persist with a dynamic or static instability pattern [r1,r6]." },
-      { phase: "Secondary degeneration", timing: "Months to years", description: "Cartilage wear and osteoarthritis follow the SLAC pattern; secondary degeneration was seen in 15% of cases in a review of FCR tenodesis [r2,r14]." }
+      { phase: "Secondary degeneration", timing: "Months to years", description: "Cartilage wear and osteoarthritis follow the SLAC pattern; cartilage wear follows the SLAC pattern [r2]; secondary degeneration was seen in 15% of cases in a review of FCR tenodesis [r14]." }
     ],
     systems: [
       { system: "Nervous system and proprioception", effect: "Pain and ligament injury alter wrist proprioception; proprioceptive sense was measured in a stabilisation trial [r9]." },
@@ -101,8 +101,8 @@ export default {
   grading: {
     system: "Mayfield stages of perilunar instability, with the arthroscopic Geissler grade and the Watson SLAC stages used for SL tears and their sequel. Stage details beyond those quoted follow the classic schemes",
     grades: [
-      { grade: "Mayfield stage I", description: "Scapholunate ligament disruption with scapholunate diastasis; the least carpal instability [r3].", prognosis: "The injury most relevant to SL ligament tears; early diagnosis allows repair within about 6 weeks [r6]" },
-      { grade: "Mayfield stage II", description: "Progression to capitolunate disruption (classic scheme).", prognosis: "A perilunate injury needing urgent surgical management; complications include arthritis and carpal instability [r10]" },
+      { grade: "Mayfield stage I", description: "Scapholunate ligament disruption with scapholunate diastasis; the least carpal instability [r3].", prognosis: "The injury most relevant to SL ligament tears. Reviews define a tear as chronic after about 6 weeks because healing is then considered no longer possible [r6]; the abstract does not describe a repair window (clinical convention)" },
+      { grade: "Mayfield stage II", description: "Progression to capitolunate disruption (classic scheme).", prognosis: "A perilunate injury, which should be treated as an emergency referral (clinical convention); complications after operative treatment include arthritis and carpal instability [r10]" },
       { grade: "Mayfield stage III", description: "Progression to lunotriquetral disruption (classic scheme).", prognosis: "Perilunate injury; operative treatment carries risks of arthritis and avascular necrosis [r10]" },
       { grade: "Mayfield stage IV", description: "Lunate dislocation, with the highest degree of carpal instability [r3].", prognosis: "Emergency reduction; median nerve compression is a risk (clinical)" },
       { grade: "Geissler grade I–IV (arthroscopic)", description: "Arthroscopic grading of the SL interval from attenuation (I) to gross instability (IV). The choice of surgical technique depends on the Geissler grade and European Wrist Arthroscopy Society staging (classic scheme).", prognosis: "Grade 3 or higher injuries were found in 42% of patients with a negative clenched-fist view [r5]" },
@@ -111,9 +111,9 @@ export default {
   },
 
   timeframes: {
-    summary: "There is no validated healing timeline: a complete SL tear is not expected to heal, and the key time point is about 6 weeks, after which the injury is considered chronic and ligament healing no longer possible [r6]. The remaining ranges are common clinical conventions, and criteria override time.",
+    summary: "There is no validated healing timeline: a complete SL tear is not expected to heal, and the key time point is about 6 weeks, after which the injury is considered chronic and ligament healing no longer possible [r6]. The remaining ranges are common clinical conventions, and criteria override time. Definitions of chronic vary: one review counted tears more than 4 weeks old [r8].",
     healing: [
-      { phase: "Acute phase: early diagnosis and a repair window", startDay: 0, endDay: 42, description: "Early diagnosis matters because ligament healing is considered possible only until about 6 weeks [r6]" },
+      { phase: "Acute phase: early diagnosis and a repair window", startDay: 0, endDay: 42, description: "Early diagnosis matters; by convention a tear is called chronic after about 6 weeks, when healing is considered no longer possible [r6]" },
       { phase: "Protection and early rehabilitation (conservative or after surgery)", startDay: 0, endDay: 84, description: "Splint or surgical protocol, then progressive stabilisation; the 8-week stabilisation program in a randomised trial is one example [r9]" },
       { phase: "Chronic instability", startDay: 42, endDay: 730, description: "Injury older than 6 weeks: reconstruction or capsulodesis is considered if the instability is reducible and there is no arthritis [r6]. Pain fell from 6.0 to 2.8 by 2 years across techniques in a review [r7]" },
       { phase: "Secondary degeneration risk", startDay: 180, endDay: 3650, description: "Cartilage wear and SLAC arthritis in unstable or untreated wrists; loss of reduction occurred in the long term even after reconstruction [r14,r2]" }
@@ -137,7 +137,7 @@ export default {
     ],
     signs: [
       "Tenderness over the dorsal SL interval, just distal to Lister's tubercle (clinical)",
-      "A positive scaphoid shift test: pain, with or without a clunk as the scaphoid subluxes and reduces [r15]",
+      "A positive scaphoid shift test: pain, with or without a clunk as the scaphoid subluxes and reduces (clinical description; the abstract of [r15] calls the test a helpful stability manoeuvre)",
       "A positive SL C-sign in high-grade tears (symptom plus matching examination finding [r16])",
       "Reduced and painful wrist extension and grip compared with the other side",
       "Dorsal swelling or a prominence over the scaphoid in a static injury (clinical)"
@@ -165,8 +165,8 @@ export default {
       { name: "Dorsal SL palpation and loaded-extension pain", purpose: "Localise pain to the scapholunate interval and reproduce load-related symptoms", procedure: "Palpate the SL interval distal to Lister's tubercle with the wrist flexed, then load the wrist in extension or weight-bearing.", positive: "Focal tenderness at the dorsal SL interval and reproduction of the usual pain. Accuracy figures were not retrieved; combine with the mechanism and imaging.", refs: [] }
     ],
     clinicalRules: [
-      { name: "Provocative tests cannot exclude an SL injury", description: "A systematic review of 7 studies found that clinical provocation tests were of limited diagnostic value and that a negative MRI could not rule out a clinically relevant SL ligament injury; arthroscopy remains the preferred diagnostic technique [r4]." },
-      { name: "Persisting wrist pain after a sprain needs reassessment, not more rest", description: "Because the repair window closes at about 6 weeks, persisting dorsal wrist pain after a fall warrants imaging and early hand-surgery review rather than prolonged rest [r6]." },
+      { name: "Provocative tests cannot exclude an SL injury", description: "A systematic review of 7 articles (only 1 of them on clinical tests, 105 patients) concluded that clinical provocation tests were of limited diagnostic value and that a negative MRI could not rule out a clinically relevant SL ligament injury; arthroscopy remains the preferred diagnostic technique [r4]." },
+      { name: "Persisting wrist pain after a sprain needs reassessment, not more rest", description: "Persisting dorsal wrist pain after a fall warrants imaging and early hand-surgery review rather than prolonged rest (clinical convention). Reviews call a tear chronic after about 6 weeks because healing is then considered no longer possible [r6], and one review counted tears more than 4 weeks old as chronic [r8], so the cut-off is a convention and review should not wait for it." },
       { name: "Normal stress radiographs do not exclude a significant tear", description: "42% of symptomatic patients with a negative clenched-fist view had a Geissler grade 3 or higher SL tear at arthroscopy [r5]." }
     ],
     outcomeMeasures: [
@@ -194,10 +194,10 @@ export default {
     { name: "Dorsal wrist ganglion, extensor tendinopathy or Kienböck's disease", distinguishing: "Dorsal wrist swelling or pain without instability signs; Kienböck's disease causes central wrist pain with lunate sclerosis or collapse on imaging." }
   ],
   redFlags: [
-    "High-energy fall with marked wrist swelling or deformity: suspect a perilunate or lunate dislocation (Mayfield stages II–IV). Arrange emergency imaging and orthopaedic review; these injuries have high complication rates [r3,r10].",
+    "High-energy fall with marked wrist swelling or deformity: suspect a perilunate or lunate dislocation (Mayfield stages II–IV). Arrange emergency imaging and orthopaedic review; these injuries have high complication rates after operative treatment [r10].",
     "New or worsening median nerve symptoms (numbness in the thumb to ring finger, thenar weakness) after a wrist injury: suspect acute carpal tunnel compression from a lunate dislocation; refer to emergency.",
     "Snuffbox tenderness or pain on axial thumb loading after a fall: image for a scaphoid fracture before concluding ligament injury.",
-    "Wrist pain still present about 2–6 weeks after a fall, or clicking and giving way with loading: image and refer to hand surgery, because the repair window closes at about 6 weeks [r6].",
+    "Wrist pain still present about 2 weeks after a fall, or clicking and giving way with loading: image and refer to hand surgery without waiting for 6 weeks (clinical convention). Chronic is conventionally defined as more than about 6 weeks, when healing is considered no longer possible [r6].",
     "A normal MRI or stress view with ongoing mechanical symptoms: do not reassure fully; refer for arthroscopic assessment if suspicion persists [r4,r5].",
     "Progressive stiffness, grating and loss of grip in a previously injured wrist: suspect SLAC arthritis and refer for imaging and surgical opinion [r2]."
   ],
@@ -206,15 +206,15 @@ export default {
     principles: "Management depends on the time since injury, whether the instability is dynamic or static, and whether arthritis is present. In chronic non-arthritic tears, systematic reviews could not show that one surgical technique was superior (capsulodesis, tenodesis or reconstruction), and they called for longer comparative and natural-history studies [r7,r8]. Reconstruction is considered when the instability is reducible, there is no repairable ligament stump and there are no chondral lesions [r6]. Salvage procedures apply once arthritis is established [r12]. For conservative care, the best available evidence is a small randomised trial of a stabilisation exercise program [r9], so the program is offered with honest labelling and with early surgical review for high-grade injury. Complication rates after surgery are not trivial, with 20% overall and 3.8% complex regional pain syndrome in one review of chronic tears [r7].",
     medical: [
       { name: "Early immobilisation and imaging of a suspected SL injury", description: "Splint the wrist, image, and refer early for arthroscopic assessment if pain persists, because ligament healing is considered impossible after about 6 weeks [r6]. No comparative trial of immobilisation was retrieved.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
-      { name: "Arthroscopic debridement with percutaneous K-wire fixation or arthroscopic capsulodesis for partial or higher-grade tears", description: "A systematic review and meta-analysis of 16 studies (434 patients) found that arthroscopic capsulodesis (6 studies, 250 patients in the meta-analysis) gave significant improvement in patient-reported outcome with a low complication rate in higher-grade tears; the evidence was level IV and heterogeneous [r20].", evidence: "limited", recommendation: "consider", refs: ["r20"] },
-      { name: "Dorsal capsulodesis (open or arthroscopic) for chronic dynamic or pre-dynamic tears", description: "In a systematic review of 14 studies, older techniques (Lavernia, Blatt) caused significant ROM loss and failed to prevent SLAC wrist, newer open techniques (Berger, modified Viegas) gave better results, and the all-arthroscopic Mathoulin procedure showed the most promising results; thermal shrinkage gave the worst outcomes, and larger trials with longer follow-up are needed [r11]. Grip was better after capsulodesis (+31%) than after tenodesis (+11%) in another review [r7].", evidence: "limited", recommendation: "consider", refs: ["r11", "r7"] },
-      { name: "Tendon reconstruction (FCR tenodesis such as modified Brunelli or three-ligament tenodesis)", description: "Indicated for chronic, reducible instability without arthritis and without a repairable stump [r6]. A review of 15 studies (600 patients) found an average pain reduction of 3 points on a visual analogue score, loss of reduction in the long term, secondary degeneration in 15% and an overall complication rate of 9% [r14].", evidence: "limited", recommendation: "consider", refs: ["r6", "r14"] },
+      { name: "Arthroscopic debridement with percutaneous K-wire fixation or arthroscopic capsulodesis for partial or higher-grade tears", description: "A systematic review and meta-analysis of 16 studies (434 patients) found that arthroscopic capsulodesis (6 studies, 250 patients in the meta-analysis) gave significant improvement in patient-reported outcome with a low complication rate in higher-grade tears; the evidence was level IV and heterogeneous [r20].", evidence: "very-limited", recommendation: "consider", refs: ["r20"] },
+      { name: "Dorsal capsulodesis (open or arthroscopic) for chronic dynamic or pre-dynamic tears", description: "In a systematic review of 14 studies, older techniques (Lavernia, Blatt) caused significant ROM loss and failed to prevent SLAC wrist, newer open techniques (Berger, modified Viegas) gave better results, and the all-arthroscopic Mathoulin procedure showed the most promising results; thermal shrinkage gave the worst outcomes, and larger trials with longer follow-up are needed; heterogeneous outcome measures precluded statistical comparison [r11]. Grip was better after capsulodesis (+31%) than after tenodesis (+11%) in another review [r7].", evidence: "very-limited", recommendation: "consider", refs: ["r11", "r7"] },
+      { name: "Tendon reconstruction (FCR tenodesis such as modified Brunelli or three-ligament tenodesis)", description: "Indicated for chronic, reducible instability without arthritis and without a repairable stump [r6]. A review of 15 studies (600 patients) found an average pain reduction of 3 points on a visual analogue score, loss of reduction in the long term, secondary degeneration in 15% and an overall complication rate of 9% [r14]. The included studies were case series.", evidence: "very-limited", recommendation: "consider", refs: ["r6", "r14"] },
       { name: "Salvage surgery for SLAC wrist (proximal row carpectomy or four-corner fusion)", description: "Both gave pain and subjective improvement; proximal row carpectomy may preserve more range and avoid four-corner-specific complications but carries a higher risk of later arthritis, and grip and pain relief were similar; there are no unbiased trials [r12].", evidence: "limited", recommendation: "consider", refs: ["r12"] },
       { name: "Choice between capsulodesis and ligament reconstruction or tenodesis", description: "A systematic review of 11 studies (308 patients) found no significant difference in outcome between capsulodesis and reconstruction for chronic SL instability, though the studies were retrospective, heterogeneous and had high variance [r8]. Another review could not name a superior technique because of heterogeneous data, a lack of comparative studies and short follow-up [r7].", evidence: "limited", recommendation: "consider", refs: ["r8", "r7"] }
     ],
     physio: [
       { name: "Education, protection and load modification", description: "Explain that the ligament may not heal and that early review is advised if pain persists; modify weight-bearing and loaded extension; splint as directed (clinical).", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
-      { name: "Neuromuscular stabilisation program (FCR and radial extensor focus), with or without NMES", description: "In a randomised single-blind trial of 30 patients (18–50 years) with SL instability, both an exercise program alone and the same program with NMES to APL, FCR, ECRL and ECRB for 8 weeks improved all measures; the NMES group improved more on QuickDASH, activity pain, weight-bearing tolerance and flexion endurance. Small sample, one centre, and no surgical comparison [r9]. An EMG study supports the rationale, showing lower radial extensor and higher ECU activation [r13].", evidence: "limited", recommendation: "consider", refs: ["r9", "r13"] },
+      { name: "Neuromuscular stabilisation program (FCR and radial extensor focus), with or without NMES", description: "In a randomised single-blind trial of 30 patients (18–50 years) with SL instability, both an exercise program alone and the same program with NMES to APL, FCR, ECRL and ECRB for 8 weeks improved all measures; the NMES group improved more on QuickDASH, activity pain, weight-bearing tolerance and flexion endurance. Small sample, one centre, and no surgical comparison [r9]. An EMG study supports the rationale, showing lower radial extensor and higher ECU activation [r13]. Both arms exercised and there was no no-treatment arm, so the trial cannot show that exercise itself works.", evidence: "very-limited", recommendation: "consider", refs: ["r9", "r13"] },
       { name: "Wrist splint or support for activity", description: "A supportive splint is a common option for dynamic instability while stabilisers are trained; no trial evidence was retrieved.", evidence: "expert-opinion", recommendation: "consider", refs: [] },
       { name: "Prolonged rest or repeated 'sprain' management without imaging or specialist review", description: "Persisting wrist pain after a fall should be investigated, because ligament healing is considered unlikely after about 6 weeks and missed injuries can progress [r6,r1].", evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r6", "r1"] },
       { name: "Early loaded wrist extension and weight-bearing before pain and stability allow", description: "Loaded extension and ulnar deviation are the injury mechanism [r3]; introducing them early risks provoking instability (clinical reasoning).", evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r3"] }
@@ -223,7 +223,7 @@ export default {
       "The scapholunate ligament holds two carpal bones together. A tear may not show on an X-ray or MRI, and a normal scan does not always mean a normal ligament [r4,r5].",
       "Wrist pain after a fall that does not settle in a few weeks should be reviewed, because the ligament can only heal during the first weeks and a missed tear can lead to arthritis later [r6,r1].",
       "Treatment ranges from structured exercise to surgery, and no single operation has been shown to be best, so decisions are shared and based on your symptoms, your demands and the arthroscopic findings [r7,r8].",
-      "Muscle training around the wrist may reduce symptoms, but the trial evidence is small and you may still need surgery [r9].",
+      "Muscle training around the wrist is one option, and symptoms improved in a small trial in which everyone exercised, so we do not know how it compares with no treatment, and you may still need surgery [r9].",
       "Return to weight-bearing sport is criteria-based: expect a staged program over months."
     ]
   },
@@ -235,7 +235,7 @@ export default {
         name: "Protect & settle",
         timeframe: "Weeks 0–6",
         goals: ["Settle pain and swelling", "Protect the injured ligament from loaded extension and ulnar deviation", "Keep the elbow, shoulder and fingers moving", "Arrange imaging and early hand-surgery review where indicated"],
-        precautions: ["No weight-bearing through the extended wrist or forceful grip", "Follow the splint and any surgical restrictions", "Refer promptly if pain persists after about 6 weeks, since the repair window closes [r6]", "Screen for median nerve symptoms"],
+        precautions: ["No weight-bearing through the extended wrist or forceful grip", "Follow the splint and any surgical restrictions", "Refer early if pain persists beyond about 2 weeks or clicking and giving way occur; do not wait for 6 weeks, the conventional point after which a tear is called chronic [r6] (clinical convention)", "Screen for median nerve symptoms"],
         exercises: [
           { name: "Splint wear schedule", dosage: "Wear as prescribed, removing for hygiene and gentle range (conventionally about 4–6 weeks)", cues: "Wrist supported in neutral; check skin and swelling" },
           { name: "Active finger, thumb, elbow and shoulder range", dosage: "10 repetitions each, 3–4 times daily", cues: "Keep the wrist still and relaxed" },
@@ -243,7 +243,7 @@ export default {
           { name: "Pain-free gentle wrist flexion and extension within the safe arc (when cleared)", dosage: "2 × 10, no load, 2–3 times daily", cues: "Stop before pain; avoid loaded extension", figure: { pose: "ex-wrist-extension", view: "lateral", props: ["chair"] } },
           { name: "Submaximal pain-free grip with the wrist neutral", dosage: "10 × 5 s holds at low effort, daily", cues: "No pain, no wrist movement", figure: { pose: "ex-grip", view: "lateral" } }
         ],
-        progressionCriteria: ["Resting pain 2/10 or less", "Swelling settling", "No locking or giving way", "Cleared by the treating clinician to begin active loading"]
+        progressionCriteria: ["Resting pain 2/10 or less", "Swelling settling", "No locking or giving way", "Imaging and hand-surgery review arranged if pain has not settled", "Cleared by the treating clinician to begin active loading"]
       },
       {
         name: "Restore range & proprioception",
@@ -312,7 +312,7 @@ export default {
     "A normal X-ray or MRI does not exclude an SL tear: negative predictive value of MRI was 72–94%, and 42% of symptomatic patients with a negative clenched-fist view had a Geissler grade 3 or higher tear [r4,r5].",
     "Treat the 6-week mark as a clinical deadline: a wrist 'sprain' still painful at 2–6 weeks needs imaging and review while the ligament can still be repaired [r6].",
     "The scaphoid shift test is a stability maneuver, not a diagnostic test: use it with the mechanism, imaging and the other wrist, because accuracy figures for it were not retrieved and clinical provocation tests overall had limited value [r15,r4].",
-    "Rehabilitation targets muscles that stabilise the radial column, because radial extensor activation was lower and ECU activation higher in SL injury, and the one randomised trial found improvement with exercise, more so with NMES [r13,r9].",
+    "Rehabilitation targets muscles that stabilise the radial column, because radial extensor activation was lower and ECU activation higher in SL injury, and the one small randomised trial found improvement in both arms (exercise, and exercise with NMES), more so with NMES, without a no-treatment arm [r13,r9].",
     "Compare ROM, laxity and tests with the other wrist before labelling a clunk abnormal; lax wrists often click (clinical).",
     "Do not promise a particular operation: reviews of chronic tears found no technique superior, and long-term arthritis risk remains [r7,r8]."
   ],

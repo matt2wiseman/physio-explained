@@ -12,10 +12,10 @@ export default {
   urgency: "routine",
   summary: "Concussion symptoms that outlast the expected window (beyond 10–14 days in adults, 4 weeks in children). Causes are multifactorial: neck, vestibular, eye movement, exertion and mood. Treat the drivers.",
   keyFacts: [
-    { label: "Typical recovery", value: "Variable and not well defined. Most people improve with targeted rehabilitation, but trial evidence is low to moderate quality" },
+    { label: "Typical recovery", value: "Variable and not well defined. Many people improve with targeted rehabilitation, but trial evidence is of low to moderate quality, and the adult guideline panel rated it very low to low certainty" },
     { label: "Incidence", value: "About one-third of children (35.1%, 95% CI 26.3–45.0%, in 13 studies); 31.0% at 28 days in one large paediatric cohort" },
     { label: "Key test", value: "No test is diagnostic. Diagnosis relies on symptom report with standardised scales, plus a multimodal examination of neck, vestibular, eye-movement, exertion and mood" },
-    { label: "Imaging", value: "Usually normal. Use it for red flags or atypical features, not to confirm persisting symptoms" },
+    { label: "Imaging", value: "Usually normal (clinical observation). Use it for red flags or atypical features, not to confirm persisting symptoms" },
     { label: "Key treatments", value: "Subsymptom-threshold aerobic exercise (commonly 20 minutes at 80% of the symptom-threshold heart rate), cervicovestibular rehabilitation, and collaborative care with CBT" }
   ],
   overview: "Most people recover from concussion within weeks, but some do not. Persisting post-concussion symptoms (PPCS) are defined as clinical recovery that falls outside the expected time frame: beyond 10–14 days in adults and beyond 4 weeks in children. The label does not describe a single pathophysiological entity. It describes a constellation of non-specific post-traumatic symptoms that may be linked to coexisting or confounding conditions, so a detailed multimodal assessment is needed to find the specific primary and secondary processes and treat each one [r1]. Definitions in studies vary, most often at 28 days or 4 weeks [r2,r3].\n\nThe drivers are multifactorial. Cervical spine dysfunction, vestibular and oculomotor impairment, exercise intolerance, headache, sleep disturbance and psychological factors such as depression and anxiety can each contribute [r1,r4,r5]. No test accurately diagnoses PPCS: diagnosis relies on symptom report, preferably on a standardised symptom scale [r6]. Red flags and other diagnoses are excluded first.\n\nTreatment targets the identified drivers. The evidence is real but modest. Subsymptom-threshold aerobic exercise, cervicovestibular rehabilitation and collaborative care with cognitive behavioural therapy (CBT) each improved outcomes in small or moderate trials, while guideline panels judged the overall evidence for non-pharmacological treatments in adults to be very low to low certainty [r7,r4,r8,r9]. Treatment is best delivered by a multidisciplinary team experienced in concussion [r1].",
@@ -44,9 +44,9 @@ export default {
       "The brain is disturbed functionally, with a symptom burden that settles within weeks in most people [r10].",
       "The same impact can strain the neck, so cervical dysfunction adds headache, neck pain and dizziness [r4,r1].",
       "Vestibular and oculomotor impairments cause dizziness, imbalance and visual strain, especially during head movement or reading [r12].",
-      "Early rest or fear of symptoms leads to deconditioning, and exercise is stopped by symptoms at a low heart rate (exercise intolerance) [r13,r14].",
-      "Poor sleep, headache, low mood and anxiety develop, and they amplify symptom reports and reduce function [r5,r15].",
-      "Time away from school, work or sport increases stress and reinforces the cycle, until the drivers are identified and treated [r16]."
+      "Early rest or fear of symptoms may contribute to deconditioning (clinical model; the shift away from prolonged rest reflects concern about inactivity [r7]), and in people with PCS exercise is limited by symptoms at a low heart rate (exercise intolerance) [r13,r14].",
+      "Poor sleep, headache, low mood and anxiety may develop; depressive symptoms are associated with PPCS, and the direction of the link is not established [r5,r15].",
+      "Time away from school, work or sport may add stress and sustain symptoms until the drivers are identified and treated (clinical model); academic problems were common at 12 months in one trial [r16]."
     ],
     variants: [
       { name: "Cervical-driven pattern", description: "Neck pain, headache and dizziness related to neck posture or movement, with abnormal cervical findings. A cervical and vestibular program shortened time to medical clearance in one trial [r4]." },
@@ -71,17 +71,17 @@ export default {
   },
 
   pathophysiology: {
-    tissueDamage: "PPCS does not have a single pathology. It describes a group of non-specific symptoms that may be linked to coexisting or confounding conditions [r1]. Standard imaging is normally normal, and no specific test or measure has satisfactory diagnostic accuracy: a systematic review of 26 studies found no studies of diagnostic accuracy, and diagnosis continues to rely on symptom report [r6].\n\nSeveral processes are proposed to maintain symptoms. Cervical dysfunction after a concomitant whiplash-type injury and vestibular dysfunction contribute to dizziness, headache and imbalance [r4,r17]. Exercise intolerance is measurable: in 34 people with PCS, treadmill test duration was shorter than in controls (8.5 versus 17.9 minutes) and the odds of a shorter test were nearly eight times higher (hazard ratio 7.93, 95% CI 3.39–18.56) [r13]. Mood disorders are strongly associated with PPCS [r5]. These are associations and the direction of causality is not established.",
+    tissueDamage: "PPCS does not have a single pathology. It describes a group of non-specific symptoms that may be linked to coexisting or confounding conditions [r1]. Standard imaging is usually normal (clinical observation). No specific test or measure has satisfactory diagnostic accuracy: a systematic review of 26 studies found no studies of diagnostic accuracy, and diagnosis continues to rely on symptom report [r6].\n\nSeveral processes are proposed to maintain symptoms. Cervical and vestibular dysfunction are proposed contributors to dizziness, headache and imbalance; treating them improved outcomes in small trials [r4,r17]. Exercise intolerance is measurable: in 34 people with PCS, treadmill test duration was shorter than in controls (8.5 versus 17.9 minutes) and the odds of a shorter test were nearly eight times higher (hazard ratio 7.93, 95% CI 3.39–18.56) [r13]. Mood disorders are strongly associated with PPCS [r5]. These are associations and the direction of causality is not established.",
     structures: [
       { name: "Cervical spine", effect: "Segmental dysfunction, tender muscles and abnormal neck findings in a subgroup, which can drive headache and dizziness [r4,r19]" },
       { name: "Vestibular system", effect: "Impaired gaze stability and balance during head movement, treatable with vestibular rehabilitation [r17]" },
       { name: "Oculomotor system", effect: "Convergence and eye-movement impairment that provokes visual strain; no trial evidence for oculomotor vision therapy was identified by the guideline panel [r9]" },
-      { name: "Brain function", effect: "Normal on routine imaging and no validated biomarker for diagnosis [r6]" }
+      { name: "Brain function", effect: "Usually normal on routine imaging (clinical observation), and no test or measure has satisfactory accuracy for diagnosis [r6]" }
     ],
     muscles: [
       { name: "Deep neck flexors and suboccipital muscles", effect: "Tenderness, reduced endurance and guarding contribute to headache and altered proprioception [r4]" },
       { name: "Oculomotor muscles", effect: "Impaired convergence and saccades; screen and treat as part of multimodal assessment [r1]" },
-      { name: "Whole-body deconditioning", effect: "Prolonged inactivity reduces exercise capacity. After subsymptom exercise training, treadmill test time rose from 9.75 to 18.67 minutes in 12 refractory patients [r14]." }
+      { name: "Whole-body deconditioning", effect: "Deconditioning from prolonged inactivity is a plausible contributor (clinical model). After subsymptom exercise training, treadmill test time rose from 9.75 to 18.67 minutes in 12 refractory patients in an uncontrolled case series [r14]." }
     ],
     cellular: [
       { phase: "Acute concussion cascade", timing: "First days", description: "Ionic, metabolic and axonal disturbance, the same as in acute concussion (see the concussion page). Most people settle within weeks [r10]." },
@@ -106,7 +106,7 @@ export default {
       { phase: "Expected recovery window (adults)", startDay: 0, endDay: 14, description: "Most adults recover within 10–14 days; later is classed as persisting [r1]" },
       { phase: "Expected recovery window (children)", startDay: 0, endDay: 28, description: "Most children recover within 4 weeks; the paediatric studies use 28 days as the threshold [r1,r2]" },
       { phase: "Persisting symptoms assessed and treated", startDay: 14, endDay: 180, description: "Multimodal assessment then targeted rehabilitation; trial intervention periods of 6 weeks to 6 months [r20,r4,r8]" },
-      { phase: "Longer-term recovery and relapse risk", startDay: 90, endDay: 365, description: "Half of youth with PPCS had new or worsening academic problems at 12 months, and neck-treated adults often had symptom recurrence [r16,r19]" }
+      { phase: "Longer-term recovery and relapse risk", startDay: 90, endDay: 365, description: "Half of youth with PPCS had new or worsening academic problems at 12 months, and 7 of 11 people treated for the neck in one case series had recurrent symptoms [r16,r19]" }
     ],
     milestones: [
       { label: "Adult persisting-symptom threshold", day: 14, note: "Recovery outside 10–14 days in adults [r1]" },
@@ -144,7 +144,7 @@ export default {
       "History: previous concussions, migraine, anxiety or depression, sleep problems, learning difficulty, medications [r2,r5]",
       "Activity level since injury: prolonged rest, avoidance and fear of exercise [r7]",
       "School, work, sport and family circumstances; supports in place [r16]",
-      "Red-flag review: worsening headache, neurological change, vomiting, seizures, suicidal thoughts [r18]"
+      "Red-flag review: worsening headache, drowsiness or confusion, neurological change, vomiting, seizures, suicidal thoughts (clinical convention)"
     ],
     observation: [
       "General appearance, affect and engagement; how the person reports symptoms",
@@ -171,16 +171,16 @@ export default {
       "Autonomic screen: resting and orthostatic heart rate and blood pressure when dizziness is postural"
     ],
     functional: [
-      "Graded exercise test (for example the Buffalo Concussion Treadmill Test): heart rate and time at symptom exacerbation, which sets the exercise prescription [r14,r13]",
+      "Graded treadmill test to symptom exacerbation (for example a standardised protocol such as the Buffalo Concussion Treadmill Test; the cited studies used the Balke protocol [r13] and a symptom-threshold treadmill test [r14]): heart rate and time at symptom exacerbation, which sets the exercise prescription",
       "Balance tests: tandem stance, single-leg stance and dynamic gait tasks",
       "Reading, screen and school-day tolerance tests, to reflect return to learn [r16]"
     ],
     specialTests: [
       {
-        name: "Graded exercise test (Buffalo Concussion Treadmill Test)",
+        name: "Graded treadmill test to symptom exacerbation (for example the Buffalo Concussion Treadmill Test)",
         purpose: "Identify exercise intolerance and set a subsymptom heart-rate threshold for treatment",
         procedure: "Graded treadmill walk with a stepped increase in incline, recording heart rate, blood pressure and symptom rating each minute. Stop at symptom exacerbation or voluntary maximal exertion. Retest every few weeks.",
-        positive: "Symptom exacerbation at a low heart rate and a short test duration. People with PCS lasted a mean 8.5 minutes versus 17.9 minutes in controls, and stopped at a lower heart rate (142.8 versus 175.2 beats per minute).",
+        positive: "Symptom exacerbation at a low heart rate and a short test duration. In a study using the Balke treadmill protocol, people with PCS lasted a mean 8.5 minutes versus 17.9 minutes in controls (historical laboratory data) and stopped at a lower heart rate (142.8 versus 175.2 beats per minute).",
         refs: ["r13", "r14"]
       },
       {
@@ -211,14 +211,14 @@ export default {
       { name: "Adult outpatient TBI guideline priorities", description: "Assess risk of persistent symptoms, prioritise which symptoms to target first, treat post-traumatic headache, screen and treat mental health, and decide if and when to refer to specialty care [r18]." }
     ],
     outcomeMeasures: [
-      { name: "Post-concussion symptom inventory (for example the Post-Concussion Symptom Inventory or Health Behavior Inventory)", use: "Track symptom burden. The Health Behavior Inventory fell by 3.4 points at 3 months and 4.1 points at 12 months with collaborative care [r8]." },
+      { name: "Post-concussion symptom inventory (for example the Post-Concussion Symptom Inventory or Health Behavior Inventory)", use: "Track symptom burden. The Health Behavior Inventory was 3.4 points lower at 3 months and 4.1 points lower at 12 months than with usual care in the collaborative-care trial [r8]." },
       { name: "Treadmill test duration and heart-rate threshold", use: "Exercise tolerance: 9.75 to 18.67 minutes after subsymptom exercise training in 12 patients [r14]" },
       { name: "Dizziness Handicap Inventory", use: "Vestibular symptoms. A meta-analysis of vestibular rehabilitation found a mean difference of −6.91 points (95% CI −9.11 to −4.72) [r17]." },
       { name: "Neck Disability Index and Rivermead Post-Concussion Symptoms Questionnaire", use: "Used with the Dizziness Handicap Inventory in a case series of neck treatment [r19]" },
-      { name: "Quality of life and school days missed", use: "Pediatric Quality of Life Inventory improved by 4.7 points at 12 months with collaborative care, and days of school missed were lower [r8,r16]" }
+      { name: "Quality of life and school days missed", use: "Pediatric Quality of Life Inventory was 4.7 points higher at 12 months than with usual care, and days of school missed were lower [r8,r16]" }
     ],
     imaging: [
-      { modality: "CT or MRI brain", indication: "Only for red flags, new neurological signs, worsening headache or an atypical course", findings: "Usually normal. A normal scan does not exclude PPCS and an abnormal one points to another diagnosis [r6]." },
+      { modality: "CT or MRI brain", indication: "Only for red flags, new neurological signs, worsening headache or an atypical course", findings: "Usually normal (clinical observation). A normal scan does not exclude PPCS and an abnormal one points to another diagnosis." },
       { modality: "Cervical spine imaging", indication: "Neck trauma with neurological signs or suspected instability, not for routine PPCS", findings: "Excludes fracture or instability before manual treatment" },
       { modality: "Specialist testing (vestibular function, neuropsychology, sleep)", indication: "When the multimodal assessment suggests a specific problem or the person is not progressing", findings: "Guides targeted treatment and referral [r18]" }
     ]
@@ -237,11 +237,13 @@ export default {
   ],
   redFlags: [
     "New or worsening severe headache, especially a sudden thunderclap headache, or headache with vomiting, drowsiness or neck stiffness and fever: emergency assessment, because haemorrhage, infection or another intracranial cause is possible.",
-    "New focal neurological signs (limb weakness or numbness, speech or swallowing difficulty, facial droop, double vision, loss of vision, loss of coordination) or a seizure: emergency department the same day.",
-    "Progressive deterioration in cognition, personality or consciousness, or symptoms that are worsening rather than slowly improving: urgent medical review and imaging.",
+    "New focal neurological signs (limb weakness or numbness, speech or swallowing difficulty, facial droop, double vision, loss of vision, loss of coordination) or a seizure: emergency transfer.",
+    "Increasing drowsiness, worsening confusion or any fall in level of consciousness: emergency. Call an ambulance and do not leave the person alone (same wording as the concussion page).",
+    "Progressive deterioration in cognition or personality, or symptoms that are worsening rather than slowly improving: urgent medical review and imaging.",
     "Neck pain or headache with vertigo, visual disturbance, dysarthria or drop attacks, especially after trauma: suspect cervical artery dissection. Stop neck manipulation and arrange urgent medical review.",
     "Clear fluid from the nose or ear, or a headache that is worse on standing and better lying down: suspect a CSF leak and refer urgently.",
     "Suicidal thoughts, self-harm or severe depression or anxiety: assess risk the same day and arrange urgent mental health support. PPCS is associated with a high risk of depressive symptoms [r5].",
+    "Midline neck tenderness, or limb neurological symptoms after the impact, if cervical spine injury has never been excluded: suspect fracture or instability. Do not apply neck manual therapy or loaded neck exercise until medical review and imaging have cleared it (clinical convention).",
     "Exertional chest pain, palpitations, fainting or severe breathlessness during exercise testing: stop and refer for cardiac assessment.",
     "Symptoms that start well after the injury, or a history inconsistent with concussion: re-evaluate for other diagnoses before attributing symptoms to PPCS [r1]."
   ],
@@ -258,8 +260,8 @@ export default {
       },
       {
         name: "Collaborative care with CBT and care management",
-        description: "In a trial of 200 adolescents with symptoms for at least 1 month, 6 months of CBT and care management, mostly by telehealth, reduced symptoms (Health Behavior Inventory −3.4 points at 3 months and −4.1 at 12 months) and improved quality of life at 12 months (+4.7 points), with no difference in depression or anxiety scores [r8]. Days of school missed were lower, but grades did not differ [r16].",
-        evidence: "moderate",
+        description: "In a trial of 200 adolescents with symptoms for at least 1 month, 6 months of CBT and care management, mostly by telehealth, reduced symptoms (Health Behavior Inventory −3.4 points at 3 months and −4.1 at 12 months) and improved quality of life at 12 months (+4.7 points), with no difference in depression or anxiety scores [r8]. Days of school missed were lower, but grades did not differ [r16]. This rests on one trial from one group, and the adult guideline panel rated psychological treatment very low to low certainty [r9].",
+        evidence: "limited",
         recommendation: "consider",
         refs: ["r8", "r16", "r12"]
       },
@@ -272,8 +274,8 @@ export default {
       },
       {
         name: "Melatonin for physical symptoms in children",
-        description: "In the paediatric trial reviewed, melatonin did not change physical persisting symptoms compared with placebo [r21].",
-        evidence: "limited",
+        description: "In the paediatric trial reviewed, melatonin did not change physical persisting symptoms compared with placebo [r21]. This is one trial reported in a review, so it shows no demonstrated benefit rather than proven lack of effect.",
+        evidence: "very-limited",
         recommendation: "not-recommended",
         refs: ["r21"]
       }
@@ -288,16 +290,16 @@ export default {
       },
       {
         name: "Subsymptom-threshold aerobic exercise",
-        description: "Controlled aerobic exercise below the symptom-exacerbation heart rate. The most common protocol was 20 minutes at 80% of the symptom-provoking heart rate, 5–6 days a week, with no adverse events in a systematic review of 12 studies of low to moderate quality [r7]. In a pilot randomised trial of 30 adolescents with 4–16 weeks of symptoms, symptoms improved faster than with stretching (group-by-time P = .044), although adherence was lower [r20]. In 12 refractory patients, treadmill time rose from 9.75 to 18.67 minutes [r14].",
+        description: "Controlled aerobic exercise below the symptom-exacerbation heart rate. The randomised evidence is small: a pilot trial of 30 adolescents and an early-concussion trial of 118 adolescents [r22], plus an uncontrolled case series [r14], and the adult guideline panel rated graded exercise very low to low certainty with a weak recommendation [r9]. The most common protocol was 20 minutes at 80% of the symptom-provoking heart rate, 5–6 days a week, with no adverse events in a systematic review of 12 studies of low to moderate quality [r7]. In a pilot randomised trial of 30 adolescents with 4–16 weeks of symptoms, symptoms improved faster than with stretching (group-by-time P = .044), although adherence was lower [r20]. In 12 refractory patients in the uncontrolled case series, treadmill time rose from 9.75 to 18.67 minutes [r14].",
         evidence: "limited",
         recommendation: "consider",
-        refs: ["r7", "r20", "r14", "r9"]
+        refs: ["r7", "r20", "r14", "r9", "r22"]
       },
       {
         name: "Cervicovestibular rehabilitation",
-        description: "Combined cervical spine physiotherapy and vestibular rehabilitation for dizziness, neck pain or headaches. In 31 people, 73% were medically cleared within 8 weeks versus 7% of controls (HR 3.91, 95% CI 1.34–11.34) [r4]. A systematic review recommended it for adolescents and adults with these symptoms beyond 10 days [r12]. In adults, a later review found no further reduction in physical symptoms when it was added to a symptom-limited exercise program compared with exercise alone [r21].",
+        description: "Combined cervical spine physiotherapy and vestibular rehabilitation for dizziness, neck pain or headaches. In 31 people, 73% were medically cleared within 8 weeks versus 7% of controls (HR 3.91, 95% CI 1.34–11.34) [r4]. A systematic review recommended it for adolescents and adults with these symptoms beyond 10 days [r12], but that rests mainly on this single small trial, and in adults a later review found no further reduction in physical symptoms when it was added to a symptom-limited exercise program compared with exercise alone [r21].",
         evidence: "limited",
-        recommendation: "recommended",
+        recommendation: "consider",
         refs: ["r4", "r12", "r21"]
       },
       {
@@ -337,12 +339,12 @@ export default {
       }
     ],
     education: [
-      "Persisting symptoms are common and treatable. Most people improve, but it can take weeks to months.",
+      "Persisting symptoms are common and treatable. Many people improve, but it can take weeks to months, and how long is hard to predict.",
       "Symptoms have more than one cause, such as the neck, the balance system, fitness, sleep and mood, and each can be treated.",
-      "Rest alone does not help. Gradual, planned exercise below your symptom threshold helps recovery.",
+      "Prolonged rest is no longer advised. Gradual, planned exercise below your symptom threshold is a promising treatment, although the evidence so far comes from small studies.",
       "A normal scan does not mean the symptoms are not real. Scans are usually normal in concussion.",
       "Mood, stress and sleep affect symptoms. Support for these is a normal part of treatment.",
-      "Seek urgent help if headache worsens, you have weakness, vomiting, a seizure, or thoughts of self-harm."
+      "Seek urgent help if headache worsens, you become increasingly drowsy or confused, you have weakness, vomiting, a seizure, or thoughts of self-harm."
     ]
   },
 
@@ -414,16 +416,16 @@ export default {
       "Cleared by a medical practitioner experienced in concussion [r1]"
     ],
     tests: [
-      "Graded exercise test (for example the Buffalo Concussion Treadmill Test) [r13]",
+      "Graded treadmill test to symptom exacerbation (for example the Buffalo Concussion Treadmill Test; clinical convention)",
       "Standardised symptom scale and the examination of neck, vestibular and eye movements [r6]",
       "Balance and dynamic gait tests",
       "Symptom checks 24 hours after each stage of the return to sport"
     ]
   },
-  prognosis: "Recovery from PPCS is variable and poorly characterised. About one-third of children have PPCS at 4 weeks or more (35.1%) [r3], and 15–30% of people with a history of concussion present with PPCS [r5]. With targeted rehabilitation many improve: in the cervicovestibular trial, 73% were cleared within 8 weeks versus 7% of controls [r4]. In a small case series, athletes recovered faster than non-athletes (mean 25 versus 75 days) with controlled exercise [r14]. However, half of 200 youth with PPCS had new or worsening academic problems at 12 months [r16], and neck-treated adults often had symptom recurrence at 6 or 12 months [r19]. Long-term outcomes are not well defined in the sources reviewed.",
+  prognosis: "Recovery from PPCS is variable and poorly characterised. About one-third of children have PPCS at 4 weeks or more (35.1%) [r3], and 15–30% of people with a history of concussion present with PPCS [r5]. With targeted rehabilitation many improve: in the cervicovestibular trial, 73% were cleared within 8 weeks versus 7% of controls [r4]. In a small case series, athletes recovered faster than non-athletes (mean 25 versus 75 days) with controlled exercise [r14]. However, half of 200 youth with PPCS had new or worsening academic problems at 12 months [r16], and 7 of 11 people treated for the neck in a small case series had recurrent symptoms at 6 or 12 months [r19]. Long-term outcomes are not well defined in the sources reviewed.",
   prevention: [
     "Recognise concussion early and remove the athlete from play. Continuing to play and delayed access to care were associated with longer recovery [r10].",
-    "Avoid prolonged strict rest. Early subsymptom-threshold aerobic exercise reduced the risk of persistent post-concussive symptoms by 48% in adolescents (hazard ratio 0.52 for stretching versus aerobic exercise) [r22].",
+    "Avoid prolonged strict rest. In one randomised trial of 118 adolescents starting within 10 days of sport-related concussion, early subsymptom-threshold aerobic exercise reduced the risk of persistent post-concussive symptoms by 48% compared with stretching (hazard ratio 0.52 for stretching versus aerobic exercise); this is a single trial and not yet replicated in adults [r22].",
     "Identify children at higher risk with the 5P risk score or clinical features, and arrange early follow-up. The score has modest accuracy [r2].",
     "Screen for anxiety, depression and sleep problems early, and treat them. PPCS is strongly associated with depressive symptoms [r5].",
     "Start cervicovestibular assessment if dizziness, neck pain or headache last beyond 10 days [r12]."

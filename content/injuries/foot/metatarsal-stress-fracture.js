@@ -55,7 +55,7 @@ export default {
     variants: [
       { name: "Second or third metatarsal neck or shaft (runners, recruits)", description: "The classic low-risk site. It is most often reported in long-distance runners and recruit training [r3]." },
       { name: "Fifth metatarsal stress fracture", description: "Associated with soccer, and at the proximal fifth metatarsal it is a high-risk site with a higher rate of delayed union. Pooled union was 87% after surgery and 56% non-surgically in a systematic review of proximal fifth metatarsal stress fractures [r3,r11]." },
-      { name: "Insufficiency-type fractures", description: "Occur at normal loads in bone of low strength, such as with metabolic bone disease, neuropathy or inflammatory disease [r10]." },
+      { name: "Fractures in patients with systemic or foot-function risk factors", description: "Metatarsal stress fractures also occur in patients with diminished first MTP joint function, neuropathy, metabolic disorders and hindfoot malalignment [r10]. Whether these are true insufficiency fractures at normal loads is clinical reasoning, not stated in the source." },
       { name: "Fractures related to foot deformity or altered mechanics", description: "A high arch, hindfoot malalignment or reduced first MTP function increase the load on the lesser metatarsals [r10,r3]." }
     ]
   },
@@ -63,8 +63,8 @@ export default {
   anatomy: {
     text: "The five metatarsals connect the tarsus and the toes. The second and third metatarsals lie in the central rigid column of the foot, anchored proximally at the tarsometatarsal (Lisfranc) joint, and carry high load at push-off. The metatarsal diaphyses are cortical-rich bone: in a meta-analysis, cortical-rich sites such as the tibia and metatarsal healed faster than trabecular-rich sites such as the pelvis, femoral neck and calcaneus [r12]. High-risk stress fracture sites, such as the proximal fifth metatarsal, share high tensile load and low blood flow [r6]. Calf and intrinsic foot muscles absorb and share loading, and strengthening the foot intrinsics is suggested for metatarsal BSIs [r1].",
     structures: [
-      { name: "Second and third metatarsal neck and shaft", role: "The commonest sites of stress fracture in runners and recruits; cortical-rich bone with a good blood supply [r3,r12]" },
-      { name: "Metatarsal cortex and periosteum", role: "Resist bending and respond to load by remodelling; periosteal reaction is an early imaging sign [r2]" },
+      { name: "Second and third metatarsal neck and shaft", role: "The commonest sites of stress fracture in runners and recruits [r3]; cortical-rich bone, a site type that healed faster than trabecular-rich sites [r12]" },
+      { name: "Metatarsal cortex and periosteum", role: "Resist bending and respond to load by remodelling; periosteal reaction is an imaging sign of bone stress injury [r2]" },
       { name: "Tarsometatarsal (Lisfranc) joint", role: "Proximal anchor of the second metatarsal; stiffness here shifts bending load to the metatarsal shaft and neck (mechanical reasoning)" },
       { name: "Intrinsic foot muscles and toe flexors", role: "Share load across the metatarsals and support the arch; strengthening them is advised for metatarsal BSIs [r1]" },
       { name: "Calf muscles and Achilles tendon", role: "Generate push-off force and set the load passing through the forefoot" },
@@ -93,7 +93,7 @@ export default {
       { phase: "Healing", timing: "Weeks to months", description: "With modified loading, osteoblasts lay down new bone and the cortex remodels; return to sport took a mean of 41.7 to 98.5 days (MRI grades 1–4) across sites [r12]." }
     ],
     systems: [
-      { system: "Endocrine and energy availability", effect: "Low energy availability (LEA) is the core of REDs, and it is linked to impaired bone health in female and male athletes [r5]. The Female Athlete Triad risk score predicted BSI in female and male runners [r8,r9]. Critics note that most REDs evidence is associational, and many factors can produce the same symptoms, so assess the whole athlete [r15]." },
+      { system: "Endocrine and energy availability", effect: "Low energy availability (LEA) is the core of REDs, and it is linked to impaired bone health in female and male athletes [r5]. The Female Athlete Triad risk score predicted BSI in female collegiate athletes, and a modified score did so in male distance runners [r8,r9]. Critics note that most REDs evidence is associational, and many factors can produce the same symptoms, so assess the whole athlete [r15]." },
       { system: "Musculoskeletal chain", effect: "Arch height, foot motion, metatarsal morphology, footwear and running mechanics influence bone load. The evidence is inconsistent and unstandardised [r3]." },
       { system: "Nervous system and pain", effect: "Pain is mechanical and load-related, and it can progress to rest and night pain as the lesion advances. Persistent rest pain should prompt review." },
       { system: "Nutritional and metabolic", effect: "Dietary intake, vitamin D and calcium contribute to bone health. In one trial reviewed, calcium supplementation did not significantly reduce tibial stress fractures [r16]." },
@@ -118,7 +118,7 @@ export default {
     healing: [
       { phase: "Offloading and symptom settling", startDay: 0, endDay: 21, description: "Initial load reduction, with partial or non-weight-bearing if needed, until daily activities are pain-free [r4]" },
       { phase: "Healing under graded loading", startDay: 14, endDay: 84, description: "Walking volume, strengthening and cross-training, with pain-guided loading [r4]" },
-      { phase: "Return to running and sport", startDay: 42, endDay: 112, description: "Return-to-run program, volume before speed; return took 41.7–98.5 days depending on MRI grade [r4,r12]" },
+      { phase: "Return to running and sport", startDay: 28, endDay: 112, description: "Return-to-run program, volume before speed; return took 41.7–98.5 days depending on MRI grade [r4,r12]" },
       { phase: "Remodelling and capacity building", startDay: 84, endDay: 365, description: "Bone remodels along lines of load; keep strength, load management and an energy availability plan to reduce recurrence [r1]" }
     ],
     milestones: [
@@ -128,7 +128,7 @@ export default {
       { label: "Mean return to sport, MRI grade 3", day: 84, note: "84.3 days across all sites [r12]" },
       { label: "Mean return to sport, MRI grade 4", day: 99, note: "98.5 days across all sites [r12]" }
     ],
-    returnToSport: "Criteria-based and symptom-driven. More than 90% of athletes return to sport after BSIs [r14]. For a typical low-risk metatarsal injury, expect about 6–14 weeks, depending on severity and MRI grade [r12]. Start a return-to-run program once pain-free in daily activities for 5 consecutive days, and progress volume before speed [r4]."
+    returnToSport: "Criteria-based and symptom-driven. More than 90% of athletes return to sport after BSIs [r14]. Across all bone stress injury sites, mean return took about 6 weeks (MRI grade 1) to 14 weeks (grade 4), and cortical-rich sites such as the metatarsals healed faster than trabecular-rich sites [r12]; metatarsal-specific times were not reported in the abstract. Start a return-to-run program once pain-free in daily activities for 5 consecutive days, and progress volume before speed [r4]."
   },
 
   clinicalPresentation: {
@@ -195,7 +195,7 @@ export default {
     ],
     clinicalRules: [
       { name: "No validated clinical prediction rule", description: "Diagnosis is clinical (history of load increase and focal bony tenderness) and is confirmed by imaging when uncertain. Plain radiography is useful when positive but has low sensitivity early [r2]." },
-      { name: "REDs Clinical Assessment Tool (Version 2) and Female Athlete Triad Cumulative Risk Assessment", description: "Risk-stratification tools for low energy availability and bone health. The IOC 2023 consensus introduced the REDs Clinical Assessment Tool version 2, with severity and risk stratification and training recommendations [r5]. A modified triad cumulative risk score predicted BSI in female and male runners [r8,r9]." }
+      { name: "REDs Clinical Assessment Tool (Version 2) and Female Athlete Triad Cumulative Risk Assessment", description: "Risk-stratification tools for low energy availability and bone health. The IOC 2023 consensus introduced the REDs Clinical Assessment Tool version 2, with severity and risk stratification and training recommendations [r5]. The triad score predicted BSI in female collegiate athletes [r8], and a modified score predicted BSI in male distance runners [r9]." }
     ],
     outcomeMeasures: [
       { name: "Numeric pain rating (0–10) during daily activities, walking, hopping and running", use: "Symptom-driven loading: the optimal load does not produce symptoms during, after or the day after loading [r4]" },
@@ -206,7 +206,7 @@ export default {
     ],
     imaging: [
       { modality: "Plain radiograph", indication: "Initial imaging when a bone stress injury is suspected, mainly to exclude other pathology and to monitor healing", findings: "Often normal early because of low sensitivity; later shows periosteal reaction, callus or a fracture line [r2]" },
-      { modality: "MRI", indication: "The most sensitive and specific test; use when radiographs are normal, the site is high-risk, or grading and prognosis are needed", findings: "Bone marrow oedema, periosteal reaction and subtle fracture lines; the MRI grade predicts time to return to sport [r2,r12]" },
+      { modality: "MRI", indication: "Highly sensitive and specific; use when radiographs are normal, the site is high-risk, or grading and prognosis are needed", findings: "Bone marrow oedema, periosteal reaction and subtle fracture lines; the MRI grade predicts time to return to sport [r2,r12]" },
       { modality: "Bone scan", indication: "Rarely used now; highly sensitive but not specific, and cannot show a fracture line directly", findings: "Focal increased uptake [r2]" },
       { modality: "CT", indication: "To define a fracture line, displacement or union in a complex or high-risk case, or when MRI is not possible", findings: "Cortical fracture line, sclerosis, and union or nonunion" }
     ]
@@ -224,7 +224,7 @@ export default {
   ],
   redFlags: [
     "Constant rest pain, night pain, fever, unexplained weight loss or a history of cancer: suspect infection, tumour or a more advanced fracture. Arrange urgent imaging and medical review.",
-    "Pain at a high-risk site (proximal fifth metatarsal, navicular, base of the second metatarsal) or a displaced or complete fracture: do not load; refer for orthopaedic review [r6].",
+    "Pain at a high-risk site (proximal fifth metatarsal, navicular or great toe sesamoids [r6]; the base of the second metatarsal is treated as higher-risk by clinical convention) or a displaced or complete fracture: do not load; refer for orthopaedic review.",
     "Multiple or recurrent stress fractures, amenorrhoea or oligomenorrhoea, disordered eating, low BMI or low bone density: screen for REDs and refer for medical, nutritional and mental health assessment [r5,r8].",
     "No progress after about 12 weeks of well-delivered load management, or pain returning with graded loading: suspect delayed union or nonunion and refer for imaging (clinical convention).",
     "Diabetes, neuropathy or poor circulation with forefoot pain, swelling or warmth: urgent review for Charcot change, infection or ischaemia.",
@@ -236,7 +236,7 @@ export default {
     medical: [
       { name: "Medical, nutritional and bone-health assessment (REDs screen)", description: "For athletes with recurrent or multiple BSIs or risk features (menstrual dysfunction, low BMI, restrictive eating): use the REDs Clinical Assessment Tool, and arrange a doctor, dietitian and, when needed, psychologist. The IOC consensus gives prevention and treatment principles; critics note most evidence is associational [r5,r15].", evidence: "limited", recommendation: "recommended", refs: ["r5", "r8", "r9", "r15"] },
       { name: "Short-term analgesia", description: "Simple analgesics or NSAIDs, in the short term only (less than 7 days), and only for resting pain and night pain [r4].", evidence: "expert-opinion", recommendation: "consider", refs: ["r4"] },
-      { name: "Walking boot, partial or non-weight-bearing", description: "An initial period of load reduction, via partial or non-weight-bearing, is typically needed to relieve symptoms [r4]. Evidence for pneumatic bracing comes from tibial stress fractures, where it shortened time to return to full activity [r16].", evidence: "limited", recommendation: "consider", refs: ["r4", "r16"] },
+      { name: "Walking boot, partial or non-weight-bearing", description: "An initial period of load reduction, via partial or non-weight-bearing, is typically needed to relieve symptoms [r4]. Evidence for pneumatic bracing comes from tibial stress fractures, where it shortened time to return to full activity [r16]; no metatarsal-specific boot trial was identified.", evidence: "very-limited", recommendation: "consider", refs: ["r4", "r16"] },
       { name: "Healing adjuncts (low-intensity pulsed ultrasound, recombinant parathyroid hormone)", description: "These 'healing supplements' may be attempted to influence tissue healing, but they are not established for metatarsal BSIs [r4].", evidence: "very-limited", recommendation: "consider", refs: ["r4"] },
       { name: "Surgical fixation (displaced fracture, nonunion, or high-risk site)", description: "For grade IV–V stress fractures and high-risk sites. Surgery is recommended for fifth metatarsal stress fractures in athletes [r10]. In a systematic review of proximal fifth metatarsal stress fractures, pooled union was 87% after surgery and 56% non-surgically, with low study quality [r11]. It is not needed for typical second or third metatarsal fractures.", evidence: "limited", recommendation: "consider", refs: ["r11", "r10"] }
     ],
@@ -249,7 +249,7 @@ export default {
       { name: "Jump training after return", description: "Optimal loading after return may include jump training to reduce later BSI risk [r4].", evidence: "expert-opinion", recommendation: "consider", refs: ["r4"] },
       { name: "Shock-absorbing insoles or orthoses", description: "The original Cochrane review pooled four trials in athletes and military personnel and found that shock-absorbing insoles reduced stress fractures and stress reactions (Peto OR 0.47, 95% CI 0.30–0.76) [r17]. A later appraisal of the Cochrane update found that none of the four trials was individually significant, only limited evidence of benefit, and that the best design is unknown [r16]. The trials are in military recruits and are mostly tibial.", evidence: "conflicting", recommendation: "consider", refs: ["r17", "r16"] },
       { name: "Continuing full training through pain", description: "Bone stress injuries lie on a continuum and can progress from reaction to fracture if loading continues [r1].", evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r1"] },
-      { name: "Prolonged complete unloading beyond symptom relief", description: "Unloading is needed only until symptoms ease [r4]; longer rest causes deconditioning and does not build the bone's capacity.", evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r4"] }
+      { name: "Prolonged complete unloading beyond symptom relief", description: "Initial load reduction is typically needed to alleviate symptoms, and athletes can keep fit by cross-training [r4]; that longer rest causes deconditioning and does not build the bone's capacity is clinical reasoning.", evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r4"] }
     ],
     education: [
       "A stress fracture is a fatigue injury: the bone has been loaded faster than it could adapt. Most heal well with a planned period of modified load.",
@@ -277,7 +277,7 @@ export default {
           { name: "Seated calf raise (light, pain-free)", dosage: "2 × 15, daily if no forefoot pain", cues: "Gentle effort, no pain at the metatarsal", figure: { pose: "ex-seated-calf-raise", view: "lateral" } },
           { name: "Short-foot (intrinsic) activation", dosage: "3 × 10 × 5 s holds, daily", cues: "Draw the ball of the foot toward the heel without curling the toes" }
         ],
-        progressionCriteria: ["Pain-free daily activities for 5 consecutive days [r4]", "No focal bony tenderness over the metatarsal", "Walks 20–30 min with pain at or below 2/10"]
+        progressionCriteria: ["Pain-free daily activities for 5 consecutive days [r4]", "No focal bony tenderness over the metatarsal", "Walks 20–30 min with no pain or only mild pain (at or below 2/10, a clinical convention) that settles by the next day"]
       },
       {
         name: "Restore capacity",
@@ -305,7 +305,7 @@ export default {
           { name: "Step-up with heel drive", dosage: "3 × 8–10 each leg, 3 times a week", cues: "Control the pelvis and push through the whole foot", figure: { pose: "ex-step-up", view: "lateral", props: ["step"] } },
           { name: "Heavy calf and foot strength maintenance", dosage: "2–3 times a week, 3–4 × 6–10", cues: "Slow tempo and full range", figure: { pose: "ex-single-leg-calf-raise", view: "lateral" } }
         ],
-        progressionCriteria: ["Runs 30 min continuously with pain at or below 1–2/10 (clinical convention thresholds) and no symptoms the day following loading [r4]", "Hopping pain-free and symmetrical", "No focal tenderness at the fracture site", "Stable weekly volume for 2 weeks without a flare"]
+        progressionCriteria: ["Runs 30 min continuously with no symptoms the day following loading [r4]; the source's ideal is no symptoms during, after or the day after loading, and a during-run pain of 1–2/10 is a looser clinical convention, so stop and review if pain is above this", "Hopping pain-free and symmetrical", "No focal tenderness at the fracture site", "Stable weekly volume for 2 weeks without a flare"]
       },
       {
         name: "Return to sport & prevention",

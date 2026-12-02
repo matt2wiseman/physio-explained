@@ -12,10 +12,10 @@ export default {
   urgency: "urgent",
   summary: "A fatigue crack in the tibia from cumulative loading beyond the bone's remodelling capacity. Posteromedial lesions usually heal with load management; the anterior mid-shaft is a high-risk site.",
   keyFacts: [
-    { label: "Typical recovery", value: "Low-risk sites: roughly 6–14 weeks (MRI-graded means 42–99 days across sites). High-risk anterior cortex: months, sometimes surgery" },
+    { label: "Typical recovery", value: "Mean return to sport 42–99 days by MRI grade (all sites combined; the tibia, a cortical-rich site, healed faster than trabecular sites). High-risk anterior cortex: often months, sometimes surgery (clinical convention)" },
     { label: "Return to sport", value: "Criteria-based: bony tenderness resolved, pain-free walking, strength and loading tests passed, and radiological healing at high-risk sites" },
     { label: "Key test", value: "Focal bony tenderness with pain on single-leg hop; percussion pain suggests a more severe lesion" },
-    { label: "Imaging", value: "MRI is the mainstay. Radiographs were abnormal in only 9.8% of athletes imaged at presentation in a 320-case series" },
+    { label: "Imaging", value: "MRI is the mainstay. Radiographs were abnormal in only 9.8% of cases at presentation in a 320-case series" },
     { label: "Incidence", value: "The tibia accounted for 49.1% of 320 bone-scan-positive stress fractures in athletes" },
     { label: "Risk status", value: "Anterior mid-shaft cortex is high risk (tension side, relatively avascular): delayed union and non-union can occur" }
   ],
@@ -121,25 +121,25 @@ export default {
     ],
     milestones: [
       { label: "Pain-free walking", day: 21, note: "Typical clinical target; criteria, not the calendar, decide" },
-      { label: "Bony tenderness resolved", day: 49, note: "One of the five components to check before running [r7]" },
+      { label: "Bony tenderness resolved", day: 49, note: "One of the five components to check before running [r7]; the day is illustrative (clinical convention)" },
       { label: "Start walk–run intervals", day: 63, note: "After strength, functional and loading tests are passed [r7]" },
       { label: "Mean return to sport, MRI grade 2–3 (all sites)", day: 77, note: "70.1 to 84.3 days across sites [r15]" },
-      { label: "Radiological healing at a high-risk site", day: 120, note: "Needed before running for high-risk lesions [r7]" }
+      { label: "Radiological healing at a high-risk site", day: 120, note: "Needed before running for high-risk lesions [r7]; the day is illustrative (clinical convention)" }
     ],
-    returnToSport: "Low-risk lesions: typically 6–14 weeks (MRI-graded means 42–99 days across sites). High-risk anterior cortex lesions: months, with radiological healing required. Return is criteria-based [r15,r7]."
+    returnToSport: "Mean return to sport was 42–99 days by MRI grade across all sites [r15]; this is not specific to low-risk lesions. High-risk anterior cortex lesions often take months (clinical convention), with radiological healing required before running [r7]. Return is criteria-based."
   },
 
   clinicalPresentation: {
     symptoms: [
       "Insidious, localised shin pain that comes on with running and eases with rest in the early stage [r11]",
-      "Progression over days to weeks to pain on walking and, in severe cases, at rest and at night [r11]",
+      "Progression over days to weeks to pain on walking [r11] and, in advanced injuries, pain at rest and at night [r1]",
       "Pain that builds with each session and no longer settles within hours of stopping",
       "A recent rise in running volume or intensity, a change of surface, or a period of low energy intake",
       "Occasionally both legs affected (16.6% bilateral in a 320-case series) [r3]"
     ],
     signs: [
       "Focal bony tenderness over the fracture site, on the anterior crest or posteromedial border",
-      "Pain on single-leg hop or on direct or indirect percussion, which correlated with more severe tibial stress lesions on MRI [r11]",
+      "Pain on direct or indirect percussion, which correlated with more severe tibial stress lesions on MRI [r11]; pain on single-leg hop (see the caution under special tests)",
       "Localised swelling, warmth or thickening of the cortex in longer-standing cases",
       "Antalgic gait if severe",
       "Normal neurovascular examination in uncomplicated cases"
@@ -148,7 +148,7 @@ export default {
 
   assessment: {
     subjective: [
-      "Pain pattern: localised, load-related pain versus diffuse medial shin pain; night pain or pain on walking suggests more advanced bone stress [r11]",
+      "Pain pattern: localised, load-related pain versus diffuse medial shin pain; pain on daily walking correlated with more severe tibial lesions [r11]; rest or night pain suggests advanced bone stress [r1]",
       "Training load: weekly volume, intensity, surfaces, footwear and any block of increased training in the previous 2–6 weeks",
       "Energy availability and menstrual history: dietary restriction, missed periods, previous fractures, and screening with the REDs Clinical Assessment Tool [r6]",
       "Previous bone stress injuries, because recurrence is common [r2]",
@@ -163,7 +163,7 @@ export default {
     palpation: [
       "Map focal bony tenderness along the tibia, separating the anterior crest from the posteromedial border",
       "Check for periosteal thickening or a palpable step at the site in long-standing cases",
-      "Compare with diffuse border tenderness over 5 cm or more, which fits MTSS instead [r11]"
+      "Compare with diffuse tenderness along a longer stretch of the posteromedial border, which fits MTSS instead (extent threshold: clinical convention)"
     ],
     rangeOfMotion: [
       "Ankle dorsiflexion and plantarflexion, subtalar and hip rotation, as contributing factors",
@@ -176,14 +176,14 @@ export default {
     ],
     neuro: [],
     functional: [
-      "Single-leg hop on the spot or for distance: reproduction of focal tibial pain suggests a bone stress injury [r16]",
+      "Single-leg hop on the spot or for distance: reproduction of focal tibial pain suggests a bone stress injury [r16]. Do not hop repeatedly if an anterior mid-shaft (high-risk) lesion, rest or night pain, or painful walking is present; refer first (clinical convention)",
       "Walking tolerance and a short jog on a treadmill with pain rating (only when walking is pain-free)",
       "Single-leg squat or step-down quality"
     ],
     specialTests: [
       {
         name: "Single-leg hop test (pain provocation)", purpose: "Provoke focal pain from a bone stress injury",
-        procedure: "The athlete hops repeatedly on the symptomatic leg. Ask about the location and severity of pain and compare with the pain experienced when running.",
+        procedure: "Only if walking is pain-free and no high-risk anterior mid-shaft lesion is suspected, the athlete hops a few times on the symptomatic leg. Ask about the location and severity of pain and compare with the pain experienced when running.",
         positive: "Reproduction of focal tibial pain. Pain with single-leg hop is used as a clinical parameter in bone stress injury trials, but accuracy figures were not found in the sources reviewed [r16].",
         refs: ["r16"]
       },
@@ -196,12 +196,12 @@ export default {
       {
         name: "Focal palpation of the tibia", purpose: "Localise the injury and separate it from diffuse border pain",
         procedure: "Palpate the whole shaft with firm thumb pressure, mapping the extent of tenderness and noting any pinpoint site.",
-        positive: "Localised bony tenderness, together with pain on daily walking, correlated with more severe tibial lesions on MRI [r11]. Diffuse tenderness of 5 cm or more points to MTSS.",
+        positive: "Localised bony tenderness, together with pain on daily walking, correlated with more severe tibial lesions on MRI [r11]. Diffuse tenderness along a longer stretch of the border points to MTSS (clinical convention).",
         refs: ["r11"]
       },
       {
         name: "Fulcrum test", purpose: "Stress the tibial shaft to reproduce pain",
-        procedure: "Place the forearm under the mid-shaft of the supported leg and apply gentle downward pressure at the knee and ankle ends, as a lever.",
+        procedure: "Avoid if a high-risk anterior mid-shaft lesion or complete fracture is suspected. Otherwise place the forearm under the mid-shaft of the supported leg and apply gentle downward pressure at the knee and ankle ends, as a lever.",
         positive: "Reproduction of focal pain at the fracture site. Accuracy was not found in the sources reviewed; use it as a provocation test only.",
         refs: []
       }
@@ -218,16 +218,16 @@ export default {
       { name: "REDs Clinical Assessment Tool", use: "Risk stratification of energy availability and bone health [r6]" }
     ],
     imaging: [
-      { modality: "Plain radiograph", indication: "First-line for focal pain, though often normal early; useful to look for a cortical line or periosteal reaction", findings: "In 320 athletes, radiographs were taken in 43.4% at presentation and were abnormal in only 9.8%, so a normal film does not exclude a stress fracture [r3]. At the anterior cortex a transverse lucent line signals a high-risk fracture." },
-      { modality: "MRI", indication: "The mainstay for diagnosing and grading bone stress injury; use when focal tenderness, hop pain or night pain suggests a stress lesion [r17,r11]", findings: "Periosteal oedema, then marrow oedema, then a cortical fracture line. Higher MRI grade was associated with a longer time to return to sport [r11,r15]." },
+      { modality: "Plain radiograph", indication: "First-line for focal pain, though often normal early; useful to look for a cortical line or periosteal reaction", findings: "In 320 athletes, radiographs were taken in 43.4% at presentation and were abnormal in only 9.8%, so a normal film does not exclude a stress fracture [r3]. At the anterior cortex a transverse lucent line signals a high-risk fracture (clinical convention); refer urgently." },
+      { modality: "MRI", indication: "The mainstay for diagnosing and grading bone stress injury; use when focal tenderness, hop pain or night pain suggests a stress lesion [r17,r11]", findings: "Periosteal oedema, then marrow oedema, then a cortical fracture line. Higher MRI grade was associated with a longer time to return to sport [r15]." },
       { modality: "CT", indication: "Define the fracture line and monitor healing at high-risk sites", findings: "Cortical lucent line, sclerosis and bridging; radiological healing is expected before running for high-risk lesions [r7]" },
-      { modality: "Bone scintigraphy", indication: "Rarely needed now that MRI is available", findings: "Sensitive but less specific, and MRI relates more closely to symptoms in runners [r11]" }
+      { modality: "Bone scintigraphy", indication: "Rarely needed now that MRI is available", findings: "MRI related more closely to symptoms than bone scan in runners [r11]" }
     ]
   },
 
   differentials: [
-    { name: "Medial tibial stress syndrome", id: "medial-tibial-stress-syndrome", distinguishing: "Diffuse tenderness over 5 cm or more of the posteromedial border, no focal point tenderness, hop test usually negative; the milder end of the same continuum [r11]." },
-    { name: "Chronic exertional compartment syndrome", id: "chronic-exertional-compartment-syndrome", distinguishing: "Pain and tightness build at a predictable point in exercise and settle within minutes of rest; no bony tenderness [r17]." },
+    { name: "Medial tibial stress syndrome", id: "medial-tibial-stress-syndrome", distinguishing: "Diffuse tenderness along a longer stretch of the posteromedial border, no focal point tenderness, hop test usually negative (clinical convention); the milder end of the same continuum [r11]." },
+    { name: "Chronic exertional compartment syndrome", id: "chronic-exertional-compartment-syndrome", distinguishing: "Pain and tightness build at a predictable point in exercise and settle within minutes of rest; no bony tenderness (clinical convention)." },
     { name: "Tibia and fibula shaft fracture", id: "tibia-fibula-shaft-fracture", distinguishing: "Acute traumatic onset, deformity, inability to weight-bear." },
     { name: "Fibular stress fracture", distinguishing: "Lateral shin pain with tenderness over the fibula; 6.6% of stress fractures in one series [r3]." },
     { name: "Soleus strain", id: "soleus-strain", distinguishing: "Muscle belly pain with resisted plantarflexion in knee flexion; no bony tenderness." },
@@ -245,7 +245,7 @@ export default {
   management: {
     principles: "Management is guided by the site and the risk of healing complications. Low-risk bone stress injuries typically heal with activity modification followed by progressive loading, while non-weight-bearing immobilisation, medications or surgery are usually limited to high-risk sites [r1]. Address the causes (training load, energy availability, bone health, mechanics), because recurrence is common [r2]. Evidence for specific treatments is limited, and return to running rests on level IV evidence; decisions should be shared among clinician, coach and athlete [r7].",
     medical: [
-      { name: "Activity modification with symptom-guided relative rest (low-risk sites)", description: "Stop impact loading that provokes pain, keep non-impact fitness, then progress loading in stages. Most low-risk bone stress injuries heal this way [r1], and more than 90% of athletes returned to sport after non-operative treatment in a meta-analysis of MRI-graded injuries [r15].", evidence: "moderate", recommendation: "recommended", refs: ["r1", "r15"] },
+      { name: "Activity modification with symptom-guided relative rest (low-risk sites)", description: "Stop impact loading that provokes pain, keep non-impact fitness, then progress loading in stages. Most low-risk bone stress injuries heal this way [r1], and more than 90% of athletes returned to sport after non-operative treatment in a meta-analysis of MRI-graded injuries [r15].", evidence: "limited", recommendation: "recommended", refs: ["r1", "r15"] },
       { name: "Protected or non-weight-bearing immobilisation (high-risk sites)", description: "Prolonged protection, a boot or crutches, and imaging follow-up for the anterior cortex or other high-risk lesions, under specialist guidance [r1,r5].", evidence: "limited", recommendation: "consider", refs: ["r1", "r5"] },
       { name: "Pneumatic leg brace", description: "In a randomised trial of 18 athletes with tibial stress fractures, those fitted with an Aircast pneumatic brace returned to full activity in 21 ± 2 days versus 77 ± 7 days with rest and gradual return [r18]. The trial was small and the comparison was with rest alone.", evidence: "limited", recommendation: "consider", refs: ["r18"] },
       { name: "Surgery (for example intramedullary nailing)", description: "Reserved for high-risk lesions when conservative treatment fails, or for complete fracture or non-union [r1,r13]. No comparative trials of surgical technique were identified in the sources reviewed.", evidence: "very-limited", recommendation: "consider", refs: ["r1", "r13"] },
@@ -255,7 +255,7 @@ export default {
     ],
     physio: [
       { name: "Criteria-based progressive loading and graded return to running", description: "Resolve bony tenderness and walking pain, build calf and trunk capacity, then add walk–run intervals, progressing distance before speed with symptom provocation as the main guide [r7,r2].", evidence: "limited", recommendation: "recommended", refs: ["r7", "r2"] },
-      { name: "Calf strengthening", description: "Strengthening the calf is advised for tibial bone stress injuries to reduce the load carried by the bone [r2]. Lean mass was lower in cases than in controls [r8].", evidence: "limited", recommendation: "consider", refs: ["r2", "r8"] },
+      { name: "Calf strengthening", description: "Strengthening the calf is advised for tibial bone stress injuries to reduce the load carried by the bone [r2]. Lean mass was lower in cases than in controls [r8].", evidence: "expert-opinion", recommendation: "consider", refs: ["r2", "r8"] },
       { name: "Gait retraining", description: "A cue to raise step rate by 7.5% produced an 8.6% increase, cut vertical loading rates by about 18–19% and reduced peak hip adduction in 30 at-risk healthy runners [r14]. Real-time tibial accelerometer feedback lowered tibial acceleration by nearly 50% in 10 runners [r10]. Effects on stress fracture recurrence have not been shown.", evidence: "very-limited", recommendation: "consider", refs: ["r14", "r10"] },
       { name: "Cross-training with non-impact exercise", description: "Cycling, pool running and upper body or core work to keep fitness during offloading.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Education on load, fuelling and recurrence", description: "Explain the bone-loading model, review training plans and energy intake, and agree pain rules before running resumes. Recurrence is common without addressing causes [r2].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r2"] }
@@ -353,9 +353,9 @@ export default {
     "Review risk in female runners with menstrual disturbance or low bone density [r4]."
   ],
   clinicalPearls: [
-    "Focal bony tenderness with pain on hopping is a bone stress injury until proven otherwise. Diffuse border tenderness over 5 cm points to MTSS [r11].",
+    "Focal bony tenderness with pain on hopping is a bone stress injury until proven otherwise. Diffuse border tenderness along a longer stretch points to MTSS (clinical convention) [r11].",
     "Site decides the plan. The anterior mid-shaft tibia is a high-risk site; do not manage it like shin splints [r5].",
-    "A normal radiograph does not exclude a stress fracture: films were abnormal in only 9.8% of athletes imaged at presentation [r3]. Use MRI when suspicion is high [r17].",
+    "A normal radiograph does not exclude a stress fracture: films were abnormal in only 9.8% of cases at presentation in a 320-case series [r3]. Use MRI when suspicion is high [r17].",
     "Ask about periods, eating and energy availability in every athlete with a bone stress injury, including men [r6].",
     "Recurrence is common. Fix the cause, not just the crack [r2].",
     "Delay to diagnosis averaged 13.4 weeks in a classic series; earlier recognition shortens time off running [r3]."

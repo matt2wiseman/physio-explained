@@ -49,7 +49,7 @@ export default {
       "Each cycle of loading creates a small amount of microdamage in the cortex, and the bone removes and replaces damaged bone through remodelling [r1].",
       "When microdamage is created faster than it is removed, or when remodelling is impaired by low energy availability or hormonal disturbance, damage accumulates [r1,r4].",
       "The bone is transiently weaker while it remodels (mechanistic model), and focal pain begins with loading.",
-      "A stress reaction develops: bone marrow oedema and periosteal reaction on MRI, with or without symptoms [r2,r12].",
+      "A stress reaction develops: bone marrow oedema and periosteal reaction on MRI, with or without symptoms (described in an upper-limb review [r12]).",
       "If loading continues, a cortical stress fracture line forms, and it can progress to a complete fracture [r1].",
       "The athlete notices pain that first appears after activity, then during it, then in daily life and at rest."
     ],
@@ -67,7 +67,7 @@ export default {
     structures: [
       { name: "Cortical bone", role: "Resists bending and compression; the site of microdamage and stress fracture lines in shaft sites such as the tibia and metatarsal [r1,r15]" },
       { name: "Trabecular bone", role: "Sponge-like bone at the metaphyses and in the pelvis, femoral neck and calcaneus; trabecular-rich sites healed more slowly [r15]" },
-      { name: "Periosteum and marrow", role: "Periosteal reaction and marrow oedema are the early imaging markers of a stress reaction [r2,r12]" },
+      { name: "Periosteum and marrow", role: "Periosteal reaction and marrow oedema are the early imaging markers of a stress reaction (described in an upper-limb review [r12])" },
       { name: "Remodelling units (osteoclasts and osteoblasts)", role: "Remove microdamage and replace bone; the balance with microdamage formation determines BSI risk [r1]" },
       { name: "Local musculature", role: "Shares and absorbs load; strengthening the calf for tibial BSIs and the foot intrinsics for metatarsal BSIs is advised [r1]" },
       { name: "Endocrine and nutritional support of bone", role: "Energy availability, menstrual function and bone mass interact to set bone health; these are the three components of the Female Athlete Triad [r17,r7]" }
@@ -80,7 +80,7 @@ export default {
       { name: "Cortex at the stress site", effect: "Microdamage, then a stress reaction and, if loading continues, a stress fracture line [r1,r2]" },
       { name: "Periosteum and marrow", effect: "Periosteal reaction and marrow oedema; the MRI grade predicts the time to return to sport [r15]" },
       { name: "Remodelling balance", effect: "Disrupted homeostasis between microdamage formation and removal [r1]" },
-      { name: "Bone mineral density and structure", effect: "Lower BMD and amenorrhoea or oligomenorrhoea were associated with higher MRI grades and longer recovery [r10]" }
+      { name: "Bone mineral density and structure", effect: "Lower BMD was associated with longer recovery, and amenorrhoea or oligomenorrhoea with higher MRI grades, in track and field athletes [r10]" }
     ],
     muscles: [
       { name: "Local stabilising and shock-absorbing muscles", effect: "Weakness or fatigue reduces the share of load carried by muscle, so more reaches bone; strengthening the calf and foot intrinsics is advised [r1]." },
@@ -90,7 +90,7 @@ export default {
     cellular: [
       { phase: "Repetitive loading", timing: "Weeks of high load", description: "Each cycle produces microdamage in the cortex; damage and removal are normally balanced [r1]." },
       { phase: "Remodelling exceeds formation", timing: "Weeks", description: "Remodelling removes damaged bone, but when removal outpaces new bone formation, or formation is impaired by low energy availability, the bone is transiently weaker (mechanistic model) [r1,r4]." },
-      { phase: "Stress reaction", timing: "Weeks", description: "Marrow oedema and periosteal reaction appear, and loading becomes painful [r2]." },
+      { phase: "Stress reaction", timing: "Weeks", description: "Marrow oedema and periosteal reaction appear, and loading becomes painful (described in an upper-limb review [r12])." },
       { phase: "Stress fracture", timing: "Weeks if loading continues", description: "A cortical fracture line forms and can progress to a complete fracture [r1]." },
       { phase: "Healing", timing: "Weeks to months", description: "With modified load, new bone forms and the cortex remodels. Mean return to sport was 41.7 to 98.5 days across MRI grades 1–4 [r15]." }
     ],
@@ -99,7 +99,7 @@ export default {
       { system: "Musculoskeletal chain", effect: "Training load, impact forces, running mechanics and malalignment set the load on bone; these are the modifiable half of the BSI equation [r1]." },
       { system: "Nutritional and metabolic", effect: "Calcium and vitamin D contribute to bone health; supplementation reduced stress fractures in female Navy recruits (20% lower incidence) [r18]. Evidence outside military recruits is limited." },
       { system: "Nervous system and pain", effect: "Pain is mechanical and load-related early, then progresses to pain in daily life and at rest as the lesion advances [r1]." },
-      { system: "Psychological and behavioural", effect: "Mental health interacts with REDs, and athletes may under-report symptoms or conceal restrictive eating or over-exercise; sensitive, non-judgemental screening and a multidisciplinary team are needed [r4]." }
+      { system: "Psychological and behavioural", effect: "Mental health interacts with REDs [r4], and athletes may under-report symptoms or conceal restrictive eating or over-exercise (clinical reasoning); sensitive, non-judgemental screening and a multidisciplinary team are advised." }
     ]
   },
 
@@ -130,7 +130,7 @@ export default {
       { label: "Mean return to sport, MRI grade 4", day: 99, note: "98.5 days across sites [r15]" },
       { label: "Pooled return, tarsal navicular", day: 127, note: "127 days [r11]" }
     ],
-    returnToSport: "Criteria-based and symptom-driven. More than 90% of athletes return to sport [r11,r15]. Low-risk sites often take about 6–14 weeks, and high-risk or trabecular sites take longer [r15,r11]. A return-to-run program can start once the athlete has been pain-free in daily activities for 5 consecutive days, with volume progressed before speed [r16]."
+    returnToSport: "Criteria-based and symptom-driven. More than 90% of athletes return to sport [r11,r15]. Mean return ranged from 41.7 to 98.5 days by MRI grade [r15] and from 44 to 127 days by site [r11]; trabecular-rich and high-risk sites took longer [r15,r11]. A return-to-run program can start once the athlete has been pain-free in daily activities for 5 consecutive days, with volume progressed before speed [r16]."
   },
 
   clinicalPresentation: {
@@ -139,7 +139,7 @@ export default {
       "Pain at first after activity, then during it, then in daily life, and in advanced injuries at night or at rest [r1]",
       "Pain provoked by impact or the specific loading task (running, hopping, push-off, rowing or throwing, depending on site)",
       "Fatigue, mood change, recurrent illness or injuries, restrictive eating and menstrual disturbance in some athletes [r4]",
-      "Vague pain at deep sites (femoral neck, pelvis, sacrum) that can be mistaken for soft-tissue pain [r3,r10]"
+      "Vague pain at deep sites (femoral neck, pelvis, sacrum) that can be mistaken for soft-tissue pain (clinical convention); a high index of suspicion avoids delayed diagnosis [r3]"
     ],
     signs: [
       "Focal bony tenderness over the injured site, usually well localised and reproducible [r1]",
@@ -156,7 +156,7 @@ export default {
       "Training load: recent rises in volume, intensity, track or hill work, surface and footwear changes, and rest days [r3]",
       "Previous BSI or stress fracture, which is a strong predictor of another [r9,r8]",
       "Energy availability: restrictive or rigid eating, dieting for weight or aesthetic goals, fatigue, mood, and gastrointestinal symptoms [r4]",
-      "Menstrual history (oligomenorrhoea or amenorrhoea, age at menarche) in female athletes, and symptoms of low testosterone (low libido, morning erections) in male athletes [r8,r4]",
+      "Menstrual history (oligomenorrhoea or amenorrhoea, age at menarche) in female athletes, and symptoms of low testosterone (low libido, morning erections) in male athletes (clinical convention)",
       "Bone health: prior fractures, family history, steroid or other medication use, calcium intake and vitamin D status [r18,r7]",
       "Sport, level, goals and external pressure to keep training; and mental health, using sensitive questions [r4]"
     ],
@@ -182,7 +182,7 @@ export default {
       "Neurological screen of the limb; neuropathy or other neurological disease is a contributor in the foot (clinical reasoning)"
     ],
     functional: [
-      "Single-leg hop in place only when a high-risk site or a displaced fracture is not suspected: pain on hopping at the site is a positive provocation [r3]",
+      "Single-leg hop in place only when a high-risk site or a displaced fracture is not suspected: pain on hopping at the site is a positive provocation (clinical convention)",
       "Gait and walking pain rating, and sport-specific loading when appropriate",
       "Single-leg squat and balance for lower-limb control"
     ],
@@ -205,7 +205,7 @@ export default {
       { name: "Weekly training load log and next-morning pain", use: "Tracks the return-to-run program and detects flares early [r16]" }
     ],
     imaging: [
-      { modality: "Plain radiograph", indication: "First-line imaging in suspected BSI, mainly to exclude other pathology and to monitor healing", findings: "Plain radiographs may be normal early [r12]; MRI was the next step when radiographs were negative [r10]. Later films can show periosteal reaction, callus or a fracture line (clinical convention)" },
+      { modality: "Plain radiograph", indication: "First-line imaging in suspected BSI, mainly to exclude other pathology and to monitor healing", findings: "Plain radiographs may be normal early (described for upper-limb BSI [r12]); MRI was the next step when radiographs were negative [r10]. Later films can show periosteal reaction, callus or a fracture line (clinical convention)" },
       { modality: "MRI", indication: "Normal radiographs with continued suspicion, a high-risk site, or when grading and prognosis are needed", findings: "Marrow oedema, periosteal reaction and fracture lines; higher MRI grade predicts longer return to sport [r10,r15]" },
       { modality: "CT", indication: "To define a fracture line, displacement or union at a complex or high-risk site, or when MRI is not possible", findings: "Cortical fracture line, sclerosis and union or nonunion (clinical convention)" },
       { modality: "DXA", indication: "Athletes with recurrent or multiple BSIs, a high-risk site, amenorrhoea or other REDs risk features", findings: "Low BMD is a risk factor and predicts longer recovery [r10,r7]" }
@@ -234,10 +234,11 @@ export default {
     principles: "Treat a low-risk BSI as a load–capacity problem. Reduce load until daily activities are pain-free, then build it with symptom-driven loading: the optimal load does not produce symptoms during, after or the day following loading [r16]. Find and treat the causes, because the high recurrence rate signals a need to address underlying factors [r1]. Screen every athlete with a BSI for energy availability, menstrual function and bone health, using the REDs and Female Athlete Triad frameworks, and use a multidisciplinary team when risk is moderate or high [r4,r17]. The evidence for the optimal-load approach is largely expert-based and observational [r16]. High-risk sites need a more aggressive approach, often non-weight-bearing immobilisation or surgery [r3].",
     medical: [
       { name: "REDs and Female Athlete Triad screening and multidisciplinary care", description: "The IOC 2023 statement introduced the REDs Clinical Assessment Tool (CAT2) with severity and risk stratification and training and competition recommendations, plus prevention and treatment principles [r4]. The 2014 Triad consensus gives clearance categories, a multidisciplinary team and treatment contracts [r17]. Treatment centres on restoring energy availability with a doctor, dietitian and, where needed, a psychologist (clinical reasoning; the detailed IOC treatment principles were not read in full). The causal evidence is partly associational and debated [r6].", evidence: "limited", recommendation: "recommended", refs: ["r4", "r17", "r6"] },
-      { name: "Calcium and vitamin D (ensure adequate intake)", description: "In 5201 female Navy recruits, 2000 mg calcium and 800 IU vitamin D daily gave a 20% lower incidence of stress fractures (5.3% versus 6.6%) [r18]. A systematic review of four trials in military personnel found a risk ratio of 0.77 (95% CI 0.62–0.95) in the Navy trial [r20]. A lower dose (1000 mg and 1000 IU) in Army recruits prevented increases in bone resorption markers but did not change tibial microarchitecture after 8 weeks [r14]. The evidence is from military recruits; whether it applies to athletes is not established.", evidence: "moderate", recommendation: "consider", refs: ["r18", "r20", "r14"] },
+      { name: "Calcium and vitamin D (ensure adequate intake)", description: "In 5201 female Navy recruits, 2000 mg calcium and 800 IU vitamin D daily gave a 20% lower incidence of stress fractures (5.3% versus 6.6%) [r18]. A systematic review of four trials in military personnel found a risk ratio of 0.77 (95% CI 0.62–0.95) in the Navy trial [r20]. A lower dose (1000 mg and 1000 IU) in Army recruits prevented increases in bone resorption markers but did not change tibial microarchitecture after 8 weeks [r14]. The evidence is from military recruits; whether it applies to athletes is not established.", evidence: "limited", recommendation: "consider", refs: ["r18", "r20", "r14"] },
       { name: "Short-term analgesia", description: "Simple analgesics or NSAIDs, in the short term only (sooner than 7 days) and only for resting pain and night pain [r16].", evidence: "expert-opinion", recommendation: "consider", refs: ["r16"] },
-      { name: "Non-weight-bearing immobilisation and orthopaedic review (high-risk sites)", description: "Treatment of high-risk BSIs consists of non-weight-bearing immobilisation, often with a prolonged period away from sport and a methodical reintroduction to activity; some require surgery [r3].", evidence: "limited", recommendation: "recommended", refs: ["r3"] },
-      { name: "Healing adjuncts (low-intensity pulsed ultrasound, recombinant parathyroid hormone)", description: "May be attempted to influence tissue healing, but they are not established [r16].", evidence: "very-limited", recommendation: "consider", refs: ["r16"] },
+      { name: "Non-weight-bearing immobilisation and orthopaedic review (high-risk sites)", description: "Treatment of high-risk BSIs consists of non-weight-bearing immobilisation, often with a prolonged period away from sport and a methodical reintroduction to activity; some require surgery [r3].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r3"] },
+      { name: "Low-intensity pulsed ultrasound (LIPUS)", description: "A double-blind placebo-controlled trial of 23 people with lower limb bone stress injuries found no effect on MRI grade, marrow oedema or clinical measures at 4 weeks [r21]. The optimal-load commentary says healing supplements may be attempted but are not established [r16].", evidence: "limited", recommendation: "not-recommended", refs: ["r21", "r16"] },
+      { name: "Recombinant parathyroid hormone", description: "The optimal-load commentary says it may be attempted to influence tissue healing, but it is not established [r16]. No trial was read.", evidence: "very-limited", recommendation: "consider", refs: ["r16"] },
       { name: "Surgical fixation (displaced fracture, nonunion, selected high-risk sites)", description: "For grade IV–V stress fractures and selected high-risk sites. High-risk stress fractures may require surgical intervention [r3]. Treatment complications were highest at the femoral neck, navicular, anterior tibial shaft and fifth metatarsal [r11].", evidence: "limited", recommendation: "consider", refs: ["r3", "r11"] }
     ],
     physio: [
@@ -329,12 +330,12 @@ export default {
       "No focal bony tenderness, and pain-free hop and local capacity tests (clinical convention)",
       "Graded running and sport-specific load progressed from volume to speed with no pain during, after or the next day [r16]",
       "Full, unrestricted training for at least 2 weeks without a flare",
-      "Imaging evidence of healing for high-risk sites, and clearance by the treating specialist [r3]",
+      "Imaging evidence of healing for high-risk sites, and clearance by the treating specialist (clinical convention)",
       "Cause addressed: load plan, mechanics, strength and, where risk features are present, a REDs or Triad risk assessment with a plan for the athlete and team [r4,r17]"
     ],
     tests: ["Palpation of the site and pain rating during hopping", "Local capacity tests (for example single-leg heel raise repetitions)", "Single-leg hop tests with pain rating", "Weekly running volume and next-morning pain log", "REDs CAT2 or Triad cumulative risk score [r4,r8]", "Repeat imaging only if symptoms persist or the site is high-risk"]
   },
-  prognosis: "The prognosis for BSIs is good. In a meta-analysis of 76 studies, more than 90% of athletes returned to sport, although site influenced timelines and complications [r11]. Mean return to sport across all sites rose from 41.7 days (MRI grade 1) to 98.5 days (grade 4) [r15]. Complication rates were highest for the femoral neck, tarsal navicular, anterior tibial shaft and fifth metatarsal and lowest for the fibula, pubic bone and posteromedial tibial shaft [r11]. Higher MRI grade, lower BMD, trabecular sites and oligomenorrhoea or amenorrhoea were associated with slower recovery [r10]. BSIs tend to recur: the prior BSI score and the cumulative risk score both predicted further BSIs in male runners [r1,r9]. Long-term bone health outcomes after REDs or the Triad depend on restoring energy availability and menstrual function, which are beyond the scope of the sources reviewed.",
+  prognosis: "The prognosis for BSIs is good. In a meta-analysis of 76 studies, more than 90% of athletes returned to sport, although site influenced timelines and complications [r11]. Mean return to sport across all sites rose from 41.7 days (MRI grade 1) to 98.5 days (grade 4) [r15]. Complication rates were highest for the femoral neck, tarsal navicular, anterior tibial shaft and fifth metatarsal and lowest for the fibula, pubic bone and posteromedial tibial shaft [r11]. Higher MRI grade, lower BMD and trabecular sites were associated with slower recovery, and oligomenorrhoea or amenorrhoea with higher MRI grades [r10]. BSIs tend to recur: the prior BSI score and the cumulative risk score both predicted further BSIs in male runners [r1,r9]. Long-term bone health outcomes after REDs or the Triad depend on restoring energy availability and menstrual function, which are beyond the scope of the sources reviewed.",
   prevention: [
     "Progress training load gradually, build rest days into the plan and avoid sudden jumps in volume or intensity [r1,r3].",
     "Screen at preparticipation and after any BSI for energy availability, menstrual function, prior BSI and bone health, using the Triad cumulative risk assessment or the REDs CAT2, and act on moderate and high risk [r8,r4,r17].",
@@ -373,7 +374,8 @@ export default {
     { id: "r17", citation: "De Souza MJ, Nattiv A, Joy E, et al. 2014 Female Athlete Triad Coalition consensus statement on treatment and return to play of the female athlete triad: 1st International Conference held in San Francisco, CA, May 2012, and 2nd International Conference held in Indianapolis, IN, May 2013. Clin J Sport Med. 2014;24(2):96-119.", pmid: "24569429", doi: "10.1097/JSM.0000000000000085", type: "consensus-statement", year: 2014 },
     { id: "r18", citation: "Lappe J, Cullen D, Haynatzki G, et al. Calcium and vitamin D supplementation decreases incidence of stress fractures in female navy recruits. J Bone Miner Res. 2008;23(5):741-9.", pmid: "18433305", doi: "10.1359/jbmr.080102", type: "rct", year: 2008 },
     { id: "r19", citation: "Schöffl V, Moser O, Küpper T. [Stress fractures of the growth plates in the fingers of adolescent rock climbers]. Unfallchirurgie (Heidelb). 2024;127(11):824-31.", pmid: "39311912", doi: "10.1007/s00113-024-01482-6", type: "narrative-review", year: 2024 },
-    { id: "r20", citation: "Sivakumar G, Koziarz A, Farrokhyar F. Vitamin D supplementation in military personnel: a systematic review of randomized controlled trials. Sports Health. 2019;11(5):425-31.", pmid: "31268835", doi: "10.1177/1941738119857717", type: "systematic-review", year: 2019 }
+    { id: "r20", citation: "Sivakumar G, Koziarz A, Farrokhyar F. Vitamin D supplementation in military personnel: a systematic review of randomized controlled trials. Sports Health. 2019;11(5):425-31.", pmid: "31268835", doi: "10.1177/1941738119857717", type: "systematic-review", year: 2019 },
+    { id: "r21", citation: "Gan TY, Kuah DE, Graham KS, et al. Low-intensity pulsed ultrasound in lower limb bone stress injuries: a randomized controlled trial. Clin J Sport Med. 2014;24(6):457-60.", pmid: "24667169", doi: "10.1097/JSM.0000000000000084", type: "rct", year: 2014 }
   ],
 
   animation: {
