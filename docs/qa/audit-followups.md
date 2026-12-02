@@ -187,3 +187,19 @@ Safety fixes: anterior-shoulder-dislocation (cold pale hand now goes straight to
 Unresolved: lisfranc-injury "96.8% returned" (PMID 41451696): the abstract does not say which group; the full text could not be read; all three occurrences now state the ambiguity. Abstract-only or paywalled, claims softened or labelled clinical convention: patella-fracture r2 (21464213), spondylolisthesis r2 (32282463), Wiltse 1976, SCFE Southwick 1967 (slip-angle bands rest on r5), Marcus 2026 (CORR) and Myerson 1986 on the lisfranc page. The nerve-regeneration rate of about 1 mm a day has no good primary human source among the cited references and is labelled a conventional figure.
 
 Still not audited with this method: the remaining 83 older pages.
+
+## Wave 2: further high-impact older pages (QC, 2 Dec 2026), 20 pages
+
+Same method as wave 1. Pages: proximal-biceps-rupture, pectoralis-major-rupture, traumatic-rotator-cuff-tear, posterior-shoulder-instability, elbow-dislocation, radial-head-fracture, scapholunate-ligament-injury, skiers-thumb, jersey-finger, carpal-tunnel-syndrome, tibial-stress-fracture, bone-stress-injury, physeal-fracture, metatarsal-stress-fracture, pcl-injury, posterolateral-corner-injury, whiplash-associated-disorder, persisting-post-concussion-symptoms, posterior-tibial-tendon-dysfunction, cubital-tunnel-syndrome.
+
+Defects found and fixed: about 266 across the 20 pages (A 42, B 157, C 19, D 48; posterolateral-corner-injury is approximate); every page had some. Highest: posterolateral-corner-injury about 22, tibial-stress-fracture 19, persisting-post-concussion-symptoms 18, physeal-fracture 18. Lowest: radial-head-fracture 9, cubital-tunnel-syndrome 9, whiplash-associated-disorder 9, jersey-finger 9. Waves 1 and 2, step 2 and the pilot together: about 799 defects on 60 older pages (about 13 per page; A 134, B 478, C 60, D 127).
+
+Safety fixes: elbow-dislocation (cold or pale hand now emergency department at once), persisting-post-concussion-symptoms (loss of consciousness, seizure and focal signs now emergency transfer; cervical fracture clearance before neck therapy), scapholunate-ligament-injury (refer if pain persists beyond about 2 weeks, matching the early-referral flag), skiers-thumb (valgus stress test only after radiographs exclude a displaced avulsion), tibial-stress-fracture (hop and fulcrum tests cautioned for possible anterior mid-shaft lesion), carpal-tunnel-syndrome (acute CTS raise to heart level only; same-day review), traumatic-rotator-cuff-tear ("days not weeks" softened to match the evidence), pcl-injury and posterolateral-corner-injury (vascular and compartment red flags labelled; early nerve exploration claim corrected), whiplash-associated-disorder (Canadian C-spine sensitivity figure corrected for the excluded 10.2%), posterior-tibial-tendon-dysfunction (steroid injection now not-recommended).
+
+Content change: bone-stress-injury gained one verified reference (Gan 2014 LIPUS trial, PMID 24667169) and now separates LIPUS (no benefit in the placebo-controlled trial) from PTH.
+
+Unresolved (paywalled or abstract-only; claims softened or labelled clinical convention): Mason 1954 (13209035), Fontes (41654031), 7573660, 22588106, 27206505, 29292109, 20215892, 20479535, 28755303, pcl/plc r2, r15 and r17 (full text unavailable). The Europe PMC extractor returned HTTP 500 repeatedly and the PubMed full-text tool sometimes returned empty text for PMC copies, so some open-access papers could not be read.
+
+Judgement calls flagged by auditors for a second reviewer: laser and ultrasound not-recommended labels on carpal-tunnel-syndrome (rest on "insufficient evidence" abstracts); lowered labels on posterior-shoulder-instability, traumatic-rotator-cuff-tear and the PCL and PLC pages.
+
+Still not audited with this method: 63 older pages.

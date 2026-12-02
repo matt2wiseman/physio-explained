@@ -13,7 +13,7 @@ export default {
   summary: "Injury to the lateral collateral ligament, popliteus tendon and popliteofibular ligament from a varus, hyperextension or external rotation force. Usually combined with cruciate injury; easily missed.",
   keyFacts: [
     { label: "Key test", value: "Varus stress at 0° and 30°; dial test at 30° and 90°" },
-    { label: "Imaging", value: "MRI; varus stress radiographs (>4 mm side-to-side suggests grade III)" },
+    { label: "Imaging", value: "MRI; varus stress radiographs (about 4 mm extra gapping suggests grade III; cadaver data)" },
     { label: "Incidence", value: "9.1% of acute knee haemarthroses; 87% are combined injuries" },
     { label: "Nerve risk", value: "Common peroneal nerve injury in about one in four operated PLC injuries" },
     { label: "Typical recovery", value: "Grade I–II: 6–12 weeks; grade III reconstruction: 9–12 months" },
@@ -25,12 +25,12 @@ export default {
     text: "Of 331 consecutive acute knee injuries with a haemarthrosis, ligament injuries occurred in 56%. Posterolateral injury accounted for 16% of all knee ligament injuries and 9.1% of acute haemarthroses, and only 2.1% of ligament-injured patients had an isolated posterolateral injury [r1]. Injury rates have risen with motor vehicle accidents and sport, and the injury is easily overlooked [r4]. In multiligament knee injuries at a level I trauma centre, the most common pattern (43%) was ACL plus PCL plus PLC disruption [r13].",
     riskFactors: {
       intrinsic: [
-        "Male sex and young adult age (typical of high-energy and contact injuries) [r12]",
+        "Male sex and young adult age (typical of high-energy and contact injuries; expert opinion)",
         "Physiological varus alignment (expert opinion; increases load on lateral structures)",
         "Previous cruciate injury or reconstruction"
       ],
       extrinsic: [
-        "Contact sports with tackles to the anteromedial knee [r3]",
+        "Contact sports with tackles to the anteromedial knee (standard teaching)",
         "Motor vehicle and motorcycle accidents [r4]",
         "Falls or landings into hyperextension"
       ]
@@ -38,7 +38,7 @@ export default {
   },
 
   mechanism: {
-    summary: "The classic mechanism is a posterolaterally directed blow to the anteromedial proximal tibia with the knee in or near full extension, which forces hyperextension and varus [r3]. Non-contact hyperextension–varus (landing or stepping awkwardly), and forced external rotation of the tibia on a flexed knee, also cause PLC injury. The force opens the lateral compartment in the frontal plane while the tibia rotates externally, and the medial compartment is compressed: an anteromedial femoral condyle bone bruise is a common MRI marker of this mechanism [r6].",
+    summary: "The classic mechanism is a posterolaterally directed blow to the anteromedial proximal tibia with the knee in or near full extension, which forces hyperextension and varus (standard teaching). Non-contact hyperextension–varus (landing or stepping awkwardly), and forced external rotation of the tibia on a flexed knee, also cause PLC injury. The force opens the lateral compartment in the frontal plane while the tibia rotates externally, and the medial compartment is compressed: an anteromedial femoral condyle bone bruise is a common MRI marker of this mechanism [r6].",
     sequence: [
       "The athlete's right foot is planted with the knee close to full extension.",
       "An opponent's knee, boot or shoulder strikes the anteromedial proximal tibia.",
@@ -49,7 +49,7 @@ export default {
       "The medial femoral condyle and tibia impact anteromedially, causing a bone bruise."
     ],
     variants: [
-      { name: "Contact hyperextension–varus", description: "A direct blow to the anteromedial tibia with the knee extended, the most common sporting mechanism [r3]." },
+      { name: "Contact hyperextension–varus", description: "A direct blow to the anteromedial tibia with the knee extended, the most common sporting mechanism (standard teaching)." },
       { name: "Non-contact hyperextension", description: "Landing or kicking into hyperextension with a varus moment; may also tear the ACL." },
       { name: "External rotation on the flexed knee", description: "The tibia is forced into external rotation with the knee bent (e.g. a tackle or fall), loading the popliteus complex and PCL." },
       { name: "High-energy trauma / knee dislocation", description: "Motor vehicle or motorcycle accidents producing combined cruciate and PLC injury, frequently with peroneal nerve injury [r13]." }
@@ -60,8 +60,8 @@ export default {
     text: "The fibular collateral ligament (FCL, often called the LCL) runs from just proximal and posterior to the lateral femoral epicondyle to the lateral aspect of the fibular head. The popliteus tendon arises anterior and distal to the FCL on the lateral femoral condyle, passes deep to the FCL and becomes the popliteus muscle behind the tibia; the popliteofibular ligament connects the popliteus musculotendinous junction to the fibular styloid. Secondary stabilisers include the lateral capsule, the biceps femoris, the iliotibial band and the lateral gastrocnemius [r2,r3]. The common peroneal nerve runs behind the biceps femoris tendon and winds around the fibular neck, where it is vulnerable to stretch. In cadaver sectioning studies, posterolateral injury increases varus and external rotation most at 30° of flexion; adding a PCL injury increases them at 90° as well, which is the basis of the dial test [r5].",
     structures: [
       { name: "Fibular (lateral) collateral ligament", role: "Primary static restraint to varus opening of the knee [r4]" },
-      { name: "Popliteus tendon", role: "Primary restraint to external tibial rotation; dynamic internal rotator and posterolateral stabiliser [r3]" },
-      { name: "Popliteofibular ligament", role: "Static restraint to external rotation and posterior translation, linking popliteus to the fibular styloid [r3]" },
+      { name: "Popliteus tendon", role: "Part of the posterolateral corner, which is the primary restraint to external tibial rotation [r4]; also a dynamic internal rotator (standard anatomy teaching)" },
+      { name: "Popliteofibular ligament", role: "Static restraint to external rotation and posterior translation, linking popliteus to the fibular styloid (standard anatomy teaching)" },
       { name: "PCL", role: "Works with the PLC to resist posterior translation and external rotation, especially at 90° [r5]" },
       { name: "Biceps femoris and iliotibial band", role: "Dynamic and secondary lateral stabilisers; the biceps tendon guides the common peroneal nerve" },
       { name: "Common peroneal nerve", role: "Supplies ankle dorsiflexors and evertors; stretched in varus injuries around the fibular neck [r8]" }
@@ -69,10 +69,10 @@ export default {
   },
 
   pathophysiology: {
-    tissueDamage: "Varus and external rotation loads exceed the capacity of the lateral structures in sequence. The FCL often fails from its fibular attachment, sometimes avulsing a fragment of fibular head (an 'arcuate' fracture), while the popliteus tends to fail at its femoral attachment or musculotendinous junction. Grade I–II injuries are partial and heal with scar like other extra-articular ligaments, and generally do well without surgery [r9]. Complete (grade III) PLC injuries heal poorly: the torn ends retract in a mobile region, and non-operative treatment of grade III lateral sprains led to persistent lateral laxity, ACL insufficiency, weakness and post-traumatic osteoarthritis at 8 years [r9]. Complete lesions are therefore usually reconstructed [r2].\n\nThe hyperextension–varus mechanism also compresses the medial compartment, and anteromedial femoral condyle bone bruises were found in 56 of 102 knees with acute grade III PLC injury; 19 had tibial plateau fractures [r6]. Traction on the common peroneal nerve as the lateral side opens produces anything from neuropraxia to complete rupture [r8].",
+    tissueDamage: "Varus and external rotation loads exceed the capacity of the lateral structures in sequence. The FCL often fails from its fibular attachment, sometimes avulsing a fragment of fibular head (an 'arcuate' fracture), while the popliteus tends to fail at its femoral attachment or musculotendinous junction. Partial injuries heal with scar like other extra-articular ligaments. In the one non-operative series, grade II sprains generally did well (grade I was not studied) [r9]. Complete (grade III) PLC injuries heal poorly: the torn ends retract in a mobile region, and non-operative treatment of grade III lateral sprains led to persistent lateral laxity, ACL insufficiency, weakness and post-traumatic osteoarthritis at 8 years [r9]. Complete lesions are therefore usually reconstructed [r2].\n\nThe hyperextension–varus mechanism also compresses the medial compartment, and anteromedial femoral condyle bone bruises were found in 56 of 102 knees with acute grade III PLC injury; 19 had tibial plateau fractures [r6]. Traction on the common peroneal nerve as the lateral side opens produces anything from neuropraxia to complete rupture [r8].",
     structures: [
-      { name: "Fibular collateral ligament", effect: "Partial or complete tear, often fibular-sided; may avulse the fibular styloid or head [r3]" },
-      { name: "Popliteus tendon and popliteofibular ligament", effect: "Tear at the femoral attachment or musculotendinous junction; causes external rotation laxity [r3]" },
+      { name: "Fibular collateral ligament", effect: "Partial or complete tear, often fibular-sided; may avulse the fibular styloid or head (standard teaching)" },
+      { name: "Popliteus tendon and popliteofibular ligament", effect: "Tear at the femoral attachment or musculotendinous junction; causes external rotation laxity (standard teaching)" },
       { name: "Cruciate ligaments", effect: "Concomitant ACL and/or PCL tear in most cases; only about 13% are isolated [r1]" },
       { name: "Medial femoral condyle and tibial plateau", effect: "Anteromedial bone bruises; associated plateau fractures in some knees [r6]" },
       { name: "Common peroneal nerve", effect: "Stretch injury or rupture in about a quarter of operated PLC injuries [r8]" }
@@ -84,7 +84,7 @@ export default {
     ],
     cellular: [
       { phase: "Haemorrhage & inflammation", timing: "0–5 days", description: "Bleeding around the lateral structures and into the joint if the capsule or cruciates are torn; inflammatory cells clear damaged tissue." },
-      { phase: "Proliferation", timing: "5 days – 6 weeks", description: "Fibroblasts lay down type III collagen. Partial tears bridge; complete tears with retracted ends often heal elongated or not at all, which is why repair or reconstruction within about 3 weeks is preferred for grade III injuries [r10]." },
+      { phase: "Proliferation", timing: "5 days – 6 weeks", description: "Fibroblasts lay down type III collagen. Partial tears bridge; complete tears with retracted ends often heal elongated or not at all, and after about 3 weeks the torn structures become fibrotic scar, making direct repair difficult [r4]. In multiligament-injured knees, surgery within about 3 weeks gave better outcomes than later surgery [r10]." },
       { phase: "Remodelling", timing: "6 weeks – 12+ months", description: "Scar and grafts gradually align and mature; reconstructed tissue needs protection from varus and external rotation for several months [r3]." }
     ],
     systems: [
@@ -100,7 +100,7 @@ export default {
     grades: [
       { grade: "Grade I", description: "Sprain with pain on varus stress but minimal laxity (roughly 0–5 mm extra lateral opening) and a firm end point.", prognosis: "Non-operative care; good outcome expected" },
       { grade: "Grade II", description: "Partial tear with roughly 6–10 mm extra lateral opening and an end point; dial test may be mildly increased.", prognosis: "Non-operative care usually successful, though some residual laxity is common [r9]" },
-      { grade: "Grade III", description: "Complete tear: more than about 10 mm of opening without an end point, increased external rotation. On clinician-applied varus stress radiographs about 2.7 mm extra gapping suggests an isolated FCL tear and about 4.0 mm a complete PLC injury [r11].", prognosis: "Poor without surgery; reconstruction usually recommended, typically with cruciate reconstruction [r2,r9]" }
+      { grade: "Grade III", description: "Complete tear: more than about 10 mm of opening without an end point, increased external rotation. In a cadaver study using clinician-applied varus stress radiographs, about 2.7 mm extra gapping suggests an isolated FCL tear and about 4.0 mm a complete PLC injury [r11].", prognosis: "Poor without surgery; reconstruction usually recommended, typically with cruciate reconstruction [r2,r9]" }
     ]
   },
 
@@ -112,7 +112,7 @@ export default {
       { phase: "Remodelling", startDay: 42, endDay: 365, description: "Scar and graft maturation; protect against varus and external rotation for months" }
     ],
     milestones: [
-      { label: "Surgery for grade III / combined injury (ideal window)", day: 21, note: "Repair is only an option early; reconstruction is more reliable [r10]" },
+      { label: "Surgery for grade III / combined injury (ideal window)", day: 21, note: "Multiligament evidence favours surgery within about 3 weeks [r10]; repair is only suggested within 3 weeks [r15]; reconstruction appears more reliable [r10,r14]" },
       { label: "Full weight-bearing (post-reconstruction, typical)", day: 42 },
       { label: "Return to sport, grade I–II (typical)", day: 70 },
       { label: "Start running after reconstruction (typical)", day: 150 },
@@ -152,8 +152,8 @@ export default {
     neuro: ["Common peroneal nerve: dorsiflexion (L4–5), eversion, great-toe extension, sensation of the first web space and dorsum of foot", "Document deficits before any surgery or manipulation"],
     functional: ["Gait analysis for varus thrust", "Single-leg stance and squat in later stages", "Hop tests before return to sport"],
     specialTests: [
-      { name: "Varus stress test at 0° and 30°", purpose: "FCL integrity and severity of lateral injury", procedure: "Patient supine. Stabilise the femur and apply a varus force at the ankle at 30° of flexion, then in full extension; compare with the other side.", positive: "Increased lateral opening at 30° indicates FCL injury; opening in full extension suggests combined cruciate or capsular injury. On stress radiographs, about 2.7 mm extra gapping suggests an isolated FCL tear and about 4.0 mm a grade III PLC injury [r11].", refs: [] },
-      { name: "Dial test (tibial external rotation at 30° and 90°)", purpose: "Distinguish isolated PLC from combined PLC + PCL injury", procedure: "Patient prone (or supine with an assistant). Stabilise the thighs and externally rotate both feet at 30° and then 90° of knee flexion; compare thigh–foot angles.", positive: "At least 10° more external rotation than the other side at 30° only suggests isolated PLC injury; at both 30° and 90° suggests combined PLC and PCL injury. This pattern is supported by cadaver sectioning studies [r5]; clinical accuracy figures are lacking.", refs: [] },
+      { name: "Varus stress test at 0° and 30°", purpose: "FCL integrity and severity of lateral injury", procedure: "Patient supine. Stabilise the femur and apply a varus force at the ankle at 30° of flexion, then in full extension; compare with the other side.", positive: "Increased lateral opening at 30° indicates FCL injury; opening in full extension suggests combined cruciate or capsular injury. In a cadaver study, about 2.7 mm extra gapping on stress radiographs suggested an isolated FCL tear and about 4.0 mm a grade III PLC injury [r11]; clinical validation is lacking.", refs: [] },
+      { name: "Dial test (tibial external rotation at 30° and 90°)", purpose: "Distinguish isolated PLC from combined PLC + PCL injury", procedure: "Patient prone (or supine with an assistant). Stabilise the thighs and externally rotate both feet at 30° and then 90° of knee flexion; compare thigh–foot angles.", positive: "At least 10° more external rotation than the other side at 30° only suggests isolated PLC injury; at both 30° and 90° suggests combined PLC and PCL injury. The 10° threshold is clinical convention; the 30°/90° pattern is supported by cadaver sectioning [r5]. Clinical accuracy figures are lacking.", refs: [] },
       { name: "Posterolateral drawer test", purpose: "Posterolateral rotatory instability", procedure: "Knee at 80–90° flexion with the foot in about 15° of external rotation; apply a posterior force to the proximal tibia.", positive: "The lateral tibial plateau rotates posteriorly more than the medial plateau compared with the other side.", refs: [] },
       { name: "External rotation recurvatum test", purpose: "Combined PLC and cruciate injury", procedure: "Patient supine; lift both legs by the great toes.", positive: "The injured knee falls into hyperextension, varus and external rotation.", refs: [] }
     ],
@@ -167,7 +167,7 @@ export default {
     imaging: [
       { modality: "Plain radiograph", indication: "All suspected PLC injuries", findings: "Fibular head or styloid avulsion ('arcuate sign'), Segond fracture, tibial plateau fracture; long-leg standing films for varus alignment in chronic cases" },
       { modality: "MRI", indication: "Confirm and map the injury; identify cruciate, meniscal and bone injuries", findings: "FCL, popliteus and popliteofibular ligament tears, biceps avulsion, anteromedial femoral condyle bone bruise, cruciate tears [r6]" },
-      { modality: "Varus stress radiographs", indication: "Quantify lateral compartment gapping", findings: "≈2.7 mm side-to-side increase suggests isolated FCL tear; ≈4.0 mm suggests grade III PLC injury [r11]" },
+      { modality: "Varus stress radiographs", indication: "Quantify lateral compartment gapping", findings: "Cadaver data: ≈2.7 mm increase over the intact knee suggests isolated FCL tear; ≈4.0 mm suggests grade III PLC injury [r11]" },
       { modality: "Ankle–brachial index / CT angiography", indication: "High-energy or combined injury, abnormal pulses or suspected dislocation", findings: "Popliteal artery injury requiring vascular surgery" }
     ]
   },
@@ -181,20 +181,20 @@ export default {
     { name: "Common peroneal nerve injury", id: "common-peroneal-nerve-injury", distinguishing: "Foot drop and dorsal foot numbness; may occur alone from a blow to the fibular neck, but always examine the knee for a PLC injury." }
   ],
   redFlags: [
-    "Absent or weaker pulses, a cool pale foot, an expanding popliteal haematoma or ankle–brachial index below 0.9: suspect popliteal artery injury from a knee dislocation. Send to emergency immediately.",
+    "Absent or weaker pulses, a cool pale foot, an expanding popliteal haematoma or ankle–brachial index below 0.9: suspect popliteal artery injury from a knee dislocation. Send to emergency immediately (clinical convention; arterial injury occurred in 21% of multiligament knees [r13]).",
     "Laxity in several planes or a history of the knee 'coming out': treat as a knee dislocation even if reduced. Same-day orthopaedic and vascular assessment.",
-    "New or progressing foot drop or numbness: document the deficit and refer urgently; early surgical exploration may be needed with transection [r8].",
-    "Severe pain, a tense leg and pain on passive toe stretch after high-energy trauma: suspect compartment syndrome. Refer to emergency.",
-    "Suspected grade III or combined injury: refer for orthopaedic review within days, because repair is only possible early and reconstruction outcomes are best within about 3 weeks [r10]."
+    "New or progressing foot drop or numbness: document the deficit and refer urgently for orthopaedic review. About half of complete stretch injuries recover, transected nerves do not, and the cohort authors recommend a prolonged non-operative trial before nerve surgery [r8].",
+    "Severe pain, a tense leg and pain on passive toe stretch after high-energy trauma: suspect compartment syndrome. Refer to emergency (clinical convention; compartment syndrome occurred in 16% of multiligament knees [r13]).",
+    "Suspected grade III or combined injury: refer for orthopaedic review within days (clinical convention). In multiligament-injured knees, surgery within about 3 weeks gave better outcomes than later surgery [r10], and acute repair is only suggested within 3 weeks [r15]."
   ],
 
   management: {
-    principles: "Management depends on grade and on associated injuries. Isolated grade I–II injuries are treated non-operatively with protection from varus and rotation (often a hinged brace) and progressive rehabilitation [r9]. Grade III and combined injuries rarely heal adequately without surgery and are usually reconstructed, ideally within about 3 weeks and together with any cruciate reconstruction [r2,r10]. Reconstruction is more reliable than repair: in multiligament knees, PLC repair failed in 37–40% versus 6–9% for reconstruction [r10,r14]. Repair may still be reasonable for acute distal avulsions with good tissue operated on within 3 weeks [r15]. Peroneal nerve injuries are monitored, as about half of complete stretch injuries recover spontaneously [r8]. Rehabilitation after reconstruction prioritises protecting the graft from varus, external rotation and hamstring pull [r3].",
+    principles: "Management depends on grade and on associated injuries. Isolated partial injuries are treated non-operatively with protection from varus and rotation (often a hinged brace) and progressive rehabilitation; the only non-operative series studied grade II and grade III sprains, with good results in grade II [r9]. Grade III and combined injuries rarely heal adequately without surgery and are usually reconstructed, ideally within about 3 weeks (the evidence is from multiligament-injured knees [r10]) and together with any cruciate reconstruction [r2]. Reconstruction appears more reliable than repair: in multiligament knees, PLC repair failed in 37–40% versus 6–9% for reconstruction [r10,r14], although one later series found low failure rates for both (11% repair, 4.7% reconstruction, not significantly different) [r15]. Repair may still be reasonable for acute distal avulsions with good tissue operated on within 3 weeks [r15]. Peroneal nerve injuries are monitored, as about half of complete stretch injuries recover spontaneously [r8]. Rehabilitation after reconstruction prioritises protecting the graft [r3]; avoiding varus, external rotation and hamstring pull is standard clinical convention.",
     medical: [
-      { name: "Anatomical PLC reconstruction (FCL, popliteus, popliteofibular ligament)", description: "Recommended for grade III and combined injuries, usually with cruciate reconstruction. Lower failure rates than primary repair [r10,r14].", evidence: "moderate", recommendation: "recommended", refs: ["r10", "r14"] },
+      { name: "Anatomical PLC reconstruction (FCL, popliteus, popliteofibular ligament)", description: "Recommended for grade III and combined injuries, usually with cruciate reconstruction. Lower failure rates than primary repair in two small cohort or review studies [r10,r14], but a third series found no significant difference [r15].", evidence: "limited", recommendation: "recommended", refs: ["r10", "r14", "r15"] },
       { name: "Primary repair of avulsed structures", description: "Can be considered for acute distal (fibular-sided) avulsions with good tissue within 3 weeks; higher failure rate than reconstruction overall [r14,r15].", evidence: "limited", recommendation: "consider", refs: ["r14", "r15"] },
       { name: "Hinged knee brace", description: "For grade I–II injuries and after surgery to limit varus and hyperextension during healing; typically locked in extension for the first weeks after reconstruction per surgeon protocol [r3].", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
-      { name: "Peroneal nerve management", description: "Observation, ankle–foot orthosis and serial examination; neurolysis, nerve grafting or tibialis posterior tendon transfer for non-recovering injuries [r8].", evidence: "limited", recommendation: "consider", refs: ["r8"] },
+      { name: "Peroneal nerve management", description: "A prolonged trial of non-operative care (observation, ankle–foot orthosis and serial examination) is recommended before surgery; neurolysis or tibialis posterior tendon transfer were used for injuries that did not recover [r8].", evidence: "limited", recommendation: "consider", refs: ["r8"] },
       { name: "Non-operative treatment of grade III injuries", description: "Associated with persistent lateral laxity, cruciate insufficiency, weakness and osteoarthritis at long-term follow-up [r9].", evidence: "limited", recommendation: "not-recommended", refs: ["r9"] }
     ],
     physio: [
@@ -207,7 +207,7 @@ export default {
     ],
     education: [
       "The outer corner of the knee is often injured with the cruciate ligaments. Finding it early matters because complete tears do not heal well on their own.",
-      "If surgery is advised, it works best within the first few weeks.",
+      "If surgery is advised, earlier surgery (within about 3 weeks) has tended to give better results in multiligament knee injuries, so do not delay seeking review.",
       "Report any numbness on the top of the foot or difficulty lifting the foot immediately; this nerve can recover, but it needs monitoring.",
       "After reconstruction, avoid letting the knee bend outward or the shin twist outward, and avoid hamstring curls until cleared.",
       "Full recovery after reconstruction usually takes 9–12 months."
@@ -286,7 +286,7 @@ export default {
     ],
     tests: ["Isokinetic or hand-held dynamometry LSI", "Hop test battery", "Varus stress radiographs", "IKDC Subjective Knee Form"]
   },
-  prognosis: "Grade I–II lateral sprains generally do well without surgery, although residual laxity is common; grade III sprains treated non-operatively had poor results, with persistent laxity, ACL insufficiency, weakness and osteoarthritis at about 8 years [r9]. In multiligament knee injuries, PLC reconstruction fails less often than repair (6–9% versus 37–40%) [r10,r14], although selected acute distal avulsions repaired within 3 weeks can do well [r15]. Peroneal nerve injury occurs in about 26% of operated PLC injuries; complete stretch injuries recover in about half and transections do not recover without further surgery [r8].",
+  prognosis: "Grade II lateral sprains generally did well without surgery, although residual laxity was common (grade I was not studied); grade III sprains treated non-operatively had poor results, with persistent laxity, ACL insufficiency, weakness and osteoarthritis at about 8 years [r9]. In multiligament knee injuries, PLC reconstruction fails less often than repair (6–9% versus 37–40%) [r10,r14], although selected acute distal avulsions repaired within 3 weeks can do well [r15]. Peroneal nerve injury occurs in about 26% of operated PLC injuries; complete stretch injuries recover in about half and transections do not recover without further surgery [r8].",
   prevention: [
     "No PLC-specific prevention trials exist. General neuromuscular and landing training, and rules discouraging tackles to the planted leg, are reasonable (expert opinion).",
     "Recognising and treating PLC injury at the time of cruciate reconstruction prevents later graft failure [r2]."
@@ -296,7 +296,7 @@ export default {
     "Increased external rotation at 30° only means PLC; at 30° and 90° means PLC plus PCL [r5].",
     "Check the common peroneal nerve before and after any examination and document it. About one in four operated PLC injuries have a nerve injury [r8].",
     "An anteromedial femoral condyle bone bruise on MRI should prompt a search for a PLC injury [r6].",
-    "Timing matters. Refer suspected grade III injuries quickly; outcomes and options are better within about 3 weeks [r10].",
+    "Timing matters. Refer suspected grade III injuries quickly; in multiligament-injured knees, surgery within about 3 weeks gave better outcomes [r10], and repair options narrow after 3 weeks [r4].",
     "A varus thrust in stance after a 'healed' knee injury suggests missed posterolateral deficiency."
   ],
   related: ["pcl-injury", "knee-dislocation", "acl-rupture", "common-peroneal-nerve-injury", "meniscal-tear", "itb-syndrome"],
