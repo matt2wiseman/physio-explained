@@ -13,7 +13,7 @@ export default {
   summary: "A fracture at the base of the fifth metatarsal. Zone 1 tuberosity avulsions usually heal with functional care; zone 2 Jones fractures risk delayed union and refracture, and athletes are often offered screw fixation.",
   keyFacts: [
     { label: "Typical recovery", value: "Zone 1 avulsion: functional treatment, scores comparable by 6 weeks. Jones fracture: mean union 8.2 weeks with screw fixation versus 13.7 weeks non-operatively" },
-    { label: "Return to sport", value: "Athletes after Jones surgery: mean 9.6 weeks (98.4% returned overall); non-operative: mean 13.1 weeks" },
+    { label: "Return to sport", value: "Athletes after Jones surgery: mean 9.6 weeks (98.8% returned after screw fixation); non-operative: mean 13.1 weeks" },
     { label: "Key test", value: "Focal bony tenderness at the fifth metatarsal base after an inversion injury; Ottawa foot rules guide radiographs" },
     { label: "Imaging", value: "Foot radiographs first. In athletes with a Jones fracture, expert consensus supports MRI for nondisplaced fractures and CT for comminuted or displaced fractures" },
     { label: "Classification", value: "Lawrence and Botte zones 1–3 (poor reliability); a 2026 two-part scheme (avulsion versus indirect) had interobserver κ = 0.92" },
@@ -32,22 +32,22 @@ export default {
       ],
       extrinsic: [
         "Sports with cutting, jumping and rapid push-off: American football, basketball and soccer [r1,r9]",
-        "Inversion injuries and landing on the lateral border of the plantarflexed foot (tuberosity avulsion) [r11]",
+        "Inversion injuries and landing on the lateral border of the plantarflexed foot (tuberosity avulsion; usual teaching, not stated in the cadaver study cited elsewhere)",
         "Sudden increases in training volume or intensity, and hard surfaces (stress-type fractures; modifiable; clinical observation)",
-        "Early return to sport before union (refracture risk) [r12,r9]"
+        "Early return to sport before union (refracture risk; one case series attributes refractures partly to aggressive rehabilitation [r12])"
       ]
     }
   },
 
   mechanism: {
-    summary: "There are two main mechanisms. A zone 1 tuberosity avulsion typically follows a sudden inversion injury, with the foot plantarflexed and loaded on its lateral border, when the peroneus brevis and the lateral band of the plantar aponeurosis pull the tuberosity off the base [r11,r10]. A zone 2 Jones fracture is an indirect, bending-type injury at the metaphyseal–diaphyseal junction, which can be a single acute overload of the lateral forefoot or a stress fracture from repetitive loading [r13,r10]. Which structure avulses the tuberosity is debated: a cadaver study pointed to the lateral cord of the plantar aponeurosis rather than the peroneus brevis [r11], and a recent classification scheme defines avulsion by the peroneus brevis footprint, which averaged 15 mm in cadavers [r13].",
+    summary: "There are two main mechanisms. A zone 1 tuberosity avulsion typically follows a sudden inversion injury, with the foot plantarflexed and loaded on its lateral border, when the peroneus brevis and the lateral band of the plantar aponeurosis, which both attach there [r10], pull the tuberosity off the base (usual teaching). A zone 2 Jones fracture is an indirect, bending-type injury at the metaphyseal–diaphyseal junction, which can be a single acute overload of the lateral forefoot or a stress fracture from repetitive loading [r13,r10]. Which structure avulses the tuberosity is debated: a cadaver study pointed to the lateral cord of the plantar aponeurosis rather than the peroneus brevis [r11], and a recent classification scheme defines avulsion by the peroneus brevis footprint, which averaged 15 mm in cadavers [r13].",
     sequence: [
       "The athlete lands, cuts or steps on uneven ground with the foot plantarflexed and loaded on its lateral border.",
       "The foot is forced into inversion and the peroneus brevis contracts hard to resist it.",
-      "The peroneus brevis and the lateral band of the plantar aponeurosis attach at the base and tuberosity of the fifth metatarsal and tension it [r10,r11].",
+      "The peroneus brevis and the lateral band of the plantar aponeurosis attach at or near the base and tuberosity of the fifth metatarsal and tension it [r10].",
       "The tensile load exceeds the strength of the cancellous base. A zone 1 tuberosity fragment is avulsed [r11,r13].",
       "In the Jones mechanism, load on the lateral forefoot (cutting, push-off) creates a bending moment at the metaphyseal–diaphyseal junction instead [r13,r10].",
-      "In the stress variant, repeated loads cause microdamage faster than a relatively poorly vascularised junction can repair it, so a stress fracture develops before the complete fracture [r3,r5].",
+      "In the stress variant, repeated loads are thought to cause microdamage faster than a relatively poorly vascularised junction can repair it, so a stress fracture may develop before the complete fracture (proposed mechanism; the watershed supply is described in [r3,r5]).",
       "The athlete has lateral midfoot pain and swelling, and finds it hard to push off or bear weight; a Jones fracture heals slowly."
     ],
     variants: [
@@ -64,7 +64,7 @@ export default {
       { name: "Fifth metatarsal base and tuberosity (zone 1)", role: "Cancellous bone at the lateral border; the attachment site for the peroneus brevis and the lateral plantar aponeurosis [r10]" },
       { name: "Metaphyseal–diaphyseal junction (zone 2, Jones zone)", role: "Watershed zone with a retrograde blood supply and high bending load; the site of poor healing [r3,r5]" },
       { name: "Proximal diaphysis (zone 3)", role: "Site of proximal diaphyseal stress fractures [r3]" },
-      { name: "Peroneus brevis tendon", role: "Everts and abducts the foot and resists inversion; inserts on the tuberosity [r10]" },
+      { name: "Peroneus brevis tendon", role: "Everts the foot and resists inversion (standard anatomy); attaches at the tuberosity [r10]" },
       { name: "Lateral band of the plantar aponeurosis", role: "Tension band running to the tuberosity; a candidate avulsing structure [r11,r10]" },
       { name: "Fourth–fifth intermetatarsal and cuboid joints", role: "Articular surfaces at the base; intra-articular zone 2 extension affects management [r3]" },
       { name: "Sural nerve", role: "Runs close to the base and is at risk during screw insertion [r5]" }
@@ -95,7 +95,7 @@ export default {
       { system: "Musculoskeletal chain", effect: "Lateral foot loading, hindfoot and foot alignment and footwear influence the load that reaches the lateral column (clinical observation; not tested in the sources reviewed)." },
       { system: "Bone health and energy availability", effect: "Stress-type fractures, repeated fractures or low bone density should prompt a screen for low energy availability and bone health (see the metatarsal stress fracture page)." },
       { system: "Nervous system and pain", effect: "Acute pain and guarding alter gait and loading for weeks. The sural nerve lies close to the base and can be injured at surgery [r5]." },
-      { system: "Psychological and sport", effect: "Elite athletes often face time pressure from teams, which is a driver of early return and refracture risk [r12,r9]." }
+      { system: "Psychological and sport", effect: "Elite athletes often face time pressure from teams, which may drive early return (clinical observation; not tested in the sources cited)." }
     ]
   },
 
@@ -110,7 +110,7 @@ export default {
   },
 
   timeframes: {
-    summary: "Zone 1 fractures usually heal within about 6–12 weeks with functional treatment. Zone 2 fractures take longer and are less certain, depending on treatment: pooled union was 8.2 weeks after screw fixation and 13.7 weeks non-operatively [r1].",
+    summary: "Zone 1 fractures usually heal over roughly 6–12 weeks with functional treatment (clinical convention). Zone 2 fractures take longer and are less certain, depending on treatment: pooled union was 8.2 weeks after screw fixation and 13.7 weeks non-operatively [r1].",
     healing: [
       { phase: "Haematoma and inflammation", startDay: 0, endDay: 14, description: "Haematoma and early repair signals. Pain, swelling and protected loading." },
       { phase: "Soft callus", startDay: 14, endDay: 42, description: "Cartilaginous bridge forms. In a zone 2 fracture the watershed supply can slow this [r3,r5]." },
@@ -124,7 +124,7 @@ export default {
       { label: "Return to play, non-operative (athletes)", day: 92, note: "Mean 13.1 weeks with wide confidence intervals [r1]" },
       { label: "Union non-operatively (Jones)", day: 96, note: "Mean 13.7 weeks in pooled data; union rate 71.4% [r1]" }
     ],
-    returnToSport: "Criteria-based. After Jones fracture fixation athletes returned at a mean of 9.6 weeks, and 98.4% returned overall [r1]. Non-operative return took a mean of 13.1 weeks, and only 71.6% returned [r1]. In the elite-athlete consensus, mean return was 13.3 weeks for stress fractures and 11.6 weeks for traumatic fractures [r7]. Zone 1 injuries typically return within about 6–12 weeks as symptoms allow (clinical convention). Do not rush: early or aggressive return is linked to refracture [r12,r9]."
+    returnToSport: "Criteria-based. After Jones fracture fixation with an intramedullary screw athletes returned at a mean of 9.6 weeks, and 98.8% returned [r1] (98.4% overall across all treatments). Non-operative return took a mean of 13.1 weeks, and only 71.6% returned [r1]. In the elite-athlete consensus, mean return was 13.3 weeks for stress fractures and 11.6 weeks for traumatic fractures [r7]. Zone 1 injuries typically return within about 6–12 weeks as symptoms allow (clinical convention). Do not rush: one case series attributes refractures partly to aggressive rehabilitation [r12], and 12% of NFL players refractured despite an accelerated protocol [r9]."
   },
 
   clinicalPresentation: {
@@ -182,7 +182,7 @@ export default {
     ],
     imaging: [
       { modality: "Plain radiographs (anteroposterior, lateral and oblique foot)", indication: "Whenever the Ottawa foot rules are positive or a fracture is suspected", findings: "Fracture zone, displacement, articular involvement, sclerosis and widening (delayed union). Accessory bones such as os vesalianum pedis (prevalence 0.15%) can look like a fracture [r17]." },
-      { modality: "MRI", indication: "Nondisplaced Jones fracture or a suspected stress fracture with normal radiographs; unanimous expert consensus in elite athletes [r7]", findings: "Marrow oedema, a fracture line and stress reaction at the metaphyseal–diaphyseal junction" },
+      { modality: "MRI", indication: "Nondisplaced Jones fracture (unanimous expert consensus in elite athletes [r7]); also a suspected stress fracture with normal radiographs (clinical convention)", findings: "Marrow oedema, a fracture line and stress reaction at the metaphyseal–diaphyseal junction" },
       { modality: "CT", indication: "Comminuted or displaced fractures, and planning of fixation; unanimous expert consensus in elite athletes [r7]", findings: "Fracture pattern, comminution and joint involvement" }
     ]
   },
@@ -201,13 +201,13 @@ export default {
     "Open fracture, skin tenting over the base, or a displaced fracture with neurovascular compromise: refer to emergency immediately.",
     "Severe, escalating pain, a tense foot or pain out of proportion to the injury: suspect compartment syndrome and arrange emergency review.",
     "Athlete with a prodrome of lateral foot pain and a positive radiograph or MRI: do not treat as a simple sprain. Refer early for orthopaedic review because of the risk of delayed union, nonunion and refracture [r3].",
-    "Persistent pain or tenderness at the fracture site beyond about 8–12 weeks, or widening of the fracture line and sclerosis on radiographs: suspect delayed union or nonunion and refer to orthopaedics [r1].",
-    "After surgery: fever, wound redness or discharge, calf pain or breathlessness (infection, DVT or PE) or numbness over the lateral foot (sural nerve): arrange urgent review [r5].",
+    "Persistent pain or tenderness at the fracture site beyond about 8–12 weeks (clinical convention), or widening of the fracture line and sclerosis on radiographs: suspect delayed union or nonunion and refer to orthopaedics.",
+    "After surgery: fever, wound redness or discharge, calf pain or breathlessness (infection, DVT or PE) or numbness over the lateral foot (sural nerve): arrange urgent review (clinical convention; the sural nerve risk is described in [r5]).",
     "Diabetes, peripheral neuropathy or poor circulation with a foot fracture: refer for specialist review because of the risk of poor healing and Charcot change."
   ],
 
   management: {
-    principles: "Classify the fracture (zone, displacement, acute versus stress-type) and the patient's sport, level and goals before choosing a pathway. Zone 1 fractures are treated conservatively with functional immobilisation and early mobilisation, with an excellent outcome [r3,r4]. Zone 2 and 3 fractures can be treated conservatively when acute, but early intramedullary screw fixation is advised in athletic individuals because of delayed union and prolonged recovery [r3]. In the randomised trial, screw fixation shortened union (7.5 versus 14.5 weeks) and return to sport (8.0 versus 15.0 weeks) [r6]. A meta-analysis recommended fixation for all athletes with Jones fractures [r1]. However, most data are retrospective, and an emergency-department pathway that gave Jones fractures a boot and full weight-bearing found only 7% had asymptomatic nonunion [r4]. Make the decision with the athlete, and review the treatment of recreational patients individually.",
+    principles: "Classify the fracture (zone, displacement, acute versus stress-type) and the patient's sport, level and goals before choosing a pathway. Zone 1 fractures are treated conservatively with functional immobilisation and early mobilisation, with an excellent outcome [r3,r4]. Zone 2 and 3 fractures can be treated conservatively when acute, but early intramedullary screw fixation is advised in athletic individuals because of delayed union and prolonged recovery [r3]. In the randomised trial, screw fixation shortened union (7.5 versus 14.5 weeks) and return to sport (8.0 versus 15.0 weeks) [r6]. A meta-analysis recommended fixation for all athletes with Jones fractures [r1]. However, most data are retrospective, and an emergency-department pathway that gave Jones fractures a boot and full weight-bearing found only 7% had asymptomatic nonunion [r4]. Weight-bearing advice for non-operative Jones fractures differs between sources (a non-weight-bearing cast in the trials and technique paper [r6,r5]; a boot with full weight-bearing in one UK pathway [r4]), so follow the treating surgeon's instructions. Make the decision with the athlete, and review the treatment of recreational patients individually.",
     medical: [
       { name: "Intramedullary screw fixation (acute Jones fracture in athletes)", description: "A solid screw across the zone 2 fracture, placed high and inside the medullary canal. In an RCT of 37 patients, 44% of casted fractures failed (5 nonunions, 1 delayed union, 2 refractures) versus 1 of 19 after screw fixation, with median union and return to sport of 7.5 and 8.0 weeks versus 14.5 and 15.0 weeks in casts [r6]. In a meta-analysis of 22 studies (646 Jones fractures), return to play was 98.8% with screw fixation and 71.6% non-operatively, and refracture overall was 10.2% [r1]. In elite athletes the complication rate was 22.5% and refracture was 8.6% [r15]. Evidence beyond the single RCT is mostly retrospective.", evidence: "moderate", recommendation: "recommended", refs: ["r6", "r1", "r15", "r7", "r3"] },
       { name: "Revision fixation with bone grafting (delayed union, nonunion or refracture)", description: "In 21 elite athletes with refracture or nonunion, revision intramedullary screw fixation with autologous bone graft or bone-marrow aspirate and demineralised bone matrix led to healing in all and a return to prior level at a mean of 12.3 weeks; one refracture occurred. The authors recommend a large solid screw (5.5 mm or larger) [r12]. The elite-athlete consensus reached unanimous agreement on adjunctive bone grafting without specifying indications in the abstract [r7].", evidence: "limited", recommendation: "consider", refs: ["r12", "r7"] },
@@ -221,10 +221,10 @@ export default {
       { name: "Education and protected weight-bearing", description: "Explain the zone, expected healing and why load is progressed by criteria. In zone 1, weight-bear as tolerated in a boot or supportive shoe. After Jones fixation follow the surgeon's protocol (one institutional protocol used 2 weeks non-weight-bearing, then protected weight-bearing in a boot, with 25%, 50%, 75% and 100% at weeks 3–6) [r5].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r5"] },
       { name: "Early range of motion and proximal strengthening", description: "Ankle range of motion, hip, knee and core strength and cardiovascular cross-training during the protected phase. These are started early in the post-operative protocol [r5].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r5"] },
       { name: "Progressive peroneal, calf and foot strengthening", description: "Eversion and calf strengthening and foot-intrinsic control once weight-bearing is allowed, then loaded calf work, balance and hopping as union is confirmed (clinical convention).", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
-      { name: "Criteria-based return to running, cutting and sport", description: "Progress on clinical and radiographic union, pain and functional tests, not on weeks alone. Aggressive rehabilitation is among the factors named in refracture, and an NFL series reported 12% refracture despite an accelerated protocol [r12,r9].", evidence: "limited", recommendation: "recommended", refs: ["r12", "r9"] },
+      { name: "Criteria-based return to running, cutting and sport", description: "Progress on clinical and radiographic union, pain and functional tests, not on weeks alone. Aggressive rehabilitation is among the factors named in refracture, and an NFL series reported 12% refracture despite an accelerated protocol [r12,r9]. No validated criteria exist (clinical convention).", evidence: "expert-opinion", recommendation: "recommended", refs: ["r12", "r9"] },
       { name: "Footwear and lateral-column offloading orthoses", description: "A stiff-soled shoe early, then a supportive sport shoe, and custom orthoses for the athlete with high lateral loading, as one NFL protocol did [r9]. The independent effect on healing is unknown.", evidence: "expert-opinion", recommendation: "consider", refs: ["r9"] },
-      { name: "Prolonged rigid immobilisation of zone 1 avulsions", description: "Rigid casting did not improve outcomes beyond the first weeks and delayed return to activity compared with soft dressings [r14,r18].", evidence: "limited", recommendation: "not-recommended", refs: ["r14", "r18"] },
-      { name: "Early return to sport before union", description: "Associated with refracture and nonunion. Wait for clinical and radiographic union and graded loading [r12,r9].", evidence: "limited", recommendation: "not-recommended", refs: ["r12", "r9"] }
+      { name: "Prolonged rigid immobilisation of zone 1 avulsions", description: "Rigid casting did not improve outcomes beyond the first weeks [r14], and a soft dressing allowed earlier return to activity in a lower-quality RCT [r18].", evidence: "limited", recommendation: "not-recommended", refs: ["r14", "r18"] },
+      { name: "Early return to sport before union", description: "One case series attributes refracture and nonunion partly to aggressive rehabilitation [r12]; wait for clinical and radiographic union and graded loading (clinical convention).", evidence: "very-limited", recommendation: "not-recommended", refs: ["r12", "r9"] }
     ],
     education: [
       "The type of fracture matters: a tuberosity avulsion usually heals well, but a Jones fracture has a poor blood supply and can be slow to heal.",
@@ -232,7 +232,8 @@ export default {
       "Do not return to sport until your surgeon or physiotherapist confirms healing. Rushing back is a common cause of refracture.",
       "Lateral foot pain during sport that does not settle should be checked early. It can be a stress fracture before it is a complete break.",
       "Keep fit with cycling, swimming and upper-body or core work while the foot is protected.",
-      "Persistent pain at the fracture site after 8–12 weeks needs a review for delayed healing."
+      "Persistent pain at the fracture site after about 8–12 weeks (clinical convention) needs a review for delayed healing.",
+      "Seek urgent medical help for severe or escalating pain with a tense foot, an open wound or exposed bone, numbness or a cold, pale foot, or (after surgery) fever, a red or discharging wound, calf pain or breathlessness."
     ]
   },
 
@@ -285,7 +286,7 @@ export default {
         name: "Return to sport",
         timeframe: "Weeks 8–16+ (criteria-based; athlete mean return 9.6 weeks after fixation [r1])",
         goals: ["Return to running, hopping, cutting and jumping", "Return to team training and then competition", "Hold lateral-column load tolerance as volume increases", "Plan long-term strength and load monitoring"],
-        precautions: ["Increase volume and intensity in steps and avoid rushing [r12,r9]", "Check footwear, surface and orthoses", "Do not return to competition while pain persists at the fracture site"],
+        precautions: ["Increase volume and intensity in steps and avoid rushing [r12]", "Check footwear, surface and orthoses", "Do not return to competition while pain persists at the fracture site"],
         exercises: [
           { name: "Single-leg hop in place, forward and lateral", dosage: "3 × 5–8 each leg, building to 3 × 10", cues: "Soft landing, stick for 2 s", figure: { pose: "ex-hop", view: "lateral" } },
           { name: "Walk–run program", dosage: "1 min run / 2 min walk for 20 min, 3 times a week, adding running every 1–2 sessions (clinical convention)", cues: "Quiet landings and an even load across the foot", figure: { pose: "run-toe-off", view: "lateral" } },
@@ -304,7 +305,7 @@ export default {
       "Clinical union (no tenderness at the fracture site) and radiographic union confirmed by the treating surgeon or physician [r6,r1]",
       "Pain-free full weight-bearing, running, cutting and jumping at or below 1/10, with no swelling or next-day flare",
       "Calf, peroneal and hop performance about 90% or more of the other side (clinical convention)",
-      "Completion of full, unrestricted team training for at least 2 weeks, with graded exposure rather than a sudden return [r12,r9]",
+      "Completion of full, unrestricted team training for at least 2 weeks, with graded exposure rather than a sudden return [r12]",
       "Footwear, orthoses and a maintenance strength and load-monitoring plan in place, agreed with the athlete, coach and surgeon"
     ],
     tests: ["Palpation of the fracture site and pain on loading", "Radiographs (and CT where union is uncertain) as directed by the surgeon", "Single-leg heel raise repetitions and height", "Single-leg hop tests (single, triple, side) with pain rating", "Resisted eversion strength by hand-held dynamometer", "Weekly training volume and next-day pain log"]
@@ -375,7 +376,7 @@ export default {
           { t: 0, text: "A basketball player runs and cuts hard on the right foot." },
           { t: 1.3, text: "The foot plants on its outer edge, with the ankle pointing down." },
           { t: 2.1, text: "The foot rolls into inversion and the peroneus brevis fights to hold it." },
-          { t: 3.0, text: "The peroneus brevis and the plantar fascia pull on the base of the fifth metatarsal." },
+          { t: 3.0, text: "The peroneus brevis and the plantar fascia are thought to pull on the base of the fifth metatarsal." },
           { t: 4.3, text: "The athlete feels a sharp pain on the outer foot and cannot push off." }
         ]
       },
@@ -408,12 +409,12 @@ export default {
         captions: [
           { t: 0, text: "The fifth metatarsal forms the outer border of the foot, with a tuberosity at its base." },
           { t: 1.1, text: "The peroneus brevis inserts on the base, and the lateral plantar fascia attaches next to it." },
-          { t: 1.7, text: "In a forced inversion they pull hard on the tuberosity." },
+          { t: 1.7, text: "In a forced inversion they are thought to pull hard on the tuberosity." },
           { t: 2.9, text: "The tuberosity fails: a zone 1 avulsion fracture. It has a good blood supply and usually heals." },
           { t: 5.4, text: "A different injury happens a little further along the bone, at the Jones zone." },
           { t: 6.4, text: "Here, repeated bending load builds a stress reaction in a region with a poor, watershed blood supply." },
           { t: 8.0, text: "A Jones fracture can follow. It heals slowly, and it may not heal at all without fixation." },
-          { t: 9.2, text: "Athletes are often offered a screw, since casting fails in up to 44%." }
+          { t: 9.2, text: "Athletes are often offered a screw, since casting failed in 44% in one trial." }
         ]
       },
       {
