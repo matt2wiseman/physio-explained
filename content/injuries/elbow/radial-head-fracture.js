@@ -75,7 +75,7 @@ export default {
     structures: [
       { name: "Radial head and neck", effect: "Split, marginal or comminuted fracture; fragment displacement can block rotation (standard mechanism; displacement above 4 mm or angulation above 30° worsened outcome in one trial [r8])" },
       { name: "Capitellar cartilage", effect: "Can be bruised or damaged by the same impact (clinical observation)" },
-      { name: "Collateral ligaments", effect: "Disrupted in 15% of occult-fracture cases on MRI in a small series [r13]; ligament injury is part of the terrible triad [r5]" },
+      { name: "Collateral ligaments", effect: "Disrupted in 3 of the 20 patients (15%) with an effusion and no visible fracture who had MRI [r13]; ligament injury is part of the terrible triad [r5]" },
       { name: "Interosseous membrane and distal radioulnar joint", effect: "Injured in Essex-Lopresti injuries, which are under-detected if wrist pain is not examined [r6]" },
       { name: "Joint effusion and fat pads", effect: "Haemarthrosis lifts the fat pads on a lateral radiograph [r13]" }
     ],
@@ -94,7 +94,7 @@ export default {
     systems: [
       { system: "Musculoskeletal chain", effect: "Associated wrist, forearm or elbow ligament injury changes the plan; screen the distal radioulnar joint and interosseous membrane [r6]." },
       { system: "Skeletal and metabolic", effect: "A low-energy radial head fracture, particularly in women, should prompt consideration of osteoporosis [r2]." },
-      { system: "Inflammatory", effect: "Haemarthrosis causes pain and stiffness; aspiration with local anaesthetic relieved pain in 92% of aspirated patients in one trial [r16]." },
+      { system: "Inflammatory", effect: "Haemarthrosis causes pain and stiffness; aspiration with local anaesthetic relieved pain in 92% in one trial [r16], but a Cochrane review rated the evidence very low quality and insufficient to judge effectiveness or safety [r1]." },
       { system: "Nervous system", effect: "Posterior interosseous nerve palsy is a risk of surgery near the radial neck [r14]." },
       { system: "Psychological and social", effect: "Worse patient-reported outcomes were associated with older age, comorbidity, socioeconomic deprivation, greater displacement and compensation proceedings [r7]." }
     ]
@@ -103,9 +103,9 @@ export default {
   grading: {
     system: "Mason classification (original 1954 types I–III, with the commonly added modified type IV)",
     grades: [
-      { grade: "Type I: undisplaced", description: "Undisplaced or minimally displaced fracture of the radial head (Mason 1954) [r1, r3]. A common threshold for a displaced fracture is at least 2 mm of articular step-off [r4].", prognosis: "Non-operative care with early movement gives good long-term outcomes: 57 of 100 patients in a long-term series had Mason I fractures, with mean DASH 5.8 at 10 years in the type I and II group combined [r7]." },
+      { grade: "Type I: undisplaced", description: "Undisplaced fracture of the radial head (Mason 1954) [r1]; the original paper was not available to read. A common threshold for a displaced fracture is at least 2 mm of articular step-off [r4].", prognosis: "Non-operative care with early movement gives good long-term outcomes: 57 of 100 patients in a long-term series had Mason I fractures, with mean DASH 5.8 at 10 years in the type I and II group combined [r7]." },
       { grade: "Type II: displaced partial articular fracture (simple displaced)", description: "A displaced marginal or partial articular fracture, not comminuted [r1]. RAMBO defines it as a partial articular fracture with at least 2 mm of step-off, less than 2 mm of gap and at least one-third of the articular surface, with no dislocation, interosseous ligament injury or other fracture [r4].", prognosis: "Non-operative treatment is the usual option for a stable fracture; one randomised trial of 45 patients found similar function at 12 months with or without surgery [r9]. In one comparison more complications occurred in the operated group [r15]." },
-      { grade: "Type III: comminuted fracture of the whole head", description: "A comminuted fracture involving the entire head (Mason 1954) [r1, r3]; the unstable or multifragmentary pattern is the usual surgical question.", prognosis: "The best operation is uncertain: a systematic review of two randomised trials gave weak evidence that arthroplasty beats ORIF [r11], and a network meta-analysis favoured arthroplasty over ORIF with metal implants but with very wide intervals [r12]." },
+      { grade: "Type III: comminuted fracture of the whole head", description: "A comminuted fracture (Mason 1954) [r1]; extension to the whole head is the usual description (clinical convention; the original paper was not available to read). The unstable or multifragmentary pattern is the usual surgical question.", prognosis: "The best operation is uncertain: a systematic review of two randomised trials gave weak evidence that arthroplasty beats ORIF [r11], and a network meta-analysis favoured arthroplasty over ORIF with metal implants but with very wide intervals [r12]." },
       { grade: "Type IV (modified): fracture with elbow dislocation", description: "Radial head fracture with elbow dislocation, added by later authors to the original classification (clinical convention; the modification papers were not retrieved). With a coronoid fracture it forms the terrible triad [r5].", prognosis: "Complications and reoperation are common in complex injuries; see elbow dislocation [r5]." }
     ]
   },
@@ -113,7 +113,7 @@ export default {
   timeframes: {
     summary: "Pain and swelling in stable isolated fractures settle over days to a few weeks, and early guided movement gave better range and function than a week of immobilisation [r8]. Union takes about 6–12 weeks (clinical convention). Function is usually excellent by 12 months: median DASH was 0.0 after surgery and 1.7 after non-operative care in a small randomised trial [r9]. At about 10 years the mean DASH was 5.8 after non-operative care [r7].",
     healing: [
-      { phase: "Haematoma and inflammation", startDay: 0, endDay: 7, description: "Pain, swelling and haemarthrosis; aspiration with local anaesthetic relieved pain in 92% in one trial [r16]" },
+      { phase: "Haematoma and inflammation", startDay: 0, endDay: 7, description: "Pain, swelling and haemarthrosis; aspiration with local anaesthetic relieved pain in 92% in one trial, but the overall evidence is very low quality [r16, r1]" },
       { phase: "Early guided motion (sling for comfort)", startDay: 2, endDay: 42, description: "Active motion started after a 2-day sling gave the best results in a three-protocol trial, better than 7 days in a cast [r8]" },
       { phase: "Soft and hard callus", startDay: 7, endDay: 84, description: "Fracture union through callus; cancellous radial head fractures may show little visible callus (typical bone biology)" },
       { phase: "Remodelling and strengthening", startDay: 42, endDay: 365, description: "Collagen and bone remodel under progressive load; patient-reported function is usually excellent by 12 months [r9]" }
@@ -130,7 +130,7 @@ export default {
 
   clinicalPresentation: {
     symptoms: [
-      "Lateral elbow pain after a fall onto the outstretched hand, worse with forearm rotation and gripping [r1]",
+      "Lateral elbow pain after a fall onto the outstretched hand [r1], often worse with forearm rotation and gripping (clinical observation)",
       "Swelling and a feeling of fullness at the elbow from haemarthrosis (clinical observation)",
       "Difficulty fully straightening the elbow or turning the palm up and down (clinical observation)",
       "Clicking, locking or a mechanical block to rotation if a displaced fragment is present (clinical observation)",
@@ -141,7 +141,7 @@ export default {
       "Pain or a block on passive and active forearm rotation, especially in supination and pronation at 90° of flexion",
       "Inability to fully extend the elbow: the elbow extension test [r17]",
       "Joint effusion on palpation and posterior fat pad elevation on radiograph [r13]",
-      "Valgus or varus laxity, instability or deformity, which indicates an associated ligament injury or dislocation [r5]"
+      "Valgus or varus laxity, instability or deformity, which suggests an associated ligament injury or dislocation (clinical reasoning; see the terrible triad [r5])"
     ]
   },
 
@@ -206,7 +206,7 @@ export default {
     imaging: [
       { modality: "Plain radiographs (AP, true lateral and radiocapitellar views)", indication: "After a fall with elbow pain and failure of the elbow extension test [r17]", findings: "Fracture line, displacement, comminution and fat pad elevation; a joint effusion with no visible fracture often hides an occult fracture [r13]." },
       { modality: "Ultrasound and repeat radiographs at 7–10 days", indication: "Suspected occult fracture with an effusion and no visible fracture", findings: "In 193 patients with an effusion and no visible fracture, ultrasound showed an intra-articular effusion in all, and cortical discontinuity (a direct sign of fracture) in 82%; repeat radiographs at 7–10 days showed a fracture in 95% (111 radial neck, 73 undisplaced radial head), and nine (5%) had no fracture confirmed and went on to MRI. This was a single-centre study without formal accuracy figures in the abstract [r18]." },
-      { modality: "CT", indication: "Comminuted or displaced fractures and surgical planning, and suspected coronoid or other fractures (clinical convention)", findings: "Shows fragment number, size and displacement; the surgical question is often whether the fracture is reconstructable [r11]." },
+      { modality: "CT", indication: "Comminuted or displaced fractures and surgical planning, and suspected coronoid or other fractures (clinical convention)", findings: "Shows fragment number, size and displacement; the surgical question is often whether the fracture is reconstructable (clinical convention)." },
       { modality: "MRI", indication: "Persistent pain with negative radiographs or suspected ligament injury (clinical convention)", findings: "In 20 adults with an effusion and no visible fracture, MRI found occult fractures in 75% and collateral ligament disruption in 15%, but it did not change management in that series [r13]." }
     ]
   },
@@ -221,7 +221,7 @@ export default {
     { name: "Essex-Lopresti injury", distinguishing: "A radial head fracture with wrist or forearm pain and distal radioulnar joint or interosseous membrane tenderness; there is no accepted definition [r6]." }
   ],
   redFlags: [
-    "Elbow deformity, instability or a radial head fracture with a dislocation or coronoid fracture: urgent orthopaedic review the same day, because this is a terrible triad or complex injury [r5].",
+    "Elbow deformity, instability or a radial head fracture with a dislocation or coronoid fracture: urgent orthopaedic review the same day (clinical convention), because this is a terrible triad or complex injury [r5].",
     "Wrist or forearm pain with a radial head fracture: suspect an Essex-Lopresti injury and arrange comparative radiographs and a dynamic assessment of the forearm [r6].",
     "Absent pulse, a cold or pale hand, severe forearm pain or tense swelling, or new numbness: send to emergency the same day (clinical convention).",
     "New finger or thumb extension weakness after surgery or manipulation: suspect posterior interosseous nerve palsy and contact the surgeon [r14].",
@@ -241,7 +241,7 @@ export default {
     physio: [
       { name: "Elbow extension test and early referral for radiographs", description: "Failure to extend the elbow fully after injury should prompt radiography; full extension had a negative predictive value of 98.4% in adults [r17]. Examine the wrist and forearm for an Essex-Lopresti injury [r6].", evidence: "moderate", recommendation: "recommended", refs: ["r17", "r6"] },
       { name: "Early active elbow and forearm movement (sling for 2 days, then active motion)", description: "In 180 patients, early mobilisation protocols gave better outcomes than a 7-day cast; immediate motion caused more pain in the first 3 days, and the 2-day sling then active motion protocol gave the best range, strength and function, particularly in displaced fractures [r8].", evidence: "moderate", recommendation: "recommended", refs: ["r8"] },
-      { name: "Prolonged immobilisation in a cast or rigid splint", description: "A week in a cast gave worse outcomes than early mobilisation in a randomised trial [r8]; stiffness remained a long-term complaint in 14% [r7].", evidence: "limited", recommendation: "not-recommended", refs: ["r8", "r7"] },
+      { name: "Prolonged immobilisation in a cast or rigid splint", description: "A week in a cast gave worse outcomes than early mobilisation in a randomised trial [r8]. Stiffness remained a long-term complaint in 14% of non-operatively treated patients [r7], but that cohort did not compare immobilisation, so the link is clinical reasoning.", evidence: "limited", recommendation: "not-recommended", refs: ["r8", "r7"] },
       { name: "Education, graded loading and return-to-activity planning", description: "Explain that most isolated stable fractures heal well, advise on pain-guided use of the arm, and set realistic expectations; older age, comorbidity, deprivation, displacement and compensation predicted worse outcomes in one cohort [r7]. No trial of specific strengthening programmes after radial head fracture was identified (clinical convention).", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Post-operative rehabilitation after ORIF or arthroplasty (follow the surgeon)", description: "No trial of rehabilitation protocols after radial head fixation or arthroplasty was identified in the sources reviewed, so follow the surgeon's protocol and restrictions (clinical convention).", evidence: "expert-opinion", recommendation: "consider", refs: [] },
       { name: "Forceful passive stretching or manipulation of a stiff elbow", description: "Aggressive stretching risks more pain and bone formation; heterotopic ossification occurred in 8 ORIF patients versus 1 non-operative patient in one comparison [r15]. Use active, graded motion instead (clinical reasoning).", evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r15"] }
@@ -285,7 +285,7 @@ export default {
           { name: "Scapular retraction with a light band (elbow at the side)", dosage: "3 × 12, daily", cues: "Keep the elbow close to the body", figure: { pose: "ex-row", view: "lateral", props: ["resistance-band"] } },
           { name: "Wrist flexion and extension with a light dumbbell (forearm supported)", dosage: "3 × 12, 3 s up and down, 3 times a week", cues: "Elbow supported on a table", figure: { pose: "ex-wrist-flexion", view: "lateral", props: ["dumbbell"] } }
         ],
-        progressionCriteria: ["Near-full active flexion and extension and a pain-free rotation arc compared with the other side", "No block or catching", "Pain at or below 2/10 with daily tasks", "Radiographic union or surgeon clearance before loading"]
+        progressionCriteria: ["Near-full active flexion and extension and a pain-free rotation arc compared with the other side", "No block or catching", "Pain at or below 2/10 with daily tasks", "Clinical healing (pain, no block) with surgeon or physician clearance before loading; radiographic union can be hard to see in cancellous radial head bone (clinical convention)"]
       },
       {
         name: "Build strength & load tolerance",
