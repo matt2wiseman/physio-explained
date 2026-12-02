@@ -19,7 +19,7 @@ export default {
     { label: "Peak age", value: "Young men: 83.3% male and mean age 26.1 years in arthroscopic stabilisation series; fracture-dislocations 35–55 years" },
     { label: "Incidence", value: "About 10% of shoulder instability; acute traumatic posterior dislocation 1.1 per 100,000 person-years, about 20 times rarer than anterior" }
   ],
-  overview: "Posterior shoulder instability accounts for about 10% of shoulder instability, and acute traumatic posterior dislocation is rare, with an incidence of 1.1 per 100,000 person-years, about 20 times lower than anterior dislocation [r1]. Because it is uncommon, it is often misdiagnosed or diagnosed late: more than 60% of posterior dislocations were misdiagnosed initially in one review [r2], and up to 79% in some studies [r3]. The usual causes are blunt force or axial load through a flexed, adducted and internally rotated arm, repetitive microtrauma in contact and overhead athletes [r1,r4], and the forced muscle contraction of an epileptic seizure, electric shock or electroconvulsive therapy [r3].\n\nTwo clinical pictures need different thinking. An acute locked dislocation, typically after a seizure, shock or high-energy trauma, is an emergency: the arm is fixed in internal rotation and the humeral head is often impacted on the posterior glenoid rim (a reverse Hill–Sachs lesion) [r3,r2]. Recurrent posterior subluxation in an athlete, for example a lineman, weightlifter or thrower, usually comes from repeated posteriorly directed loads that injure the posteroinferior labrum and capsule [r4]. Risk factors for recurrent instability include age under 40 years at the first event, dislocation during a seizure, a large reverse Hill–Sachs lesion and glenoid retroversion [r1].\n\nNon-operative rehabilitation is the usual first step for recurrent subluxation, and it works for many people: in a cohort of 81 patients with a posterior clunk on the jerk test, 50 of 54 shoulders (93%) with a painless jerk test responded to rehabilitation after a mean of 4 months, compared with 5 of 35 (16%) with a painful jerk test [r5]. When rehabilitation fails, arthroscopic posterior capsulolabral stabilisation gave low recurrence (7.4%) and high satisfaction (90.9%) in a systematic review of 48 studies and 2307 shoulders, though the evidence is observational [r6]. Bone-based procedures for retroversion or bone loss have much less reliable results [r7,r8].",
+  overview: "Posterior shoulder instability accounts for about 10% of shoulder instability, and acute traumatic posterior dislocation is rare, with an incidence of 1.1 per 100,000 person-years, about 20 times lower than anterior dislocation [r1]. Because it is uncommon, it is often misdiagnosed or diagnosed late: more than 60% of posterior dislocations were misdiagnosed initially in one review [r2], and up to 79% in some studies [r3]. The usual causes are blunt force or axial load through a flexed, adducted and internally rotated arm, repetitive microtrauma in contact and overhead athletes [r1,r4], and the forced muscle contraction of an epileptic seizure, electric shock or electroconvulsive therapy [r3].\n\nTwo clinical pictures need different thinking. An acute locked dislocation, typically after a seizure, shock or high-energy trauma, is an emergency: the arm is fixed in internal rotation and the humeral head is often impacted on the posterior glenoid rim (a reverse Hill–Sachs lesion) [r3,r2]. Recurrent posterior subluxation in an athlete, for example a lineman, weightlifter or thrower, usually comes from repeated posteriorly directed loads that injure the posteroinferior labrum and capsule [r4]. Risk factors for recurrent instability include age under 40 years at the first event, dislocation during a seizure, a large reverse Hill–Sachs lesion and glenoid retroversion [r1].\n\nNon-operative rehabilitation is the usual first step for recurrent subluxation, and it works for many people: in a cohort of 81 patients with a posterior clunk on the jerk test, 50 of 54 shoulders (93%) with a painless jerk test responded to rehabilitation after a mean of 4 months, compared with 5 of 35 (16%) with a painful jerk test [r5]. When rehabilitation fails, arthroscopic posterior capsulolabral stabilisation gave low recurrence (7.4%) and high satisfaction (90.9%) in a systematic review of 48 studies and 2307 shoulders, though the evidence is observational [r6]. Bone-based procedures for retroversion or bone loss have reported high failure and complication rates [r7,r8].",
 
   epidemiology: {
     text: "Posterior instability makes up about 10% of shoulder instability [r1,r6]. Acute traumatic posterior dislocation has an incidence of 1.1 per 100,000 person-years, about 20 times lower than anterior dislocation [r1]. Posterior fracture-dislocation accounts for about 0.9% of shoulder fracture-dislocations and tends to affect people aged 35–55 years with high functional demands; a missed initial diagnosis was reported in up to 79% in some studies [r3], and more than 60% of posterior dislocations were misdiagnosed initially by the treating orthopaedic surgeon in another review [r2]. In a systematic review of arthroscopic stabilisation (48 studies, 2307 shoulders) 83.3% of patients were male, with an average age of 26.1 years [r6]. Another systematic review of 25 studies (895 cases) found 82.7% were male and ages ranged from 14 to 66 years [r9].",
@@ -41,7 +41,7 @@ export default {
   },
 
   mechanism: {
-    summary: "The shoulder is driven backward when force passes along the humerus through a flexed, adducted and internally rotated arm, for example a fall onto the hand, a lineman's block, a press-up or a bench press. In a seizure, electric shock or electroconvulsive therapy, the internal rotators contract violently and overpower the external rotators, so the head is forced out backward [r3]. Repeated sub-injury loads in the same position injure the posteroinferior capsule and labrum without a single event [r4,r1].",
+    summary: "The shoulder is driven backward when force passes along the humerus through a flexed, adducted and internally rotated arm, for example a fall onto the hand, a lineman's block, a press-up or a bench press. In a seizure, electric shock or electroconvulsive therapy, forced muscle contraction drives the head out backward [r3]; the stronger internal rotators are thought to overpower the external rotators (proposed mechanism). Repeated sub-injury loads in the same position injure the posteroinferior capsule and labrum without a single event [r4,r1].",
     sequence: [
       "The arm is flexed, adducted and internally rotated, as in a block, push-up or fall onto the hand, so the humeral head sits against the posterior capsule and labrum.",
       "Force travels up the arm along the humerus, an axial load that pushes the head posteriorly out of the glenoid [r1].",
@@ -55,17 +55,17 @@ export default {
       { name: "Seizure, electric shock or electroconvulsive therapy", description: "Forced muscle contraction drives the head posteriorly. The diagnosis is frequently missed, and an axillary radiograph or CT scan reveals it [r3,r2]. Dislocation during a seizure also predicts recurrence [r1]." },
       { name: "Repetitive microtrauma in athletes", description: "Posteriorly directed axial loads in contact athletes produce posteroinferior labral tears over time [r4]. Pain is usually insidious and posterior, with 'clunking' or slipping in flexion and adduction [r4]." },
       { name: "Throwers", description: "SLAP tears can propagate posteroinferiorly (type VIII) through capsular contracture and muscle imbalance, and a thrower may report diminished control and accuracy [r4]." },
-      { name: "Voluntary or positional instability", description: "Some people can subluxate the shoulder posteriorly on demand. Case reports describe success with physiotherapy, but trauma can add an involuntary component that needs surgery [r11]." }
+      { name: "Voluntary or positional instability", description: "Some people can subluxate the shoulder posteriorly on demand. A case report notes that voluntary posterior instability is typically treated with physiotherapy, but its single patient needed surgery after a traumatic event added an involuntary component [r11]." }
     ]
   },
 
   anatomy: {
-    text: "The glenoid is shallow and tilted slightly backward, so the humeral head depends on soft tissue for posterior stability. The posterior capsule and posteroinferior labrum, together with the posterior band of the inferior glenohumeral ligament, resist posterior translation of the flexed, adducted and internally rotated arm. Dynamic stability comes from the rotator cuff, especially infraspinatus and teres minor, the posterior deltoid and the scapular muscles. The more retroverted the glenoid, the less bony support the head has posteriorly [r10]. The internal rotators (subscapularis, pectoralis major, latissimus dorsi and teres major) are stronger than the external rotators, which explains why seizures push the head back [r3].",
+    text: "The glenoid is shallow and tilted slightly backward, so the humeral head depends on soft tissue for posterior stability. The posterior capsule and posteroinferior labrum, together with the posterior band of the inferior glenohumeral ligament, resist posterior translation of the flexed, adducted and internally rotated arm. Dynamic stability comes from the rotator cuff, especially infraspinatus and teres minor, the posterior deltoid and the scapular muscles. The more retroverted the glenoid, the less bony support the head has posteriorly [r10]. The internal rotators (subscapularis, pectoralis major, latissimus dorsi and teres major) are stronger than the external rotators, which is thought to explain why seizures push the head back (proposed); forced muscle contraction is the recognised mechanism in seizures, electric shock and electroconvulsive therapy [r3].",
     structures: [
       { name: "Posteroinferior labrum and posterior capsule", role: "Static restraint to posterior translation; avulsed in a reverse Bankart lesion [r4]" },
       { name: "Posterior glenoid and glenoid version", role: "A retroverted or eroded posterior glenoid gives the head less bony support [r10]" },
       { name: "Infraspinatus and teres minor", role: "Dynamic posterior stabilisers and external rotators; their control is the focus of rehabilitation" },
-      { name: "Subscapularis and the internal rotators", role: "Strong internal rotators that can overpower the external rotators in seizures and electric shock [r3]" },
+      { name: "Subscapularis and the internal rotators", role: "Strong internal rotators; forced muscle contraction in seizures and electric shock drives the head backward [r3], and overpowering of the external rotators is the proposed explanation" },
       { name: "Anteromedial humeral head", role: "Site of the reverse Hill–Sachs impaction as the head locks on the posterior rim [r3]" },
       { name: "Scapular stabilisers (serratus anterior, lower trapezius)", role: "Position the glenoid under the head; scapular control is retrained in all programs" }
     ]
@@ -81,7 +81,7 @@ export default {
       { name: "Posterior superior labrum (SLAP extension)", effect: "In throwers a SLAP tear may extend posteroinferiorly (type VIII) [r4]" }
     ],
     muscles: [
-      { name: "Internal rotators (subscapularis, pectoralis major, latissimus dorsi, teres major)", effect: "Overpower the external rotators in a seizure or shock, driving the head posteriorly, and hold the arm in fixed internal rotation in a locked dislocation [r3,r2]" },
+      { name: "Internal rotators (subscapularis, pectoralis major, latissimus dorsi, teres major)", effect: "Forced contraction in a seizure or shock drives the head posteriorly [r3] (overpowering of the external rotators is proposed), and the arm is held without external rotation in a locked dislocation [r2]" },
       { name: "Infraspinatus, teres minor and posterior deltoid", effect: "Weak or inhibited, which reduces dynamic posterior control; their strengthening is central to non-operative care" },
       { name: "Scapular stabilisers", effect: "Altered activation and dyskinesis are common and need retraining" },
       { name: "Pectoralis major and surrounding muscles", effect: "Guarding and spasm lock the arm in internal rotation after an acute dislocation" }
@@ -93,7 +93,7 @@ export default {
     ],
     systems: [
       { system: "Nervous system", effect: "A seizure disorder drives a subset of dislocations and predicts recurrence [r1]; proprioception and reflex stabilisation are reduced after instability, so neuromuscular control is central to rehabilitation." },
-      { system: "Psychological", effect: "Apprehension in the provocative position and, in voluntary instability, psychosocial factors affect treatment; a patient with voluntary instability may do well with physiotherapy, but trauma can add an involuntary component [r11]." },
+      { system: "Psychological", effect: "Apprehension in the provocative position and, in voluntary instability, psychosocial factors affect treatment; a case report notes that voluntary instability is typically treated with physiotherapy, but its patient needed surgery after trauma added an involuntary component [r11]." },
       { system: "Musculoskeletal chain", effect: "Scapular dyskinesis, thoracic stiffness and trunk and hip control affect the load through the flexed, adducted arm in pushing and blocking." },
       { system: "Inflammatory", effect: "Synovitis and capsular irritation settle over weeks; persistent stiffness can follow a prolonged period of immobilisation after reduction." },
       { system: "Vascular and neural", effect: "Rarely, an axillary nerve or vascular injury accompanies a high-energy fracture-dislocation; check neurovascular status before and after any reduction." }
@@ -116,8 +116,8 @@ export default {
     healing: [
       { phase: "Reduction and protection (acute dislocation)", startDay: 0, endDay: 42, description: "Reduction and a period of protection according to the treating surgeon, then gradual movement; most people with a locked dislocation need specialist management." },
       { phase: "Settle and protect (recurrent subluxation)", startDay: 0, endDay: 28, description: "Avoid the provocative flexed, adducted and internally rotated loaded position, and begin scapular and posterior cuff activation." },
-      { phase: "Neuromuscular control and strength", startDay: 28, endDay: 120, description: "Progressive posterior cuff, scapular and kinetic-chain strengthening, rhythmic stabilisation and controlled loading toward the provocative position." },
-      { phase: "Return to loading and sport", startDay: 120, endDay: 260, description: "Graded pressing, blocking, push-up and contact exposure; return to play after stabilisation ranged from 4.3 to 8.6 months [r9]." }
+      { phase: "Neuromuscular control and strength", startDay: 28, endDay: 168, description: "Progressive posterior cuff, scapular and kinetic-chain strengthening, rhythmic stabilisation and controlled loading toward the provocative position." },
+      { phase: "Return to loading and sport", startDay: 168, endDay: 260, description: "Graded pressing, blocking, push-up and contact exposure; return to play after stabilisation ranged from 4.3 to 8.6 months [r9]." }
     ],
     milestones: [
       { label: "Sling off, comfortable range (after surgery)", day: 42, note: "Typical; follow the surgeon's protocol (clinical convention)" },
@@ -167,7 +167,7 @@ export default {
       "AC joint and bicipital groove to exclude other pain sources"
     ],
     rangeOfMotion: [
-      "Acute: lack of passive external rotation and abduction suggests a locked dislocation; do not force external rotation [r2]",
+      "Acute: lack of external rotation and abduction suggests a locked dislocation [r2]; do not force external rotation (clinical convention)",
       "Recurrent subluxation: usually full range, but posterior subluxation may be provoked at 90° flexion with horizontal adduction",
       "Compare external and internal rotation at the side and at 90° abduction with the other side",
       "Beighton score to screen for generalised hypermobility (cut-offs vary with age and sex)"
@@ -192,12 +192,12 @@ export default {
     ],
     specialTests: [
       { name: "Jerk test", purpose: "Posteroinferior labral lesion and posterior subluxation", procedure: "Seated, arm abducted to about 90° and internally rotated with the elbow flexed. The examiner applies an axial load through the humerus toward the scapula while moving the arm horizontally across the body.", positive: "A sudden clunk or jerk as the head subluxes posteriorly, with or without pain, and a clunk with the arm moved back as it relocates. Pain during the jerk test predicted failure of non-operative treatment: 84% of painful-jerk shoulders failed rehabilitation versus 7% of painless-jerk shoulders [r5]. Accuracy figures come from one study with arthroscopic verification, and likelihood ratios from a systematic review of single high-quality studies in selected populations that probably overestimate accuracy [r14,r15].", sensitivity: "73%", specificity: "98%", lrPositive: "34.71", lrNegative: "0.27", refs: ["r14", "r15", "r5"] },
-      { name: "Kim test", purpose: "Posteroinferior labral lesion", procedure: "Seated, arm elevated to about 90° in the scapular plane with an axial load applied through the humerus; the arm is then elevated further and a downward and backward force is applied to the proximal arm.", positive: "Sudden onset of posterior shoulder pain with or without a click or clunk [r14]. The test was more sensitive for predominantly inferior labral lesions and the jerk test for predominantly posterior lesions; sensitivity rose to 97% when the two were combined [r14]. Interexaminer reliability was 0.91 in the same study [r14].", sensitivity: "80%", specificity: "94%", lrPositive: "12.62", lrNegative: "0.21", refs: ["r14", "r15"] },
+      { name: "Kim test", purpose: "Posteroinferior labral lesion", procedure: "Seated, arm elevated to about 90° in the scapular plane with an axial load applied through the humerus; the arm is then elevated further and a downward and backward force is applied to the proximal arm.", positive: "Sudden onset of posterior shoulder pain and a click, with or without a clunk [r14]. The test was more sensitive for predominantly inferior labral lesions and the jerk test for predominantly posterior lesions; sensitivity rose to 97% when the two were combined [r14]. Interexaminer reliability was 0.91 in the same study [r14].", sensitivity: "80%", specificity: "94%", lrPositive: "12.62", lrNegative: "0.21", refs: ["r14", "r15"] },
       { name: "Posterior stress test (posterior apprehension test)", purpose: "Posterior instability", procedure: "Supine or seated with the arm flexed to about 90°, adducted and internally rotated. The examiner applies a posterior force along the humerus and may add horizontal adduction.", positive: "Apprehension, pain or reproduction of the patient's slipping sensation, or increased posterior translation compared with the other side. No sensitivity or specificity figures for this test were traced in the sources reviewed, so none are quoted.", refs: [] },
       { name: "Sulcus sign and Beighton score", purpose: "Screen for generalised laxity or multidirectional instability", procedure: "Sulcus sign: with the arm at the side, apply downward traction and look for a sulcus below the acromion. Beighton score: nine-point hypermobility screen.", positive: "A visible sulcus that does not reduce in external rotation suggests inferior laxity; a high Beighton score suggests generalised hypermobility. No accuracy figures from the sources reviewed are quoted for these tests in posterior instability.", refs: [] }
     ],
     clinicalRules: [
-      { name: "Think locked posterior dislocation", description: "A history of a seizure, electric shock or a fall onto a flexed, adducted arm, plus lack of external rotation and abduction, subtle posterior fullness and anterior flatness, should prompt a posterior dislocation work-up with a scapular-plane radiograph and, if needed, CT [r2,r3]. An AP radiograph alone can be normal." },
+      { name: "Think locked posterior dislocation", description: "A history of a seizure, electric shock or a fall onto a flexed, adducted arm, plus lack of external rotation and abduction, subtle posterior fullness and anterior flatness, should prompt a posterior dislocation work-up with a scapular-plane radiograph and, if needed, CT [r2,r3]. An AP radiograph alone can miss it (clinical convention); a scapular-plane trauma series must always be obtained [r2]." },
       { name: "Painful versus painless jerk predicts rehabilitation response", description: "In a cohort of 81 patients with posteroinferior instability and a clunk on the jerk test, 93% of painless-jerk shoulders responded to at least 6 months of rehabilitation compared with 16% of painful-jerk shoulders; all 34 that failed had a posteroinferior labral lesion [r5]. Use this to set expectations and to time a surgical opinion." }
     ],
     outcomeMeasures: [
@@ -208,7 +208,7 @@ export default {
       { name: "Closed Kinetic Chain Upper Extremity Stability Test and seated single-arm shot-put", use: "Functional return-to-sport tests [r13]" }
     ],
     imaging: [
-      { modality: "Plain radiographs (AP, scapular Y, axillary)", indication: "All suspected posterior dislocations; first-line after injury", findings: "Direction of the dislocation, impression fracture and tuberosity or neck fracture. The AP film can look nearly normal, so a scapular-plane trauma series or axillary view must be obtained [r2]." },
+      { modality: "Plain radiographs (AP, scapular Y, axillary)", indication: "All suspected posterior dislocations; first-line after injury", findings: "Direction of the dislocation, impression fracture and tuberosity or neck fracture. The AP film can look nearly normal (clinical convention), so a scapular-plane trauma series, with an axillary view where needed, must be obtained [r2]." },
       { modality: "CT", indication: "Confirmed or suspected locked dislocation, bone loss or planning", findings: "Size and location of the reverse Hill–Sachs lesion, glenoid version and attritional bone loss; clearly defined treatment thresholds for posterior glenoid bone loss have not been established [r4]." },
       { modality: "MRI or MR arthrography", indication: "Recurrent subluxation or pain, planning of surgery", findings: "Avulsion of the labrum from the posteroinferior glenoid and capsular redundancy [r4]; glenoid version can be measured with the glenoid vault method [r10]." },
       { modality: "Ultrasound", indication: "Older patients with weakness, to look for a cuff tear", findings: "Cuff tear and effusion; limited value for the posteroinferior labrum" }
@@ -236,11 +236,11 @@ export default {
   ],
 
   management: {
-    principles: "Separate the acute locked dislocation from recurrent subluxation. An acute dislocation needs imaging, neurovascular assessment and specialist reduction or surgery. For recurrent subluxation, start with a structured rehabilitation program of at least 6 months, which succeeded in 93% of painless-jerk shoulders in a retrospective cohort [r5]. Offer arthroscopic stabilisation when rehabilitation fails, symptoms are disabling or instability is traumatic in a young athlete, and counsel that outcomes are good in observational series [r6,r12] but return to the previous level is less certain in throwers [r12]. Bone-based procedures for retroversion or bone loss carry much higher failure and complication rates and need specialist input [r7,r8]. Decide together, based on the person's age, sport, glenoid shape and goals.",
+    principles: "Separate the acute locked dislocation from recurrent subluxation. An acute dislocation needs imaging, neurovascular assessment and specialist reduction or surgery. For recurrent subluxation, start with a structured rehabilitation program of at least 6 months, which succeeded in 93% of painless-jerk shoulders in a retrospective cohort [r5]. Offer arthroscopic stabilisation when rehabilitation fails, symptoms are disabling or instability is traumatic in a young athlete, and counsel that outcomes are good in observational series [r6,r12] but return to the previous level is less certain in throwers [r12]. Bone-based procedures for retroversion or bone loss have reported high rates of recurrent instability or complications (bone block 0% to 73% recurrence [r7]; glenoid osteotomy 20% persistent instability and 34% complications [r8]) and need specialist input. Arthroscopic stabilisation for a traumatic event in a young athlete is a clinical convention rather than a sourced indication. Decide together, based on the person's age, sport, glenoid shape and goals.",
     medical: [
       {
         name: "Imaging, then closed reduction of an acute dislocation",
-        description: "Scapular-plane or axillary radiographs and often CT before and after reduction, with a neurovascular check [r2,r3]. Reduction under adequate analgesia or sedation, followed by protection according to local protocol. Treatment options for locked or fracture-dislocations range from non-surgical methods to humeral head reconstruction or arthroplasty, with no clear consensus on definitive guidelines [r3].",
+        description: "Scapular-plane or axillary radiographs and often CT before and after reduction, with a neurovascular check [r2,r3]. Reduction by a specialist team under adequate analgesia or sedation, followed by protection according to local protocol (clinical convention); a locked or fracture-dislocation may not be reducible by closed means. Treatment options for locked or fracture-dislocations range from non-surgical methods to humeral head reconstruction or arthroplasty, with no clear consensus on definitive guidelines [r3].",
         evidence: "expert-opinion", recommendation: "recommended", refs: ["r2", "r3"]
       },
       {
@@ -255,8 +255,8 @@ export default {
       },
       {
         name: "Posterior glenoid bone block augmentation",
-        description: "In a systematic review of 17 studies (269 shoulders), recurrent instability ranged from 0% to 73% and revision from 0% to 67%, and patient-reported outcomes did not reliably improve; the authors concluded there were high rates of clinical failure [r7]. Reserved for surgeon-selected cases with substantial bone deficiency; not a routine first option.",
-        evidence: "limited", recommendation: "not-recommended", refs: ["r7"]
+        description: "In a systematic review of 17 studies (269 shoulders), recurrent instability ranged from 0% to 73% and revision from 0% to 67%, and patient-reported outcomes did not reliably improve; the authors concluded there were high rates of clinical failure [r7]. The review did not make a recommendation for or against the procedure and could not judge one technique against another. Reserved for specialist-selected cases with substantial bone deficiency (clinical convention); not a routine first option.",
+        evidence: "limited", recommendation: "consider", refs: ["r7"]
       },
       {
         name: "Posterior opening wedge glenoid osteotomy for excessive retroversion",
@@ -267,12 +267,12 @@ export default {
     physio: [
       {
         name: "Structured non-operative rehabilitation for recurrent posterior subluxation",
-        description: "A program of at least 6 months of posterior cuff, scapular, deltoid and kinetic-chain strengthening and neuromuscular control, avoiding the provocative loaded flexed-adducted-internally rotated position early. In a retrospective review of prospectively collected data, 50 of 54 shoulders (93%) with a painless jerk test responded after a mean of 4 months, but only 5 of 35 (16%) with a painful jerk test, and every shoulder that failed had a posteroinferior labral lesion [r5]. The evidence is one retrospective cohort and case-level reports.",
+        description: "A program of at least 6 months (the length of rehabilitation in the cohort below [r5]); the content, posterior cuff, scapular, deltoid and kinetic-chain strengthening and neuromuscular control while avoiding the provocative loaded flexed-adducted-internally rotated position early, is clinical convention, and arthroscopic repair is reserved for symptoms refractory to nonoperative treatment [r4]. In a retrospective review of prospectively collected data, 50 of 54 shoulders (93%) with a painless jerk test responded after a mean of 4 months, but only 5 of 35 (16%) with a painful jerk test, and every shoulder that failed had a posteroinferior labral lesion [r5]. The evidence is one retrospective cohort and case-level reports.",
         evidence: "limited", recommendation: "recommended", refs: ["r5"]
       },
       {
         name: "Activity and technique modification",
-        description: "Temporarily modify pressing, push-up and blocking loads that drive the head backward (grip width, depth, neutral grip, scapular control), then reintroduce them in a graded way. Repetitive loading in the provocative position is the commonest cause in athletes [r4,r1].",
+        description: "Temporarily modify pressing, push-up and blocking loads that drive the head backward (grip width, depth, neutral grip, scapular control), then reintroduce them in a graded way. Repetitive microtrauma in the provocative position is a usual cause of posterior instability in contact and overhead athletes [r4,r1]; the specific technique changes are clinical convention.",
         evidence: "expert-opinion", recommendation: "recommended", refs: ["r4"]
       },
       {
@@ -282,12 +282,12 @@ export default {
       },
       {
         name: "Education and expectation setting",
-        description: "Explain the pattern, the importance of the painless-jerk finding for the likelihood of success, the need for a long program, and when to revisit surgery. Screen for voluntary instability and psychosocial factors, which respond differently [r11].",
+        description: "Explain the pattern, the importance of the painless-jerk finding for the likelihood of success, the need for a long program, and when to revisit surgery. Screen for voluntary instability and psychosocial factors, which may need a different approach (a single case report [r11]).",
         evidence: "expert-opinion", recommendation: "recommended", refs: ["r5", "r11"]
       },
       {
         name: "Forcing external rotation or manipulating a suspected locked dislocation",
-        description: "A suspected locked posterior dislocation can be impacted behind the glenoid rim, and forced rotation risks fracturing the head or neck. Image first and refer [r2,r3].",
+        description: "A suspected locked posterior dislocation can be impacted behind the glenoid rim, and forced rotation risks fracturing the head or neck (clinical convention). A scapular-plane trauma series must always be obtained in shoulder trauma, and a CT scan may be necessary [r2]. Image first and refer.",
         evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r2", "r3"]
       }
     ],
@@ -307,7 +307,7 @@ export default {
         name: "Settle and protect",
         timeframe: "Weeks 0–4",
         goals: ["Settle pain and irritability", "Avoid provoking posterior subluxation", "Begin scapular and posterior cuff activation", "Educate on the position to avoid"],
-        precautions: ["Avoid loaded flexion, adduction and internal rotation (push-ups, bench press, blocking, sleeping on the arm across the chest)", "After surgery, follow the surgeon's sling and range restrictions", "Do not force external rotation in the acute phase before dislocation is excluded [r2]"],
+        precautions: ["Avoid loaded flexion, adduction and internal rotation (push-ups, bench press, blocking, sleeping on the arm across the chest)", "After surgery, follow the surgeon's sling and range restrictions", "Do not force external rotation in the acute phase before dislocation is excluded (clinical convention)"],
         exercises: [
           { name: "Pendulum (Codman) swings", dosage: "3 × 30–60 s, 3–4 times daily", cues: "Let the arm hang loose and swing by moving the trunk", figure: { pose: "ex-pendulum", view: "lateral" } },
           { name: "Scapular setting (retraction and depression)", dosage: "10 × 5 s, 3–4 times daily", cues: "Draw the shoulder blades back and down without shrugging" },
@@ -346,7 +346,7 @@ export default {
       },
       {
         name: "Return to sport",
-        timeframe: "Months 6–9 (longer after surgery)",
+        timeframe: "Months 6–9 non-operatively; after surgery, follow the surgeon's criteria-based timeline",
         goals: ["Develop upper-limb power and plyometric tolerance", "Return to pressing, blocking and contact with graded exposure", "Restore sport-specific skills"],
         precautions: ["Introduce contact only when all return-to-sport criteria are met", "Return after stabilisation ranged from 4.3 to 8.6 months and is criteria-based [r9]"],
         exercises: [
@@ -380,7 +380,7 @@ export default {
     ]
   },
 
-  prognosis: "For recurrent subluxation managed non-operatively, 93% of shoulders with a painless jerk test responded to rehabilitation at a mean of 4 months, while 84% with a painful jerk test failed and all of those that failed had a posteroinferior labral lesion [r5]. After arthroscopic stabilisation (48 studies, 2307 shoulders), 90.9% were satisfied, recurrent instability occurred in 7.4% and revision in 5.2%; 16.6% had residual pain, and return to play was 86.4%, with 68.0% at the same or higher level [r6]. Return to the same level ranged from 50.0% to 100% overall, 69.2% to 100% in collision athletes and 55.6% to 100% in overhead athletes [r9], and throwers are less likely than contact athletes to return to the preinjury level [r12]. Failure rates of up to 14% have been reported after arthroscopic repair, and revision outcomes are poor (satisfaction 15% to 25%) [r16]. Bone-based procedures have high failure rates [r7,r8]. A missed locked dislocation can leave a stiff, painful shoulder and a larger head defect, but long-term outcomes of untreated posterior dislocation were not quantified in the sources reviewed.",
+  prognosis: "For recurrent subluxation managed non-operatively, 93% of shoulders with a painless jerk test responded to rehabilitation at a mean of 4 months, while 84% with a painful jerk test failed and all of those that failed had a posteroinferior labral lesion [r5]. After arthroscopic stabilisation (48 studies, 2307 shoulders), 90.9% were satisfied, recurrent instability occurred in 7.4% and revision in 5.2%; 16.6% had residual pain, and return to play was 86.4%, with 68.0% at the same or higher level [r6]. Return to the same level ranged from 50.0% to 100% overall, 69.2% to 100% in collision athletes and 55.6% to 100% in overhead athletes [r9], and throwers are less likely than contact athletes to return to the preinjury level [r12]. Failure rates of up to 14% have been reported after arthroscopic repair, and revision outcomes are poor (satisfaction 15% to 25%) [r16]. Bone-based procedures have reported high rates of recurrent instability or complications [r7,r8]. A missed locked dislocation can leave a stiff, painful shoulder and a larger head defect, but long-term outcomes of untreated posterior dislocation were not quantified in the sources reviewed.",
   prevention: [
     "Maintain posterior cuff, scapular and trunk strength, especially in linemen, weightlifters and throwers",
     "Technique review for pressing, push-ups and blocking: avoid repeated loaded flexion-adduction-internal rotation without scapular control",
@@ -439,11 +439,11 @@ export default {
         impacts: [{ t: 3.0, at: "shoulderR" }],
         slowmo: [{ t: [2.3, 3.5], rate: 0.3 }],
         captions: [
-          { t: 0, text: "A lineman steps in to block with the right arm out in front." },
-          { t: 1.3, text: "The arm reaches forward, flexed and adducted across the body." },
-          { t: 2.5, text: "The arm takes the load, and force travels up it into the shoulder." },
+          { t: 0, text: "A contact-sport player prepares to block or break a fall with the arms out in front." },
+          { t: 1.3, text: "The right arm reaches forward, flexed, ahead of the body." },
+          { t: 2.5, text: "The hand takes the load, and force travels up the arm into the shoulder." },
           { t: 3.1, text: "The axial load drives the humeral head backward out of the socket." },
-          { t: 4.5, text: "The arm stays locked in internal rotation, and a seizure or shock can cause the same injury." }
+          { t: 4.5, text: "A seizure or electric shock can cause the same injury through forced muscle contraction, with no impact." }
         ]
       },
       {
@@ -481,8 +481,8 @@ export default {
           { t: 2.6, text: "The posterior labrum and capsule detach from the glenoid rim." },
           { t: 3.6, text: "The head slides behind the glenoid." },
           { t: 5.4, text: "The front of the head is dented against the posterior rim: a reverse Hill–Sachs lesion." },
-          { t: 6.6, text: "Blood fills the joint, and the arm locks in internal rotation." },
-          { t: 8.0, text: "After reduction the labral tear remains, which is why instability can recur." }
+          { t: 6.6, text: "Blood fills the joint. While the head stays impacted behind the rim, the arm cannot rotate outward." },
+          { t: 8.0, text: "After reduction, a labral tear may remain, which is one reason instability can recur." }
         ]
       },
       {
@@ -491,7 +491,7 @@ export default {
           { t: 0, stage: "healthy" }, { t: 0.9, stage: "loaded" }, { t: 1.8, stage: "overload" }, { t: 2.6, stage: "failure" },
           { t: 3.5, stage: "haemorrhage" }, { t: 4.7, stage: "inflammation" }, { t: 6.0, stage: "proliferation" }, { t: 7.5, stage: "remodelling" }
         ],
-        timeLabels: [{ t: 4.7, text: "Days 0–7" }, { t: 6.0, text: "Weeks 1–6" }, { t: 7.5, text: "Months 2–12" }],
+        timeLabels: [{ t: 4.7, text: "Days 0–7" }, { t: 6.0, text: "Weeks 1–6" }, { t: 7.5, text: "Weeks 6–52" }],
         captions: [
           { t: 0, text: "Healthy posterior capsulolabral collagen: crimped, aligned type I fibres." },
           { t: 0.9, text: "Axial loading straightens the crimp and loads the fibres." },

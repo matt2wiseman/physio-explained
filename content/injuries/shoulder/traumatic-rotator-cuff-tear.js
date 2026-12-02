@@ -27,7 +27,7 @@ export default {
       intrinsic: [
         "Older age, when underlying tendon degeneration is common: rotator cuff abnormalities become more prevalent with each decade of age [r2]",
         "Male sex: traumatic tears were largely in men [r1]",
-        "Pre-existing tendinopathy or an asymptomatic tear that is then extended by injury [r2]",
+        "Pre-existing tendinopathy or an asymptomatic tear that is then extended by injury (proposed; cuff abnormality is common in asymptomatic people [r2])",
         "Shoulder dislocation after the age of 40 years [r5]",
         "Nerve injury with a dislocation (associated with concomitant cuff tears) [r5]"
       ],
@@ -35,23 +35,23 @@ export default {
         "A fall onto the outstretched or abducted arm [r1]",
         "A forceful pull or sudden heavy eccentric load on the arm (for example catching a falling load or grabbing a rail)",
         "Contact and collision sports, and overhead or throwing athletes with a dislocation [r5]",
-        "High-energy trauma in younger people, in whom cuff tears are uncommon [r9]"
+        "High-energy trauma in younger people (uncommon; no cuff tears were found in 63 arthroscoped patients under 24 with a first anterior dislocation [r9])"
       ]
     }
   },
 
   mechanism: {
-    summary: "A traumatic tear usually follows a fall onto the outstretched or abducted arm, or a sudden forceful pull, in which the cuff tendons are overloaded eccentrically while the arm is abducted and externally rotated [r1]. The load exceeds the tensile capacity of the tendon, which is often already degenerate. The failure typically starts in the supraspinatus near its footprint on the greater tuberosity and can extend posteriorly to infraspinatus and anteriorly to the rotator interval and subscapularis.",
+    summary: "A traumatic tear usually follows a fall onto the outstretched or abducted arm, or a sudden forceful pull; in the systematic review the arm was typically abducted and externally rotated [r1]. The cuff tendons are thought to be overloaded eccentrically (proposed mechanism). The load exceeds the tensile capacity of the tendon, which is often already degenerate. The failure typically starts in the supraspinatus near its footprint on the greater tuberosity and can extend posteriorly to infraspinatus and anteriorly to the rotator interval and subscapularis.",
     sequence: [
       "A fall, slip or forceful pull loads an arm that is abducted and often externally rotated.",
       "The cuff muscles contract eccentrically to resist the load, but the force exceeds the tensile capacity of the tendon, especially a tendon already degenerate.",
       "Fibres fail near the supraspinatus footprint (the 'critical zone'), producing a partial or full-thickness tear or an avulsion from the greater tuberosity.",
       "The tear can extend posteriorly into infraspinatus and anteriorly through the rotator interval into subscapularis, which was torn in 78% of shoulders in one review [r1].",
       "The muscle pulls the torn tendon end medially (retraction), bleeding fills the joint and bursa, and the person feels sudden pain and immediate weakness.",
-      "If a large tear is not repaired, the cuff loses its ability to centre the humeral head, and tears can enlarge with time, particularly full-thickness tears [r10]."
+      "If a large tear is not repaired, the cuff may lose its ability to centre the humeral head (proposed). In a cohort of mostly degenerative symptomatic tears treated non-operatively, tears enlarged with time, particularly full-thickness tears [r10]."
     ],
     variants: [
-      { name: "Acute tear in a previously healthy tendon", description: "Uncommon, higher energy injury, mostly in younger people, sometimes with avulsion from the greater tuberosity. Cuff tears are rare in young patients after dislocation [r9]." },
+      { name: "Acute tear in a previously healthy tendon", description: "Thought to be uncommon and higher energy, mostly in younger people, sometimes with avulsion from the greater tuberosity (clinical convention). No cuff tears were found in 63 arthroscoped patients under 24 with a first-time anterior dislocation [r9]." },
       { name: "Acute-on-chronic extension of a degenerate tear", description: "A previously quiet or mildly symptomatic degenerate tendon or small tear is extended by a fall or forceful movement. Age-related cuff abnormality is common [r2]." },
       { name: "Tear with shoulder dislocation (age over 40)", description: "Persistent pain or weakness after dislocation often indicates a concomitant cuff tear, especially in people over 40 years or with nerve injury [r5]." },
       { name: "Isolated subscapularis or anterior tear", description: "Follows forced external rotation or extension of an adducted or abducted arm, with anterior shoulder pain and weak internal rotation. Subscapularis was torn in 78% of traumatic tears in one review [r1]." },
@@ -72,7 +72,7 @@ export default {
   },
 
   pathophysiology: {
-    tissueDamage: "In an acute traumatic tear, tendon fibres fail under eccentric overload near the footprint of supraspinatus, either through a weak, degenerate area or by avulsion from the greater tuberosity. The tear may be partial or full-thickness, and extends along the tendon or into neighbouring tendons: in a systematic review of traumatic tears, supraspinatus was involved in 84%, infraspinatus in 39% and subscapularis in 78%, with 22% under 3 cm, 36% between 3 and 5 cm and 42% over 5 cm [r1]. Cuff degeneration is common with age even in asymptomatic people [r2], so an acute event is often superimposed on a tendon that already had a structural weakness.\n\nAfter the tear, the muscle pulls the tendon edge medially, and the muscle atrophies and accumulates fat if the cuff is not loaded. In a retrospective MRI study of 59 non-operatively treated symptomatic tears (mean age 58.8 years), tears progressed in size more often when followed for over 18 months (48% versus 19%), more often in full-thickness than partial-thickness tears (52% versus 8%), and more often in patients over 60 (54% versus 17%); atrophy was seen in 24% of full-thickness tears, and fatty infiltration was associated with progression [r10]. This is the biological reason that a large traumatic tear with acute weakness is assessed early.",
+    tissueDamage: "In an acute traumatic tear, tendon fibres fail under eccentric overload near the footprint of supraspinatus, either through a weak, degenerate area or by avulsion from the greater tuberosity. The tear may be partial or full-thickness, and extends along the tendon or into neighbouring tendons: in a systematic review of traumatic tears, supraspinatus was involved in 84%, infraspinatus in 39% and subscapularis in 78%, with 22% under 3 cm, 36% between 3 and 5 cm and 42% over 5 cm [r1]. Cuff degeneration is common with age even in asymptomatic people [r2], so an acute event is often superimposed on a tendon that already had a structural weakness.\n\nAfter the tear, the muscle pulls the tendon edge medially, and the muscle atrophies and accumulates fat if the cuff is not loaded. In a retrospective MRI study of 59 non-operatively treated symptomatic tears (mean age 58.8 years), tears progressed in size more often when followed for over 18 months (48% versus 19%), more often in full-thickness than partial-thickness tears (52% versus 8%), and more often in patients over 60 (54% versus 17%); atrophy was seen in 24% of full-thickness tears, and fatty infiltration was associated with progression [r10]. These were symptomatic tears in an unselected non-operative cohort, not specifically traumatic tears, so this is indirect support for assessing a large traumatic tear with acute weakness early.",
     structures: [
       { name: "Supraspinatus tendon (footprint and critical zone)", effect: "Fibre failure or avulsion from the greater tuberosity; torn in 84% of traumatic tears in one review [r1]" },
       { name: "Subscapularis tendon", effect: "Frequently torn in traumatic tears (78%) and easily missed [r1]" },
@@ -107,21 +107,21 @@ export default {
     grades: [
       { grade: "Partial-thickness tear", description: "Articular-sided, bursal-sided or intratendinous tear that does not pass completely through the tendon. Commonly graded by depth.", prognosis: "In an MRI follow-up of non-operatively treated tears, 8% of partial-thickness tears increased in size versus 52% of full-thickness tears [r10]." },
       { grade: "Full-thickness, small to medium (under 3 cm)", description: "Complete tear through the tendon thickness, limited to supraspinatus or the supraspinatus and part of infraspinatus; 22% of traumatic tears in one review were under 3 cm [r1].", prognosis: "Often repairable with good tendon quality; the optimal management in traumatic tears is uncertain [r1]." },
-      { grade: "Full-thickness, large (3–5 cm)", description: "Involves more than one tendon (for example supraspinatus and infraspinatus, or supraspinatus and subscapularis); 36% of traumatic tears in one review [r1].", prognosis: "Early orthopaedic review is advised, especially with acute weakness." },
-      { grade: "Massive (over 5 cm or two or more tendons)", description: "Large retracted tear, often with subscapularis involvement; 42% of traumatic tears in one review were over 5 cm [r1].", prognosis: "Higher risk of fatty infiltration, superior head migration and pseudoparalysis; repair may not be possible." },
+      { grade: "Full-thickness, large (3–5 cm)", description: "Often involves more than one tendon (for example supraspinatus and infraspinatus, or supraspinatus and subscapularis); size bands are a classification convention, and 36% of traumatic tears in one review measured 3 to 5 cm [r1].", prognosis: "Early orthopaedic review is advised, especially with acute weakness." },
+      { grade: "Massive (over 5 cm)", description: "Large retracted tear, often with subscapularis involvement; 42% of traumatic tears in one review were over 5 cm [r1].", prognosis: "Higher risk of fatty infiltration, superior head migration and pseudoparalysis; repair may not be possible." },
       { grade: "Muscle quality modifier (fatty infiltration and atrophy)", description: "The degree of fatty infiltration and atrophy on MRI or ultrasound is assessed separately from tear size.", prognosis: "Fatty infiltration was associated with progression in tear size [r10]." }
     ]
   },
 
   timeframes: {
-    summary: "Timing of repair matters most in the first weeks for acute full-thickness tears, although the evidence is old and limited. A small series reported best function when repair was done within 3 weeks [r7], and a systematic review reported a mean time to surgery of 66 days with insufficient data to recommend early repair firmly [r1]. Recovery after repair takes many months, and the phases below are typical clinical ranges.",
+    summary: "The best time for repair of an acute full-thickness tear is uncertain, and the evidence is old and limited. A small series of 37 patients reported the best abduction when repair was done within 3 weeks [r7], and a systematic review reported a mean time to surgery of 66 days with insufficient data to recommend early repair firmly [r1]. Recovery after repair takes many months, and the phases below are typical clinical ranges.",
     healing: [
       { phase: "Acute: protect, assess and decide", startDay: 0, endDay: 21, description: "Pain control, protection and early imaging. Decide between repair and rehabilitation. Repair within about 3 weeks was associated with the best function in a small old series [r7]." },
-      { phase: "Tendon proliferation (protected)", startDay: 7, endDay: 56, description: "Fibroblast proliferation. After repair, the tendon is protected in a sling with progressive passive and then active-assisted motion." },
+      { phase: "Tendon proliferation (protected)", startDay: 7, endDay: 42, description: "Fibroblast proliferation. After repair, the tendon is protected in a sling with progressive passive and then active-assisted motion." },
       { phase: "Remodelling and strength", startDay: 42, endDay: 365, description: "Collagen remodelling with progressive strengthening and return to function." }
     ],
     milestones: [
-      { label: "Decision on repair versus rehabilitation", day: 21, note: "Earlier is better if repair is planned [r7]" },
+      { label: "Decision on repair versus rehabilitation", day: 21, note: "A small old series favoured repair within 3 weeks; a systematic review found insufficient data for a firm recommendation [r7, r1]" },
       { label: "Mean time to surgery in one systematic review", day: 66, note: "Range 3 to 48 weeks [r1]" },
       { label: "Sling weaned after repair", day: 42, note: "Typical; follow the surgeon's protocol" },
       { label: "Active elevation restored", day: 90 },
@@ -196,7 +196,7 @@ export default {
     ],
     specialTests: [
       { name: "External rotation lag sign", purpose: "Full-thickness supraspinatus or infraspinatus tear", procedure: "Passively hold the arm in near-maximal external rotation (elbow flexed at the side or in the scapular plane) and ask the patient to maintain it as you release the wrist.", positive: "The arm drifts into internal rotation (a lag).", lrPositive: "7.2 (95% CI 1.7–31)", refs: ["r3"] },
-      { name: "Internal rotation lag sign", purpose: "Full-thickness subscapularis tear", procedure: "Place the hand behind the back with the elbow flexed and the hand lifted off the back by the examiner, then ask the patient to hold it there as you release it.", positive: "The hand falls back onto the back instead of staying lifted.", lrPositive: "5.6 (95% CI 2.6–12)", lrNegative: "0.04 (95% CI 0.0–0.58) for a normal result", refs: ["r3"] },
+      { name: "Internal rotation lag sign", purpose: "Full-thickness cuff tear (clinically used to assess subscapularis; the abstract does not name the tendon)", procedure: "Place the hand behind the back with the elbow flexed and the hand lifted off the back by the examiner, then ask the patient to hold it there as you release it.", positive: "The hand falls back onto the back instead of staying lifted.", lrPositive: "5.6 (95% CI 2.6–12)", lrNegative: "0.04 (95% CI 0.0–0.58) for a normal result", refs: ["r3"] },
       { name: "Drop-arm test", purpose: "Cuff disease", procedure: "Passively abduct the arm to 90° and ask the patient to lower it slowly.", positive: "The arm drops or cannot be lowered smoothly.", lrPositive: "3.3 (95% CI 1.0–11)", refs: ["r3"] },
       { name: "Painful arc test", purpose: "Cuff disease in general (lag signs were more accurate for full-thickness tears) [r3]", procedure: "Active elevation through abduction or the scapular plane with observation of pain in the mid range.", positive: "Pain through the mid-range of elevation that eases above and below.", lrPositive: "3.7 (95% CI 1.9–7.0)", lrNegative: "0.36 (95% CI 0.23–0.54) for a normal result", refs: ["r3"] },
       { name: "Belly-press and belly-off tests", purpose: "Subscapularis tendon tear", procedure: "Patient presses the hand into the abdomen with the elbow in front of the trunk (belly-press); in the belly-off sign the examiner passively positions the hand off the belly and asks the patient to hold it.", positive: "Inability to keep the elbow forward or to hold the hand off the abdomen.", refs: ["r12"] }
@@ -231,7 +231,7 @@ export default {
   ],
 
   redFlags: [
-    "Sudden inability to lift the arm after a fall or pull, or a positive lag or drop-arm sign: possible acute full-thickness cuff tear. Arrange early imaging (ultrasound or MRI) and an orthopaedic opinion in days, not weeks, because repair outcomes were best within about 3 weeks in an old small series [r7].",
+    "Sudden inability to lift the arm after a fall or pull, or a positive lag or drop-arm sign: possible acute full-thickness cuff tear. Arrange early imaging (ultrasound or MRI) and an orthopaedic opinion promptly, within days to a few weeks (clinical convention), so the repair option stays open: an old small series favoured repair within about 3 weeks [r7], but a systematic review found insufficient data for a firm recommendation on early repair [r1].",
     "Persistent pain or weakness after a shoulder dislocation, especially in people over 40 years or with nerve injury: probable cuff tear. Image the cuff and refer [r5].",
     "Fracture on radiograph (greater tuberosity displaced, humeral neck, glenoid) or an unreduced dislocation: refer to the emergency department for imaging and orthopaedic assessment.",
     "Axillary nerve injury (deltoid weakness, lateral shoulder numbness), brachial plexus injury or a vascular deficit (cold, pale or pulseless hand): urgent medical assessment; these are more frequent with significant trauma or dislocation.",
@@ -245,12 +245,12 @@ export default {
     medical: [
       {
         name: "Early imaging and orthopaedic assessment for suspected acute full-thickness tear",
-        description: "Image with ultrasound or MRI, both of which have sensitivity and specificity over 0.90 for full-thickness tears [r4], and refer early if weakness is more than pain-limited. Early referral keeps the repair option open.",
-        evidence: "limited", recommendation: "recommended", refs: ["r4", "r7"]
+        description: "Image with ultrasound or MRI, both of which have sensitivity and specificity over 0.90 for full-thickness tears [r4], and refer early if weakness is more than pain-limited (clinical convention). The clinical practice guideline advises imaging only in select circumstances [r8]; acute weakness after trauma is treated here as such a circumstance. Early referral keeps the repair option open, although the supporting timing evidence is a small old series [r7].",
+        evidence: "limited", recommendation: "consider", refs: ["r4", "r7", "r8"]
       },
       {
         name: "Surgical repair of acute traumatic full-thickness tears (selected patients)",
-        description: "In a small older series of 37 patients, active abduction averaged 168° with repair within 3 weeks, compared with 126° at 3–6 weeks and 129° at 6–12 weeks, and the authors concluded early repair afforded the best opportunity for maximal recovery [r7]. A systematic review of traumatic tears reported average active elevation improving from 81° to 150° after surgery, but concluded that insufficient data prevent a firm recommendation for early repair [r1]. The clinical practice guideline considers surgery appropriate for selected patients with a full-thickness tear [r8]. Candidates include younger, active people, acute weakness, larger tears and subscapularis involvement.",
+        description: "In a small older series of 37 patients, active abduction averaged 168° with repair within 3 weeks, compared with 126° at 3–6 weeks and 129° at 6–12 weeks, and the authors concluded early repair afforded the best opportunity for maximal recovery [r7]. A systematic review of traumatic tears reported average active elevation improving from 81° to 150° after surgery, but concluded that insufficient data prevent a firm recommendation for early repair [r1]. The clinical practice guideline considers surgery appropriate for selected patients with a full-thickness tear [r8]. Candidates include younger, active people, acute weakness, larger tears and subscapularis involvement (clinical convention).",
         evidence: "limited", recommendation: "consider", refs: ["r7", "r1", "r8"]
       },
       {
@@ -272,8 +272,8 @@ export default {
     physio: [
       {
         name: "Progressive, criteria-based rehabilitation (non-operative or after repair)",
-        description: "Structured stages from protected motion to strengthening and return to function. The optimal post-operative protocol is unclear: a meta-analysis of 20 randomised trials (1841 patients) found substantial variation in rehabilitation programmes and most trials at high or unclear risk of bias [r13]. Follow the surgeon's protocol after repair.",
-        evidence: "limited", recommendation: "recommended", refs: ["r13"]
+        description: "Structured stages from protected motion to strengthening and return to function. The optimal post-operative protocol is unclear: a meta-analysis of 20 randomised trials (1841 patients) found substantial variation in rehabilitation programmes and most trials at high or unclear risk of bias [r13]. Follow the surgeon's protocol after repair. The clinical practice guideline recommends an active, task-oriented rehabilitation programme for adults with rotator cuff disorders [r8].",
+        evidence: "limited", recommendation: "recommended", refs: ["r13", "r8"]
       },
       {
         name: "Early motion versus immobilisation after repair",
@@ -287,8 +287,8 @@ export default {
       },
       {
         name: "Resisted or heavy active loading of a repaired tendon in the early protected phase",
-        description: "Avoid resisted active loading until the surgeon's protocol allows it. Early motion may increase the risk of retear in some evidence [r11], although other meta-analyses found no increase [r13]. Loading too early is a recognised risk to repair integrity.",
-        evidence: "limited", recommendation: "not-recommended", refs: ["r11", "r13"]
+        description: "Avoid resisted active loading until the surgeon's protocol allows it (clinical convention). The reviewed sources compared early with delayed motion, mostly passive, not resisted loading: one review suggested early motion may increase retear risk [r11], whereas a later meta-analysis found no increase [r13]. No source reviewed tested heavy early loading directly.",
+        evidence: "expert-opinion", recommendation: "not-recommended", refs: []
       },
       {
         name: "Education, load management and reassurance",
@@ -395,7 +395,7 @@ export default {
   clinicalPearls: [
     "Sudden weakness after a fall in a person in their 50s is a cuff tear until proven otherwise. Test lag signs: the external rotation lag sign had a positive likelihood ratio of 7.2 and the internal rotation lag sign 5.6 for full-thickness tears, and a normal internal rotation lag test was the most useful finding for ruling one out (negative likelihood ratio 0.04). A positive painful arc detects cuff disease in general rather than a tear specifically [r3].",
     "Ultrasound is a good first test: sensitivity and specificity were over 0.90 for full-thickness tears and accuracy was similar for radiologists, sonographers and orthopaedists [r4].",
-    "If repair is on the table, do not wait for a failed trial of rehabilitation: an older series suggested the best function after repair within about 3 weeks [r7], while modern data are insufficient for a firm rule [r1].",
+    "If repair is being considered, avoid unnecessary delay in referral (clinical convention): an older small series suggested the best function after repair within about 3 weeks [r7], while a systematic review found data insufficient for a firm rule [r1].",
     "Do not extrapolate degenerative-tear trials to traumatic tears. The Cochrane review explicitly cautioned that its conclusions may not apply to traumatic tears or large subscapularis tears [r6].",
     "Always test subscapularis (belly-press, lift-off, internal rotation lag). It was torn in 78% of traumatic tears in one review [r1], and it is easily missed.",
     "After a dislocation in someone over 40, persistent weakness means a cuff tear until proven otherwise [r5]."
@@ -483,7 +483,7 @@ export default {
           { t: 0, stage: "healthy" }, { t: 0.9, stage: "loaded" }, { t: 1.8, stage: "overload" }, { t: 2.6, stage: "failure" },
           { t: 3.5, stage: "haemorrhage" }, { t: 4.7, stage: "inflammation" }, { t: 6.0, stage: "proliferation" }, { t: 7.5, stage: "remodelling" }
         ],
-        timeLabels: [{ t: 4.7, text: "Days 0–7" }, { t: 6.0, text: "Weeks 1–6" }, { t: 7.5, text: "Months 2–12" }],
+        timeLabels: [{ t: 4.7, text: "Days 0–7" }, { t: 6.0, text: "Weeks 1–6" }, { t: 7.5, text: "Weeks 6–52" }],
         captions: [
           { t: 0, text: "Healthy tendon: aligned, crimped type I collagen with a few resident tenocytes." },
           { t: 0.9, text: "Under load the crimp straightens and the fibres stretch." },
