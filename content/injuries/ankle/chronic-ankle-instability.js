@@ -40,15 +40,15 @@ export default {
   },
 
   mechanism: {
-    summary: "CAI develops when the first lateral ankle sprain leaves lasting mechanical changes (laxity of the repaired ATFL and CFL) together with disrupted afferent input, altered reflexes and motor control, and altered perception of the ankle [r1,r12]. In later landings and cuts the foot reaches the vulnerable inverted position with a smaller trigger and a slower or poorly organised protective response, and the ankle gives way. Each event can add further capsular, cartilage and synovial damage [r10].",
+    summary: "CAI develops when the first lateral ankle sprain leaves lasting mechanical changes (laxity of the repaired ATFL and CFL) together with disrupted afferent input, altered reflexes and motor control, and altered perception of the ankle [r1,r12]. In later landings and cuts the foot reaches the vulnerable inverted position with a smaller trigger and a slower or poorly organised protective response, and the ankle gives way. Cartilage damage and synovial changes are common at arthroscopy in people with CAI, and repeated events may add to them [r10].",
     sequence: [
       "A first lateral ankle sprain tears the ATFL and often the CFL and damages mechanoreceptors in the ligaments and capsule [r1].",
-      "The ligaments heal in a lengthened, more compliant state. Arthroscopy in 148 patients with CAI found ATFL rupture or elongation in 86% and CFL rupture or elongation in 64% [r10].",
+      "The ligaments can heal in a lengthened, more compliant state (clinical reasoning). Arthroscopy in 148 patients with CAI found ATFL rupture or elongation in 86% and CFL rupture or elongation in 64% [r10].",
       "Afferent input, reflexes and efferent motor control are altered. Feedback and feedforward control are both affected, and the problem is not confined to the ankle [r12,r13].",
       "Muscle drive to the ankle is reduced. H-reflex ratios of soleus and peroneal muscles were smaller in the injured limb than the uninjured limb in people with functional ankle instability [r14].",
       "During a cut, landing or step onto uneven ground the foot is placed or loaded in inversion with limited protection.",
       "The ankle gives way into inversion and internal rotation. The athlete may fall, stumble or recover and carry on, depending on the control available.",
-      "Repeated episodes injure cartilage and synovium and reinforce pain, fear and avoidance, which further reduce confidence and activity [r10,r1]."
+      "Cartilage and synovial changes are common in people with CAI [r10], and pain, fear and avoidance can further reduce confidence and activity [r1]."
     ],
     variants: [
       { name: "Mechanical instability dominant", description: "Pathological laxity, altered arthrokinematics, synovial irritation or degenerative change. Anterior and inversion laxity are the clearest differences between CAI ankles and controls [r3,r9]." },
@@ -105,13 +105,13 @@ export default {
     system: "Contributing-factor classification (mechanical, functional, combined)",
     grades: [
       { grade: "Mechanical instability", description: "Pathological laxity, altered arthrokinematics, synovial irritation or degenerative change [r3]", prognosis: "Surgical stabilisation is considered when a thorough rehabilitation program fails [r4]" },
-      { grade: "Functional instability", description: "Insufficient proprioception and neuromuscular control with little or no laxity [r3]", prognosis: "Most likely to respond to neuromuscular and balance training [r2,r16]" },
+      { grade: "Functional instability", description: "Insufficient proprioception and neuromuscular control with little or no laxity [r3]", prognosis: "Neuromuscular and balance training improved function in short trials [r2,r16], but trials did not compare responses by instability type" },
       { grade: "Combined instability", description: "Both mechanical and functional insufficiencies, the most likely presentation [r3]", prognosis: "Address both: exercise-based rehabilitation first, then reassess for surgery" }
     ]
   },
 
   timeframes: {
-    summary: "CAI is defined in the chronic phase, more than 12 months after the first sprain [r1]. Because the ligament has already healed (with laxity), the timeline here runs from the start of a rehabilitation program for established CAI. Gains in strength, balance and self-reported function appear over about 4–6 weeks in small trials, but longer-term data are limited [r2,r17,r16]. Mechanical laxity does not change with exercise.",
+    summary: "CAI is defined in the chronic phase, more than 12 months after the first sprain [r1]. Because the ligament has already healed (with laxity), the timeline here runs from the start of a rehabilitation program for established CAI. Gains in strength, balance and self-reported function appear over about 4–6 weeks in small trials, but longer-term data are limited [r2,r17,r16]. Exercise is not expected to tighten a lax ligament (clinical reasoning).",
     healing: [
       { phase: "Assessment and early neuromuscular adaptation", startDay: 0, endDay: 28, description: "Baseline testing, flare settling and early balance and strength training. Early gains are mostly neural (clinical reasoning). Neuromuscular training improved function scores at 4 weeks in two small trials [r2]." },
       { phase: "Strength and balance consolidation", startDay: 14, endDay: 84, description: "Progressive strength, balance and landing training. Six-week trials improved strength, perceived instability, CAIT and reach distances [r17,r16]." },
@@ -126,7 +126,7 @@ export default {
       { label: "Return to cutting sport", day: 120, note: "Criteria-based; earlier or later by individual (clinical convention)" },
       { label: "Ongoing maintenance", day: 365, note: "Brace or tape in sport plus balance training [r11]" }
     ],
-    returnToSport: "Criteria-based, not time-based. After exercise-based rehabilitation, athletes often return to training within about 6–12 weeks once they pass the criteria. After surgical stabilisation, the surgeon's protocol applies, and a return to cutting sport typically takes several months (clinical convention). Early functional rehabilitation after reconstruction led to earlier return to work and sport than six weeks of immobilisation [r2]. Continued bracing or taping and balance training are usually advised on return."
+    returnToSport: "Criteria-based, not time-based. After exercise-based rehabilitation, return to cutting sport is often several months from the start of a program (clinical convention, consistent with the timeline above). After surgical stabilisation, the surgeon's protocol applies, and a return to cutting sport typically takes several months (clinical convention). Early functional rehabilitation after reconstruction led to earlier return to work and sport than six weeks of immobilisation [r2]. Continued bracing or taping and balance training are usually advised on return."
   },
 
   clinicalPresentation: {
@@ -251,7 +251,7 @@ export default {
       {
         name: "Semi-rigid or lace-up ankle brace during sport",
         description: "An overview of reviews found strong evidence for bracing in preventing recurrent ankle sprain [r11]. In a trial of 384 athletes after a lateral sprain, 15% of the brace group had a recurrence over a year compared with 27% of the neuromuscular training group (relative risk 0.53, 95% CI 0.29–0.97) [r19]. The guideline recommends considering braces to prevent recurrent sprain [r4]. The evidence relates to preventing re-sprain more than to treating CAI symptoms.",
-        evidence: "strong", recommendation: "recommended", refs: ["r11", "r19", "r4"]
+        evidence: "strong", recommendation: "consider", refs: ["r11", "r19", "r4"]
       },
       {
         name: "Ankle taping",
@@ -278,12 +278,12 @@ export default {
       {
         name: "Balance and sensorimotor training",
         description: "In 70 athletes, 6 weeks of multi-station balance training improved CAIT and Star Excursion Balance Test reach distances compared with usual training, but not pain [r16]. Use progressions in surface, vision, task and perturbation.",
-        evidence: "moderate", recommendation: "recommended", refs: ["r16"]
+        evidence: "limited", recommendation: "recommended", refs: ["r16"]
       },
       {
         name: "Strength training (resistance-band or PNF patterns) with added multi-planar work",
         description: "In 39 people with CAI, 6 weeks of resistance-band or PNF strength training (3 sessions per week) improved strength and perceived instability, but not triple crossover hop or Y-balance performance, so add multi-planar and multi-joint exercises [r17].",
-        evidence: "limited", recommendation: "recommended", refs: ["r17"]
+        evidence: "limited", recommendation: "consider", refs: ["r17"]
       },
       {
         name: "Proprioceptive training to prevent re-sprain",
@@ -297,8 +297,8 @@ export default {
       },
       {
         name: "Passive modalities as stand-alone care",
-        description: "The guideline prefers supervised exercise-based programmes over passive modalities because exercise restores functional joint stability [r4]. Ultrasound, heat or manual treatment alone do not address the sensorimotor deficits.",
-        evidence: "limited", recommendation: "not-recommended", refs: ["r4"]
+        description: "The guideline (written for ankle sprains) prefers supervised exercise-based programmes over passive modalities because exercise stimulates recovery of functional joint stability [r4]. It did not rule passive modalities out; avoiding them as the only treatment is a clinical convention, because ultrasound, heat or manual treatment alone do not address the sensorimotor deficits.",
+        evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r4"]
       }
     ],
     education: [
@@ -384,7 +384,7 @@ export default {
   },
   prognosis: "CAI can be persistent. In a 7-year follow-up of 648 people with a past inversion injury who had all received functional treatment, 32% reported chronic complaints of pain, swelling or recurrent sprains, and 19% were bothered by repeated inversion injuries. Severity at the time of injury did not predict later disability [r5]. Exercise-based treatments improve function and balance in the short term, but longer follow-up data are limited [r2,r16]. CAI is also associated with lower physical activity, poorer quality of life and higher rates of post-traumatic ankle osteoarthritis [r7].",
   prevention: [
-    "Complete supervised rehabilitation, including balance and neuromuscular training, after every lateral ankle sprain, and address deficits instead of waiting for symptoms to settle [r8].",
+    "Complete supervised rehabilitation, including balance and neuromuscular training, after every lateral ankle sprain, and address deficits instead of waiting for symptoms to settle. Mechanical and functional deficits discriminated CAI from controls, which suggests rehabilitation should target them [r9].",
     "Wear a brace in higher-risk sports after a sprain; an overview of reviews found strong evidence for bracing in preventing recurrence [r11,r19].",
     "Proprioceptive or neuromuscular training reduced the sprain rate by about one third in a meta-analysis (relative risk 0.65), including in people with a previous sprain [r20].",
     "Keep a short balance and calf-strength routine in the warm-up after return to sport."
@@ -392,9 +392,9 @@ export default {
   clinicalPearls: [
     "Test both mechanical laxity and the control system. Anterior and inversion laxity, balance, and strength all contributed to separating CAI from controls [r9].",
     "Do not rely on a strong peroneal test alone: in one meta-analysis evertor strength, inversion joint position sense and peroneal reaction time did not differ in recurrent sprain, but postural sway, time to stabilisation after jumping and inversion strength did [r15].",
-    "Treat CAI as a central as well as a local problem, and train both limbs and the proximal chain, because deficits extend beyond the injured ankle [r13].",
+    "Treat CAI as a central as well as a local problem, because gait initiation was altered in CAI [r13]. Assessing the other limb and the proximal chain is a clinical convention.",
     "Catching, locking, persistent swelling or pain at the joint line suggests an intra-articular lesion, which was common in a surgical arthroscopy series (cartilage damage in 66% of ankles with lateral ligament injuries) [r10].",
-    "Initial sprain severity does not reliably predict who develops CAI [r5,r6], so screen everyone after a first sprain.",
+    "Initial sprain severity does not reliably predict who develops CAI [r5,r6], so screen everyone after a first sprain (clinical convention).",
     "Be honest about the evidence: the exercise trials are small and short, so track outcomes with the same measures at each review [r2]."
   ],
   related: ["lateral-ankle-sprain", "anterior-ankle-impingement", "osteochondral-lesion-talus", "peroneal-tendon-subluxation", "peroneal-tendinopathy", "high-ankle-sprain"],
@@ -485,7 +485,7 @@ export default {
           { t: 2.5, text: "The CFL is often elongated as well, which adds to the looseness." },
           { t: 3.6, text: "Reduced sensory input and muscle inhibition make the peroneal response late and weak." },
           { t: 4.8, text: "Each giving-way event loads the lateral structures again with little force." },
-          { t: 5.4, text: "Repeated events can damage the talar dome cartilage." },
+          { t: 5.4, text: "Cartilage damage of the talar dome is common in people with CAI." },
           { t: 6.4, text: "The joint lining becomes irritated, with swelling and an effusion." },
           { t: 7.8, text: "Mechanical laxity and sensorimotor deficits together make CAI. Treatment must address both." }
         ]

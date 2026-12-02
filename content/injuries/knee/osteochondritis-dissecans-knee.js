@@ -16,10 +16,10 @@ export default {
     { label: "Incidence", value: "9.5 per 100,000 in 6–19-year-olds" },
     { label: "Typical site", value: "Medial femoral condyle (64%), classically its lateral aspect" },
     { label: "Imaging", value: "Radiographs including a notch (tunnel) view; MRI to assess size and stability" },
-    { label: "Typical recovery", value: "Stable juvenile lesions: about two-thirds progress to healing in 6 months of offloading" },
+    { label: "Typical recovery", value: "Stable juvenile lesions: about two-thirds progressed toward healing after 6 months of immobilisation, bracing and activity restriction in one cohort, but only about half by 12 months on MRI in another" },
     { label: "Key test", value: "No reliable clinical test; diagnosis is radiological" }
   ],
-  overview: "Osteochondritis dissecans (OCD) is a focal, idiopathic lesion of subchondral bone that can progress to separation of the bone and overlying articular cartilage, producing a loose fragment [r1,r2]. It mostly affects active adolescents, in whom it is about four times more common in males, and most lesions are on the medial femoral condyle [r1]. The cause is uncertain; repetitive microtrauma to the subchondral bone in a growing skeleton is the leading theory, with ischaemic, genetic and alignment factors also proposed [r3].\n\nPrognosis depends on skeletal maturity and lesion stability. Stable lesions with open growth plates (juvenile OCD) often heal with activity modification: about two-thirds progress toward healing within 6 months [r4]. Adult lesions and unstable lesions rarely heal without surgery [r5]. Evidence is weak overall: none of the recommendations in the AAOS guideline was graded strong [r2]. The physiotherapist's roles are early recognition, activity modification, maintaining fitness, and graded return to impact once healing is confirmed.",
+  overview: "Osteochondritis dissecans (OCD) is a focal, idiopathic lesion of subchondral bone that can progress to separation of the bone and overlying articular cartilage, producing a loose fragment [r1,r2]. It mostly affects active adolescents, in whom it is about four times more common in males, and most lesions are on the medial femoral condyle [r1]. The cause is unclear [r3]. Repetitive microtrauma to the subchondral bone in a growing skeleton, ischaemia, genetic and alignment factors have all been proposed (theory, not proven).\n\nPrognosis depends on skeletal maturity and lesion stability. Stable lesions with open growth plates (juvenile OCD) often heal with non-operative care: in one cohort about two-thirds progressed toward healing within 6 months of temporary immobilisation, bracing and activity restriction [r4], but in an MRI cohort only 49% had progressed toward healing at 12 months [r5]. Most adult lesions and unstable lesions with loose bodies need surgical fixation [r3]. Evidence is weak overall: none of the recommendations in the AAOS guideline was graded strong [r2]. The physiotherapist's roles are early recognition, activity modification, maintaining fitness, and graded return to impact once healing is confirmed.",
 
   epidemiology: {
     text: "In a population-based cohort of over 1 million children, the incidence of knee OCD in 6–19-year-olds was 9.5 per 100,000 (15.4 in males and 3.3 in females). Those aged 12–19 had 3.3 times the risk of those aged 6–11, males had 3.8 times the risk of females, and no lesions were found under 6 years. Of 206 lesions, 63.6% were on the medial and 32.5% on the lateral femoral condyle, and 7.3% of patients had bilateral lesions [r1]. Coronal malalignment toward the affected compartment is common: in one cohort nearly half of affected knees were malaligned, including two-thirds of lateral condyle lesions in valgus knees [r6]. In children with juvenile idiopathic arthritis, OCD was 50–500 times more prevalent than in the general population [r7].",
@@ -53,7 +53,7 @@ export default {
     ],
     variants: [
       { name: "Juvenile OCD (open physes)", description: "Usually stable at diagnosis with good healing potential; managed initially with activity modification [r3,r4]." },
-      { name: "Adult OCD (closed physes)", description: "Either a persisting juvenile lesion or new onset; more often unstable and rarely heals without surgery [r5]." },
+      { name: "Adult OCD (closed physes)", description: "Either a persisting juvenile lesion or new onset; more often unstable, and most need surgical fixation [r3]." },
       { name: "Lateral condyle lesions", description: "About a third of lesions; associated with valgus alignment and discoid lateral meniscus [r1,r6]." },
       { name: "Patellar and trochlear lesions", description: "Less common; present with anterior knee pain on stairs and squatting." }
     ]
@@ -72,7 +72,7 @@ export default {
   },
 
   pathophysiology: {
-    tissueDamage: "OCD begins in subchondral bone. Repetitive loading is thought to cause microdamage and an area of ischaemia; the affected bone (progeny) becomes separated from the surrounding parent bone by a zone of fibrous tissue, fluid or cyst-like change. While the overlying cartilage is intact the lesion is stable, and with offloading the interface can reossify from the periphery [r3,r4]. Larger lesions, cyst-like change at the interface and mechanical symptoms predict failure to heal [r4,r5].\n\nIf loading continues, the cartilage over the lesion fissures and the progeny fragment becomes hinged or detached (unstable). Synovial fluid then enters the interface and blocks healing, and a detached fragment becomes a loose body that can damage other cartilage surfaces. An empty crater on a weight-bearing condyle behaves like a large osteochondral defect and predisposes to early osteoarthritis [r3]. MRI signs of instability are reliable in adults but much less specific in juvenile lesions [r8].",
+    tissueDamage: "OCD begins in subchondral bone. Repetitive loading is thought to cause microdamage and an area of ischaemia; the affected bone (progeny) becomes separated from the surrounding parent bone by a zone of fibrous tissue, fluid or cyst-like change. While the overlying cartilage is intact the lesion is stable, and with offloading the interface can reossify from the periphery [r3,r4]. Larger lesions, cyst-like change at the interface and mechanical symptoms predict failure to heal [r4,r5].\n\nIf loading continues, the cartilage over the lesion fissures and the progeny fragment becomes hinged or detached (unstable). Synovial fluid then enters the interface and blocks healing, and a detached fragment becomes a loose body that can damage other cartilage surfaces. An empty crater on a weight-bearing condyle behaves like a large osteochondral defect and predisposes to early osteoarthritis [r3]. MRI signs of instability are highly specific in adults but not in juvenile lesions [r8].",
     structures: [
       { name: "Subchondral bone (progeny fragment)", effect: "Ischaemia, resorption and separation from parent bone; may reossify if offloaded" },
       { name: "Parent bone interface", effect: "Fibrous tissue, fluid or cyst-like change; cysts predict non-healing [r5]" },
@@ -92,7 +92,7 @@ export default {
       { phase: "Instability & detachment (if loading continues)", timing: "Variable", description: "Cartilage fissures, synovial fluid tracks into the interface and the fragment detaches; healing potential falls sharply." }
     ],
     systems: [
-      { system: "Musculoskeletal (growth)", effect: "Skeletal immaturity is the strongest predictor of healing; lesions in growing children reossify far more readily than adult lesions [r3,r5]." },
+      { system: "Musculoskeletal (growth)", effect: "Open physes (juvenile OCD) carry a potential to heal non-operatively, whereas adult lesions have a greater propensity to instability [r3]. Within skeletally immature patients, age did not predict healing, but larger lesions and swelling or mechanical symptoms did [r4]." },
       { system: "Nervous system", effect: "Pain arises from subchondral bone and synovitis; quadriceps inhibition develops with effusion." },
       { system: "Musculoskeletal chain", effect: "Limp, reduced knee flexion and offloading of the limb; possible external rotation of the tibia during gait to avoid spine contact (Wilson's sign gait)." },
       { system: "Psychological / social", effect: "Months away from sport affect identity, mood and peer connection in young athletes; involve families and coaches." },
@@ -105,9 +105,9 @@ export default {
     grades: [
       { grade: "Stable juvenile OCD", description: "Open physes; cartilage intact; no MRI or arthroscopic evidence of fragment motion.", prognosis: "About 50–67% heal with non-operative treatment [r9,r4]" },
       { grade: "Unstable juvenile OCD", description: "Open physes with cartilage breach, fluid behind the fragment or fragment motion.", prognosis: "Usually needs surgical fixation [r3]" },
-      { grade: "Adult OCD", description: "Closed physes (persisting juvenile lesion or new onset).", prognosis: "Rarely heals without surgery [r5]" },
-      { grade: "ROCK immobile types (cue ball, shadow, wrinkle in the rug)", description: "Arthroscopic lesions without fragment motion, from normal-appearing cartilage to a cartilage fold or buckle [r10].", prognosis: "Candidates for drilling or observation" },
-      { grade: "ROCK mobile types (locked door, trap door, crater)", description: "Arthroscopic lesions with a fissured, hinged or fully detached fragment leaving a crater [r10].", prognosis: "Fixation, or cartilage restoration if the fragment is unsalvageable" }
+      { grade: "Adult OCD", description: "Closed physes (persisting juvenile lesion or new onset).", prognosis: "Most need surgical fixation [r3]" },
+      { grade: "ROCK immobile types (cue ball, shadow, wrinkle in the rug)", description: "Arthroscopic lesions without fragment motion, from normal-appearing cartilage to a cartilage fold or buckle [r10].", prognosis: "Candidates for drilling or observation (clinical convention)" },
+      { grade: "ROCK mobile types (locked door, trap door, crater)", description: "Arthroscopic lesions with a fissured, hinged or fully detached fragment leaving a crater [r10].", prognosis: "Fixation, or cartilage restoration if the fragment is unsalvageable (clinical convention)" }
     ]
   },
 
@@ -124,7 +124,7 @@ export default {
       { label: "Healing progress in two-thirds of stable juvenile lesions", day: 180, note: "6 months of non-operative care [r4]" },
       { label: "MRI healing progress in about half (nonoperative)", day: 365, note: "49% at 12 months in a stricter MRI cohort [r5]" }
     ],
-    returnToSport: "Typically 3–6 months after drilling or 6–12 months with non-operative care or fixation, once the patient is pain-free, has full function and imaging shows healing."
+    returnToSport: "Criteria-based, not time-based: return to impact only once the patient is pain-free, has full function and imaging shows healing. Typical times of 3–6 months after drilling and 6–12 months with non-operative care or fixation are clinical conventions, and drilling healed at a mean of 4.5–5.6 months in a systematic review [r11]."
   },
 
   clinicalPresentation: {
@@ -160,7 +160,7 @@ export default {
     neuro: [],
     functional: ["Gait and single-leg squat", "Step-down and hop only when appropriate and pain-free"],
     specialTests: [
-      { name: "Wilson test", purpose: "Provoke pain from a classic lesion on the lateral aspect of the medial femoral condyle", procedure: "Patient sitting with the knee at 90°. Internally rotate the tibia and slowly extend the knee; pain at about 30° that is relieved by externally rotating the tibia is positive.", positive: "Pain at about 30° of flexion with internal rotation, relieved by external rotation. A negative test does not exclude OCD; use imaging.", refs: [] },
+      { name: "Wilson test", purpose: "Provoke pain from a classic lesion on the lateral aspect of the medial femoral condyle", procedure: "(Clinical convention; diagnostic accuracy not established in the sources reviewed.) Patient sitting with the knee at 90°. Internally rotate the tibia and slowly extend the knee; pain at about 30° that is relieved by externally rotating the tibia is positive.", positive: "Pain at about 30° of flexion with internal rotation, relieved by external rotation. A negative test does not exclude OCD; use imaging.", refs: [] },
       { name: "Stroke test for effusion", purpose: "Detect effusion, which suggests instability or a loose body", procedure: "Stroke fluid up from the medial recess, then down the lateral side, and observe the medial recess refill.", positive: "Visible fluid wave.", refs: [] }
     ],
     clinicalRules: [],
@@ -194,20 +194,20 @@ export default {
   ],
 
   management: {
-    principles: "Management depends on skeletal maturity, lesion stability, size and symptoms, and the evidence base is weak: none of the 16 AAOS recommendations was graded strong, most were inconclusive, and the two weak recommendations concern imaging [r2]. For stable juvenile lesions, start with non-operative care: stop running, jumping and impact sport, maintain fitness with non-impact activity, and monitor healing with serial imaging every 6–12 weeks. About 50–67% of stable juvenile lesions heal this way [r9,r4]. Lesions that fail 3–6 months of non-operative care are considered for drilling. Unstable lesions, loose bodies and most adult lesions need surgical fixation or, if the fragment is unsalvageable, cartilage restoration [r3,r5]. Address coronal malalignment, particularly in growing children [r6].",
+    principles: "Management depends on skeletal maturity, lesion stability, size and symptoms, and the evidence base is weak: none of the 16 AAOS recommendations was graded strong, most were inconclusive, and the two weak recommendations concern imaging [r2]. For stable juvenile lesions, start with non-operative care: stop running, jumping and impact sport, maintain fitness with non-impact activity, and monitor healing with serial imaging (radiographs were taken every 6 weeks in one cohort [r4]; the interval is otherwise a clinical convention). About 50–67% of stable juvenile lesions heal this way [r9,r4], and up to 50% fail [r5]. Stable lesions that have not healed with non-operative care are considered for drilling [r3]. Unstable lesions with loose bodies and most adult lesions need surgical fixation [r3] or, if the fragment is unsalvageable, cartilage restoration (limited long-term data [r3]). Address coronal malalignment, particularly in growing children [r6].",
     medical: [
-      { name: "Activity modification with serial imaging (stable juvenile OCD)", description: "Cessation of impact activity for about 6 weeks to 6 months with clinical and radiographic review; about two-thirds of stable lesions progress to healing at 6 months [r4,r9].", evidence: "limited", recommendation: "recommended", refs: ["r4", "r9", "r13"] },
+      { name: "Activity modification with serial imaging (stable juvenile OCD)", description: "Cessation of impact activity with clinical and radiographic review. In the cohort behind the two-thirds figure, the protocol also included temporary immobilisation and knee bracing [r4]; about 50–67% of stable juvenile lesions heal non-operatively [r9].", evidence: "limited", recommendation: "recommended", refs: ["r4", "r9", "r13"] },
       { name: "Immobilisation, protected weight-bearing or unloader bracing", description: "Sometimes added for painful lesions, but their value over activity restriction alone has not been established [r3].", evidence: "very-limited", recommendation: "consider", refs: ["r3"] },
       { name: "Arthroscopic drilling of stable lesions", description: "Retroarticular or transarticular drilling to stimulate revascularisation after failed non-operative care; radiographic healing in 86–91% of juvenile lesions at a mean of 4.5–5.6 months [r11].", evidence: "limited", recommendation: "consider", refs: ["r11"] },
-      { name: "Fixation of unstable lesions", description: "Reduction and fixation with screws or bioabsorbable implants, with or without bone grafting, for unstable fragments and salvageable loose bodies [r3].", evidence: "limited", recommendation: "recommended", refs: ["r3"] },
+      { name: "Fixation of unstable lesions", description: "Reduction and fixation, with or without bone grafting, for unstable lesions with secondary loose bodies; many unstable lesions heal after stabilisation, but long-term prognosis is not clear [r3].", evidence: "very-limited", recommendation: "recommended", refs: ["r3"] },
       { name: "Fragment excision from a weight-bearing area", description: "Removing large fragments from weight-bearing zones gives poor results [r3]; restoration options are preferred.", evidence: "limited", recommendation: "not-recommended", refs: ["r3"] },
-      { name: "Cartilage restoration (osteochondral autograft or allograft, ACI)", description: "For unsalvageable fragments or residual craters in older adolescents and adults [r14].", evidence: "limited", recommendation: "consider", refs: ["r14"] },
+      { name: "Cartilage restoration (osteochondral autograft or allograft, ACI)", description: "For unsalvageable fragments or residual craters (clinical convention). Several surgical options exist depending on lesion stage [r14], and chondral resurfacing has limited long-term data in skeletally immature patients [r3].", evidence: "very-limited", recommendation: "consider", refs: ["r14", "r3"] },
       { name: "Guided growth for coronal malalignment", description: "Hemiepiphysiodesis may be considered when malalignment loads the affected compartment in a growing child [r6].", evidence: "very-limited", recommendation: "consider", refs: ["r6"] }
     ],
     physio: [
-      { name: "Education and activity modification", description: "Explain the condition, the need to pause impact sport even when pain settles, and that healing is confirmed by imaging. Agree substitute activities and a timeline with the family and coach [r9].", evidence: "limited", recommendation: "recommended", refs: ["r9"] },
+      { name: "Education and activity modification", description: "Explain the condition, the need to pause impact sport even when pain settles, and that healing is confirmed by imaging. Agree substitute activities and a timeline with the family and coach (clinical convention).", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Maintenance of fitness and strength without impact", description: "Cycling, swimming (no breaststroke kick if painful), upper-body and core training; isometric and pain-free closed-chain quadriceps and hip strengthening.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
-      { name: "Individualised post-operative rehabilitation", description: "Protected weight-bearing after fixation or drilling as directed, early range of motion, then progressive strengthening; tailor to lesion stage and procedure [r9].", evidence: "limited", recommendation: "recommended", refs: ["r9"] },
+      { name: "Individualised post-operative rehabilitation", description: "Protected weight-bearing after fixation or drilling as directed, early range of motion, then progressive strengthening; tailor to lesion stage and procedure; the review recommends individualised rehabilitation but found a lack of quality evidence [r9].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r9"] },
       { name: "Graded return to running and impact after healing", description: "Walk–run progression, plyometrics and sport-specific drills once imaging shows healing and strength criteria are met.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Load management for young athletes", description: "Review total sport volume, specialisation and rest periods to reduce the chance of recurrence or a contralateral lesion.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Continuing impact sport through pain", description: "Ongoing impact loading risks progression from a stable to an unstable lesion.", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
@@ -222,13 +222,13 @@ export default {
   },
 
   rehab: {
-    overview: "Rehabilitation is tailored to the lesion stage, skeletal maturity and any surgery [r9]. For stable juvenile lesions, the non-operative pathway pauses impact while maintaining fitness, then progresses by symptoms and imaging. After drilling or fixation, follow the surgeon's weight-bearing and range limits (timeframes in brackets). Progression to running requires both pain-free function and radiographic evidence of healing.",
+    overview: "Rehabilitation is tailored to the lesion stage, skeletal maturity and any surgery [r9]. The non-operative pathway below applies to stable lesions in skeletally immature patients; unstable lesions, loose bodies and most adult lesions are surgical problems. For stable juvenile lesions, the non-operative pathway pauses impact while maintaining fitness, then progresses by symptoms and imaging. After drilling or fixation, follow the surgeon's weight-bearing and range limits (timeframes in brackets). Progression to running requires both pain-free function and radiographic evidence of healing.",
     stages: [
       {
         name: "Offload & maintain",
         timeframe: "Weeks 0–6 (after fixation: weeks 0–6)",
         goals: ["Pain-free daily activity", "No effusion", "Maintain quadriceps, hip and cardiovascular fitness without impact"],
-        precautions: ["No running, jumping or impact sport", "Protected weight-bearing if prescribed (common after fixation)", "Avoid painful deep loaded flexion"],
+        precautions: ["This pathway is for stable juvenile lesions. Locking, catching, a new effusion, an adult lesion or a suspected unstable lesion needs orthopaedic review before any loading program", "No running, jumping or impact sport", "Protected weight-bearing if prescribed (common after fixation)", "Avoid painful deep loaded flexion"],
         exercises: [
           { name: "Quadriceps sets and straight-leg raise", dosage: "3 × 10 with 5–10 s holds, daily", figure: { pose: "ex-straight-leg-raise", view: "lateral", props: ["mat"] } },
           { name: "Side-lying hip abduction / clamshell", dosage: "3 × 15", figure: { pose: "ex-clamshell", view: "lateral", props: ["mat"] } },
@@ -290,7 +290,7 @@ export default {
     ],
     tests: ["Serial radiographs or MRI", "Single-leg hop tests", "Hand-held dynamometry of quadriceps", "Pedi-IKDC"]
   },
-  prognosis: "Stable juvenile lesions have the best outlook: about two-thirds progress to healing within 6 months of activity modification [r4], although a stricter MRI cohort found only half progressing by 12 months [r5]. Larger lesions, cyst-like change at the interface and swelling or mechanical symptoms predict failure [r4,r5]. Drilling of stable lesions that fail non-operative care achieves radiographic healing in about 90% [r11]. Adult and unstable lesions rarely heal without surgery [r5], and large untreated or excised weight-bearing lesions predispose to early osteoarthritis [r3].",
+  prognosis: "Stable juvenile lesions have the best outlook: about two-thirds progressed toward healing within 6 months of immobilisation, bracing and activity restriction [r4], although in an MRI cohort 67% showed no progression or signs of instability at 6 months and only 49% had progressed by 12 months [r5]. Larger lesions, cyst-like change at the interface and swelling or mechanical symptoms predict failure [r4,r5]. Drilling of stable lesions that fail non-operative care achieves radiographic healing in about 90% [r11]. Adult lesions and unstable lesions with loose bodies usually need surgery [r3,r14], and large untreated or excised weight-bearing lesions predispose to early osteoarthritis [r3].",
   prevention: [
     "Avoid excessive, year-round impact sport and early specialisation in young athletes; build in rest periods.",
     "Investigate persistent activity-related knee pain or effusion in adolescents early, including a notch-view radiograph."
