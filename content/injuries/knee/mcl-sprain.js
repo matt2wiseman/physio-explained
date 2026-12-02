@@ -26,25 +26,25 @@ export default {
     riskFactors: {
       intrinsic: [
         "Male sex (about 2.6–2.9 times the rate of females in intercollegiate athletes) [r3]",
-        "Previous MCL injury (reinjury occurs, although lay-off is similar to index injuries) [r2]",
+        "Previous MCL injury (reinjury occurs; in professional football lay-off was similar to index injuries, but previous injury was not tested as a risk factor) [r2]",
         "Valgus knee alignment and poor neuromuscular control (expert opinion; potentially modifiable)"
       ],
       extrinsic: [
         "Contact and collision sports, especially wrestling, judo, ice hockey and rugby [r3]",
         "Match play rather than training (about nine times the rate) [r2]",
-        "Tackles and player-to-player contact to the lateral knee [r2]",
+        "Contact mechanisms (almost 70% of MCL injuries in professional football were contact-related) [r2]",
         "Skiing in a snow-plough position (valgus and external rotation)"
       ]
     }
   },
 
   mechanism: {
-    summary: "The typical mechanism is a valgus force: a blow to the lateral side of the knee, or a fall or tackle onto it, with the foot planted and the knee slightly flexed, where the superficial MCL is the dominant restraint [r1,r4]. External rotation of the tibia often accompanies the valgus load and adds stress to the deep MCL and posteromedial structures. Non-contact valgus-rotation injuries (cutting, skiing) also occur, and higher-energy or more extended-knee injuries may involve the ACL [r1].",
+    summary: "The typical mechanism is a valgus force: a blow to the lateral side of the knee, or a fall or tackle onto it, with the foot planted and the knee slightly flexed, where the superficial MCL is the dominant restraint (standard biomechanics; r1 describes testing valgus at full extension and at 20–30° of flexion). External rotation of the tibia often accompanies the valgus load and adds stress to the deep MCL and posteromedial structures. Non-contact valgus-rotation injuries (cutting, skiing) also occur, and higher-energy or more extended-knee injuries may involve the ACL [r1].",
     sequence: [
       "The athlete's right foot is planted with the knee slightly flexed and weight on the leg.",
       "An opponent or the ground strikes the lateral side of the knee, or the lower leg is forced outward.",
       "The knee is driven into valgus in the frontal plane, opening the medial joint line; the tibia often rotates externally.",
-      "The superficial MCL, the main restraint to valgus at 20–30° of flexion, tightens and takes the load [r4].",
+      "The superficial MCL, the main restraint to valgus at 20–30° of flexion (standard biomechanics; the cadaver study r4 has no PubMed abstract), tightens and takes the load.",
       "Fibres fail, most often near the femoral attachment or in mid-substance; the deep MCL and posterior oblique ligament may also tear.",
       "With greater force or a straighter knee, the ACL and posteromedial corner fail too, and the lateral compartment may be compressed (bone bruise).",
       "The athlete feels sharp medial pain and may continue briefly; localised medial swelling develops."
@@ -58,7 +58,7 @@ export default {
   },
 
   anatomy: {
-    text: "The medial side of the knee has three main stabilisers. The superficial MCL runs from just proximal and posterior to the medial femoral epicondyle to a broad tibial insertion about 6 cm below the joint line, deep to the pes anserinus. The deep MCL is a thickening of the medial capsule with meniscofemoral and meniscotibial parts attached to the medial meniscus. The posterior oblique ligament reinforces the posteromedial capsule and is tight in extension [r1]. The superficial MCL is the primary restraint to valgus, particularly at 20–30° of flexion; in full extension the posteromedial capsule and cruciates contribute more, so laxity in extension implies a more extensive injury [r1,r4]. The MCL is extra-articular and well vascularised, which explains its good healing capacity.",
+    text: "The medial side of the knee has three main stabilisers. The superficial MCL runs from just proximal and posterior to the medial femoral epicondyle to a broad tibial insertion about 6 cm below the joint line, deep to the pes anserinus. The deep MCL is a thickening of the medial capsule with meniscofemoral and meniscotibial parts attached to the medial meniscus. The posterior oblique ligament reinforces the posteromedial capsule and is tight in extension [r1]. The superficial MCL is the primary restraint to valgus, particularly at 20–30° of flexion (standard biomechanics, from a cadaver study whose abstract is unavailable [r4]). In full extension the posteromedial capsule and cruciates contribute more, so laxity in extension usually suggests a more extensive injury [r13]. The MCL is extra-articular and well vascularised, which explains its good healing capacity.",
     structures: [
       { name: "Superficial MCL", role: "Primary restraint to valgus (assessed with valgus stress at full extension and at 20–30° of flexion) and a restraint to external rotation [r1,r13]" },
       { name: "Deep MCL (meniscofemoral and meniscotibial ligaments)", role: "Secondary valgus restraint; anchors the medial meniscus" },
@@ -70,7 +70,7 @@ export default {
   },
 
   pathophysiology: {
-    tissueDamage: "Valgus load elongates the superficial MCL beyond its linear range and fibres fail sequentially, from microscopic disruption (grade I) through partial tearing (grade II) to complete loss of continuity (grade III). Tears are most common near the femoral attachment or in the mid-substance; tibial-sided tears heal less predictably, and a torn distal end displaced superficial to the pes anserinus tendons may not heal without surgery [r13].\n\nBecause the MCL is extra-articular and well vascularised, the haematoma forms a fibrin clot that is organised into a bridging scar. This scar restores continuity but remains biologically and mechanically inferior to normal ligament for many months: collagen fibrils are smaller, cross-links are immature, and the matrix contains 'flaws', so the healed ligament is weaker and may creep [r5,r6]. Controlled motion and loading during healing improve its organisation and strength, which is the rationale for early functional rehabilitation rather than rigid immobilisation [r6,r12].",
+    tissueDamage: "Valgus load elongates the superficial MCL beyond its linear range and fibres fail sequentially, from microscopic disruption (grade I) through partial tearing (grade II) to complete loss of continuity (grade III). Tears are most common near the femoral attachment or in the mid-substance (clinical teaching). A torn distal end displaced superficial to the pes anserinus tendons (a Stener-like lesion) is an indication for surgery because it precludes anatomic healing [r13].\n\nBecause the MCL is extra-articular and well vascularised, the haematoma forms a fibrin clot that is organised into a bridging scar. This scar restores continuity but remains biologically and mechanically inferior to normal ligament for many months: collagen fibrils are smaller, cross-links are immature, and the matrix contains 'flaws', so the healed ligament is weaker and may creep (rabbit data [r6]; scar inferior to normal ligament [r5]). In rabbit models, healing ligament behaviour is altered by the state of joint motion [r6]; combined with human case-series results [r12], this is the rationale for early functional rehabilitation rather than rigid immobilisation.",
     structures: [
       { name: "Superficial MCL", effect: "Grade I–III tear, usually femoral or mid-substance; heals with a bridging scar [r1,r5]" },
       { name: "Deep MCL and posterior oblique ligament", effect: "Torn in higher-grade injuries; involvement of the posteromedial corner causes laxity in extension and anteromedial rotatory instability [r1]" },
@@ -85,7 +85,7 @@ export default {
     ],
     cellular: [
       { phase: "Haemorrhage & inflammation", timing: "0–5 days", description: "Bleeding forms a fibrin clot. Platelets release growth factors, neutrophils and then macrophages clear damaged tissue, and local oedema and pain peak." },
-      { phase: "Proliferation (repair)", timing: "5 days – 6 weeks", description: "Fibroblasts and new capillaries fill the gap with disorganised, predominantly type III collagen, bridging the torn ends [r5]." },
+      { phase: "Proliferation (repair)", timing: "5 days – 6 weeks", description: "Fibroblasts and new capillaries fill the gap with disorganised, predominantly type III collagen, bridging the torn ends (standard teaching)." },
       { phase: "Remodelling", timing: "6 weeks – 12+ months", description: "Collagen realigns along the line of load and matures, but the scar keeps smaller fibrils, immature cross-links and lower strength than native ligament for a long time [r6]." }
     ],
     systems: [
@@ -116,7 +116,7 @@ export default {
       { label: "Walking without aids (grade I–II)", day: 7 },
       { label: "Return to sport, grade I (median)", day: 14, note: "Median 13.5 days in a military academy cohort [r3]" },
       { label: "Return to sport, grade II–III (median)", day: 29, note: "Higher grades lost a median of 29 days [r3]" },
-      { label: "Return to sport, isolated grade III (typical upper range)", day: 56 },
+      { label: "Return to sport, isolated grade III (typical upper range)", day: 56, note: "Clinical convention" },
       { label: "Brace discontinued for contact (grade III, typical)", day: 84 }
     ],
     returnToSport: "Grade I usually within about 2 weeks, grade II–III a median of about 4 weeks, with an average lay-off of 23 days in professional football [r2,r3]. In elite soccer players, 71% returned at the same level after a median of 33 days and reinjury was uncommon [r14]. Progression is criteria-based."
@@ -185,35 +185,35 @@ export default {
     "Rapid tense haemarthrosis within a few hours: suspect intra-articular injury (ACL, osteochondral fracture, patellar dislocation). Refer for MRI and orthopaedic review.",
     "A knee locked in flexion that cannot be extended: suspect a displaced meniscal tear. Arrange urgent orthopaedic review.",
     "Bony tenderness, inability to weight-bear or tenderness over the physis in an adolescent: arrange radiographs to exclude fracture.",
-    "Calf pain and swelling after immobilisation or bracing: assess for deep vein thrombosis."
+    "Calf pain and swelling after immobilisation or bracing: possible deep vein thrombosis. Arrange same-day medical assessment."
   ],
 
   management: {
-    principles: "Isolated MCL injuries of every grade are managed non-operatively first, with a consensus that this includes acute isolated grade III tears and grade III tears combined with an ACL tear (where the MCL is usually allowed to heal before any ACL reconstruction) [r1]. Early functional rehabilitation with a hinged brace for higher grades gives outcomes comparable with surgery or immobilisation while allowing a faster return to sport [r11,r12]. Surgery is reserved for specific situations: a distal MCL displaced superficial to the pes anserinus (Stener-like lesion), intra-articular entrapment or bony avulsion, severe valgus alignment, persistent valgus instability after rehabilitation, and complex multiligament injuries [r13]. Load is progressed by symptoms, laxity and function rather than fixed timeframes.",
+    principles: "Isolated MCL injuries of every grade are managed non-operatively first, with a consensus that this includes acute isolated grade III tears and grade III tears combined with an ACL tear [r1]; the timing of ACL reconstruction in combined injuries is controversial [r13] and a surgical decision. In 35 athletes with isolated grade III sprains (a single-arm case series), early functional rehabilitation in a hinged brace gave results the authors described as comparable with earlier reports of surgery or immobilisation, with more rapid return to sport [r12]. Surgery is reserved for specific situations: a distal MCL displaced superficial to the pes anserinus (Stener-like lesion), intra-articular entrapment or bony avulsion, severe valgus alignment, persistent valgus instability after rehabilitation, and complex multiligament injuries [r13]. Load is progressed by symptoms, laxity and function rather than fixed timeframes.",
     medical: [
-      { name: "Hinged knee brace (grade II–III)", description: "A hinged brace that resists valgus but allows flexion and extension [r12]. Wear time of about 3–6 weeks depending on grade, and sometimes during early return to contact, is a clinical convention.", evidence: "limited", recommendation: "recommended", refs: ["r12"] },
+      { name: "Hinged knee brace (grade II–III)", description: "A hinged brace that resists valgus but allows flexion and extension, used in the single-arm case series of grade III sprains [r12] (no comparison with no brace). Wear time of about 3–6 weeks depending on grade, and sometimes during early return to contact, is a clinical convention.", evidence: "limited", recommendation: "consider", refs: ["r12"] },
       { name: "Analgesia and short-term NSAIDs", description: "Simple analgesia and short NSAID courses for pain in the first days. Some concern exists that NSAIDs may impair early ligament healing; use the lowest effective dose for the shortest time.", evidence: "expert-opinion", recommendation: "consider", refs: [] },
       { name: "Surgical repair or reconstruction", description: "Indicated for distal MCL displaced over the pes anserinus, intra-articular entrapment or bony avulsion, severe valgus malalignment, chronic valgus instability and complex combined injuries. Primary repair is usually done within 7–10 days [r13].", evidence: "limited", recommendation: "consider", refs: ["r13"] },
-      { name: "Rigid immobilisation in a cast", description: "Prolonged immobilisation produces outcomes no better than functional bracing and causes stiffness and atrophy; it is no longer routinely recommended [r11,r12].", evidence: "limited", recommendation: "not-recommended", refs: ["r11", "r12"] }
+      { name: "Rigid immobilisation in a cast", description: "Early functional rehabilitation gave results comparable with those reported for immobilisation or surgery while minimising treatment-related morbidity [r12]; routine prolonged immobilisation is therefore not needed (stiffness and atrophy are clinical teaching).", evidence: "limited", recommendation: "not-recommended", refs: ["r11", "r12"] }
     ],
     physio: [
       { name: "Early functional rehabilitation", description: "Early range of motion, quadriceps activation, weight-bearing as tolerated and progressive resistance once about 90° of flexion is present, with return to sport on recovery. In athletes with isolated grade III tears this gave good to excellent results at 5 years [r12].", evidence: "limited", recommendation: "recommended", refs: ["r12"] },
-      { name: "Progressive strengthening and neuromuscular training", description: "Quadriceps, hamstring and hip strengthening, then single-leg control, landing and cutting drills. Controlled loading during healing improves scar organisation [r6].", evidence: "limited", recommendation: "recommended", refs: ["r6"] },
-      { name: "Strategies for quadriceps inhibition", description: "Cryotherapy, compression and NMES alongside exercise in the first 1–2 weeks to reduce arthrogenic muscle inhibition [r7].", evidence: "limited", recommendation: "consider", refs: ["r7"] },
+      { name: "Progressive strengthening and neuromuscular training", description: "Quadriceps, hamstring and hip strengthening, then single-leg control, landing and cutting drills (clinical convention). Rabbit data suggest ligament scar behaviour depends on joint motion [r6]; no human trial of loading progressions was found.", evidence: "expert-opinion", recommendation: "recommended", refs: ["r6"] },
+      { name: "Strategies for quadriceps inhibition", description: "Cryotherapy, compression and NMES alongside exercise to reduce arthrogenic muscle inhibition (the review calls cryotherapy, TENS and NMES promising [r7]; the first 1–2 weeks is clinical convention).", evidence: "limited", recommendation: "consider", refs: ["r7"] },
       { name: "Graded valgus and rotational loading", description: "Avoid valgus stress (side-stepping toward the injured side, breaststroke kick, contact) until a firm end point and pain-free valgus stress testing return, then reintroduce deliberately.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
-      { name: "Prophylactic knee bracing on return", description: "Evidence for prophylactic braces to prevent knee ligament injury is inconsistent, with some studies showing risk reduction and others increased risk [r15]. A functional brace may be considered for early return to contact after grade II–III injury.", evidence: "conflicting", recommendation: "consider", refs: ["r15"] }
+      { name: "Prophylactic knee bracing on return", description: "Evidence for prophylactic braces to prevent knee ligament injury is inconsistent, with some studies showing risk reduction and others increased risk [r15]. A functional brace may be considered for early return to contact after grade II–III injury (clinical convention; this review concerns prophylactic bracing only).", evidence: "conflicting", recommendation: "consider", refs: ["r15"] }
     ],
     education: [
       "The MCL is outside the joint and has a good blood supply, so it heals with scar tissue, even when completely torn.",
       "Most athletes return to sport in about 2–4 weeks, and higher-grade sprains take longer. Moving and loading the knee early helps the ligament heal stronger.",
       "Wear the brace as advised for higher-grade tears and avoid sideways stress on the knee until your physio clears it.",
-      "Rapid swelling, locking or the knee giving way suggest another injury, so report these.",
+      "Rapid swelling, locking or the knee giving way suggest another injury, so report these promptly. A knee that is locked and cannot be straightened needs urgent review.",
       "Strength and control around the hip and knee help protect against reinjury."
     ]
   },
 
   rehab: {
-    overview: "Early functional rehabilitation is the standard [r12]. Progress through stages by criteria: pain, swelling, valgus stress findings, range, strength and function. Grade I injuries may complete the program in about 2 weeks; grade III injuries take 6–8 weeks or more and use a hinged brace through stages 1–2. If the ACL is also torn, the MCL is usually rehabilitated first and the ACL pathway then follows.",
+    overview: "Early functional rehabilitation is the standard [r12]. Progress through stages by criteria: pain, swelling, valgus stress findings, range, strength and function. Grade I injuries may complete the program in about 2 weeks; grade III injuries typically take 6–8 weeks or more (clinical convention; cited athlete cohorts report a median of about 29 days for higher grades [r3]) and use a hinged brace through stages 1–2. If the ACL is also torn, the MCL is usually rehabilitated first and the ACL pathway then follows.",
     stages: [
       {
         name: "Protect & mobilise",
@@ -283,14 +283,14 @@ export default {
     ],
     tests: ["Hand-held or isokinetic dynamometry LSI", "Single, triple and crossover hop tests", "Sport-specific agility tests (e.g. T-test)", "Valgus stress examination"]
   },
-  prognosis: "The prognosis for isolated MCL injury is very good. Non-operative treatment of complete tears produces results comparable with surgery or immobilisation, and athletes treated with early functional rehabilitation had mean Hospital for Special Surgery knee scores of 45.9/50 at about 5 years [r11,r12]. In professional football the mean lay-off is 23 days, and reinjuries have a similar lay-off to index injuries [r2]. Among elite European soccer players, 71% returned at the same level, reinjury occurred in 3% and later performance was not reduced [r14]. Outcomes are worse when the injury is combined with ACL or posteromedial corner damage, when the distal MCL is displaced over the pes anserinus, or when valgus instability persists, which can lead to secondary ACL dysfunction and osteoarthritis [r13].",
+  prognosis: "The prognosis for isolated MCL injury is very good. Non-operative treatment of complete tears produces results comparable with surgery or immobilisation, and athletes treated with early functional rehabilitation had mean Hospital for Special Surgery knee scores of 45.9/50 at about 5 years [r11,r12]. In professional football the mean lay-off is 23 days, and reinjuries have a similar lay-off to index injuries [r2]. Among elite European soccer players, 71% returned at the same level, reinjury occurred in 3% and later performance was not reduced [r14]. Failed non-surgical treatment, with persistent valgus instability, can lead to secondary ACL dysfunction, weakness and osteoarthritis [r13]; outcomes are expected to be worse with combined ACL or posteromedial corner damage or a distal MCL displaced over the pes anserinus (clinical teaching).",
   prevention: [
     "Neuromuscular training that improves landing and cutting control is reasonable, although MCL-specific prevention trials are lacking.",
-    "Prophylactic knee braces have inconsistent effects on knee ligament injury in football and cannot be routinely recommended [r15].",
+    "Prophylactic knee braces have inconsistent effects on knee injury in collegiate football; the review could not conclusively advocate or discourage their use [r15].",
     "Enforcing rules against tackles to the side of the planted leg (expert opinion)."
   ],
   clinicalPearls: [
-    "Test valgus at both 30° and full extension. Opening at 30° only is an MCL injury; opening in extension means the posteromedial corner or a cruciate is also torn.",
+    "Test valgus at both 30° and full extension. Opening at 30° only is an MCL injury; opening in extension suggests the posteromedial corner or a cruciate is also torn (stress radiographs show a small gap in extension even with an isolated grade III superficial tear [r9], so interpret with the whole picture).",
     "A large, rapid effusion is not typical of an isolated MCL sprain. Look for an ACL, meniscal or osteochondral injury.",
     "Find the most tender point. Femoral-sided tears heal reliably; tibial-sided grade III tears deserve an MRI to exclude displacement over the pes anserinus.",
     "In adolescents, 'MCL' tenderness at the level of the distal femoral physis may be a physeal fracture. X-ray before stressing hard.",
