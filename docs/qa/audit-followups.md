@@ -203,3 +203,21 @@ Unresolved (paywalled or abstract-only; claims softened or labelled clinical con
 Judgement calls flagged by auditors for a second reviewer: laser and ultrasound not-recommended labels on carpal-tunnel-syndrome (rest on "insufficient evidence" abstracts); lowered labels on posterior-shoulder-instability, traumatic-rotator-cuff-tear and the PCL and PLC pages.
 
 Still not audited with this method: 63 older pages.
+
+## Wave 3: further older pages (QC, 2 Dec 2026), 20 pages
+
+Same method as waves 1 and 2, using docs/qa/audit-tools/audit-brief.txt. Pages: mcl-sprain, meniscal-tear, hamstring-strain, quadriceps-strain, hip-labral-tear, fai-syndrome, inguinal-related-groin-pain, pubic-related-groin-pain, ac-joint-injury, degenerative-rotator-cuff-tear, slap-lesion, multidirectional-instability, chronic-exertional-compartment-syndrome, calf-strain, tfcc-injury, mallet-finger, turf-toe, sesamoid-injury, chronic-ankle-instability, osteochondritis-dissecans-knee.
+
+Defects found and fixed: about 277 across the 20 pages (A 61, B 160, C 21, D 35; the two groin pain pages are approximate); every page had some. Highest: inguinal-related-groin-pain about 28, pubic-related-groin-pain about 23, ac-joint-injury 20, meniscal-tear 18, mcl-sprain 16, hamstring-strain 16. Lowest: tfcc-injury 7, slap-lesion 7, mallet-finger 8. Pilot, step 2 and waves 1 to 3 together: about 1,076 defects on 80 older pages (about 13.5 per page; A 195, B 638, C 81, D 162).
+
+Safety fixes: multidirectional-instability (emergency advice for a shoulder that will not reduce or a pale, cold or numb hand), degenerative-rotator-cuff-tear (chest pain and constant rest pain added to urgent advice), osteochondritis-dissecans-knee (non-operative pathway limited to stable juvenile lesions, with orthopaedic review prompt), chronic-exertional-compartment-syndrome (exertional escalation treated as emergency even without trauma), calf-strain (Achilles rupture warning added), quadriceps-strain (rapidly increasing thigh swelling same-day), hamstring-strain (urgent referral advice added), mcl-sprain and meniscal-tear (DVT same-day; locked knee urgent), mallet-finger (no contradictory "remove the splint"), pubic-related-groin-pain (do not hop-test; red-flag line added), inguinal-related-groin-pain (red flags and post-operative red flag expanded), ac-joint-injury (non-contact return day aligned).
+
+Resolved against full text this wave: turf-toe 50 to 60 degree criterion (grade III only) and PRP (one sentence) in Najefi 2018; calf-strain 30 repetitions and 10 percent asymmetry (one expert's example); slap-lesion r11 sling and sham figures; degenerative-rotator-cuff-tear r12 (7 claims confirmed); tfcc-injury r2 (6 claims confirmed).
+
+Unresolved or abstract-only (labelled or softened): mcl-sprain Grood 1981 and Indelicato 1983 (no abstracts); quadriceps-strain Askling r2 and BAMIC descriptors (relabelled clinical summary); slap-lesion r2 (9754487) and r3 (22134208); osteochondritis-dissecans-knee r3 (16794036); pubic-related-groin-pain r9 (17267768, paywalled); hip-labral-tear "the torn labrum rarely heals" is uncited in three places.
+
+Judgement calls for a second reviewer: ac-joint-injury brace label (very-limited) and degenerative-rotator-cuff-tear exercise label (limited); the lowered labels on mcl-sprain, meniscal-tear and chronic-ankle-instability.
+
+Open: Kuper 2026 (JPRAS vol 113) and Legerstee 2026 (Hand vol 21) print years on skiers-thumb and trigger-finger have not been checked against journal issue data.
+
+Still not audited with this method: 43 older pages.

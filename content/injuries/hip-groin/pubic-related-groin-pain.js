@@ -13,27 +13,27 @@ export default {
   urgency: "routine",
   summary: "Longstanding groin pain from the pubic symphysis and adjacent pubic bone, best understood as a bone stress response to repetitive shear, with local symphyseal tenderness and often pubic bone marrow oedema on MRI.",
   keyFacts: [
-    { label: "Typical recovery", value: "Often 3–6 months; slower than other groin entities" },
+    { label: "Typical recovery", value: "Often several months (clinical estimate); bone remodelling is slow" },
     { label: "Return to sport", value: "89% returned the next season after 12 weeks' unloading, but only 41% were symptom-free" },
     { label: "Key test", value: "Local tenderness of the pubic symphysis and immediately adjacent bone" },
     { label: "Imaging", value: "MRI: pubic bone marrow oedema (also common in pain-free footballers)" },
     { label: "Incidence", value: "Least common Doha entity in a groin clinic (4%)" },
     { label: "Mechanism", value: "Repetitive shear across the symphysis from kicking, running and cutting" }
   ],
-  overview: "Pubic-related groin pain is the Doha agreement term for pain arising from the pubic symphysis and the immediately adjacent bone, traditionally called osteitis pubis. It is defined by local tenderness of the pubic symphysis and adjacent bone. There is no specific resistance test for it [r1]. It was the least prevalent defined entity (4%) in a multidisciplinary groin clinic, where it usually coexisted with other entities [r2]. In Australian footballers with symphyseal or superior ramus tenderness, 77% had pubic bone marrow oedema on MRI, which supports a bone stress injury model [r3].\n\nPubic-related groin pain is slow to settle. After 12 weeks of unloading followed by graded return, 89% of professional footballers returned to sport the next season, but only 41% were symptom-free at its start [r9]. Evidence for any specific treatment is limited to case series [r10]. The physiotherapist's roles are to confirm the entity, screen for serious pathology (osteomyelitis, stress fracture), manage bone load and progressively rebuild the capacity of the muscles that act across the pubis.",
+  overview: "Pubic-related groin pain is the Doha agreement term for pain arising from the pubic symphysis and the immediately adjacent bone, traditionally called osteitis pubis. It is defined by local tenderness of the pubic symphysis and adjacent bone. There is no specific resistance test for it [r1]. It was the least prevalent defined entity (4%) in a multidisciplinary groin clinic, where multiple causes were common (44% of all athletes had more than one cause) [r2]. In Australian footballers with symphyseal or superior ramus tenderness, 77% had pubic bone marrow oedema on MRI, which supports a bone stress injury model [r3].\n\nPubic-related groin pain is slow to settle. After 12 weeks of complete rest from active weight-bearing activity, 89% of 27 professional footballers returned to sport the next season, but only 41% were symptom-free at its start [r9]. Evidence for any specific treatment is limited to case series [r10]. The physiotherapist's roles are to confirm the entity, screen for serious pathology (osteomyelitis, stress fracture), manage bone load and progressively rebuild the capacity of the muscles that act across the pubis.",
 
   epidemiology: {
-    text: "Exact incidence is unknown, partly because of historical inconsistency in terminology and because inter-examiner agreement for classifying pubic-related groin pain is only slight (κ 0.12) [r6]. Pubic bone marrow oedema is common in football codes. It was present in 37% of elite Australian footballers in preseason MRI, and preseason pain and parasymphyseal T2 hyperintensity predicted restricted training during the season [r4]. In professional footballers, up to 71% of asymptomatic players have positive pubic-region MRI findings, although higher grades of bone marrow oedema are more common in symptomatic players [r5]. General groin-injury risk factors include previous groin injury, a higher level of play, reduced adductor strength and less sport-specific training [r16].",
+    text: "Exact incidence is unknown, partly because of historical inconsistency in terminology and because inter-examiner agreement for classifying pubic-related groin pain is only slight (κ 0.12) [r6]. Pubic bone marrow oedema is common in football codes. It was present in 37% of elite Australian footballers in preseason MRI, and preseason pain and parasymphyseal T2 hyperintensity were associated with restricted training during the season [r4]. In a study of soccer players with long-standing adductor-related groin pain, up to 71% of asymptomatic soccer players had at least one positive pelvic MRI finding, although higher grades of pubic bone marrow oedema were more common in the symptomatic players [r5]. General groin-injury risk factors include previous groin injury, a higher level of play, reduced adductor strength and less sport-specific training [r16].",
     riskFactors: {
       intrinsic: [
-        "Previous groin injury and coexisting adductor- or inguinal-related groin pain [r16,r2]",
+        "Previous groin injury [r16]; coexisting adductor- or inguinal-related groin pain is frequent [r2]",
         "Reduced hip adductor strength (modifiable) [r16]",
         "Male sex and young adult age (football codes)",
         "Possibly reduced hip rotation range, which increases symphyseal shear (expert opinion)"
       ],
       extrinsic: [
-        "Kicking- and running-dominant football codes (Australian football, soccer, rugby) [r3,r4]",
-        "Sudden increases in running or kicking volume, especially in preseason [r4]",
+        "Kicking- and running-dominant football codes: the athletes in whom pubic bone marrow oedema and groin pain were studied [r3,r4]",
+        "Sudden increases in running or kicking volume, especially in preseason (clinical convention)",
         "Higher level of play [r16]",
         "Hard training surfaces and high training density"
       ]
@@ -41,20 +41,20 @@ export default {
   },
 
   mechanism: {
-    summary: "The pubic symphysis transmits load between the two halves of the pelvis. In single-leg stance during running and kicking, the stance-side pubis is driven upward by ground-reaction force while the swing side drops, creating vertical shear and rotation across the symphysis. At the same time the adductors pull the pubic bodies downward and laterally, and the rectus abdominis pulls them upward [r8]. Repetitive cyclical load without adequate recovery produces a bone stress response in the subchondral pubic bone (marrow oedema) and degeneration of the symphyseal disc and margins [r3,r9].",
+    summary: "The pubic symphysis transmits load between the two halves of the pelvis. In single-leg stance during running and kicking, the stance-side pubis is driven upward by ground-reaction force while the swing side drops, creating vertical shear and rotation across the symphysis (proposed mechanism). The adductor and rectus abdominis attachments are anatomically linked across the anterior symphysis in cadaver dissection [r8], so muscle pull is thought to add load. Repetitive cyclical load without adequate recovery is the most likely explanation proposed for a bone stress response in the subchondral pubic bone (marrow oedema) and degeneration of the symphyseal disc and margins [r3].",
     sequence: [
-      "Running and kicking volume rises, often in preseason or when returning from a break [r4].",
+      "Running and kicking volume rises, often in preseason or when returning from a break (clinical convention).",
       "In each single-leg stance, ground-reaction force pushes the stance-side pubis up while the other side drops: vertical shear across the symphysis.",
-      "Adductor and abdominal attachments on the pubic bodies add opposing tensile and rotational loads [r8].",
-      "The subchondral pubic bone accumulates microdamage faster than it can remodel. Resorption temporarily exceeds formation.",
+      "Adductor and abdominal attachments on the pubic bodies add opposing tensile and rotational loads (proposed mechanism; the cadaver study [r8] shows the anatomical link, and measured strain transfer varied widely).",
+      "The subchondral pubic bone is thought to accumulate microdamage faster than it can remodel, with resorption temporarily exceeding formation (proposed mechanism).",
       "Bone marrow oedema develops on both sides of the joint, sometimes with a parasymphyseal hyperintense line [r3,r4].",
       "The athlete develops central pubic or bilateral groin pain with running, kicking and changing direction, often with morning stiffness.",
       "With continued loading, symphyseal margin irregularity, sclerosis and subchondral cysts may develop [r3]."
     ],
     variants: [
-      { name: "Combined with adductor- or inguinal-related pain", description: "Most athletes with pubic-related pain have another entity, because adductor and abdominal attachments share the pubic aponeurosis [r2,r8]." },
+      { name: "Combined with adductor- or inguinal-related pain", description: "Multiple entities were common in a groin clinic (44% of athletes had more than one cause) [r2]. Adductor and abdominal attachments share the pubic aponeurotic plate in cadaver dissection [r8]." },
       { name: "Endurance runners", description: "Repetitive running load without kicking can produce a similar pubic bone stress picture. Distinguish it from pubic ramus stress fracture." },
-      { name: "Non-athletic causes", description: "Pregnancy and childbirth, pelvic surgery, inflammatory arthropathy and infection (osteomyelitis pubis) can cause symphyseal pain and must be excluded [r10]." }
+      { name: "Non-athletic causes", description: "Pregnancy and childbirth, pelvic surgery, inflammatory arthropathy and infection (osteomyelitis pubis) can cause symphyseal pain and must be excluded (clinical convention)." }
     ]
   },
 
@@ -64,13 +64,13 @@ export default {
       { name: "Pubic symphysis (interpubic disc)", role: "Fibrocartilaginous joint transmitting load between the hemipelves and absorbing shear and rotation" },
       { name: "Pubic bodies (subchondral bone)", role: "Bear repetitive shear. Bone marrow oedema reflects their stress response [r3]." },
       { name: "Superior and inferior (arcuate) pubic ligaments", role: "Primary stabilisers resisting vertical shear and distraction" },
-      { name: "Rectus abdominis–adductor aponeurotic plate", role: "Continuous with the anterior symphyseal capsule. It transmits muscle force across the pubis [r8]." },
+      { name: "Rectus abdominis–adductor aponeurotic plate", role: "Continuous with the anterior symphyseal capsule. It provides an anatomical pathway that may transmit force across the pubis (cadaver study; measured strain transfer varied widely) [r8]." },
       { name: "Adductor longus and rectus abdominis", role: "Opposing muscular pulls on the pubic bodies. Often co-involved [r2]." }
     ]
   },
 
   pathophysiology: {
-    tissueDamage: "The best-supported model is a bone stress injury of the pubic bodies. In Australian footballers with clinical osteitis pubis, increased marrow signal (bone marrow oedema) was present in 77% and was associated with symphyseal and superior ramus tenderness. Degenerative findings such as subchondral cysts were associated with a past history of groin pain [r3]. Repetitive shear causes microdamage. Osteoclastic resorption then temporarily outpaces osteoblastic formation, so the bone is weakest during the early repair phase. This is why continued loading during that phase can prolong symptoms [r9].\n\nMRI findings must be interpreted with care. Pubic bone marrow oedema and parasymphyseal T2 hyperintensity are common in pain-free football players, and footballers have far more such changes than non-footballers regardless of symptoms [r4,r5]. Higher grades of oedema and a linear parasymphyseal hyperintensity relate more closely to symptoms and to restricted training [r4,r5]. Diagnosis therefore remains clinical (symphyseal tenderness), with imaging used to support it and to exclude other causes [r1,r17].",
+    tissueDamage: "The best-supported model is a bone stress injury of the pubic bodies. In Australian footballers with clinical osteitis pubis, increased marrow signal (bone marrow oedema) was present in 77% and was associated with symphyseal and superior ramus tenderness. Degenerative findings such as subchondral cysts were associated with a past history of groin pain [r3]. Repetitive shear causes microdamage. Bone stress injury is generally thought to involve resorption temporarily outpacing formation, so the bone may be weakest during early repair (proposed mechanism). Continued loading in that phase is therefore thought likely to prolong symptoms (clinical reasoning); r9 reports outcomes after 12 weeks of rest, not the mechanism.\n\nMRI findings must be interpreted with care. Pubic bone marrow oedema and parasymphyseal T2 hyperintensity are common in footballers [r3,r4], and in one study asymptomatic soccer players had significantly higher odds of bone marrow oedema and degenerative changes than non-soccer athletes [r5]. Higher grades of oedema and a linear parasymphyseal hyperintensity relate more closely to symptoms and to restricted training [r4,r5]. Diagnosis therefore remains clinical (symphyseal tenderness), with imaging used to support it and to exclude other causes [r1,r17].",
     structures: [
       { name: "Pubic bodies (subchondral bone)", effect: "Bone marrow oedema, a stress reaction from accumulated microdamage. Sclerosis, erosions and subchondral cysts in chronic cases [r3]." },
       { name: "Interpubic disc and symphyseal margins", effect: "Degeneration, fluid signal or disc protrusion, and margin irregularity [r3,r5]" },
@@ -78,18 +78,18 @@ export default {
       { name: "Pubic ligaments", effect: "Possible microinstability with increased symphyseal shear in chronic cases (limited evidence)" }
     ],
     muscles: [
-      { name: "Hip adductors", effect: "Pain and reduced squeeze-test strength are common in hip and groin pain, and adductor attachments add tensile load to the stressed pubis [r17]." },
-      { name: "Abdominal and trunk muscles", effect: "Altered trunk-muscle function is associated with hip and groin pain and may reduce pelvic control in single-leg tasks [r17]." },
-      { name: "Hip rotators and abductors", effect: "Reduced hip internal rotation range in athletes with hip and groin pain may increase load transferred to the symphysis [r17]." }
+      { name: "Hip adductors", effect: "Pain and reduced squeeze-test strength differentiate athletes with hip/groin pain from those without [r17]. Added tensile load on the stressed pubis from the adductor attachments is a proposed mechanism." },
+      { name: "Abdominal and trunk muscles", effect: "Altered trunk-muscle function is associated with hip/groin pain [r17]. An effect on pelvic control in single-leg tasks is proposed, not shown." },
+      { name: "Hip rotators and abductors", effect: "Reduced hip internal rotation range is found in athletes with hip/groin pain [r17]. Increased load transfer to the symphysis is a proposed mechanism." }
     ],
     cellular: [
       { phase: "Microdamage", timing: "Weeks of repetitive load", description: "Cyclic shear creates microcracks in the subchondral trabecular bone of the pubic bodies." },
-      { phase: "Resorption exceeds formation", timing: "Weeks 1–6 of repair", description: "Osteoclasts remove damaged bone before osteoblasts lay down new bone, which temporarily weakens it. Marrow oedema and hyperaemia appear on MRI [r3]." },
+      { phase: "Resorption exceeds formation", timing: "Weeks (proposed)", description: "Osteoclasts are thought to remove damaged bone before osteoblasts lay down new bone, which temporarily weakens it (proposed mechanism). Marrow oedema appears on MRI [r3]." },
       { phase: "Stress reaction", timing: "Weeks–months", description: "Persisting oedema with periosteal and subchondral reaction. Symptoms limit running and kicking [r4]." },
-      { phase: "Healing & remodelling", timing: "3–12+ months", description: "New bone consolidates and oedema slowly resolves. Imaging changes can lag behind clinical recovery and may persist in asymptomatic athletes [r5,r9]." }
+      { phase: "Healing & remodelling", timing: "Months (clinical estimate)", description: "New bone consolidates and oedema slowly resolves over months. Imaging changes can lag behind clinical recovery and may persist in asymptomatic athletes [r5]." }
     ],
     systems: [
-      { system: "Musculoskeletal (bone metabolism)", effect: "Bone remodelling is slow, so recovery takes months. Energy availability and vitamin D status affect bone health and should be screened in recurrent or slow cases." },
+      { system: "Musculoskeletal (bone metabolism)", effect: "Bone remodelling is slow, so recovery takes months. Energy availability and vitamin D status affect bone health and should be screened in recurrent or slow cases (clinical convention)." },
       { system: "Nervous system", effect: "Persistent central pubic pain often becomes bilateral or diffuse, with sensitisation and an overlap of pain qualities across groin entities." },
       { system: "Musculoskeletal chain", effect: "Coexisting adductor-, inguinal- and hip-related problems alter load across the pubis and need to be addressed together [r2]." },
       { system: "Psychological / career", effect: "Long, uncertain recovery, often spanning a season, leads to frustration and pressure to return early. Ongoing symptoms after return are common [r9]." }
@@ -99,7 +99,7 @@ export default {
   grading: null,
 
   timeframes: {
-    summary: "Pubic-related groin pain is the slowest Doha entity to settle because recovery depends on bone remodelling. In professional footballers, 12 weeks of unloading followed by graded return allowed 89% to return the next season, but symptoms often persisted for months after return [r9].",
+    summary: "Pubic-related groin pain is often slow to settle, probably because recovery depends on bone remodelling (clinical reasoning). In 27 professional footballers, 12 weeks of complete rest from active weight-bearing activity was followed by 89% returning the next season, but symptoms often persisted after return [r9]. The stage lengths below are clinical convention and are shorter and less restrictive than that 12-week protocol.",
     healing: [
       { phase: "Unload & settle", startDay: 0, endDay: 42, description: "Reduce running and kicking to pain-free levels while the bone stress response settles" },
       { phase: "Progressive reloading", startDay: 28, endDay: 112, description: "Graded strength, then running and change of direction" },
@@ -110,10 +110,10 @@ export default {
       { label: "Pain-free walking and daily activities", day: 21 },
       { label: "Pain-free single-leg hop and jogging", day: 56, note: "Typical" },
       { label: "End of 12-week unloading phase (published protocol)", day: 84, note: "[r9]" },
-      { label: "Return to full sport (typical)", day: 140, note: "Often 3–6 months; criteria-based" },
+      { label: "Return to full sport (typical)", day: 140, note: "Clinical estimate, criteria-based; the r9 cohort returned over the following season" },
       { label: "Symptom-free (67% by end of following season)", day: 365, note: "[r9]" }
     ],
-    returnToSport: "Typically 3–6 months, but variable. After 12 weeks of unloading, 89% of professional footballers returned to sport the next season and 100% by the second season, yet only 41% were symptom-free at the start of the next season (67% by its end) [r9]."
+    returnToSport: "Often several months and variable (clinical estimate). After 12 weeks of complete rest from active weight-bearing activity, 89% of professional footballers returned to sport the next season and 100% by the second season, yet only 41% were symptom-free at the start of the next season (67% by its end) [r9]."
   },
 
   clinicalPresentation: {
@@ -127,7 +127,7 @@ export default {
     signs: [
       "Local tenderness over the pubic symphysis and immediately adjacent pubic bone [r1]",
       "Pain and often reduced force on the adductor squeeze test (non-specific) [r17]",
-      "Reduced hip internal rotation and bent-knee fall-out range [r17]",
+      "Reduced hip internal rotation and bent-knee fall-out range (found in athletes with hip/groin pain generally [r17])",
       "Pain with single-leg hop or single-leg stance in irritable cases",
       "Frequent coexisting adductor origin or inguinal canal tenderness [r2]"
     ]
@@ -138,7 +138,7 @@ export default {
       "Location: central pubic pain versus adductor origin, inguinal canal or deep hip [r1]",
       "Onset, duration and load history: preseason, increased running or kicking volume [r4]",
       "Morning stiffness, night pain or rest pain; systemic symptoms (fever, sweats, weight loss)",
-      "Recent pelvic or urological surgery, catheterisation, pregnancy or childbirth (osteomyelitis, pregnancy-related pelvic girdle pain) [r10]",
+      "Recent pelvic or urological surgery, catheterisation, pregnancy or childbirth (osteomyelitis, pregnancy-related pelvic girdle pain) (clinical convention)",
       "Other joint pain, enthesitis, back stiffness, psoriasis or inflammatory bowel disease (spondyloarthritis)",
       "Diet, energy availability and menstrual history in female athletes, and previous bone stress injuries"
     ],
@@ -149,10 +149,10 @@ export default {
       "Adductor longus origin and inguinal canal to identify coexisting entities [r2]",
       "Inferior pubic ramus (tenderness suggests a stress fracture)"
     ],
-    rangeOfMotion: ["Hip internal rotation and bent-knee fall-out (often reduced) [r17]", "FADIR and FABER for hip-related groin pain", "Lumbar spine and SIJ screen"],
+    rangeOfMotion: ["Hip internal rotation and bent-knee fall-out (reduced in athletes with hip/groin pain generally [r17])", "FADIR and FABER for hip-related groin pain", "Lumbar spine and SIJ screen"],
     strength: ["Adductor squeeze test at 0° and 45° (pain and force) [r17]", "Resisted sit-up", "Hip abduction and extension strength"],
     neuro: [],
-    functional: ["Single-leg stance and single-leg hop for pain (screen for bone stress injury)", "Single-leg squat and lunge quality", "Running and kicking tolerance with pain rating"],
+    functional: ["Single-leg stance and single-leg hop for pain (screen for bone stress injury; omit hopping if a stress fracture is suspected)", "Single-leg squat and lunge quality", "Running and kicking tolerance with pain rating"],
     specialTests: [
       {
         name: "Pubic symphysis palpation",
@@ -171,7 +171,7 @@ export default {
       {
         name: "Single-leg hop / single-leg stance pain test",
         purpose: "Screen for a bone stress injury (pubic bone, ramus or femoral neck)",
-        procedure: "Ask the patient to stand on one leg and then hop repeatedly on the symptomatic side.",
+        procedure: "Ask the patient to stand on one leg and then hop repeatedly on the symptomatic side. Do not hop-test if walking is painful, there is night pain, or ramus or femoral neck tenderness suggests a stress fracture: arrange MRI first and keep the patient off impact loading (clinical convention).",
         positive: "Recognisable pubic or groin pain on hopping. A positive test in an endurance athlete, or ramus or femoral neck pain, warrants MRI to exclude stress fracture.",
         refs: []
       }
@@ -186,8 +186,8 @@ export default {
     ],
     imaging: [
       { modality: "MRI pelvis", indication: "To confirm a pubic bone stress response, exclude stress fracture, osteomyelitis or tumour, and identify coexisting entities", findings: "Parasymphyseal bone marrow oedema (77% of clinical cases), linear parasymphyseal T2 hyperintensity, disc degeneration or protrusion, subchondral cysts. Also common in asymptomatic footballers [r3,r4,r5]." },
-      { modality: "Plain radiograph (AP pelvis ± flamingo views)", indication: "Chronic cases; suspected instability", findings: "Symphyseal sclerosis, erosions, widening or irregularity. Vertical step >2 mm on flamingo views suggests instability." },
-      { modality: "Blood tests (via medical team)", indication: "Fever, severe pain, recent pelvic procedures, or rest and night pain", findings: "Raised inflammatory markers and white cell count suggest osteomyelitis pubis [r10]" }
+      { modality: "Plain radiograph (AP pelvis ± flamingo views)", indication: "Chronic cases; suspected instability", findings: "Symphyseal sclerosis, erosions, widening or irregularity. Vertical step >2 mm on flamingo views suggests instability (clinical convention)." },
+      { modality: "Blood tests (via medical team)", indication: "Fever, severe pain, recent pelvic procedures, or rest and night pain", findings: "Raised inflammatory markers and white cell count suggest osteomyelitis pubis (clinical convention)" }
     ]
   },
 
@@ -196,7 +196,7 @@ export default {
     { name: "Inguinal-related groin pain", id: "inguinal-related-groin-pain", distinguishing: "Pain and tenderness at the inguinal canal, worse with cough or sneeze and resisted sit-up [r1]." },
     { name: "Pubic ramus stress fracture", id: "pubic-ramus-stress-fracture", distinguishing: "Endurance runners, often female, with inferior ramus tenderness and pain on hopping. MRI shows a fracture line." },
     { name: "Pregnancy-related pelvic girdle pain", id: "pregnancy-pelvic-girdle-pain", distinguishing: "Symphyseal pain in pregnancy or post-partum, with pain on single-leg stance and turning in bed." },
-    { name: "Osteomyelitis pubis", distinguishing: "Severe pain, fever, raised inflammatory markers, and often recent pelvic surgery, catheterisation or IV drug use. Needs antibiotics [r10]." },
+    { name: "Osteomyelitis pubis", distinguishing: "Severe pain, fever, raised inflammatory markers, and often recent pelvic surgery, catheterisation or IV drug use. Needs antibiotics (antibiotic treatment is described only in case reports [r10])." },
     { name: "Sacroiliac joint pain", id: "sacroiliac-joint-pain", distinguishing: "Posterior pelvic pain below L5 and positive SIJ provocation cluster." },
     { name: "Hip-related groin pain (FAI syndrome)", id: "fai-syndrome", distinguishing: "Deep anterior hip pain, positive FADIR, mechanical symptoms." }
   ],
@@ -209,17 +209,17 @@ export default {
   ],
 
   management: {
-    principles: "Management is load-based and conservative. Evidence is limited to case series, and no treatment has been compared directly in an RCT [r10]. Unload the pubis enough to settle the bone stress response, by reducing or temporarily stopping running and kicking, while keeping non-provocative conditioning and strength work. Then reintroduce load progressively using pain on palpation, squeeze testing and hopping as guides. Treat coexisting adductor and inguinal components in parallel [r2]. Prepare the athlete for a long course: in the best-documented cohort, 12 weeks of rest from weight-bearing sport allowed most to return, but symptoms often persisted [r9]. Surgery is reserved for rare refractory cases after at least 6 months [r11,r12].",
+    principles: "Management is load-based and conservative. Evidence is limited to case series, and no treatment has been compared directly in an RCT [r10]. Unload the pubis enough to settle the bone stress response, by reducing or temporarily stopping running and kicking, while keeping non-provocative conditioning and strength work. Then reintroduce load progressively using pain on palpation, squeeze testing and hopping as guides. Treat coexisting adductor and inguinal components in parallel [r2]. Prepare the athlete for a long course: in the best-documented cohort, 12 weeks of rest from weight-bearing sport allowed most to return, but symptoms often persisted [r9]. Surgery is reserved for rare refractory cases that fail good conservative care [r12]. A 6-month threshold is a common clinical convention, not a trial finding.",
     medical: [
       { name: "Corticosteroid injection into the symphysis", description: "Image-guided injection for pain relief, to allow rehabilitation in irritable cases. Supported only by small case series [r10].", evidence: "very-limited", recommendation: "consider", refs: ["r10"] },
-      { name: "Extracorporeal shock wave therapy (ESWT)", description: "May reduce pain in conditions involving bone marrow oedema, including osteitis pubis, but the pooled studies are small and heterogeneous [r13].", evidence: "limited", recommendation: "consider", refs: ["r13"] },
-      { name: "Surgery (symphyseal curettage, arthrodesis, retropubic mesh)", description: "For refractory pain lasting more than 6 months despite good rehabilitation. Return to play after symphyseal surgery was 84% (95% CI 47–100%), but the data come from a few low-quality studies [r11,r12].", evidence: "very-limited", recommendation: "consider", refs: ["r11", "r12"] },
+      { name: "Extracorporeal shock wave therapy (ESWT)", description: "A meta-analysis pooling several bone-marrow-oedema conditions, including osteitis pubis, found reduced pain and improved function with ESWT. The pooled evidence is not specific to pubic-related groin pain in athletes [r13].", evidence: "very-limited", recommendation: "consider", refs: ["r13"] },
+      { name: "Surgery (symphyseal curettage, arthrodesis, retropubic mesh)", description: "For refractory pain despite good rehabilitation (more than 6 months is a common clinical convention). Return to play after symphyseal surgery was 84% (95% CI 47–100%), but the data come from a few low-quality studies [r11,r12].", evidence: "very-limited", recommendation: "consider", refs: ["r11", "r12"] },
       { name: "Investigation and antibiotics for osteomyelitis pubis", description: "If infection is suspected, the medical team arranges blood tests, MRI and sometimes aspiration, followed by prolonged antibiotics [r10].", evidence: "limited", recommendation: "recommended", refs: ["r10"] }
     ],
     physio: [
-      { name: "Relative rest and load modification (unloading phase)", description: "Reduce running, kicking and change of direction to pain-free levels (often 6–12 weeks), while maintaining fitness through cycling, swimming or upper-body work. In professional footballers a 12-week unloading program achieved high return-to-sport rates [r9].", evidence: "limited", recommendation: "recommended", refs: ["r9", "r10"] },
-      { name: "Progressive strengthening of the adductors, abdominals and hip muscles", description: "Isometric, then dynamic, then heavy loading of the muscles that act across the pubis to restore capacity and pelvic control. Supported by expert consensus and by evidence from other groin entities [r14].", evidence: "limited", recommendation: "recommended", refs: ["r14"] },
-      { name: "Graded return to running, change of direction and kicking", description: "Criteria-based reintroduction of impact and kicking load once palpation and hopping are pain-free or minimally painful [r9,r14].", evidence: "limited", recommendation: "recommended", refs: ["r9", "r14"] },
+      { name: "Relative rest and load modification (unloading phase)", description: "Reduce running, kicking and change of direction to pain-free levels (often 6–12 weeks, a clinical convention), while maintaining fitness through cycling, swimming or upper-body work. In one case series of 27 professional footballers, 12 weeks of complete rest from active weight-bearing activity was followed by 89% returning the next season, although many still had symptoms [r9]. The evidence is level 4 [r10].", evidence: "very-limited", recommendation: "recommended", refs: ["r9", "r10"] },
+      { name: "Progressive strengthening of the adductors, abdominals and hip muscles", description: "Isometric, then dynamic, then heavy loading of the muscles that act across the pubis to restore capacity and pelvic control. The evidence is indirect: an uncontrolled cohort of rehabilitation across mixed athletic groin pain diagnoses reported good outcomes [r14].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r14"] },
+      { name: "Graded return to running, change of direction and kicking", description: "Criteria-based reintroduction of impact and kicking load once palpation and hopping are pain-free or minimally painful (clinical convention) [r9,r14].", evidence: "very-limited", recommendation: "recommended", refs: ["r9", "r14"] },
       { name: "Bone health screening", description: "Screen energy availability, vitamin D and menstrual history, and refer to a dietitian or sports physician if bone stress recurs.", evidence: "expert-opinion", recommendation: "consider", refs: [] },
       { name: "Playing through pain without load modification", description: "Continued full running and kicking loads during the early bone-stress phase prolong symptoms and time out of sport.", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
     ],
@@ -228,12 +228,13 @@ export default {
       "Pain on pressing the pubic bone, hopping and the squeeze test are the best guides for when to add more load.",
       "Many pain-free footballers have 'bone bruising' on MRI. The scan does not need to be clear before you return.",
       "Staying fit by cycling, swimming and strength work is encouraged while running and kicking are reduced.",
-      "Eating enough to fuel training supports bone healing and lowers the risk of recurrence."
+      "Eating enough to fuel training supports bone healing and lowers the risk of recurrence.",
+      "Seek urgent medical review for fever, severe constant pain, inability to put weight through the leg, or pain with swelling or redness at the pubis, especially after pelvic surgery. Pain on hopping with night pain or tenderness in the groin or upper thigh also needs prompt assessment before you load the leg."
     ]
   },
 
   rehab: {
-    overview: "Progression is criteria-based and paced by bone tolerance. Use pain on symphyseal palpation, the adductor squeeze test and single-leg hopping as gates, together with next-morning symptoms (≤2–3/10 and settling within 24 hours). Expect longer stages than for other groin entities [r9]. Treat coexisting adductor and inguinal components in parallel, and continue strength work throughout.",
+    overview: "Progression is criteria-based and paced by bone tolerance. Use pain on symphyseal palpation, the adductor squeeze test and single-leg hopping as gates, together with next-morning symptoms (≤2–3/10 and settling within 24 hours, a clinical convention). Expect longer stages than for other groin entities (clinical convention). These stages are less restrictive than the 12-week complete-rest protocol reported in r9, so progress more slowly if symptoms flare [r9]. Treat coexisting adductor and inguinal components in parallel, and continue strength work throughout.",
     stages: [
       {
         name: "Unload & maintain",
@@ -281,7 +282,7 @@ export default {
         name: "Return to sport & maintenance",
         timeframe: "Weeks 12–24",
         goals: ["Full training, then matches", "Maintain adductor and trunk capacity", "Prevent recurrence"],
-        precautions: ["Build match minutes gradually", "Manage preseason load spikes in future seasons [r4]"],
+        precautions: ["Build match minutes gradually", "Manage preseason load spikes in future seasons (clinical convention)"],
         exercises: [
           { name: "Full team training", dosage: "≥2 weeks before match selection" },
           { name: "Adductor and trunk maintenance (Copenhagen, side plank)", dosage: "2×/week in season", figure: { pose: "ex-copenhagen", view: "anterior", props: ["bench"] } },
@@ -302,19 +303,19 @@ export default {
     ],
     tests: ["Symphyseal palpation", "Adductor squeeze test (dynamometer)", "Single-leg hop test (pain)", "Sport-specific sprint, cutting and kicking tasks", "HAGOS"]
   },
-  prognosis: "Pubic-related groin pain usually resolves, but slowly. In professional Australian footballers treated with 12 weeks of rest from weight-bearing sport and graded return, 89% returned the following season and 100% by the second. However, only 41% were symptom-free at the start of the next season, rising to 67% by its end [r9]. Preseason groin pain and parasymphyseal MRI changes predict restricted training during the season [r4]. Treatment evidence is limited to level 4 case series [r10], so expectations should be set early and progress judged clinically rather than by imaging [r5].",
+  prognosis: "Pubic-related groin pain usually resolves, but slowly. In professional Australian footballers treated with 12 weeks of rest from weight-bearing sport and graded return, 89% returned the following season and 100% by the second. However, only 41% were symptom-free at the start of the next season, rising to 67% by its end [r9]. Preseason groin pain and parasymphyseal MRI changes were associated with restricted training during the season [r4]. Treatment evidence is limited to level 4 case series [r10], so expectations should be set early and progress judged clinically rather than by imaging [r5].",
   prevention: [
-    "Avoid sudden spikes in running and kicking volume, especially in preseason [r4].",
-    "Maintain adductor strength. Copenhagen adduction programs reduce overall groin problems in footballers [r18].",
-    "Screen and manage preseason groin pain early, because it predicts training restriction and missed games [r4].",
+    "Avoid sudden spikes in running and kicking volume, especially in preseason (clinical convention).",
+    "Maintain adductor strength. A Copenhagen adduction program lowered the risk of groin problems by about 41% in male semiprofessional footballers; its effect on pubic-related pain was not tested [r18].",
+    "Screen and manage preseason groin pain early, because it was associated with training restriction and missed games [r4].",
     "Ensure adequate energy availability to support bone health."
   ],
   clinicalPearls: [
     "The Doha diagnosis rests on one sign: tenderness of the symphysis and immediately adjacent bone. There is no specific resistance test [r1].",
-    "Think 'bone stress injury'. Pace progression on bone tolerance (hopping, palpation) rather than muscle pain [r3,r9].",
+    "Think 'bone stress injury' [r3]. Pacing progression on bone tolerance (hopping, palpation) rather than muscle pain is a clinical convention.",
     "Pubic bone marrow oedema on MRI is common in pain-free footballers, so do not wait for a clean scan [r5].",
-    "Always screen for osteomyelitis pubis (fever, severe pain, recent pelvic procedures) and for stress fracture [r10].",
-    "It rarely occurs alone. Find and treat the adductor and inguinal components as well [r2]."
+    "Always screen for osteomyelitis pubis (fever, severe pain, recent pelvic procedures) and for stress fracture (clinical convention).",
+    "Multiple causes of groin pain are common (44% of athletes in one clinic) [r2], so look for and treat adductor and inguinal components as well."
   ],
   related: ["adductor-related-groin-pain", "inguinal-related-groin-pain", "pubic-ramus-stress-fracture", "bone-stress-injury", "sacroiliac-joint-pain", "pregnancy-pelvic-girdle-pain"],
 
@@ -406,7 +407,7 @@ export default {
           { t: 0, stage: "healthy" }, { t: 1.3, stage: "loading" }, { t: 2.6, stage: "microdamage" },
           { t: 4.0, stage: "resorption-exceeds-formation" }, { t: 5.6, stage: "stress-reaction" }, { t: 7.2, stage: "healing" }
         ],
-        timeLabels: [{ t: 2.6, text: "Weeks of overload" }, { t: 4.0, text: "Weeks 1–6 of repair" }, { t: 7.2, text: "3–12 months" }],
+        timeLabels: [{ t: 2.6, text: "Weeks of overload" }, { t: 4.0, text: "Weeks of repair" }, { t: 7.2, text: "Months" }],
         captions: [
           { t: 0, text: "Healthy pubic bone: trabeculae continuously remodelled by osteoclasts and osteoblasts." },
           { t: 1.3, text: "Cyclic shear from running and kicking strains the trabeculae." },

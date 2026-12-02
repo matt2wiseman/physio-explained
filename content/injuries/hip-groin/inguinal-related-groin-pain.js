@@ -13,35 +13,35 @@ export default {
   urgency: "routine",
   summary: "Longstanding pain in the inguinal canal region with canal tenderness and no palpable hernia, typically worse with coughing, sneezing, sit-ups, sprinting and kicking. It is the Doha term for 'sports hernia'.",
   keyFacts: [
-    { label: "Typical recovery", value: "Rehabilitation-first for 6–12 weeks; ~73% return pain-free at about 10 weeks in rehab cohorts" },
-    { label: "Return to sport", value: "After surgery for failed rehab, about 6 weeks on average in one case series; 90% back by about 3 months in one RCT" },
-    { label: "Key test", value: "Recognisable pain on inguinal canal palpation (scrotal invagination + Valsalva) and on resisted sit-up" },
+    { label: "Typical recovery", value: "Rehabilitation-first, often about 6–12 weeks (clinical convention); 73% of one mixed athletic-groin-pain cohort returned pain-free at a mean of 9.9 weeks" },
+    { label: "Return to sport", value: "After surgery: about 6 weeks on average in one case series; 90% back after 3 months of convalescence in one RCT" },
+    { label: "Key test", value: "Recognisable pain on inguinal canal palpation (scrotal invagination + Valsalva; positive in 79% of defined cases). Resisted sit-up is positive in only 21–49%, so a negative test does not exclude it" },
     { label: "Imaging", value: "Ultrasound (dynamic) to exclude true hernia; MRI for other entities" },
     { label: "Peak age", value: "Mid-20s to early 30s (mean ~28 years in surgical series)" },
     { label: "Mechanism", value: "Repetitive trunk rotation and hip extension under load: kicking, sprinting, cutting" }
   ],
-  overview: "Inguinal-related groin pain (IRGP) is the Doha agreement term for what was called 'sports hernia', 'sportsman's groin' or 'Gilmore's groin'. It is defined as pain in the inguinal canal region with tenderness of the inguinal canal and no palpable inguinal hernia. It is more likely if the pain is aggravated by abdominal resistance testing or by a Valsalva manoeuvre, cough or sneeze [r1]. The British Hernia Society consensus prefers 'inguinal disruption', because no true hernia exists. Surgeons describe abnormal tension around the inguinal ligament attachment, posterior inguinal wall weakness, small tears of the external oblique aponeurosis and local oedema [r3].\n\nIRGP is often one of several entities in the same athlete. In a multidisciplinary groin clinic, 44% of athletes had more than one cause of groin pain [r2]. It must be distinguished from a true hernia and from non-musculoskeletal causes. Management starts with tailored, multidisciplinary rehabilitation [r3], which returned 73% of athletes with athletic groin pain to play pain-free at about 10 weeks in a large cohort [r9]. Surgery (mesh reinforcement or minimal repair with tension release and nerve release) is reserved for athletes who fail rehabilitation. It has the strongest trial evidence of any treatment for this condition [r10,r13].",
+  overview: "Inguinal-related groin pain (IRGP) is the Doha agreement term for what was called 'sports hernia', 'sportsman's groin' or 'Gilmore's groin'. It is defined as pain in the inguinal canal region with tenderness of the inguinal canal and no palpable inguinal hernia. It is more likely if the pain is aggravated by abdominal resistance testing or by a Valsalva manoeuvre, cough or sneeze [r1]. The British Hernia Society consensus prefers 'inguinal disruption', because no true hernia exists. The consensus describes abnormal tension around the inguinal ligament attachment, possible small tears of the external oblique aponeurosis and some local oedema [r3].\n\nIRGP is often one of several entities in the same athlete. In a multidisciplinary groin clinic, 44% of athletes had more than one cause of groin pain [r2]. It must be distinguished from a true hernia and from non-musculoskeletal causes. Management starts with tailored, multidisciplinary rehabilitation [r3], which returned 73% of athletes with athletic groin pain to play pain-free at about 10 weeks in a large cohort [r9]. Surgery (mesh reinforcement or minimal repair with tension release and nerve release) is reserved for athletes who fail rehabilitation. It has the best trial evidence of the available treatments, although that rests on a single RCT [r13,r14].",
 
   epidemiology: {
-    text: "Precise incidence is unknown because definitions have varied, but IRGP is one of the four defined Doha entities and the second most common indication for groin surgery in athletes. In a systematic review of 47 surgical studies (2737 athletes), 94% were male, the mean age at surgery was 27.8 years, symptoms had lasted 13.1 months on average, and 71% played football (then rugby, Australian football and ice hockey) [r11]. Inter-examiner reliability for classifying IRGP is only moderate (κ 0.44), which partly explains the variable prevalence figures [r5]. Previous groin injury, a higher level of play and reduced adductor strength are general risk factors for groin injury [r6]. A high (muscular) insertion of the conjoint tendon on MRI is more common in symptomatic athletes and may predispose to IRGP [r7].",
+    text: "Precise incidence is unknown because definitions have varied, but IRGP is one of the four defined Doha entities. In a systematic review of 47 surgical studies (2737 athletes), 94% were male, the mean age at surgery was 27.8 years, symptoms had lasted 13.1 months on average, and 71% played football (then rugby, Australian football and ice hockey) [r11]. Inter-examiner reliability for classifying IRGP is only moderate (κ 0.44), which partly explains the variable prevalence figures [r5]. Previous groin injury, a higher level of play and reduced adductor strength are general risk factors for groin injury [r6]. A high (muscular) insertion of the conjoint tendon on MRI is more common in symptomatic athletes and may predispose to IRGP [r7].",
     riskFactors: {
       intrinsic: [
         "Male sex and young adult age (94% male, mean age ~28 years in surgical series) [r11]",
         "Previous groin injury [r6]",
         "Reduced hip adductor strength (modifiable) [r6]",
         "High insertion of the conjoint tendon (types 1–2 in 76% of patients vs 28% of controls) [r7]",
-        "Coexisting hip-related groin pain or FAI morphology, which may increase load on the abdominal wall [r12]"
+        "Coexisting hip-related groin pain or FAI morphology (dual pathology) is recognised in athletes with signs of inguinal disruption [r12]"
       ],
       extrinsic: [
-        "Football codes and ice hockey: repetitive kicking, sprinting, cutting and skating [r11]",
-        "Higher level of play and congested fixtures [r6]",
-        "Rapid increases in sprinting or kicking volume"
+        "Football codes and ice hockey: most athletes in surgical series played these sports (71% football) [r11]. Repetitive kicking, sprinting, cutting and skating load is the proposed link (clinical reasoning)",
+        "Higher level of play [r6]; congested fixtures (clinical convention)",
+        "Rapid increases in sprinting or kicking volume (clinical convention)"
       ]
     }
   },
 
   mechanism: {
-    summary: "IRGP is an overuse condition of the lower abdominal wall at the inguinal canal. Repetitive, forceful trunk rotation and hip extension during kicking, sprinting and cutting load the external oblique aponeurosis, the conjoint tendon and the transversalis fascia of the posterior inguinal wall. The rectus abdominis and abdominal wall pull the pubis upward while the adductors pull it downward. When this repetitive load exceeds tissue capacity, the posterior wall and aponeurosis attenuate and develop microtears, and the ilioinguinal, iliohypogastric or genitofemoral nerves can become irritated or entrapped [r3,r8].",
+    summary: "IRGP is an overuse condition of the lower abdominal wall at the inguinal canal. Repetitive, forceful trunk rotation and hip extension during kicking, sprinting and cutting load the external oblique aponeurosis, the conjoint tendon and the transversalis fascia of the posterior inguinal wall. The rectus abdominis and abdominal wall pull the pubis upward while the adductors pull it downward. When this repetitive load exceeds tissue capacity, the posterior wall and aponeurosis attenuate and develop microtears, (proposed mechanism) [r3,r8]. In surgical series the ilioinguinal, iliohypogastric or genitofemoral nerves were frequently found entrapped [r10].",
     sequence: [
       "Training or match load builds over weeks with high volumes of sprinting, kicking and change of direction.",
       "In the kicking backswing the trunk extends and rotates away while the hip extends, stretching the lower abdominal wall over the pubis.",
@@ -54,12 +54,12 @@ export default {
     variants: [
       { name: "Acute onset", description: "A minority recall a specific sprint, kick or twist after which pain began, although most describe a gradual onset." },
       { name: "Dual pathology with FAI", description: "IRGP often coexists with hip-related groin pain. Treating the hip alone resolved the inguinal component without groin surgery in 89% of athletes with both [r12]." },
-      { name: "Combined with adductor-related groin pain", description: "Abdominal and adductor attachments share the pubic aponeurotic plate, so adductor- and inguinal-related pain frequently coexist [r2]." }
+      { name: "Combined with adductor-related groin pain", description: "Multiple entities are common in athletes with groin pain (44% had more than one cause) [r2]. Abdominal and adductor attachments share the pubic aponeurotic plate (anatomical reasoning)." }
     ]
   },
 
   anatomy: {
-    text: "The inguinal canal is an oblique passage, about 4 cm long, above the medial half of the inguinal ligament. It runs from the deep ring (in the transversalis fascia) to the superficial ring (in the external oblique aponeurosis, just above and lateral to the pubic tubercle) and carries the spermatic cord or round ligament and the ilioinguinal nerve. Its anterior wall is the external oblique aponeurosis. Its posterior wall is the transversalis fascia, reinforced medially by the conjoint tendon (the fused lower fibres of internal oblique and transversus abdominis inserting on the pubic crest). Its floor is the inguinal ligament. The posterior wall and the conjoint tendon insertion lie next to the rectus abdominis and the adductor longus origin on the pubis. This is why abdominal-wall and adductor problems interact [r3,r8].",
+    text: "The inguinal canal is an oblique passage, about 4 cm long, above the medial half of the inguinal ligament. It runs from the deep ring (in the transversalis fascia) to the superficial ring (in the external oblique aponeurosis, just above and lateral to the pubic tubercle) and carries the spermatic cord or round ligament and the ilioinguinal nerve. Its anterior wall is the external oblique aponeurosis. Its posterior wall is the transversalis fascia, reinforced medially by the conjoint tendon (the fused lower fibres of internal oblique and transversus abdominis inserting on the pubic crest). Its floor is the inguinal ligament. The posterior wall and the conjoint tendon insertion lie next to the rectus abdominis and the adductor longus origin on the pubis. This standard anatomical description is not drawn from the cited papers. It is the likely reason abdominal-wall and adductor problems interact.",
     structures: [
       { name: "Posterior inguinal wall (transversalis fascia)", role: "Resists intra-abdominal pressure. It attenuates or bulges in IRGP (79% of operated athletes in one series) [r10]." },
       { name: "Conjoint tendon", role: "Reinforces the medial posterior wall. A high, muscular insertion is associated with IRGP [r7]." },
@@ -80,28 +80,28 @@ export default {
       { name: "Adductor longus origin and rectus abdominis insertion", effect: "Frequently co-involved through the shared pubic aponeurosis [r2,r10]" }
     ],
     muscles: [
-      { name: "Abdominal wall (obliques, transversus, rectus)", effect: "Pain inhibition reduces trunk control during sprinting and cutting. Resisted sit-up tests are painful in a proportion of cases (21–49%) [r4]." },
+      { name: "Abdominal wall (obliques, transversus, rectus)", effect: "Resisted sit-up tests are painful in a proportion of defined cases (21–49%) [r4]. Pain-related loss of trunk control during sprinting and cutting is plausible but was not shown in the cited studies (clinical reasoning)." },
       { name: "Hip adductors", effect: "Often weak and painful as a coexisting entity. Restoring adductor strength is part of rehabilitation [r2,r6]." },
       { name: "Trunk and pelvic control", effect: "Increased ipsilateral trunk side flexion when cutting. This reduced with intersegmental-control rehabilitation [r9]." }
     ],
     cellular: [
-      { phase: "Microtrauma & oedema", timing: "Weeks of overload", description: "Repetitive tension causes microtears in aponeurotic and fascial collagen, with local oedema and inflammatory mediators [r3]." },
-      { phase: "Disorganised repair", timing: "Weeks–months", description: "Fibroblasts lay down disorganised collagen. The fascia attenuates or thickens and scar can tether local nerves [r10]." },
+      { phase: "Microtrauma & oedema", timing: "Weeks of overload", description: "Repetitive tension is thought to cause microtears in aponeurotic and fascial collagen (proposed mechanism). Small tears and local oedema are described by surgeons [r3]." },
+      { phase: "Disorganised repair", timing: "Weeks–months", description: "Fibroblasts are thought to lay down disorganised collagen (proposed mechanism). The fascia attenuates or thickens, and scar tissue around nerves and the adductor origin is reported at surgery [r10]." },
       { phase: "Fascial thickening & neural irritation", timing: "Months (persistent cases)", description: "Thickened, less compliant tissue around the superficial ring and inguinal ligament attachment. Peripheral nerve sensitisation adds burning, radiating pain." },
-      { phase: "Remodelling", timing: "6–12+ weeks of graded load (or after repair)", description: "Collagen realigns along the lines of load as capacity is rebuilt with rehabilitation, or after surgical reinforcement and tension release [r9,r10]." }
+      { phase: "Remodelling", timing: "Weeks to months of graded load (or after repair)", description: "Collagen is thought to realign along the lines of load as capacity is rebuilt with rehabilitation, or after surgical reinforcement and tension release (proposed mechanism)." }
     ],
     systems: [
       { system: "Nervous system", effect: "Ilioinguinal, iliohypogastric and genitofemoral nerve entrapment or irritation produces burning, radiating pain and sometimes altered sensation in the groin, scrotum or labia [r10]." },
       { system: "Musculoskeletal chain", effect: "Hip-related pathology (FAI) and adductor dysfunction change the load on the abdominal wall. Treating the hip can resolve inguinal symptoms in dual pathology [r12]." },
       { system: "Pressure / respiratory", effect: "Raised intra-abdominal pressure (cough, sneeze, Valsalva when lifting) loads the attenuated posterior wall and reproduces pain [r1,r4]." },
-      { system: "Psychological / performance", effect: "Symptoms often last more than a year before surgery (mean 13 months), with reduced sprint and kicking performance and frustration over unclear diagnoses [r11]." }
+      { system: "Psychological / performance", effect: "Symptoms had lasted a mean of 13 months before surgery in surgical series [r11]. Reduced sprint and kicking performance and frustration over unclear diagnoses are common clinical experience (clinical convention)." }
     ]
   },
 
   grading: null,
 
   timeframes: {
-    summary: "Rehabilitation-first management usually takes 6–12 weeks. In a cohort of 205 athletes with athletic groin pain, 73% returned to play pain-free at a mean of 9.9 weeks [r9]. After surgery for failed rehabilitation, return to sport averaged about 6 weeks in one case series of limited surgery, and 90% had returned by about 3 months in an RCT of laparoscopic mesh repair [r10,r13].",
+    summary: "Rehabilitation-first management often takes about 6–12 weeks (clinical convention; r9 reported a mean of 9.9 ± 3.5 weeks). In one cohort of 205 athletes with athletic groin pain (mixed diagnoses), 73% returned to play pain-free at a mean of 9.9 weeks [r9]. After surgery, return to sport averaged about 6 weeks in one case series of limited surgery, and 90% had returned after 3 months of convalescence in an RCT of laparoscopic mesh repair [r10,r13].",
     healing: [
       { phase: "Settle symptoms", startDay: 0, endDay: 14, description: "Load modification and pain-free trunk and hip activation" },
       { phase: "Capacity & intersegmental control", startDay: 10, endDay: 70, description: "Progressive trunk, hip and adductor strength and running mechanics [r9]" },
@@ -112,10 +112,10 @@ export default {
       { label: "Pain-free cough/sneeze and daily activities", day: 14, note: "Typical" },
       { label: "Pain-free running", day: 28 },
       { label: "Pain-free return to play (rehab cohort mean)", day: 69, note: "Mean 9.9 weeks [r9]" },
-      { label: "Review surgical option if rehab fails", day: 84, note: "After at least about 2 months of well-conducted rehabilitation [r13]" },
+      { label: "Review surgical option if rehab fails", day: 84, note: "Clinical convention: about 2–3 months of well-conducted rehabilitation (the RCT conservative arm had at least 2 months of physiotherapy [r13])" },
       { label: "Return to sport after surgery (typical)", day: 42, note: "Mean 5.9 weeks after minimal repair and neurolysis [r10]" }
     ],
-    returnToSport: "About 6–12 weeks with rehabilitation (73% pain-free at a mean of 9.9 weeks) [r9]. After surgery, 90% returned to sport within 3 months in an RCT [r13] and 92% returned to their pre-injury level across surgical series [r11]."
+    returnToSport: "Often about 6–12 weeks with rehabilitation (clinical convention); in one mixed athletic-groin-pain cohort 73% were pain-free at a mean of 9.9 weeks [r9]. After surgery, 90% had returned to sport after 3 months of convalescence in an RCT [r13] and 92% returned to pre-injury level across mostly low-quality surgical series [r11]."
   },
 
   clinicalPresentation: {
@@ -220,35 +220,36 @@ export default {
     "Sudden severe testicular pain or swelling (torsion), or a painless testicular lump (possible tumour): refer for same-day urological assessment.",
     "Fever, dysuria, haematuria or loin-to-groin colicky pain (infection, stones), or right iliac fossa pain with fever (appendicitis): arrange urgent medical review.",
     "Unexplained weight loss, night pain or enlarged inguinal lymph nodes: refer for medical investigation of infection or malignancy.",
-    "Pain on hopping with bony tenderness in an endurance athlete: exclude pubic ramus or femoral neck stress fracture with MRI."
+    "Pain on hopping with bony tenderness in an endurance athlete: exclude pubic ramus or femoral neck stress fracture with MRI.",
+    "After surgery: fever, spreading redness, a tense or rapidly enlarging groin or scrotal swelling, or a discharging wound: contact the surgeon or emergency department the same day (clinical convention)."
   ],
 
   management: {
-    principles: "Start with a multidisciplinary, rehabilitation-first approach [r3]. Confirm the Doha entities present, exclude a true hernia and non-musculoskeletal causes, and treat coexisting adductor and hip problems in parallel [r1,r2]. Rehabilitation targets trunk, pelvic and hip capacity and intersegmental control during running and change of direction, with graded return of sprinting and kicking [r9]. Conservative care has limited trial evidence. In the one RCT, laparoscopic mesh repair outperformed conservative care that included active physiotherapy, injections and NSAIDs (90% vs 27% back in sport at 3 months) [r13]. Systematic reviews also give moderate evidence for surgery over conservative treatment [r14]. Surgery is therefore a reasonable option after about 2–3 months of well-conducted rehabilitation. If dual pathology with FAI is present, address the hip first, because hip arthroscopy alone resolved the inguinal component in 89% [r12].",
+    principles: "Start with a multidisciplinary, rehabilitation-first approach [r3]. Confirm the Doha entities present, exclude a true hernia and non-musculoskeletal causes, and treat coexisting adductor and hip problems in parallel [r1,r2]. Rehabilitation targets trunk, pelvic and hip capacity and intersegmental control during running and change of direction, with graded return of sprinting and kicking [r9]. Conservative care has limited trial evidence. In the one RCT, laparoscopic mesh repair outperformed conservative care that included active physiotherapy, injections and NSAIDs (90% vs 27% back in sport at 3 months) [r13]. A systematic review also gives moderate evidence for surgery over conservative treatment in sportsman's hernia [r14]. Surgery is therefore a reasonable option after about 2–3 months of well-conducted rehabilitation (the timing is a clinical convention). If dual pathology with FAI is present, consider addressing the hip first, because arthroscopic correction alone avoided groin surgery in 89% in one retrospective cohort, although there is no consensus on which to treat first [r12].",
     medical: [
       { name: "Laparoscopic (TEP/TAPP) mesh reinforcement", description: "Mesh placed behind the posterior wall and pubic region. In an RCT of 60 athletes, 90% returned to sport by 3 months versus 27% with conservative care, and 23% of the conservative group later chose surgery [r13]. Long-term cohort data show 75% pain-free during exercise at a median of 83 months [r15].", evidence: "moderate", recommendation: "consider", refs: ["r13", "r15", "r14"] },
       { name: "Open minimal repair with tension release and nerve release (neurolysis or neurectomy)", description: "Repair of the posterior wall with release of the ilioinguinal or genitofemoral nerve based on intraoperative findings. In a case series, 96% returned to the same level at a mean of 5.9 weeks [r10]. Return to play after inguinal surgery is about 92% across mostly low-quality studies [r11].", evidence: "limited", recommendation: "consider", refs: ["r10", "r11"] },
       { name: "Hip arthroscopy for dual pathology (FAI + inguinal disruption)", description: "When FAI syndrome coexists, correcting the hip alone avoided groin surgery in 89% of cases, with outcomes similar to combined surgery [r12].", evidence: "limited", recommendation: "consider", refs: ["r12"] },
-      { name: "Corticosteroid injection or nerve blocks", description: "Diagnostic or short-term pain relief, for example an ilioinguinal block when nerve pain dominates. Injections were part of the conservative arm that did worse than surgery in the RCT [r13].", evidence: "very-limited", recommendation: "consider", refs: ["r13"] }
+      { name: "Corticosteroid injection or nerve blocks", description: "Diagnostic or short-term pain relief, for example an ilioinguinal block when nerve pain dominates (clinical convention; no trial shows benefit). Injections were part of the conservative arm that did worse than surgery in the RCT [r13].", evidence: "very-limited", recommendation: "consider", refs: ["r13"] }
     ],
     physio: [
       { name: "Tailored, multidisciplinary rehabilitation (first-line)", description: "Progressive trunk, abdominal-wall, hip and adductor strengthening with load management as initial treatment, as recommended by the British Hernia Society consensus [r3]. Duration is guided by response.", evidence: "expert-opinion", recommendation: "recommended", refs: ["r3"] },
-      { name: "Intersegmental control and change-of-direction mechanics rehabilitation", description: "Rehabilitation focused on trunk–pelvis–hip control during running and cutting, progressing linear running to multidirectional drills. In 205 athletes with athletic groin pain (mixed entities), 73% returned to play pain-free at a mean of 9.9 weeks, with improved HAGOS and cutting biomechanics [r9].", evidence: "limited", recommendation: "recommended", refs: ["r9"] },
-      { name: "Adductor strengthening for coexisting adductor-related pain", description: "Copenhagen adduction and squeeze progressions when adductor findings coexist, as they often do [r2,r17].", evidence: "moderate", recommendation: "recommended", refs: ["r17", "r2"] },
-      { name: "Post-operative rehabilitation", description: "Early walking, then progressive trunk and hip loading from about week 1–2 and running from about week 2–4, depending on the surgical technique and the surgeon's protocol. After surgery, athletes returned to sport at an average of about 6 weeks (range 3.5–9 weeks) in one case series [r10], and 90% had returned by about 3 months in one randomised trial [r13].", evidence: "limited", recommendation: "recommended", refs: ["r10", "r13"] },
+      { name: "Intersegmental control and change-of-direction mechanics rehabilitation", description: "Rehabilitation focused on trunk–pelvis–hip control during running and cutting, progressing linear running to multidirectional drills. In 205 athletes with athletic groin pain (mixed entities), 73% returned to play pain-free at a mean of 9.9 weeks, with improved HAGOS and cutting biomechanics [r9]. This was an uncontrolled case series across mixed diagnoses.", evidence: "very-limited", recommendation: "consider", refs: ["r9"] },
+      { name: "Adductor strengthening for coexisting adductor-related pain", description: "Copenhagen adduction and squeeze progressions when adductor findings coexist, as they often do [r2]. The evidence is indirect: the Adductor Strengthening Programme reduced groin problems in a prevention trial in male footballers [r17], and a systematic review found moderate evidence for active over passive treatment in adductor-related pain [r14].", evidence: "limited", recommendation: "recommended", refs: ["r17", "r2", "r14"] },
+      { name: "Post-operative rehabilitation", description: "Early walking, then progressive trunk and hip loading from about week 1–2 and running from about week 2–4 (clinical convention), depending on the surgical technique and the surgeon's protocol. After surgery, athletes returned to sport at an average of about 6 weeks (range 3.5–9 weeks) in one case series [r10], and 90% had returned after 3 months of convalescence in one randomised trial [r13].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r10", "r13"] },
       { name: "Prolonged rest or passive treatment alone", description: "Rest and passive modalities may ease symptoms temporarily but do not restore capacity. Symptoms usually return when sprinting and kicking resume.", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
     ],
     education: [
       "A 'sports hernia' is not a true hernia. It is an overload injury of the lower abdominal wall where it attaches to the pubic bone.",
-      "Most athletes improve with a structured program over 6–12 weeks. Surgery is an option if good rehab has not worked after 2–3 months.",
-      "Coughing or sneezing pain is typical and not dangerous, but a new lump or testicular pain needs a doctor's review.",
+      "Many athletes improve with a structured program over roughly 6–12 weeks. Surgery is an option if good rehab has not worked after about 2–3 months.",
+      "Coughing or sneezing pain is typical and not dangerous. A new groin lump needs prompt medical review. A tender lump that will not go back in, especially with vomiting or a swollen belly, or sudden severe testicular pain, needs emergency care.",
       "Other groin problems (adductor or hip) often coexist and must be treated too, otherwise pain persists.",
       "Sprinting and kicking are reintroduced gradually because they load the injured area most."
     ]
   },
 
   rehab: {
-    overview: "Progress by criteria using pain (≤3/10 during and settled by the next morning), provocation tests (cough, resisted sit-up, inguinal palpation) and functional performance. Rehabilitation targets trunk and abdominal-wall capacity, hip and adductor strength, and intersegmental control during running and cutting [r9]. Address coexisting entities in parallel. After surgery use the same stages but follow the surgeon's restrictions (usually 1–2 weeks of light activity before progressive loading).",
+    overview: "Progress by criteria using pain (≤3/10 during and settled by the next morning, a clinical convention), provocation tests (cough, resisted sit-up, inguinal palpation) and functional performance. Rehabilitation targets trunk and abdominal-wall capacity, hip and adductor strength, and intersegmental control during running and cutting [r9]. Address coexisting entities in parallel. After surgery use the same stages but follow the surgeon's restrictions (usually 1–2 weeks of light activity before progressive loading).",
     stages: [
       {
         name: "Settle & activate",
@@ -297,7 +298,7 @@ export default {
         name: "Return to sport",
         timeframe: "Weeks 8–12 (post-op: weeks 4–12)",
         goals: ["Full team training, then match play", "Maintain trunk and adductor strength"],
-        precautions: ["Monitor next-day symptoms during the first matches", "Refer for surgical opinion if symptoms persist after ~2–3 months of good rehab [r3,r13]"],
+        precautions: ["Monitor next-day symptoms during the first matches", "Refer for surgical opinion if symptoms persist after ~2–3 months of good rehab (clinical convention; the RCT conservative arm had at least 2 months of physiotherapy [r13])"],
         exercises: [
           { name: "Full team training", dosage: "≥1–2 weeks before match selection" },
           { name: "Maintenance trunk and adductor program", dosage: "2×/week", figure: { pose: "ex-copenhagen", view: "anterior", props: ["bench"] } },
@@ -320,7 +321,7 @@ export default {
   },
   prognosis: "With rehabilitation focused on intersegmental control, 73% of athletes with athletic groin pain returned to play pain-free at a mean of 9.9 weeks [r9]. In athletes who fail conservative care, surgery has good outcomes. In the RCT, 90% returned to sport within 3 months after laparoscopic mesh repair versus 27% with continued conservative care [r13]. Return to pre-injury level after inguinal surgery is about 92% across mostly low-quality case series [r11], and 75% were pain-free during exercise about 7 years after TEP repair, although 36% reported some recurrent symptoms [r15]. Unrecognised coexisting entities, especially adductor- and hip-related groin pain, are a common reason for persisting pain [r2,r12].",
   prevention: [
-    "Adductor strengthening programs (Copenhagen adduction) reduce overall groin problems in footballers by about 40% [r17].",
+    "An adductor strengthening program (Copenhagen adduction) lowered the risk of groin problems by about 41% in male semiprofessional footballers. Its effect on inguinal-related pain specifically was not tested [r17].",
     "Build sprint and kicking volume gradually, and monitor groin symptoms during congested fixture periods [r6].",
     "Address previous groin injury and reduced adductor strength, which are general groin-injury risk factors [r6]."
   ],
@@ -329,7 +330,7 @@ export default {
     "Always look for a second entity. Adductor- and hip-related pain commonly coexist, and treating only one leads to failure [r2,r12].",
     "If FAI syndrome coexists, consider addressing the hip first. Inguinal symptoms resolved without groin surgery in 89% [r12].",
     "Burning or radiating pain into the scrotum or thigh suggests nerve involvement (usually ilioinguinal). Ask, and test sensation [r10].",
-    "Give rehab a fair trial of about 2–3 months, but do not delay referral beyond that. Surgery has the best trial evidence for refractory cases [r13,r14]."
+    "Give rehab a fair trial of about 2–3 months (clinical convention), but do not delay referral if it is failing. Surgery has the best trial evidence available for chronic athletic groin pain, although it rests on one RCT [r13,r14]."
   ],
   related: ["adductor-related-groin-pain", "pubic-related-groin-pain", "iliopsoas-related-groin-pain", "rectus-abdominis-strain", "fai-syndrome", "adductor-longus-strain"],
 
@@ -414,7 +415,7 @@ export default {
           { t: 4.0, text: "With repeated load and raised abdominal pressure, the transversalis fascia attenuates. There is no true hernia." },
           { t: 5.4, text: "The aponeurosis develops microtears and oedema, and the ilioinguinal nerve can become entrapped." },
           { t: 6.6, text: "Pain sits at the canal and superficial ring, provoked by palpation with a cough and by resisted sit-ups." },
-          { t: 8.4, text: "Most cases settle with targeted rehabilitation. Surgery helps those who fail a good trial." }
+          { t: 8.4, text: "Many athletes improve with targeted rehabilitation. Surgery is an option if a good trial of rehabilitation does not work." }
         ]
       },
       {
@@ -423,7 +424,7 @@ export default {
           { t: 0, stage: "healthy" }, { t: 1.6, stage: "microtears" }, { t: 3.4, stage: "degeneration" },
           { t: 5.0, stage: "thickening" }, { t: 6.5, stage: "remodelling" }
         ],
-        timeLabels: [{ t: 1.6, text: "Weeks of overload" }, { t: 5.0, text: "Months" }, { t: 6.5, text: "6–12 weeks of rehab or repair" }],
+        timeLabels: [{ t: 1.6, text: "Weeks of overload" }, { t: 5.0, text: "Months" }, { t: 6.5, text: "Weeks to months of rehab or repair" }],
         captions: [
           { t: 0, text: "Healthy aponeurosis and fascia: dense, regularly arranged collagen layers." },
           { t: 1.6, text: "Repetitive tension causes microtears in collagen bundles near the pubic attachment." },
