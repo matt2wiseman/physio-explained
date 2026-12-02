@@ -25,8 +25,8 @@ export default {
     text: "The sources reviewed here did not give a population incidence rate for proximal biceps rupture. About 3% of all biceps tendon ruptures occur at the distal insertion, so most are proximal [r1], and the long head is the usual site [r3]. Proximal ruptures typically occur in hypovascular, degenerative tendon and often coexist with rotator cuff pathology [r2]. In 406 MRIs obtained for shoulder pain, long head tendinopathy became more common with each year of age (odds ratio 1.04) and was strongly associated with cuff pathology (odds ratio 6.9), and everyone aged 85 or over had both [r4]. Those data describe tendinopathy rather than rupture, but they fit the picture of an age-related tendon that is already abnormal before it ruptures. Rarely, rupture follows attrition of the tendon over a malunited proximal humerus fracture: a case report described a long head rupture with the proximal stump displaced inside the joint [r7].",
     riskFactors: {
       intrinsic: [
-        "Age over about 40 years and degenerative tendon change [r3,r4]",
-        "Pre-existing long head tendinopathy, often with anterior shoulder pain before the rupture [r2,r4]",
+        "Older age and degenerative tendon change (the sources gave no age cut-off) [r3,r4]",
+        "Pre-existing long head tendinopathy, which is associated with age and cuff tendinopathy [r4]; anterior shoulder pain before the rupture is a clinical observation",
         "Rotator cuff tendinopathy or tear, which commonly coexists [r2,r4]",
         "A hypovascular tendon segment, in which rupture usually occurs [r2]"
       ],
@@ -74,7 +74,7 @@ export default {
     tissueDamage: "In proximal biceps rupture the tendon usually fails in tissue that was already abnormal. Proximal ruptures occur in hypovascular, degenerative tendon and often coexist with cuff pathology [r2], and degenerative change within the tendon is the usual cause [r3]. Tendon changes in the biceps and the cuff accumulate together with age [r4], so a force that would not injure a healthy tendon can complete a tear in a degenerate one. After rupture the proximal stump retracts, and because the tendon lies inside a synovial joint, the stumps are bathed in synovial fluid and bridging healing across the gap is not expected (conceptual model; the stump seldom reattaches).\n\nThe muscle remains in continuity through its short head and its distal insertion, and the arm keeps most of its function. A small old isokinetic study found elbow flexion strength down by 16% and supination down by 11% without surgery, and shoulder abduction strength down by 16% [r5]. The deformity and the cramping that some people notice reflect the retracted muscle belly rather than a loss of the whole muscle. Because many ruptured tendons were already painful and abnormal, some people find the shoulder more comfortable after the rupture than before it (clinical observation, not measured in the sources reviewed).",
     structures: [
       { name: "Long head of biceps tendon", effect: "Complete rupture, usually inside the joint close to the labral origin; the proximal stump retracts [r7]" },
-      { name: "Tendon sheath and bicipital groove", effect: "Haemorrhage and bruising track distally; sheath irritation is common before rupture [r4]" },
+      { name: "Tendon sheath and bicipital groove", effect: "Haemorrhage and bruising track distally; sheath irritation before rupture is a clinical observation" },
       { name: "Rotator cuff tendons", effect: "Concomitant tendinopathy or tear in many people; may be the source of residual pain [r2,r3]" },
       { name: "Superior labrum and glenohumeral joint", effect: "The stump may lie in the joint and in rare cases cause locking or impingement [r7]" },
       { name: "Subacromial space", effect: "Residual complaints after conservative treatment often result from associated subacromial problems [r3]" }
@@ -96,14 +96,14 @@ export default {
       { system: "Vascular and haematological", effect: "Bruising down the arm to the elbow in the first week or two; very large or expanding haematoma is unusual and warrants medical review" },
       { system: "Musculoskeletal chain", effect: "Cuff, scapular and trunk control affect residual shoulder function; the cuff is often co-affected [r2,r4]" },
       { system: "Ageing", effect: "Biceps tendinopathy and cuff tendinopathy rise together with age [r4], so rupture is an end point of an age-related tendon process in most people" },
-      { system: "Psychological", effect: "Concern about the visible deformity and what it means for the arm; reassurance about modest functional loss is often important [r3,r5]" }
+      { system: "Psychological", effect: "Concern about the visible deformity and what it means for the arm; reassurance about modest functional loss is often important (clinical observation)" }
     ]
   },
 
   grading: null,
 
   timeframes: {
-    summary: "No trial in the sources reviewed here described the recovery time course after proximal biceps rupture, so the phases below are clinical conventions. Pain and bruising settle quickly compared with most tendon injuries, and function is limited by cuff status rather than by the rupture [r3].",
+    summary: "No trial in the sources reviewed here described the recovery time course after proximal biceps rupture, so the phases below are clinical conventions. Pain and bruising settle quickly compared with most tendon injuries, and residual complaints often result from associated subacromial problems [r3].",
     healing: [
       { phase: "Acute: pain, bruising and haematoma", startDay: 0, endDay: 21, description: "Analgesia, early gentle movement and reassurance. Bruising tracks down the arm (clinical convention)." },
       { phase: "Restore range and light loading", startDay: 14, endDay: 56, description: "Full pain-free range of shoulder and elbow and light loading of biceps and cuff. After tenodesis, follow the surgeon's restrictions on resisted elbow flexion." },
@@ -114,7 +114,7 @@ export default {
       { label: "Full pain-free range of motion", day: 28 },
       { label: "Resisted elbow flexion begins after tenodesis", day: 42, note: "Common clinical convention; follow the surgeon's protocol" },
       { label: "Strength testing against the other side", day: 84, note: "Expect a modest deficit without surgery [r3,r5]" },
-      { label: "Return to heavy lifting or sport", day: 120, note: "Criteria-based; longer after tenodesis or with cuff pathology" }
+      { label: "Return to heavy lifting or sport", day: 90, note: "Criteria-based; longer after tenodesis or with cuff pathology" }
     ],
     returnToSport: "Criteria-based. After non-operative care, commonly about 3 months, once pain, range and strength allow (clinical convention). After tenodesis, the timeline follows the surgeon's protocol and any concomitant cuff repair. The sources reviewed here did not give standard return-to-sport times."
   },
@@ -126,14 +126,14 @@ export default {
       "A bulge in the lower upper arm, noticed within hours to days",
       "Aching or cramping in the biceps with sustained or repeated elbow flexion",
       "Mild weakness of elbow flexion and forearm supination",
-      "Often prodromal anterior shoulder pain before the rupture, which may settle afterwards [r4]"
+      "Often prodromal anterior shoulder pain before the rupture, which may settle afterwards (clinical observation)"
     ],
     signs: [
       "Popeye deformity: the biceps belly bunches distally, most obvious with resisted elbow flexion",
       "Ecchymosis over the anterior arm and sometimes the antecubital fossa",
       "Tenderness or an empty bicipital groove",
       "Near-normal elbow flexion strength, with mild weakness in supination and flexion compared with the other side [r5]",
-      "Cuff signs (painful arc, weakness, lag signs) in some people with coexistent cuff pathology [r4]",
+      "Cuff signs (painful arc, weakness, lag signs) in some people with coexistent cuff pathology (clinical convention)",
       "Normal distal biceps tendon at the elbow (hook test normal)"
     ]
   },
@@ -167,7 +167,7 @@ export default {
     strength: [
       "Resisted elbow flexion with the forearm supinated, pronated and neutral, compared with the other side [r5]",
       "Resisted forearm supination with the elbow flexed to 90°",
-      "Resisted external rotation, abduction and internal rotation for the cuff, with lag signs [r4]",
+      "Resisted external rotation, abduction and internal rotation for the cuff, with lag signs (clinical convention)",
       "Hand-held dynamometry for objective strength and limb symmetry"
     ],
     neuro: [
@@ -184,7 +184,7 @@ export default {
     specialTests: [
       { name: "Inspection for Popeye deformity with resisted elbow flexion", purpose: "To confirm retraction of the biceps muscle belly after long head rupture", procedure: "With the elbow flexed to 90° and the forearm supinated, ask the patient to flex against resistance and compare the muscle contour with the other side.", positive: "The muscle bulges distally with a loss of contour in the proximal arm. Accuracy figures were not found in the sources reviewed.", refs: [] },
       { name: "Ludington's test", purpose: "To check for continuity of the long head tendon", procedure: "With the hands clasped on top of the head, ask the patient to contract both biceps isometrically while the examiner palpates the groove region on each side.", positive: "No tendon is felt tensing in the groove on the affected side. Accuracy figures were not found in the sources reviewed.", refs: [] },
-      { name: "Speed's and Yergason's tests", purpose: "Not useful for confirming rupture; they test for painful biceps pathology and are insensitive", procedure: "See long head of biceps tendinopathy for the procedures.", positive: "In the long head tendinopathy literature, test accuracy was poor and a systematic review recommended no individual special test [r9]; they add little once a Popeye deformity is visible.", refs: ["r9"] },
+      { name: "Speed's and Yergason's tests", purpose: "Not useful for confirming rupture; they test for painful biceps pathology and their accuracy varied greatly across studies", procedure: "See long head of biceps tendinopathy for the procedures.", positive: "In the long head tendinopathy literature, test accuracy varied greatly (only Yergason's manoeuvre had some value for tendon pathology, LR+ 2.56) and a systematic review found insufficient evidence to recommend any individual special test [r9]; they add little once a Popeye deformity is visible.", refs: ["r9"] },
       { name: "Hook test and biceps squeeze test (distal biceps)", purpose: "To exclude a distal biceps rupture, which has much greater consequences", procedure: "Hook test: the examiner attempts to hook an index finger under the lateral edge of the distal biceps tendon at the elbow with the elbow flexed and the forearm supinated. Squeeze test: squeeze the biceps belly and watch for forearm supination.", positive: "An absent hook, or no supination on squeeze, suggests distal rupture. The review describes both as specific for distal rupture and gave no figures [r1].", refs: ["r1"] }
     ],
     clinicalRules: [
@@ -227,7 +227,7 @@ export default {
   ],
 
   management: {
-    principles: "Most people with a proximal biceps rupture can be managed non-operatively. The loss is modest (a conservative group lost 16% of elbow flexion and 11% of supination strength in one small study, and a review quotes 8–21%) [r5,r3], and in clinical experience many people find the shoulder more comfortable once the painful tendon has ruptured. The decision about surgery is a shared one, based on age, occupation, sport, concern about appearance and cramping, and cuff status. Surgery (tenodesis) has been recommended for younger people, manual workers and sportspeople, rarely for cosmetic reasons, and for impingement from a tendon stump [r5], and it offers a small but evident gain in flexion and supination power with correction of the deformity [r3]. There is no randomised comparison of repair versus non-operative care after acute rupture. The nearest evidence compares tenotomy with tenodesis in intact painful tendons and shows similar pain and function with a Popeye deformity more frequent after tenotomy [r11,r6,r12]. The most important physiotherapy task is to examine the cuff and subacromial space, because that is where persistent symptoms usually originate [r3].",
+    principles: "Most people with a proximal biceps rupture can be managed non-operatively. The loss is modest (a conservative group lost 16% of elbow flexion and 11% of supination strength in one small study, and a review quotes 8–21%) [r5,r3], and in clinical experience many people find the shoulder more comfortable once the painful tendon has ruptured. The decision about surgery is a shared one, based on age, occupation, sport, concern about appearance and cramping, and cuff status. Surgery (tenodesis) has been recommended for younger people, manual workers and sportspeople, rarely for cosmetic reasons, and for impingement from a tendon stump [r5], and it offers a small but evident gain in flexion and supination power with correction of the deformity [r3]. There is no randomised comparison of repair versus non-operative care after acute rupture. The nearest evidence compares tenotomy with tenodesis in intact painful tendons and shows similar pain and function with a Popeye deformity more frequent after tenotomy [r11,r6,r12]. The most important physiotherapy task is to examine the cuff and subacromial space, because that is where persistent symptoms often originate [r3].",
     medical: [
       {
         name: "Non-operative management with analgesia and early movement",
@@ -241,13 +241,13 @@ export default {
       },
       {
         name: "Tenodesis (repair) for selected patients",
-        description: "Considered for younger people, manual workers, sportspeople and those troubled by the deformity, or by impingement from a stump [r5]; a review described refixation as offering a small but evident gain in flexion and supination power and effective correction of the deformity [r3]. Indirect evidence from tenotomy-versus-tenodesis trials in people with painful long head lesions shows no difference in pain or function and a lower Popeye deformity rate with tenodesis: 10% versus 33% at 24 months in a double-blind trial [r6], odds ratio 0.29 in a meta-analysis of 11 randomised trials [r11], and four of seven trials favouring tenodesis for deformity, cramping, satisfaction and/or supination strength in another review [r12]. A meta-analysis found no evidence-based benefit of tenodesis over tenotomy for function, pain or strength, and it remains unclear whether younger people benefit [r13].",
+        description: "Considered for younger people, manual workers, sportspeople and those troubled by the deformity, or by impingement from a stump [r5]; a review described refixation as offering a small but evident gain in flexion and supination power and effective correction of the deformity [r3]. Indirect evidence from tenotomy-versus-tenodesis trials in people with painful long head lesions shows no difference in pain or function and a lower Popeye deformity rate with tenodesis: 10% versus 33% at 24 months in a double-blind trial [r6], odds ratio 0.29 in a meta-analysis of 11 randomised trials (10 reported deformity) [r11], and four of seven trials favouring tenodesis for deformity, cramping, satisfaction and/or supination strength in another review [r12]. A meta-analysis found no evidence-based benefit of tenodesis over tenotomy for function, pain or strength, and it remains unclear whether younger people benefit [r13].",
         evidence: "limited", recommendation: "consider", refs: ["r5", "r3", "r6", "r11", "r12", "r13"]
       },
       {
         name: "Treatment of associated cuff or subacromial pathology",
         description: "Residual complaints after conservative treatment often result from associated subacromial problems [r3], and distinguishing isolated biceps pathology from concomitant cuff disease is difficult [r8]. Manage the cuff on its own merits (see the cuff pages) rather than attributing pain to the biceps.",
-        evidence: "limited", recommendation: "recommended", refs: ["r3", "r8"]
+        evidence: "expert-opinion", recommendation: "recommended", refs: ["r3", "r8"]
       }
     ],
     physio: [
@@ -263,7 +263,7 @@ export default {
       },
       {
         name: "Post-tenodesis rehabilitation to the surgeon's protocol",
-        description: "Protect the fixation with a sling and restricted resisted elbow flexion for the period the surgeon specifies (commonly about 4–6 weeks; clinical convention), then progress range, light loading and strengthening. Tenodesis may subject the patient to a longer rehabilitation process than tenotomy [r8].",
+        description: "Protect the fixation with a sling and restricted resisted elbow flexion for the period the surgeon specifies (commonly about 6 weeks; clinical convention), then progress range, light loading and strengthening. Tenodesis may subject the patient to a longer rehabilitation process than tenotomy [r8].",
         evidence: "expert-opinion", recommendation: "recommended", refs: []
       },
       {
@@ -288,7 +288,7 @@ export default {
   },
 
   rehab: {
-    overview: "The program below is for non-operative management and, with modification, after tenodesis. No trial of rehabilitation after proximal biceps rupture was found in the sources reviewed, so the stages and doses are clinical conventions. The priorities are to restore shoulder range, rebuild elbow flexion and supination strength within pain tolerance, and treat any coexisting cuff pathology, since that is the usual cause of residual symptoms [r3]. After tenodesis, the surgeon's restrictions on resisted elbow flexion and lifting take priority.",
+    overview: "The program below is for non-operative management and, with modification, after tenodesis. No trial of rehabilitation after proximal biceps rupture was found in the sources reviewed, so the stages and doses are clinical conventions. The priorities are to restore shoulder range, rebuild elbow flexion and supination strength within pain tolerance, and treat any coexisting cuff pathology, since that is an often-cited cause of residual symptoms [r3]. After tenodesis, the surgeon's restrictions on resisted elbow flexion and lifting take priority.",
     stages: [
       {
         name: "Settle and keep moving",
@@ -365,7 +365,7 @@ export default {
     ]
   },
 
-  prognosis: "Most people do well without surgery. In one small old study, the conservative group lost 16% of elbow flexion strength and 11% of supination strength, compared with losses of 8% and 7% in the surgical group, and shoulder abduction strength fell by 16% and 20% [r5]. A review quotes a loss of 8–21% of flexion and supination power without surgery, and describes a small but evident gain after refixation [r3]. These are small, non-randomised and old data. The deformity persists without surgery, and some people have cramping; in the tenotomy-versus-tenodesis trials in painful but intact tendons, cosmetic deformity occurred in 33% after tenotomy and 10% after tenodesis at 24 months, without differences in pain or strength [r6], although the pooled data are indirect for acute rupture and many participants had a cuff repair at the same time [r13]. Long-term outcome is usually determined by the state of the cuff rather than by the biceps rupture [r3].",
+  prognosis: "Most people do well without surgery. In one small old study, the conservative group lost 16% of elbow flexion strength and 11% of supination strength, compared with losses of 8% and 7% in the surgical group, and shoulder abduction strength fell by 16% and 20% [r5]. A review quotes a loss of 8–21% of flexion and supination power without surgery, and describes a small but evident gain after refixation [r3]. These are small, non-randomised and old data. The deformity persists without surgery, and some people have cramping; in the tenotomy-versus-tenodesis trials in painful but intact tendons, cosmetic deformity occurred in 33% after tenotomy and 10% after tenodesis at 24 months, without differences in pain or strength [r6], although the pooled data are indirect for acute rupture and many participants had a cuff repair at the same time [r13]. Residual complaints after conservative treatment often result from associated subacromial problems [r3], so the state of the cuff probably shapes long-term outcome (clinical observation).",
   prevention: [
     "Treat persistent anterior shoulder pain and cuff weakness early, because a tendinopathic tendon is more likely to rupture (reasonable principle; not tested in the sources reviewed) [r4]",
     "Avoid sudden heavy eccentric loading of the arm in people with known biceps or cuff tendinopathy (clinical reasoning)",

@@ -12,7 +12,7 @@ export default {
   urgency: "urgent",
   summary: "A rupture of the pectoralis major, usually the tendon avulsing from the humerus in a strong man during a heavy bench press or forced tackle. It causes chest and axillary bruising, a lost axillary fold and weak adduction.",
   keyFacts: [
-    { label: "Typical recovery", value: "After repair, return to resisted training about 9 weeks and to full sport commonly 3 to 6 months (case reports and a case series; clinical convention)" },
+    { label: "Typical recovery", value: "After repair, resisted training began at about week 9 in one wrestler (case report); full sport is commonly 4 to 6 months for recreational lifters (clinical convention)" },
     { label: "Return to sport", value: "Mean 11.1 weeks to competition after repair in 20 Australian Football League players; one footballer returned to full contact at 87 days and a wrestler to competition at 24 weeks" },
     { label: "Key test", value: "Loss of the anterior axillary fold and chest contour with resisted horizontal adduction; no accuracy figures were found for clinical tests" },
     { label: "Imaging", value: "MRI is used to confirm the site and extent of tear and tendon retraction; ultrasound is an alternative (accuracy figures not found)" },
@@ -40,12 +40,12 @@ export default {
   },
 
   mechanism: {
-    summary: "The classic description is a forceful eccentric contraction of the pectoralis major while the arm is abducted, extended and externally rotated (textbook description). Weightlifting and the bench press are the commonest mechanism overall [r2], and in filmed AFL injuries the commonest mechanism was horizontal hyperextension [r3]. The load exceeds the tensile strength of the tendon-bone junction, and the tendon, most often the sternocostal head, avulses from the humerus [r3]. A forced traction injury can produce a similar tear [r4].",
+    summary: "The classic description is a forceful eccentric contraction of the pectoralis major while the arm is abducted, extended and externally rotated (textbook description). Weightlifting and the bench press are the commonest mechanism overall [r2], and in filmed AFL injuries the commonest mechanism was horizontal hyperextension [r3]. The load exceeds the tensile strength of the tendon-bone junction (conceptual model), and the tendon avulses from the humerus, most often at the sternocostal head insertion [r3]. A forced traction injury can produce a similar tear [r4].",
     sequence: [
-      "The athlete lowers or is driven into a position of horizontal hyperextension or abduction with the arm externally rotated, which lengthens the pectoralis major to its end range [r3].",
+      "The athlete lowers or is driven into a position of horizontal hyperextension or abduction with the arm externally rotated, which lengthens the pectoralis major to its end range (textbook description; horizontal hyperextension was the commonest filmed mechanism [r3]).",
       "The muscle contracts eccentrically against a maximal load (a heavy bench press) or against a tackler or opponent, so the tendon takes a very high tensile force [r2,r3].",
       "The sternocostal head tendon is most stretched, and its fibres fail at or near the humeral insertion, producing an avulsion [r3].",
-      "The tear may extend through the tendon to include the clavicular head; the tendon retracts medially and the muscle belly retracts (a 5 cm retraction on MRI was reported in one footballer) [r9].",
+      "The tear may extend to include the clavicular head (clinical convention); the tendon retracts medially and the muscle belly retracts (a 5 cm retraction on MRI was reported in one footballer) [r9].",
       "Blood tracks into the chest wall, axilla and upper arm, producing ecchymosis, and the anterior axillary fold is lost.",
       "The patient feels a sudden tear and pain, and adduction and internal rotation strength falls."
     ],
@@ -60,7 +60,7 @@ export default {
   },
 
   anatomy: {
-    text: "The pectoralis major is a broad, fan-shaped muscle with a clavicular head from the medial clavicle and a larger sternocostal head from the sternum and upper costal cartilages (and the abdominal head from the rectus sheath). The tendon is a flat, bilaminar structure that inserts on the lateral lip of the bicipital groove of the humerus. The muscle adducts, internally rotates and horizontally adducts the arm, and its lower sternocostal fibres are the most stretched when the arm is abducted and extended. The lower border of the muscle forms the anterior axillary fold. In the AFL series the sternocostal head insertion was torn in 91.0% of injuries [r3]. The biceps tendon runs in the groove just beneath the insertion, which is why associated biceps injuries have been reported with traction mechanisms [r4].",
+    text: "The pectoralis major is a broad, fan-shaped muscle with a clavicular head from the medial clavicle and a larger sternocostal head from the sternum and upper costal cartilages (and the abdominal head from the rectus sheath). The tendon is a flat, bilaminar structure that inserts on the lateral lip of the bicipital groove of the humerus. The muscle adducts, internally rotates and horizontally adducts the arm, and its lower sternocostal fibres are the most stretched when the arm is abducted and extended. The lower border of the muscle forms the anterior axillary fold. In the AFL series the sternocostal head insertion was torn in 91.0% of injuries [r3]. The biceps tendon runs in the groove just beneath the insertion, which is a likely reason why associated biceps injuries are seen with traction mechanisms (anatomical reasoning; such injuries were the commonest associated injury in one series [r4]).",
     structures: [
       { name: "Sternocostal head and tendon", role: "Main adductor and internal rotator; its humeral insertion is the usual site of avulsion (91.0% of AFL injuries) [r3]" },
       { name: "Clavicular head", role: "Flexion and horizontal adduction; may be spared in partial tears" },
@@ -89,7 +89,7 @@ export default {
     cellular: [
       { phase: "Haemorrhage and inflammation", timing: "Days 0–7", description: "Bleeding from the torn tendon and muscle tracks into the chest wall and arm; neutrophils and macrophages clear debris." },
       { phase: "Proliferation", timing: "Weeks 1–6", description: "Fibroblasts and new capillaries lay down disorganised collagen. If the tendon is repaired, tendon-to-bone healing at the footprint is slow and weak at this stage, which is why the repair is protected." },
-      { phase: "Remodelling", timing: "Weeks 6–52", description: "Collagen is replaced by aligned type I fibres along the lines of load; return to resisted training in case reports began at about 9 weeks [r10]." },
+      { phase: "Remodelling", timing: "Weeks 6–52", description: "Collagen is replaced by aligned type I fibres along the lines of load; in one case report, resisted training began at about 9 weeks [r10]." },
       { phase: "Chronic retraction if unrepaired", timing: "Beyond 8 weeks", description: "The tendon scars and shortens, making primary repair harder; reconstruction with graft is then more likely [r1]." }
     ],
     systems: [
@@ -115,7 +115,7 @@ export default {
     summary: "The sources reviewed here are small series and case reports, so the time course below is indicative. After repair, resisted training began at about 9 weeks and sport-specific drills at 14 weeks in a wrestler [r10]; a footballer returned to full contact at 87 days [r9]; and the mean return to competition was 11.1 weeks in AFL players [r3].",
     healing: [
       { phase: "Protected phase after repair", startDay: 0, endDay: 42, description: "Sling and passive or protected motion within the surgeon's limits; no resisted pectoral loading." },
-      { phase: "Early motion and light loading", startDay: 42, endDay: 90, description: "Progress active range, scapular control and then light resisted work. In case reports resistance training began about week 9 [r10]." },
+      { phase: "Early motion and light loading", startDay: 42, endDay: 90, description: "Progress active range, scapular control and then light resisted work. In one case report resistance training began about week 9 [r10]." },
       { phase: "Strengthening and sport-specific work", startDay: 63, endDay: 150, description: "Progressive horizontal adduction and pressing strength, then sport-specific drills (week 14 in one wrestler) [r10]." },
       { phase: "Return to competition", startDay: 90, endDay: 180, description: "Return to full contact at 87 days in a footballer [r9]; competition at week 24 in a wrestler [r10]; mean 11.1 weeks in AFL players [r3]." }
     ],
@@ -232,7 +232,7 @@ export default {
     "High-energy or traction mechanism (parachute static line, motor vehicle, fall from height): look for concomitant biceps, deltoid, subscapularis or bony injury [r4].",
     "Fever, a hot red swollen wound or drainage after surgery: possible infection. Same-day medical review.",
     "After repair: a sudden pop, new bulge or loss of strength during rehabilitation suggests re-rupture (one of 20 repaired AFL players re-ruptured within 4 weeks) [r3]. Contact the surgeon and stop loading until reviewed.",
-    "Anabolic steroid use with other possible complications (cardiac, endocrine or liver effects): raise it respectfully and refer for medical review when relevant [r1]."
+    "Anabolic steroid use with other possible complications (cardiac, endocrine or liver effects): raise it respectfully and refer for medical review when relevant (clinical convention; the review linked steroid use only to the rising incidence of ruptures [r1])."
   ],
 
   management: {
@@ -241,7 +241,7 @@ export default {
       {
         name: "Early imaging and orthopaedic referral",
         description: "Refer a suspected complete tear for MRI or ultrasound and an orthopaedic opinion promptly, because many chronic ruptures go unrecognised [r1] and chronic tears (over 8 weeks) are more likely to need graft reconstruction [r1]. Early diagnosis keeps the options open even though some data show similar outcomes with later repair [r7].",
-        evidence: "limited", recommendation: "recommended", refs: ["r1", "r7"]
+        evidence: "expert-opinion", recommendation: "recommended", refs: ["r1", "r7"]
       },
       {
         name: "Surgical repair of a complete tendon avulsion in an active person",
@@ -288,7 +288,7 @@ export default {
       {
         name: "Addressing fear of re-injury and graded exposure to pressing",
         description: "In 12 repaired military service members, 58.3% were afraid to bench press at their previous weight, and the authors suggested that reduced strength may reflect fear rather than physiological limits [r8]. Progress loading in clear steps, with education and shared goals.",
-        evidence: "limited", recommendation: "recommended", refs: ["r8"]
+        evidence: "very-limited", recommendation: "recommended", refs: ["r8"]
       },
       {
         name: "Treating a missed rupture as a simple muscle strain without imaging",
@@ -305,7 +305,7 @@ export default {
       "A pectoralis major tear is a tear of the tendon where the chest muscle attaches to the upper arm. Heavy bench pressing and forceful pulling or tackling are the usual causes.",
       "Get the injury assessed early. Bruising across the chest and arm, a pop and a change in chest shape are signs of a tear, and the options are best explained soon after injury.",
       "Surgery is usually advised for active people with a complete tear. People managed without surgery usually keep full range of motion but lose strength, which may matter if you lift heavy or play contact sport [r1,r5].",
-      "After surgery, the repair needs time to heal. Resisted training usually starts around two months, and return to sport takes several months [r10,r3].",
+      "After surgery, the repair needs time to heal. Your surgeon will set the timing. In one reported case resisted training began at about nine weeks [r10], and return to sport takes months.",
       "It is common to feel nervous about heavy pressing after a repair. Gradual, measured progression helps to restore confidence [r8].",
       "Seek urgent help for chest pain or breathlessness, a rapidly swelling arm, a cold or numb hand, fever or a sudden loss of strength after surgery."
     ]
@@ -395,7 +395,7 @@ export default {
     "Build load progressively and keep a balanced program for the chest, scapular and posterior shoulder muscles (reasonable principle)",
     "Discuss the risks of anabolic steroids, which have been linked to the rising incidence of ruptures [r1]",
     "Teach tackling and grappling technique that avoids forced horizontal hyperextension, the most common mechanism in AFL injuries [r3]",
-    "Report acute chest or axillary pain after a lift or tackle early, rather than training through it [r1]"
+    "Report acute chest or axillary pain after a lift or tackle early, rather than training through it (clinical convention)"
   ],
   clinicalPearls: [
     "Bruising across the chest and axilla, a lost axillary fold and sudden weakness after a heavy bench press or a forced tackle is a pectoralis major rupture until proven otherwise [r2,r3].",
