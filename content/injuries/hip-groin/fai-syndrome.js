@@ -13,13 +13,13 @@ export default {
   summary: "Motion-related hip or groin pain caused by premature contact between the femur and acetabulum, from cam and/or pincer morphology, with positive clinical signs and imaging findings.",
   keyFacts: [
     { label: "Typical recovery", value: "At least 3 months of exercise-based care; 6–12 months after arthroscopy" },
-    { label: "Key test", value: "FADIR: high sensitivity (≈94–99%), so a negative test helps rule out; it cannot confirm" },
+    { label: "Key test", value: "FADIR: high sensitivity (≈94–99%) but screening accuracy only; a negative test helps rule out hip-related pain, though utility is limited" },
     { label: "Imaging", value: "AP pelvis + lateral (e.g. Dunn 45°) radiographs first; MRI/MRA only if it will change management" },
-    { label: "Peak age", value: "Late adolescence to 40s; cam morphology forms before the growth plate closes" },
+    { label: "Peak age", value: "Young and middle-aged active adults; cam morphology mostly forms before the growth plate closes" },
     { label: "Diagnosis", value: "Triad: symptoms + clinical signs + imaging (Warwick Agreement)" },
     { label: "Management", value: "Physio-led exercise first line; arthroscopy gives a modest extra short-term benefit in selected patients" }
   ],
-  overview: "Femoroacetabular impingement (FAI) syndrome is a motion-related clinical disorder of the hip. It is defined by a triad of symptoms (usually groin pain with hip flexion activities), clinical signs and imaging evidence of cam and/or pincer morphology [r1]. Cam and pincer morphology alone are not a diagnosis: they are common in pain-free people, so the word 'syndrome' was adopted to keep symptoms central [r1,r2]. Repeated premature contact between the femoral head–neck junction and the acetabular rim damages the labrum and acetabular cartilage and is a recognised pathway to early hip osteoarthritis [r3].\n\nManagement starts with education, activity modification and at least 3 months of physiotherapist-led exercise. Arthroscopic reshaping of the hip can be considered for persistent symptoms. In two large UK trials arthroscopy produced a statistically and clinically meaningful but modest extra improvement in hip-related quality of life over physiotherapist-led care at 8–12 months [r4,r5]. International consensus recommends exercise-based treatment, shared decision-making and physiotherapist-led rehabilitation after surgery [r6].",
+  overview: "Femoroacetabular impingement (FAI) syndrome is a motion-related clinical disorder of the hip. It is defined by a triad of symptoms (usually groin pain with hip flexion activities), clinical signs and imaging evidence of cam and/or pincer morphology [r1]. Cam and pincer morphology alone are not a diagnosis: they are common in pain-free people [r7], so the word 'syndrome' was adopted to keep symptoms central [r1]. Repeated premature contact between the femoral head–neck junction and the acetabular rim damages the labrum and acetabular cartilage and is a recognised pathway to early hip osteoarthritis [r3].\n\nManagement starts with education, activity modification and at least 3 months of physiotherapist-led exercise. Arthroscopic reshaping of the hip can be considered for persistent symptoms. In two large UK trials arthroscopy produced a statistically and clinically meaningful but modest extra improvement in hip-related quality of life over physiotherapist-led care at 8–12 months [r4,r5]. International consensus recommends exercise-based treatment, shared decision-making and physiotherapist-led rehabilitation after surgery [r6].",
 
   epidemiology: {
     text: "Cam and pincer morphology are very common without symptoms. A systematic review of 2,114 asymptomatic hips found cam morphology in 37% (54.8% of athletes vs 23.1% of the general population), pincer morphology in 67% and labral lesions in 68.1% of hips imaged with MRI [r7]. Cam morphology is present in almost two of every three football players [r8]. It develops during adolescence: in academy footballers it formed gradually during skeletal maturation [r9], and 82.7% of new cam morphology developed while the proximal femoral growth plate was still open, from about 12–13 years until closure around 18 years [r10]. Cam morphology predicts osteoarthritis: an alpha angle >60° and >83° gave adjusted odds ratios of 3.67 and 9.66 for end-stage hip osteoarthritis within 5 years [r11]. FAI syndrome itself (symptoms plus signs plus morphology) is far less common than the morphology, and true population incidence is unknown.",
@@ -29,7 +29,7 @@ export default {
         "Pincer morphology (acetabular overcoverage or retroversion) [r12]",
         "Male sex for cam morphology; female sex for pincer-dominant presentations",
         "Reduced hip internal rotation, which accompanies larger cam morphology [r11]",
-        "Hip muscle weakness and poor dynamic single-leg control (modifiable) [r13]"
+        "Hip muscle weakness and poor dynamic single-leg control: impairments found in symptomatic FAI [r13]; whether they precede symptoms is unknown"
       ],
       extrinsic: [
         "High-volume, high-impact sport during adolescence while the growth plate is open (football, hockey, basketball) [r9,r10]",
@@ -97,7 +97,7 @@ export default {
       { system: "Immune / inflammatory", effect: "Low-grade synovitis drives pain flares after high-flexion loading and contributes to cartilage catabolism." },
       { system: "Musculoskeletal chain", effect: "Lost hip flexion and rotation is compensated by posterior pelvic tilt and lumbar flexion, which can overload the lumbar spine, pubic symphysis and adductors." },
       { system: "Psychological", effect: "Long symptom duration, uncertainty about imaging findings and fear of 'damaging' the hip reduce activity. Expectations and shared decision-making shape outcomes [r6]." },
-      { system: "Long-term joint health", effect: "Cam morphology is a modifiable-at-growth risk factor for hip osteoarthritis [r11]. Whether treatment prevents osteoarthritis is unknown [r1]." }
+      { system: "Long-term joint health", effect: "Cam morphology is a risk factor for hip osteoarthritis and might be modifiable [r11]. Whether treatment prevents osteoarthritis is unknown [r1]." }
     ]
   },
 
@@ -141,7 +141,7 @@ export default {
       "Reproduction of familiar groin pain with the FADIR test",
       "Reduced hip abductor, adductor, flexor and external rotator strength [r13]",
       "Poor dynamic single-leg control (pelvic drop, femoral adduction) [r13]",
-      "Reduced bent-knee fall-out or FABER range in some patients [r14]"
+      "Reduced bent-knee fall-out in some patients (men with hip/groin pain in one study) [r14]; FABER range is a clinical convention"
     ]
   },
 
@@ -220,18 +220,18 @@ export default {
       { name: "Arthroscopy in established osteoarthritis or dysplasia", description: "Rim trimming in a dysplastic hip worsens instability, and arthroscopy in established osteoarthritis has poor outcomes. These patients were excluded from the trials that support surgery [r5].", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
     ],
     physio: [
-      { name: "Progressive exercise-based treatment for at least 3 months", description: "Individualised, supervised and progressive program targeting hip and trunk strength, movement control and function, combined with education. Consensus recommends at least 3 months before judging response [r6]. Personalised hip therapy of this kind was the comparator in FASHIoN and improved iHOT-33 by about 14 points [r4].", evidence: "moderate", recommendation: "recommended", refs: ["r4", "r6"] },
-      { name: "Targeted hip strengthening (versus stretching)", description: "In PhysioFIRST (n=154), targeted strengthening and standardised stretching improved iHOT-33 by similar, clinically meaningful amounts at 6 months (between-group difference 0.2 points). Strengthening produced more patients rating their pain as improved (72% vs 52%) and greater strength gains [r19].", evidence: "moderate", recommendation: "recommended", refs: ["r19"] },
+      { name: "Progressive exercise-based treatment for at least 3 months", description: "Individualised, supervised and progressive program targeting hip and trunk strength, movement control and function, combined with education. Consensus recommends at least 3 months before judging response, although the underlying review found strong evidence lacking [r6]. Personalised hip therapy of this kind was the comparator in FASHIoN and improved iHOT-33 by about 14 points [r4].", evidence: "limited", recommendation: "recommended", refs: ["r4", "r6"] },
+      { name: "Targeted hip strengthening (versus stretching)", description: "In PhysioFIRST (n=154), targeted strengthening and standardised stretching improved iHOT-33 by similar, clinically meaningful amounts at 6 months (between-group difference 0.2 points). Strengthening produced more patients rating their pain as improved (72% vs 52%) and greater strength gains in secondary analyses [r19]; the primary outcomes did not differ.", evidence: "limited", recommendation: "consider", refs: ["r19"] },
       { name: "Education, activity modification and shared decision-making", description: "Explain hip morphology versus symptoms, reduce sustained or repeated end-range flexion and rotation, adjust seating and training, and discuss expectations of each pathway [r1,r6].", evidence: "limited", recommendation: "recommended", refs: ["r1", "r6"] },
       { name: "Rehabilitation after hip arthroscopy", description: "Physiotherapist-led, staged rehabilitation after surgery, following the surgeon's restrictions on weight-bearing and range [r6].", evidence: "limited", recommendation: "recommended", refs: ["r6"] },
       { name: "Manual therapy and soft-tissue techniques", description: "May be used as a short-term adjunct to reduce pain and improve exercise tolerance. Their effect has not been established in FAI syndrome [r6].", evidence: "very-limited", recommendation: "consider", refs: ["r6"] },
-      { name: "Aggressive stretching into flexion, adduction and internal rotation", description: "Forcing the hip into the impingement position repeatedly loads the damaged chondrolabral junction and usually aggravates symptoms. Stretching should not be the core of treatment [r19].", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] },
-      { name: "Passive electrotherapy as stand-alone treatment", description: "Ultrasound, laser or TENS without active exercise do not address capacity and are not part of any effective trial protocol.", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
+      { name: "Aggressive stretching into flexion, adduction and internal rotation", description: "Forcing the hip into the impingement position repeatedly loads the damaged chondrolabral junction and usually aggravates symptoms. Stretching should not be the core of treatment (clinical convention; in PhysioFIRST stretching improved iHOT-33 as much as strengthening [r19]).", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] },
+      { name: "Passive electrotherapy as stand-alone treatment", description: "Ultrasound, laser or TENS without active exercise do not address capacity (clinical convention); none of the trials cited on this page used them as stand-alone care.", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
     ],
     education: [
       "Hip shape differences such as a cam are common and often painless. Pain comes from how often and how far the hip is loaded into the impingement position, combined with tissue capacity.",
       "You can usually keep training. We will adjust deep-flexion and rotation loads rather than stop activity.",
-      "Give exercise at least 3 months. Both exercise and surgery help most people, and surgery is a choice to discuss if a good program has not worked.",
+      "Give exercise at least 3 months. Both exercise and surgery helped most people in the main UK trials, and surgery is a choice to discuss if a good program has not worked.",
       "Avoid sitting low for long periods, deep squats to end range and repeated hard stretching into the painful position while symptoms settle.",
       "Imaging findings such as a labral tear are common in people without pain and do not by themselves mean you need surgery."
     ]
@@ -252,7 +252,7 @@ export default {
           { name: "Dead bug", dosage: "3 × 8 each side", cues: "Keep the low back gently on the floor; hip flexion stays below 90°", figure: { pose: "ex-dead-bug", view: "lateral", props: ["mat"] } },
           { name: "Cycling with a high seat or brisk walking", dosage: "20–30 min, 3–5×/week", cues: "Raise the saddle so the hip avoids deep flexion" }
         ],
-        progressionCriteria: ["Pain ≤3/10 during daily activity and settling within 24 h", "Able to sit for 30 min with tolerable symptoms", "Exercises completed without a next-day flare"]
+        progressionCriteria: ["Pain ≤3/10 during daily activity and settling within 24 h (clinical convention)", "Able to sit for 30 min with tolerable symptoms", "Exercises completed without a next-day flare"]
       },
       {
         name: "Build hip strength & control",
@@ -310,7 +310,7 @@ export default {
     ],
     tests: ["Hand-held dynamometry of hip muscle groups", "Adductor squeeze test", "Single-leg squat and Y-balance test", "Single, triple and side hop tests", "HAGOS and iHOT-33 questionnaires"]
   },
-  prognosis: "Most people with FAI syndrome improve with either physiotherapist-led care or arthroscopy. In FASHIoN, iHOT-33 improved from 35.6 to 49.7 with personalised hip therapy and from 39.2 to 58.8 with arthroscopy at 12 months [r4]. In a pooled analysis of three trials (650 patients), 51% of the surgical group versus 32% of the non-surgical group reached the minimal clinically important difference in one trial [r17]. At 3 years, function remained better after surgery (HOS ADL difference 8.9 points), with no difference in radiographic joint-space width [r18]. Crossover from rehabilitation to surgery is common (28 of the rehabilitation group in one trial) [r16]. Severe cam morphology combined with reduced internal rotation strongly predisposes to progression to end-stage osteoarthritis [r11]; whether any treatment changes this long-term risk is unknown [r1].",
+  prognosis: "Most participants in the UK trials improved with either physiotherapist-led care or arthroscopy, although in the military trial most patients reported little change at 2 years [r16]. In FASHIoN, iHOT-33 improved from 35.6 to 49.7 with personalised hip therapy and from 39.2 to 58.8 with arthroscopy at 12 months [r4]. In a pooled analysis of three trials (650 patients), 51% of the surgical group versus 32% of the non-surgical group reached the minimal clinically important difference in one trial [r17]. At 3 years, function remained better after surgery (HOS ADL difference 8.9 points), with no difference in radiographic joint-space width [r18]. Crossover from rehabilitation to surgery is common (28 of the rehabilitation group in one trial) [r16]. Severe cam morphology combined with reduced internal rotation strongly predisposes to progression to end-stage osteoarthritis [r11]; whether any treatment changes this long-term risk is unknown [r1].",
   prevention: [
     "There is no proven prevention strategy for FAI syndrome. Because cam morphology mostly forms while the growth plate is open, modifying high-impact load during early adolescence has been proposed but not tested [r9,r10].",
     "Maintaining hip strength and dynamic single-leg control may protect symptomatic capacity in athletes with known morphology [r13].",
@@ -318,9 +318,9 @@ export default {
   ],
   clinicalPearls: [
     "Diagnose the syndrome, not the X-ray. Cam morphology and labral tears are common in pain-free athletes, so they need matching symptoms and signs [r1,r7].",
-    "FADIR is a rule-out test. A negative result makes intra-articular pain unlikely, but a positive one is non-specific [r2,r15].",
+    "FADIR is a rule-out test. A negative result helps rule out hip-related pain, but utility is limited and a positive result is non-specific [r2,r15].",
     "Groin pain in athletes is often multi-entity. Examine adductors, iliopsoas, inguinal canal and pubic symphysis as well as the hip.",
-    "Measure strength. Hip strength deficits are consistent in FAI syndrome, and targeted strengthening improves strength and perceived pain [r13,r19].",
+    "Measure strength. Hip strength deficits are consistent in FAI syndrome [r13], and targeted strengthening gave greater strength and perceived-pain gains than stretching, with no difference in iHOT-33 [r19].",
     "Before referring for surgery, check that the patient has completed at least 3 months of a progressive, adequately dosed program [r6].",
     "Always consider a femoral neck stress fracture in an endurance athlete with groin pain on weight-bearing."
   ],
