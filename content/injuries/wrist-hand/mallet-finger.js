@@ -30,9 +30,9 @@ export default {
         "Previous distal interphalangeal osteoarthritis or an extensor lag (clinical)"
       ],
       extrinsic: [
-        "Ball sports in which a ball strikes the tip of an extended finger, such as basketball, volleyball, cricket and the football codes [r3]",
+        "Ball sports in which a ball strikes the tip of an extended finger, such as basketball, volleyball, cricket and the football codes (clinical); mallet finger is among the common extensor tendon injuries in athletes [r3]",
         "Everyday jamming injuries, for example tucking in bedclothes or catching the fingertip on a hard surface (clinical)",
-        "Poor splint adherence or prefabricated splints that cause skin problems, which worsen the outcome after injury [r4,r8]"
+        "Poor splint adherence or prefabricated splints, which carried more skin complications although treatment success and extensor lag were similar [r4,r8]"
       ]
     }
   },
@@ -65,7 +65,7 @@ export default {
       { name: "Dorsal base of the distal phalanx", role: "The insertion site and the origin of the avulsion fragment in a bony mallet. Fragment size is described with the Doyle classification [r2]." },
       { name: "FDP tendon", role: "Flexes the DIP joint and is unopposed after the terminal tendon fails, which produces the droop (clinical anatomy)" },
       { name: "Central slip", role: "Extends the PIP joint. Overpull on the central slip contributes to swan-neck deformity (clinical reasoning)." },
-      { name: "DIP joint", role: "A hinge joint with thin dorsal skin cover. Volar subluxation of the distal phalanx is the main bony complication [r7]." }
+      { name: "DIP joint", role: "A hinge joint with thin dorsal skin cover. Volar subluxation of the distal phalanx is a recognised complication of bony mallet injury [r7]." }
     ]
   },
 
@@ -189,7 +189,7 @@ export default {
   redFlags: [
     "Volar subluxation of the distal phalanx on the lateral radiograph: refer for urgent hand surgical review, because surgery is generally indicated [r7,r2].",
     "Open wound or laceration over the DIP joint, or a deep abrasion: suspect an open mallet injury with risk of joint infection. Refer the same day (clinical).",
-    "Skin blanching, blistering or breakdown under the splint: remove, adjust or change the splint design and check urgently. Prefabricated orthoses carried a higher skin-complication risk [r8].",
+    "Skin blanching, blistering or breakdown under the splint: keep the tip supported straight on a flat surface while the splint is removed, then adjust or change the splint design and review urgently. Prefabricated orthoses carried a higher skin-complication risk [r8].",
     "Inability to flex the fingertip after a forced-extension injury: suspect jersey finger (FDP avulsion), not mallet finger. Arrange urgent hand surgical review.",
     "A hot, red, swollen DIP joint or fingertip with fever, or a draining wound: suspect septic arthritis or a felon. Refer to emergency (clinical).",
     "Progressive extension lag or new PIP hyperextension despite splinting: refer to a hand therapist or surgeon for review [r2,r3]."
@@ -205,12 +205,12 @@ export default {
       { name: "Analgesia", description: "Simple analgesia for the first days. No trial data were found for this injury.", evidence: "expert-opinion", recommendation: "consider", refs: [] }
     ],
     physio: [
-      { name: "Continuous DIP extension splinting for 6–8 weeks", description: "All four RCTs in a systematic review immobilised mallet fingers continuously for 6 weeks in acute injuries and 8 weeks in chronic ones. The review recommended 6 to 8 weeks, with extra weeks for a persistent lag [r4]. A systematic review of 44 studies found excellent outcomes with nonsurgical care (mean lag 7.6°) [r6].", evidence: "moderate", recommendation: "recommended", refs: ["r4", "r6"] },
+      { name: "Continuous DIP extension splinting for 6–8 weeks", description: "All four RCTs in a systematic review immobilised mallet fingers continuously for 6 weeks in acute injuries and 8 weeks in chronic ones. The review recommended 6 to 8 weeks, with extra weeks for a persistent lag [r4]. A systematic review of 44 studies found excellent outcomes with nonsurgical care (mean lag 7.6°) [r6]. No trial compared splinting with no splinting and the Cochrane review judged its four trials flawed, so the duration rests on trial conventions.", evidence: "limited", recommendation: "recommended", refs: ["r4", "r6"] },
       { name: "Choice of splint: custom-made versus prefabricated", description: "A meta-analysis of 7 controlled trials (491 participants) found moderate-quality evidence that prefabricated orthoses had about 3 times the risk of skin complications (RR 3.17), and nearly 7 times that of custom-made thermoplastic orthoses (RR 6.72). Treatment success and extensor lag were similar [r8]. The Cochrane review could not name a superior splint [r1].", evidence: "moderate", recommendation: "consider", refs: ["r8", "r1"] },
       { name: "Quickcast (cast-style) immobilisation", description: "In an assessor-blinded RCT of 58 people, Quickcast gave fewer skin complications (33% versus 64%) and less pain than a thermoplastic custom splint, with no difference in final extensor droop or secondary surgery [r14].", evidence: "limited", recommendation: "consider", refs: ["r14"] },
       { name: "Splint adherence education and skin checks", description: "Reduced adherence negatively influences DIP extension gains [r4], and the Cochrane review stressed the central importance of adherence and of robust splints for everyday use [r1]. Teach splint changes with the tip supported in extension (clinical).", evidence: "limited", recommendation: "recommended", refs: ["r4", "r1"] },
-      { name: "Active exercise after immobilisation", description: "In an RCT of 48 people, slight extension loss appeared early after the splint or wires were removed and was partly improved by routine active exercise, which supports sustained exercise [r9].", evidence: "limited", recommendation: "recommended", refs: ["r9"] },
-      { name: "Intermittent splinting or letting the DIP flex during splint changes", description: "Reduced adherence and poor splint use predict worse extension, and low compliance is a recognised risk factor for extension loss [r4,r2]. The Cochrane review stressed that splints used for prolonged immobilisation should be robust enough for everyday use [r1].", evidence: "limited", recommendation: "not-recommended", refs: ["r4", "r2", "r1"] },
+      { name: "Active exercise after immobilisation", description: "In an RCT of 48 people, slight extension loss appeared early after the splint or wires were removed and was partly improved by routine active exercise, which supports sustained exercise; both arms exercised, so exercise itself was not compared with no exercise [r9].", evidence: "very-limited", recommendation: "consider", refs: ["r9"] },
+      { name: "Intermittent splinting or letting the DIP flex during splint changes", description: "Reduced adherence and poor splint use predict worse extension, and low compliance is a recognised risk factor for extension loss [r4,r2]. The Cochrane review stressed that splints used for prolonged immobilisation should be robust enough for everyday use [r1].", evidence: "very-limited", recommendation: "not-recommended", refs: ["r4", "r2", "r1"] },
       { name: "Night splinting after the continuous phase", description: "The systematic review asked whether a night orthosis is needed after the continuous phase, but the abstract did not give a clear answer [r4]. Often used for a residual lag, by convention.", evidence: "expert-opinion", recommendation: "consider", refs: ["r4"] }
     ],
     education: [
@@ -295,7 +295,7 @@ export default {
   prognosis: "Both surgical and nonsurgical treatment gave excellent clinical outcomes in a review of 44 studies. The mean DIP extensor lag was 5.7° after surgery and 7.6° after nonsurgical treatment, with complication rates of 14.5% and 12.8% [r6]. A meta-analysis found similar outcomes with surgery and splinting [r5]. After splinting of fractures involving more than one-third of the joint, pain was negligible at an average of 24.5 months, but dorsal prominence, an extensor lag, swan-neck deformity and degenerative changes can develop, especially with volar subluxation [r10]. Older age, oedema and poor adherence reduce extension gains [r4]. In an RCT, three patients in the splinting group developed secondary subluxation [r13]. Long-term recurrence figures were not retrieved from the sources used.",
   prevention: [
     "No trial has tested prevention. Teach ball-catching with relaxed, slightly flexed fingers rather than rigid, extended tips (clinical).",
-    "Treat any new fingertip droop as a mallet injury until proven otherwise: early splinting reduces the risk of chronic deformity [r3].",
+    "Treat any new fingertip droop as a mallet injury until proven otherwise: untreated or poorly managed injuries are at risk of chronic deformity [r3].",
     "Use finger taping or a protective splint in the early return to ball sport (clinical).",
     "Protect the finger from jamming injuries during bed-making, manual work and sport where possible (clinical)."
   ],
