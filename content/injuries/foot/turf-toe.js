@@ -34,16 +34,16 @@ export default {
         "Firm or artificial playing surfaces: a higher injury rate on third-generation artificial turf than on grass in the NCAA data [r5]; the shoe-surface interface has a significant effect on lower limb injuries, but confounders limit firm conclusions [r8]",
         "Flexible, lightweight footwear that offers poor forefoot support (proposed in early reports; not tested in controlled studies) [r9,r1]",
         "Game exposure and contact: nearly 14 times more likely in games than in practice [r5]",
-        "Dance, wrestling and gymnastics, where repeated or forced forefoot hyperextension occurs [r3]"
+        "Participation in sports where forced great-toe hyperextension occurs, such as football, soccer, basketball, dance and wrestling [r3]"
       ]
     }
   },
 
   mechanism: {
-    summary: "The classic mechanism is an axial load on a hyperextended first MTP joint with the ankle plantarflexed and the heel raised, so that the foot is fixed on the surface while the body continues forward, or another player lands on the athlete's heel [r1,r5]. The load forces the great toe into hyperextension beyond its normal range. The plantar plate complex, which resists dorsiflexion, is stretched and then fails, most often distal to the sesamoids at its firm attachment to the base of the proximal phalanx [r1]. Depending on the force direction, the injury can involve the medial or lateral structures and the sesamoids [r1].",
+    summary: "The classic mechanism is an axial load on a hyperextended first MTP joint with the ankle plantarflexed and the heel raised, so that the foot is fixed on the surface while the body continues forward, often after contact with the playing surface or another player [r1,r5]. The load forces the great toe into hyperextension beyond its normal range. The plantar plate complex, which resists dorsiflexion, is stretched and then fails, most often distal to the sesamoids [r1]. Depending on the force direction, the injury can involve the medial or lateral structures and the sesamoids [r1].",
     sequence: [
       "The athlete pushes off, or is planted with the heel raised and the ankle plantarflexed, so the great toe is already extended and the forefoot carries the load [r1].",
-      "The forefoot stays fixed on a firm surface while the body keeps moving forward, or another player lands on the heel [r1,r5].",
+      "The forefoot stays fixed on a firm surface while the body keeps moving forward, often with contact from the surface or another player [r1,r5].",
       "An axial load drives the first MTP joint into forced hyperextension beyond its normal range [r1].",
       "The plantar plate complex, the thickened plantar capsule that resists dorsiflexion, is stretched and attenuates [r1].",
       "It tears, most often distal to the sesamoids; the sesamoid-phalangeal ligaments were the most commonly injured structure in an imaging review [r1,r10].",
@@ -55,7 +55,7 @@ export default {
       { name: "Medially directed force (traumatic hallux valgus pattern)", description: "If the force has a medial component, the medial and plantar-medial structures and the tibial sesamoid complex are injured more. A relative contracture of the lateral structures can then lead to traumatic hallux valgus [r1]." },
       { name: "Associated sesamoid injury", description: "The sesamoids may fracture, or the synchondrosis of a bipartite or tripartite sesamoid may be injured, with the same mechanism [r1]. See the hallux sesamoid injury page." },
       { name: "Chronic or missed injury", description: "Unrestrained dorsiflexion after a missed injury can cause longitudinal tears of the FHL tendon, hallux rigidus from repeated joint impaction, progressive hallux valgus or varus, or a cock-up toe [r1,r11]." },
-      { name: "Non-athletic and low-energy injuries", description: "Turf toe also occurs in non-athletes. In one series of 12 non-athletes with chronic injuries, all had a positive Lachman test and 8 had a hallux valgus deformity [r12]." }
+      { name: "Non-athletic injuries", description: "Turf toe also occurs in non-athletes. In one series of 12 non-athletes with chronic injuries, all had a positive Lachman test and 8 had a hallux valgus deformity [r12]." }
     ]
   },
 
@@ -107,7 +107,7 @@ export default {
     grades: [
       { grade: "Grade I: sprain", description: "Attenuation of the plantar capsular ligamentous complex, with localised swelling and minimal ecchymosis; a micro-tear. The joint is competent and resists dorsiflexion [r1,r2].", prognosis: "Return to play as tolerated, typically within about a week; traditionally 3–5 days with minimal pain and normal weightbearing [r2,r3]" },
       { grade: "Grade II: partial tear", description: "Partial tear of the plantar structures, with moderate swelling and restricted motion [r1,r2].", prognosis: "Typically about 2 weeks to recover in one review and 2–4 weeks of lost play in another, often with taping on return [r2,r3]" },
-      { grade: "Grade III: complete tear", description: "Complete disruption of the plantar structures, with hallux flexion weakness and instability; a dorsal dislocation, sesamoid retraction and articular injury of the metatarsal head can be present [r1].", prognosis: "Recovery estimates differ: at least 10–16 weeks in one review, 4–6 weeks or more depending on treatment in another, and up to 6 months in a third. Surgery is often considered, especially in higher-level athletes [r2,r3,r1]" }
+      { grade: "Grade III: complete tear", description: "Complete disruption of the plantar structures, with hallux flexion weakness and instability; a dorsal dislocation, sesamoid retraction and articular injury of the metatarsal head can be present [r1].", prognosis: "Recovery estimates differ: at least 10–16 weeks in one review, 4–6 weeks or more depending on treatment in another, and up to 6 months in a third (that review also says 8 weeks or longer of recovery and immobilisation). Surgery is often considered, especially in higher-level athletes [r2,r3,r1]" }
     ]
   },
 
@@ -139,7 +139,7 @@ export default {
       "Persisting pain, stiffness or a drifting hallux weeks after a presumed sprain (chronic or missed injury) [r1]"
     ],
     signs: [
-      "Swelling, hyperaemia and ecchymosis around the first MTP joint, usually on the plantar and medial side [r9,r1]",
+      "Swelling, hyperaemia and ecchymosis around the first MTP joint [r9,r1]",
       "Tenderness over the plantar plate and sesamoid complex, localised distal to the sesamoids rather than proximal to them [r1]",
       "Painful, limited great-toe dorsiflexion compared with the other side [r1,r7]",
       "Weak active MTP flexion in complete tears [r1]",
@@ -220,17 +220,17 @@ export default {
       { name: "Boot, protected weightbearing and selective casting (grade II)", description: "A walking boot and protected weightbearing for symptomatic grade II injuries. Where MRI shows a substantial capsular injury but the joint is stable on provocative testing, casting in plantarflexion for 4–6 weeks may be prudent [r1].", evidence: "expert-opinion", recommendation: "consider", refs: ["r1"] },
       { name: "Surgical repair of the plantar plate (grade III with instability, bony injury or failed conservative care)", description: "Fewer than 2% of injuries need surgery, typically grade III injuries with damage to the MTP joint, bony injury or severe instability [r3]. In 15 competitive football players, repair gave a mean AOFAS Hallux score of 91.3 and VAS pain of 0.7 at rest at 27.5 months, with 16.5 weeks of mean playing time missed [r14]. In a UK series of 20 patients with turf toe or MTP instability, in which grade 3 injuries were treated surgically, the mean MOXFQ improved from 73.0 before surgery to 28.1 after it, at a short mean follow-up of 7.5 months [r16]. Evidence is case series without controls.", evidence: "limited", recommendation: "consider", refs: ["r14", "r16", "r3", "r1"] },
       { name: "Surgery for chronic or missed turf toe", description: "Repair or reconstruction when conservative care fails [r11]. In 12 non-athletes with chronic injuries, mean VAS fell from 4.6 to 1 and mean FFI from 102.5 to 61.75, and all had a negative Lachman test after repair [r12]. Small, retrospective series.", evidence: "very-limited", recommendation: "consider", refs: ["r11", "r12"] },
-      { name: "Biological injections (platelet-rich plasma or autologous conditioned plasma)", description: "One review states that there is some evidence to support them in grade II injuries [r1]. No primary trial was identified or verified here.", evidence: "very-limited", recommendation: "consider", refs: ["r1"] },
+      { name: "Biological injections (platelet-rich plasma or autologous conditioned plasma)", description: "One review states in a single sentence that there is some evidence to support them in grade II injuries, citing a source not verified here [r1]. No primary trial was identified.", evidence: "expert-opinion", recommendation: "consider", refs: ["r1"] },
       { name: "Corticosteroid or local anaesthetic injection", description: "Cortisone or anaesthetic agents are not advised in the review [r1]; they risk masking pain and weakening healing plantar tissue (clinical reasoning).", evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r1"] }
     ],
     physio: [
-      { name: "Early recognition, grading and education", description: "Identify the grade with palpation, motion, strength and stability tests, refer when instability or a fleck is present, and explain the timeframe for the grade [r1,r2]. Missed injuries can lead to chronic problems [r1].", evidence: "limited", recommendation: "recommended", refs: ["r1", "r2"] },
+      { name: "Early recognition, grading and education", description: "Identify the grade with palpation, motion, strength and stability tests, refer when instability or a fleck is present, and explain the timeframe for the grade [r1,r2]. Missed injuries can lead to chronic problems [r1].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r1", "r2"] },
       { name: "Taping in slight plantarflexion and footwear modification", description: "After the acute phase, tape the great toe in slight plantarflexion to limit motion and provide compression. Use a stiff-soled shoe with a turf toe plate insert or a custom orthotic with a Morton's extension to limit hallux motion [r1]. Grade II players may need taping on return [r3]. No controlled trial of taping or plates was identified.", evidence: "expert-opinion", recommendation: "recommended", refs: ["r1", "r3"] },
       { name: "Early gentle motion and low-impact conditioning", description: "From 3–5 days post-injury in grade II, begin gentle range of motion with passive plantarflexion to prevent sesamoid adhesions while protecting the healing plantar tissue. Use cycling, elliptical training and hydrotherapy with toe protection [r1].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r1"] },
-      { name: "Progressive motion, strength and push-off loading", description: "Restore first MTP dorsiflexion and flexor, calf and intrinsic strength, then progress impact and explosive work. Published non-operative protocols have 3 phases lasting up to 10 weeks and operative protocols 4 phases lasting up to 20 weeks [r3,r18].", evidence: "limited", recommendation: "recommended", refs: ["r3", "r18"] },
-      { name: "Criteria-based return to sport", description: "Return when pain, stability, painless passive dorsiflexion of about 50–60 degrees, strength and function criteria are met, not by days alone [r1,r3].", evidence: "limited", recommendation: "recommended", refs: ["r1", "r3"] },
+      { name: "Progressive motion, strength and push-off loading", description: "Restore first MTP dorsiflexion and flexor, calf and intrinsic strength, then progress impact and explosive work. Published non-operative protocols have 3 phases lasting up to 10 weeks and operative protocols 4 phases lasting up to 20 weeks [r3,r18]. No trial compared protocols.", evidence: "expert-opinion", recommendation: "recommended", refs: ["r3", "r18"] },
+      { name: "Criteria-based return to sport", description: "Return when pain, stability, painless passive dorsiflexion of about 50–60 degrees (stated for grade III; clinical convention for other grades), strength and function criteria are met, not by days alone [r1,r3]. No validated criteria exist.", evidence: "expert-opinion", recommendation: "recommended", refs: ["r1", "r3"] },
       { name: "Forced dorsiflexion stretching or push-off loading in the early healing phase", description: "Early forced dorsiflexion loads the healing plantar tissue, and the early protocol emphasises passive plantarflexion and protected loading instead [r1].", evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r1"] },
-      { name: "Treating great-toe pain as a simple sprain without testing stability or comparing imaging", description: "Missed or high-grade injuries can lead to reduced push-off strength, persistent pain, deformity and joint degeneration [r1].", evidence: "limited", recommendation: "not-recommended", refs: ["r1"] }
+      { name: "Treating great-toe pain as a simple sprain without testing stability or comparing imaging", description: "Missed or high-grade injuries can lead to reduced push-off strength, persistent pain, deformity and joint degeneration [r1].", evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r1"] }
     ],
     education: [
       "A great-toe sprain from forced hyperextension injures the plantar plate under the joint. The grade decides how long you will be out: days for grade I, a few weeks for grade II and several weeks to months for grade III.",
@@ -252,7 +252,7 @@ export default {
         precautions: ["No forced great-toe dorsiflexion or push-off loading [r1]", "Follow the boot, cast or surgeon's instructions exactly", "Monitor wound, swelling and toe alignment; report instability"],
         exercises: [
           { name: "Ankle pumps and range of motion", dosage: "2–3 × 20, several times daily", cues: "Keep the great toe relaxed and protected in the boot or tape", figure: { pose: "ex-ankle-alphabet", view: "lateral", props: ["chair"] } },
-          { name: "Gentle passive great-toe plantarflexion (grade II and III, once allowed at about 3–5 days)", dosage: "10 × 5 s, 3 times daily", cues: "Plantarflex only; do not dorsiflex [r1]" },
+          { name: "Gentle passive great-toe plantarflexion (grade II at about 3–5 days; grade III or after repair only when the surgeon or clinician allows)", dosage: "10 × 5 s, 3 times daily", cues: "Plantarflex only; do not dorsiflex [r1]" },
           { name: "Double-leg glute bridge", dosage: "3 × 12, daily", cues: "Keep the weight through the heels; the forefoot stays relaxed", figure: { pose: "ex-bridge", view: "lateral", props: ["mat"] } },
           { name: "Straight-leg raise and side-lying hip abduction", dosage: "3 × 10–12 each, daily", cues: "Control the pelvis and keep the foot protected", figure: { pose: "ex-straight-leg-raise", view: "lateral", props: ["mat"] } },
           { name: "Upper-body ergometer or low-impact cardiovascular work with toe protection", dosage: "20–30 min, daily", cues: "Load through the arch, not the great toe [r1]" }
@@ -262,7 +262,7 @@ export default {
       {
         name: "Restore motion & basic strength",
         timeframe: "Weeks 1–4 (grade II); weeks 4–10 (grade III or after repair)",
-        goals: ["Restore first MTP motion towards 50–60 degrees of painless dorsiflexion", "Restore normal walking in a stiff-soled shoe", "Start flexor, calf and intrinsic strength", "Improve balance"],
+        goals: ["Restore first MTP motion towards 50–60 degrees of painless dorsiflexion (stated for grade III; clinical convention for other grades)", "Restore normal walking in a stiff-soled shoe", "Start flexor, calf and intrinsic strength", "Improve balance"],
         precautions: ["Keep pain at or below 3/10 and settled the next day (clinical convention)", "Progress dorsiflexion in small steps; stop if the joint feels unstable", "Avoid running, jumping and push-off sprinting"],
         exercises: [
           { name: "Active and active-assisted first MTP dorsiflexion and plantarflexion", dosage: "3 × 15, twice daily", cues: "Smooth, pain-free range; measure against the other side" },
@@ -271,7 +271,7 @@ export default {
           { name: "Double-leg calf raise in a stiff-soled shoe", dosage: "3 × 10, slow, every second day", cues: "Even weight over both feet; stop at the first twinge at the great toe", figure: { pose: "ex-calf-raise", view: "lateral" } },
           { name: "Single-leg balance in a stiff-soled shoe", dosage: "3 × 30 s", cues: "Soft knee and quiet trunk", figure: { pose: "ex-single-leg-balance", view: "anterior" } }
         ],
-        progressionCriteria: ["Painless passive first MTP dorsiflexion of about 50–60 degrees, or equal to the other side [r1]", "Walks 30 min with no limp and no next-day swelling", "Double-leg calf raise × 15 pain-free", "Vertical Lachman negative or improved compared with the other side"]
+        progressionCriteria: ["Painless passive first MTP dorsiflexion of about 50–60 degrees (stated for grade III) or equal to the other side [r1]", "Walks 30 min with no limp and no next-day swelling", "Double-leg calf raise × 15 pain-free", "Vertical Lachman negative or improved compared with the other side"]
       },
       {
         name: "Strengthen & load push-off",
@@ -300,7 +300,7 @@ export default {
           { name: "Planned then reactive change of direction", dosage: "2 sessions a week, increasing speed and angle", cues: "Plant under control, with the knee over the foot", figure: { pose: "cut-plant", view: "anterior" } },
           { name: "Graded team training and contact drills", dosage: "Partial then full training over 2–3 weeks", cues: "Share the plan with the coach and monitor pain, swelling and toe alignment" }
         ],
-        progressionCriteria: ["Full training for at least 2 weeks with pain at or below 1/10 and no swelling or next-day flare", "Single-leg hop distance and calf-raise capacity at or above 90% of the other side (clinical convention)", "Painless passive dorsiflexion of about 50–60 degrees and stable on testing", "Athlete, coach and clinician or surgeon agree on the return"]
+        progressionCriteria: ["Full training for at least 2 weeks with pain at or below 1/10 and no swelling or next-day flare", "Single-leg hop distance and calf-raise capacity at or above 90% of the other side (clinical convention)", "Painless passive dorsiflexion of about 50–60 degrees (grade III figure; clinical convention for other grades) and stable on testing", "Athlete, coach and clinician or surgeon agree on the return"]
       }
     ]
   },
