@@ -22,7 +22,7 @@ export default {
   overview: "Calf muscle strain injuries are common in sport and in primary care. The medial head of the gastrocnemius is the most commonly injured muscle in the classic 'tennis leg' presentation, typically in a middle-aged player who suddenly extends the knee with the foot in dorsiflexion [r1]. The gastrocnemius is at risk because it crosses both the knee and the ankle and has a high density of fast-twitch fibres [r1]. In elite Australian football the soleus was involved more often than the gastrocnemius [r2].\n\nThe diagnosis is clinical and rests on separating gastrocnemius from soleus strain, and on excluding Achilles rupture and deep vein thrombosis (DVT). The evidence base for management is thin: much of the guidance comes from narrative reviews and expert practice, not from trials [r1,r3]. Rehabilitation is progressive loading with objective milestones, and recurrence is common [r4].",
 
   epidemiology: {
-    text: "Specific injury-rate data are sparse. In one study of soccer players, calf strains were 3.6% of injuries over a 5-year period [r1]. In the Australian Football League registry, soleus injuries were most prevalent (84.6%) among 184 calf muscle strain injuries from 2014 to 2017, and re-injuries involved older players and took longer to recover [r2]. A systematic review of ten studies (5397 athletes, 518 calf or lower-leg muscle injuries) found that increasing age and a previous calf strain were the strongest risk factors, while height, weight, sex and side dominance were not associated. Evidence was sparse and at high risk of bias [r5].",
+    text: "Specific injury-rate data are sparse. In one study of soccer players, calf strains were 3.6% of injuries over a 5-year period [r1]. In the Australian Football League registry, soleus injuries were most prevalent (84.6%) among 184 calf muscle strain injuries from 2014 to 2017, and re-injuries involved older players and took longer to recover [r2]. A systematic review of ten studies (5397 athletes, 518 calf or lower-leg muscle injuries) found that increasing age and a previous calf strain were the strongest risk factors, while height, weight, sex and side dominance lacked evidence of an association. Evidence was sparse and at high risk of bias [r5].",
     riskFactors: {
       intrinsic: [
         "Increasing age (strongest evidence) [r5]",
@@ -86,11 +86,11 @@ export default {
     ],
     cellular: [
       { phase: "Haemorrhage and inflammation", timing: "Days 0–5 (typical)", description: "Torn fibres and vessels bleed into the gap. Neutrophils and macrophages clear damaged tissue and release growth factors. Limiting stretch and contraction in the first 3–5 days is the standard acute approach [r1]." },
-      { phase: "Regeneration", timing: "Days 3–21 (typical)", description: "Satellite cells activate and form new muscle fibres, and fibroblasts lay down collagen. Early, pain-free loading guides alignment of the repair [r3]." },
+      { phase: "Regeneration", timing: "Days 3–21 (typical)", description: "Satellite cells activate and form new muscle fibres, and fibroblasts lay down collagen. Early, pain-free loading is introduced during this phase (typical biology and clinical convention)." },
       { phase: "Remodelling and scar maturation", timing: "Weeks 3 to 12+ (typical)", description: "The scar matures and the muscle–tendon unit regains strength and stiffness. Calf loading demands are high, so rehabilitation is progressive and monitored [r3]." }
     ],
     systems: [
-      { system: "Vascular", effect: "A haematoma and swelling can mimic DVT, and DVT itself can coexist with tennis leg. In the ultrasound series, DVT without muscle injury was seen in 9.9% of patients referred with a clinical diagnosis of tennis leg [r6]." },
+      { system: "Vascular", effect: "A haematoma and swelling can mimic DVT, so DVT must be excluded. In the ultrasound series, DVT was seen in isolation in 9.9% of patients referred with a clinical diagnosis of tennis leg [r6]." },
       { system: "Nervous system and pain processing", effect: "Pain inhibits calf contraction and walking and hopping gait. A lumbar spine and neural tension screen forms part of the differential diagnosis for calf pain [r3]." },
       { system: "Musculoskeletal chain", effect: "Previous lower-limb injuries (hamstring, quadriceps, adductor, knee) showed limited evidence of association with calf strain, so the whole limb should be assessed [r5]." },
       { system: "Psychological and sport-specific", effect: "Recurrence is common, and a re-injury took longer to recover, so confidence and graded exposure matter [r2]." }
@@ -98,10 +98,10 @@ export default {
   },
 
   grading: {
-    system: "Traditional clinical grading I–III (Dixon), with MRI-based alternatives: British Athletics Muscle Injury Classification (BAMIC) and the Munich consensus classification [r1,r8,r9]",
+    system: "Traditional clinical grading I–III (as summarised by Dixon), with MRI-based alternatives: British Athletics Muscle Injury Classification (BAMIC) and the Munich consensus classification [r1,r8,r9]",
     grades: [
       { grade: "Grade I", description: "Minor fibre disruption: local pain, minimal swelling, near-normal strength and walking. A traditional clinical grade [r1].", prognosis: "Return to play in days to a few weeks with progressive loading" },
-      { grade: "Grade II", description: "Partial tear with more pain, swelling and bruising, a limp and clear strength loss on a single-leg heel raise [r1].", prognosis: "Several weeks; severe aponeurotic disruption on MRI predicted longer return to play (31.3 vs 19.4 days) [r4]" },
+      { grade: "Grade II", description: "Partial tear with more pain, swelling and bruising, a limp and clear loss of strength [r1].", prognosis: "Several weeks; severe aponeurotic disruption on MRI predicted longer return to play (31.3 vs 19.4 days) [r4]" },
       { grade: "Grade III", description: "Complete or near-complete disruption (grading by the proportion of fibres torn varies between systems), often with a palpable defect and a large haematoma [r1].", prognosis: "Longest recovery; consider specialist or surgical review for large haematoma or prolonged symptoms [r1]" },
       { grade: "BAMIC 0–4 (MRI)", description: "Grades 0–4 by MRI features, with suffix a, b or c for myofascial, musculotendinous or intratendinous injuries. It was proposed for hamstring injuries and its use in the calf is extrapolated [r8]." },
       { grade: "Munich classification", description: "Four types: functional disorders (type 1 overexertion, type 2 neuromuscular) and structural injuries (type 3 partial tears, type 4 subtotal or total tears or avulsions) [r9]." }
@@ -136,7 +136,7 @@ export default {
     signs: [
       "Tenderness at the medial belly or the musculotendinous junction, sometimes with a palpable defect in more severe injuries [r1]",
       "Swelling and ecchymosis in the calf, sometimes with a visible bulge from a haematoma",
-      "Pain and weakness on resisted plantarflexion or a single-leg heel raise, particularly with the knee extended [r1]",
+      "Pain and weakness on resisted plantarflexion, particularly with the knee extended [r1]; a single-leg heel raise is a practical functional check (clinical convention)",
       "Pain and restricted dorsiflexion on stretch with the knee extended, less so with the knee flexed [r1]",
       "A negative Thompson test and an intact Achilles tendon"
     ]
@@ -147,7 +147,7 @@ export default {
       "Mechanism: lunge, sprint start, push-off or running; sudden onset with a snap, versus gradual calf tightness (more typical of soleus) [r1]",
       "Onset, ability to continue, ability to walk on the toes, and swelling or bruising",
       "Previous calf strain, hamstring or other lower-limb injury, and age (risk factors for recurrence) [r5,r4]",
-      "Calf swelling or pain without a clear injury, recent travel, immobilisation or surgery, family or personal history of clots (DVT screen) [r6]",
+      "Calf swelling or pain without a clear injury, recent travel, immobilisation or surgery, family or personal history of clots (DVT screen, clinical convention)",
       "Sport demands, training load and the timing of the next key event"
     ],
     observation: ["Gait: limp, flexed knee or reduced push-off", "Calf swelling, ecchymosis and a visible bulge or asymmetry", "Circumferential calf measurement to quantify asymmetry [r1]"],
@@ -173,7 +173,7 @@ export default {
     ],
     imaging: [
       { modality: "Ultrasound", indication: "Diagnosis in doubt, suspected plantaris injury, large haematoma, or need to exclude DVT", findings: "Medial gastrocnemius rupture (66.7% in a series of 141 referrals), fluid between the gastrocnemius and soleus aponeuroses (21.3%), plantaris rupture (1.4%) and DVT [r6]" },
-      { modality: "MRI", indication: "Elite sport, suspected severe aponeurotic disruption, or an unclear clinical picture. Experts wait 1–2 days before imaging in elite settings [r3]", findings: "Location and extent of the strain and aponeurotic disruption (severe disruption was associated with longer return to play) [r4]. MRI findings did not predict recurrence; clinical data did [r4]" },
+      { modality: "MRI", indication: "Elite sport, suspected severe aponeurotic disruption, or an unclear clinical picture. In elite sport some experts preferred to wait 1–2 days before imaging in elite settings [r3]", findings: "Location and extent of the strain and aponeurotic disruption (severe disruption was associated with longer return to play) [r4]. MRI findings did not predict recurrence; clinical data did [r4]" },
       { modality: "Plain radiograph", indication: "Not routinely needed; consider if bony injury is suspected or symptoms fail to resolve", findings: "Normal in muscle strain; myositis ossificans is a rare late finding [r1]" }
     ]
   },
@@ -183,13 +183,13 @@ export default {
     { name: "Achilles tendon rupture", id: "achilles-rupture", distinguishing: "Pop and loss of push-off with a palpable gap in the tendon and a positive Thompson test. Calf strain has an intact tendon and a negative Thompson test." },
     { name: "Mid-portion Achilles tendinopathy", id: "midportion-achilles-tendinopathy", distinguishing: "Gradual pain and stiffness in the tendon 2–6 cm above the heel without a sudden muscle event." },
     { name: "Deep vein thrombosis", distinguishing: "Calf swelling, warmth and tenderness without a clear strain mechanism. Isolated DVT was found in 9.9% of patients referred with tennis leg, so test when in doubt [r6]." },
-    { name: "Acute compartment syndrome", id: "acute-compartment-syndrome", distinguishing: "Pain out of proportion, a tense swollen calf, pain on passive stretch and paraesthesia. It is rare after calf strain but is an emergency [r1]." },
+    { name: "Acute compartment syndrome", id: "acute-compartment-syndrome", distinguishing: "Pain out of proportion, a tense swollen calf, pain on passive stretch and paraesthesia (clinical convention). It is a rare complication of acute strains [r1] and is an emergency." },
     { name: "Plantaris tendon rupture", distinguishing: "Clinically similar to a medial gastrocnemius strain and identified only by imaging; rare (1.4% in an ultrasound series) [r6]." },
     { name: "Lumbar radiculopathy (S1) or other referred calf pain", distinguishing: "Back or buttock symptoms, positive neural tension tests and no local calf tenderness or loading provocation [r3]." }
   ],
   redFlags: [
     "Unilateral calf swelling, warmth, tenderness or pitting oedema without a clear strain mechanism, or after recent immobilisation, surgery or long travel: suspect DVT. Arrange same-day medical assessment and ultrasound, and emergency care if there is chest pain or breathlessness (pulmonary embolism). DVT was seen in isolation in 9.9% of patients referred with tennis leg [r6].",
-    "Severe pain out of proportion to the injury, a tense swollen calf, pain on passive toe or ankle stretch, or numbness or weakness in the foot: suspect acute compartment syndrome. Send to emergency the same day [r1].",
+    "Severe pain out of proportion to the injury, a tense swollen calf, pain on passive toe or ankle stretch, or numbness or weakness in the foot: suspect acute compartment syndrome, a rare complication of acute strains [r1]. Send to emergency immediately (clinical convention).",
     "Sudden pop with loss of push-off, a palpable gap in the tendon or a positive Thompson test: suspect Achilles rupture. Protect the ankle and arrange urgent orthopaedic review [r7].",
     "A large or expanding haematoma, symptoms not improving as expected, or a palpable defect: arrange imaging and medical or surgical review [r1].",
     "Calf pain with back or leg neurological symptoms (radiating pain, sensory or motor loss): assess the lumbar spine and neural tension [r3].",
@@ -201,7 +201,7 @@ export default {
     medical: [
       { name: "Analgesia, with NSAIDs restricted early", description: "Simple analgesia (paracetamol). The review advises restricting NSAIDs in the first 24–72 hours because of bleeding risk, with COX-2 inhibitors as an option; this is expert advice, not trial evidence [r1].", evidence: "expert-opinion", recommendation: "consider", refs: ["r1"] },
       { name: "Ultrasound or MRI", description: "For doubtful diagnosis, large haematoma, suspected plantaris injury, or elite-sport staging. Ultrasound can also exclude DVT [r6]. Some elite-sport experts preferred to wait 1–2 days before imaging, while others avoided imaging unless it changed management [r3].", evidence: "limited", recommendation: "consider", refs: ["r6","r3"] },
-      { name: "DVT assessment and treatment", description: "Apply a validated pre-test probability tool and arrange compression ultrasound according to local pathways when swelling is unexplained or out of proportion [r6].", evidence: "limited", recommendation: "recommended", refs: ["r6"] },
+      { name: "DVT assessment and treatment", description: "Apply a validated pre-test probability tool and arrange compression ultrasound according to local pathways when swelling is unexplained or out of proportion (clinical convention). The ultrasound series shows why: DVT was found in isolation in 9.9% of referrals [r6].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r6"] },
       { name: "Surgical or specialist review", description: "Consider for a grade III injury, a large intramuscular haematoma that impairs progress, or contracture with prolonged symptoms [r1].", evidence: "expert-opinion", recommendation: "consider", refs: ["r1"] },
       { name: "Early local heat and deep massage", description: "Thought to increase bleeding and generally regarded as contraindicated in the early phase [r1].", evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r1"] }
     ],
@@ -212,7 +212,7 @@ export default {
       { name: "Graded return to running (slightly delayed) with strict criteria", description: "Running is a high load for the calf even at slow speeds, so experts used stricter running criteria than for other muscle strains and slightly delayed the start [r3].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r3"] },
       { name: "Plyometric, ballistic and sport-specific reconditioning", description: "After foundation strength, experts added pogos, hops, countermovement jumps and sprint progressions, because strength training alone does not address the loading rates of sport [r3].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r3"] },
       { name: "Objective return-to-play decision by consensus", description: "Use pain-free walking, palpation tenderness, stretch tolerance, single-leg calf raise strength and plyometric function, with the athlete, coach and medical team agreeing the decision [r3]. Clinical rather than MRI data best indicate recurrence risk [r4].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r3","r4"] },
-      { name: "Prolonged complete rest or aggressive early stretching", description: "Both are avoided. Rest beyond the first few days delays loading, and early aggressive stretching risks re-injury [r1].", evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r1"] },
+      { name: "Prolonged complete rest or aggressive early stretching", description: "Both are avoided. The review advises limiting stretch and contraction for the first 3–5 days and starting active rehabilitation after successful acute treatment [r1]; that rest beyond the first few days delays loading and that early aggressive stretching risks re-injury is clinical convention.", evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r1"] },
       { name: "Therapeutic ultrasound, electrical stimulation or massage (later phase)", description: "May be considered as adjuncts once the acute phase has passed, but they do not replace loading. Controlled evidence was not found in the sources reviewed [r1].", evidence: "very-limited", recommendation: "consider", refs: ["r1"] }
     ],
     education: [
@@ -220,7 +220,7 @@ export default {
       "Protect it for the first few days, then start moving and loading. Complete rest for too long delays recovery.",
       "Bruising and swelling can move down toward the ankle over several days and does not mean the injury is worse.",
       "Calf strains often come back. A previous calf strain and older age are the strongest risk factors, so the full program matters.",
-      "Seek urgent help if the calf becomes very tight and painful, if swelling or warmth appears without a clear cause, or if you have chest pain or breathlessness.",
+      "Seek urgent help if the calf becomes very tight and painful, if swelling or warmth appears without a clear cause, if you feel a sudden pop and cannot push off the foot, or if you have chest pain or breathlessness.",
       "You will return to running later than to walking, and only after you can do repeated single-leg calf raises and hops without pain."
     ]
   },
@@ -232,7 +232,7 @@ export default {
         name: "Protect & settle",
         timeframe: "Days 0–5",
         goals: ["Limit bleeding and settle pain", "Maintain pain-free walking", "Protect against stretch and forceful contraction", "Exclude DVT, rupture and compartment syndrome"],
-        precautions: ["No stretching, heat, deep massage or alcohol early on [r1]", "Use a heel wedge in the shoe and crutches if painful walking persists [r1]", "Stop and review for severe swelling, tightness or numbness (compartment syndrome) or calf swelling without cause (DVT)"],
+        precautions: ["No stretching, heat or deep massage early on [r1]; avoiding alcohol is clinical convention", "Use a heel wedge in the shoe and crutches if painful walking persists [r1]", "Stop and review for severe swelling, tightness or numbness (compartment syndrome) or calf swelling without cause (DVT)"],
         exercises: [
           { name: "Ankle pumps and circles", dosage: "2 × 20, every waking hour as tolerated", cues: "Pain-free range, no forceful stretch", figure: { pose: "ex-ankle-alphabet", view: "lateral", props: ["chair"] } },
           { name: "Gentle isometric plantarflexion (seated, knee bent)", dosage: "5 × 20–30 s, light effort, 2–3 times daily", cues: "Steady, comfortable effort", figure: { pose: "ex-seated-calf-raise", view: "lateral", props: ["chair"] } },
@@ -294,7 +294,7 @@ export default {
           { name: "Full team or sport training, then competition", dosage: "Stepwise increase over 1–2 weeks", cues: "Track calf response each session" },
           { name: "Heavy calf and ballistic maintenance", dosage: "2 times per week, ongoing", cues: "Keep loading in the weekly program", figure: { pose: "ex-single-leg-calf-raise", view: "lateral" } }
         ],
-        progressionCriteria: ["Pain-free full-speed running and change of direction", "Single-leg calf raise endurance and strength symmetrical (clinical convention; in prevention work one expert expected at least 30 repetitions to fatigue with asymmetry of 10% or less as foundation capacity [r3])", "Completed full training without pain or next-day swelling", "Agreement between athlete, coach and medical team [r3]"]
+        progressionCriteria: ["Pain-free full-speed running and change of direction", "Single-leg calf raise endurance and strength close to the other side (clinical convention; an expert-derived checklist gives at least 30 repetitions from the floor and asymmetry of 10% or less as an example benchmark, and one expert cautioned it is not a predictive marker [r3])", "Completed full training without pain or next-day swelling", "Agreement between athlete, coach and medical team [r3]"]
       }
     ]
   },
@@ -303,7 +303,7 @@ export default {
     criteria: [
       "Pain-free walking and stairs, with no tenderness at the injury site [r3]",
       "Full, symmetrical dorsiflexion and stretch tolerance (knee straight and bent) [r3]",
-      "Single-leg calf raise strength and endurance symmetrical (clinical convention; in prevention work one expert expected at least 30 repetitions to fatigue with asymmetry of 10% or less) [r3]",
+      "Single-leg calf raise strength and endurance close to the other side (clinical convention; an expert-derived checklist gives at least 30 repetitions from the floor and asymmetry of 10% or less as an example benchmark, and one expert cautioned it is not a predictive marker) [r3]",
       "Pain-free hopping and plyometric function, and a graded return to maximal running speed and change of direction [r3]",
       "Completed full, unrestricted training with no pain or swelling afterwards",
       "A shared decision by the athlete, coach and medical team [r3]. Clinical findings rather than MRI best indicate the risk of recurrence [r4]"
@@ -403,7 +403,7 @@ export default {
           { t: 4.3, text: "Blood pools between the gastrocnemius and soleus, producing swelling and bruising." },
           { t: 5.4, text: "The calf swells and bruising may track down toward the ankle over the next days." },
           { t: 6.3, text: "The Achilles tendon is intact, which separates calf strain from rupture." },
-          { t: 7.5, text: "DVT can mimic or coexist with tennis leg, so always screen for it." }
+          { t: 7.5, text: "DVT can mimic tennis leg, so always screen for it." }
         ]
       },
       {
@@ -421,7 +421,7 @@ export default {
           { t: 3.6, text: "Bleeding from torn fibres forms a haematoma." },
           { t: 4.5, text: "Inflammation: neutrophils, then macrophages, clear the damaged tissue." },
           { t: 5.6, text: "Satellite cells activate to rebuild fibres." },
-          { t: 6.8, text: "Regeneration: new fibres form. Early, pain-guided loading helps align the repair." },
+          { t: 6.8, text: "Regeneration: new fibres form. Early, pain-guided loading is introduced in this phase." },
           { t: 8.2, text: "A scar forms and matures over weeks to months, so loading is rebuilt gradually." }
         ]
       }

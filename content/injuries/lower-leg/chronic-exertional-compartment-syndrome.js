@@ -45,12 +45,12 @@ export default {
       "Muscle blood flow and volume rise during sustained exertion inside a closed fascial compartment that cannot expand much.",
       "Intramuscular pressure climbs and stays high; pressure after exercise is the basis of the commonly used diagnostic criteria [r7].",
       "Raised pressure compromises circulation and muscle function [r1].",
-      "Tightness, pain, cramping, weakness and sometimes paraesthesia develop at a reproducible time or distance into exercise [r3].",
+      "Tightness, pain, cramping, weakness and sometimes paraesthesia develop [r3], typically at a reproducible time or distance into exercise (clinical presentation).",
       "The athlete stops, pressure falls and symptoms subside quickly [r2].",
       "The same pattern repeats in the next session until the mechanics, load or compartment are changed."
     ],
     variants: [
-      { name: "Anterior compartment CECS (most common)", description: "Tibialis anterior, extensor digitorum longus and extensor hallucis longus; involved in 51% of surgical cases. The deep peroneal nerve runs within the compartment, so numbness in the first web space and weak dorsiflexion can occur [r5,r3]." },
+      { name: "Anterior compartment CECS (most common)", description: "Tibialis anterior, extensor digitorum longus and extensor hallucis longus; involved in 51% of surgical cases. The deep peroneal nerve runs within the compartment, so numbness in the first web space and weak dorsiflexion can occur (anatomical inference; paraesthesia and weakness are listed as CECS features in [r3]) [r5]." },
       { name: "Lateral compartment CECS", description: "Peroneal muscles; involved in 33% of surgical cases and often together with the anterior compartment [r5]." },
       { name: "Deep posterior compartment CECS", description: "Tibialis posterior, flexor digitorum longus and flexor hallucis longus; involved in 13% of surgical cases. Its symptoms overlap with medial tibial stress syndrome and are difficult to separate clinically [r5,r9]." },
       { name: "Superficial posterior compartment CECS", description: "Gastrocnemius and soleus; the least common (3% of surgical cases) [r5]." }
@@ -70,7 +70,7 @@ export default {
   },
 
   pathophysiology: {
-    tissueDamage: "The accepted model is that exercise raises pressure within a compartment and that this pressure compromises circulation and muscle function, which causes pain [r1]. Pedowitz and colleagues proposed diagnostic criteria based on intramuscular pressures recorded before and after exercise: a pre-exercise pressure of 15 mmHg or more, a 1-minute post-exercise pressure of 30 mmHg or more, or a 5-minute post-exercise pressure of 20 mmHg or more [r7]. A systematic review of 38 studies found that, except for relaxation pressure, these criteria overlap the ranges recorded in healthy subjects, and several studies reported mean pressures that would be called positive in people with no symptoms [r4].\n\nThe pathophysiology is therefore poorly understood [r4,r3]. In a prospective study of 50 patients, intracompartmental pressure at a 35 mmHg cutoff had a sensitivity of 77%, near-infrared spectroscopy 85%, and MRI had similar sensitivity, with lower specificity at a given sensitivity [r10]. These findings suggest that raised pressure is part of the picture but that other mechanisms, such as fascial properties, muscle changes and perfusion, may contribute. Unlike acute compartment syndrome, CECS is reversible and does not usually cause necrosis; symptoms settle with rest.",
+    tissueDamage: "The accepted model is that exercise raises pressure within a compartment and that this pressure compromises circulation and muscle function, which causes pain [r1]. Pedowitz and colleagues proposed diagnostic criteria based on intramuscular pressures recorded before and after exercise: a pre-exercise pressure of 15 mmHg or more, a 1-minute post-exercise pressure of 30 mmHg or more, or a 5-minute post-exercise pressure of 20 mmHg or more [r7]. A systematic review of 38 studies found that, except for relaxation pressure, these criteria overlap the ranges recorded in healthy subjects, and several studies reported mean pressures that would be called positive in people with no symptoms [r4].\n\nThe pathophysiology is therefore poorly understood [r4,r3]. In a prospective study of 50 patients, intracompartmental pressure at a 35 mmHg cutoff had a sensitivity of 77%, near-infrared spectroscopy 85%, and MRI had similar sensitivity, with lower specificity at a given sensitivity [r10]. These findings suggest that raised pressure is part of the picture but that other mechanisms, such as fascial properties, muscle changes and perfusion, may contribute. Unlike acute compartment syndrome, CECS is reversible and does not usually cause necrosis; symptoms settle with rest (clinical convention).",
     structures: [
       { name: "Muscle within the affected compartment", effect: "Swells with exertion inside a closed compartment; pressure rises and perfusion is compromised [r1]" },
       { name: "Deep crural fascia", effect: "Limits expansion; fascial hernias are found more often in CECS (45.9% versus 12.9%) [r7]" },
@@ -85,13 +85,13 @@ export default {
       { name: "Muscle activation changes", effect: "Data on inhibition, atrophy or altered recruitment in CECS were not found in the sources reviewed; forefoot running shifted load away from the anterior compartment in small series [r1]." }
     ],
     cellular: [
-      { phase: "Exertion and muscle swelling", timing: "Minutes into exercise", description: "Muscle blood flow and volume rise within the compartment; the fascial sleeve limits expansion [r1]." },
+      { phase: "Exertion and muscle swelling", timing: "Minutes into exercise", description: "Muscle blood flow and volume rise within the compartment and the fascial sleeve limits expansion (accepted physiology; not stated in the cited abstracts)." },
       { phase: "Pressure rise", timing: "During sustained exercise", description: "Intramuscular pressure rises and stays elevated after exercise, in many patients above the commonly used thresholds [r7,r4]." },
       { phase: "Impaired circulation and symptoms", timing: "At symptom onset", description: "Circulation and muscle function are compromised, causing pain and tightness; nerve irritation adds paraesthesia [r1,r3]." },
-      { phase: "Recovery", timing: "Minutes after stopping", description: "Pressure falls and symptoms subside quickly; unlike acute compartment syndrome there is no sustained ischaemia [r2]." }
+      { phase: "Recovery", timing: "Minutes after stopping", description: "Pressure falls and symptoms subside quickly [r2]; unlike acute compartment syndrome there is no sustained ischaemia (clinical convention)." }
     ],
     systems: [
-      { system: "Vascular", effect: "Raised pressure compromises circulation during exercise; arterial entrapment syndromes mimic CECS and need exclusion [r1,r9]." },
+      { system: "Vascular", effect: "Raised pressure compromises circulation during exercise; arterial entrapment syndromes mimic CECS and need exclusion [r9]." },
       { system: "Nervous", effect: "Compression of nerves within the compartment causes paraesthesia and weakness; first web space numbness suggests the deep peroneal nerve [r3]." },
       { system: "Biomechanical chain", effect: "A 6-week program to modify running style (forefoot strike) lowered post-run intracompartmental pressure by 36% and increased running distance by 43% in 19 patients (uncontrolled) [r8]." },
       { system: "Behavioural and psychological", effect: "Reproducible pain limits training and may lead to avoidance; surgical failure was associated with perioperative complications, activity limitations and persistence of pre-operative symptoms (and, in univariate analysis, bilateral involvement) [r6]." }
@@ -222,15 +222,15 @@ export default {
 
   differentials: [
     { name: "Medial tibial stress syndrome", id: "medial-tibial-stress-syndrome", distinguishing: "Diffuse tenderness along the posteromedial tibial border; deep posterior CECS overlaps with MTSS and the two can coexist [r9]." },
-    { name: "Tibial stress fracture", id: "tibial-stress-fracture", distinguishing: "Focal bony tenderness, pain on hopping, and pain that lingers after stopping [r9]." },
+    { name: "Tibial stress fracture", id: "tibial-stress-fracture", distinguishing: "Focal bony tenderness, pain on hopping, and pain that lingers after stopping (clinical convention); MRI is the mainstay for diagnosing bone stress injury [r9]." },
     { name: "Functional popliteal artery entrapment", distinguishing: "Claudication-like calf pain that eases quickly with rest, with possible pulse loss on plantarflexion or dorsiflexion; MR angiography is the primary investigation [r9]." },
     { name: "Nerve entrapment (common or superficial peroneal)", id: "common-peroneal-nerve-injury", distinguishing: "Burning or numbness in a nerve distribution, often with a local tender point or entrapment site; conservative treatment is preferred [r9]." },
     { name: "Lumbar radicular pain or spinal stenosis", id: "lumbar-spinal-stenosis", distinguishing: "Back involvement, neurological signs, symptoms with walking and relief with flexion or sitting rather than at a set exercise intensity. Spinal pathologies are a recognised differential for exercise-related leg pain [r2]." },
     { name: "Calf muscle strain", id: "calf-strain", distinguishing: "Clear onset during activity, local muscle tenderness and pain with resisted contraction or stretch rather than a reproducible exercise threshold." },
-    { name: "Acute compartment syndrome", id: "acute-compartment-syndrome", distinguishing: "Acute onset after fracture, crush or direct injury with tense swelling, escalating pain on passive stretch and no relief with rest. This is an emergency [r12]." }
+    { name: "Acute compartment syndrome", id: "acute-compartment-syndrome", distinguishing: "Usually acute onset after fracture, crush or direct injury (it can also follow severe exertion), with tense swelling, escalating pain on passive stretch and no relief with rest. This is a surgical emergency [r12]." }
   ],
   redFlags: [
-    "Severe, escalating leg pain with a tense swollen compartment, pain on passive stretch of the toes or new paraesthesia, particularly after fracture, direct blow or crush: acute compartment syndrome. Surgical emergency; send to the emergency department immediately [r12].",
+    "Severe, escalating leg pain with a tense swollen compartment, pain on passive stretch of the toes or new paraesthesia, particularly after fracture, direct blow or crush: acute compartment syndrome. Surgical emergency; send to the emergency department immediately [r12]. Treat exertional pain that does not settle within minutes of stopping, or is escalating, the same way even without trauma, and do not assume it is CECS (clinical convention).",
     "Claudication-like pain, a cool or pale foot, or reduced pulses on exertion: refer for vascular assessment for popliteal artery entrapment [r9].",
     "Weakness or foot drop that does not recover within minutes of stopping: urgent neurological or vascular review.",
     "Focal bony tenderness, night pain or pain at rest: stress fracture work-up with MRI before further running [r9].",
@@ -249,13 +249,13 @@ export default {
       { name: "Gait retraining to a forefoot or midfoot strike", description: "A 6-week program to modify running style: in two cases, intracompartmental pressure fell and running distance and speed rose without symptoms [r1]. In 19 patients, post-run pressure fell 36% and running distance rose 43%; home-based training did not differ significantly from centre-based training [r8]. Uncontrolled, small studies.", evidence: "limited", recommendation: "consider", refs: ["r1", "r8"] },
       { name: "Activity modification and cross-training", description: "Reduce the exercise that provokes symptoms and keep fitness with cycling or swimming [r2].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r2"] },
       { name: "Soft-tissue therapy, dry needling and compression stockings", description: "Listed among conservative options [r2]. No trials in CECS were identified in the sources reviewed.", evidence: "very-limited", recommendation: "consider", refs: ["r2"] },
-      { name: "Strength and capacity work for the lower limb", description: "General leg, hip and trunk strengthening to optimise running biomechanics, as part of gait retraining [r8].", evidence: "expert-opinion", recommendation: "consider", refs: [] },
+      { name: "Strength and capacity work for the lower limb", description: "General leg, hip and trunk strengthening to optimise running biomechanics, alongside gait retraining (clinical convention; strengthening was not described in the cited abstracts).", evidence: "expert-opinion", recommendation: "consider", refs: [] },
       { name: "Education and expectation setting", description: "Explain that raised pressure is a recognised mechanism, that symptoms are reproducible and not dangerous, and that surgery has meaningful failure rates [r6].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r6"] }
     ],
     education: [
       "CECS is a pressure problem inside the leg compartments during exercise. It is not a muscle tear or a fracture, and the symptoms settle with rest.",
       "A trial of changing how you run (landing nearer the middle or front of the foot) helped some people in small studies, and it is worth trying before surgery.",
-      "Surgery works well for many people, but not everyone; about one in four or more may not return to full activity, so confirm the diagnosis first.",
+      "Surgery works well for many people, but not everyone; more than one in four military patients in one large study did not return to full activity, so confirm the diagnosis first.",
       "Stop if you get severe, constant pain, a hard swollen leg or numbness that does not settle; that is an emergency.",
       "Keep fit with cycling or swimming while you work on your running."
     ]
@@ -284,8 +284,8 @@ export default {
         goals: ["Change to a midfoot or forefoot strike", "Raise step rate and shorten stride", "Reduce provoking load per stride", "Build calf and foot capacity to cope with the new pattern"],
         precautions: ["Increase forefoot loading gradually to protect the calf and Achilles", "Stop if calf pain or new symptoms appear"],
         exercises: [
-          { name: "Forefoot strike drills (walking and short jogs)", dosage: "10–15 min, 3–4 days a week (clinical convention), with video [r8] or mirror feedback", cues: "Land under the hips on the ball of the foot, heel kissing the ground", figure: { pose: "run-midstance", view: "lateral" } },
-          { name: "Step-rate cueing", dosage: "Raise cadence with a metronome during drills [r8]; about 5–10% is a typical increase (clinical convention)", cues: "Shorter, quicker, quieter steps" },
+          { name: "Forefoot strike drills (walking and short jogs)", dosage: "10–15 min, 3–4 days a week, with video or mirror feedback (clinical convention)", cues: "Land under the hips on the ball of the foot, heel kissing the ground", figure: { pose: "run-midstance", view: "lateral" } },
+          { name: "Step-rate cueing", dosage: "Raise cadence with a metronome during drills; about 5–10% is a typical increase (clinical convention). Step rate rose after forefoot training in [r1]", cues: "Shorter, quicker, quieter steps" },
           { name: "Single-leg calf raise", dosage: "3 × 8–15, 3 s up and 3 s down, 3 days a week", figure: { pose: "ex-single-leg-calf-raise", view: "lateral" } },
           { name: "Step-down", dosage: "3 × 10 each leg", figure: { pose: "ex-step-down", view: "lateral", props: ["step"] } },
           { name: "Split squat", dosage: "3 × 8–10 each leg", figure: { pose: "ex-split-squat", view: "lateral" } }
@@ -340,10 +340,10 @@ export default {
   ],
   clinicalPearls: [
     "Pain that begins at a reproducible point in exercise and settles quickly after stopping points to CECS rather than bone stress injury [r2,r9].",
-    "Examine immediately after provocation. Compartment tension, herniae and neurological change are often absent at rest [r7].",
+    "Examine immediately after provocation. Compartment tension and neurological change are often absent at rest (clinical convention); muscle herniae were the only history or examination feature that differed between groups in one retrospective study [r7].",
     "Do not rely on a single pressure value: the criteria overlap the healthy range, so use protocol-specific limits, NIRS or MRI as supporting information [r4,r10,r11].",
     "Deep posterior CECS overlaps with MTSS and the two can coexist, so assess for both [r9].",
-    "Set honest expectations about surgery: about two-thirds of young athletes succeed, and nearly one in four military patients could not return to full activity [r5,r6].",
+    "Set honest expectations about surgery: about two-thirds of young athletes succeed, and more than one in four military patients (27.7%) could not return to full activity [r5,r6].",
     "Try gait retraining before surgery, but acknowledge that the evidence is from small, uncontrolled series [r8]."
   ],
   related: ["medial-tibial-stress-syndrome", "tibial-stress-fracture", "acute-compartment-syndrome", "common-peroneal-nerve-injury", "exertional-rhabdomyolysis", "calf-strain"],
