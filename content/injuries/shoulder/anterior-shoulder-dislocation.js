@@ -53,7 +53,7 @@ export default {
     ],
     variants: [
       { name: "Contact or collision (tackle) dislocation", description: "A high-energy force on the abducted arm in rugby, football, hockey or martial arts. In intercollegiate contact athletes with an in-season event, only 40% managed non-operatively returned to play without recurrence the next season [r10]." },
-      { name: "Fall onto the arm", description: "Falls cause most dislocations presenting to emergency departments (58.8%) [r9]. In people over 40, falls are more often associated with a rotator cuff tear [r11] or nerve injury [r12]." },
+      { name: "Fall onto the arm", description: "Falls cause most dislocations presenting to emergency departments (58.8%) [r9]. After a fall or any dislocation in people over 40, a rotator cuff tear should be suspected if pain or weakness persists [r11], and nerve injury was more frequent in older patients [r12]." },
       { name: "Recurrent or low-energy dislocation", description: "After a first dislocation, later episodes can occur with minimal force or during sleep or daily tasks as the labrum, capsule and bone defects reduce stability. Management tends to shift toward surgical stabilisation." },
       { name: "Subluxation", description: "Partial, self-reducing translation of the head with a 'dead arm' or apprehension. It uses the same pathology as a dislocation but may not need emergency reduction." }
     ]
@@ -95,7 +95,7 @@ export default {
       { phase: "Nerve recovery (if injured)", timing: "Typically under 4 months", description: "Most axillary and other nerve injuries recovered partially or completely within 4 months, but some leave persistent motor loss [r12]." }
     ],
     systems: [
-      { system: "Nervous system", effect: "Axillary nerve injury is a recognised complication [r12], and proprioception and reflex stabilisation are reduced after dislocation, so neuromuscular training is central to rehabilitation [r8]" },
+      { system: "Nervous system", effect: "Axillary nerve injury is a recognised complication [r12], and neuromuscular exercise improved shoulder function more than standard home exercise in a randomised trial [r8]; reduced proprioception after dislocation is a common clinical assumption rather than a finding of that trial" },
       { system: "Vascular", effect: "Haemarthrosis, and in rare cases axillary artery injury, especially in older people or after a delayed or forceful reduction" },
       { system: "Psychological", effect: "Apprehension and kinesiophobia (fear of movement) are common and affect return to sport; they were measured as secondary outcomes in a randomised trial of neuromuscular exercise [r8]" },
       { system: "Musculoskeletal chain", effect: "Scapular dyskinesis, thoracic stiffness and lower-limb and trunk drive during throwing or contact affect shoulder loading after injury" },
@@ -237,7 +237,7 @@ export default {
     "Deltoid paralysis, regimental badge numbness or any new neurological deficit: axillary or brachial plexus injury. Document before and after reduction and refer if there is no recovery within the expected time (most recover within 4 months, but 8 of 101 had persistent motor loss) [r12].",
     "Fracture on radiograph (humeral neck, displaced greater tuberosity, glenoid rim) or a dislocation that cannot be reduced: do not attempt closed reduction in the clinic. Send to the emergency department for imaging and orthopaedic opinion.",
     "Persistent weakness or inability to elevate the arm after reduction, particularly in people over 40 years: probable rotator cuff tear. Arrange urgent ultrasound or MRI and an orthopaedic opinion [r11].",
-    "A 'dislocation' in a patient with fixed internal rotation after a seizure or electric shock, or a dislocation in a child with open growth plates: posterior dislocation or physeal fracture. Obtain an axillary view and refer urgently.",
+    "A 'dislocation' in a patient with fixed internal rotation after a seizure or electric shock, posterior dislocation (axillary view needed); a suspected shoulder dislocation in a child with open growth plates may instead be a physeal fracture. Refer urgently in either case.",
     "Shoulder pain with chest pressure, breathlessness or sweating, or pain not related to shoulder movement: consider cardiac or visceral referred pain rather than a shoulder cause and seek urgent medical assessment.",
     "New fever, wound drainage, severe pain or erythema after surgical stabilisation: possible joint infection. Refer back to the surgeon the same day."
   ],
@@ -282,7 +282,7 @@ export default {
       },
       {
         name: "Prolonged rigid immobilisation to prevent recurrence",
-        description: "Immobilisation after the primary dislocation, whether applied or not, did not change recurrence in a prospective 25-year cohort [r4]. Prolonged immobilisation risks stiffness and weakness.",
+        description: "Immobilisation after the primary dislocation, whether applied or not, did not change recurrence in a prospective 25-year cohort [r4]. Prolonged immobilisation is expected to risk stiffness and weakness (clinical convention).",
         evidence: "limited", recommendation: "not-recommended", refs: ["r4"]
       },
       {
@@ -295,12 +295,12 @@ export default {
       {
         name: "Supervised neuromuscular shoulder exercise",
         description: "In a randomised trial of 56 patients with primary or recurrent traumatic anterior dislocation, 12 weeks of supervised neuromuscular exercise (seven individually progressed exercises) improved WOSI score more than a home-based standard exercise program (mean difference −228.1, 95% CI −430.5 to −25.6, against a minimal clinically important difference of 250), and 11% versus 25% went on to or were referred for surgery (not statistically significant) [r8]. Evidence is from a single small trial and longer follow-up is needed.",
-        evidence: "limited", recommendation: "recommended", refs: ["r8"]
+        evidence: "limited", recommendation: "consider", refs: ["r8"]
       },
       {
         name: "Rotator cuff, scapular and kinetic chain strengthening with proprioceptive training",
         description: "Progressive strengthening of external and internal rotators and scapular stabilisers, with closed-chain rhythmic stabilisation, to build dynamic stability. Used in both non-operative and post-operative pathways.",
-        evidence: "limited", recommendation: "recommended", refs: ["r8"]
+        evidence: "expert-opinion", recommendation: "consider", refs: ["r8"]
       },
       {
         name: "Education on recurrence risk, activity modification and shared decision-making",
@@ -315,11 +315,11 @@ export default {
     ],
     education: [
       "Most of the pain eases within a few weeks after the shoulder is put back, but the torn labrum often does not heal on its own, so rehabilitation focuses on stability and control.",
-      "The chance of the shoulder coming out again is highest in people aged 40 or under, especially active men, and it is highest in the first few years. Many people still do well without surgery [r3,r4].",
+      "The chance of the shoulder coming out again is highest in people aged 40 or under, especially men, and it is highest in the first few years. Many people still do well without surgery [r3,r4].",
       "Surgery lowers the chance of a repeat dislocation, but function scores were not significantly different in a pooled analysis, so it is a choice to make with your surgeon and physiotherapist based on your sport and goals [r5,r6].",
       "Keep moving the elbow, wrist and hand. Use the sling for comfort for only a short time, and start gentle shoulder movement early.",
       "Avoid the 'at risk' position (arm out to the side and rotated outward, with the arm pushed behind you) until your physiotherapist says it is safe.",
-      "Tell your clinician urgently about new numbness, weakness lifting the arm or a cold, pale hand."
+      "Go to an emergency department straight away if the hand becomes cold, pale or blue, or if the pain becomes severe. Tell your clinician urgently about new numbness or weakness lifting the arm."
     ]
   },
 
@@ -414,7 +414,7 @@ export default {
   ],
   clinicalPearls: [
     "Always examine and document the axillary nerve (deltoid contraction and regimental badge sensation) and distal pulses before and after reduction. Nerve injury is common in dislocation [r12].",
-    "Over 40 years, suspect a rotator cuff tear if weakness or inability to elevate persists after reduction; early imaging and referral change management [r11].",
+    "Over 40 years, suspect a rotator cuff tear if weakness or inability to elevate persists after reduction; persistent pain or dysfunction after dislocation should prompt evaluation of the rotator cuff, and surgery should be considered in the appropriately active patient [r11].",
     "A greater tuberosity fracture is associated with a lower risk of recurrence (odds ratio 0.13) [r3], but it also means a different injury pattern, so check displacement and cuff continuity.",
     "Use the relocation and anterior release tests rather than relying on apprehension alone [r13]. Always combine them with history and, if available, imaging.",
     "The evidence on immobilisation position is very low certainty [r1]. Prioritise early comfortable movement and neuromuscular training over rigid positions.",

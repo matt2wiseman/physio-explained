@@ -44,15 +44,15 @@ export default {
     sequence: [
       "The foot is planted or trapped (on a kerb, in a hole, on ice or in a ski boot), and the body rotates or falls over it.",
       "The talus is forced to rotate externally in the mortise, loading the anterior syndesmosis and the lateral and medial structures (the exact order depends on foot position).",
-      "In SER injuries (foot supinated), the AITFL is injured first, and then an oblique fibular fracture forms at the level of the syndesmosis (Weber B) (classic Lauge-Hansen teaching) [r2].",
+      "In SER injuries (foot supinated), the AITFL is injured first, and then an oblique fibular fracture forms at the level of the syndesmosis (Weber B) (classic Lauge-Hansen teaching, not tested in the cited sources).",
       "As the force continues, the posterior ligaments or posterior malleolus fail, and finally the deltoid ligament tears or the medial malleolus fractures (classic teaching).",
-      "In PER injuries (foot pronated), the medial structures (deltoid or medial malleolus) fail first, and then the fibula fractures higher, above the syndesmosis (Weber C) [r2].",
+      "In PER injuries (foot pronated), the medial structures (deltoid or medial malleolus) fail first, and then the fibula fractures higher, above the syndesmosis (Weber C) (classic Lauge-Hansen teaching; r2 only states that PER injuries give a high fibular fracture with deltoid damage or medial malleolar fracture) [r2].",
       "If the medial structures fail, the talus shifts laterally, the medial clear space widens and the fracture becomes unstable [r2,r5].",
       "The athlete hears or feels a crack, cannot bear weight, and the ankle swells and may deform. Fracture-dislocations cause more extensive bone and soft-tissue damage [r4]."
     ],
     variants: [
       { name: "Weber B, supination–external rotation (SER)", description: "Oblique fibular fracture at the level of the syndesmosis. Stability depends on whether the deltoid or medial malleolus is intact [r2]." },
-      { name: "Weber C, pronation–external rotation (PER) and Maisonneuve", description: "High fibular fracture above the syndesmosis, with the deltoid damaged or the medial malleolus fractured. A proximal fibular (Maisonneuve) fracture with syndesmotic disruption is a variant. Proximal fibular fractures are not repaired, but the syndesmosis is [r2,r6]." },
+      { name: "Weber C, pronation–external rotation (PER) and Maisonneuve", description: "High fibular fracture above the syndesmosis, with the deltoid damaged or the medial malleolus fractured. A proximal fibular (Maisonneuve) fracture with syndesmotic disruption is a variant. Proximal fibular fractures are not repaired, but the syndesmosis is [r6]." },
       { name: "Weber A, supination–adduction (SAD)", description: "A fibular fracture below the syndesmosis, often a transverse avulsion, with a possible medial malleolar fracture. It is usually stable (classic teaching)." },
       { name: "Bimalleolar and trimalleolar fractures", description: "Lateral and medial malleolar fractures, with a posterior malleolar fragment in trimalleolar injuries. These are generally considered unstable [r2]." },
       { name: "Fracture-dislocation and low-energy fracture in older adults", description: "Tibiotalar dislocation accompanies 21–36% of fractures and causes more soft-tissue damage [r4]. Falls from standing are the main cause in older women [r1]." }
@@ -64,7 +64,7 @@ export default {
     structures: [
       { name: "Lateral malleolus (distal fibula)", role: "Forms the lateral wall of the mortise and gives attachment to the lateral ligaments and the syndesmosis. It is the most commonly fractured malleolus (55% of ankle fractures) [r1]." },
       { name: "Medial malleolus and deltoid ligament", role: "The medial column. Its integrity is essential for stability in fibular fractures [r2]." },
-      { name: "Syndesmosis (AITFL, interosseous ligament, PITFL)", role: "Holds the fibula against the tibia. Its disruption makes a Weber B or C fracture unstable and is under-recognised on plain radiographs [r7]." },
+      { name: "Syndesmosis (AITFL, interosseous ligament, PITFL)", role: "Holds the fibula against the tibia. Its disruption is a recognised cause of instability in Weber B or C fractures (clinical reasoning) and can be missed on intraoperative stress radiographs [r7]." },
       { name: "Posterior malleolus", role: "Posterior tibial lip, with the PITFL attachment. Involved in trimalleolar fractures [r2]." },
       { name: "Talar dome and plafond cartilage", role: "Weight-bearing surfaces that can be bruised or damaged with the fracture. Osteochondral injury is a recognised cause of persistent pain (clinical reasoning)." },
       { name: "Tibialis posterior, peroneal and flexor tendons, and neurovascular bundle", role: "Pass close to the malleoli and can be injured or trapped; the posterior tibial neurovascular bundle runs behind the medial malleolus (standard anatomy)." }
@@ -72,7 +72,7 @@ export default {
   },
 
   pathophysiology: {
-    tissueDamage: "A rotational force breaks cortical bone and tears the ligaments in sequence. In a Weber B fracture the fibula fractures obliquely at the syndesmosis; whether the injury is stable then depends on the medial structures [r2]. A fibula that looks isolated can be part of a bimalleolar-equivalent injury, because a deltoid tear lets the talus shift laterally and the medial clear space widen, which changes the mortise and loads the cartilage unevenly [r2,r5].\n\nBone heals by the stages of callus repair: haematoma, inflammation, soft callus, hard callus and remodelling. Casting and surgery differ in what they protect against. In older adults treated with close contact casting for unstable fractures, 19% later converted to surgery, and radiological malunion was more common than after surgery (15% vs 3%), whereas infection and wound breakdown were more common after surgery (10% vs 1%) [r8]. The syndesmosis is often injured, and plain stress radiography can under-detect it: in 53 Weber B or C fractures without frank diastasis, intraoperative stress radiographs were positive in 30.2% but arthroscopy showed syndesmotic diastasis in 66.0% [r7].",
+    tissueDamage: "A rotational force breaks cortical bone and tears the ligaments in sequence. In a Weber B fracture the fibula fractures obliquely at the syndesmosis; whether the injury is stable then depends on the medial structures [r2]. A fibula that looks isolated can be part of a bimalleolar-equivalent injury, because a deltoid tear lets the talus shift laterally and the medial clear space widen, which changes the mortise (clinical reasoning: this loads the cartilage unevenly) [r2,r5].\n\nBone heals by the stages of callus repair: haematoma, inflammation, soft callus, hard callus and remodelling. Casting and surgery differ in what they protect against. In older adults treated with close contact casting for unstable fractures, 19% later converted to surgery, and radiological malunion was more common than after surgery (15% vs 3%), whereas infection and wound breakdown were more common after surgery (10% vs 1%) [r8]. The syndesmosis is often injured, and plain stress radiography can under-detect it: in 53 Weber B or C fractures without frank diastasis, intraoperative stress radiographs were positive in 30.2% but arthroscopy showed syndesmotic diastasis in 66.0% [r7].",
     structures: [
       { name: "Fibula (lateral malleolus)", effect: "Fractures at the level of the syndesmosis (Weber B) or above it (Weber C). Displacement shortens or rotates the fibula and lets the talus shift laterally [r2]." },
       { name: "Medial malleolus and deltoid ligament", effect: "Fracture or tear makes the injury unstable. An intact medial column allows non-operative care [r2]." },
@@ -115,12 +115,12 @@ export default {
   },
 
   timeframes: {
-    summary: "Bone union typically takes about 6–12 weeks, and protected weight-bearing for about 6 weeks was used in a randomised trial of non-operatively treated Weber B fractures [r10]. Recovery of function takes longer: at 6 months, older adults still had mean Olerud–Molander scores of about 65 out of 100 [r8]. Early weight-bearing improved function at 6–9 weeks after surgery, but the difference had disappeared by 6 months [r11].",
+    summary: "Bone union typically takes about 6–12 weeks (clinical convention), and protected weight-bearing for about 6 weeks was used in a randomised trial of non-operatively treated Weber B fractures [r10]. Recovery of function takes longer: at 6 months, older adults still had mean Olerud–Molander scores of about 65 out of 100 [r8]. Early weight-bearing improved function at 6–9 weeks after surgery, but the difference had disappeared by 6 months [r11].",
     healing: [
       { phase: "Haematoma and inflammation", startDay: 0, endDay: 7, description: "Pain and swelling peak; protect in a splint, cast or brace and elevate (clinical convention)." },
       { phase: "Soft callus and protected loading", startDay: 7, endDay: 42, description: "Protected weight-bearing per surgeon or physician. Removable braces allow early movement [r12,r13]." },
       { phase: "Hard callus and progressive loading", startDay: 42, endDay: 90, description: "Radiographic union, weaning from the boot or brace, graded weight-bearing and range work" },
-      { phase: "Remodelling and rehabilitation", startDay: 90, endDay: 365, description: "Strength, balance and impact are rebuilt. Stiffness and swelling can persist for months [r4,r8]." }
+      { phase: "Remodelling and rehabilitation", startDay: 90, endDay: 365, description: "Strength, balance and impact are rebuilt. Stiffness can persist for months [r4]; swelling often does too (clinical reasoning)." }
     ],
     milestones: [
       { label: "Protected weight-bearing in cast or brace", day: 42, note: "Six weeks of cast or brace and protected weight-bearing in a randomised trial of non-operative Weber B fractures [r10]" },
@@ -142,9 +142,9 @@ export default {
     ],
     signs: [
       "Swelling and bruising over the malleoli, often with bone tenderness at the posterior edge or tip of the malleolus [r14]",
-      "Deformity, a displaced foot or skin tenting in fracture-dislocation [r4]",
+      "Deformity, a displaced foot or skin tenting in fracture-dislocation (clinical reasoning; r4 reports that fracture-dislocations cause more extensive bone and soft-tissue damage)",
       "Tenderness over the medial deltoid region, which suggests medial injury and instability [r2]",
-      "Tenderness along the proximal fibula in Maisonneuve injuries [r6]",
+      "Tenderness along the proximal fibula in Maisonneuve injuries (clinical reasoning)",
       "Inability to bear weight, and altered capillary refill or sensation if neurovascular injury is present"
     ]
   },
@@ -162,7 +162,7 @@ export default {
     observation: ["Swelling, bruising and blisters", "Wound condition, scars and signs of infection", "Alignment of the foot and ankle compared with the other side", "Gait with aids and the weight-bearing pattern", "Skin colour and temperature"],
     palpation: [
       "Bone first (Ottawa): posterior edge and tip of the lateral and medial malleoli (distal 6 cm), base of the fifth metatarsal, navicular [r14]",
-      "Whole fibula to the head to exclude a Maisonneuve fracture [r6]",
+      "Whole fibula to the head to exclude a Maisonneuve fracture (clinical convention)",
       "Medial deltoid region, the syndesmosis and the Achilles tendon",
       "Surgical wounds and hardware prominence once healed",
       "Calf for tenderness and swelling (deep vein thrombosis screen)"
@@ -264,8 +264,8 @@ export default {
     { name: "Talus or calcaneus fracture", distinguishing: "Hindfoot pain after a fall from height or high-energy injury; radiograph or CT shows the fracture (clinical reasoning)" }
   ],
   redFlags: [
-    "Positive Ottawa ankle rules, inability to take four steps, deformity or bony tenderness: arrange radiographs the same day [r14].",
-    "Gross deformity, a dislocated or displaced foot, skin tenting or an open wound: this is an emergency. Splint, keep the patient still and send to the emergency department for reduction [r4].",
+    "Positive Ottawa ankle rules, inability to take four steps, deformity or bony tenderness: arrange radiographs the same day (clinical convention; the Ottawa rules decide who needs imaging [r14]).",
+    "Gross deformity, a dislocated or displaced foot, skin tenting or an open wound: this is an emergency. Splint, keep the patient still and send to the emergency department for reduction (clinical convention; r4 notes fracture-dislocations cause more extensive soft-tissue damage).",
     "Absent pulses, a cold or pale foot, loss of sensation, severe swelling with pain on passive toe stretch or pain out of proportion: suspect neurovascular compromise or compartment syndrome and send to emergency.",
     "Loss of reduction, increasing displacement or new pain after casting or surgery: arrange urgent orthopaedic review. Close contact casting converted to surgery in 19% of older adults, with malunion more common than after surgery [r8].",
     "Wound redness, discharge, fever or breakdown after surgery: suspect infection and refer urgently. Infection or wound breakdown occurred in 10% of older adults after surgery [r8].",

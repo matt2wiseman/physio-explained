@@ -38,13 +38,13 @@ export default {
   },
 
   mechanism: {
-    summary: "Syndesmosis injuries usually follow an external rotation mechanism [r2]. The foot is planted and the leg rotates internally on it, which is the same as the talus rotating externally in the mortise. Dorsiflexion adds to the load because the wider anterior talar dome pushes the fibula away from the tibia. The AITFL is loaded first, then the interosseous ligament and membrane, and the posterior ligament last; this order is classic cadaveric teaching and is not traced to a source on this page. A concomitant ATFL injury suggests a different, more inversion-type mechanism, and a syndesmosis that is less likely to be unstable [r4].",
+    summary: "Syndesmosis injuries usually follow an external rotation mechanism [r2]. The foot is planted and the leg rotates internally on it, which is the same as the talus rotating externally in the mortise. Dorsiflexion adds to the load because the wider anterior talar dome pushes the fibula away from the tibia. The AITFL is loaded first, then the interosseous ligament and membrane, and the posterior ligament last; this order is classic cadaveric teaching and is not traced to a source on this page. A concomitant ATFL injury indicates a different mechanism (probably more inversion-type; our inference) and a syndesmosis that is less likely to be unstable [r4].",
     sequence: [
       "The athlete plants the foot, often in dorsiflexion, with the foot fixed by the ground, a boot, a ski or a tackler.",
       "The body rotates over the planted foot, or a force rotates the leg outward on it, so the talus rotates externally inside the mortise [r2].",
       "The talus acts like a wedge and pushes the fibula laterally and posteriorly away from the tibia, which loads the AITFL.",
       "The AITFL stretches and then fails. As rotation continues the interosseous ligament and the interosseous membrane are loaded and fail from distal to proximal (classic teaching).",
-      "If the force continues, the posterior ligament or the deltoid ligament is injured and the clear space can widen. Deltoid injury and combined AITFL and deltoid injury were linked to instability and delayed return to sport [r4].",
+      "If the force continues, the posterior ligament or the deltoid ligament is injured and the clear space can widen. Deltoid injury was linked to instability, and combined AITFL and deltoid injury to a delayed return to sport [r4].",
       "The athlete feels sudden pain above the ankle joint, often cannot continue and finds it hard to push off. Swelling is often modest compared with the pain."
     ],
     variants: [
@@ -61,19 +61,19 @@ export default {
       { name: "Anterior inferior tibiofibular ligament (AITFL)", role: "The strongest anterior restraint to fibular external rotation and lateral displacement. It is the ligament most often palpated and the first to be injured." },
       { name: "Interosseous ligament and membrane", role: "Hold the shafts of the tibia and fibula together and spread load up the leg. Failure here lets the clear space widen." },
       { name: "Posterior inferior tibiofibular ligament (PITFL)", role: "The deep, strong posterior restraint. It is usually injured only with higher-energy injuries." },
-      { name: "Deltoid ligament", role: "Medial stabiliser of the talus. Combined AITFL and deltoid injury delayed return to sport and was linked to instability [r4]." },
+      { name: "Deltoid ligament", role: "Medial stabiliser of the talus. Deltoid injury was linked to instability, and combined AITFL and deltoid injury to a delayed return to sport [r4]." },
       { name: "Tibiofibular clear space and overlap", role: "Radiographic measures of syndesmosis integrity on the AP and mortise views [r3,r11]." },
       { name: "Talus and mortise", role: "The talus is wider anteriorly, so dorsiflexion pushes the fibula laterally and rotation loads the syndesmosis." }
     ]
   },
 
   pathophysiology: {
-    tissueDamage: "Ligament collagen fails in tension once the rotation and dorsiflexion load exceeds its capacity. A mild injury is a stretch or microtear of the AITFL with an intact syndesmosis. A moderate injury involves a partial or complete AITFL tear with the interosseous ligament at least partly torn. A severe injury disrupts the AITFL, the interosseous ligament and often the PITFL or deltoid, so the fibula can move away from the tibia under load [r3,r4].\n\nThe syndesmosis cannot rest as the lateral ligaments can: it is loaded with every step because the talus moves in the mortise on weight-bearing and dorsiflexion. This is the main reason it recovers more slowly than a lateral sprain [r1]. Pain is often out of proportion to the apparent injury [r6]. The extent of injury on MRI does not predict recovery well: in 17 professional football players, the width of syndesmotic separation correlated with time lost, but individual ligament injury and the proximal extent of oedema did not [r8].",
+    tissueDamage: "Ligament collagen fails in tension once the rotation and dorsiflexion load exceeds its capacity. A mild injury is a stretch or microtear of the AITFL with an intact syndesmosis. A moderate injury involves a partial or complete AITFL tear with the interosseous ligament at least partly torn. A severe injury disrupts the AITFL, the interosseous ligament and often the PITFL or deltoid, so the fibula can move away from the tibia under load (clinical convention; the sources distinguish stable from unstable injury, not these tissue grades).\n\nThe syndesmosis cannot rest as the lateral ligaments can: it is loaded with every step because the talus moves in the mortise on weight-bearing and dorsiflexion. This is probably why it recovers more slowly than a lateral sprain (clinical reasoning; r1 reports the slower recovery [r1]). Pain is often out of proportion to the apparent injury [r6]. The extent of injury on MRI does not predict recovery well: in 17 professional football players, the width of syndesmotic separation correlated with time lost, but individual ligament injury and the proximal extent of oedema did not [r8].",
     structures: [
       { name: "AITFL", effect: "Stretch, partial tear or rupture. It is the ligament most often injured." },
       { name: "Interosseous ligament and membrane", effect: "Injured when rotation continues. Disruption lets the fibula separate from the tibia." },
       { name: "PITFL", effect: "Injured in more severe injuries; it is the last of the syndesmotic ligaments to fail (classic teaching)." },
-      { name: "Deltoid ligament", effect: "Often injured with the syndesmosis. It was associated with a higher chance of instability and longer return to sport [r4]." },
+      { name: "Deltoid ligament", effect: "Often injured with the syndesmosis. Deltoid injury was associated with a higher chance of instability, and combined AITFL and deltoid injury with a delayed return to sport [r4]." },
       { name: "Talar dome and tibial plafond cartilage", effect: "Can be bruised or damaged as the talus rotates. Osteochondral injury is a recognised cause of persistent pain (clinical reasoning)." },
       { name: "Fibula (Maisonneuve)", effect: "An external rotation force can fracture the proximal fibula and leave the syndesmosis unstable [r2]." }
     ],
@@ -92,7 +92,7 @@ export default {
       { system: "Nervous system", effect: "Pain and loss of afferent input from ligament mechanoreceptors reduce balance and protective control. Protective guarding also changes gait." },
       { system: "Immune / inflammatory", effect: "Bleeding and inflammation cause pain and swelling over the anterolateral ankle, usually with less visible bruising than a lateral sprain." },
       { system: "Musculoskeletal chain", effect: "Antalgic gait and a boot shift load to the other leg, knee and hip, and quadriceps and gluteal strength fall (clinical reasoning)." },
-      { system: "Psychological", effect: "Fear of re-injury is common because push-off and pivoting are painful for weeks. The athlete may also be frustrated by a longer recovery than they expected from a sprain [r1]." },
+      { system: "Psychological", effect: "Fear of re-injury is common because push-off and pivoting are painful for weeks. The athlete may also be frustrated by a longer recovery than they expected from a sprain (clinical reasoning)." },
       { system: "Long-term joint health", effect: "An unrecognised unstable syndesmosis can cause chronic pain and instability, and in the chronic stage the evidence for treatment is limited to case series [r12]." }
     ]
   },
@@ -113,10 +113,10 @@ export default {
       { phase: "Haemorrhage and inflammation", startDay: 0, endDay: 5, description: "Bleeding, swelling and pain peak. A boot or brace and protected weight-bearing are common for stable injuries [r7]." },
       { phase: "Proliferation", startDay: 5, endDay: 42, description: "Disorganised collagen and new capillaries. Graded weight-bearing, range and early strength work." },
       { phase: "Early remodelling", startDay: 42, endDay: 180, description: "Collagen realigns along the line of load. Running, then cutting and pivoting are rebuilt." },
-      { phase: "Late remodelling", startDay: 180, endDay: 365, description: "Slow maturation of the scar. Persisting pain or instability at this stage should be re-imaged." }
+      { phase: "Late remodelling", startDay: 180, endDay: 365, description: "Slow maturation of the scar. Persisting pain or instability at this stage should be re-imaged, and so should a lack of improvement from about 6 weeks (clinical convention)." }
     ],
     milestones: [
-      { label: "Weight-bearing without a boot", day: 14, note: "Typical for stable injuries after a brief period of protected weight-bearing (clinical convention) [r7]" },
+      { label: "Weight-bearing without a boot", day: 14, note: "Typical for stable injuries after a brief period of protected weight-bearing (clinical convention)" },
       { label: "Jogging in a straight line", day: 28, note: "Needs pain-free hopping and no clear-space pain (clinical convention)" },
       { label: "Return to sport, stable grade IIa (mean)", day: 45, note: "Range 23–63 days in 28 athletes [r4]" },
       { label: "Return to sport, unstable grade IIb (mean)", day: 64, note: "Range 27–104 days, after stabilisation [r4]" },
@@ -138,7 +138,7 @@ export default {
       "Pain with the squeeze test, the external rotation stress test or the dorsiflexion–external rotation stress test [r6,r14]",
       "Mild swelling and less lateral bruising than after a lateral sprain, with possible medial tenderness over the deltoid",
       "Restricted weight-bearing dorsiflexion with pain at the front of the lower ankle [r14]",
-      "Antalgic gait with a shortened push-off and inability to single-leg hop [r6]"
+      "Antalgic gait with a shortened push-off (clinical observation), and inability to single-leg hop [r6]"
     ]
   },
 
@@ -275,13 +275,13 @@ export default {
     "Positive Ottawa ankle rules, inability to take four steps, deformity or bony tenderness: arrange radiographs the same day to exclude fracture or dislocation [r15].",
     "Tenderness along the proximal fibula, severe medial and lateral pain, or a widened mortise: suspect a Maisonneuve fracture or an unstable injury and arrange urgent orthopaedic review [r2,r3].",
     "Widening of the clear space on weight-bearing or stress views, or a clinically unstable test cluster: refer for orthopaedic assessment, because an unstable injury is managed operatively [r3,r4].",
-    "Absent pulses, a cold or pale foot, severe swelling with pain on passive toe stretch, or progressive numbness: suspect neurovascular compromise or compartment syndrome and send to emergency.",
-    "Calf pain, swelling or breathlessness, especially in a boot or cast: consider deep vein thrombosis and pulmonary embolism (clinical reasoning).",
+    "Absent pulses, a cold or pale foot, severe or tense swelling with pain on passive toe stretch, pain that is out of proportion to the injury and not explained by a syndesmosis sprain, or progressive numbness: suspect neurovascular compromise or compartment syndrome and send to emergency.",
+    "Calf pain, swelling, chest pain or breathlessness, especially in a boot or cast: suspect deep vein thrombosis or pulmonary embolism and arrange same-day medical assessment (emergency if breathless or chest pain; clinical reasoning).",
     "Pain, swelling or giving way at about 6 weeks without improvement (a clinical convention): re-image with weight-bearing radiographs and MRI for chronic instability, osteochondral lesion or occult fracture."
   ],
 
   management: {
-    principles: "Management follows the stable-versus-unstable decision [r3]. Stable injuries are treated non-operatively with a short period of protection (a boot, brace or short-leg cast), then progressive loading and a graded return to running, cutting and pivoting [r3,r7]. Unstable injuries, shown by a widened clear space, a positive stress test or arthroscopic instability, are treated surgically [r3,r4]. Physiotherapists need to recognise the injury early, because an unstable syndesmosis treated as a lateral sprain risks persistent pain and instability [r1,r2]. There are no randomised trials of rehabilitation for syndesmosis sprains. The programme below is built from case series, a clinical review and the general ankle sprain guideline, which prefers supervised exercise to passive modalities for ankle sprains in general [r7,r18]. Decisions should be shared with the athlete, the surgeon and the team.",
+    principles: "Management follows the stable-versus-unstable decision [r3]. Stable injuries are treated non-operatively with a short period of protection (a boot, brace or short-leg cast), then progressive loading and a graded return to running, cutting and pivoting [r3,r7]. Unstable injuries, shown by a widened clear space, a positive stress test or arthroscopic instability, are treated surgically [r3,r4]. Physiotherapists need to recognise the injury early, because an unstable syndesmosis treated as a lateral sprain risks persistent pain and instability [r2]. There are no randomised trials of rehabilitation for syndesmosis sprains. The programme below is built from case series, a clinical review and the general ankle sprain guideline, which prefers supervised exercise to passive modalities for ankle sprains in general [r7,r18]. Decisions should be shared with the athlete, the surgeon and the team.",
     medical: [
       {
         name: "Short-leg cast, boot or brace with protected weight-bearing for stable injuries",
@@ -327,8 +327,8 @@ export default {
       },
       {
         name: "Return to sport before the syndesmosis is stable",
-        description: "Pivoting and cutting before pain, swelling and dynamic stability have settled risks chronic syndesmotic pain and instability [r1,r12]. Time from injury alone is a poor guide, because return-to-play times ranged from 0 to 137 days in case series [r1].",
-        evidence: "limited", recommendation: "not-recommended", refs: ["r1", "r12"]
+        description: "Pivoting and cutting before pain, swelling and dynamic stability have settled risks chronic syndesmotic pain and instability (clinical reasoning; no study compared early with late return). Time from injury alone is a poor guide, because return-to-play times ranged from 0 to 137 days in case series [r1].",
+        evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r1"]
       }
     ],
     education: [
@@ -336,7 +336,8 @@ export default {
       "Protect the ankle early, but start moving as soon as your physio and doctor agree. The injury is slow because the ligaments are loaded with every step.",
       "Expect a recovery measured in weeks to months, not days. For stable injuries in athletes, return to play is roughly 6 weeks on average, but it varies widely [r4,r13].",
       "Pivoting and sudden turns are the last things to return. Rushing them is the most common reason for setbacks.",
-      "Tell your physio if pain persists beyond about 6 weeks, or if the ankle feels loose, because it needs imaging and perhaps a surgeon."
+      "Tell your physio if pain persists beyond about 6 weeks, or if the ankle feels loose, because it needs imaging and perhaps a surgeon.",
+      "Get urgent medical help for a cold, pale or numb foot, tense swelling with severe pain, calf pain or swelling, or chest pain or breathlessness, especially while in a boot."
     ]
   },
 
@@ -425,7 +426,7 @@ export default {
     "No single test works. Start with sensitive findings (palpation 92%, hop inability 89%, dorsiflexion lunge 75%) and add specific ones (squeeze about 85%, pain out of proportion) [r6,r14].",
     "A positive squeeze test, medial tenderness or deltoid injury raise the chance of an unstable injury and a longer return to sport [r4].",
     "Palpate the whole fibula to the head. A proximal fibular fracture means the syndesmosis is probably unstable (Maisonneuve) [r2].",
-    "Take weight-bearing radiographs: normal non-weight-bearing films can hide instability [r2,r3].",
+    "Take weight-bearing radiographs, as the review advises radiographs under the physiological stress of weight-bearing for every case, because non-weight-bearing films can miss dynamic widening (clinical reasoning) [r2].",
     "Be honest about the evidence: treatment studies are case series, time lost ranged from 0 to 137 days in older case series, and 'about 6 weeks' is an average, not a plan [r1,r13]."
   ],
   related: ["lateral-ankle-sprain", "medial-ankle-sprain", "ankle-fracture", "chronic-ankle-instability", "osteochondral-lesion-talus", "anterior-ankle-impingement"],

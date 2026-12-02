@@ -13,7 +13,7 @@ export default {
   summary: "A fracture of the collarbone, most often the middle third after a fall or blow to the shoulder. Many heal in a sling, but displaced fractures carry a higher nonunion risk, and the value of surgery is debated.",
   keyFacts: [
     { label: "Typical recovery", value: "Union takes months: in one trial of displaced fractures mean radiographic union took 16.4 weeks after plating and 28.4 weeks without surgery" },
-    { label: "Return to sport", value: "Criteria-based after radiographic union; commonly 6–12 weeks for non-contact and about 3–4 months for contact sport (clinical conventions)" },
+    { label: "Return to sport", value: "Criteria-based and only after radiographic union (displaced fractures may take longer); commonly 6–12 weeks for non-contact and about 3–4 months for contact sport (clinical conventions)" },
     { label: "Key test", value: "Bony tenderness, step or crepitus with a neurovascular check, confirmed on AP radiograph" },
     { label: "Imaging", value: "AP radiograph of the clavicle to grade displacement and shortening; CT for complex fractures or suspected nonunion" },
     { label: "Peak age", value: "Common from childhood to young adulthood; 68% of 535 patients were men" },
@@ -25,12 +25,12 @@ export default {
     text: "In 535 isolated clavicle fractures, 68% of patients were men, the left side was involved in 61%, and 81% of fractures were in the middle third (displaced in 48%, comminuted in 19%); the medial third accounted for 2%. In the first decade of life, midclavicular fractures represented 88.2% of clavicle fractures and 55.5% were undisplaced, and in adults displaced fractures were more frequent than undisplaced ones. Traffic accidents were the most common cause in that series, with no seasonal variation [r1]. Across ten studies in a systematic review, falls were the most dominant cause of clavicle fracture in adults, followed by road traffic collisions, and the review quoted an annual incidence of 37 per 10,000 [r8]. Clavicle fractures were among the common severe injuries in elite cyclists (13 clavicle fractures among 237 injuries), and occurred predominantly during competition [r9].",
     riskFactors: {
       intrinsic: [
-        "Male sex (68% of 535 patients) and young adult age [r1]",
-        "Childhood and adolescence, when midshaft fractures dominate [r1]",
+        "Male sex (68% of 535 patients) [r1]; displaced fractures were more frequent than undisplaced ones in adults [r1]",
+        "Childhood: in the first decade of life midclavicular fractures were 88.2% of clavicle fractures [r1]",
         "Reduced bone strength in older adults (clinical reasoning; falls were the dominant cause in adults [r8])"
       ],
       extrinsic: [
-        "Falls onto the shoulder, including from bicycles, skis, snowboards and horses [r8]",
+        "Falls onto the shoulder, the dominant cause of clavicle fracture in adults [r8]; common sporting examples are bicycle, ski and snowboard falls (clinical observation)",
         "Road traffic collisions and other high-energy trauma [r1,r8]",
         "Contact and collision sport, and competitive cycling [r9]",
         "Direct blows to the clavicle in collision sport"
@@ -88,7 +88,7 @@ export default {
     cellular: [
       { phase: "Haematoma and inflammation", timing: "Days 0–7", description: "Bleeding from the bone ends forms a haematoma; platelets, neutrophils and macrophages clear debris and release growth factors." },
       { phase: "Soft callus", timing: "Weeks 1–3", description: "Chondrocytes and fibroblasts form a cartilaginous and fibrous callus that bridges the fracture." },
-      { phase: "Hard callus", timing: "Weeks 3–12", description: "Osteoblasts lay down woven bone in the callus, and the fracture becomes radiographically united; mean union time in the Canadian trial was 28.4 weeks without surgery and 16.4 weeks with plate fixation [r3]." },
+      { phase: "Hard callus", timing: "Weeks 3 onwards", description: "Osteoblasts lay down woven bone in the callus, and the fracture becomes radiographically united, which for displaced fractures can take longer than 12 weeks; mean union time in the Canadian trial was 28.4 weeks without surgery and 16.4 weeks with plate fixation [r3]." },
       { phase: "Remodelling", timing: "Months to years", description: "Woven bone is replaced by lamellar bone and the callus is reshaped along lines of load; a visible bump can persist." },
       { phase: "Nonunion or malunion", timing: "Beyond about 6 months", description: "Failed bridging (nonunion) or healing in a shortened or angulated position (symptomatic malunion); symptomatic nonunion occurred in 11.6% of conservatively treated patients and symptomatic malunion in 11.3% in a Cochrane review [r2]." }
     ],
@@ -106,7 +106,7 @@ export default {
     grades: [
       { grade: "Group I: middle third (midshaft)", description: "The most common type, 81% of clavicle fractures in one series; may be undisplaced, displaced, comminuted or shortened [r1].", prognosis: "Undisplaced fractures usually heal without surgery; completely displaced or shortened (more than 2 cm) fractures have a higher risk of nonunion and symptomatic malunion with non-operative care [r7]." },
       { grade: "Group II: lateral (distal) third", description: "Includes fractures that involve the coracoclavicular ligaments and can destabilise the lateral fragment (Neer subtypes; conventional description).", prognosis: "Management principles for athletes: non-operative for undisplaced fractures and operative treatment for displaced lateral fractures; suture fixation and non-AC-joint-spanning plate fixation showed promising results [r11]." },
-      { grade: "Group III: medial third", description: "The least common (2% of clavicle fractures) [r1]; posterior displacement can affect the mediastinum.", prognosis: "Usually non-operative; refer urgently for posterior displacement with airway, vascular or swallowing symptoms (clinical convention)." },
+      { grade: "Group III: medial third", description: "The least common (2% of clavicle fractures) [r1]; posterior displacement can affect the mediastinum.", prognosis: "Usually non-operative; posterior displacement with airway, vascular or swallowing symptoms is an emergency (clinical convention)." },
       { grade: "Modifier: displacement and shortening", description: "Completely displaced (100%) fractures or more than 2 cm of shortening define the group in which surgery has been studied most [r7].", prognosis: "Displacement is the most likely predictor of nonunion in non-operatively treated midshaft fractures [r10]." },
       { grade: "Modifier: comminution", description: "Butterfly fragment or comminution of the middle third; 19% of middle-third fractures in one series [r1].", prognosis: "In a systematic review of non-operatively treated displaced midshaft fractures, comminution was one of six factors reported as predictors of nonunion (with displacement, shortening, age, gender and smoking), but the evidence for most predictors was limited [r10]." }
     ]
@@ -126,7 +126,7 @@ export default {
       { label: "Radiographic union (non-operative, displaced fractures in the Canadian trial)", day: 199, note: "Mean 28.4 weeks [r3]" },
       { label: "Return to contact sport", day: 120, note: "Criteria-based, after radiographic union; commonly about 3–4 months" }
     ],
-    returnToSport: "Criteria-based, not time-based, and only after clinical and radiographic union. Commonly 6–12 weeks for non-contact activity and about 3–4 months for contact or collision sport (clinical conventions). In a systematic review of return to sport (23 studies), operative management of displaced midshaft fractures offered improved return rates and times compared with non-operative management [r11]."
+    returnToSport: "Criteria-based, not time-based, and only after clinical and radiographic union. Commonly 6–12 weeks for non-contact activity and about 3–4 months for contact or collision sport (clinical conventions), but displaced fractures can take longer to unite (mean 28.4 weeks without surgery in one trial [r3]), so clearance depends on radiographic union, not the calendar. In a systematic review of return to sport (23 studies), operative management of displaced midshaft fractures offered improved return rates and times compared with non-operative management [r11]."
   },
 
   clinicalPresentation: {
@@ -233,11 +233,11 @@ export default {
     "High-energy trauma with neck pain, head injury or multiple fractures: protect the cervical spine and refer to the emergency department.",
     "Marked displacement with shortening of more than 2 cm in an active adult, or a floating shoulder: early orthopaedic opinion, because nonunion and symptomatic malunion are more likely [r7].",
     "Fracture with minimal trauma, night pain or weight loss: consider a pathological fracture; refer for imaging and medical review.",
-    "Increasing pain, fever or wound problems after surgery, or persistent pain and movement at the fracture site after 3 to 6 months: infection or nonunion; refer to the treating surgeon [r2]."
+    "Increasing pain, fever or wound problems after surgery, or persistent pain and movement at the fracture site after about 3 to 6 months (clinical convention): infection or nonunion; refer to the treating surgeon."
   ],
 
   management: {
-    principles: "Assess the fracture (location, displacement, shortening, comminution, skin and neurovascular status) and the patient (age, demand, smoking, hand dominance, preferences). Undisplaced fractures and most paediatric and adolescent fractures are treated non-operatively with a sling for comfort and early movement. For completely displaced or shortened midshaft fractures in active adults the choice between sling and plate or nail is a live debate. Plate fixation consistently reduces nonunion and symptomatic malunion [r2,r5,r7,r14], and some trials and meta-analyses report better short- and long-term function and quicker union [r3,r6], but other trials and a Cochrane review found no clinically important functional benefit once nonunion is accounted for, with implant-related complications and plate removal common and secondary operations broadly similar [r2,r4,r5]. Surgery reduces the risk of nonunion at the price of operative complications, so the decision should be shared, with the patient's work, sport, smoking status and views on appearance and recovery time included.",
+    principles: "Assess the fracture (location, displacement, shortening, comminution, skin and neurovascular status) and the patient (age, demand, smoking, hand dominance, preferences). Undisplaced fractures and most paediatric and adolescent fractures are treated non-operatively with a sling for comfort and early movement. For completely displaced or shortened midshaft fractures in active adults the choice between sling and plate or nail is a live debate. Plate fixation reduces nonunion [r5,r7,r14] and symptomatic malunion [r2,r7], and some trials and meta-analyses report better short- and long-term function and quicker union [r3,r6], but a Cochrane review and a meta-analysis found no clinically important functional benefit [r2,r5], one trial found no difference in scores once nonunions were excluded [r4], and implant-related complications and plate removal were common, with secondary operations broadly similar once removal is counted [r4,r5]. Surgery reduces the risk of nonunion at the price of operative complications, so the decision should be shared, with the patient's work, sport, smoking status and views on appearance and recovery time included.",
     medical: [
       {
         name: "Sling for comfort and analgesia (non-operative treatment)",
@@ -267,7 +267,7 @@ export default {
       {
         name: "Low-intensity pulsed ultrasound for fracture healing",
         description: "In a single, underpowered, low-risk-of-bias trial, low-intensity pulsed ultrasound did not differ from placebo in pain, treatment failure (6 of 52 versus 5 of 49), time to clinical healing or return to activity [r13].",
-        evidence: "limited", recommendation: "not-recommended", refs: ["r13"]
+        evidence: "very-limited", recommendation: "not-recommended", refs: ["r13"]
       }
     ],
     physio: [
@@ -293,9 +293,9 @@ export default {
       }
     ],
     education: [
-      "A broken collarbone often heals well in a sling. Even a visible bump usually settles into a firm ridge and a good shoulder.",
+      "A broken collarbone often heals well in a sling, and most people regain good function. A visible bump can persist, and displaced fractures treated without surgery carry a higher risk of the bone not joining.",
       "Surgery lowers the chance that the bone does not join (nonunion) and can speed healing, but it brings its own risks such as hardware irritation, infection and sometimes a second operation to remove the plate [r2,r5,r6].",
-      "Smoking and a large displacement raise the chance that the bone will not heal, so stopping smoking helps [r8,r10].",
+      "Smoking and a large displacement raise the chance that the bone will not heal, so stopping smoking is advisable (clinical reasoning) [r8,r10].",
       "Keep moving the elbow, wrist and hand from day one, and work on shoulder movement as soon as pain allows.",
       "Contact sport and heavy lifting must wait until the bone is united on an X-ray and your strength is back.",
       "Seek urgent help for a cold or pale hand, numbness, breathlessness, a pointed bone threatening the skin, or fever after surgery."
@@ -394,7 +394,7 @@ export default {
     "The evidence is truly mixed. The Canadian trial favoured plating [r3], the Edinburgh-led multicentre trial did not support routine plating [r4], and meta-analyses disagree on function but agree that surgery reduces nonunion [r5,r6,r7]. Present both options.",
     "Count the cost of surgery as well as the benefit. Implant irritation, infection and removal are common (hardware removal 10.2% in the Cochrane review) and secondary operations are similar between groups once removal is included [r2,r5].",
     "In adolescents, non-operative treatment is usually preferred: outcomes were similar and revisions were fewer [r12]. In athletes with displaced midshaft fractures, surgery gave better return rates and times in one review [r11].",
-    "A sling is as good as a figure-of-eight bandage, and the sling is more comfortable [r13]. Do not insist on bracing the shoulders back."
+    "Very low-quality evidence found similar shoulder function with a sling and a figure-of-eight bandage, and one small trial reported more pain and discomfort with the bandage [r13]. A sling is the usual choice for comfort; do not insist on bracing the shoulders back."
   ],
   related: ["ac-joint-injury", "sc-joint-injury", "proximal-humerus-fracture", "anterior-shoulder-dislocation", "rib-fracture"],
 

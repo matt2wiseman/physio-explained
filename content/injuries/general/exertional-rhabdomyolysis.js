@@ -40,7 +40,7 @@ export default {
   },
 
   mechanism: {
-    summary: "ER follows exercise that exceeds what the muscle is conditioned to do, such as high-volume, repetitive or eccentric loading in a person unaccustomed to it, prolonged endurance exercise, or ordinary exercise combined with heat, dehydration, sickle cell trait, certain drugs or an underlying myopathy [r1,r4,r2]. The exact mechanism has not been clearly established, but most studies suggest a cascade of ATP depletion, failure of the sodium–potassium pump, calcium overload and sarcolemma damage that lets intracellular proteins leak into the blood [r1].",
+    summary: "ER follows exercise that exceeds what the muscle is conditioned to do, such as high-volume, repetitive loading in a person unaccustomed to it, prolonged endurance exercise, or ordinary exercise combined with heat, sickle cell trait, certain drugs or an underlying myopathy [r1,r4,r2]. The exact mechanism has not been clearly established, but most studies suggest a cascade of ATP depletion, failure of the sodium–potassium pump, calcium overload and sarcolemma damage that lets intracellular proteins leak into the blood [r1].",
     sequence: [
       "Muscle is loaded by strenuous, unaccustomed, prolonged or repetitive exercise, often with heat or another risk factor [r1].",
       "Energy supply falls and ATP is depleted, impairing the Na+/K+ ATPase pump (proposed mechanism) [r1].",
@@ -51,7 +51,7 @@ export default {
       "Myoglobin filtered at the glomerulus can cause myoglobinuric acute kidney injury [r1]."
     ],
     variants: [
-      { name: "Unaccustomed resistance or eccentric exercise", description: "A first or much heavier session of high-repetition lowering or squatting in an untrained person; common in gym and military training [r3,r2]." },
+      { name: "Unaccustomed resistance or eccentric exercise", description: "A first or much heavier session of high-repetition lowering or squatting in an untrained person; likely in gym and military training (clinical convention); the cited reviews describe intense, repetitive exercise in untrained people [r3]." },
       { name: "Group fitness and high-intensity classes", description: "Described after spinning classes in deconditioned people, with admission for rhabdomyolysis in a case series [r10]." },
       { name: "Endurance and ultra-endurance events", description: "Raised muscle and kidney markers after endurance events that usually return to baseline after a few days; AKI is rare but concentrated in ultra-endurance runners [r9]." },
       { name: "Heat-associated", description: "Exercise in intensely hot and humid environments raises the risk [r4,r1]." },
@@ -114,14 +114,14 @@ export default {
       { phase: "Injury and release", startDay: 0, endDay: 2, description: "Muscle damage and leak of cell contents; symptoms, dark urine and high CK appear (clinical convention) [r1]" },
       { phase: "Medical monitoring and fluids", startDay: 0, endDay: 7, description: "Fluid therapy within the first 6 hours is advised; markers typically return to baseline after about 5.9 days in endurance reports [r15,r9]" },
       { phase: "Relative rest and recovery", startDay: 1, endDay: 14, description: "Cessation of activity and relative rest during clinical recovery [r1]" },
-      { phase: "Graded return to activity", startDay: 7, endDay: 56, description: "Staged and individual; guided by symptoms, CK and risk of recurrence (clinical convention) [r5,r1]" }
+      { phase: "Graded return to activity", startDay: 10, endDay: 56, description: "Staged and individual; guided by symptoms, CK and risk of recurrence (clinical convention) [r5,r1]" }
     ],
     milestones: [
       { label: "Same-day CK and urinalysis", day: 0, note: "CK at least 5 times normal, or a urine dipstick positive for blood with no red cells on microscopy, confirms the diagnosis in one sports-medicine definition [r5]" },
       { label: "Intravenous fluids started", day: 0, note: "Preferably within the first 6 hours after muscle injury [r15]" },
       { label: "Markers back to baseline (endurance reports)", day: 6, note: "About 5.86 days in the pooled review [r9]" },
-      { label: "Medical clearance for light activity", day: 10, note: "A clinical convention; individual and set by the treating doctor [r5,r7]" },
-      { label: "Return to normal training", day: 42, note: "A clinical convention; criteria-based, not time-based [r5]" }
+      { label: "Medical clearance for light activity", day: 10, note: "A clinical convention; individual and set by the treating doctor" },
+      { label: "Return to normal training", day: 42, note: "A clinical convention; criteria-based, not time-based" }
     ],
     returnToSport: "Individual and criteria-based, usually over weeks (clinical convention). It follows medical clearance, resolution of symptoms and normalisation of CK and kidney function, and an assessment of the risk of recurrence. The guidance rests on consensus statements, a military practice guideline and case series, not on trials [r5,r7,r1]."
   },
@@ -135,7 +135,7 @@ export default {
       "Severe cases: palpitations or breathlessness from electrolyte disturbance, or confusion with heat illness (clinical convention) [r4]"
     ],
     signs: [
-      "Swollen, tender, firm or tense muscles, with pain on contraction and on stretch [r5]",
+      "Swollen, tender muscles with pain on contraction; firmness and pain on stretch are common clinical findings (clinical convention) [r5]",
       "Weakness out of proportion to the apparent injury (clinical convention)",
       "Dehydration, tachycardia or fever (clinical convention)",
       "Tense compartment, pain on passive stretch, altered sensation or foot drop if compartment syndrome develops [r12]",
@@ -158,7 +158,7 @@ export default {
       "General appearance: distress, sweating, heat intolerance or signs of dehydration (clinical convention)"
     ],
     palpation: [
-      "Tenderness and firmness of the muscle bellies, comparing sides [r5]",
+      "Tenderness and firmness of the muscle bellies, comparing sides (clinical convention)",
       "Tension of each compartment and pain on passive stretch, which indicate a possible compartment syndrome [r12]",
       "Distal pulses and capillary refill (clinical convention)"
     ],
@@ -201,7 +201,7 @@ export default {
   },
 
   differentials: [
-    { name: "Delayed-onset muscle soreness", id: "delayed-onset-muscle-soreness", distinguishing: "Soreness that typically develops 24 to 72 hours after unaccustomed or intense eccentric exercise, with no systemic features; in ER, pain, swelling and weakness are more severe, urine may be dark and CK is much higher [r17,r5]." },
+    { name: "Delayed-onset muscle soreness", id: "delayed-onset-muscle-soreness", distinguishing: "Soreness that typically develops 24 to 72 hours after unaccustomed or intense eccentric exercise, with diffuse muscle oedema on MRI [r17]; athletes with ER often think it is simply DOMS [r5]. In ER, pain, swelling and weakness are more severe, urine may be dark and CK is much higher (clinical convention)." },
     { name: "Acute compartment syndrome", id: "acute-compartment-syndrome", distinguishing: "Tense compartment, pain on passive stretch and neurovascular change, sometimes with foot drop; can coexist with ER and needs emergency surgery [r12]." },
     { name: "Chronic exertional compartment syndrome", id: "chronic-exertional-compartment-syndrome", distinguishing: "Reproducible exercise-induced pain that settles within minutes of stopping, with no systemic features or myoglobinuria (clinical convention)." },
     { name: "Calf or other muscle strain", id: "calf-strain", distinguishing: "Sudden onset of focal pain during a specific effort, with a palpable defect or bruising; no diffuse swelling, dark urine or systemic upset (clinical convention)." },
@@ -210,8 +210,8 @@ export default {
     { name: "Viral myositis or other infection", distinguishing: "Preceding viral illness can raise the risk of ER [r4]; fever and systemic illness favour infection (clinical convention)." }
   ],
   redFlags: [
-    "Dark or cola-coloured urine, or reduced urine output, after exertion: same-day emergency assessment for myoglobinuria and acute kidney injury [r4,r1].",
-    "Severe muscle pain, swelling and weakness out of proportion to the exercise, particularly in the first days after unaccustomed or extreme exertion: stop exercise and arrange same-day medical review with CK and urinalysis; do not wait to see whether it settles [r5,r3].",
+    "Dark or cola-coloured urine, or reduced urine output, after exertion: same-day emergency assessment for myoglobinuria and acute kidney injury (clinical convention; myoglobinuria and AKI are described in [r4,r1]).",
+    "Severe muscle pain, swelling and weakness out of proportion to the exercise, particularly in the first days after unaccustomed or extreme exertion: stop exercise and arrange same-day medical review with CK and urinalysis; do not wait to see whether it settles (clinical convention) [r5,r3].",
     "Tense compartment, pain on passive stretch, sensory change, pallor or foot drop: emergency, because acute exertional compartment syndrome can coexist with rhabdomyolysis and needs surgery [r12].",
     "Confusion, collapse, hot skin, palpitations, chest pain or marked weakness: emergency, for heat illness, electrolyte disturbance or an arrhythmia [r4,r3].",
     "Recurrent episodes, an unexpectedly high CK for the exercise, or known sickle cell trait, statin or antipsychotic use: arrange medical evaluation for an underlying cause before any return to hard exercise [r11,r4,r7].",
@@ -223,7 +223,7 @@ export default {
     medical: [
       { name: "Same-day assessment, CK, urinalysis and renal function", description: "Confirm the diagnosis and risk-stratify; blood and urine tests decide outpatient versus inpatient care [r5,r7].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r5", "r7"] },
       { name: "Early intravenous fluids", description: "A systematic review of 27 studies concluded that intravenous fluids should be started as soon as possible, preferably within the first 6 hours, at a rate that keeps adult urine output at 300 mL/h or more for at least the first 24 hours; eight investigations found that delayed fluids increased the risk of AKI. No controlled study compared volumes or fluid types, and most studies were not of exertional cases [r15].", evidence: "limited", recommendation: "recommended", refs: ["r15", "r1"] },
-      { name: "Sodium bicarbonate and mannitol", description: "No evidence supported sodium bicarbonate with or without mannitol as superior to fluids alone; use bicarbonate only to correct systemic acidosis and mannitol only to maintain urine output despite adequate fluids [r15].", evidence: "limited", recommendation: "not-recommended", refs: ["r15"] },
+      { name: "Sodium bicarbonate and mannitol", description: "No evidence supported sodium bicarbonate with or without mannitol as superior to fluids alone; use bicarbonate only to correct systemic acidosis and mannitol only to maintain urine output despite adequate fluids; routine use is not supported (reviewer's reading of the absence of evidence) [r15].", evidence: "limited", recommendation: "not-recommended", refs: ["r15"] },
       { name: "Monitoring and treatment of electrolytes, kidney function and arrhythmia", description: "Severe cases can have renal failure, electrolyte abnormalities and arrhythmias and need admission and monitoring [r4,r10].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r4", "r10"] },
       { name: "Fasciotomy for acute exertional compartment syndrome", description: "Emergent fluid resuscitation and fasciotomy were required in a high-level athlete with compartment syndrome and rhabdomyolysis; diagnosis is clinical and can be supported by pressure measurement [r12].", evidence: "very-limited", recommendation: "recommended", refs: ["r12"] },
       { name: "Risk assessment for recurrence", description: "Review sickle cell trait status, medicines and possible metabolic myopathy; a military guideline addresses identifying and assessing athletes at risk of recurrence [r7,r13,r4].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r7", "r13", "r4"] }
@@ -241,7 +241,7 @@ export default {
     education: [
       "Rhabdomyolysis is muscle breakdown. It is different from normal soreness: it can injure the kidneys, so dark urine or severe swelling after exercise needs same-day medical care.",
       "Stop the session if the pain, swelling or weakness is much worse than you expect, and tell someone.",
-      "Drink to thirst and avoid starting very hard training suddenly, particularly in heat. Build up over weeks.",
+      "Avoid starting very hard training suddenly, particularly in heat, and build up over weeks. If you already have dark urine, severe pain or swelling, do not manage it with fluids at home: get medical care the same day.",
       "After an episode, return to exercise gradually with medical clearance and keep an eye on your urine colour and symptoms.",
       "Tell your doctor about statins, antipsychotics or supplements, and about any family history of sickle cell trait or muscle disease."
     ]
@@ -256,7 +256,7 @@ export default {
         goals: ["Complete medical monitoring and fluids", "Avoid further muscle damage", "Educate on warning signs", "Maintain normal daily activity within comfort"],
         precautions: ["No exercise until a doctor clears it [r1,r7]", "Dark urine, worsening swelling or pain, or reduced urine output: urgent medical review", "Avoid vigorous massage or stretching of swollen muscle (clinical convention)"],
         exercises: [
-          { name: "Gentle ankle pumps and walking around the house", dosage: "5 min every 1–2 hours while awake, pain-free", cues: "Easy movement only; no resistance or fatigue", figure: { pose: "ex-ankle-alphabet", view: "lateral" } },
+          { name: "Light daily activity only as the treating doctor allows (for example ankle pumps, walking around the house)", dosage: "Only with the doctor's agreement; short and pain-free (clinical convention)", cues: "No resistance or fatigue; stop and seek review if pain, swelling or dark urine", figure: { pose: "ex-ankle-alphabet", view: "lateral" } },
           { name: "Symptom, hydration and urine-colour diary", dosage: "Daily", cues: "Record pain, swelling, urine colour and fluid intake" },
           { name: "Education session on warning signs and risk factors", dosage: "20–30 min, once", cues: "Agree who to call and when" }
         ],
@@ -298,7 +298,7 @@ export default {
           { name: "Romanian deadlift", dosage: "3 × 8–10, 2 times a week, light load", cues: "Hip hinge; progress load slowly", figure: { pose: "ex-rdl", view: "lateral" } },
           { name: "Single-leg balance and step-down", dosage: "3 × 8 each leg, 2 times a week", cues: "Low step, slow lowering introduced gradually", figure: { pose: "ex-step-down", view: "lateral", props: ["step"] } },
           { name: "Interval running or training-specific work", dosage: "Short intervals, building weekly, once or twice a week", cues: "Keep volume well below the original episode and increase by no more than about 10% a week (clinical convention)" },
-          { name: "Heat-acclimatised sessions", dosage: "Gradual exposure over 1–2 weeks", cues: "Fluids available and a buddy system; stop if unwell" }
+          { name: "Heat-acclimatised sessions", dosage: "Gradual exposure over 1–2 weeks (clinical convention; only with medical agreement)", cues: "Fluids available and a buddy system; stop if unwell" }
         ],
         progressionCriteria: ["Full-volume training completed without symptoms, swelling or dark urine", "CK remains normal after sessions on the doctor's schedule", "Athlete understands risk factors and warning signs, and a monitoring plan is in place"]
       }
@@ -320,7 +320,7 @@ export default {
   prevention: [
     "Progress exercise gradually and avoid sudden large increases in volume, particularly unaccustomed eccentric or repetitive work in untrained people [r3,r1].",
     "Do not use exercise as punishment or prescribe it improperly; exercise testing and prescription should follow professional standards [r2].",
-    "Acclimatise to heat and humidity and keep fluids available [r1,r4].",
+    "Hot, humid exercise raises the risk [r1,r4]; acclimatising and keeping fluids available are sensible clinical convention.",
     "Review medicines and risk factors: statins and antipsychotics, sickle cell trait, viral illness, drug and alcohol use [r11,r4,r13].",
     "Teach athletes to recognise the warning signs and stop early: severe pain, swelling, weakness and dark urine [r5,r4].",
     "Creatine monohydrate does not appear to be a precipitating factor, so it is not a reason to avoid it for this purpose [r2]."
