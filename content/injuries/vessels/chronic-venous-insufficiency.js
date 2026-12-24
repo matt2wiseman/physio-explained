@@ -191,7 +191,7 @@ export default {
     ],
     physio: [
       { name: "Progressive calf exercise and physical activity with compression", description: "Across 5 trials (190 people) exercise added 14 more healed ulcers per 100 at 12 weeks; resistance exercise plus activity looked best (27 per 100), both imprecise [r4].", evidence: "limited", recommendation: "recommended", refs: ["r4"] },
-      { name: "Structured calf strengthening for CVI", description: "Six months of supervised exercise improved calf pump measures and strength in a small trial (31 people, CEAP C4–C6) without changing reflux, quality of life or severity scores [r7]. A Cochrane review of non-ulcerated CVI found too little evidence to judge effect [r14].", evidence: "limited", recommendation: "consider", refs: ["r7", "r14"] },
+      { name: "Structured calf strengthening for CVI", description: "Six months of supervised exercise improved calf pump measures and strength in a small trial (31 people, CEAP C4–C6) without changing reflux, quality of life or severity scores [r7]. A 2023 Cochrane review of non-ulcerated CVI (5 trials, 146 people) found too little evidence to judge benefit or harm [r14].", evidence: "limited", recommendation: "consider", refs: ["r7", "r14"] },
       { name: "Compression education and long-term wear", description: "After healing, compression may reduce recurrence; higher pressure may work better but is worn less [r1]. Teach donning aids and skin checks.", evidence: "limited", recommendation: "recommended", refs: ["r1"] },
       { name: "Ankle mobility and gait retraining", description: "Restore dorsiflexion and a heel-to-toe pattern so the pump works with each step.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Leg elevation and activity planning", description: "Elevate above heart level during rests and break up standing and sitting. Elevation is not for a limb with arterial insufficiency.", evidence: "expert-opinion", recommendation: "consider", refs: [] },
@@ -216,7 +216,7 @@ export default {
         goals: ["Confirm arterial assessment and tolerate compression", "Begin frequent ankle movement and short walks"],
         precautions: ["No compression or elevation changes until arterial status is known", "Stop and check the foot if pain or colour changes"],
         exercises: [
-          { name: "Ankle pumps with legs raised", dosage: "10–20 reps, 3–5 times a day (clinical convention)", cues: "Full range, slow", figure: { pose: "ex-bed-ankle-pump", view: "lateral", props: ["hospital-bed"] } },
+          { name: "Ankle pumps with legs raised", dosage: "10–20 reps, 3–5 times a day (clinical convention)", cues: "Full range, slow; raise the legs only once the arterial supply has been checked", figure: { pose: "ex-bed-ankle-pump", view: "lateral", props: ["hospital-bed"] } },
           { name: "Seated ankle range circles", dosage: "2 × 10 each way, twice daily", cues: "Move from the ankle, not the hip", figure: { pose: "ex-ankle-alphabet", view: "lateral", props: ["chair"] } },
           { name: "Seated heel raises", dosage: "2–3 × 15, twice daily", cues: "Lift high, pause, lower slowly", figure: { pose: "ex-seated-calf-raise", view: "lateral", props: ["chair"] } },
           { name: "Short walks", dosage: "5–10 min, 3 times a day, RPE 3–4", cues: "Heel first, push off the toes", figure: { pose: "walk-heel-strike", view: "lateral" } }
@@ -267,6 +267,8 @@ export default {
     beforeTreatment: [
       "Confirm an arterial assessment: measure ABPI first if foot or ankle pulses are weak [r3].",
       "Screen for heart failure (breathlessness, orthopnoea, rapid weight gain), neuropathy, diabetes, previous bypass surgery and compression material allergy [r3].",
+      "Suspected DVT (new one-sided swelling or pain): do not start exercise or compression; arrange same-day assessment. Once DVT is confirmed and treated, compression is not in itself contraindicated; follow the treating team [r3].",
+      "Cellulitis or fever: get same-day medical review first. In infection, compression is used only together with antibacterial treatment [r3].",
       "Check the leg for new swelling, spreading redness, heat or calf pain, and the dressing and bandage position.",
       "Check observations on the ward, and glucose in people with diabetes (clinical convention; follow local policy)."
     ],
@@ -281,6 +283,7 @@ export default {
       "Also contraindicated: suspected compression of a superficial (epifascial) arterial bypass, severe (NYHA IV) heart failure and confirmed allergy to the material [r3].",
       "Severe diabetic neuropathy with sensory loss, or microangiopathy, is a contraindication to sustained compression; modified low-pressure inelastic compression may differ [r3].",
       "NYHA III heart failure: no routine compression; only for a strict indication with monitoring [r3].",
+      "Decompensated heart failure or pulmonary oedema: do not apply compression or intermittent pneumatic compression; get medical review first (guidelines summarised in [r3]).",
       "Pad bony points and the fibular head, especially with frail skin or neuropathy [r3].",
       "Infected or colonised wounds: hand hygiene and local infection control; do not exercise in a pool with an open ulcer (clinical convention)."
     ]
@@ -319,7 +322,7 @@ export default {
     { id: "r11", citation: "Gohel MS, Barwell JR, Taylor M, et al. Long term results of compression therapy alone versus compression plus surgery in chronic venous ulceration (ESCHAR): randomised controlled trial. BMJ. 2007;335(7610):83.", pmid: "17545185", doi: "10.1136/bmj.39216.542442.BE", type: "rct", year: 2007 },
     { id: "r12", citation: "Jull AB, Arroll B, Parag V, et al. Pentoxifylline for treating venous leg ulcers. Cochrane Database Syst Rev. 2012;12(12):CD001733.", pmid: "23235582", doi: "10.1002/14651858.CD001733.pub3", type: "systematic-review", year: 2012 },
     { id: "r13", citation: "Shaydakov ME, Ting W, Sadek M, et al. Review of the current evidence for topical treatment for venous leg ulcers. J Vasc Surg Venous Lymphat Disord. 2022;10(1):241-247.e15.", pmid: "34171531", doi: "10.1016/j.jvsv.2021.06.010", type: "narrative-review", year: 2022 },
-    { id: "r14", citation: "Araujo DN, Ribeiro CT, Maciel AC, et al. Physical exercise for the treatment of non-ulcerated chronic venous insufficiency. Cochrane Database Syst Rev. 2016;12(12):CD010637.", pmid: "27914110", doi: "10.1002/14651858.CD010637.pub2", type: "systematic-review", year: 2016 }
+    { id: "r14", citation: "Araujo DN, Ribeiro CT, Maciel AC, et al. Physical exercise for the treatment of non-ulcerated chronic venous insufficiency. Cochrane Database Syst Rev. 2023;6(6):CD010637.", pmid: "37314059", doi: "10.1002/14651858.CD010637.pub3", type: "systematic-review", year: 2023 }
   ],
 
   animation: {

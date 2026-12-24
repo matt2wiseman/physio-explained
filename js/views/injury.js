@@ -576,7 +576,7 @@ async function mountHero(inj, stage, fig, token) {
   if (!mount) return fail();
   try {
     stage.replaceChildren();
-    const player = mount(stage, named(anim), { autoplay: false, loop: false, showTitle: false });
+    const player = mount(stage, { ...named(anim), person: inj.id }, { autoplay: false, loop: false, showTitle: false });
     token.player = player;
     stage.dataset.state = "ready";
     if (player?.ready && typeof player.ready.catch === "function") player.ready.catch((e) => { console.warn("[injury] player failed:", e?.message || e); fail(); });

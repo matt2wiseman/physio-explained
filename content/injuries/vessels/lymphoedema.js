@@ -140,7 +140,7 @@ export default {
     functional: ["Dressing, lifting and reaching tasks", "Six-minute walk for general fitness"],
     specialTests: [
       { name: "Limb volume by circumference or water displacement", purpose: "Diagnose and monitor", procedure: "Measure both limbs at fixed points in the same position and calculate volume.", positive: "An increase from baseline or a between-limb difference beyond the agreed local threshold.", refs: [] },
-      { name: "Bioimpedance spectroscopy", purpose: "Detect fluid change early", procedure: "Electrodes compare extracellular fluid between limbs.", positive: "A change from the person's baseline. In an interim analysis of a trial, fewer people monitored this way than by tape progressed to needing decongestive therapy, a difference that was not statistically significant [r8].", refs: ["r8"] },
+      { name: "Bioimpedance spectroscopy", purpose: "Detect fluid change early", procedure: "Electrodes compare extracellular fluid between limbs.", positive: "A change from the person's baseline. In an interim analysis of a trial, fewer people monitored this way than by tape progressed to needing decongestive therapy, a difference that was not statistically significant [r8]. A later analysis of the same trial reported progression to chronic lymphoedema in 5.9% with bioimpedance and 9.8% with tape [r6].", refs: ["r8", "r6"] },
       { name: "Stemmer sign", purpose: "Bedside support for the diagnosis", procedure: "Try to lift a skin fold on the dorsum of the hand or foot at the base of the digits.", positive: "The skin cannot be pinched. A negative sign does not exclude early disease.", sensitivity: "92% against lymphoscintigraphy", specificity: "57%", refs: ["r9", "r10"] },
       { name: "Lymphoscintigraphy or ICG lymphography", purpose: "Confirm lymphatic impairment", procedure: "Medical imaging of tracer transport.", positive: "Delayed transport or backflow into the skin.", refs: [] }
     ],
@@ -168,7 +168,7 @@ export default {
   ],
   redFlags: [
     "Hot, red, spreading skin, fever or feeling unwell: possible cellulitis; same-day medical treatment, emergency care if rigors, confusion or low blood pressure.",
-    "Sudden swelling with pain or colour change: exclude deep vein thrombosis the same day.",
+    "New or sudden one-sided swelling, pain or colour change: exclude deep vein thrombosis the same day, including arm DVT in people with a central line or port. After cancer, also consider recurrence.",
     "Breathlessness or chest pain: call an ambulance or activate the rapid response team.",
     "Rapidly worsening swelling, new pain, weakness or a lump after cancer: refer back to the oncology team urgently.",
     "Arm, face and neck swelling with distended veins or breathlessness: possible superior vena cava obstruction, emergency."
@@ -251,7 +251,7 @@ export default {
         exercises: [
           { name: "Strength maintenance", dosage: "2 days a week", cues: "In the garment if advised" },
           { name: "Preferred aerobic activity", dosage: "Most days, 30 min", cues: "Swimming and walking are popular; cover skin breaks" },
-          { name: "Self-lymphatic drainage", dosage: "10–20 min daily if taught [r2]", cues: "Gentle skin stretch, not deep massage" }
+          { name: "Self-lymphatic drainage", dosage: "Daily if taught, as part of the home program [r2]; often 10–20 min (clinical convention)", cues: "Gentle skin stretch, not deep massage" }
         ],
         progressionCriteria: ["Knows cellulitis and recurrence warning signs", "Garment fits and is replaced on schedule"]
       }
@@ -274,7 +274,9 @@ export default {
     precautions: [
       "Do not use sustained compression with ABPI below 0.6, ankle pressure below 60 mmHg, toe pressure below 30 mmHg or transcutaneous oxygen below 20 mmHg [r12].",
       "Also contraindicated: NYHA IV heart failure, confirmed material allergy, severe diabetic neuropathy or microangiopathy with risk of skin necrosis, and pressure over a superficial arterial bypass; avoid routine use in NYHA III [r12].",
-      "Do not bandage, drain or pump during acute infection, a suspected clot or decompensated heart failure (clinical convention; follow local policy).",
+      "Do not use manual drainage or pneumatic compression during acute cellulitis, a suspected clot or decompensated heart failure (clinical convention; follow local policy).",
+      "Cellulitis: compression is used only together with antibiotic treatment, at a comfortable pressure; some centres wait until fever and systemic symptoms have settled [r12].",
+      "Decompensated heart failure: no bandaging or compression garments until medically stabilised (guidelines summarised in [r12]).",
       "Active cancer in the drainage area: agree manual drainage and pneumatic compression with the oncology team (clinical convention).",
       "Neutropenia and low platelets change load and pressure choices; follow oncology limits."
     ]

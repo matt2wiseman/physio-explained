@@ -534,5 +534,5 @@ export const PRESETS = {
   "ex-prone-lie": { rl: PRONE, x: { neckRot: -50 },
     lat: { neck: -8, hipR: 0, kneeR: 3, ankleR: -50, hipL: 0, kneeL: 3, ankleL: -50, shoulderR: 4, elbowR: 8, shoulderL: 4, elbowL: 8 }, ant: { shoulderR: 14, shoulderL: 14, ankleR: 0, ankleL: 0, kneeR: 0, kneeL: 0 } },
   "ex-residual-limb-extension": { amp: true, side: true, rl: SUP, hints: { towel: true },
-    lat: { neck: 6, hipR: 18, kneeR: 2, ankleR: 0, hipL: 62, kneeL: 122, ankleL: 0, shoulderR: -4, elbowR: 14, shoulderL: -4, elbowL: 14 }, ant: { ...lieAnt } }
+    lat: { neck: 6, hipR: 18, kneeR: 2, ankleR: 0, hipL: 60, kneeL: 145, ankleL: 0, shoulderR: -4, elbowR: 14, shoulderL: -4, elbowL: 14 }, ant: { ...lieAnt } }
 };

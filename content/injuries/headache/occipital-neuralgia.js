@@ -21,7 +21,7 @@ export default {
   overview: "Occipital neuralgia is a nerve pain felt at the back of the head, in the areas supplied by the greater, lesser or third occipital nerves [r1]. Attacks can last seconds to minutes, and the scalp or hair can feel unpleasant or painful when touched [r1].\n\nIt overlaps with cervicogenic headache and migraine, which can also cause neck and occipital pain and may occur together, so careful diagnosis matters [r3,r4].\n\nPhysiotherapy has a plausible role in addressing neck muscle tension, posture, loading habits and confidence, but the research specific to occipital neuralgia is very limited [r5].",
 
   epidemiology: {
-    text: "No population-based studies were identified in a 2025 review of 15 clinic-based studies (579 patients). Pooled results placed presentation in the fifth decade of life, with 73% female [r2]. A narrative review reports an incidence of 3.2% with a peak at 60 to 69 years, so published figures are uncertain [r3].",
+    text: "No population-based studies were identified in a 2025 review of 15 clinic-based studies (579 patients). Pooled results placed presentation in the fifth decade of life, with 73% female [r2]. A narrative review places the peak incidence at 60 to 69 years [r3], which does not match the pooled age, so published figures are uncertain.",
     riskFactors: {
       intrinsic: [
         "Female sex [r2]",
@@ -159,7 +159,7 @@ export default {
     specialTests: [
       { name: "Occipital nerve palpation", purpose: "Reproduce familiar pain", procedure: "Gentle pressure over each nerve and compare sides.", positive: "Tenderness over the affected branch, one supporting criterion [r1].", refs: ["r1"] },
       { name: "Diagnostic occipital nerve block", purpose: "Support the diagnosis (medical)", procedure: "Local anaesthetic around the suspected nerve.", positive: "Temporary relief [r1]; relief also occurs in other headaches, so it is not specific [r3].", refs: ["r1", "r3"] },
-      { name: "Flexion–rotation test", purpose: "Consider an upper cervical source", procedure: "Fully flex the neck in supine and rotate each way.", positive: "Restricted, painful rotation suggests upper cervical involvement, not neuralgia itself.", refs: [] }
+      { name: "Flexion–rotation test", purpose: "Consider an upper cervical source", procedure: "Only after dissection and instability are excluded: fully flex the neck in supine and rotate each way.", positive: "Restricted, painful rotation suggests upper cervical involvement, not neuralgia itself.", refs: [] }
     ],
     clinicalRules: [
       { name: "ICHD-3 criteria", description: "Pain in an occipital nerve territory with at least two of: brief recurring attacks, severe intensity, shooting or stabbing quality; plus scalp dysaesthesia or allodynia and nerve tenderness or trigger points; eased temporarily by nerve block; not better explained otherwise [r1,r3]." }
@@ -188,10 +188,11 @@ export default {
   ],
   redFlags: [
     "Sudden, explosive or worst-ever headache: call emergency services.",
-    "New neck or occipital pain with dizziness, double vision, slurred speech, face or limb weakness or numbness: call emergency services (possible artery dissection or stroke).",
+    "New neck or occipital pain with dizziness, double vision, slurred speech, drooping eyelid or unequal pupils, unsteadiness, face or limb weakness or numbness: call emergency services (possible artery dissection or stroke).",
+    "New, sudden or unfamiliar neck or occipital pain, even without neurological signs and especially after minor neck trauma or strain: same-day medical assessment for artery dissection; do not treat the neck.",
     "Fever, neck stiffness or drowsiness: emergency assessment for meningitis.",
-    "Age over 50 with new headache, jaw pain on chewing or visual change: same-day medical review for giant cell arteritis.",
-    "After significant trauma, or with rheumatoid arthritis or Down syndrome: protect the neck and get urgent imaging for instability.",
+    "Age over 50 with new headache, scalp tenderness or jaw pain on chewing: same-day medical review for giant cell arteritis. Any visual loss or double vision: emergency.",
+    "Neck pain after significant trauma, or with rheumatoid arthritis, Down syndrome or other causes of ligament laxity and a feeling of the head being unsupported, limb tingling, clumsiness or gait change: do not move the neck; immobilise and get urgent imaging for upper cervical instability.",
     "Progressive pain, weight loss, cancer history or new neurological signs: prompt medical investigation."
   ],
 
@@ -199,7 +200,7 @@ export default {
     principles: "Exclude serious and alternative causes, start with conservative care, and use procedures for persisting pain [r3]. Evidence for most treatments is limited.",
     medical: [
       { name: "Pain medicines", description: "Neuropathic pain medicines or simple analgesia chosen by a doctor; limit frequent analgesic use to avoid medication-overuse headache [r3].", evidence: "expert-opinion", recommendation: "consider", refs: ["r3"] },
-      { name: "Occipital nerve block", description: "A meta-analysis of 12 trials in people with occipital headaches (not only neuralgia) found lower pain at 1–6 weeks, with a smaller effect at 12–24 weeks [r8].", evidence: "limited", recommendation: "consider", refs: ["r8", "r3"] },
+      { name: "Occipital nerve block", description: "A meta-analysis of 12 trials in people with occipital headaches (not only neuralgia) found lower pain than before injection at 1–6 weeks, with a smaller change at 12–24 weeks; these before-and-after changes do not show the effect over placebo [r8].", evidence: "limited", recommendation: "consider", refs: ["r8", "r3"] },
       { name: "Pulsed radiofrequency", description: "In a trial of 81 people with occipital neuralgia or migraine with nerve tenderness, it reduced occipital pain more than steroid injection at 6 weeks, with less clear gains in other outcomes [r9].", evidence: "limited", recommendation: "consider", refs: ["r9", "r3"] },
       { name: "Botulinum toxin", description: "Effect is undetermined because blinded studies are lacking [r10].", evidence: "very-limited", recommendation: "consider", refs: ["r10", "r11"] },
       { name: "Occipital nerve stimulation", description: "May be used for medically refractory cases; supporting studies are low-level [r12].", evidence: "limited", recommendation: "consider", refs: ["r12"] },
@@ -211,7 +212,7 @@ export default {
       { name: "Gentle manual therapy", description: "May help muscle tension or a coexisting cervicogenic headache; support is indirect, from cervicogenic headache studies [r14]. Avoid strong pressure on a sensitive nerve.", evidence: "very-limited", recommendation: "consider", refs: ["r14", "r5"] },
       { name: "TENS", description: "Only very low-quality evidence in occipital neuralgia [r5].", evidence: "very-limited", recommendation: "consider", refs: ["r5"] },
       { name: "Acupuncture", description: "A meta-analysis reported benefit over medication; it says further studies are needed to confirm this [r15].", evidence: "very-limited", recommendation: "consider", refs: ["r15"] },
-      { name: "High-velocity upper cervical manipulation during an undiagnosed new headache", description: "Do not use before vascular and structural causes are excluded.", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
+      { name: "High-velocity upper cervical manipulation during an undiagnosed new headache", description: "Do not use before vascular and structural causes are excluded, and not at all with upper cervical instability.", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
     ],
     education: [
       "The pain comes from an irritated nerve; severe pain does not always mean damage.",
@@ -269,7 +270,7 @@ export default {
     criteria: ["Serious causes excluded", "Comfortable functional neck range", "Sport positions tolerated without a flare"],
     tests: ["Sport-specific head checks and positions without a symptom flare within 24 hours (clinical convention)"]
   },
-  prognosis: "Many people respond to conservative care or injections, but relief from blocks is temporary [r3] and some cases persist. Long-term natural history is poorly studied; high-quality evidence is lacking [r2,r13].",
+  prognosis: "Conservative care is the usual first step, followed by injections; relief from local anaesthetic injections is often short-lived [r3] and some cases persist. Long-term natural history is poorly studied; high-quality evidence is lacking [r2,r13].",
   prevention: [
     "No proven prevention",
     "Vary sustained neck positions (clinical convention)",
@@ -286,6 +287,7 @@ export default {
   safety: {
     beforeTreatment: [
       "Vascular, trauma, infection and arteritis screen",
+      "Before any neck movement test, manual therapy or exercise: screen for artery dissection features and for upper cervical instability (trauma, rheumatoid arthritis, Down syndrome, connective tissue disorder)",
       "Neurological examination including cranial nerves",
       "Recent injections, procedures or implanted stimulator and medical instructions",
       "Consent and agreed limits before touching the scalp or neck"
@@ -298,6 +300,8 @@ export default {
     precautions: [
       "No TENS over an implanted stimulator or over the front of the neck",
       "Avoid strong or sustained upper cervical positions",
+      "Suspected dissection or instability: no flexion–rotation test, manipulation, mobilisation, traction or neck exercise until medically cleared",
+      "Neuropathic pain medicines can cause drowsiness and dizziness: check balance before exercise",
       "After a nerve block, numbness can mask pain; keep loading gentle"
     ]
   },

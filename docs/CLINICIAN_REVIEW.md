@@ -12,3 +12,4 @@ Raised by the evidence audits: the literature could not settle these.
 - **N2 brain injury:** safety items labelled convention, including the 10–20 beats/min margin below an implanted defibrillator's rate and 24-hour droplet precautions in meningitis.
 - **C9 lung infections:** return to exercise after myocarditis: the 2025 European guideline says at least 1 month and remission; the American 2022 document says 3–6 months for athletes; 2025 pneumonia guideline details came from a secondary review.
 - **C2 cardiac surgery and valves:** return to sport after myocarditis and with hypertrophic cardiomyopathy; nitrate and defibrillator-shock advice; observation periods.
+- **N8 vestibular and nerve pain:** the bilateral vestibulopathy diagnostic criteria have a 2023 erratum that could not be read (check the test thresholds); trigeminal neuralgia physiotherapy advice is expert opinion only.

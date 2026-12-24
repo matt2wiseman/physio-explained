@@ -84,7 +84,7 @@ Every phase may have `captions: [{ t, text }]` — each caption shows from its `
 - Every pose in the catalogue works in both views, except `ex-*`, which are lateral only. In the `hemi-*`, `arm-drift` and `slump-right` poses the patient's RIGHT side is weak; `stick-walk` holds the stick in the left hand.
 - `hospital-bed`: never position it. It appears by itself with any `bed-*` pose, stays fixed in the room, and its backrest follows `bed-semi`. Put `bed-supine → bed-semi → bed-edge → stand → frame-walk-r` in one actor's keyframes and the person moves between mattress, edge and floor.
 - `chair` without `attach` is the seat itself: `stand → tripod-sit` steps back and sits. `sit-to-stand` starts from it.
-- `walking-frame`, `walking-stick`, `crutches`: list the prop with no `attach` or keyframes; it follows the hands. A walking frame waits where it is first held while the person is in bed, so it stands in front of them; leave it out of phases that are mainly about lying.
+- `walking-frame`, `walking-stick`, `crutches`: list the prop with no `attach` or keyframes; it follows the hands. While the person is in bed a walking frame is parked past the foot end; it rolls to them as they stand up.
 - `drip-stand`, `monitor`, `ventilator`, `oxygen-mask`, `pillow`, `table`, `cup`, `treadmill`, `static-cycle`, `parallel-bars`, `wheelchair`: no placement needed; they are set from the pose that uses them. The ventilator hose and oxygen tubing run to the face.
 - `amputee-stand` hides the right leg below mid-shin. That limb loss then applies to the whole phase: other upright keyframes wear a prosthesis, sitting and lying ones show the residual limb.
 - Allow about 1.2 s or more between lying and `bed-edge`, and between `bed-edge` and `stand`.

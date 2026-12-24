@@ -198,7 +198,7 @@ export function buildTimeline(spec, { warn = () => {}, pace = true } = {}) {
   // the athlete is female when the author says so or the captions do ("she lands…")
   const words = phases.flatMap((p) => p.captions.map((c) => c.text)).join(" ");
   const sex = spec?.sex || (/\b(she|her)\b/i.test(words) ? "f" : "m");
-  return { title: String(spec?.title || "Animation"), duration: start, phases, sex };
+  return { title: String(spec?.title || "Animation"), duration: start, phases, sex, person: spec?.person };
 }
 
 /**

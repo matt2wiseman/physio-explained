@@ -131,7 +131,7 @@ async function loadRenderers(tl, overrides = {}, warn) {
     try {
       const [m3, bd] = await Promise.all([import("./gl/moi3d.js"), import("./gl/body.js")]);
       const kits = new Set(tl.phases.filter((e) => e.type === "moi").flatMap((e) => (e.phase.actors?.length ? e.phase.actors.map((a) => a.kit || "athlete") : ["athlete"])));
-      await Promise.all([...kits].map((k) => bd.loadBody(bd.shapeFor(k, tl.sex)).promise));
+      await Promise.all([...kits].map((k) => bd.loadBody(bd.shapeFor(k, tl.sex, tl.person)).promise));
       out.moi3d = m3;
     } catch (err) { warn(`3-D figure unavailable: ${err?.message || err}`); }
   }
@@ -189,7 +189,7 @@ class Stage {
     this.warn = warn;
     this.rm = reducedMotion;
     this.shared = shared || { moiCams: new Map() };
-    this.shared.moiSamples ||= new Map(); this.shared.sex = timeline.sex;
+    this.shared.moiSamples ||= new Map(); this.shared.sex = timeline.sex; this.shared.person = timeline.person;
     this.docked = false;          // captions docked below the stage → frame the MOI into a taller safe area
     this.renderers = null;
     this.onRedraw = null;
@@ -348,7 +348,7 @@ class Stage {
       const cam = this.cameraFor(slot, entry, shot, res);
       slot.wrap.setAttribute("transform", camTransform(cam));
       const op = clamp(shot.opacity);
-      if (res?.scene3d && this.renderers.moi3d) layers.push({ opacity: op, paint: (w, hh) => this.renderers.moi3d.drawMoi(res.scene3d, cam, w, hh, { sex: this.shared.sex || "m" }) });
+      if (res?.scene3d && this.renderers.moi3d) layers.push({ opacity: op, paint: (w, hh) => this.renderers.moi3d.drawMoi(res.scene3d, cam, w, hh, { sex: this.shared.sex || "m", person: this.shared.person }) });
       else if (res?.paint3d) layers.push({ opacity: op, paint: (w, hh) => res.paint3d(w, hh, cam) });
       if (slot.op !== op) { slot.wrap.style.opacity = op >= 1 ? "" : op.toFixed(3); slot.op = op; }
       if (slot.hidden) { slot.wrap.removeAttribute("display"); slot.hidden = false; }

@@ -12,13 +12,13 @@ export default {
   urgency: "urgent",
   summary: "Sudden, brief, electric-shock facial pain, often set off by light touch, talking or chewing. Medicines come first; surgery helps some. Physiotherapy supports function, not the nerve itself.",
   keyFacts: [
-    { label: "Key features", value: "Sudden, brief, severe attacks in one or more trigeminal divisions [r1], often triggered by trivial stimuli [r2]" },
+    { label: "Key features", value: "Sudden, brief, severe attacks in one or more trigeminal divisions [r7], often triggered by trivial stimuli [r8]" },
     { label: "Divisions", value: "The maxillary (cheek) and mandibular (jaw) branches are most affected [r3]" },
     { label: "Peak age", value: "A systematic review found people aged 37 to 67 most affected, about 3 women to 1 man [r3]" },
     { label: "Imaging", value: "MRI is recommended for everyone, because no clinical feature can exclude a secondary cause [r4]" },
     { label: "First-line care", value: "Carbamazepine or oxcarbazepine; surgery if pain is not controlled or drugs are not tolerated [r4]" }
   ],
-  overview: "Trigeminal neuralgia is a facial pain disorder with sudden, brief and very severe attacks in the territory of the trigeminal nerve [r1]. Ordinary activities such as touching the face can trigger them [r2], so people may avoid washing, shaving, brushing their teeth, talking or eating.\n\nIt is classified as classical (vascular compression that changes the nerve root), secondary (caused by another neurological disease such as a tumour or multiple sclerosis) or idiopathic (no cause found) [r5].\n\nThere is no evidence that physiotherapy treats the neuralgia itself. A physiotherapist's role is to recognise it, refer promptly, separate it from jaw and neck disorders, and help people stay active and safe, including when medicines or surgery affect balance.",
+  overview: "Trigeminal neuralgia is a facial pain disorder with sudden, brief and very severe attacks in the territory of the trigeminal nerve [r7]. Trivial stimuli such as touching the face can trigger them [r8], so people may avoid washing, shaving, brushing their teeth, talking or eating.\n\nIt is classified as classical (vascular compression that changes the nerve root), secondary (caused by another neurological disease such as a tumour or multiple sclerosis) or idiopathic (no cause found) [r5].\n\nThere is no evidence that physiotherapy treats the neuralgia itself. A physiotherapist's role is to recognise it, refer promptly, separate it from jaw and neck disorders, and help people stay active and safe, including when medicines or surgery affect balance.",
 
   epidemiology: {
     text: "A systematic review of three population-based studies found prevalence in women ranging from 0.03% to 0.3%, about three women to every man, with people aged 37 to 67 most affected; the authors noted the evidence base is small [r3]. A recent review describes higher prevalence in women and older people, with variable incidence estimates and some familial cases [r2].",
@@ -42,7 +42,7 @@ export default {
       "Focal demyelination develops in the root [r2,r7].",
       "Sodium channels are altered and fibres become hyperexcitable [r2,r7].",
       "Ordinary touch or movement of the face triggers a volley of impulses.",
-      "The person feels a sudden, brief, electric-shock pain [r1].",
+      "The person feels a sudden, brief, electric-shock pain [r7].",
       "Central pain processing changes over time and may maintain symptoms [r2]."
     ],
     variants: [
@@ -118,8 +118,8 @@ export default {
 
   clinicalPresentation: {
     symptoms: [
-      "Sudden, brief, excruciating attacks in one or more divisions [r1]",
-      "Triggered by light touch, washing, brushing teeth, talking or chewing [r2]",
+      "Sudden, brief, excruciating attacks in one or more divisions [r7]",
+      "Triggered by trivial stimuli [r8] such as light touch, washing, brushing teeth, talking or chewing",
       "Usually one side of the face",
       "Fear of the next attack, avoidance and low mood [r8]"
     ],
@@ -196,16 +196,19 @@ export default {
   ],
   redFlags: [
     "New facial numbness or weakness, hearing loss, double vision or imbalance: urgent medical review for a secondary cause.",
-    "Age over 50 with new head or face pain, jaw pain on chewing or visual change: same-day assessment for giant cell arteritis.",
+    "Onset under about 40 years, pain on both sides, sensory loss, optic neuritis or other past neurological episodes: raise suspicion of multiple sclerosis or a tumour (clinical convention); MRI is needed in every case [r4].",
+    "Sudden severe headache, new weakness, speech change or drooping face: call emergency services.",
+    "Age over 50 with new head or face pain, scalp tenderness or jaw pain on chewing: same-day assessment for giant cell arteritis. Any visual loss or double vision: emergency, go now.",
     "Cannot eat or drink because of attacks: urgent medical care; intravenous treatment exists for severe flares [r4].",
-    "Thoughts of self-harm: act immediately and call emergency services.",
-    "On carbamazepine or oxcarbazepine: rash with fever or mouth sores, new confusion or marked unsteadiness needs urgent medical review."
+    "Suicide risk: severe attacks, low mood and antiseizure medicines all warrant asking directly. Thoughts of self-harm: stay with the person and call emergency services or a crisis team.",
+    "On carbamazepine or oxcarbazepine: any new rash needs same-day medical review; blistering, peeling, or rash with fever, facial swelling or sores in the mouth or eyes is an emergency (possible severe skin reaction) [r12].",
+    "New confusion, severe drowsiness, seizure or worsening headache and nausea on these medicines: urgent blood sodium check, emergency if severe. Fever, sore throat or unexplained bruising: urgent blood count (clinical convention)."
   ],
 
   management: {
     principles: "Confirm the diagnosis and cause, control attacks with medicines, consider surgery early when medicines fail, and support mood, nutrition and activity [r4]. Physiotherapy is supportive and should not provoke triggers.",
     medical: [
-      { name: "Carbamazepine or oxcarbazepine", description: "First-choice long-term medicines [r4]. Physio note: dizziness, drowsiness and unsteadiness can affect exercise and falls risk.", evidence: "moderate", recommendation: "recommended", refs: ["r4"] },
+      { name: "Carbamazepine or oxcarbazepine", description: "First-choice long-term medicines [r4]. The HLA-B*15:02 gene variant greatly raises the risk of severe skin reactions with either drug, and HLA-A*31:01 with carbamazepine [r12]; prescribers may test before starting, particularly in people of Asian ancestry. Both can lower blood sodium, and carbamazepine interacts with many medicines. Physio note: dizziness, drowsiness and unsteadiness can affect exercise and falls risk.", evidence: "moderate", recommendation: "recommended", refs: ["r4", "r12"] },
       { name: "Other or add-on medicines", description: "Lamotrigine, gabapentin, pregabalin, baclofen, phenytoin or botulinum toxin may be used [r4].", evidence: "limited", recommendation: "consider", refs: ["r4"] },
       { name: "Microvascular decompression", description: "First-line surgery for classical disease [r4]. A meta-analysis of 9 studies found the best pain score in 82.9% immediately and 64.7% at last follow-up [r10]. In a five-year cohort, 59% after decompression and 19% on medicines were pain-free without medication; the groups were not randomised, and only 227 of 626 eligible people completed follow-up [r9].", evidence: "moderate", recommendation: "recommended", refs: ["r4", "r9", "r10"] },
       { name: "Neuroablative procedures", description: "Preferred when MRI shows no vascular contact [r4]; facial numbness is a common effect.", evidence: "limited", recommendation: "consider", refs: ["r4"] },
@@ -222,7 +225,7 @@ export default {
     education: [
       "The pain comes from an overexcitable nerve, not from damage to your teeth or jaw.",
       "Effective medicines and operations exist; see a doctor if attacks are not controlled.",
-      "Do not stop antiseizure medicines suddenly.",
+      "Do not stop antiseizure medicines suddenly; get medical advice the same day for a new rash.",
       "Have unexplained tooth pain assessed before any extraction.",
       "Staying gently active helps fitness and mood even when you avoid triggers."
     ]
@@ -291,7 +294,8 @@ export default {
     beforeTreatment: [
       "Confirm a medical diagnosis and MRI plan [r4]",
       "Trigger zones, current attack frequency and consent before touching the head",
-      "Medicines and doses, sedation, dizziness, falls",
+      "Medicines and doses, recent dose changes, rash, sedation, dizziness, falls and latest blood sodium if available",
+      "Mood and any thoughts of self-harm",
       "After surgery: wound, headache, leak, hearing and surgical orders"
     ],
     stopCriteria: [
@@ -317,7 +321,8 @@ export default {
     { id: "r8", citation: "Melek LN, Devine M, Renton T. The psychosocial impact of orofacial pain in trigeminal neuralgia patients: a systematic review. Int J Oral Maxillofac Surg. 2018;47(7):869-878.", pmid: "29526561", doi: "10.1016/j.ijom.2018.02.006", type: "systematic-review", year: 2018 },
     { id: "r9", citation: "Worm J, Heinskou TB, Rochat P, et al. Five-year prospective outcomes of medical management and microvascular decompression in trigeminal neuralgia. J Neurol. 2025;272(10):701.", pmid: "41102594", doi: "10.1007/s00415-025-13447-9", type: "cohort", year: 2025 },
     { id: "r10", citation: "Di Carlo DT, Benedetto N, Perrini P. Clinical outcome after microvascular decompression for trigeminal neuralgia: a systematic review and meta-analysis. Neurosurg Rev. 2022;46(1):8.", pmid: "36481917", doi: "10.1007/s10143-022-01922-0", type: "meta-analysis", year: 2022 },
-    { id: "r11", citation: "Baig Mirza A, Fayez F, Georgiannakis A, et al. Recurrent trigeminal neuralgia following MVD: a meta-analysis of second-line treatment strategies. Neurosurg Focus. 2025;59(3):E16.", pmid: "40889405", doi: "10.3171/2025.6.FOCUS25438", type: "meta-analysis", year: 2025 }
+    { id: "r11", citation: "Baig Mirza A, Fayez F, Georgiannakis A, et al. Recurrent trigeminal neuralgia following MVD: a meta-analysis of second-line treatment strategies. Neurosurg Focus. 2025;59(3):E16.", pmid: "40889405", doi: "10.3171/2025.6.FOCUS25438", type: "meta-analysis", year: 2025 },
+    { id: "r12", citation: "Phillips EJ, Sukasem C, Whirl-Carrillo M, et al. Clinical Pharmacogenetics Implementation Consortium Guideline for HLA Genotype and Use of Carbamazepine and Oxcarbazepine: 2017 Update. Clin Pharmacol Ther. 2018;103(4):574-581.", pmid: "29392710", doi: "10.1002/cpt.1004", type: "clinical-practice-guideline", year: 2018 }
   ],
 
   animation: {
@@ -341,7 +346,7 @@ export default {
           { t: 4.4, text: "The attack is brief, but the person may avoid touching the face afterwards." }
         ]
       },
-      { type: "zoom", label: "Zoom in", duration: 1.5, to: "head", captions: [{ t: 0, text: "Zooming to where the right trigeminal nerve joins the brainstem." }] },
+      { type: "zoom", label: "Zoom in", duration: 1.5, to: "head", captions: [{ t: 0, text: "Zooming to where the left trigeminal nerve joins the brainstem." }] },
       {
         type: "closeup", label: "Vessel on nerve", duration: 9, scene: "brain-base",
         actions: [
@@ -350,9 +355,9 @@ export default {
           { t: 1.2, do: "label", target: "pons", text: "Brainstem (pons)" },
           { t: 2.4, do: "pulse", target: "basilarArtery" },
           { t: 2.6, do: "arrow", at: "trigeminalRoot", dir: "lateral", label: "Vessel pulsing on root" },
-          { t: 3.8, do: "compress", target: "trigeminalNerve", at: 0.2 },
-          { t: 5.6, do: "demyelinate", target: "trigeminalNerve" },
-          { t: 6.8, do: "fire", target: "trigeminalNerve" },
+          { t: 3.8, do: "compress", target: "trigeminalNerve", at: "trigeminalRoot" },
+          { t: 5.6, do: "demyelinate", target: "trigeminalNerve", at: "trigeminalRoot" },
+          { t: 6.8, do: "fire", target: "trigeminalNerve", at: "trigeminalRoot" },
           { t: 6.8, do: "pain", at: "trigeminalRoot" }
         ],
         captions: [

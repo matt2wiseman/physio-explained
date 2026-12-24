@@ -19,7 +19,7 @@ export function personFor(kit, sex, id) {
   let h = 2166136261; for (const c of String(id)) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
   const pick = (n, salt) => { let x = Math.imul(h ^ salt, 2654435761); x ^= x >>> 15; x = Math.imul(x, 2246822519); x ^= x >>> 13; return (x >>> 0) % n; };
   const old = kit === "patient-older", f = sex === "f" || pick(2, 11) === 0, tone = pick(4, 23), cloth = WEAR[pick(3, 37)];
-  const hair = old ? ["#b9b7b4", "#8b8783", "#d6d3cf"][pick(3, 53)] : (tone > 1 ? ["#120d0b", "#1b1310", "#6f6a66"] : ["#4a2d1b", "#17100d", "#7c7772"])[pick(3, 53)];
+  const hair = old ? ["#a5a29e", "#5f5b57", "#7d6f62"][pick(3, 53)] : (tone > 1 ? ["#120d0b", "#1b1310", "#6f6a66"] : ["#4a2d1b", "#17100d", "#7c7772"])[pick(3, 53)];
   return { body: f ? (old ? "older" : "athlete-f") : "athlete-m", look: { ...LOOKS[old ? "patient-older" : "patient"], ...cloth, skin: ["#d6b19c", "#c0967a", "#94694f", "#684634"][tone], hair, beard: f ? 0 : [0, .35, .8][pick(3, 71)], seed: 30 + pick(40, 97) } };
 }
 const WEAR = [{ shirt: "#8fb3c6", shirt2: "#dfeaf0", pants: "#7d9fb4" }, { shirt: "#94b59c", shirt2: "#e4eee4", pants: "#7f9f88" }, { shirt: "#ab9dbd", shirt2: "#ece6f1", pants: "#9285a5" }];
