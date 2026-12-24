@@ -1,18 +1,24 @@
 // Injury content validator. Shared by scripts/build.mjs and tests. OWNER: head of QC.
 import * as A from "../../js/anim/catalogue.js";
 
-export const REGIONS = ["hip-groin", "thigh", "knee", "lower-leg", "ankle", "foot", "shoulder", "arm", "elbow", "wrist-hand", "cervical", "thoracic", "lumbar", "pelvis", "chest-abdomen", "head-face", "general"];
+export const REGIONS = ["hip-groin", "thigh", "knee", "lower-leg", "ankle", "foot", "shoulder", "arm", "elbow", "wrist-hand", "cervical", "thoracic", "lumbar", "pelvis", "chest-abdomen", "head-face", "general",
+  "brain", "headache", "vestibular", "spinal-cord", "nerve-muscle", "heart", "vessels", "lungs", "critical-care", "surgery", "medical"];
+export const CATEGORIES = ["musculoskeletal", "neurological", "cardiorespiratory", "hospital"];
 export const BODY_AREAS = {
   "lower-limb": ["hip-groin", "thigh", "knee", "lower-leg", "ankle", "foot"],
   "upper-limb": ["shoulder", "arm", "elbow", "wrist-hand"],
   "spine": ["cervical", "thoracic", "lumbar"],
   "trunk": ["pelvis", "chest-abdomen"],
   "head": ["head-face"],
-  "general": ["general"]
+  "general": ["general"],
+  "nervous-system": ["brain", "headache", "vestibular", "spinal-cord", "nerve-muscle"],
+  "heart-lungs": ["heart", "vessels", "lungs"],
+  "hospital-care": ["critical-care", "surgery", "medical"]
 };
 export const bodyAreaOf = (region) => Object.keys(BODY_AREAS).find((k) => BODY_AREAS[k].includes(region)) || "general";
-export const TISSUES = ["ligament", "tendon", "muscle", "bone", "cartilage", "meniscus", "labrum", "joint-capsule", "nerve", "bursa", "disc", "fascia", "fat-pad", "physis", "vascular", "brain", "vestibular", "multiple"];
-export const MECHANISMS = ["contact", "non-contact", "overuse", "fall", "collision", "degenerative", "insidious", "traction", "compression"];
+export const TISSUES = ["ligament", "tendon", "muscle", "bone", "cartilage", "meniscus", "labrum", "joint-capsule", "nerve", "bursa", "disc", "fascia", "fat-pad", "physis", "vascular", "brain", "vestibular", "spinal-cord", "heart", "lung", "airway", "skin", "lymphatic", "kidney", "immune", "multiple"];
+export const MECHANISMS = ["contact", "non-contact", "overuse", "fall", "collision", "degenerative", "insidious", "traction", "compression",
+  "vascular", "infective", "autoimmune", "neurodegenerative", "genetic", "metabolic", "surgical", "immobility", "neoplastic", "functional", "environmental"];
 export const REF_TYPES = ["clinical-practice-guideline", "consensus-statement", "systematic-review", "meta-analysis", "rct", "cohort", "case-control", "cross-sectional", "diagnostic-accuracy", "biomechanical", "basic-science", "narrative-review", "textbook", "other"];
 export const EVIDENCE = ["strong", "moderate", "limited", "very-limited", "conflicting", "expert-opinion"];
 export const RECOMMENDATION = ["recommended", "consider", "not-recommended"];
@@ -172,6 +178,13 @@ export function validateInjury(inj, { catalogue, file, folderRegion }) {
     if (!catalogue.some((c) => c.id === r)) E(`related[${i}]`, `"${r}" not in catalogue`);
     if (r === inj.id) E(`related[${i}]`, "cannot reference itself");
   });
+
+  // ---- safety (medical conditions): what to check before treating, and when to stop ----
+  const medical = cat && cat.categories?.[0] !== "musculoskeletal" && ["nervous-system", "heart-lungs", "hospital-care"].includes(bodyAreaOf(cat.region));
+  if (inj.safety !== undefined || medical) {
+    if (!inj.safety || typeof inj.safety !== "object") E("safety", "required for neurological, cardiorespiratory and hospital conditions");
+    else { arr("safety.beforeTreatment", inj.safety.beforeTreatment, { min: 3, of: "string" }); arr("safety.stopCriteria", inj.safety.stopCriteria, { min: 3, of: "string" }); arr("safety.precautions", inj.safety.precautions, { min: 1, of: "string" }); }
+  }
 
   // ---- references & citations ----
   const refIds = new Set();

@@ -58,10 +58,10 @@ if (!CHECK && !ONLY) {
   mkdirSync(outDir, { recursive: true });
   const index = [];
   for (const { inj } of ok) {
-    const full = { ...inj, bodyArea: bodyAreaOf(inj.region) };
+    const full = { ...inj, bodyArea: bodyAreaOf(inj.region), categories: catalogue.find((c) => c.id === inj.id)?.categories || ["musculoskeletal"] };
     writeFileSync(join(outDir, `${inj.id}.json`), JSON.stringify(full));
     index.push({
-      id: inj.id, name: inj.name, shortName: inj.shortName, aka: inj.aka, region: inj.region, bodyArea: full.bodyArea,
+      id: inj.id, name: inj.name, shortName: inj.shortName, aka: inj.aka, region: inj.region, bodyArea: full.bodyArea, categories: full.categories,
       tissues: inj.tissues, onset: inj.onset, mechanismType: inj.mechanismType, populations: inj.populations, sports: inj.sports,
       urgency: inj.urgency, summary: inj.summary, keyFacts: inj.keyFacts, related: inj.related,
       grading: inj.grading?.system || null,
@@ -80,11 +80,11 @@ if (!CHECK && !ONLY) {
   renameSync(outDir, finalDir);
   index.sort((a, b) => a.name.localeCompare(b.name));
   writeFileSync(join(ROOT, "data/index.json"), JSON.stringify(index));
-  const regions = {};
-  for (const e of index) regions[e.region] = (regions[e.region] || 0) + 1;
+  const regions = {}, categories = {};
+  for (const e of index) { regions[e.region] = (regions[e.region] || 0) + 1; for (const k of e.categories) categories[k] = (categories[k] || 0) + 1; }
   writeFileSync(join(ROOT, "data/meta.json"), JSON.stringify({
     builtAt: new Date().toISOString(), injuries: index.length, planned: catalogue.length,
-    references: index.reduce((s, e) => s + e.refCount, 0), regions
+    references: index.reduce((s, e) => s + e.refCount, 0), regions, categories
   }, null, 1));
   console.log(`wrote data/index.json (${index.length} injuries), data/meta.json, data/injuries/*.json`);
 }

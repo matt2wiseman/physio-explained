@@ -1,0 +1,24 @@
+# Expansion plan: neurological, cardiorespiratory and hospital conditions
+
+Requested by the site owner on 2026-12-24. This file is the running log: whoever resumes the work starts here.
+
+**Ask:** a drop-down at the top of the site for the kind of condition; a neurological section (vestibular, migraine, concussion, headache, stroke…);
+a cardiovascular section (all heart and lung conditions); every hospital condition physiotherapists are involved in; the same standards
+and system as the first 131 pages (writers, evidence audit, 3-D animations); continue until finished and all checks have run.
+
+## Scope
+`content/catalogue.json` is the list. Every entry has `categories` (first = main tab). New pages: agents N1–N12 (neurological), C1–C12 (heart, lungs, vessels; C12 also writes four fractures seen on wards), H1–H7 (hospital).
+The 37 other unwritten musculoskeletal pages are NOT part of this request.
+
+## Steps
+- [x] Contract: categories, regions, `safety` schema, scenes, tissues, poses, props, validator, `docs/MEDICAL_BRIEF.md`
+- [ ] Engine: E1 body scenes · E2 brain, nerve and surgical scenes · E3 close-up actions · E4 heart and lung tissues · E5 nervous-system tissues · E6 poses, props, ward · E7 other tissues
+- [ ] Platform: header drop-down, category filter and landing pages, home, search, labels, `safety` section
+- [ ] Writers: 31 batches (see catalogue `agent`; a page is done when its file exists and `node scripts/build.mjs --check --only <id>` has no errors)
+- [ ] Evidence audit of every new page: numbers against the cited abstracts, PMIDs, `safety` thresholds
+- [ ] Look at every new animation (`tools/render-anim.mjs`), fix, check on phone width
+- [ ] Glossary, body map/healing links, docs, About page counts
+- [ ] `npm run validate`, `npm run build`, `tools/scan-render.sh k/4`, `tests/smoke.mjs --part k/4`; push to `claude/epic-hopper-mso73t` and `claude/physio-explained-site`
+- [ ] Delete the hourly restart task and report
+
+## Log

@@ -51,6 +51,9 @@ function warner(ctx) {
 }
 
 /* ================================================================== scene loading */
+/** Organ, brain and hospital scenes exist in 3-D only (assets/3d/scene-<id>.bin). */
+const MEDICAL_SCENES = new Set(["heart-anterior", "heart-chambers", "lungs-anterior", "upper-airway", "brain-lateral", "brain-deep", "brain-base", "head-trigeminal", "face-nerve", "spinal-cord", "leg-vessels", "residual-limb",
+  "skin-layers", "abdomen-anterior", "hip-replacement", "knee-replacement", "axilla-lymph"]);
 const SCENE_CACHE = new Map();
 export function registerScene(scene) { if (scene && scene.id) SCENE_CACHE.set(scene.id, { status: "ready", scene, promise: Promise.resolve(scene) }); }
 export function loadScene(id) {
@@ -1486,6 +1489,7 @@ export function renderCloseupFrame(g, phase, t, ctx = {}) {
       if (ent && ent.status === "loading" && typeof ctx.requestRender === "function" && !ent.waiters.includes(ctx.requestRender)) ent.waiters.push(ctx.requestRender);
       void pr; drawPlaceholder(g, null, "Loading close-up…"); return fallback;
     }
+    if (e.status === "missing" && MEDICAL_SCENES.has(id)) { drawPlaceholder(g, null, "The 3-D view needs WebGL 2. Follow the captions below."); return fallback; }   // 3-D-only scene
     if (e.status === "missing") { warn(`scene "${id}" could not be loaded (${e.error && e.error.message}) — placeholder drawn`); drawPlaceholder(g, null, `Close-up “${id}” unavailable`); return fallback; }
     return drawFrame(g, e.scene, phase, num(t, 0), ctx, warn);
   } catch (err) {

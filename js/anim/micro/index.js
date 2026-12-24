@@ -95,15 +95,20 @@ export const STAGE_LABELS = {
   "endolymph-drag": "Endolymph drag", repositioned: "Repositioned"
 };
 const KIND = {
-  injury: ["overload", "failure", "fracture", "tear", "impact", "microdamage", "eccentric-overstretch", "sarcomere-disruption",
+  injury: ["endothelial-injury", "plaque", "plaque-rupture", "thrombosis", "downstream-ischaemia", "stasis", "thrombus", "propagation", "embolism", "valve-failure", "microthrombi", "hypoperfusion", "obstruction",
+    "failing", "arrhythmia", "surfactant-loss", "collapse", "wall-destruction", "embolic-dead-space", "bronchospasm", "mucus-plug", "ciliary-loss", "dilatation", "occlusion", "energy-failure", "excitotoxicity",
+    "infarct-core", "conduction-block", "axon-loss", "neurone-loss", "dopamine-loss", "protein-clumping", "protein-build-up", "tangles", "synapse-loss", "network-failure", "spreading-depression", "sensitisation",
+    "antibody-block", "reduced-transmission", "denervation", "fibre-atrophy", "hair-cell-loss", "asymmetry", "endolymph-pressure", "catabolism", "membrane-fragility", "atrophy", "fat-infiltration", "pressure", "burn",
+    "arthritic", "loosening", "mutation", "invasion", "hyperfiltration", "scarring", "uraemia", "failed-constriction", "pooling", "schwann-overgrowth", "nerve-compression", "overload", "failure", "fracture", "tear", "impact", "microdamage", "eccentric-overstretch", "sarcomere-disruption",
     "microtears", "chondrocyte-death", "matrix-loss", "degeneration", "degenerative", "disrepair", "stress-fracture",
     "stress-reaction", "resorption-exceeds-formation", "white-zone-no-healing", "compression", "ischaemia", "demyelination",
     "axonal-injury", "wallerian-degeneration", "annular-fissure", "nucleus-migration", "herniation", "friction",
     "axonal-stretch", "ionic-flux", "energy-crisis", "traction", "separation", "pressure-rise", "venous-occlusion",
     "necrosis", "dislodged", "canal-migration", "endolymph-drag", "contracture"],
   bleed: ["haemorrhage", "haematoma"],
-  inflame: ["inflammation", "reactive", "effusion", "swelling", "fibrosis"],
-  heal: ["proliferation", "remodelling", "load-adaptation", "satellite-activation", "regeneration", "scar", "soft-callus",
+  inflame: ["infection", "cytokine-storm", "capillary-leak", "protein-rich-oedema", "exudate", "oedema", "trigger", "mucus-hypersecretion", "immune-attack", "cgrp-release", "vessel-dilatation", "clot-and-inflammation", "inflammation", "reactive", "effusion", "swelling", "fibrosis"],
+  heal: ["reperfusion", "stabilised", "anticoagulated", "recanalised", "training-adaptation", "decongestion", "recruitment", "airway-clearance", "bronchodilation", "plasticity", "remyelination", "levodopa",
+    "exercise-plasticity", "reserve", "reinnervation", "treatment", "compensation", "resistance-training", "regrowth", "granulation", "epithelialisation", "woven-bone", "osseointegration", "dialysis", "compression-and-training", "proliferation", "remodelling", "load-adaptation", "satellite-activation", "regeneration", "scar", "soft-callus",
     "hard-callus", "healing", "fibrocartilage-fill", "red-zone-healing", "thickening", "resorption", "resolution", "recovery",
     "decompression", "repositioned"]
 };
@@ -683,6 +688,9 @@ export function stageAt(phase, t) {
 }
 
 /* ------------------------------------------------------------------ module loading */
+/** Medical tissues exist in 3-D only; without WebGL 2 one shared module draws a labelled card for all of them. */
+export const MEDICAL_TISSUES = ["artery", "vein", "microcirculation", "lymphatic", "myocardium", "alveolus", "airway-wall", "brain-ischaemia", "cns-myelin", "dopamine-synapse", "neurodegeneration",
+  "trigeminovascular", "neuromuscular-junction", "vestibular-hair-cell", "muscle-wasting", "skin", "bone-implant", "tumour", "kidney-filter", "autonomic-vessel", "cochlear-schwann"];
 const _mods = new Map(); // tissue → { mod, promise, failed }
 const _badTissue = new Set();
 export function preloadMicro(tissue) {
@@ -690,7 +698,7 @@ export function preloadMicro(tissue) {
   let rec = _mods.get(tissue);
   if (!rec) {
     rec = { mod: null, failed: false, promise: null };
-    rec.promise = import(`./${tissue}.js`).then((m) => {
+    rec.promise = import(MEDICAL_TISSUES.includes(tissue) ? "./medical.js" : `./${tissue}.js`).then((m) => {
       const mod = m.default || m;
       if (typeof mod.render !== "function") throw new Error("module has no render()");
       rec.mod = mod; return mod;

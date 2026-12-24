@@ -1,7 +1,7 @@
 {
- "builtAt": "2026-12-24T05:24:39.294Z",
+ "builtAt": "2026-12-24T06:45:14.509Z",
  "injuries": 131,
- "planned": 174,
+ "planned": 292,
  "references": 2127,
  "regions": {
   "hip-groin": 12,
@@ -19,5 +19,10 @@
   "elbow": 8,
   "chest-abdomen": 8,
   "pelvis": 2
+ },
+ "categories": {
+  "musculoskeletal": 129,
+  "hospital": 7,
+  "neurological": 13
  }
 }

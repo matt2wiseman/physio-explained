@@ -94,15 +94,33 @@ export const POSE_PRESETS = {
   "ex-press-up": "Push-up", "ex-overhead-press": "Overhead press", "ex-prone-y": "Prone Y raise", "ex-wrist-extension": "Seated wrist extension with dumbbell (forearm supported)",
   "ex-wrist-flexion": "Seated wrist flexion with dumbbell", "ex-grip": "Grip squeeze", "ex-chin-tuck": "Supine cranio-cervical flexion (chin nod)", "ex-neck-isometric": "Seated neck isometric",
   "ex-thoracic-extension": "Thoracic extension over foam roller", "ex-cat-camel": "Quadruped cat–camel", "ex-prone-press-up": "Prone press-up (lumbar extension)",
-  "ex-knee-to-chest": "Supine knee to chest", "ex-slump-glide": "Seated slump sciatic nerve glide", "ex-median-nerve-glide": "Median nerve glide", "ex-farmer-carry": "Farmer carry"
+  "ex-knee-to-chest": "Supine knee to chest", "ex-slump-glide": "Seated slump sciatic nerve glide", "ex-median-nerve-glide": "Median nerve glide", "ex-farmer-carry": "Farmer carry",
+  // — medical and neurological presentations (both views) —
+  "hemi-stand": "Standing with right-sided weakness: right arm flexed and adducted, weight on the left leg", "hemi-walk-swing": "Hemiparetic gait, right leg swinging round stiffly, right arm flexed", "hemi-walk-stance": "Hemiparetic gait, short stance on the right leg, left leg stepping",
+  "arm-drift": "Both arms held out in front, right arm drifting down (stroke screen)", "slump-right": "Seated, slumping towards the weak right side", "collapse": "Collapsed on the floor on the back, limbs loose",
+  "parkinson-stand": "Parkinsonian stoop: trunk, elbows and knees flexed", "parkinson-shuffle-r": "Parkinsonian shuffle, short right step, no arm swing", "parkinson-shuffle-l": "Parkinsonian shuffle, short left step, no arm swing", "freeze": "Freezing of gait: trunk tipping forward over stuck feet",
+  "ataxic-walk-r": "Wide-based unsteady walking, right step, arms out", "ataxic-walk-l": "Wide-based unsteady walking, left step, arms out", "dizzy-sway": "Standing unsteadily, one hand to the head, other reaching for support", "head-hold": "Standing or sitting-height hands pressed to both temples (headache)", "sit-head-hold": "Sitting, bent forward, head in hands",
+  "foot-drop-walk": "High-stepping gait, right foot hanging down", "crouch-gait": "Crouch gait: hips and knees flexed, on forefeet", "waddling-gait": "Waddling gait with lumbar lordosis", "gowers": "Rising from the floor by walking hands up the thighs",
+  "chest-clutch": "Standing, fist held to the centre of the chest", "sit-chest-clutch": "Sitting, fist held to the centre of the chest", "tripod-sit": "Sitting leaning forward, forearms on thighs, breathless", "tripod-stand": "Standing leaning forward, hands on thighs or a support, breathless",
+  "cough": "Sitting forward, coughing, hand to the mouth", "faint": "Standing, knees buckling, head dropping", "calf-hold": "Sitting, holding a painful right calf", "claudication-stop": "Stopped walking, leaning to rub the right calf",
+  // — hospital positions (both views; use with prop "hospital-bed" where a bed is meant) —
+  "bed-supine": "Lying flat on a hospital bed", "bed-semi": "Lying propped up at about 45° in a hospital bed", "bed-side": "Side-lying in a hospital bed", "bed-prone": "Lying prone in a hospital bed (proning)", "bed-edge": "Sitting on the edge of a hospital bed, feet down",
+  "sit-to-stand": "Half-way up from a chair, trunk forward", "frame-walk-r": "Walking with a frame, right step", "frame-walk-l": "Walking with a frame, left step", "stick-walk": "Walking with a stick in the left hand", "wheelchair-sit": "Sitting in a wheelchair, hands on the rims",
+  "amputee-stand": "Standing on the left leg with right below-knee limb loss", "tilt-stand": "Supported standing (tilt table or standing frame)",
+  // — neurological, cardiorespiratory and hospital exercises (lateral) —
+  "ex-sit-to-stand": "Sit-to-stand from a chair", "ex-bed-ankle-pump": "Supine ankle pumps", "ex-bed-bridge": "Bridge on a bed", "ex-bed-roll": "Rolling to the side in bed", "ex-bed-cycle": "In-bed cycling", "ex-edge-sit-balance": "Sitting balance on the edge of the bed, reaching",
+  "ex-deep-breathing": "Sitting upright, hands on lower ribs, deep breathing", "ex-huff": "Sitting forward, forced expiration (huff)", "ex-splint-cough": "Sitting, pillow held to a wound while coughing", "ex-pursed-lip": "Leaning forward on a support, pursed-lip breathing", "ex-imt": "Sitting, breathing through a hand-held trainer",
+  "ex-march": "Marching on the spot", "ex-weight-shift": "Standing weight shift over the right leg", "ex-tandem-stand": "Heel-to-toe standing", "ex-tandem-walk": "Heel-to-toe walking", "ex-reach-forward": "Standing forward reach", "ex-step-over": "Stepping over an obstacle", "ex-treadmill-walk": "Walking on a treadmill", "ex-static-cycle": "Stationary cycling", "ex-arm-cycle": "Seated arm cycling",
+  "ex-gaze-stability": "Standing, eyes fixed on a thumb held out in front while the head turns", "ex-dix-hallpike": "Head-hanging position on a plinth", "ex-task-reach": "Sitting at a table, reaching for a cup with the right hand", "ex-prone-lie": "Prone lying for a hip flexor stretch", "ex-residual-limb-extension": "Supine hip extension over a towel roll (residual limb)"
 };
 
-export const KITS = ["athlete", "opponent", "older-adult", "child", "worker"];
-export const ENVIRONMENTS = ["plain", "pitch", "court", "track", "gym", "road", "home", "stairs", "snow", "office", "car", "climbing-wall", "dance-studio", "pool"];
+export const KITS = ["athlete", "opponent", "older-adult", "child", "worker", "patient", "patient-older"];
+export const ENVIRONMENTS = ["plain", "pitch", "court", "track", "gym", "road", "home", "stairs", "snow", "office", "car", "climbing-wall", "dance-studio", "pool", "hospital-ward", "icu", "rehab-gym"];
 export const PROPS = [
   "ball-soccer", "ball-basketball", "ball-rugby", "ball-cricket", "ball-tennis", "ball-volleyball", "racquet", "cricket-bat", "golf-club",
   "barbell", "dumbbell", "kettlebell", "box", "plyo-box", "step", "kerb", "hurdle", "skis", "bike", "car-seat", "chair", "desk", "bench",
-  "resistance-band", "mat", "foam-roller", "wall", "climbing-hold", "stairs", "ice-patch", "hammer", "keyboard"
+  "resistance-band", "mat", "foam-roller", "wall", "climbing-hold", "stairs", "ice-patch", "hammer", "keyboard",
+  "hospital-bed", "walking-frame", "walking-stick", "crutches", "wheelchair", "drip-stand", "monitor", "ventilator", "pillow", "treadmill", "static-cycle", "table", "cup", "oxygen-mask", "parallel-bars"
 ];
 export const FORCE_DIRS = ["up", "down", "forward", "backward", "medial", "lateral", "toward-viewer", "away-from-viewer"];
 
@@ -116,16 +134,21 @@ export const STRUCTURE_TYPES = {
   tendon:    ["stretch", "tear", "avulse", "degenerate", "thicken", "calcify"],
   muscle:    ["contract", "stretch", "strain", "haematoma", "ossify", "atrophy", "spasm"],
   cartilage: ["tear", "compress", "lesion", "degenerate"],
-  nerve:     ["compress", "stretch", "irritate", "entrap"],
-  vessel:    ["compress", "tear", "occlude"],
+  nerve:     ["compress", "stretch", "irritate", "entrap", "demyelinate", "degenerate", "fire"],
+  vessel:    ["compress", "tear", "occlude", "narrow", "clot", "embolise", "dilate", "rupture", "dissect", "spasm", "stent", "flow"],
   bursa:     ["compress"],
   disc:      ["herniate", "degenerate", "fissure", "compress"],
   capsule:   ["tighten", "stretch", "tear"],
   fatpad:    ["impinge"],
   fascia:    ["tear", "thicken", "degenerate"],
-  space:     ["bleed", "effuse", "pressure"],
+  space:     ["bleed", "effuse", "pressure", "air"],
   physis:    ["separate", "fracture", "stress"],
-  brain:     ["accelerate", "shear", "bruise"],
+  brain:     ["accelerate", "shear", "bruise", "infarct", "bleed", "atrophy", "lesion", "oedema", "wave", "activate"],
+  organ:     ["infarct", "consolidate", "collapse", "fibrose", "atrophy", "bleed", "oedema", "beat", "breathe", "dilate", "hypertrophy", "fibrillate", "lesion", "resect", "recover"],
+  airway:    ["constrict", "plug", "clear", "widen", "collapse", "aspirate"],
+  valve:     ["stenose", "leak", "vegetate", "replace"],
+  skin:      ["burn", "ulcerate", "incise", "graft", "heal"],
+  implant:   ["insert", "loosen"],
   particles: ["scatter"]
 };
 export const FRACTURE_PATTERNS = ["transverse", "oblique", "spiral", "comminuted", "avulsion", "stress", "compression", "greenstick", "buckle", "physeal", "impaction", "wedge"];
@@ -635,6 +658,160 @@ export const SCENES = {
       vasaNervorum: ["vessel", "Vasa nervorum"]
     },
     anchors: { tunnelEntry: "tunnel entry", tunnelCentre: "tunnel centre", tunnelExit: "tunnel exit", proximalNerve: "proximal nerve", distalNerve: "distal nerve" }
+  },
+  // ---- organ, brain and hospital scenes (3-D only; without WebGL 2 the player shows a labelled card) ----
+  "heart-anterior": {
+    title: "Heart and great vessels — front view", view: "anterior", side: "midline",
+    structures: {
+      leftVentricle: ["organ", "Left ventricle"], rightVentricle: ["organ", "Right ventricle"], leftAtrium: ["organ", "Left atrium"], rightAtrium: ["organ", "Right atrium"], aorta: ["vessel", "Aorta"], pulmonaryTrunk: ["vessel", "Pulmonary trunk"], superiorVenaCava: ["vessel", "Superior vena cava"], inferiorVenaCava: ["vessel", "Inferior vena cava"], leftAnteriorDescending: ["vessel", "Left anterior descending artery"], circumflexArtery: ["vessel", "Circumflex artery"], rightCoronaryArtery: ["vessel", "Right coronary artery"], pericardium: ["space", "Pericardial sac"], sternum: ["bone", "Sternum"]
+    },
+    anchors: {
+      proximalLAD: "proximal LAD (plaque and clot site)", midRCA: "middle of the right coronary artery", proximalCircumflex: "proximal circumflex", anteriorWall: "anterior wall of the left ventricle", apex: "apex of the heart", inferiorWall: "inferior wall", sinoatrialNode: "sinoatrial node", leftAtrialAppendage: "left atrial appendage (clot site in AF)", aorticRoot: "aortic root", ascendingAorta: "ascending aorta", aorticArch: "aortic arch", rightVentricleApex: "pacing lead tip site", sternumMid: "middle of the sternum (sternotomy)"
+    }
+  },
+  "heart-chambers": {
+    title: "Heart — cutaway of the four chambers and valves", view: "anterior", side: "midline",
+    structures: {
+      leftVentricleWall: ["organ", "Left ventricular wall"], rightVentricleWall: ["organ", "Right ventricular wall"], septum: ["organ", "Interventricular septum"], leftAtrium: ["organ", "Left atrium"], rightAtrium: ["organ", "Right atrium"], aorticValve: ["valve", "Aortic valve"], mitralValve: ["valve", "Mitral valve"], tricuspidValve: ["valve", "Tricuspid valve"], pulmonaryValve: ["valve", "Pulmonary valve"], aorta: ["vessel", "Aorta"], pulmonaryTrunk: ["vessel", "Pulmonary trunk"], pulmonaryVeins: ["vessel", "Pulmonary veins"], venaCava: ["vessel", "Vena cavae"], leftVentricleCavity: ["space", "Left ventricular cavity"], rightVentricleCavity: ["space", "Right ventricular cavity"], pacingLead: ["implant", "Pacing lead"]
+    },
+    anchors: {
+      leftVentricleCentre: "centre of the left ventricle", rightVentricleCentre: "centre of the right ventricle", septumMid: "middle of the septum", atrialSeptum: "atrial septum", ventricularSeptum: "membranous ventricular septum (VSD site)", sinoatrialNode: "sinoatrial node", atrioventricularNode: "atrioventricular node", aorticValveCentre: "aortic valve opening", mitralValveCentre: "mitral valve opening", leftAtrialAppendage: "left atrial appendage", outflowTract: "left ventricular outflow tract"
+    }
+  },
+  "lungs-anterior": {
+    title: "Lungs, airways and pleura — front view", view: "anterior", side: "midline",
+    structures: {
+      rightUpperLobe: ["organ", "Right upper lobe"], rightMiddleLobe: ["organ", "Right middle lobe"], rightLowerLobe: ["organ", "Right lower lobe"], leftUpperLobe: ["organ", "Left upper lobe"], leftLowerLobe: ["organ", "Left lower lobe"], trachea: ["airway", "Trachea"], mainBronchi: ["airway", "Main bronchi"], bronchialTree: ["airway", "Bronchial tree"], pulmonaryArteries: ["vessel", "Pulmonary arteries"], pulmonaryVeins: ["vessel", "Pulmonary veins"], rightPleuralSpace: ["space", "Right pleural space"], leftPleuralSpace: ["space", "Left pleural space"], diaphragm: ["muscle", "Diaphragm"], ribs: ["bone", "Ribs"], intercostals: ["muscle", "Intercostal muscles"], heart: ["organ", "Heart"]
+    },
+    anchors: {
+      carina: "carina", rightLowerBronchus: "right lower lobe bronchus (aspiration path)", leftLowerBronchus: "left lower lobe bronchus", rightBase: "right lung base", leftBase: "left lung base", rightApex: "right apex", leftApex: "left apex", rightHilum: "right hilum", leftHilum: "left hilum", rightPulmonaryArtery: "right pulmonary artery", leftPulmonaryArtery: "left pulmonary artery", saddle: "bifurcation of the pulmonary trunk (saddle embolus)", rightCostophrenicAngle: "right costophrenic angle", leftCostophrenicAngle: "left costophrenic angle", rightDome: "right dome of the diaphragm", peripheralNodule: "peripheral right upper lobe nodule", ribFractureSite: "lateral right rib 6"
+    }
+  },
+  "upper-airway": {
+    title: "Throat and larynx — side view cutaway", view: "lateral", side: "midline",
+    structures: {
+      tongue: ["muscle", "Tongue"], softPalate: ["muscle", "Soft palate"], epiglottis: ["cartilage", "Epiglottis"], vocalFolds: ["muscle", "Vocal folds"], larynx: ["cartilage", "Larynx"], pharynx: ["airway", "Pharynx"], trachea: ["airway", "Trachea"], oesophagus: ["airway", "Oesophagus"], mandible: ["bone", "Mandible"], cervicalSpine: ["bone", "Cervical spine"], tracheostomyTube: ["implant", "Tracheostomy tube"]
+    },
+    anchors: {
+      retropalatal: "airway behind the soft palate", tongueBase: "airway behind the tongue base", glottis: "gap between the vocal folds", laryngealInlet: "laryngeal inlet", tracheostomySite: "front of the trachea at rings 2–3", upperOesophagus: "upper oesophagus"
+    }
+  },
+  "brain-lateral": {
+    title: "Brain and its arteries — left side view", view: "lateral", side: "L",
+    structures: {
+      frontalLobe: ["brain", "Frontal lobe"], motorCortex: ["brain", "Motor cortex (precentral gyrus)"], sensoryCortex: ["brain", "Sensory cortex (postcentral gyrus)"], parietalLobe: ["brain", "Parietal lobe"], temporalLobe: ["brain", "Temporal lobe"], occipitalLobe: ["brain", "Occipital lobe"], languageArea: ["brain", "Broca's area"], cerebellum: ["brain", "Cerebellum"], brainstem: ["brain", "Brainstem"], middleCerebralArtery: ["vessel", "Middle cerebral artery"], internalCarotidArtery: ["vessel", "Internal carotid artery"], vertebrobasilarArtery: ["vessel", "Vertebral and basilar arteries"], skull: ["bone", "Skull"], meninges: ["capsule", "Meninges"], spinalCord: ["nerve", "Upper spinal cord"]
+    },
+    anchors: {
+      mcaTrunk: "main trunk of the middle cerebral artery", mcaSuperiorDivision: "superior division of the MCA", motorHand: "hand area of the motor cortex", motorFace: "face area of the motor cortex", motorLeg: "leg area of the motor cortex", sensoryHand: "hand area of the sensory cortex", broca: "Broca's area", wernicke: "Wernicke's area", occipitalPole: "occipital pole", frontalPole: "frontal pole", temporalPole: "temporal pole", carotidBifurcation: "carotid bifurcation", cerebellarHemisphere: "cerebellar hemisphere", pons: "pons", medulla: "medulla"
+    }
+  },
+  "brain-deep": {
+    title: "Deep brain structures — front (coronal) view", view: "anterior", side: "midline",
+    structures: {
+      cortex: ["brain", "Cerebral cortex"], whiteMatter: ["brain", "White matter"], thalamus: ["brain", "Thalamus"], putamen: ["brain", "Putamen"], caudate: ["brain", "Caudate nucleus"], globusPallidus: ["brain", "Globus pallidus"], substantiaNigra: ["brain", "Substantia nigra"], internalCapsule: ["nerve", "Internal capsule (corticospinal tract)"], hippocampus: ["brain", "Hippocampus"], corpusCallosum: ["brain", "Corpus callosum"], lateralVentricles: ["space", "Lateral ventricles"], thirdVentricle: ["space", "Third ventricle"], midbrain: ["brain", "Midbrain"], pons: ["brain", "Pons"], cerebellum: ["brain", "Cerebellum"], lenticulostriateArteries: ["vessel", "Lenticulostriate arteries"], middleCerebralArteries: ["vessel", "Middle cerebral arteries"]
+    },
+    anchors: {
+      leftPutamen: "left putamen (typical bleed site)", leftInternalCapsule: "left internal capsule (lacunar stroke site)", leftThalamus: "left thalamus", nigraLeft: "left substantia nigra", nigraRight: "right substantia nigra", striatumLeft: "left striatum", striatumRight: "right striatum", hippocampusLeft: "left hippocampus", hippocampusRight: "right hippocampus", periventricularLeft: "white matter beside the left ventricle (MS plaque site)", periventricularRight: "white matter beside the right ventricle", ventricleCentre: "centre of the ventricles", watershedLeft: "left watershed cortex", watershedRight: "right watershed cortex", midbrainCentre: "midbrain", ponsCentre: "pons", leftHemisphere: "left hemisphere white matter (tumour site)"
+    }
+  },
+  "brain-base": {
+    title: "Base of the brain — circle of Willis and cranial nerves", view: "anterior", side: "midline",
+    structures: {
+      cerebrum: ["brain", "Cerebral hemispheres (underside)"], cerebellum: ["brain", "Cerebellum"], pons: ["brain", "Pons"], medulla: ["brain", "Medulla"], internalCarotids: ["vessel", "Internal carotid arteries"], middleCerebrals: ["vessel", "Middle cerebral arteries"], anteriorCerebrals: ["vessel", "Anterior cerebral arteries"], posteriorCerebrals: ["vessel", "Posterior cerebral arteries"], basilarArtery: ["vessel", "Basilar artery"], vertebralArteries: ["vessel", "Vertebral arteries"], trigeminalNerve: ["nerve", "Trigeminal nerve"], facialNerve: ["nerve", "Facial nerve"], vestibulocochlearNerve: ["nerve", "Vestibulocochlear nerve"], opticChiasm: ["nerve", "Optic chiasm"], subarachnoidSpace: ["space", "Subarachnoid space"]
+    },
+    anchors: {
+      anteriorCommunicating: "anterior communicating artery (common aneurysm site)", posteriorCommunicating: "posterior communicating artery", mcaBifurcation: "MCA bifurcation", basilarTip: "tip of the basilar artery", vertebralDissection: "vertebral artery (dissection site)", trigeminalRoot: "root entry of the trigeminal nerve", cerebellopontineAngle: "cerebellopontine angle (schwannoma site)", ponsCentre: "pons", leftCarotid: "left internal carotid artery"
+    }
+  },
+  "head-trigeminal": {
+    title: "Head pain pathways — side view", view: "lateral", side: "R",
+    structures: {
+      skull: ["bone", "Skull"], cerebrum: ["brain", "Cerebrum"], brainstem: ["brain", "Brainstem"], trigeminalGanglion: ["nerve", "Trigeminal ganglion"], ophthalmicNerve: ["nerve", "Ophthalmic division (V1)"], maxillaryNerve: ["nerve", "Maxillary division (V2)"], mandibularNerve: ["nerve", "Mandibular division (V3)"], meningealArtery: ["vessel", "Middle meningeal artery"], superficialTemporalArtery: ["vessel", "Superficial temporal artery"], greaterOccipitalNerve: ["nerve", "Greater occipital nerve"], temporalis: ["muscle", "Temporalis"], occipitofrontalis: ["muscle", "Occipitofrontalis"], suboccipitals: ["muscle", "Suboccipital muscles"], upperTrapezius: ["muscle", "Upper trapezius"], upperCervicalSpine: ["bone", "Upper cervical spine (C1–C3)"], eye: ["organ", "Eye"]
+    },
+    anchors: {
+      occipitalCortex: "occipital cortex (aura starts here)", visualWaveFront: "parietal cortex", trigeminalNucleus: "trigeminocervical nucleus in the brainstem", ganglion: "trigeminal ganglion", orbit: "orbit", temple: "temple", occiput: "back of the head", greaterOccipitalExit: "where the greater occipital nerve pierces the muscle", meningealBranch: "branch of the middle meningeal artery", cheek: "cheek (V2)", jaw: "jaw (V3)", c2: "C2 level"
+    }
+  },
+  "face-nerve": {
+    title: "Facial nerve and muscles of expression", view: "lateral", side: "R",
+    structures: {
+      skull: ["bone", "Skull"], facialNerve: ["nerve", "Facial nerve trunk"], temporalBranch: ["nerve", "Temporal branches"], zygomaticBranch: ["nerve", "Zygomatic branches"], buccalBranch: ["nerve", "Buccal branches"], marginalBranch: ["nerve", "Marginal mandibular branch"], frontalis: ["muscle", "Frontalis"], orbicularisOculi: ["muscle", "Orbicularis oculi"], zygomaticus: ["muscle", "Zygomaticus major"], orbicularisOris: ["muscle", "Orbicularis oris"], buccinator: ["muscle", "Buccinator"], parotid: ["organ", "Parotid gland"]
+    },
+    anchors: {
+      facialCanal: "facial canal in the temporal bone (swelling site)", stylomastoidForamen: "stylomastoid foramen", mouthCorner: "corner of the mouth", eyelid: "eyelids", forehead: "forehead"
+    }
+  },
+  "spinal-cord": {
+    title: "Spinal cord segment with tracts and roots", view: "anterior", side: "midline",
+    structures: {
+      vertebra: ["bone", "Vertebra"], disc: ["disc", "Intervertebral disc"], dura: ["capsule", "Dura mater"], whiteMatter: ["brain", "White matter"], greyMatter: ["brain", "Grey matter"], corticospinalTract: ["nerve", "Corticospinal tract (movement)"], spinothalamicTract: ["nerve", "Spinothalamic tract (pain and temperature)"], dorsalColumns: ["nerve", "Dorsal columns (touch and position)"], anteriorHorn: ["brain", "Anterior horn (lower motor neurones)"], ventralRoot: ["nerve", "Ventral (motor) root"], dorsalRoot: ["nerve", "Dorsal (sensory) root"], dorsalRootGanglion: ["nerve", "Dorsal root ganglion"], anteriorSpinalArtery: ["vessel", "Anterior spinal artery"], epiduralSpace: ["space", "Epidural space"]
+    },
+    anchors: {
+      cordCentre: "centre of the cord", injuryLevel: "level of injury", anteriorHornRight: "right anterior horn", anteriorHornLeft: "left anterior horn", corticospinalRight: "right corticospinal tract", corticospinalLeft: "left corticospinal tract", dorsalColumnMid: "dorsal columns", vertebralBody: "vertebral body (fracture or metastasis site)", epiduralAnterior: "front of the epidural space", rootExit: "root in the foramen", posteriorArch: "laminae (surgery or spina bifida site)"
+    }
+  },
+  "leg-vessels": {
+    title: "Leg arteries, veins and lymphatics — front view", view: "anterior", side: "R",
+    structures: {
+      femur: ["bone", "Femur"], tibia: ["bone", "Tibia"], fibula: ["bone", "Fibula"], femoralArtery: ["vessel", "Femoral artery"], poplitealArtery: ["vessel", "Popliteal artery"], tibialArteries: ["vessel", "Tibial arteries"], femoralVein: ["vessel", "Femoral vein"], poplitealVein: ["vessel", "Popliteal vein"], calfVeins: ["vessel", "Deep calf veins"], greatSaphenousVein: ["vessel", "Great saphenous vein"], lymphatics: ["vessel", "Lymphatic vessels"], inguinalNodes: ["organ", "Inguinal lymph nodes"], calfMuscles: ["muscle", "Calf muscles"], skin: ["skin", "Skin and soft tissue"], footBones: ["bone", "Foot"]
+    },
+    anchors: {
+      superficialFemoral: "femoral artery at the adductor canal (common narrowing site)", popliteal: "behind the knee", calfVeinSinus: "deep vein sinus in the calf (clot starts here)", femoralVeinMid: "femoral vein in the thigh", saphenofemoral: "saphenofemoral junction", medialMalleolus: "above the medial malleolus (venous ulcer site)", toes: "toes (arterial ulcer and gangrene site)", heel: "heel", groin: "groin", midCalf: "middle of the calf"
+    }
+  },
+  "residual-limb": {
+    title: "Below-knee amputation — side view", view: "lateral", side: "R",
+    structures: {
+      femur: ["bone", "Femur"], patella: ["bone", "Patella"], tibia: ["bone", "Tibia"], fibula: ["bone", "Fibula"], distalLeg: ["bone", "Lower leg and foot (removed)"], posteriorFlap: ["muscle", "Posterior muscle flap"], quadriceps: ["muscle", "Quadriceps"], hamstrings: ["muscle", "Hamstrings"], tibialNerve: ["nerve", "Tibial nerve"], commonPeronealNerve: ["nerve", "Common peroneal nerve"], poplitealArtery: ["vessel", "Popliteal artery"], skin: ["skin", "Skin envelope"], prosthesis: ["implant", "Prosthetic socket and foot"]
+    },
+    anchors: {
+      boneCut: "tibial bone cut", fibularCut: "fibular bone cut", sutureLine: "suture line", nerveEnd: "cut nerve end (neuroma site)", patellarTendon: "patellar tendon (load-tolerant area)", kneeJoint: "knee joint", distalEnd: "end of the residual limb", popliteal: "behind the knee (contracture site)"
+    }
+  },
+  "skin-layers": {
+    title: "Skin and soft tissue over bone — cross-section", view: "lateral", side: "R",
+    structures: {
+      epidermis: ["skin", "Epidermis"], dermis: ["skin", "Dermis"], fat: ["fatpad", "Subcutaneous fat"], fascia: ["fascia", "Deep fascia"], muscle: ["muscle", "Muscle"], bone: ["bone", "Bone"], capillaries: ["vessel", "Dermal blood vessels"], nerveEndings: ["nerve", "Nerve endings"], hairFollicles: ["organ", "Hair follicles"]
+    },
+    anchors: {
+      surfaceCentre: "centre of the skin surface", surfaceEdge: "edge of the wound", dermisMid: "middle of the dermis", fatMid: "middle of the fat", bonyProminence: "bone under the skin", muscleBoneInterface: "where muscle meets bone (deep pressure damage starts here)"
+    }
+  },
+  "abdomen-anterior": {
+    title: "Abdominal organs — front view", view: "anterior", side: "midline",
+    structures: {
+      liver: ["organ", "Liver"], stomach: ["organ", "Stomach"], spleen: ["organ", "Spleen"], pancreas: ["organ", "Pancreas"], smallBowel: ["organ", "Small bowel"], largeBowel: ["organ", "Large bowel"], rightKidney: ["organ", "Right kidney"], leftKidney: ["organ", "Left kidney"], bladder: ["organ", "Bladder"], abdominalAorta: ["vessel", "Abdominal aorta"], inferiorVenaCava: ["vessel", "Inferior vena cava"], iliacArteries: ["vessel", "Iliac arteries"], diaphragm: ["muscle", "Diaphragm"], abdominalWall: ["muscle", "Abdominal wall"], skin: ["skin", "Skin"], lungBases: ["organ", "Lung bases"], ribs: ["bone", "Lower ribs"], peritonealSpace: ["space", "Peritoneal cavity"]
+    },
+    anchors: {
+      infrarenalAorta: "infrarenal aorta (aneurysm site)", midlineUpper: "upper midline (incision start)", midlineLower: "lower midline (incision end)", liverCentre: "centre of the liver", rightKidneyCentre: "right kidney", leftKidneyCentre: "left kidney", pancreasMid: "body of the pancreas", bowelCentre: "centre of the bowel", diaphragmRight: "right dome", lungBaseLeft: "left lung base", lungBaseRight: "right lung base"
+    }
+  },
+  "hip-replacement": {
+    title: "Total hip replacement — front view", view: "anterior", side: "R",
+    structures: {
+      pelvis: ["bone", "Pelvis"], femur: ["bone", "Femur"], femoralHead: ["bone", "Arthritic femoral head"], acetabularCartilage: ["cartilage", "Joint cartilage"], cup: ["implant", "Acetabular cup"], liner: ["implant", "Liner"], headImplant: ["implant", "Prosthetic head"], stem: ["implant", "Femoral stem"], gluteusMedius: ["muscle", "Gluteus medius"], gluteusMaximus: ["muscle", "Gluteus maximus"], externalRotators: ["muscle", "Short external rotators"], tensorFasciaeLatae: ["muscle", "Tensor fasciae latae"], sciaticNerve: ["nerve", "Sciatic nerve"], capsule: ["capsule", "Hip joint capsule"]
+    },
+    anchors: {
+      jointCentre: "hip joint centre", neckCut: "femoral neck cut", greaterTrochanter: "greater trochanter", femoralCanal: "femoral canal", posteriorDislocation: "position of a posteriorly dislocated head", calcar: "calcar (periprosthetic fracture site)", stemTip: "tip of the stem"
+    }
+  },
+  "knee-replacement": {
+    title: "Total knee replacement — front view", view: "anterior", side: "R",
+    structures: {
+      femur: ["bone", "Femur"], tibia: ["bone", "Tibia"], fibula: ["bone", "Fibula"], patella: ["bone", "Patella"], femoralCartilage: ["cartilage", "Worn joint cartilage"], femoralComponent: ["implant", "Femoral component"], tibialTray: ["implant", "Tibial tray"], polyethyleneInsert: ["implant", "Plastic insert"], mcl: ["ligament", "Medial collateral ligament"], lcl: ["ligament", "Lateral collateral ligament"], quadriceps: ["muscle", "Quadriceps"], quadricepsTendon: ["tendon", "Quadriceps tendon"], patellarTendon: ["tendon", "Patellar tendon"], jointSpace: ["space", "Knee joint cavity"]
+    },
+    anchors: {
+      medialCompartment: "medial compartment (typical wear)", lateralCompartment: "lateral compartment", jointCentre: "knee joint centre", suprapatellar: "suprapatellar pouch", tibialCut: "tibial cut", femoralCut: "femoral cut", incision: "front midline incision"
+    }
+  },
+  "axilla-lymph": {
+    title: "Breast, axilla and lymph nodes — front view", view: "anterior", side: "R",
+    structures: {
+      ribs: ["bone", "Ribs"], clavicle: ["bone", "Clavicle"], humerus: ["bone", "Humerus"], scapula: ["bone", "Scapula"], pectoralisMajor: ["muscle", "Pectoralis major"], pectoralisMinor: ["muscle", "Pectoralis minor"], serratusAnterior: ["muscle", "Serratus anterior"], latissimusDorsi: ["muscle", "Latissimus dorsi"], breast: ["organ", "Breast tissue"], axillaryNodes: ["organ", "Axillary lymph nodes"], lymphVessels: ["vessel", "Lymphatic vessels"], axillaryVein: ["vessel", "Axillary vein"], axillaryArtery: ["vessel", "Axillary artery"], longThoracicNerve: ["nerve", "Long thoracic nerve"], intercostobrachialNerve: ["nerve", "Intercostobrachial nerve"], armSoftTissue: ["skin", "Arm soft tissue"]
+    },
+    anchors: {
+      tumourSite: "upper outer breast", nodeCluster: "axillary node cluster", axilla: "axilla", mastectomyScar: "chest wall scar line", cordingSite: "axillary web (cording) line", upperArm: "upper arm", shoulderJoint: "shoulder joint", portSite: "below the clavicle"
+    }
   }
 };
 
@@ -657,7 +834,29 @@ export const MICRO_TISSUES = {
   "brain": { title: "Brain — neurometabolic cascade", stages: ["healthy", "impact", "axonal-stretch", "ionic-flux", "energy-crisis", "recovery"] },
   "physis": { title: "Growth plate (physis)", stages: ["healthy", "traction", "microdamage", "inflammation", "separation", "healing"] },
   "compartment": { title: "Compartment pressure", stages: ["healthy", "swelling", "pressure-rise", "venous-occlusion", "ischaemia", "necrosis", "decompression"] },
-  "vestibular": { title: "Otoconia in the semicircular canal", stages: ["healthy", "dislodged", "canal-migration", "head-movement", "endolymph-drag", "repositioned"] }
+  "vestibular": { title: "Otoconia in the semicircular canal", stages: ["healthy", "dislodged", "canal-migration", "head-movement", "endolymph-drag", "repositioned"] },
+  // ---- medical tissues (3-D only) ----
+  "artery": { title: "Artery wall and atheroma", stages: ["healthy", "endothelial-injury", "fatty-streak", "plaque", "plaque-rupture", "thrombosis", "downstream-ischaemia", "reperfusion", "stabilised"] },
+  "vein": { title: "Deep vein and valve", stages: ["healthy", "stasis", "thrombus", "propagation", "embolism", "anticoagulated", "recanalised", "valve-failure"] },
+  "microcirculation": { title: "Capillary bed", stages: ["healthy", "infection", "cytokine-storm", "capillary-leak", "microthrombi", "hypoperfusion", "recovery", "training-adaptation"] },
+  "lymphatic": { title: "Lymphatic vessel and tissue fluid", stages: ["healthy", "obstruction", "protein-rich-oedema", "inflammation", "fibrosis", "decongestion"] },
+  "myocardium": { title: "Heart muscle", stages: ["healthy", "ischaemia", "necrosis", "inflammation", "scar", "hypertrophy", "failing", "arrhythmia", "training-adaptation"] },
+  "alveolus": { title: "Alveoli and gas exchange", stages: ["healthy", "infection", "exudate", "oedema", "surfactant-loss", "collapse", "fibrosis", "wall-destruction", "embolic-dead-space", "recruitment", "recovery"] },
+  "airway-wall": { title: "Airway wall", stages: ["healthy", "trigger", "inflammation", "bronchospasm", "mucus-hypersecretion", "mucus-plug", "ciliary-loss", "remodelling", "dilatation", "airway-clearance", "bronchodilation"] },
+  "brain-ischaemia": { title: "Brain tissue: stroke and bleeding", stages: ["healthy", "occlusion", "haemorrhage", "energy-failure", "excitotoxicity", "infarct-core", "inflammation", "reperfusion", "plasticity"] },
+  "cns-myelin": { title: "Myelin in the brain and spinal cord", stages: ["healthy", "immune-attack", "demyelination", "conduction-block", "remyelination", "axon-loss", "plasticity"] },
+  "dopamine-synapse": { title: "Dopamine pathway in the striatum", stages: ["healthy", "protein-clumping", "neurone-loss", "dopamine-loss", "levodopa", "exercise-plasticity"] },
+  "neurodegeneration": { title: "Neurones and protein build-up", stages: ["healthy", "protein-build-up", "tangles", "synapse-loss", "neurone-loss", "network-failure", "reserve"] },
+  "trigeminovascular": { title: "Meninges and trigeminal nerve endings", stages: ["healthy", "spreading-depression", "cgrp-release", "vessel-dilatation", "sensitisation", "recovery"] },
+  "neuromuscular-junction": { title: "Nerve–muscle junction", stages: ["healthy", "antibody-block", "reduced-transmission", "denervation", "fibre-atrophy", "reinnervation", "treatment"] },
+  "vestibular-hair-cell": { title: "Vestibular hair cells", stages: ["healthy", "inflammation", "endolymph-pressure", "hair-cell-loss", "asymmetry", "compensation"] },
+  "muscle-wasting": { title: "Muscle fibre size and quality", stages: ["healthy", "catabolism", "membrane-fragility", "necrosis", "atrophy", "fat-infiltration", "resistance-training", "regrowth"] },
+  "skin": { title: "Skin and wound healing", stages: ["healthy", "pressure", "burn", "ischaemia", "necrosis", "infection", "inflammation", "granulation", "epithelialisation", "scar", "contracture"] },
+  "bone-implant": { title: "Bone–implant interface", stages: ["healthy", "arthritic", "implantation", "clot-and-inflammation", "woven-bone", "osseointegration", "loosening"] },
+  "tumour": { title: "Tumour growth", stages: ["healthy", "mutation", "proliferation", "angiogenesis", "invasion", "treatment", "recovery"] },
+  "kidney-filter": { title: "Kidney filter (glomerulus)", stages: ["healthy", "hyperfiltration", "thickening", "scarring", "uraemia", "dialysis"] },
+  "autonomic-vessel": { title: "Blood vessel tone and autonomic nerves", stages: ["healthy", "standing", "failed-constriction", "pooling", "tachycardia", "compression-and-training"] },
+  "cochlear-schwann": { title: "Schwann cells on the vestibular nerve", stages: ["healthy", "schwann-overgrowth", "nerve-compression", "treatment", "compensation"] }
 };
 
 /** Optional micro-phase `variant` values per tissue (passed to the tissue module).

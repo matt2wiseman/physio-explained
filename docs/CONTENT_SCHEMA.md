@@ -122,6 +122,12 @@ Audience: practising and student physiotherapists. Tone: precise, clinical, plai
   clinicalPearls: string[],   // 3–6 high-yield tips an experienced physio would share
   related: string[],          // 2–6 other injury ids from content/catalogue.json
 
+  safety?: {                  // REQUIRED for neurological, cardiorespiratory and hospital conditions (shown as its own page section)
+    beforeTreatment: string[],  // ≥ 3 — observations, results, orders, lines and symptoms to check before a session
+    stopCriteria: string[],     // ≥ 3 — when to stop and who to call. Cite thresholds, or word them "(clinical convention; follow local policy)"
+    precautions: string[]       // ≥ 1 — contraindications and handling precautions (e.g. sternal, hip, blood pressure, infection control)
+  },
+
   references: {
     id: string,               // "r1", "r2", ... in order of first use
     citation: string,         // Vancouver: "Surname AB, Surname CD, et al. Title. Journal Abbrev. Year;Vol(Issue):pages."
@@ -147,9 +153,10 @@ type Treatment = {
 ```
 
 **Enumerations**
-- `Region`: hip-groin, thigh, knee, lower-leg, ankle, foot, shoulder, arm, elbow, wrist-hand, cervical, thoracic, lumbar, pelvis, chest-abdomen, head-face, general
-- `Tissue`: ligament, tendon, muscle, bone, cartilage, meniscus, labrum, joint-capsule, nerve, bursa, disc, fascia, fat-pad, physis, vascular, brain, vestibular, multiple
-- `MechanismType`: contact, non-contact, overuse, fall, collision, degenerative, insidious, traction, compression
+- `Region`: hip-groin, thigh, knee, lower-leg, ankle, foot, shoulder, arm, elbow, wrist-hand, cervical, thoracic, lumbar, pelvis, chest-abdomen, head-face, general;
+  medical: brain, headache, vestibular, spinal-cord, nerve-muscle, heart, vessels, lungs, critical-care, surgery, medical
+- `Tissue`: ligament, tendon, muscle, bone, cartilage, meniscus, labrum, joint-capsule, nerve, bursa, disc, fascia, fat-pad, physis, vascular, brain, vestibular, spinal-cord, heart, lung, airway, skin, lymphatic, kidney, immune, multiple
+- `MechanismType`: contact, non-contact, overuse, fall, collision, degenerative, insidious, traction, compression, vascular, infective, autoimmune, neurodegenerative, genetic, metabolic, surgical, immobility, neoplastic, functional, environmental
 - `RefType`: clinical-practice-guideline, consensus-statement, systematic-review, meta-analysis, rct, cohort, case-control, cross-sectional, diagnostic-accuracy, biomechanical, basic-science, narrative-review, textbook, other
 
 ## Text conventions
