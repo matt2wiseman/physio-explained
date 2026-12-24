@@ -41,6 +41,8 @@ for (const route of routes) {
   current.route = route;
   await page.goto(`${base}#${route}`, { waitUntil: "load" });
   await page.waitForTimeout(route.startsWith("injury.") ? 450 : 700);
+  // the wait above is enough on an idle machine; when parts run side by side allow a slow render, but still fail if it never comes
+  await page.waitForFunction(() => !document.documentElement.hasAttribute("data-loading") && (document.querySelector("main")?.innerText || "").trim().length >= 200, null, { timeout: 10000 }).catch(() => {});
   const info = await page.evaluate(() => ({
     text: (document.querySelector("main")?.innerText || "").trim().length,
     over: document.documentElement.scrollWidth - window.innerWidth,

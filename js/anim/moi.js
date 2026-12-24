@@ -132,6 +132,26 @@ function textEl(g, x, y, str, fs, anchor, style) {
   return t;
 }
 
+/** A player who goes down lets go of the ball: it falls, bounces and rolls clear. Pure function of t. */
+const BALL_R = { "ball-basketball": 12, "ball-volleyball": 10.5, "ball-soccer": 11, "ball-rugby": 9.3 }, drops = new WeakMap();
+function dropped(pr, P, ai, view, t) {
+  const r = BALL_R[pr.type]; if (!r || !/^hand/.test(pr.attach)) return null;
+  let d = drops.get(pr);
+  if (!d || d.P !== P || d.view !== view) {
+    const a = P.actors[ai], F = (s) => targetFrames(buildBody(poseAt(a.kfs, s, view), view, { kit: a.kit, facing: a.facing }).flatView());
+    const end = a.kfs[a.kfs.length - 1].t, tall = -F(0).head.p[1]; d = { P, view, t: Infinity };
+    if (-F(end).head.p[1] < 0.62 * tall) for (let s = 0; s <= end; s += 0.04) { const f = F(s); if (-f.head.p[1] < 0.8 * tall) { d.t = s; d.p = f[pr.attach].p.slice(); break; } }
+    drops.set(pr, d);
+  }
+  if (t < d.t) return null;
+  // two bounces under gravity (cm, s), then a roll that dies away
+  const s = t - d.t, g = 981; let h = Math.max(0, -d.p[1] - r), q = s, y = h, t0 = Math.sqrt(2 * h / g);
+  if (q < t0) y = h - g * q * q / 2;
+  else { q -= t0; y = 0; for (let v = 0.55 * g * t0, i = 0; i < 3; i++, v *= 0.5) { const T = 2 * v / g; if (q < T) { y = v * q - g * q * q / 2; break; } q -= T; } }
+  const x = 165 * (1 - Math.exp(-s / 0.9)) * (P.actors[ai].facing === -1 ? -1 : 1);
+  return { type: pr.type, x: d.p[0] + x, y: -(y + r), ang: x / r * 57.3, free: true, front: true, facing: 1, spin: s };
+}
+
 /** Nobody holds perfectly still: breathing, a little sway, and moving hands at a keyboard. */
 function alive(p, t, view) {
   const k = view === "anterior" ? "ant" : "lat", q = { ...p, [k]: { ...p[k] } }, o = q[k], add = (j, v) => { if (typeof o[j] === "number") o[j] += v; };
@@ -197,6 +217,8 @@ export function renderMoiFrame(g, phase, t, ctx = {}) {
         else for (let i = 1; i < kf.length; i++) if (t <= kf[i].t) { a = kf[i - 1]; b = kf[i]; u = (EASE[b.ease] || EASE.inOut)(clamp((t - a.t) / Math.max(1e-6, b.t - a.t))); break; }
         const pa = posOf(a), pb = posOf(b);
         pl = { type: pr.type, x: lerp(pa[0], pb[0], u), y: lerp(pa[1], pb[1], u), ang: lerp(Number(a.rot) || 0, Number(b.rot) || 0, u), free: true, front: true, w: pr.w ?? (pr.type === "kerb" ? 48 : 122), h: pr.h ?? (pr.type === "kerb" ? 3 : 44), facing: 1, spin: lerp(a.t, b.t, u) };
+      } else if (pr.attach && dropped(pr, P, ai, view, t)) {
+        pl = dropped(pr, P, ai, view, t);
       } else if (pr.attach) {
         pl = placeProp(pr.type, body, body.pose.hints || {}, { view, frames: frames[ai], attach: pr.attach });
       } else {

@@ -317,7 +317,7 @@ class Stage {
   /** Device-pixel size of the 3-D layer: sharp on the stage it is shown on, capped for speed. */
   glSize() {
     const w = this.svg.clientWidth || this.canvas.clientWidth || 800, dpr = typeof devicePixelRatio === "number" ? devicePixelRatio : 1;
-    const W = Math.round(Math.max(480, Math.min(1920, w * Math.min(2, dpr))) / 16) * 16;
+    const W = Math.round(Math.max(480, Math.min(1920, w * Math.min(2, dpr)) * (this.playing ? this.sharp ?? 1 : 1)) / 16) * 16;
     if (this.canvas.width !== W) { this.canvas.width = W; this.canvas.height = (W * 9) / 16; }
     return [this.canvas.width, this.canvas.height];
   }
@@ -637,6 +637,7 @@ class Player {
     this.raf = 0;
     if (!this.playing || this.suspended || this.destroyed) return;
     const dt = Math.min(0.1, Math.max(0, (now - this.last) / 1000)) * this.speed;
+    this.adapt(now - this.last);
     this.last = now;
     let T = this.time + dt;
     if (T >= this.tl.duration) {
@@ -646,6 +647,12 @@ class Player {
     this.time = T;
     this.render();
     this.schedule();
+  }
+  /** Slow device: paint fewer pixels while moving (a paused frame is always full size). Steps, with a pause between them, so it never flickers. */
+  adapt(ms) {
+    if (!this.gl3d || !(ms > 0) || ms > 1000) return;
+    this.frameMs = this.frameMs ? this.frameMs * 0.85 + ms * 0.15 : ms; this.sinceStep = (this.sinceStep || 0) + 1;
+    if (this.sinceStep > 12 && this.frameMs > 42 && (this.sharp ?? 1) > 0.5) { this.sharp = Math.max(0.5, (this.sharp ?? 1) * 0.8); this.sinceStep = 0; }
   }
   finish() {
     this.playing = false; this.ended = true;
