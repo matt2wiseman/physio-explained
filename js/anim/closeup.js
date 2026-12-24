@@ -25,6 +25,7 @@
  * Arrows stay `hold` s (default 3) then fade; pain markers persist unless `hold` is given.
  */
 import * as F from "./closeup-fx.js";
+import { has3D } from "./gl/core.js";
 import { listStructureActions, GENERIC_ACTIONS, SCENE_ACTIONS, STRUCTURE_TYPES, FRACTURE_PATTERNS, CARTILAGE_TEARS, HERNIATION_GRADES, SALTER_HARRIS } from "./catalogue.js";
 
 const { el, C, mix, clamp, lerp, ease, easeOut, bump, add, sub, mul, dot, len, dist, norm, perp, rotv, lerp2, fmt, url, soft } = F;
@@ -65,7 +66,13 @@ export function loadScene(id) {
   }
   return e.promise;
 }
-export const preloadCloseup = (phase) => loadScene(phase && phase.scene);
+let GL3 = null;
+/** Warm both the 3-D scene (when WebGL is available) and the drawn fallback. */
+export const preloadCloseup = async (phase) => {
+  if (!phase) return null;
+  if (has3D()) { try { GL3 ||= await import("./gl/closeup3d.js"); if (await GL3.loadScene3D(phase.scene)) return true; } catch (e) { console.warn("[anim] 3-D close-up unavailable: " + (e?.message || e)); } }
+  return loadScene(phase.scene);
+};
 
 /* ================================================================== scene preparation (cached per scene object) */
 const PREP = new WeakMap();
@@ -1471,6 +1478,8 @@ export function renderCloseupFrame(g, phase, t, ctx = {}) {
   const fallback = { viewBox: [0, 0, 800, 450], anchors: {}, ready: false };
   try {
     if (!g || !phase) { warn("renderCloseupFrame called without a group or phase"); return fallback; }
+    const sc3 = ctx.gl3d && GL3 ? GL3.getScene3D(phase.scene) : null;
+    if (sc3) return GL3.renderCloseup3D(g, phase, num(t, 0), ctx, sc3);
     const id = phase.scene, e = SCENE_CACHE.get(id);
     if (!e || e.status === "loading") {
       const pr = loadScene(id), ent = SCENE_CACHE.get(id);
