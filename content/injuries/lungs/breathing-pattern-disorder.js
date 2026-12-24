@@ -32,7 +32,8 @@ export default {
       extrinsic: [
         "Recent respiratory illness, including COVID-19 [r6]",
         "Painful or post-surgical states that limit movement of the chest or abdomen (clinical convention)",
-        "Prolonged slumped or braced postures and neck pain, which are associated with respiratory function changes [r7]"
+        "Prolonged slumped or braced postures (clinical convention)",
+        "Chronic neck pain, which is associated with respiratory function changes [r7]"
       ]
     }
   },
@@ -127,14 +128,14 @@ export default {
     neuro: ["Screen if dizziness or tingling is new, one-sided or unexplained"],
     functional: ["Breathing pattern during walking, stairs or the person's provoking task, with oxygen saturation and Borg breathlessness"],
     specialTests: [
-      { name: "Nijmegen Questionnaire", purpose: "Screen for hyperventilation-type symptoms", procedure: "The person rates how often they have each listed symptom.", positive: "A score of 23 or more was used in an asthma survey [r4]; it supports but does not confirm the diagnosis.", sensitivity: "91% against clinical diagnosis of hyperventilation syndrome", specificity: "95%", refs: ["r8", "r4"] },
+      { name: "Nijmegen Questionnaire", purpose: "Screen for hyperventilation-type symptoms", procedure: "The person rates how often they have each listed symptom.", positive: "A score of 23 or more was used in an asthma survey [r4]; it supports but does not confirm the diagnosis.", sensitivity: "91% against clinical diagnosis of hyperventilation syndrome (comparison with healthy health-care staff)", specificity: "95% (same comparison, so likely to be lower in patients with other causes of breathlessness)", refs: ["r8", "r4"] },
       { name: "Breathing Pattern Assessment Tool (BPAT)", purpose: "Structured observation of breathing pattern", procedure: "Trained clinician scores aspects of breathing while the person sits quietly.", positive: "A score of 4 or more [r5].", sensitivity: "87% (POTS clinic); 89.5% (post-COVID clinic)", specificity: "75% (POTS clinic); 78.3% (post-COVID clinic)", refs: ["r5", "r6"] }
     ],
     clinicalRules: [],
     outcomeMeasures: [
-      { name: "Nijmegen Questionnaire", use: "Symptom change [r2,r8]" },
+      { name: "Nijmegen Questionnaire", use: "Symptom change [r10]" },
       { name: "Dyspnoea-12", use: "Breathlessness severity and distress [r6]" },
-      { name: "Breathing Pattern Assessment Tool", use: "Observed pattern change [r6]" }
+      { name: "Breathing Pattern Assessment Tool", use: "Observed pattern at follow-up (responsiveness not established here)" }
     ],
     imaging: [
       { modality: "Investigations to exclude disease (spirometry, ECG, bloods, chest X-ray, further tests)", indication: "Before labelling symptoms as a breathing pattern disorder", findings: "Normal or insufficient to explain symptoms." },
@@ -154,12 +155,13 @@ export default {
   redFlags: [
     "New or sudden breathlessness, chest pain, haemoptysis, fainting or a swollen painful leg: do not assume a breathing pattern problem; arrange emergency assessment.",
     "Low oxygen saturation, fever, weight loss or abnormal chest findings: refer for medical review.",
-    "Fast deep breathing with drowsiness, vomiting or high glucose: call an ambulance.",
+    "Fast deep breathing with drowsiness, vomiting or high glucose (possible diabetic ketoacidosis), or with fever, confusion or looking very unwell (possible sepsis): call an ambulance.",
+    "Acute breathlessness with wheeze, silent chest, stridor, or lip or tongue swelling: treat as severe asthma or anaphylaxis, not as over-breathing; call an ambulance.",
     "Suicidal thoughts or severe psychological distress: act the same day through local crisis pathways."
   ],
 
   management: {
-    principles: "Confirm that serious causes have been considered, explain the symptoms without dismissing them, then retrain breathing and rebuild activity. Treat coexisting disease, anxiety and pain together.",
+    principles: "This is a diagnosis made after cardiac, respiratory and metabolic causes have been assessed, and it should be reviewed if symptoms change (clinical convention). Confirm that serious causes have been considered, explain the symptoms without dismissing them, then retrain breathing and rebuild activity. Treat coexisting disease, anxiety and pain together.",
     medical: [
       { name: "Investigate and treat other conditions", description: "Asthma, cardiac, metabolic and other causes come first or are managed alongside.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Psychological care", description: "Refer for anxiety or panic management when these drive symptoms. Psychological therapy is one of several approaches studied, mostly in studies at high or unclear risk of bias [r3].", evidence: "limited", recommendation: "consider", refs: ["r3"] },
@@ -176,7 +178,8 @@ export default {
       "Your symptoms are real. A changed breathing pattern can cause them even when tests are normal.",
       "Practise little and often, in calm moments first, so it is available when symptoms start.",
       "Aim for quiet breathing, not big deep breaths.",
-      "Seek urgent care for new or different symptoms such as chest pain or fainting."
+      "Seek urgent care for new or different symptoms such as chest pain or fainting.",
+      "Keep taking prescribed inhalers and other medicines; breathing retraining does not replace them."
     ]
   },
 
@@ -249,7 +252,8 @@ export default {
     ],
     precautions: [
       "Take care with breath-holding or reduced-breathing drills in pregnancy, epilepsy, heart disease or severe asthma (clinical convention).",
-      "Do not use paper-bag rebreathing."
+      "Do not use paper-bag rebreathing.",
+      "Do not label acute or first-time hyperventilation as a breathing pattern disorder without medical assessment (clinical convention)."
     ]
   },
 

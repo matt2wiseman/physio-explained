@@ -9,8 +9,8 @@ export default {
   mechanismType: ["functional"],
   populations: ["adolescents and young adults", "athletes", "adults with irritant-triggered symptoms", "people treated for asthma that does not respond as expected"],
   sports: ["cross-country-skiing", "running", "swimming", "cycling", "rowing", "football"],
-  urgency: "routine",
-  summary: "Episodes of breathing difficulty because the larynx narrows when it should open, often on breathing in during hard exercise. It can mimic asthma and is confirmed by watching the larynx during symptoms.",
+  urgency: "urgent",
+  summary: "The larynx narrows when it should open, often on breathing in during hard exercise. It can mimic asthma. Treat new stridor at rest, swelling or collapse as an emergency, not as this condition.",
   keyFacts: [
     { label: "What it is", value: "Temporary, reversible narrowing at the larynx" },
     { label: "Key test", value: "Continuous laryngoscopy during exercise for exercise-induced cases" },
@@ -139,12 +139,14 @@ export default {
     { name: "Asthma and exercise-induced bronchoconstriction", id: "asthma", distinguishing: "Expiratory wheeze, peaks a few minutes after exercise, responds to inhaler; may coexist [r8]." },
     { name: "Breathing pattern disorder", id: "breathing-pattern-disorder", distinguishing: "Air hunger, sighing and tingling without inspiratory noise or laryngeal narrowing." },
     { name: "Anaphylaxis", distinguishing: "Swelling, rash, collapse or exposure to an allergen; emergency adrenaline." },
+    { name: "Acute upper airway emergency (inhaled foreign body, angioedema, epiglottitis or other infection)", distinguishing: "Sudden choking, swelling, drooling, fever, muffled voice or stridor that does not settle: call an ambulance." },
     { name: "Fixed upper airway obstruction (stenosis, tumour, vocal fold paralysis)", distinguishing: "Persistent noise at rest or progressive symptoms." },
     { name: "Cardiac disease", distinguishing: "Palpitations, chest pain or fainting on exertion." }
   ],
   redFlags: [
     "Stridor at rest, lip or tongue swelling, drooling or cyanosis: call an ambulance.",
-    "Suspected anaphylaxis: give adrenaline per action plan and call emergency services.",
+    "Suspected anaphylaxis (stridor or wheeze with swelling, rash, faintness or a possible allergen; skin signs can be absent): give intramuscular adrenaline into the outer thigh without delay, call an ambulance, and lie the person flat, or sit them up if breathing is difficult [r18].",
+    "A first episode of stridor, or one unlike the person's usual episodes: do not assume ILO; arrange emergency assessment if it does not settle at once (clinical convention).",
     "Exertional fainting or chest pain: stop and arrange urgent cardiac assessment.",
     "Persistent hoarseness, difficulty swallowing, progressive noise or symptoms after neck or airway surgery or intubation: urgent ENT referral."
   ],
@@ -165,7 +167,7 @@ export default {
       "The narrowing is temporary and your airway will reopen.",
       "Practise when calm so the technique is automatic when you need it.",
       "Do not stop prescribed inhalers without your doctor.",
-      "Know the signs that mean this is an emergency and not your usual episode."
+      "Know the signs that mean this is an emergency and not your usual episode. Breathing drills are only for a confirmed, familiar episode: they do not treat anaphylaxis or a blocked airway."
     ]
   },
 
@@ -192,7 +194,7 @@ export default {
         exercises: [
           { name: "Brisk walking with drill", dosage: "10–20 min", cues: "Practise before symptoms start", figure: { pose: "walk-heel-strike", view: "lateral" } },
           { name: "Cycling intervals", dosage: "5–8 × 1 min harder, 1–2 min easy", cues: "Keep the throat relaxed as intensity builds", figure: { pose: "ex-static-cycle", view: "lateral", props: ["static-cycle"] } },
-          { name: "Inspiratory muscle training (if selected)", dosage: "30 breaths, twice daily, 6 weeks (clinical convention)", cues: "Stop if it provokes laryngeal symptoms", figure: { pose: "ex-imt", view: "lateral", props: ["chair"] } }
+          { name: "Inspiratory muscle training (if selected)", dosage: "30 breaths, twice daily, 6 weeks (clinical convention)", cues: "Low to moderate resistance; stop if it provokes laryngeal symptoms", figure: { pose: "ex-imt", view: "lateral", props: ["chair"] } }
         ],
         progressionCriteria: ["Controls symptoms at moderate-to-hard effort", "Recognises early warning signs"]
       },
@@ -232,8 +234,9 @@ export default {
       "Agree a stop signal and a plan for an episode during testing or training."
     ],
     stopCriteria: [
-      "Stridor that does not settle within a few minutes of rest: call an ambulance.",
-      "Cyanosis, falling oxygen saturation, swelling or collapse: emergency response.",
+      "Stridor in someone without a confirmed diagnosis, or an episode unlike their usual one: stop and treat as an airway emergency until assessed (clinical convention).",
+      "Stridor that does not settle within a few minutes of rest: call an ambulance (clinical convention).",
+      "Cyanosis, falling oxygen saturation, swelling or collapse: emergency response. A normal oxygen saturation does not rule out a dangerous airway problem (clinical convention).",
       "Chest pain, fainting or new irregular pulse: stop and refer urgently."
     ],
     precautions: [
@@ -259,7 +262,8 @@ export default {
     { id: "r14", citation: "Litwiniuk-Kosmala M, Jamróz B, Piechuta A, et al. Exercise-induced laryngeal obstruction (EILO) and factors modifying laryngeal function in the population of Polish athletes. Acta Otorrinolaringol Esp (Engl Ed). 2026;77(5):512383.", pmid: "42398858", doi: "10.1016/j.otoeng.2026.512383", type: "cross-sectional", year: 2026 },
     { id: "r15", citation: "Vreim K, Karlsen T, Carlsen PH, et al. Speech therapy for exercise-induced laryngeal obstruction. Eur Arch Otorhinolaryngol. 2025;282(3):1345-1354.", pmid: "39836184", doi: "10.1007/s00405-024-09190-y", type: "cohort", year: 2025 },
     { id: "r16", citation: "Siewers K, Backer V, Walsted ES. A systematic review of surgical treatment for supraglottic exercise-induced laryngeal obstruction. Laryngoscope Investig Otolaryngol. 2019;4(2):227-233.", pmid: "31024992", doi: "10.1002/lio2.257", type: "systematic-review", year: 2019 },
-    { id: "r17", citation: "Ohtani M, Kono M, Tamagawa S, et al. Exercise-induced laryngeal obstruction in a competitive swimmer associated with the use of a snorkel. J Sci Med Sport. 2025;28(10):802-805.", pmid: "40287314", doi: "10.1016/j.jsams.2025.04.001", type: "other", year: 2025 }
+    { id: "r17", citation: "Ohtani M, Kono M, Tamagawa S, et al. Exercise-induced laryngeal obstruction in a competitive swimmer associated with the use of a snorkel. J Sci Med Sport. 2025;28(10):802-805.", pmid: "40287314", doi: "10.1016/j.jsams.2025.04.001", type: "other", year: 2025 },
+    { id: "r18", citation: "Cardona V, Ansotegui IJ, Ebisawa M, et al. World allergy organization anaphylaxis guidance 2020. World Allergy Organ J. 2020;13(10):100472.", pmid: "33204386", doi: "10.1016/j.waojou.2020.100472", type: "clinical-practice-guideline", year: 2020 }
   ],
 
   animation: {

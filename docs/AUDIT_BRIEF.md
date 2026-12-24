@@ -7,3 +7,7 @@ You did not write these pages: assume there are errors. Your pages are the entri
 5. Australian/British spelling, plain clinical English, no filler.
 Validate each with `node scripts/build.mjs --check --only <id>`: 0 errors.
 Report under 200 words: per page, claims checked, claims changed (list the important ones), what remains uncertain and needs a clinician.
+
+## Prove the edits are saved (added after one audit reported fixes that never reached disk)
+- Several agents share the scratchpad and `/tmp`: keep helper scripts only in your own folder, `/tmp/audit-<batch>/`, and prefer the Edit tool.
+- Before reporting, run `git diff --stat -- <your files>` (read-only) and grep each important fix in the file. Report only what that shows, with the added/removed line counts per page. Files not committed yet do not appear in the diff: grep them.

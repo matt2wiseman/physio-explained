@@ -8,6 +8,17 @@ from scipy.interpolate import RBFInterpolator
 from scene_engine import *
 A = Atlas(sys.argv[1]); CAT = json.load(open(sys.argv[2])); OUT = sys.argv[3]; ONLY = sys.argv[4:]
 B = {}
+_get = A.get
+def get(name):
+    """Atlas.get, but mirrored left-side meshes that were stored inside-out are turned the right way."""
+    V, F, k = _get(name); base = name.partition("@")[0]
+    if base.endswith("_l"):
+        vol = lambda V, F: (lambda W: np.einsum("ij,ij->i", W[F[:, 0]], np.cross(W[F[:, 1]], W[F[:, 2]])).sum())(V - V.mean(0))
+        try: R = _get(name.replace("_l", "_r") if name.count("_l") == 1 else base[:-2] + "_r" + name[len(base):])
+        except KeyError: return V, F, k
+        if vol(V, F) * vol(*R[:2]) < 0: F = F[:, ::-1]
+    return V, F, k
+A.get = get
 def scene(f): B[f.__name__.replace("_", "-")] = f; return f
 v = lambda *a: np.array(a, float)
 def tube(s, i, pts, r, **k): s.add(i, band(pts, r * 2, r * 2, flare=0), axis=(pts[0], pts[-1]), **k)
@@ -125,20 +136,53 @@ def ribs(a=0, b=12, sides=("_r", "_l"), cc=True): return [f"S:{o}_rib{t}" for o 
 LOBES = dict(rightUpperLobe="superior_lobe_of_right_lung", rightMiddleLobe="middle_lobe_of_right_lung", rightLowerLobe="inferior_lobe_of_right_lung", leftUpperLobe="superior_lobe_of_left_lung", leftLowerLobe="inferior_lobe_of_left_lung")
 @scene
 def lungs_anterior(s):
-    for i, n in LOBES.items(): s.add(i, "V:" + n, kind="lung", target=.4, maxf=8500, ghost=.5)
+    for i, n in LOBES.items(): s.add(i, "V:" + n, kind="lung", target=.4, maxf=7200, ghost=.5)
     s.add("trachea", "V:trachea", kind="airway", axis=(v(0, 146, 7), v(0, 136, 4)), target=.15, maxf=7000); s.add("mainBronchi", ["V:right_main_bronchus", "V:left_main_bronchus", "V:intermediate_bronchus_r"], kind="airway", axis=(v(0, 137, 4), v(4.6, 132, 3)), target=.12)
-    s.add("bronchialTree", names("V", "bronchus", no=("main", "intermediate")), kind="airway", axis=(v(0, 135, 4), v(-6, 119, 0)), target=.14, maxf=17000)
-    arts = ["C:pulmonary_trunk", "C:bifurcation_of_pulmonary_trunk", "C:left_pulmonary_artery", "C:right_pulmonary_artery"] + names("C", "artery_of_left_lung", "artery_of_right_lung"); s.add("pulmonaryArteries", arts, kind="vein", axis=(v(2.8, 132, 10), v(-7, 120, 0)), target=.14, maxf=15000)
-    s.add("pulmonaryVeins", names("C", "vein_of_left_lung", "vein_of_right_lung", "pulmonary_vein"), kind="artery", axis=(v(1, 131, 4), v(-7, 120, 0)), target=.14, maxf=12000, ghost=0.)
+    s.add("bronchialTree", names("V", "bronchus", no=("main", "intermediate")), kind="airway", axis=(v(0, 135, 4), v(-6, 119, 0)), target=.14, maxf=13000)
+    arts = ["C:pulmonary_trunk", "C:bifurcation_of_pulmonary_trunk", "C:left_pulmonary_artery", "C:right_pulmonary_artery"] + names("C", "artery_of_left_lung", "artery_of_right_lung"); s.add("pulmonaryArteries", arts, kind="vein", axis=(v(2.8, 132, 10), v(-7, 120, 0)), target=.14, maxf=12000)
+    s.add("pulmonaryVeins", names("C", "vein_of_left_lung", "vein_of_right_lung", "pulmonary_vein"), kind="artery", axis=(v(1, 131, 4), v(-7, 120, 0)), target=.14, maxf=8000, ghost=0.)
     H = heart(); s.add("heart", body(H["G"], heart_hull(H)[1]), kind="myocardium", target=.2, maxf=9000, ghost=.55)
     for sd, i, t in (("right", "rightPleuralSpace", -1), ("left", "leftPleuralSpace", 1)):
         G = Grid((-15 if t < 0 else -.5, 114.5, -5), (.5 if t < 0 else 15, 145.5, 17.5), .3); full = np.max([G.solid(geom("V:" + n)) for k, n in LOBES.items() if k.startswith(sd)], 0) > .5; full = ndi.binary_closing(np.pad(full, 6), iterations=5)[6:-6, 6:-6, 6:-6]
         s.add(i, body(G, ndi.gaussian_filter(np.clip(.4 - G.edt(full), -1, 1), 1.2)), kind="fluid", target=.4, maxf=7000, ghost=0.)
-    s.add("diaphragm", "M:diaphragm", kind="muscle", axis=(v(0, 125, 5), v(-12, 112, 2)), target=.4, maxf=10000); s.add("ribs", ribs(), target=.3, maxf=26000, ghost=0.)
-    s.add("intercostals", both("M:external_intercostal_muscles", "M:internal_intercostal_muscles"), kind="muscle", axis=(v(0, 143, 0), v(0, 112, 0)), target=.4, maxf=14000, ghost=0.)
+    s.add("diaphragm", "M:diaphragm", kind="muscle", axis=(v(0, 125, 5), v(-12, 112, 2)), target=.4, maxf=7500); s.add("ribs", ribs(), target=.3, maxf=16000, ghost=0.)
+    s.add("intercostals", both("M:external_intercostal_muscles", "M:internal_intercostal_muscles"), kind="muscle", axis=(v(0, 143, 0), v(0, 112, 0)), target=.4, maxf=9000, ghost=0.)
     ap = lambda i: s.ext(i, Su); br = lambda n: A.get("V:" + n)[0].mean(0); D = s.V("diaphragm"); dome = D[D[:, 0] < -4]; dome = dome[np.argmax(dome[:, 1])]; cp = lambda i, t: s.ext(i, unit(v(t, -1.1, .1)), (v(t * 12, 118, 4), 6)); up = s.V("rightUpperLobe"); rb = A.get("S:sixth_rib")[0]
     s.write(OUT, (0, 0, 1), v(0, 130.6, 5), 56, dict(carina=v(0, 136.4, 3.9), rightLowerBronchus=br("right_inferior_lobar_bronchus"), leftLowerBronchus=br("left_inferior_lobar_bronchus"), rightBase=v(-7.5, 120.5, 4), leftBase=v(7.5, 120, 4), rightApex=ap("rightUpperLobe"), leftApex=ap("leftUpperLobe"), rightHilum=v(-3.2, 132.5, 4), leftHilum=v(4.2, 132.6, 4),
         rightPulmonaryArtery=A.get("C:right_pulmonary_artery")[0].mean(0), leftPulmonaryArtery=v(4.6, 134.8, 5), saddle=v(2.4, 134.8, 7), rightCostophrenicAngle=cp("rightLowerLobe", -1), leftCostophrenicAngle=cp("leftLowerLobe", 1), rightDome=dome, peripheralNodule=v(-9.3, 136, 7), ribFractureSite=rb[np.argmin(rb[:, 0])]), budget=70000)
+
+# ---------------------------------------------------------------- throat
+NOSKIN = ("hair", "eyelash", "nail", "perionyx", "pubic", "eyebrow")
+def skin(keep, no=()): V, F = geom(*[n for n in names("R", "", no=NOSKIN + tuple(no))]); return keep(V, F)
+def inpoly(P, y, z):
+    P = np.array(P, float); r = np.zeros(np.broadcast_shapes(y.shape, z.shape), bool)
+    for (z0, y0), (z1, y1) in zip(P, np.roll(P, -1, 0)):
+        if y0 != y1: r ^= ((y0 > y) != (y1 > y)) & (z < (z1 - z0) * (y - y0) / (y1 - y0) + z0)
+    return r
+@scene
+def upper_airway(s):
+    """Midline section seen from the patient's right (he faces the viewer's right): everything with x > 0 is kept."""
+    G = Grid((-.4, 134.5, -7), (6.2, 161, 17.6), .1); half = np.broadcast_to(G.X, G.n) - 0.; S = lambda *n: (G.solid(geom(*n)) - .5) * .3; g = lambda m, k=.9, a=.4: (ndi.gaussian_filter(m.astype(float), k) - .5) * a
+    # air space of the throat: midline outline (z, y) with a half-width that depends on height
+    air = [(10.6, 158.6), (6.9, 158.2), (6.45, 157), (6.35, 154), (6.1, 152), (5.8, 150), (5.65, 148.7), (5.95, 148.35), (6.3, 148.2), (6.25, 147.3), (5.95, 146.3), (5.6, 145.5), (6.9, 145.5), (7.2, 146.4), (7.75, 147.35), (7.95, 147.9), (8.15, 148.8), (8.2, 149.8), (7.95, 150.4), (7.62, 151.2), (7.55, 152.4), (7.35, 153.4), (7.0, 154.1), (6.72, 154.0), (6.72, 154.9), (7.1, 155.45), (9, 155.75), (10.6, 155.8)]
+    hw = np.interp(G.Y, [145.5, 146.4, 147.2, 147.5, 147.9, 148.6, 150, 152, 156, 158.5], [.8, .75, .42, .3, .5, .9, 1.35, 1.4, 1.25, .8]); prof = np.broadcast_to(inpoly(air, G.Y, G.Z), G.n); lum = g(prof & (G.X < hw), 1.1)
+    tr, oe = S("V:trachea"), S("V:oesophagus"); ti = -G.edt(tr <= 0) + .22; ti = np.where(tr > 0, G.edt(~(tr > 0)) * 0 + ndi.distance_transform_edt(tr > 0) * G.h - .2, -.2); oi = np.where(oe > 0, ndi.distance_transform_edt(oe > 0) * G.h - .26, -.2); ti, oi = ndi.gaussian_filter(ti, .8), ndi.gaussian_filter(oi, .8)
+    lum = np.maximum(lum, np.where(G.Y < 145.9, ti, -.2)); wall = ndi.gaussian_filter(np.clip(.2 - G.edt(lum > 0), -.5, .5), .7); cutx = lambda f, o=0.: np.minimum(f, half - o); out = lambda f: np.minimum(f, -lum)
+    F = {}; F["tongue"] = out(np.maximum(S("V:tongue"), (G.solid(join(geom("M:genioglossus_muscle_l"), geom("M:genioglossus_muscle_r"))) - .5) * .3)); F["tongue"] = np.maximum(F["tongue"], out(g(np.broadcast_to(inpoly([(8.2, 150.2), (12.3, 150.2), (13.0, 152.4), (12.6, 153.5), (11, 154.15), (9.2, 154.1), (8.0, 153.2), (7.6, 152), (7.65, 151)], G.Y, G.Z), G.n) & (G.X < 1.2))))
+    F["softPalate"] = np.maximum(ndi.gaussian_filter(np.clip(.17 - G.dist(geom("V:soft_palate")), -.5, .5), .6), g(np.broadcast_to(inpoly([(10.8, 155.75), (8.6, 155.65), (7.2, 155.35), (6.72, 154.7), (6.62, 153.75), (6.95, 153.7), (7.2, 154.5), (8, 154.95), (9.4, 155.2), (10.8, 155.3)], G.Y, G.Z), G.n) & (G.X < 1.5)))
+    F["epiglottis"] = ndi.gaussian_filter(np.clip(.13 - G.dist(geom("V:epiglottis")), -.5, .5), .5); F["larynx"] = np.maximum(S("S:thyroid_cartilage", "S:cricoid_cartilage", "S:hyoid_bone"), S("S:arytenoid_cartilage_l"))
+    P = np.stack(np.broadcast_arrays(G.X, G.Y, G.Z), -1); a, b = v(.08, 147.55, 7.85), v(.42, 147.5, 6.35); t = np.clip(((P - a) @ (b - a)) / ((b - a) @ (b - a)), 0, 1); d = P - (a + t[..., None] * (b - a)); F["vocalFolds"] = .20 - np.sqrt((d[..., 1] * 1.0) ** 2 + (np.minimum(d[..., 0], 0) * 1.1 + np.maximum(d[..., 0], 0) * .35) ** 2 + d[..., 2] ** 2 * .7)
+    F["mandible"] = S("S:mandible"); F["cervicalSpine"] = S("S:atlas_c1", "S:axis_c2", *[f"S:vertebra_{i}" for i in ("c3", "c4", "c5", "c6", "c7", "t1", "t2")]); disc = names("J", "intervertebral_disc_c", "intervertebral_disc_t1_"); F["trachea"] = np.minimum(np.minimum(tr + .02, -ti), 146.2 - G.Y); F["oesophagus"] = np.minimum(oe, -oi); F["pharynx"] = np.minimum(np.minimum(wall, -lum), np.minimum(G.Y - 147.2, .6 + .0 * G.Y))
+    F["pharynx"] = np.minimum(F["pharynx"], np.maximum(6.9 - G.Z - np.clip(150 - G.Y, 0, 3) * .3, G.Y - 155.6))
+    kind = dict(tongue="muscle", softPalate="muscle", epiglottis="cartilage", larynx="cartilage", vocalFolds="ligament", mandible="bone", cervicalSpine="bone", trachea="airway", oesophagus="airway", pharynx="airway"); ax = dict(trachea=(v(0, 146, 7), v(0, 134, 4)), oesophagus=(v(0, 147, 6), v(0, 134, 3)), pharynx=(v(0, 158, 7), v(0, 147, 6)), tongue=(v(0, 150, 8), v(0, 153, 13)), softPalate=(v(0, 155.5, 11), v(0, 154, 6.7)))
+    for i, f in F.items(): s.add(i, body(G, cutx(f), it=4), kind=kind[i], axis=ax.get(i), target=.1, maxf=14000 if i == "cervicalSpine" else 8000)
+    s.add("cervicalDiscs", body(G, cutx(S(*disc), .02)), kind="annulus", target=.12, maxf=4000); up = names("S", "maxilla", "palatine_bone", no=("_r",)); s.add("hardPalate", body(G, cutx(S("S:maxilla_l", "S:palatine_bone_l", *[n for n in names("S", "incisor", "canine", "molar") if n.endswith("_l")]))), kind="bone", target=.12, maxf=8000)
+    sk = skin(lambda V, Fc: cut((V, Fc), (Su, (0, 128, 0)), (v(-1, 0, 0), (13, 0, 0)), (v(1, 0, 0), (-13, 0, 0))), no=("arm", "auric", "helix", "tragus", "conch", "fossa_", "orbit"))
+    G2 = Grid((-13, 128, -9), (13, 172, 18), .25); o = (G2.solid(sk) - .5) * .7; o = np.minimum(o, 1); flesh = G.at(o, G.pts()).reshape(G.n) if False else ndi.map_coordinates(o, ((G.pts() - G2.lo) / G2.h).T, order=1).reshape(G.n); solid = np.max([F[k] for k in F], 0)
+    flesh = np.minimum(np.minimum(flesh, -lum), -ti); flesh = np.minimum(flesh, half - .06); flesh = np.minimum(flesh, 3.5 - G.X); s.add("softTissue", body(G, flesh, it=4, keep=.2), kind="skin", target=.2, maxf=14000)
+    fz = lambda y: float(G.Z.ravel()[np.nonzero(flesh[int((.6 - G.lo[0]) / G.h), int((y - G.lo[1]) / G.h)] > 0)[0].max()]); tc = lambda y: (lambda q: q[np.abs(q[:, 1] - y) < .6].mean(0) * v(0, 1, 1))(A.get("V:trachea")[0]); zs = fz(144.4); c3, c0 = tc(141.8), tc(139.2)
+    pts = [v(0, 144.5, zs + .9), v(0, 144.45, zs + .2), v(0, 144.1, tc(144)[2] + .75), tc(143.1) + v(0, 0, .1), c3, c0]; tb = band(pts, .95, .95, flare=0, n=70, m=24); fl = band([v(-2.2, 144.6, zs + .15), v(0, 144.5, zs + .3), v(2.2, 144.6, zs + .15)], 1.5, .16, flat=An, flare=0); cf = blob(tc(140.4), (.92, .85, .85)); s.add("tracheostomyTube", join(tb, fl, cf), kind="plastic", axis=(pts[0], pts[-1]), target=.08, maxf=9000, ghost=0.)
+    s.write(OUT, (-1, .02, 0), v(0, 148.6, 5.2), 35, dict(retropalatal=v(.1, 154.6, 6.5), tongueBase=v(.1, 151.6, 6.9), glottis=v(.1, 147.45, 7.1), laryngealInlet=v(.1, 149, 6.9), tracheostomySite=v(0, 144.3, tc(144.3)[2] + 1.0), upperOesophagus=(lambda q: q[np.abs(q[:, 1] - 145) < .7].mean(0) * v(0, 1, 1))(A.get("V:oesophagus")[0])))
 
 for n, f in B.items():
     if ONLY and n not in ONLY: continue

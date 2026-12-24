@@ -12,18 +12,18 @@ export default {
   urgency: "urgent",
   summary: "Lung infection after saliva, food, fluid or stomach contents carrying bacteria enter the airways. Care combines antibiotics with swallow safety, mouth care, positioning and early movement.",
   keyFacts: [
-    { label: "Main risks", value: "Dependence for feeding and mouth care, decayed teeth, tube feeding, multiple illnesses and medicines, and smoking, with dysphagia [r3]" },
-    { label: "Key test", value: "Bedside water swallow screen, then specialist and instrumental swallow assessment [r4]" },
-    { label: "Antibiotics", value: "Extra anaerobic cover is not routinely advised unless abscess or empyema is suspected [r5]" },
-    { label: "Physio priority", value: "Upright positioning, early mobility and cough support; early rehabilitation is linked with lower mortality in severe cases [r6]" }
+    { label: "Main risks", value: "Dependence for feeding and mouth care, decayed teeth, tube feeding, multiple illnesses and medicines, and smoking, with dysphagia [r1]" },
+    { label: "Key test", value: "Bedside water swallow screen, then specialist and instrumental swallow assessment [r2]" },
+    { label: "Antibiotics", value: "Extra anaerobic cover is not routinely advised unless abscess or empyema is suspected [r3]" },
+    { label: "Physio priority", value: "Upright positioning, early mobility and cough support; early rehabilitation is linked with lower mortality in severe cases [r4]" }
   ],
-  overview: "Aspiration pneumonia is an infection that develops after material from the mouth, throat or stomach enters the lower airways [r1]. It differs from aspiration pneumonitis, which is a chemical injury from inhaled stomach contents and is not necessarily infected [r2].\n\nSmall amounts of saliva are aspirated by many people without harm. Illness becomes likely when the amount or bacterial load is high and the cough, immune defences and mobility are poor. That is why it is managed by a team: medical, nursing, speech pathology, dietetics, dentistry and physiotherapy.",
+  overview: "Aspiration pneumonia is an infection that develops after material from the mouth, throat or stomach enters the lower airways [r5]. It differs from aspiration pneumonitis, which is a chemical injury from inhaled stomach contents and is not necessarily infected [r6].\n\nSmall amounts of saliva are aspirated by many people without harm. Illness becomes likely when the amount or bacterial load is high and the cough, immune defences and mobility are poor. That is why it is managed by a team: medical, nursing, speech pathology, dietetics, dentistry and physiotherapy.",
 
   epidemiology: {
-    text: "Aspiration pneumonia is a major cause of illness and death in older people in hospital and residential aged care [r3]. In a prospective study of 189 older people, dependence for feeding was the dominant risk factor (odds ratio 19.98 in a model excluding tube-fed people), and dysphagia was important but usually not enough on its own [r3].",
+    text: "Aspiration pneumonia is a major cause of illness and death in older people in hospital and residential aged care [r1]. In a prospective study of 189 older people, dependence for feeding was the dominant risk factor (odds ratio 19.98 in a model excluding tube-fed people), and dysphagia was important but usually not enough on its own [r1].",
     riskFactors: {
-      intrinsic: ["Dysphagia [r3]", "Reduced consciousness, stroke, dementia or Parkinson disease", "Weak or poorly coordinated cough", "Decayed teeth and several medical conditions [r3]", "Gastro-oesophageal reflux or vomiting"],
-      extrinsic: ["Dependence on others for feeding and mouth care (modifiable through technique) [r3]", "Poor oral hygiene (modifiable) [r7]", "Sedating medicines and multiple medications [r3]", "Lying flat, especially during and after meals or tube feeds", "Smoking [r3]", "Bed rest"]
+      intrinsic: ["Dysphagia [r1]", "Reduced consciousness, stroke, dementia or Parkinson disease", "Weak or poorly coordinated cough", "Decayed teeth and several medical conditions [r1]", "Gastro-oesophageal reflux or vomiting"],
+      extrinsic: ["Dependence on others for feeding and mouth care (modifiable through technique) [r1]", "Poor oral hygiene (modifiable) [r7]", "Sedating medicines and multiple medications [r1]", "Lying flat, especially during and after meals or tube feeds", "Smoking [r1]", "Bed rest"]
     }
   },
 
@@ -41,7 +41,7 @@ export default {
     variants: [
       { name: "Micro-aspiration", description: "Small, often unnoticed volumes of colonised oral or throat secretions, including overnight." },
       { name: "Large-volume aspiration", description: "Food, fluid or vomit seen or suspected entering the airway, with sudden coughing or distress." },
-      { name: "Chemical pneumonitis", description: "Injury from acidic stomach contents; infection may or may not follow [r2]." },
+      { name: "Chemical pneumonitis", description: "Injury from acidic stomach contents; infection may or may not follow [r6]." },
       { name: "Ventilator-associated", description: "Secretions pool above and leak past the tracheal tube cuff." }
     ]
   },
@@ -58,7 +58,7 @@ export default {
   },
 
   pathophysiology: {
-    tissueDamage: "Aspirated bacteria trigger neutrophil-rich inflammation in the airways and alveoli, with exudate and consolidation [r1]. Acid can also injure the lining directly [r2].\n\nPoor clearance and repeated episodes may lead to abscess, empyema or bronchiectatic damage. In frail people the illness often causes a rapid loss of function that outlasts the infection [r8].",
+    tissueDamage: "Aspirated bacteria trigger neutrophil-rich inflammation in the airways and alveoli, with exudate and consolidation [r5]. Acid can also injure the lining directly [r6].\n\nPoor clearance and repeated episodes may lead to abscess, empyema or bronchiectatic damage. In frail people the illness often causes a rapid loss of function that outlasts the infection [r8].",
     structures: [
       { name: "Alveoli", effect: "Consolidation and collapse in dependent segments." },
       { name: "Airways", effect: "Plugging by secretions and food particles." },
@@ -97,7 +97,7 @@ export default {
     ],
     milestones: [
       { label: "Swallow screen", day: 0, note: "Before food, drink or oral medicines when risk is suspected" },
-      { label: "Physiotherapy rehabilitation started", day: 3, note: "Within 3 days was the definition of early in a cohort study [r6]" },
+      { label: "Physiotherapy rehabilitation started", day: 3, note: "Within 3 days was the definition of early in a cohort study [r4]" },
       { label: "Return to usual transfers and walking", day: 21, note: "Highly variable" },
       { label: "Review of swallow and diet", day: 42, note: "Or sooner if recovery changes" }
     ],
@@ -124,7 +124,7 @@ export default {
     neuro: ["Level of consciousness and cognition", "Stroke signs, tone and facial weakness"],
     functional: ["Bed mobility and transfers", "Sitting balance and tolerance", "Walking distance and aid", "SpO2 and breathlessness with activity"],
     specialTests: [
-      { name: "Bedside water swallow test (by trained staff)", purpose: "Screen for aspiration risk.", procedure: "Give measured water by single small sips or consecutive larger volume according to the local protocol, watching for cough, choking or voice change.", positive: "Airway response or wet voice. In a meta-analysis, single 1–5 mL sips were 71% sensitive and 90% specific; consecutive 90–100 mL were 91% sensitive and 53% specific [r4].", sensitivity: "71% (small sips); 91% (90–100 mL)", specificity: "90% (small sips); 53% (90–100 mL)", refs: ["r4"] },
+      { name: "Bedside water swallow test (by trained staff)", purpose: "Screen for aspiration risk.", procedure: "Give measured water by single small sips or consecutive larger volume according to the local protocol, watching for cough, choking or voice change.", positive: "Airway response or wet voice. In a meta-analysis, single 1–5 mL sips were 71% sensitive and 90% specific; consecutive 90–100 mL were 91% sensitive and 53% specific [r2]. A pass does not exclude silent aspiration. Do not test someone who is drowsy or cannot sit up (clinical convention).", sensitivity: "71% (small sips); 91% (90–100 mL)", specificity: "90% (small sips); 53% (90–100 mL)", refs: ["r2"] },
       { name: "Videofluoroscopy or fibreoptic endoscopic evaluation of swallowing", purpose: "See the swallow and detect silent aspiration.", procedure: "Performed by speech pathology with radiology or an endoscopist.", positive: "Material entering the airway, residue or delayed swallow.", refs: [] },
       { name: "Chest auscultation", purpose: "Locate secretions and consolidation and track change.", procedure: "Listen over all zones, especially posterior and basal.", positive: "Crackles or reduced breath sounds; not diagnostic alone.", refs: [] }
     ],
@@ -145,7 +145,7 @@ export default {
 
   differentials: [
     { name: "Community- or hospital-acquired pneumonia without aspiration", id: "pneumonia", distinguishing: "No clear aspiration risk or dependent-segment pattern." },
-    { name: "Chemical aspiration pneumonitis", distinguishing: "Sudden illness after witnessed inhalation of stomach contents; may settle without infection [r2]." },
+    { name: "Chemical aspiration pneumonitis", distinguishing: "Sudden illness after witnessed inhalation of stomach contents; may settle without infection [r6]." },
     { name: "Acute pulmonary oedema", id: "acute-pulmonary-oedema", distinguishing: "Cardiac history, orthopnoea and bilateral signs." },
     { name: "Pulmonary embolism", id: "pulmonary-embolism", distinguishing: "Sudden breathlessness with clot risk, often with little on chest examination." },
     { name: "Atelectasis", id: "atelectasis", distinguishing: "After surgery or immobility, without infective features." }
@@ -155,20 +155,20 @@ export default {
     "Falling SpO2, rapid breathing, cyanosis or exhaustion: urgent medical review or rapid response call.",
     "Low blood pressure, mottling or new confusion: possible sepsis; escalate immediately.",
     "Persisting fever, foul-smelling sputum or new pleuritic pain: possible abscess or empyema.",
-    "New swallowing difficulty with facial droop, limb weakness or speech change: possible stroke; call an ambulance."
+    "New swallowing difficulty with facial droop, limb weakness or speech change: possible stroke; call an ambulance, or activate the stroke or rapid response team in hospital."
   ],
 
   management: {
     principles: "Treat the infection, then deal with why it happened. Combine antibiotics and oxygen with swallow assessment, a shared feeding plan, mouth care, upright positioning and early rehabilitation. Avoid leaving people nil by mouth without a reason and a review date, and respect informed choices about eating and drinking.",
     medical: [
-      { name: "Antibiotics", description: "Chosen as for pneumonia from setting and risk; the ATS/IDSA guideline suggests no routine extra anaerobic cover for suspected aspiration unless abscess or empyema is suspected [r5].", evidence: "very-limited", recommendation: "recommended", refs: ["r5"] },
+      { name: "Antibiotics", description: "Chosen as for pneumonia from setting and risk; the ATS/IDSA guideline suggests no routine extra anaerobic cover for suspected aspiration unless abscess or empyema is suspected [r3].", evidence: "very-limited", recommendation: "recommended", refs: ["r3"] },
       { name: "Oxygen, suction and escalation of care", description: "Titrated to a prescribed target; airway suction and higher-level care when needed, within agreed goals of care.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Speech pathology swallow management", description: "Assessment, safe textures and therapy. Behavioural swallowing therapy after stroke may reduce chest infection (odds ratio 0.45, low certainty) [r9].", evidence: "limited", recommendation: "recommended", refs: ["r9"] },
-      { name: "Nutrition, hydration and feeding route", description: "Dietitian review; unnecessary nil-by-mouth orders may worsen swallowing and prolong treatment [r8]. Tube feeding does not remove aspiration risk [r3].", evidence: "limited", recommendation: "consider", refs: ["r3", "r8"] },
+      { name: "Nutrition, hydration and feeding route", description: "Dietitian review; unnecessary nil-by-mouth orders may worsen swallowing and prolong treatment [r8]. Tube feeding does not remove aspiration risk [r1].", evidence: "limited", recommendation: "consider", refs: ["r1", "r8"] },
       { name: "Oral and dental care", description: "Brushing teeth, tongue and dentures daily. In nursing homes, professional oral care may reduce pneumonia deaths, but its effect on getting pneumonia is unclear compared with usual care [r10].", evidence: "limited", recommendation: "recommended", refs: ["r7", "r10"] }
     ],
     physio: [
-      { name: "Early rehabilitation", description: "Mobility and exercise started within 3 days. In 68,584 older inpatients it was associated with lower 30-day mortality (5.1% v 7.1%), mainly in severe pneumonia; observational data cannot prove cause [r6].", evidence: "limited", recommendation: "recommended", refs: ["r6"] },
+      { name: "Early rehabilitation", description: "Mobility and exercise started within 3 days (the study counted courses of at least 7 days). In 68,584 older inpatients it was associated with lower 30-day mortality (5.1% v 7.1%), mainly in severe pneumonia; observational data cannot prove cause [r4].", evidence: "limited", recommendation: "recommended", refs: ["r4"] },
       { name: "Upright and semi-recumbent positioning", description: "Sit fully upright for meals and for a period afterwards. In ventilated patients, head-of-bed elevation reduces clinically suspected ventilator-associated pneumonia compared with lying flat, with more pressure injury at higher angles [r11].", evidence: "moderate", recommendation: "recommended", refs: ["r11"] },
       { name: "Airway clearance and assisted cough", description: "For retained secretions or weak cough: positioning, breathing exercises, huff, assisted cough or suction. Trials in pneumonia generally are very uncertain [r12].", evidence: "very-limited", recommendation: "consider", refs: ["r12"] },
       { name: "Routine percussion and vibration for all", description: "Not supported for pneumonia in general [r12]; head-down drainage adds reflux and aspiration risk.", evidence: "very-limited", recommendation: "not-recommended", refs: ["r12"] },
@@ -248,7 +248,7 @@ export default {
   prevention: ["Screen swallowing early after stroke and in other high-risk admissions [r13]", "Daily mouth and denture care [r7]", "Upright mealtimes and trained feeding assistance", "Daily mobilisation", "Head-of-bed elevation for ventilated patients [r11]", "Review sedating medicines"],
   clinicalPearls: [
     "No cough does not mean no aspiration.",
-    "Ask who feeds the person and who cleans their teeth: both matter [r3].",
+    "Ask who feeds the person and who cleans their teeth: both matter [r1].",
     "Time physiotherapy around meals and tube feeds.",
     "A slumped posture is something physiotherapy can change today.",
     "Comfort feeding decisions belong to the person and their family with the team; support their choice safely."
@@ -259,7 +259,8 @@ export default {
     beforeTreatment: [
       "Swallow status and diet or fluid orders",
       "Time of last meal, drink or tube feed, and any vomiting",
-      "Observations, oxygen target, conscious level and early warning score",
+      "Observations, conscious level, early warning score and oxygen target (usually SpO2 92–96%, or 88–92% with a risk of hypercapnia) [r14]",
+      "New coughing at meals or an unscreened swallow: nothing by mouth until screened, and refer to speech pathology (clinical convention; follow local policy)",
       "Suction availability, lines, feeding tubes and goals-of-care documentation"
     ],
     stopCriteria: [
@@ -276,19 +277,20 @@ export default {
   },
 
   references: [
-    { id: "r1", citation: "Mandell LA, Niederman MS. Aspiration pneumonia. N Engl J Med. 2019;380(7):651-663.", pmid: "30763196", doi: "10.1056/NEJMra1714562", type: "narrative-review", year: 2019 },
-    { id: "r2", citation: "Marik PE. Aspiration pneumonitis and aspiration pneumonia. N Engl J Med. 2001;344(9):665-71.", pmid: "11228282", doi: "10.1056/NEJM200103013440908", type: "narrative-review", year: 2001 },
-    { id: "r3", citation: "Langmore SE, Terpenning MS, Schork A, et al. Predictors of aspiration pneumonia: how important is dysphagia? Dysphagia. 1998;13(2):69-81.", pmid: "9513300", doi: "10.1007/PL00009559", type: "cohort", year: 1998 },
-    { id: "r4", citation: "Brodsky MB, Suiter DM, González-Fernández M, et al. Screening accuracy for aspiration using bedside water swallow tests: a systematic review and meta-analysis. Chest. 2016;150(1):148-63.", pmid: "27102184", doi: "10.1016/j.chest.2016.03.059", type: "meta-analysis", year: 2016 },
-    { id: "r5", citation: "Metlay JP, Waterer GW, Long AC, et al. Diagnosis and treatment of adults with community-acquired pneumonia. An official clinical practice guideline of the American Thoracic Society and Infectious Diseases Society of America. Am J Respir Crit Care Med. 2019;200(7):e45-e67.", pmid: "31573350", doi: "10.1164/rccm.201908-1581ST", type: "clinical-practice-guideline", year: 2019 },
-    { id: "r6", citation: "Momosaki R, Yasunaga H, Matsui H, et al. Effect of early rehabilitation by physical therapists on in-hospital mortality after aspiration pneumonia in the elderly. Arch Phys Med Rehabil. 2015;96(2):205-9.", pmid: "25301440", doi: "10.1016/j.apmr.2014.09.014", type: "cohort", year: 2015 },
+    { id: "r1", citation: "Langmore SE, Terpenning MS, Schork A, et al. Predictors of aspiration pneumonia: how important is dysphagia? Dysphagia. 1998;13(2):69-81.", pmid: "9513300", doi: "10.1007/PL00009559", type: "cohort", year: 1998 },
+    { id: "r2", citation: "Brodsky MB, Suiter DM, González-Fernández M, et al. Screening accuracy for aspiration using bedside water swallow tests: a systematic review and meta-analysis. Chest. 2016;150(1):148-63.", pmid: "27102184", doi: "10.1016/j.chest.2016.03.059", type: "meta-analysis", year: 2016 },
+    { id: "r3", citation: "Metlay JP, Waterer GW, Long AC, et al. Diagnosis and treatment of adults with community-acquired pneumonia. An official clinical practice guideline of the American Thoracic Society and Infectious Diseases Society of America. Am J Respir Crit Care Med. 2019;200(7):e45-e67.", pmid: "31573350", doi: "10.1164/rccm.201908-1581ST", type: "clinical-practice-guideline", year: 2019 },
+    { id: "r4", citation: "Momosaki R, Yasunaga H, Matsui H, et al. Effect of early rehabilitation by physical therapists on in-hospital mortality after aspiration pneumonia in the elderly. Arch Phys Med Rehabil. 2015;96(2):205-9.", pmid: "25301440", doi: "10.1016/j.apmr.2014.09.014", type: "cohort", year: 2015 },
+    { id: "r5", citation: "Mandell LA, Niederman MS. Aspiration pneumonia. N Engl J Med. 2019;380(7):651-663.", pmid: "30763196", doi: "10.1056/NEJMra1714562", type: "narrative-review", year: 2019 },
+    { id: "r6", citation: "Marik PE. Aspiration pneumonitis and aspiration pneumonia. N Engl J Med. 2001;344(9):665-71.", pmid: "11228282", doi: "10.1056/NEJM200103013440908", type: "narrative-review", year: 2001 },
     { id: "r7", citation: "Khadka S, Khan S, King A, et al. Poor oral hygiene, oral microorganisms and aspiration pneumonia risk in older people in residential aged care: a systematic review. Age Ageing. 2021;50(1):81-87.", pmid: "32677660", doi: "10.1093/ageing/afaa102", type: "systematic-review", year: 2021 },
     { id: "r8", citation: "Momosaki R. Rehabilitative management for aspiration pneumonia in elderly patients. J Gen Fam Med. 2017;18(1):12-15.", pmid: "29263982", doi: "10.1002/jgf2.25", type: "narrative-review", year: 2017 },
     { id: "r9", citation: "Wilkinson G, Everton LF, Bath PM, et al. Swallowing therapy for dysphagia in acute and subacute stroke. Cochrane Database Syst Rev. 2026;8(8):CD000323.", pmid: "42573047", doi: "10.1002/14651858.CD000323.pub4", type: "systematic-review", year: 2026 },
     { id: "r10", citation: "Cao Y, Liu C, Lin J, et al. Oral care measures for preventing nursing home-acquired pneumonia. Cochrane Database Syst Rev. 2022;11(11):CD012416.", pmid: "36383760", doi: "10.1002/14651858.CD012416.pub3", type: "systematic-review", year: 2022 },
     { id: "r11", citation: "Jiang W, Chen Y, Li X, et al. Semi-recumbent position for the prevention of ventilator-associated pneumonia in adults requiring mechanical ventilation. Cochrane Database Syst Rev. 2026;9(9):CD009946.", pmid: "42765454", doi: "10.1002/14651858.CD009946.pub3", type: "systematic-review", year: 2026 },
     { id: "r12", citation: "Chen X, Jiang J, Wang R, et al. Chest physiotherapy for pneumonia in adults. Cochrane Database Syst Rev. 2022;9(9):CD006338.", pmid: "36066373", doi: "10.1002/14651858.CD006338.pub4", type: "systematic-review", year: 2022 },
-    { id: "r13", citation: "Yang S, Choo YJ, Chang MC. The preventive effect of dysphagia screening on pneumonia in acute stroke patients: a systematic review and meta-analysis. Healthcare (Basel). 2021;9(12):1764.", pmid: "34946490", doi: "10.3390/healthcare9121764", type: "meta-analysis", year: 2021 }
+    { id: "r13", citation: "Yang S, Choo YJ, Chang MC. The preventive effect of dysphagia screening on pneumonia in acute stroke patients: a systematic review and meta-analysis. Healthcare (Basel). 2021;9(12):1764.", pmid: "34946490", doi: "10.3390/healthcare9121764", type: "meta-analysis", year: 2021 },
+    { id: "r14", citation: "Barnett A, Beasley R, Buchan C, et al. Thoracic Society of Australia and New Zealand position statement on acute oxygen use in adults: 'Swimming between the flags'. Respirology. 2022;27(4):262-276.", pmid: "35178831", doi: "10.1111/resp.14218", type: "consensus-statement", year: 2022 }
   ],
 
   animation: {

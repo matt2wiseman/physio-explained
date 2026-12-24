@@ -47,7 +47,7 @@ Every phase may have `captions: [{ t, text }]` — each caption shows from its `
   props: [                          // optional
     { id: "ball", type: "ball-basketball", attach: "handR" },                  // follows a body target
     { id: "ball2", type: "ball-soccer", keyframes: [{ t: 0, x: 60, y: 10 }, { t: 1, x: 20, y: 0 }] },  // world cm, y = height above ground
-    { id: "kerb", type: "kerb" }                                               // support props (chair, bench, box, plyo-box, step, kerb, car-seat, stairs) are placed relative to the body: NO x/y keyframes (validator error); use `attach` or the pose's support hint. Exception: `bench` and `kerb` may have ONE fixed keyframe to stand still in the room (`h: 56` on a bench draws a treatment plinth)
+    { id: "kerb", type: "kerb" }                                               // support props (chair, bench, box, plyo-box, step, kerb, car-seat, stairs, hospital-bed, wheelchair, treadmill, static-cycle, table, parallel-bars) are placed relative to the body: NO x/y keyframes (validator error); use `attach` or the pose's support hint. Exception: `bench` and `kerb` may have ONE fixed keyframe to stand still in the room (`h: 56` on a bench draws a treatment plinth)
   ],
   forces: [                         // arrows drawn on the body
     { t: [1.4, 2.6], at: "kneeR", dir: "medial", label: "Valgus load" },        // dir ∈ FORCE_DIRS, or angle: degrees (0 = screen right, 90 = up)
@@ -78,6 +78,16 @@ Every phase may have `captions: [{ t, text }]` — each caption shows from its `
 - Lying presets: `lie-supine` = rot −90 (head screen-left), `lie-prone` = rot +90 (head screen-right), side-lying = yaw 90 + roll −90.
 - Prop keyframes may use `{ t, at: "<BODY_TARGET>" }` instead of `x`/`y`, plus optional `rot`.
 - `forces` accept optional `actor` (default first actor) and `size: "s" | "m" | "l"`.
+
+**Clinical poses, kits and equipment (neurological and cardiorespiratory pages)**
+- Kits `patient` and `patient-older` wear hospital pyjamas and socks. Environments: `hospital-ward`, `icu`, `rehab-gym`.
+- Every pose in the catalogue works in both views, except `ex-*`, which are lateral only. In the `hemi-*`, `arm-drift` and `slump-right` poses the patient's RIGHT side is weak; `stick-walk` holds the stick in the left hand.
+- `hospital-bed`: never position it. It appears by itself with any `bed-*` pose, stays fixed in the room, and its backrest follows `bed-semi`. Put `bed-supine → bed-semi → bed-edge → stand → frame-walk-r` in one actor's keyframes and the person moves between mattress, edge and floor.
+- `chair` without `attach` is the seat itself: `stand → tripod-sit` steps back and sits. `sit-to-stand` starts from it.
+- `walking-frame`, `walking-stick`, `crutches`: list the prop with no `attach` or keyframes; it follows the hands. A walking frame waits where it is first held while the person is in bed, so it stands in front of them; leave it out of phases that are mainly about lying.
+- `drip-stand`, `monitor`, `ventilator`, `oxygen-mask`, `pillow`, `table`, `cup`, `treadmill`, `static-cycle`, `parallel-bars`, `wheelchair`: no placement needed; they are set from the pose that uses them. The ventilator hose and oxygen tubing run to the face.
+- `amputee-stand` hides the right leg below mid-shin. That limb loss then applies to the whole phase: other upright keyframes wear a prosthesis, sitting and lying ones show the residual limb.
+- Allow about 1.2 s or more between lying and `bed-edge`, and between `bed-edge` and `stand`.
 
 ### 1.2 `zoom` phase
 ```js

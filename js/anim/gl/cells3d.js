@@ -26,8 +26,9 @@ export class List {
     const P = [], n = (nu + 1) * (nv + 1), d = new Float32Array(n * 18), ix = [], F = (q, u, v, e) => (typeof q === "function" ? q(u, v) : q ?? e), k = o.k ?? 0, op = o.op ?? 1; if (op < 0.02) return this;
     for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) P.push(f(i / nu, j / nv));
     for (let j = 0, q = 0; j <= nv; j++) for (let i = 0; i <= nu; i++, q++) {
-      const u = i / nu, v = j / nv, p = P[q], a = P[i ? q - 1 : q], b = P[i < nu ? q + 1 : q], c = P[j ? q - nu - 1 : q], e = P[j < nv ? q + nu + 1 : q], N = V.norm(V.cross(V.sub(b, a), V.sub(e, c))), C0 = F(o.col, u, v, [0.7, 0.5, 0.45]);
-      d.set([p[0], p[1], p[2], N[0], N[1], N[2], C0[0], C0[1], C0[2], F(o.hole, u, v, 0), ...(o.uv ? o.uv(u, v) : [u * (o.us ?? 1), v * (o.vs ?? 1)]), F(o.x, u, v, 0), F(o.y, u, v, 0), k, op, o.seed ?? 0, o.gl ?? 0], q * 18);
+      const u = i / nu, v = j / nv, p = P[q], a = P[i ? q - 1 : q], b = P[i < nu ? q + 1 : q], c = P[j ? q - nu - 1 : q], e = P[j < nv ? q + nu + 1 : q], ax = b[0] - a[0], ay = b[1] - a[1], az = b[2] - a[2], bx = e[0] - c[0], by = e[1] - c[1], bz = e[2] - c[2], nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx, l = 1 / (Math.sqrt(nx * nx + ny * ny + nz * nz) || 1), C0 = F(o.col, u, v, [0.7, 0.5, 0.45]), w = q * 18;
+      d[w] = p[0]; d[w + 1] = p[1]; d[w + 2] = p[2]; d[w + 3] = nx * l; d[w + 4] = ny * l; d[w + 5] = nz * l; d[w + 6] = C0[0]; d[w + 7] = C0[1]; d[w + 8] = C0[2]; d[w + 9] = F(o.hole, u, v, 0);
+      if (o.uv) { const z = o.uv(u, v); d[w + 10] = z[0]; d[w + 11] = z[1]; } else { d[w + 10] = u * (o.us ?? 1); d[w + 11] = v * (o.vs ?? 1); } d[w + 12] = F(o.x, u, v, 0); d[w + 13] = F(o.y, u, v, 0); d[w + 14] = k; d[w + 15] = op; d[w + 16] = o.seed ?? 0; d[w + 17] = o.gl ?? 0;
       if (i < nu && j < nv) ix.push(q, q + 1, q + nu + 1, q + 1, q + nu + 2, q + nu + 1);
     }
     (this.s ||= []).push({ d, ix, n, op }); return this;

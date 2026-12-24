@@ -34,6 +34,7 @@ const alveolus = {
     const wall = L3(L3(PINK, [0.72, 0.22, 0.18], s.red * 0.7), [0.66, 0.50, 0.44], s.fib * 0.8), cutc = L3(L3([0.72, 0.34, 0.32], [0.64, 0.14, 0.12], s.red * 0.6), [0.55, 0.33, 0.27], s.fib * 0.9);
     const oxAt = (X) => clamp(oxy(X) * s.oxy + 0.02);
     for (const a of vis) {
+      if (Math.abs(a.X) - Math.max(...a.r) > 9.4 || Math.abs(a.Y) - Math.max(...a.r) > 5.6) continue; // out of frame
       const cc = L3(wall, [0.48, 0.16, 0.20], a.c * 0.7); L.sheet(NA, 9, (u, v) => pt(a, u, v), { k: 4, col: (u, v) => shade(cc, 1 - 0.25 * v), uv: (u, v) => { const e = v * 1.5708, r = (Math.pow(Math.max(0, Math.cos(e)), 0.55) + 1 - Math.sin(e)) * 3.3 * Math.max(0.6, a.mean / 2); return [Math.cos(u * TAU) * r + 40, Math.sin(u * TAU) * r + 40]; }, seed: a.i * 1.7, x: (u) => oxAt(a.X + Math.cos(u * TAU) * a.mean), y: Math.max(0, s.perf * (1 - 0.6 * s.fib)) });
       L.sheet(NA, 3, (u, v) => { const q = Math.round(u * NA), th = u * TAU, r = lerp(a.in[q], Math.max(a.r[q], a.r[(q + 1) % NA], a.r[(q + NA - 1) % NA]) + 0.03, v), z = a.rim(q) + 0.10 * Math.sin(Math.min(1, v * 1.5) * 1.57) - (v > 0.99 ? 0.04 : 0); return [a.X + Math.cos(th) * r, a.Y + Math.sin(th) * r, z]; }, { k: s.fib > 0.35 ? 3 : 0, col: L3(cutc, [0.46, 0.12, 0.16], a.c * 0.7), us: 14, vs: 0.8 + 2 * s.sept, seed: a.i });
     }

@@ -190,7 +190,7 @@ export default {
     { name: "Occipital neuralgia", id: "occipital-neuralgia", distinguishing: "Shooting pain in the back of the head in occipital nerve territory." },
     { name: "Cluster headache", id: "cluster-headache", distinguishing: "Attacks lasting much longer, around the eye, with prominent tearing and restlessness." },
     { name: "Dental pain", distinguishing: "Related to a tooth, hot or cold, or biting; dentist review." },
-    { name: "Post-herpetic neuralgia or shingles", distinguishing: "Rash history first; herpes zoster is a common cause of neuralgia [r1]." },
+    { name: "Post-herpetic neuralgia or shingles", distinguishing: "Rash history first; herpes zoster is an apparent cause of facial neuralgia [r1]." },
     { name: "Multiple sclerosis", id: "multiple-sclerosis", distinguishing: "Younger age, both sides or other neurological episodes; a cause of secondary neuralgia [r5,r6]." },
     { name: "Giant cell arteritis", distinguishing: "Age over 50 with new head pain, scalp tenderness, jaw claudication or visual symptoms; emergency." }
   ],
@@ -274,7 +274,7 @@ export default {
     criteria: ["Attacks controlled enough for the task", "No disabling drowsiness or dizziness", "Surgeon clearance after decompression"],
     tests: []
   },
-  prognosis: "Medicines and surgery help many people, but the course varies. In a five-year cohort, continued pain on medication was reported by 22% after decompression and 49% with medical management; 23% had reduced sensation and 7% hearing impairment after surgery, and 55% of medically treated people had side effects [r9]. Reoperation and other second procedures are options when pain returns [r12].",
+  prognosis: "Medicines and surgery help many people, but the course varies. In a five-year cohort, continued pain on medication was reported by 22% after decompression and 49% with medical management; 23% had reduced sensation and 7% hearing impairment after surgery, and 55% of medically treated people had side effects [r9]. Reoperation and other second procedures are options when pain returns [r11].",
   prevention: [
     "No known way to prevent onset",
     "Trigger management and medicine adherence may reduce attacks (clinical convention)"

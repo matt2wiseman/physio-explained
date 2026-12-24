@@ -16,7 +16,7 @@ export default {
     { label: "Vulnerable areas", value: "Memory, basal ganglia and border-zone regions (clinical convention)" },
     { label: "Key test", value: "Bedside neurological examination plus, in coma, a multimodal prognosis assessment [r1]" },
     { label: "Hidden problems", value: "Memory, attention and executive difficulties are easily missed [r2]" },
-    { label: "Typical recovery", value: "Very variable; gains can continue after inpatient rehabilitation [r3]" }
+    { label: "Typical recovery", value: "Very variable; in one study of children, cognitive gains continued after inpatient rehabilitation [r3]" }
   ],
   overview: "Hypoxic–ischaemic brain injury happens when the whole brain is starved of oxygen and blood flow. After cardiac arrest it is a leading cause of death and long-term neurological disability in survivors. There is a first hit when flow stops, then a second wave of injury over the following hours and days [r4].\n\nSurvivors differ enormously. Some remain in a prolonged disorder of consciousness. Many walk out of hospital with memory, concentration, fatigue and mood problems that are easy to miss, so physiotherapists need to screen beyond mobility [r2,r5].",
 
@@ -24,7 +24,7 @@ export default {
     text: "A systematic review of out-of-hospital cardiac arrest survivors found reported rates of cognitive impairment from 6% to 100%, a sign of very mixed study quality. Memory problems were the most common, then attention and executive function, and three high-quality prospective studies found cognitive problems in about half of survivors [r2]. Physical, cognitive and emotional effects of cardiac arrest may linger for months or years [r5].",
     riskFactors: {
       intrinsic: ["Heart disease that predisposes to cardiac arrest (modifiable risk factors)", "Severe lung or neuromuscular disease with risk of respiratory failure"],
-      extrinsic: ["Delay to bystander CPR and defibrillation (clinical convention)", "Drug overdose, especially with sedatives or opioids causing breathing failure [r6]", "Drowning, hanging, choking or carbon monoxide exposure"]
+      extrinsic: ["Delay to bystander CPR and defibrillation (clinical convention)", "Drug overdose, especially with sedatives or opioids causing breathing failure", "Drowning, hanging, choking or carbon monoxide exposure"]
     }
   },
 
@@ -67,7 +67,7 @@ export default {
     muscles: [
       { name: "Limb and trunk muscles", effect: "Tone change, spasticity or dystonia, with contracture risk in severe injury" },
       { name: "Antigravity muscles", effect: "Weakness and wasting after intensive care" },
-      { name: "Muscles affected by myoclonus", effect: "Sudden jerks, worse with movement in the chronic (Lance–Adams) form, can disable standing and feeding [r7]" },
+      { name: "Muscles affected by myoclonus", effect: "Sudden jerks, worse with movement in the chronic (Lance–Adams) form, can be significantly disabling [r7]" },
       { name: "Respiratory muscles", effect: "Weakness after ventilation and poor cough" }
     ],
     cellular: [
@@ -212,7 +212,7 @@ export default {
         name: "Cardiac and community rehabilitation",
         timeframe: "Months",
         goals: ["Aerobic and strength fitness", "Confidence in exertion", "Home and community mobility"],
-        precautions: ["Cardiac rehabilitation entry criteria", "Stay below any ICD heart-rate limit set by cardiology"],
+        precautions: ["Cardiac rehabilitation entry criteria", "Keep a safety margin below the ICD therapy heart-rate threshold, as set by cardiology (often 10–20 beats a minute; clinical convention)"],
         exercises: [
           { name: "Stationary cycling", dosage: "20–30 minutes, 3 days a week, moderate RPE (clinical convention)", figure: { pose: "ex-static-cycle", view: "lateral", props: ["static-cycle"] } },
           { name: "Resistance training", dosage: "1–3 × 10–15, 2 days a week (clinical convention)", figure: { pose: "ex-squat", view: "lateral" } },
@@ -239,7 +239,7 @@ export default {
     criteria: ["Cardiology clearance for the underlying cause and any device", "Safe balance and judgement", "Stable response to graded exercise", "Supervision plan if memory is impaired"],
     tests: ["Cardiac exercise test", "6 minute walk test"]
   },
-  prognosis: "Prognosis ranges from full independence to death or prolonged unconsciousness. In unconscious survivors, adding favourable predictors to the 2021 European algorithm reduced uncertainty in a pooled analysis of 3,388 patients [r10]. In prolonged disorders of consciousness, a non-traumatic cause is associated with a less favourable outcome than a traumatic one [r11]. Early motor function predicted rehabilitation outcome in a cohort that included anoxia [r15].",
+  prognosis: "Prognosis ranges from full independence to death or prolonged unconsciousness. In unconscious survivors, adding favourable predictors to the 2021 European algorithm reduced uncertainty in a pooled analysis of 3,388 patients [r10]. In prolonged disorders of consciousness, a non-traumatic cause is associated with a less favourable outcome than a traumatic one [r11]. Motor skills on admission to rehabilitation predicted outcome in a cohort that included anoxia [r15].",
   prevention: ["Early CPR and defibrillation", "Cardiovascular risk management and device therapy where indicated", "Water safety, choking first aid and overdose prevention including naloxone (public health convention)"],
   clinicalPearls: [
     "A person who walks and talks well can still fail to remember yesterday's session: check carry-over",
@@ -250,9 +250,9 @@ export default {
   related: ["traumatic-brain-injury", "post-intensive-care-syndrome", "icu-acquired-weakness", "delirium", "ischaemic-stroke"],
 
   safety: {
-    beforeTreatment: ["Read cardiology and ICU orders: heart-rate, blood pressure, SpO2 and activity limits", "Check rhythm, observations, temperature, glucose and sedation", "Check for ICD or pacemaker, new wounds, femoral or arterial access sites, lines and anticoagulation", "Check seizure and myoclonus history and swallow status"],
-    stopCriteria: ["Chest pain, new arrhythmia, syncope or an ICD shock: stop and call the rapid response team or an ambulance", "SpO2, blood pressure or heart rate outside ordered limits (follow local policy)", "New neurological change or seizure", "Severe breathlessness, pallor or unusual distress (clinical convention)"],
-    precautions: ["Follow device-arm and sternal or rib precautions as ordered", "Falls precautions for myoclonus and ataxia", "Repeat safety instructions; do not rely on recall"]
+    beforeTreatment: ["Read cardiology and ICU orders: heart-rate, blood pressure, SpO2 and activity limits", "Check rhythm, observations, temperature, glucose and sedation", "Check for ICD or pacemaker, new wounds, femoral or arterial access sites, lines and anticoagulation", "Check seizure and myoclonus history and swallow status", "Tracheostomy, if present: check tube, cuff, ties and emergency airway equipment (clinical convention)", "After hanging, diving, near-drowning with a possible fall or other trauma, confirm the neck and spine are cleared before moving (clinical convention)", "After self-harm or overdose, check the current suicide risk plan before the session (clinical convention)", "After a long time collapsed, check for pressure injuries, a tense painful limb (compartment syndrome) and rhabdomyolysis (clinical convention)"],
+    stopCriteria: ["Chest pain, new arrhythmia, syncope or an ICD shock: stop and call the rapid response team or an ambulance", "SpO2, blood pressure or heart rate outside ordered limits (follow local policy)", "New neurological change, seizure or a marked increase in myoclonus", "Bleeding or swelling at a femoral or wrist access site: apply pressure and call for help (clinical convention)", "Severe breathlessness, pallor or unusual distress (clinical convention)"],
+    precautions: ["Follow device-arm and sternal or rib precautions as ordered", "CPR can fracture ribs or the sternum: check before percussion, vibrations or manual hyperinflation and before pulling on the arms (clinical convention)", "Where self-harm is a risk, do not leave exercise bands, cords or other ligature risks with the person (clinical convention)", "Falls precautions for myoclonus and ataxia", "Repeat safety instructions; do not rely on recall"]
   },
 
   references: [

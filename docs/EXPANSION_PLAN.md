@@ -31,3 +31,8 @@ The 37 other unwritten musculoskeletal pages are NOT part of this request.
 - Audited: C5
 - Audited: C1; P1 done (menu, category pages)
 - Audited: N1. BPPV, cervicogenic dizziness, concussion, PPCS, cervicogenic headache moved to vestibular/brain/headache groups
+- Audited: N6, N3 (24 pages total)
+- Audited: C7 (28 pages total)
+- Written: N2 (audit running)
+- Written: C2 (audit running)
+- Audited: N2, C9 (36 pages). C2 audit edits did not reach disk (3 of 4 pages): sent back. Orchestrator now greps every claimed fix.

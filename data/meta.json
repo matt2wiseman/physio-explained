@@ -1,34 +1,35 @@
 {
- "builtAt": "2026-12-24T14:45:37.545Z",
- "injuries": 171,
+ "builtAt": "2026-12-24T14:52:29.811Z",
+ "injuries": 178,
  "planned": 292,
- "references": 2683,
+ "references": 2801,
  "regions": {
   "hip-groin": 12,
   "lower-leg": 9,
   "shoulder": 16,
-  "heart": 7,
+  "heart": 8,
   "thigh": 5,
   "lumbar": 7,
   "cervical": 3,
   "ankle": 8,
   "knee": 22,
-  "vessels": 4,
+  "vessels": 6,
   "lungs": 8,
-  "brain": 13,
+  "brain": 14,
   "vestibular": 8,
   "general": 6,
   "foot": 8,
   "wrist-hand": 12,
-  "headache": 5,
+  "headache": 7,
   "elbow": 8,
   "chest-abdomen": 8,
-  "pelvis": 2
+  "pelvis": 2,
+  "spinal-cord": 1
  },
  "categories": {
   "musculoskeletal": 129,
-  "hospital": 31,
-  "cardiorespiratory": 19,
-  "neurological": 34
+  "hospital": 36,
+  "cardiorespiratory": 22,
+  "neurological": 38
  }
 }

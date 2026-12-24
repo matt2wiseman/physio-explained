@@ -192,7 +192,7 @@ export default {
         name: "Around surgery",
         timeframe: "Days 0–14",
         goals: ["Clear chest and prevent clots", "Safe mobility and discharge planning"],
-        precautions: ["Neurosurgical orders, no straining or head-low positions unless cleared", "Drains and wound care"],
+        precautions: ["Neurosurgical orders, no straining or head-low positions unless cleared", "After surgery through the nose (pituitary), no forced coughing, nose blowing, nasal suction or positive airway pressure unless the surgeon clears it (clinical convention)", "External ventricular or lumbar drain: nurse clamps and re-levels it as ordered before position changes"],
         exercises: [
           { name: "Deep breathing and supported cough", dosage: "5–10 breaths hourly while awake (clinical convention)", cues: "Avoid hard straining", figure: { pose: "ex-deep-breathing", view: "lateral", props: ["chair"] } },
           { name: "Ankle pumps", dosage: "20 reps hourly while in bed (clinical convention)", figure: { pose: "ex-bed-ankle-pump", view: "lateral", props: ["hospital-bed"] } },
@@ -255,9 +255,9 @@ export default {
   related: ["ischaemic-stroke", "cancer-related-fatigue", "metastatic-spinal-cord-compression", "end-of-life-care", "epilepsy"],
 
   safety: {
-    beforeTreatment: ["Check neurology trend, latest imaging report and medical orders", "Check seizure history, medicines and time of last seizure", "Check blood counts during chemotherapy, anticoagulation and DVT status", "Check wound, drains, glucose on steroids, and fatigue level"],
-    stopCriteria: ["Seizure: protect, time it, call for help per protocol", "New headache, vomiting, drowsiness or neurological change: stop and activate emergency review", "Chest pain, sudden breathlessness or calf signs: stop and call the medical team [r7]", "Observations outside ordered limits (follow local policy)"],
-    precautions: ["Follow platelet and neutrophil limits for exercise (local policy)", "Skull flap precautions after craniectomy", "Falls and handling precautions for weakness and neglect", "Screen for bone metastases before loading in people with metastatic cancer"]
+    beforeTreatment: ["Check neurology trend, latest imaging report and medical orders", "Check steroid dose and any recent reduction: fatigue, dizziness, nausea or low blood pressure during a taper can mean adrenal insufficiency and needs medical review (clinical convention)", "Check seizure history, medicines and time of last seizure", "Check blood counts during chemotherapy, anticoagulation and DVT status", "Check wound, drains, glucose on steroids, and fatigue level"],
+    stopCriteria: ["Seizure: protect, time it, call for help per protocol", "New headache, vomiting, drowsiness or neurological change: stop and activate emergency review", "Chest pain, sudden breathlessness or calf signs: stop and call the medical team [r7]", "Observations outside ordered limits (follow local policy)", "Clear fluid or a leak from the wound or nose, fever, or neck stiffness: stop and tell the neurosurgical team (clinical convention)", "New headache, drowsiness or weakness when upright after craniectomy: lay the person down and tell the neurosurgical team (clinical convention)"],
+    precautions: ["Follow platelet and neutrophil limits for exercise (local policy)", "No pressure over a craniectomy defect; follow helmet orders", "Possible raised pressure: avoid heavy straining, breath-holding and head-down positions, including postural drainage (clinical convention)", "Suspected deep vein thrombosis: do not exercise, massage or compress the limb until medically assessed [r7]", "Long-term corticosteroids: proximal weakness, fragile bone, raised glucose and infection with muted signs; new hip or back pain needs review (clinical convention)", "No therapeutic ultrasound, deep heat or electrical stimulation over the tumour, and use electrical stimulation elsewhere only with medical agreement if seizures have occurred (clinical convention)", "Bevacizumab, if used, raises bleeding, clot and blood pressure risk and slows wound healing: check observations and platelets (clinical convention)", "Falls and handling precautions for weakness and neglect", "Screen for bone metastases before loading in people with metastatic cancer"]
   },
 
   references: [

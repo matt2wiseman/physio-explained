@@ -183,6 +183,7 @@ export default {
   ],
   redFlags: [
     "Crushing chest pain, collapse, sudden low blood pressure or sustained fast rhythm: stop and activate the rapid response team.",
+    "Possible tamponade, early or days to weeks later (new breathlessness, faintness, unusual fatigue, falling blood pressure, fast pulse, distended neck veins), especially if anticoagulated: emergency, call the rapid response team or an ambulance.",
     "Sudden breathlessness or desaturation, or a sudden change in drain output: call for urgent medical review.",
     "Red, hot or discharging sternal wound, fever, or new clicking or separation: same-day surgical review.",
     "New face, arm, leg or speech change: activate the stroke pathway.",
@@ -202,7 +203,7 @@ export default {
       { name: "Early mobilisation", description: "Sitting out and walking from the first day when stable. It did better than no treatment on complications, function and stay, though one approach was not shown to beat another [r11]; a later meta-analysis found no significant effect on length of stay [r12].", evidence: "limited", recommendation: "recommended", refs: ["r11", "r12"] },
       { name: "Deep breathing with positive expiratory pressure", description: "In 181 patients, 30 breaths hourly gave better oxygenation on day 2 than 10 hourly; lung function did not differ [r13]. Use for those with low volumes, alongside mobility.", evidence: "limited", recommendation: "consider", refs: ["r13"] },
       { name: "Incentive spirometry as a routine add-on", description: "No evidence of benefit over other techniques or preoperative education for pulmonary complications after CABG [r14].", evidence: "limited", recommendation: "not-recommended", refs: ["r14"] },
-      { name: "Pain-guided sternal precautions", description: "Letting pain and discomfort set the limit for daily arm use gave similar function, pain and quality of life to 4–6 weeks of restriction in a trial of 72 adults [r6]. Trials and reviews are small; follow the surgeon's instruction [r15].", evidence: "moderate", recommendation: "consider", refs: ["r6", "r15"] },
+      { name: "Pain-guided sternal precautions", description: "Letting pain and discomfort set the limit for daily arm use gave similar function, pain and quality of life to 4–6 weeks of restriction in a trial of 72 adults [r6]. 'Keep your move in the tube' (upper arms kept close to the trunk when loading) is a related approach; a scoping review found it and modified precautions appear as safe as standard ones, but more trials are needed [r15]. This does not mean unlimited lifting: follow the surgeon's instruction, and expect tighter limits with a high-risk or unstable sternum (common clinical convention).", evidence: "moderate", recommendation: "consider", refs: ["r6", "r15"] },
       { name: "Blanket weight limits for every sternotomy", description: "Weight limits lack supporting evidence and do not reflect the loads of everyday tasks [r16]. Individualise instead.", evidence: "limited", recommendation: "not-recommended", refs: ["r16"] },
       { name: "Resistance training", description: "Appears safe and feasible after sternotomy and may add to aerobic training; progress with functional, task-specific work [r16].", evidence: "limited", recommendation: "recommended", refs: ["r16"] },
       { name: "Exercise-based cardiac rehabilitation (coronary disease)", description: "Compared with no exercise it likely reduces death and all-cause hospital admission and reduces heart attack at 6–12 months [r7].", evidence: "strong", recommendation: "recommended", refs: ["r7"] },
@@ -224,7 +225,7 @@ export default {
         name: "Before surgery",
         timeframe: "Days to weeks before an elective operation",
         goals: ["Raise inspiratory strength", "Teach cough support, transfers and early walking", "Plan discharge"],
-        precautions: ["No new exercise with unstable angina, syncope or severe symptomatic aortic stenosis without cardiology clearance"],
+        precautions: ["Do not start aerobic or strength training with unstable angina, exertional syncope or symptomatic severe aortic stenosis; refer back to cardiology or the surgeon first (clinical convention)"],
         exercises: [
           { name: "Threshold inspiratory muscle training", dosage: "About 30% of maximal inspiratory pressure, progressed by effort, 20 minutes daily for 2 weeks or more", figure: { pose: "ex-imt", view: "lateral", props: ["chair"] } },
           { name: "Supported cough and huff practice", dosage: "3 huffs and a cough, several rounds, daily", figure: { pose: "ex-splint-cough", view: "lateral", props: ["chair", "pillow"] } },
@@ -237,7 +238,7 @@ export default {
         name: "Intensive care and ward",
         timeframe: "Days 0–7",
         goals: ["Clear the chest and restore lung volumes", "Walk and climb stairs for discharge", "Prevent delirium and deconditioning"],
-        precautions: ["Check drains, pacing wires, lines, rhythm and blood pressure first", "Surgeon's sternal and harvest-site instructions", "Hold with uncontrolled arrhythmia, low blood pressure or escalating support"],
+        precautions: ["Check drains, pacing wires, lines, rhythm and blood pressure first", "Do not mobilise during the observation period after pacing wire or drain removal (clinical convention; follow local policy)", "Surgeon's sternal and harvest-site instructions", "Hold with uncontrolled arrhythmia, low blood pressure or escalating support"],
         exercises: [
           { name: "Deep breathing (with expiratory pressure if used)", dosage: "Up to 30 breaths each waking hour in the first days", figure: { pose: "ex-deep-breathing", view: "lateral", props: ["chair"] } },
           { name: "Splinted huff and cough", dosage: "Hourly while secretions are present", figure: { pose: "ex-splint-cough", view: "lateral", props: ["chair", "pillow"] } },
@@ -308,11 +309,14 @@ export default {
       "New or rapid irregular rhythm, chest pain, faintness or a marked fall in blood pressure: stop, sit or lie, call the nurse or rapid response team (clinical convention; follow local policy)",
       "Saturation below the ordered target, or rapidly rising breathlessness (clinical convention; follow local policy)",
       "Sudden increase or stoppage in drain output, wound bleeding or separation",
+      "Breathlessness, faintness, fast pulse, falling blood pressure or distended neck veins: suspect tamponade and call the rapid response team; after day 2 the signs can be vague [r19]",
       "New neurological signs: activate the stroke pathway"
     ],
     precautions: [
       "Follow the unit's sternal precautions; avoid one-sided heavy pushing and pulling under the arms during transfers",
-      "Keep drains below the chest and protect pacing wires and lines when moving",
+      "Keep drains below the chest and protect pacing wires and lines when moving; do not clamp a drain, and check whether suction may be disconnected before walking (clinical convention; follow local policy)",
+      "Pacing wire removal can rarely cause bleeding and tamponade [r18]: hold exercise for the local bed rest and observation period, then check observations and symptoms before mobilising (clinical convention; follow local policy)",
+      "If the heart is being paced or depends on pacing, check the settings, battery and connections with nursing staff before moving (clinical convention)",
       "Falls care and bleeding risk with anticoagulants",
       "Hand hygiene and wound infection precautions"
     ]
@@ -335,7 +339,9 @@ export default {
     { id: "r14", citation: "Freitas ER, Soares BG, Cardoso JR, et al. Incentive spirometry for preventing pulmonary complications after coronary artery bypass graft. Cochrane Database Syst Rev. 2012;2012(9):CD004466.", pmid: "22972072", doi: "10.1002/14651858.CD004466.pub3", type: "systematic-review", year: 2012 },
     { id: "r15", citation: "Wiens K, Hayden KA, Park L, et al. Post-sternotomy movement strategies in adults: a scoping review. Eur J Cardiovasc Nurs. 2024;23(5):435-440.", pmid: "38167748", doi: "10.1093/eurjcn/zvad109", type: "systematic-review", year: 2024 },
     { id: "r16", citation: "Pengelly J, Pengelly M, Lin KY, et al. Resistance Training Following Median Sternotomy: A Systematic Review and Meta-Analysis. Heart Lung Circ. 2019;28(10):1549-1559.", pmid: "31208899", doi: "10.1016/j.hlc.2019.05.097", type: "meta-analysis", year: 2019 },
-    { id: "r17", citation: "Abraham LN, Sibilitz KL, Berg SK, et al. Exercise-based cardiac rehabilitation for adults after heart valve surgery. Cochrane Database Syst Rev. 2021;5(5):CD010876.", pmid: "33962483", doi: "10.1002/14651858.CD010876.pub3", type: "systematic-review", year: 2021 }
+    { id: "r17", citation: "Abraham LN, Sibilitz KL, Berg SK, et al. Exercise-based cardiac rehabilitation for adults after heart valve surgery. Cochrane Database Syst Rev. 2021;5(5):CD010876.", pmid: "33962483", doi: "10.1002/14651858.CD010876.pub3", type: "systematic-review", year: 2021 },
+    { id: "r18", citation: "Cote CL, Baghaffar A, Tremblay P, et al. Incidence of tamponade following temporary epicardial pacing wire removal. J Card Surg. 2020;35(6):1247-1252.", pmid: "32302035", doi: "10.1111/jocs.14564", type: "cohort", year: 2020 },
+    { id: "r19", citation: "Leiva EH, Carreño M, Bucheli FR, et al. Factors associated with delayed cardiac tamponade after cardiac surgery. Ann Card Anaesth. 2018;21(2):158-166.", pmid: "29652277", doi: "10.4103/aca.ACA_147_17", type: "case-control", year: 2018 }
   ],
 
   animation: {
