@@ -83,7 +83,7 @@ export default {
       { system: "Nervous", effect: "Motor, sensory, language, vision, attention and cognitive deficits depending on the artery involved" },
       { system: "Cardiovascular", effect: "Low fitness and high recurrence risk; many stroke survivors have very low cardiorespiratory fitness [r12]" },
       { system: "Respiratory and swallowing", effect: "Dysphagia and weak cough raise the risk of aspiration pneumonia" },
-      { system: "Vascular and skin", effect: "Immobility raises venous thromboembolism and pressure injury risk [r13]" },
+      { system: "Vascular and skin", effect: "Immobility raises venous thromboembolism risk [r13] and pressure injury risk" },
       { system: "Psychological", effect: "Depression, anxiety, apathy and fatigue are common and affect participation" }
     ]
   },

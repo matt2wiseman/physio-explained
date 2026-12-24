@@ -73,7 +73,7 @@ export default {
       { name: "Lung tissue and pleura", effect: "Dead-space ventilation, occasional infarction and pleuritic pain." }
     ],
     muscles: [
-      { name: "Skeletal muscles", effect: "Deconditioning after the event is a likely contributor to lasting exercise limitation [r3]." },
+      { name: "Skeletal muscles", effect: "Deconditioning after the event may contribute to lasting exercise limitation [r3]." },
       { name: "Breathing muscles", effect: "Rapid, upper-chest breathing with anxiety raises the sense of effort." }
     ],
     cellular: [

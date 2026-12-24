@@ -208,7 +208,7 @@ export default {
     ],
     physio: [
       { name: "Vestibular rehabilitation", description: "Gaze stability, habituation, static and dynamic balance and walking, supervised with a home program. Guideline: offer it (strong evidence) [r2].", evidence: "strong", recommendation: "recommended", refs: ["r2"] },
-      { name: "Early rehabilitation (within 2 weeks)", description: "A meta-analysis found early rehabilitation added to corticosteroids reduced DHI more than corticosteroids alone at 1 and 12 months [r5]. A 65-person trial found less dizziness at 3 and 12 months with supervised group rehabilitation [r6].", evidence: "moderate", recommendation: "recommended", refs: ["r5", "r6"] },
+      { name: "Early rehabilitation (within 2 weeks)", description: "A meta-analysis found early rehabilitation added to corticosteroids reduced DHI more than corticosteroids alone at 1 and 12 months [r5]. A 65-person trial found less dizziness at 3 and 12 months with supervised group rehabilitation [r6]. A small-trial meta-analysis found rehabilitation improved DHI sooner than corticosteroids, with no difference at 12 months [r10].", evidence: "moderate", recommendation: "recommended", refs: ["r5", "r6", "r10"] },
       { name: "Gaze stability dose", description: "For acute or subacute one-sided loss: at least 3 times a day, at least 12 minutes a day in total (weak to moderate evidence) [r2].", evidence: "limited", recommendation: "recommended", refs: ["r2"] },
       { name: "Saccade or pursuit eye exercises without head movement", description: "The guideline advises against using them alone to improve gaze stability [r2].", evidence: "strong", recommendation: "not-recommended", refs: ["r2"] },
       { name: "Virtual reality or augmented feedback", description: "May be added to target specific activity limits [r2].", evidence: "moderate", recommendation: "consider", refs: ["r2"] },
@@ -361,7 +361,7 @@ export default {
         ]
       },
       {
-        type: "micro", label: "Loss and relearning", duration: 9, tissue: "vestibular-hair-cell",
+        type: "micro", label: "Loss & relearning", duration: 9, tissue: "vestibular-hair-cell",
         stages: [
           { t: 0, stage: "healthy" }, { t: 1.8, stage: "inflammation" }, { t: 3.6, stage: "asymmetry" }, { t: 6.0, stage: "compensation" }
         ],

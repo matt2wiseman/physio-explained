@@ -41,7 +41,7 @@ export default {
     ],
     variants: [
       { name: "Community-acquired pneumonia", description: "Develops outside hospital; common causes include Streptococcus pneumoniae, respiratory viruses and atypical organisms." },
-      { name: "Hospital-acquired pneumonia", description: "Develops during admission, often with different and sometimes resistant organisms [r6]." },
+      { name: "Hospital-acquired pneumonia", description: "Develops during admission, often with different and sometimes resistant organisms; it has its own management guidance [r6]." },
       { name: "Ventilator-associated pneumonia", description: "Develops in someone receiving mechanical ventilation through a tracheal tube [r6]." },
       { name: "Aspiration pneumonia", description: "Follows entry of colonised saliva, food or gastric contents into the lungs; see the separate page." }
     ]

@@ -27,7 +27,7 @@ export default {
         "Older age [r3,r1]",
         "Active cancer [r3]",
         "Inherited clotting tendencies such as factor V Leiden, and non-O blood group [r1]",
-        "Previous venous thromboembolism [r4]"
+        "Previous venous thromboembolism, since recurrence is common [r3]"
       ],
       extrinsic: [
         "Surgery, hospital admission or acute medical illness (partly modifiable with prophylaxis) [r3]",
@@ -51,7 +51,7 @@ export default {
       "A fragment can break off and lodge in the pulmonary arteries."
     ],
     variants: [
-      { name: "Proximal DVT", description: "Popliteal vein or higher. Of most concern for embolism and post-thrombotic syndrome; iliac involvement raises later risk [r5]." },
+      { name: "Proximal DVT", description: "Popliteal vein or higher. Of most concern for embolism and post-thrombotic syndrome; iliac involvement raises later risk [r4]." },
       { name: "Distal (calf vein) DVT", description: "Confined to the calf veins. The medical team decides between anticoagulation and repeat ultrasound." },
       { name: "Upper-limb DVT", description: "Often linked to central venous lines or pacing leads; the APTA guideline update added guidance on it [r2]." }
     ]
@@ -69,7 +69,7 @@ export default {
   },
 
   pathophysiology: {
-    tissueDamage: "A venous clot is rich in fibrin and red cells and builds where flow is slow. A combination of blood stasis, plasma hypercoagulability and endothelial dysfunction is thought to trigger it, often starting in valve pockets; animal studies implicate leucocytes, platelets, tissue factor-carrying microvesicles, neutrophil extracellular traps and factors XI and XII [r1].\n\nThe clot and the inflammation around it can damage valves. Persisting obstruction and leaking valves raise venous pressure, which underlies post-thrombotic syndrome, a chronic complication reported in 20–50% of people after DVT [r5].",
+    tissueDamage: "A venous clot is rich in fibrin and red cells and builds where flow is slow. A combination of blood stasis, plasma hypercoagulability and endothelial dysfunction is thought to trigger it, often starting in valve pockets; animal studies implicate leucocytes, platelets, tissue factor-carrying microvesicles, neutrophil extracellular traps and factors XI and XII [r1].\n\nThe clot and the inflammation around it can damage valves. Persisting obstruction and leaking valves raise venous pressure, which underlies post-thrombotic syndrome, a chronic complication reported in 20–50% of people after DVT [r4].",
     structures: [
       { name: "Vein lumen", effect: "Partly or fully blocked by thrombus, raising pressure below the clot." },
       { name: "Venous valves", effect: "Scarred or left incompetent, allowing reflux." },
@@ -98,7 +98,7 @@ export default {
     grades: [
       { grade: "Distal", description: "Calf veins below the popliteal vein." },
       { grade: "Proximal", description: "Popliteal, femoral or iliac veins." },
-      { grade: "Iliofemoral", description: "Involves the iliac or common femoral veins.", prognosis: "Iliac vein involvement predicts post-thrombotic syndrome [r5]." },
+      { grade: "Iliofemoral", description: "Involves the iliac or common femoral veins.", prognosis: "Iliac vein involvement predicts post-thrombotic syndrome [r4]." },
       { grade: "Provoked or unprovoked", description: "With or without a clear temporary trigger; guides how long anticoagulation continues." }
     ]
   },
@@ -138,13 +138,13 @@ export default {
     neuro: ["Sensation and power if a cast, compartment problem or nerve injury is possible"],
     functional: ["Bed mobility, transfers and walking distance with observations", "Timed walk and breathlessness rating in outpatient recovery"],
     specialTests: [
-      { name: "Wells DVT score with D-dimer", purpose: "Estimate probability and decide who needs ultrasound", procedure: "Score risk features and leg signs, class as DVT likely or unlikely, then add D-dimer (a medical test).", positive: "DVT likely, or a positive D-dimer, leads to ultrasound. Unlikely with negative D-dimer allows ultrasound to be omitted [r4].", lrPositive: "5.2 (high-probability Wells group) [r6]", lrNegative: "0.25 (low-probability Wells group) [r6]", refs: ["r4", "r6"] },
+      { name: "Wells DVT score with D-dimer", purpose: "Estimate probability and decide who needs ultrasound", procedure: "Score risk features and leg signs, class as DVT likely or unlikely, then add D-dimer (a medical test).", positive: "DVT likely, or a positive D-dimer, leads to ultrasound. Unlikely with negative D-dimer allows ultrasound to be omitted [r5].", lrPositive: "5.2 (high-probability Wells group) [r6]", lrNegative: "0.25 (low-probability Wells group) [r6]", refs: ["r5", "r6"] },
       { name: "Calf circumference comparison", purpose: "Quantify unilateral swelling", procedure: "Measure both calves at the same level below the tibial tuberosity.", positive: "A clear side-to-side difference; on its own it changes probability only modestly.", lrPositive: "1.80 [r6]", lrNegative: "0.57 [r6]", refs: ["r6"] },
       { name: "Compression duplex ultrasound", purpose: "Confirm or exclude DVT", procedure: "A sonographer presses the vein with the probe and assesses flow.", positive: "The vein does not fully compress.", refs: [] },
       { name: "Homans sign", purpose: "Historical test; not useful for diagnosis", procedure: "Passive dorsiflexion for calf pain. Not recommended.", positive: "Neither a positive nor a negative result should change management.", refs: [] }
     ],
     clinicalRules: [
-      { name: "Two-level Wells DVT strategy", description: "Features such as active cancer, recent immobilisation or surgery, deep vein tenderness, swelling and previous DVT are scored, with points removed if another diagnosis is likely. DVT unlikely plus a negative D-dimer rules it out in outpatients [r4]. The score seems to stratify risk for proximal clots only [r6]." }
+      { name: "Two-level Wells DVT strategy", description: "Features such as active cancer, recent immobilisation or surgery, deep vein tenderness, swelling and previous DVT are scored, with points removed if another diagnosis is likely. DVT unlikely plus a negative D-dimer rules it out in outpatients [r5]. The score seems to stratify risk for proximal clots only [r6]." }
     ],
     outcomeMeasures: [
       { name: "Villalta scale", use: "Severity of post-thrombotic syndrome from symptoms and leg signs [r7]" },
@@ -182,7 +182,7 @@ export default {
       { name: "Intermittent pneumatic compression for prevention", description: "In immobile people after stroke it reduced proximal DVT (8.5% v 12.1%), with more skin breaks [r10]. Do not apply to a leg with known DVT without medical advice.", evidence: "strong", recommendation: "recommended", refs: ["r10"] }
     ],
     physio: [
-      { name: "Screening and risk assessment", description: "Check risk and symptoms in every setting, and refer the same day when DVT is possible [r2].", evidence: "moderate", recommendation: "recommended", refs: ["r2"] },
+      { name: "Screening and risk assessment", description: "Check risk and symptoms in every setting [r2], and refer the same day when DVT is possible.", evidence: "moderate", recommendation: "recommended", refs: ["r2"] },
       { name: "Early mobility for prevention", description: "Walking, sitting out and active leg exercise alongside prescribed mechanical or drug prophylaxis, as the APTA guideline addresses prevention [r2].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r2"] },
       { name: "Early ambulation once anticoagulated", description: "Compared with bed rest, early walking was not associated with more new PE, clot progression or DVT-related death in 13 studies, and helped acute pain in those with moderate or severe pain [r11]. Confirm the drug has been given and is active before starting.", evidence: "moderate", recommendation: "recommended", refs: ["r11", "r2"] },
       { name: "Exercise training for post-thrombotic syndrome", description: "A six-month supervised program improved venous quality of life in a pilot trial of 43 people; the change in Villalta score was not significant [r7].", evidence: "limited", recommendation: "consider", refs: ["r7"] },
@@ -278,7 +278,7 @@ export default {
     criteria: ["Medical clearance, including a plan for anticoagulation and contact risk", "Symptoms stable with exercise", "No breathlessness or chest symptoms out of keeping with fitness", "Calf strength and endurance near the other side"],
     tests: ["Single-leg calf raise capacity compared with the other side", "Six-minute walk or graded run tolerance", "Calf girth and Villalta score"]
   },
-  prognosis: "Most people recover well with anticoagulation, but VTE often recurs [r3]. Post-thrombotic syndrome is reported in 20–50% of people after DVT [r5]; a clot in the iliac vein, a body mass index of 35 or more and moderate or severe leg symptoms at diagnosis predict higher risk, in a score that still needs external validation [r5].",
+  prognosis: "Most people recover well with anticoagulation, but VTE often recurs [r3]. Post-thrombotic syndrome is reported in 20–50% of people after DVT [r4]; a clot in the iliac vein, a body mass index of 35 or more and moderate or severe leg symptoms at diagnosis predict higher risk, in a score that still needs external validation [r4].",
   prevention: [
     "Assess VTE risk on admission and use prescribed drug or mechanical prophylaxis.",
     "Mobilise early after surgery and acute illness.",
@@ -297,8 +297,8 @@ export default {
     { id: "r1", citation: "Wolberg AS, Rosendaal FR, Weitz JI, et al. Venous thrombosis. Nat Rev Dis Primers. 2015;1:15006.", pmid: "27189130", doi: "10.1038/nrdp.2015.6", type: "narrative-review", year: 2015 },
     { id: "r2", citation: "Hillegass E, Lukaszewicz K, Puthoff M. Role of Physical Therapists in the Management of Individuals at Risk for or Diagnosed With Venous Thromboembolism: Evidence-Based Clinical Practice Guideline 2022. Phys Ther. 2022;102(8).", pmid: "35567347", doi: "10.1093/ptj/pzac057", type: "clinical-practice-guideline", year: 2022 },
     { id: "r3", citation: "Heit JA. Epidemiology of venous thromboembolism. Nat Rev Cardiol. 2015;12(8):464-74.", pmid: "26076949", doi: "10.1038/nrcardio.2015.83", type: "narrative-review", year: 2015 },
-    { id: "r4", citation: "Wells PS, Anderson DR, Rodger M, et al. Evaluation of D-dimer in the diagnosis of suspected deep-vein thrombosis. N Engl J Med. 2003;349(13):1227-35.", pmid: "14507948", doi: "10.1056/NEJMoa023153", type: "rct", year: 2003 },
-    { id: "r5", citation: "Rabinovich A, Ducruet T, Kahn SR. Development of a clinical prediction model for the postthrombotic syndrome in a prospective cohort of patients with proximal deep vein thrombosis. J Thromb Haemost. 2018;16(2):262-270.", pmid: "29193770", doi: "10.1111/jth.13909", type: "cohort", year: 2018 },
+    { id: "r4", citation: "Rabinovich A, Ducruet T, Kahn SR. Development of a clinical prediction model for the postthrombotic syndrome in a prospective cohort of patients with proximal deep vein thrombosis. J Thromb Haemost. 2018;16(2):262-270.", pmid: "29193770", doi: "10.1111/jth.13909", type: "cohort", year: 2018 },
+    { id: "r5", citation: "Wells PS, Anderson DR, Rodger M, et al. Evaluation of D-dimer in the diagnosis of suspected deep-vein thrombosis. N Engl J Med. 2003;349(13):1227-35.", pmid: "14507948", doi: "10.1056/NEJMoa023153", type: "rct", year: 2003 },
     { id: "r6", citation: "Goodacre S, Sutton AJ, Sampson FC. Meta-analysis: The value of clinical assessment in the diagnosis of deep venous thrombosis. Ann Intern Med. 2005;143(2):129-39.", pmid: "16027455", doi: "10.7326/0003-4819-143-2-200507190-00012", type: "meta-analysis", year: 2005 },
     { id: "r7", citation: "Kahn SR, Shrier I, Shapiro S, et al. Six-month exercise training program to treat post-thrombotic syndrome: a randomized controlled two-centre trial. CMAJ. 2011;183(1):37-44.", pmid: "21098066", doi: "10.1503/cmaj.100248", type: "rct", year: 2011 },
     { id: "r8", citation: "Stevens SM, Woller SC, Baumann Kreuziger L, et al. Antithrombotic Therapy for VTE Disease: Compendium and Review of CHEST Guidelines 2012-2021. Chest. 2024;166(2):388-404.", pmid: "38458430", doi: "10.1016/j.chest.2024.03.003", type: "clinical-practice-guideline", year: 2024 },

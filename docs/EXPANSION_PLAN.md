@@ -24,3 +24,5 @@ The 37 other unwritten musculoskeletal pages are NOT part of this request.
 ## Log
 - 2026-12-24: engine E1–E7, platform P1 and first writers launched
 - 2026-12-24: usage limit stopped all 16 agents; checkpoint committed (11 new pages, part of menu, search, stroke/alveolus/wasting tissues, neuro scene baker); agents resumed after 09:00 UTC
+- 2026-12-24: N7 written; audits use docs/AUDIT_BRIEF.md (log each audited batch here)
+- 2026-12-24: written N1 N3 N6 N7 C1 C5 C7 (audits running); writing N2 N4 N5 N8 C2 C6 C8 C9; not started N9-N12 C3 C4 C10-C12 H1-H7. No micro phase by design: PPPD, breathing-pattern-disorder, inducible-laryngeal-obstruction

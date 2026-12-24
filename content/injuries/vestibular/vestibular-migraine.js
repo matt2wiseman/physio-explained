@@ -286,7 +286,7 @@ export default {
     criteria: ["Between attacks, the person tolerates the head movement and visual load of the activity", "Balance adequate for the task's risk", "An attack plan agreed, especially for water, heights, cycling and driving", "Medical clearance where attacks are frequent or sudden"],
     tests: ["Functional Gait Assessment", "DHI", "Sport or work task trial with symptom rating"]
   },
-  prognosis: "Vestibular migraine usually behaves as a recurring condition with variable frequency. Attacks can continue over years, and many people have some motion or visual sensitivity between them [r1]. Response to medicines and rehabilitation varies, and good long-term controlled data are lacking [r4,r6].",
+  prognosis: "Vestibular migraine is classified as an episodic disorder with recurring attacks, and many people have some motion or visual sensitivity between them [r1]. Response to medicines and rehabilitation varies, and good long-term controlled data are lacking [r4,r6].",
   prevention: [
     "Regular sleep, meals and fluids, and stress management (triggers listed in the criteria notes, not proven preventive) [r1]",
     "Regular aerobic exercise (clinical convention)",

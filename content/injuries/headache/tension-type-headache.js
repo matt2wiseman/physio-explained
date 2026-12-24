@@ -157,7 +157,7 @@ export default {
       { name: "Manual therapy (joint mobilisation)", description: "In 82 people with chronic TTH, manual therapy gave 6.4 fewer headache days than usual GP care at 8 weeks (95% CI 4.5–8.3) [r9]. Reviews are positive but low certainty [r4,r13].", evidence: "limited", recommendation: "consider", refs: ["r9","r4","r13"] },
       { name: "Manual therapy combined with exercise or TENS", description: "A network meta-analysis favoured combinations for short-term intensity and frequency; longer-term effects are unclear [r13].", evidence: "limited", recommendation: "consider", refs: ["r13"] },
       { name: "Acupuncture or dry needling", description: "Acupuncture might help frequency and quality of life, on low-certainty evidence [r4].", evidence: "limited", recommendation: "consider", refs: ["r4"] },
-      { name: "Passive treatment alone for chronic TTH", description: "Guidance found no robust evidence for physical therapy on its own; use passive care only as a bridge to active care [r5].", evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r5"] }
+      { name: "Passive treatment alone for chronic TTH", description: "Clinical opinion: use passive care as a bridge to active care, not as the whole plan. The EFNS guideline says physical therapy may be a valuable option for frequent headache but lacks robust evidence [r5].", evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r5"] }
     ],
     education: ["This headache is real but not a sign of damage.", "Counting painkiller days matters: frequent use can keep the headache going.", "Regular exercise, sleep and breaks from long sitting help many people.", "Seek urgent care for a sudden severe or very different headache."]
   },

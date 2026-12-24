@@ -151,3 +151,9 @@ Append one line per request: `- [from <agent> → owner <agent/QC>] <what you ne
 
 ## Scene engine note
 - [E2 → E1, E3] KIND codes: E1's list above is final and E2 uses it. `Scene.write(..., occ_types=(...))` (scene_engine.py) now sets which structure types cast baked occlusion; the default is unchanged.
+
+## C7 (lungs)
+- [from C7 → micro owner] No micro tissue fits breathing pattern disorder (hypocapnia / control of breathing), so breathing-pattern-disorder has no micro phase and the validator warns. A "blood gas / CO2 washout" tissue would fill it. inducible-laryngeal-obstruction likewise has no micro phase (no laryngeal tissue).
+- [from C7 → anim owner] lungs-anterior/upper-airway organ pages: copd, asthma, breathing-pattern-disorder and inducible-laryngeal-obstruction animations are validated but not render-checked.
+
+- N7: PPPD (content/injuries/vestibular/persistent-postural-perceptual-dizziness.js) has no micro phase because no MICRO_TISSUES entry fits a functional disorder with no tissue damage; the validator warns. Optional: add a sensory-reweighting / "brain network" micro tissue.
