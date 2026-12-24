@@ -5,7 +5,7 @@
 import { h, icon, plural } from "../util/dom.js";
 
 let M = null;
-export const title = () => "Saved injuries";
+export const title = () => "Saved conditions";
 
 export async function render(main, params = [], ctx = {}) {
   destroy();
@@ -15,8 +15,8 @@ export async function render(main, params = [], ctx = {}) {
   const root = h("section", { class: "sv", "aria-labelledby": "sv-title" },
     h("header", { class: "sv-head" },
       h("p", { class: "eyebrow" }, "Your shortlist"),
-      h("h1", { id: "sv-title", tabindex: "-1" }, "Saved injuries"),
-      h("p", { class: "lead sv-lead" }, "Injuries you have bookmarked, and the last ones you opened. Kept in this browser only.")),
+      h("h1", { id: "sv-title", tabindex: "-1" }, "Saved conditions"),
+      h("p", { class: "lead sv-lead" }, "Conditions you have bookmarked, and the last ones you opened. Kept in this browser only.")),
     h("div", { class: "sv-loading", role: "status" }, "Loading…"));
   main.replaceChildren(root);
   inst.root = root;
@@ -57,12 +57,12 @@ function draw(inst) {
   const rec = inst.store.recent.list();
   inst.favHost.replaceChildren(...section(inst, {
     id: "sv-fav-h", heading: "Saved", kind: "fav", ids: favs, icon: "bookmark-filled",
-    empty: ["Nothing saved yet", "Use the bookmark on any injury card or page to keep it here for quick access."],
+    empty: ["Nothing saved yet", "Use the bookmark on any condition card or page to keep it here for quick access."],
     clearLabel: "Clear all saved"
   }));
   inst.recHost.replaceChildren(...section(inst, {
     id: "sv-rec-h", heading: "Recently viewed", kind: "rec", ids: rec, icon: "history",
-    empty: ["No history yet", "Injuries you open will appear here, most recent first."],
+    empty: ["No history yet", "Conditions you open will appear here, most recent first."],
     clearLabel: "Clear history"
   }));
   if (keepFocus) inst.root.querySelector(`[data-sv-key="${CSS.escape(keepFocus)}"]`)?.focus();
@@ -70,7 +70,7 @@ function draw(inst) {
 
 function section(inst, { id, heading, kind, ids, icon: ic, empty, clearLabel }) {
   const head = h("div", { class: "sv-section__head" },
-    h("h2", { id }, heading, h("span", { class: "sv-count mono", "aria-label": plural(ids.length, "injury", "injuries") }, String(ids.length))),
+    h("h2", { id }, heading, h("span", { class: "sv-count mono", "aria-label": plural(ids.length, "condition") }, String(ids.length))),
     ids.length ? h("button", { type: "button", class: "btn btn--sm btn--ghost", "data-sv-key": `${kind}-clear`, on: { click: () => clearAll(inst, kind) } }, icon("trash"), clearLabel) : null);
   if (!ids.length) {
     return [head, h("div", { class: "sv-empty" },
@@ -88,10 +88,10 @@ function row(inst, kind, id) {
   const name = e ? e.shortName || e.name : id;
   const body = e && typeof inst.cardFn === "function"
     ? safeCard(inst, e, kind)
-    : h("div", { class: "sv-missing" }, h("strong", null, e ? name : "Injury not available"),
+    : h("div", { class: "sv-missing" }, h("strong", null, e ? name : "Condition not available"),
       h("p", { class: "small muted" }, e ? "" : `“${id}” is not in the library (it may not be published yet).`));
   const actions = h("div", { class: "sv-actions" },
-    e ? h("a", { class: "btn btn--sm", href: `#compare.${id}`, "aria-label": `Compare ${name} with another injury` }, icon("compare"), "Compare") : null,
+    e ? h("a", { class: "btn btn--sm", href: `#compare.${id}`, "aria-label": `Compare ${name} with another condition` }, icon("compare"), "Compare") : null,
     h("button", {
       type: "button", class: "btn btn--sm btn--ghost", "data-sv-key": `${kind}-rm-${id}`,
       "aria-label": kind === "fav" ? `Remove ${name} from saved` : `Remove ${name} from history`,
@@ -145,7 +145,7 @@ function clearAll(inst, kind) {
   const ids = bus(inst, kind).list();
   if (!ids.length) return;
   bus(inst, kind).clear();
-  announce(inst, `${kind === "fav" ? "Cleared saved injuries" : "Cleared history"} (${ids.length}).`, () => {
+  announce(inst, `${kind === "fav" ? "Cleared saved conditions" : "Cleared history"} (${ids.length}).`, () => {
     if (kind === "fav") { inst.store.favourites.clear(); restore(inst, "fav", ids); } else { inst.store.recent.clear(); restore(inst, "rec", ids); }
   });
   queueMicrotask(() => inst.root.querySelector("h1")?.focus());

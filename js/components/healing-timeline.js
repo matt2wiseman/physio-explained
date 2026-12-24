@@ -1,6 +1,8 @@
 // Healing timeline widget. OWNER: P6.
 //
-//   healingTimeline(injury) → Element
+//   healingTimeline(injury, { medical }?) → Element
+//   medical: true (pages outside musculoskeletal) words it as a course of recovery and drops the tissue-healing colour key,
+//   because the phases of a stroke or a pneumonia are not inflammation, proliferation and remodelling.
 //
 // An SVG Gantt-style chart of timeframes.healing (one lane per phase, so overlaps stay legible) on a
 // log-like time axis (position = ln(1 + day / 7)) that keeps days, weeks and months readable together.
@@ -126,13 +128,14 @@ function wrap(text, maxW, size, opts, maxLines = 3) {
 }
 
 /* ------------------------------------------------------------------ model */
-function buildModel(injury) {
+function buildModel(injury, medical = false) {
   const tf = injury?.timeframes || {};
   const phases = arr(tf.healing)
     .map((p) => ({ name: String(p?.phase ?? "Phase"), start: num(p?.startDay), end: num(p?.endDay), desc: String(p?.description ?? "") }))
     .filter((p) => isFinite(p.start) && isFinite(p.end))
     .map((p) => ({ ...p, end: Math.max(p.start, p.end), kind: phaseKind(p.name) }))
     .sort((a, b) => a.start - b.start || a.end - b.end);
+  if (medical) phases.forEach((p, i) => { p.kind = ["inflammatory", "proliferative", "remodelling", "other"][Math.min(i, 3)]; });
   const milestones = arr(tf.milestones)
     .map((m) => ({ label: String(m?.label ?? ""), day: num(m?.day), note: m?.note ? String(m.note) : "" }))
     .filter((m) => m.label && isFinite(m.day) && m.day >= 0)
@@ -144,7 +147,10 @@ function buildModel(injury) {
   if (rts) maxD = Math.max(maxD, rts.to);
   const nice = TICKS.map((t) => t[0]).filter((d) => d >= maxD * 1.0001).sort((a, b) => a - b)[0];
   const domain = nice ?? Math.ceil(maxD / 365.25) * 365.25;
-  return { phases, milestones, rts, domain, rtsText: String(tf.returnToSport ?? "") };
+  const words = medical
+    ? { back: "Return to activity", window: "Return-to-activity window", chart: "Recovery timeline chart", phases: "Phases of recovery" }
+    : { back: "Return to sport", window: "Return-to-sport window", chart: "Healing timeline chart", phases: "Healing phases" };
+  return { words, medical, phases, milestones, rts, domain, rtsText: String(tf.returnToSport ?? "") };
 }
 
 /* ------------------------------------------------------------------ chart */
@@ -159,7 +165,7 @@ function drawChart(W, model, ctx) {
 
   let y = 6;
   // --- return-to-sport label zone
-  const rtsLabel = rts ? `Return to sport ${rts.text}` : "";
+  const rtsLabel = rts ? `${model.words.back} ${rts.text}` : "";
   if (rts) y += 22;
 
   // --- phase lanes
@@ -229,7 +235,7 @@ function drawChart(W, model, ctx) {
   // ---------------- build svg
   const svg = h("svg", {
     class: "htl__svg", viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img",
-    "aria-label": `Healing timeline chart: ${phases.length} phases${milestones.length ? `, ${milestones.length} milestones` : ""} across ${fmtDay(domain)} on a compressed time axis. A data table follows.`
+    "aria-label": `${model.words.chart}: ${phases.length} phases${milestones.length ? `, ${milestones.length} milestones` : ""} across ${fmtDay(domain)} on a compressed time axis. A data table follows.`
   });
 
   // grid
@@ -241,7 +247,7 @@ function drawChart(W, model, ctx) {
   if (rts) {
     const xa = X(rts.from), xb = X(rts.to);
     const g = h("g", { class: "htl__rts" });
-    g.append(h("svg:title", null, `Return to sport: ${plain(model.rtsText)}`));
+    g.append(h("svg:title", null, `${model.words.back}: ${plain(model.rtsText)}`));
     if (xb - xa > 2) g.append(h("rect", { class: "htl__rts-band", x: xa, y: lanesTop - 4, width: xb - xa, height: axisY - lanesTop + 4 }));
     g.append(h("line", { class: "htl__rts-line", x1: xa, x2: xa, y1: lanesTop - 4, y2: axisY }));
     const lw = measure(rtsLabel, FS_S, { weight: 600 });
@@ -303,19 +309,19 @@ function drawChart(W, model, ctx) {
 }
 
 /* ------------------------------------------------------------------ public */
-export function healingTimeline(injury) {
-  const model = buildModel(injury);
+export function healingTimeline(injury, { medical = false } = {}) {
+  const model = buildModel(injury, medical);
   const ctx = { id: injury?.id || "", refs: arr(injury?.references) };
   const id = `htl${++uid}`;
 
   if (!model.phases.length && !model.milestones.length) {
-    return h("p", { class: "htl-empty" }, "No healing timeline is available for this injury yet.");
+    return h("p", { class: "htl-empty" }, "No timeline is available for this condition yet.");
   }
 
   const kinds = [...new Set(model.phases.map((p) => p.kind))];
   const legend = h("ul", { class: "htl__legend", role: "list", "aria-label": "Phase colours" },
-    kinds.map((k) => h("li", { class: `htl__key htl__key--${k}` }, h("i", { "aria-hidden": "true" }), KIND_LABEL[k])),
-    model.rts ? h("li", { class: "htl__key htl__key--rts" }, h("i", { "aria-hidden": "true" }), "Return-to-sport window") : null,
+    medical ? null : kinds.map((k) => h("li", { class: `htl__key htl__key--${k}` }, h("i", { "aria-hidden": "true" }), KIND_LABEL[k])),
+    model.rts ? h("li", { class: "htl__key htl__key--rts" }, h("i", { "aria-hidden": "true" }), model.words.window) : null,
     model.milestones.length ? h("li", { class: "htl__key htl__key--ms" }, h("i", { "aria-hidden": "true" }), "Milestone") : null);
 
   const chart = h("div", { class: "htl__chart" });
@@ -323,7 +329,7 @@ export function healingTimeline(injury) {
     h("p", { class: "htl__scale" }, icon("clock", { size: 14 }), h("span", null, "Time from onset or surgery. The axis is compressed (log-like): early weeks are stretched so days, weeks and months all stay readable.")));
 
   const notes = model.phases.length
-    ? h("ol", { class: "htl__phases", role: "list", "aria-label": "Healing phases" },
+    ? h("ol", { class: "htl__phases", role: "list", "aria-label": model.words.phases },
       model.phases.map((p) => h("li", { class: `htl__phase htl__phase--${p.kind}` },
         h("div", { class: "htl__phase-head" }, h("strong", { class: "htl__phase-name" }, p.name), h("span", { class: "htl__phase-time mono" }, fmtRange(p.start, p.end))),
         p.desc ? h("p", null, rich(p.desc, ctx)) : null)))
@@ -333,7 +339,7 @@ export function healingTimeline(injury) {
   const tbl = [];
   if (model.phases.length) {
     tbl.push(h("table", { class: "htl__table" },
-      h("caption", null, "Healing phases (days from onset)"),
+      h("caption", null, `${model.words.phases} (days from onset)`),
       h("thead", null, h("tr", null, ["Phase", "Starts", "Ends", "Day range"].map((t) => h("th", { scope: "col" }, t)))),
       h("tbody", null, model.phases.map((p) => h("tr", null,
         h("th", { scope: "row" }, p.name), h("td", null, fmtDay(p.start)), h("td", null, fmtDay(p.end)),
@@ -347,7 +353,7 @@ export function healingTimeline(injury) {
         model.milestones.map((m) => h("tr", null,
           h("th", { scope: "row" }, m.label), h("td", null, fmtDay(m.day)), h("td", { class: "mono" }, `${Math.round(m.day)} d`),
           h("td", null, m.note ? rich(m.note, ctx) : "—"))),
-        model.rtsText ? h("tr", null, h("th", { scope: "row" }, "Return to sport"), h("td", { colspan: 3 }, rich(model.rtsText, ctx))) : null)));
+        model.rtsText ? h("tr", null, h("th", { scope: "row" }, model.words.back), h("td", { colspan: 3 }, rich(model.rtsText, ctx))) : null)));
   }
   const tableWrap = h("div", { class: "htl__tables table-wrap visually-hidden", id: `${id}-tables` }, tbl);
   const toggle = h("button", {

@@ -102,7 +102,8 @@ function stem(w) {
   if (w.length >= 4 && /[^aeiouy]e$/.test(w)) w = w.slice(0, -1);
   return w;
 }
-const collapse = (w) => w.replace(/([bcdfghjklmnpqrstvwxz])\1+/g, "$1");
+// abbreviations have no vowels: keep their double letters, or CCF would read as CF and PPPD as PD
+const collapse = (w) => (!/[aeiouy]/.test(w) ? w : w.replace(/([bcdfghjklmnpqrstvwxz])\1+/g, "$1"));
 
 /** Folded raw token (no stemming): used for prefix lookups while a word is still being typed. */
 function rawFold(raw) {
@@ -658,7 +659,8 @@ function matchSynonyms(qTokens, isGeneric) {
       const cur = res.get(id);
       if (!cur || cur.score < score) {
         const set = new Set(); for (let j = 0; j < best.len; j++) set.add(best.start + j);
-        res.set(id, { score, covered: set, phrase: syn.phrase });
+        // the whole query is this phrase, typed in full: trust the hand-written map over prefix and typo matches ("CF", "MI", "emphysema")
+        res.set(id, { score, covered: set, phrase: syn.phrase, exact: best.q === 1 && best.len === n && k === n });
       }
     });
   }
@@ -746,7 +748,7 @@ function scoreIndex(idx, q, { synonyms = null, synBoost = 40 } = {}) {
       itemInfo.push({ item, hits, itemScore: itemScore + b });
     }
     let score = base + bonus;
-    if (a.syn) score += synBoost * a.syn.score;
+    if (a.syn) score += synBoost * a.syn.score * (a.syn.exact ? 3 : 1);
     const covFactor = coverage >= 1 ? 1 : 0.55 * coverage * coverage;
     score *= covFactor;
     results.push({ d, score, coverage, itemInfo, syn: a.syn });

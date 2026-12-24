@@ -5,13 +5,14 @@
 // healing, return to sport and urgency. On narrow screens each row stacks both values under one label.
 
 import {
-  h, icon, plural, stripMarkup, REGION_LABELS, TISSUE_LABELS, ONSET_LABELS, MECHANISM_LABELS, URGENCY_LABELS, URGENCY_DESCRIPTIONS, URGENCY_TONE
+  h, icon, plural, stripMarkup, REGION_LABELS, TISSUE_LABELS, ONSET_LABELS, MECHANISM_LABELS, URGENCY_LABELS, URGENCY_DESCRIPTIONS, URGENCY_TONE,
+  CATEGORY_LABELS, mainCategoryOf
 } from "../util/dom.js";
 import { fmtDay } from "../components/healing-timeline.js";
 
 let M = null;
 let uid = 0;
-export const title = () => "Compare injuries";
+export const title = () => "Compare conditions";
 
 const norm = (s) => String(s ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 const t = (s) => stripMarkup(s);
@@ -19,8 +20,8 @@ const arr = (v) => (Array.isArray(v) ? v : []);
 const regionName = (r) => REGION_LABELS?.[r] || r;
 const ID_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const SLOT = [
-  { key: "A", label: "First injury", short: "A" },
-  { key: "B", label: "Second injury", short: "B" }
+  { key: "A", label: "First condition", short: "A" },
+  { key: "B", label: "Second condition", short: "B" }
 ];
 
 /* ------------------------------------------------------------------ view lifecycle */
@@ -32,7 +33,7 @@ export async function render(main, params = [], ctx = {}) {
   const root = h("section", { class: "cmp", "aria-labelledby": "cmp-title" },
     h("header", { class: "cmp-head" },
       h("p", { class: "eyebrow" }, "Differential diagnosis"),
-      h("h1", { id: "cmp-title", tabindex: "-1" }, "Compare injuries"),
+      h("h1", { id: "cmp-title", tabindex: "-1" }, "Compare conditions"),
       h("p", { class: "lead cmp-lead" }, "Put two presentations side by side: mechanism, who gets them, what you will see, which tests help, and when to worry.")),
     h("div", { class: "cmp-loading", role: "status" }, "Loading the library…"));
   main.replaceChildren(root);
@@ -55,7 +56,7 @@ export async function render(main, params = [], ctx = {}) {
   inst.live = h("div", { class: "visually-hidden", role: "status", "aria-live": "polite" });
   inst.results = h("div", { class: "cmp-results", "aria-live": "off" });
   inst.pickers = SLOT.map((s, i) => makePicker(inst, i));
-  const swap = h("button", { type: "button", class: "btn btn--sm cmp-swap", "aria-label": "Swap the two injuries", on: { click: () => swapIds(inst) } }, icon("compare"), "Swap");
+  const swap = h("button", { type: "button", class: "btn btn--sm cmp-swap", "aria-label": "Swap the two conditions", on: { click: () => swapIds(inst) } }, icon("compare"), "Swap");
   inst.swap = swap;
   const pickers = h("div", { class: "cmp-pickers" }, inst.pickers[0].el, h("div", { class: "cmp-swapcell" }, swap), inst.pickers[1].el);
   root.querySelector(".cmp-loading").replaceWith(pickers, inst.live, inst.results);
@@ -84,7 +85,7 @@ function swapIds(inst) {
   inst.ids = [inst.ids[1], inst.ids[0]];
   syncPickers(inst);
   refresh(inst);
-  inst.live.textContent = "Swapped the two injuries.";
+  inst.live.textContent = "Swapped the two conditions.";
 }
 
 function setId(inst, i, id) {
@@ -106,7 +107,7 @@ async function refresh(inst, { initial = false, fromHash = false } = {}) {
   if (!fromHash && !initial) {
     const hash = "#" + ["compare", a, a ? b : null].filter(Boolean).join(".");
     try { inst.ctx.router.navigate(hash, { replace: true, silent: true }); } catch { /* ignore */ }
-    try { document.title = `${a && b ? `${nameOf(inst, a)} vs ${nameOf(inst, b)}` : "Compare injuries"} · Physio Explained`; } catch { /* ignore */ }
+    try { document.title = `${a && b ? `${nameOf(inst, a)} vs ${nameOf(inst, b)}` : "Compare conditions"} · Physio Explained`; } catch { /* ignore */ }
   }
   const need = [a, b].filter((id) => id && !inst.full.has(id) && !inst.errors.has(id));
   if (need.length) {
@@ -220,7 +221,7 @@ function makePicker(inst, slotIdx) {
       meta.replaceChildren();
       if (id && e) meta.append(regionName(e.region), " · ", h("span", { class: `badge badge--${URGENCY_TONE?.[e.urgency] || "ok"}` }, URGENCY_LABELS?.[e.urgency] || e.urgency || "Routine"));
       else if (id) meta.append(h("span", { class: "cmp-warn" }, `“${id}” is not in the library.`));
-      else meta.append("Choose an injury to compare.");
+      else meta.append("Choose a condition to compare.");
     },
     destroy() { /* listeners die with the element */ }
   };
@@ -235,17 +236,17 @@ function drawResults(inst, { loading = false }) {
 
   if (!a && !b) {
     kids.push(h("div", { class: "cmp-intro" },
-      h("p", { class: "cmp-intro__t" }, "Pick two injuries to begin."),
+      h("p", { class: "cmp-intro__t" }, "Pick two conditions to begin."),
       h("p", { class: "muted" }, pub < 2
-        ? `Only ${plural(pub, "injury", "injuries")} ${pub === 1 ? "is" : "are"} published so far, so there is nothing to compare yet. More are added as they are written and reviewed.`
-        : "Try presentations that are easily confused, for example a ligament sprain and a fracture in the same region."),
+        ? `Only ${plural(pub, "condition")} ${pub === 1 ? "is" : "are"} published so far, so there is nothing to compare yet. More are added as they are written and reviewed.`
+        : "Try presentations that are easily confused, for example migraine and vestibular migraine, or a ligament sprain and a fracture in the same region."),
       h("p", { class: "cluster cluster--sm" }, h("a", { class: "btn btn--sm", href: "#library" }, icon("grid"), "Browse the library"), h("a", { class: "btn btn--sm btn--ghost", href: "#bodymap" }, icon("body"), "Use the body map"))));
     host.replaceChildren(...kids);
     return;
   }
 
   const miss = [a, b].filter((id) => id && inst.errors.has(id));
-  for (const id of miss) kids.push(h("div", { class: "callout callout--warn", role: "alert" }, h("p", null, inst.errors.get(id) === "not-found" ? `There is no injury called “${id}” in the library.` : `The record for “${id}” could not be loaded.`)));
+  for (const id of miss) kids.push(h("div", { class: "callout callout--warn", role: "alert" }, h("p", null, inst.errors.get(id) === "not-found" ? `There is no condition called “${id}” in the library.` : `The record for “${id}” could not be loaded.`)));
 
   if (loading) { kids.push(h("p", { class: "cmp-loading-line", role: "status" }, "Loading the comparison…")); host.replaceChildren(...kids); return; }
 
@@ -260,6 +261,7 @@ function drawResults(inst, { loading = false }) {
   kids.push(diffCallout(inst, A, B));
   kids.push(heads(A, B));
   for (const row of ROWS) {
+    if (row.when && !row.when(A, B)) continue;
     const ca = row.render(A), cb = row.render(B);
     kids.push(h("section", { class: `cmp-row cmp-row--${row.key}`, "aria-labelledby": `cmp-r-${row.key}` },
       h("h3", { class: "cmp-label", id: `cmp-r-${row.key}` }, row.label),
@@ -281,7 +283,7 @@ function heads(A, B) {
     h("span", { class: "cmp-tag", "aria-hidden": "true" }, tag),
     h("div", { class: "cmp-hd__t" },
       h("h2", { class: "cmp-hd__name" }, h("a", { href: `#injury.${inj.id}` }, inj.shortName || inj.name)),
-      h("p", { class: "cmp-hd__sub small" }, regionName(inj.region), " · ", URGENCY_LABELS?.[inj.urgency] || inj.urgency)));
+      h("p", { class: "cmp-hd__sub small" }, CATEGORY_LABELS[mainCategoryOf(inj)], " · ", regionName(inj.region), " · ", URGENCY_LABELS?.[inj.urgency] || inj.urgency)));
   return h("div", { class: "cmp-hds" }, h("span", { class: "cmp-hds__spacer", "aria-hidden": "true" }), one("A", A), one("B", B));
 }
 
@@ -307,8 +309,8 @@ function suggestions(inst, inj, emptySlot) {
       h("ul", { class: "cmp-sugg__list", role: "list" }, picks.map((id) => h("li", null,
         h("button", { type: "button", class: "chip", on: { click: () => setId(inst, emptySlot, id) } }, inst.byId.get(id).shortName || inst.byId.get(id).name))))]
     : [h("p", { class: "muted" }, inst.entries.length < 2
-      ? "No second injury is published yet, so there is nothing to compare this with."
-      : "Choose a second injury above to see the comparison.")];
+      ? "No second condition is published yet, so there is nothing to compare this with."
+      : "Choose a second condition above to see the comparison.")];
   return h("div", { class: "cmp-sugg" }, h("p", { class: "cmp-sugg__lead" }, `${inj.shortName || inj.name} is selected.`), ...body);
 }
 
@@ -332,15 +334,15 @@ const ROWS = [
       h("p", { class: "cmp-text" }, ONSET_LABELS?.[i.onset] || i.onset || "—"),
       arr(i.mechanismType).length ? h("ul", { class: "cmp-tags", role: "list" }, arr(i.mechanismType).map((m) => h("li", null, h("span", { class: "badge badge--outline" }, MECHANISM_LABELS?.[m] || m)))) : null)
   },
-  { key: "mechanism", label: "Mechanism", render: (i) => paras(i.mechanism?.summary) },
+  { key: "mechanism", label: "Mechanism or cause", render: (i) => paras(i.mechanism?.summary) },
   { key: "population", label: "Typical population", render: (i) => bullets(i.populations, 5, i) },
   { key: "symptoms", label: "Key symptoms", render: (i) => bullets(i.clinicalPresentation?.symptoms, 6, i) },
   { key: "signs", label: "Key signs", render: (i) => bullets(i.clinicalPresentation?.signs, 6, i) },
   {
-    key: "tests", label: "Key special tests (Sn / Sp)",
+    key: "tests", label: "Key tests (Sn / Sp)",
     render: (i) => {
       const tests = arr(i.assessment?.specialTests).filter((x) => x?.name);
-      if (!tests.length) return h("p", { class: "cmp-text muted" }, "No special tests listed.");
+      if (!tests.length) return h("p", { class: "cmp-text muted" }, "No tests listed.");
       return h("ul", { class: "cmp-tests", role: "list" }, tests.slice(0, 4).map((x) => {
         const sn = firstNum(x.sensitivity), sp = firstNum(x.specificity);
         return h("li", null, h("span", { class: "cmp-test__n" }, x.name),
@@ -349,7 +351,7 @@ const ROWS = [
     }
   },
   {
-    key: "imaging", label: "Imaging",
+    key: "imaging", label: "Imaging and investigations",
     render: (i) => {
       const im = arr(i.assessment?.imaging).filter((x) => x?.modality);
       if (!im.length) return h("p", { class: "cmp-text muted" }, "—");
@@ -357,15 +359,16 @@ const ROWS = [
     }
   },
   { key: "redflags", label: "Red flags", render: (i) => bullets(i.redFlags, 6, i) },
+  { key: "stop", label: "Stop treatment if", when: (a, b) => arr(a.safety?.stopCriteria).length || arr(b.safety?.stopCriteria).length, render: (i) => bullets(i.safety?.stopCriteria, 5, i) },
   {
-    key: "healing", label: "Healing timeframe",
+    key: "healing", label: "Healing or recovery time",
     render: (i) => {
       const ph = arr(i.timeframes?.healing).filter((p) => p && Number.isFinite(+p.startDay) && Number.isFinite(+p.endDay));
       return h("div", null, paras(i.timeframes?.summary),
         ph.length ? h("ul", { class: "cmp-phases", role: "list" }, ph.map((p) => h("li", null, h("span", { class: "cmp-phase__n" }, p.phase), h("span", { class: "mono cmp-phase__t" }, `${fmtDay(+p.startDay)}–${fmtDay(+p.endDay)}`)))) : null);
     }
   },
-  { key: "rts", label: "Return to sport", render: (i) => paras(i.timeframes?.returnToSport) },
+  { key: "rts", label: "Return to sport or activity", render: (i) => paras(i.timeframes?.returnToSport) },
   {
     key: "urgency", label: "Urgency",
     render: (i) => h("div", null,

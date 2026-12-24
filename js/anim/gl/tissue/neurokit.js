@@ -20,10 +20,11 @@ export function tree(L, p, dir, len, r, R, o, chain = [], d = 0) {
   if (d >= D) { o.chains?.push(kid); return; }
   const nk = o.kids ?? 2, a0 = R() * 6.28; for (let i = 0; i < nk; i++) { const v = perp(dn, a0 + (i * 6.28) / nk + (R() - 0.5)), f = (o.fan ?? 0.55) * (0.7 + 0.6 * R()), q = V.add(dn, V.mul(v, f)); q[2] *= o.flat ?? 0.6; tree(L, e, q, len * (o.sh ?? 0.72), r1, R, { ...o, keep: on ? o.keep : 0 }, kid, d + 1); }
 }
-/** neurone with soma, basal dendrites, apical dendrite and axon. h: { keep, col, spn, bead, frag, size, gl, nuc }. Returns { chains, axon } */
+/** neurone with soma, basal dendrites, apical dendrite and axon. h: { keep, col, spn, bead, frag, size, gl, nuc, sop (see-through cell body) }. Returns { chains, axon } */
 export function neurone(L, p, r, o = {}) {
   const R = rnd(o.seed || 1), col = o.col || N.soma, up = V.norm(o.up || [0, 1, 0]), n = o.n ?? 5, sz = o.size ?? 1, chains = [], t = { keep: o.keep ?? 1, D: o.D ?? 2, col, spn: o.spn, spc: o.spc, bead: o.bead, frag: o.frag, chains, flat: o.flat, fan: o.fan };
-  L.cell(o.frag > 0.5 ? C.clot : C.round, p, r * sz, { d: up, asp: 1, col, nuc: o.nuc ?? 0.52, nc: o.nc || N.nuc, seed: R(), gl: o.gl || 0 });
+  if (o.sop < 0.98) L.cell(C.round, p, r * sz * 0.42, { col: [0.24, 0.12, 0.44], nuc: 0.4, nc: [0.05, 0.02, 0.16] });
+  L.cell(o.frag > 0.5 ? C.clot : C.round, p, r * sz, { d: up, asp: 1, col, op: o.sop ?? 1, nuc: o.sop < 0.98 ? 0 : o.nuc ?? 0.52, nc: o.nc || N.nuc, seed: R(), gl: o.gl || 0 });
   const root = (d, k = 0.55) => V.add(p, V.mul(d, r * k * sz)), cone = (d, l, w) => L.tube(root(d, 0.2), V.add(p, V.mul(d, r * l)), r * w * sz, { r1: r * 0.26, k: T.membrane, col, seed: w });
   cone(up, 2.1, 0.78); tree(L, V.add(p, V.mul(up, r * 2.0)), up, (o.apical ?? 1.7), r * 0.27, R, { ...t, D: t.D });
   const side = perp(up, 0), z = V.cross(up, side), f = V.mul(up, 1); for (let i = 0; i < n; i++) { const a = (i + 0.5 * R()) / n * 6.28, d = V.norm(V.add(V.add(V.mul(side, Math.cos(a)), V.mul(z, Math.sin(a) * 0.7)), V.mul(f, -0.55 + 0.5 * R()))); cone(d, 1.35, 0.44); tree(L, V.add(p, V.mul(d, r * 1.25)), d, o.basal ?? 1.0, r * 0.24, R, t); }

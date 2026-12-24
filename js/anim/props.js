@@ -7,11 +7,11 @@
  *   drawEnvironment(g, id, { view, ref, frames }) → quiet backdrop drawn ≈ x −1500…1500 (ref = reference body for alignment)
  */
 import { PROPS, ENVIRONMENTS } from "./catalogue.js";
-import { targetFrames } from "./rig.js";
+import { targetFrames, hullPath, TABLE_UP } from "./rig.js";
 
 export const PROP_IDS = PROPS;
 export const ENV_IDS = ENVIRONMENTS;
-export const SUPPORT_PROPS = ["chair", "bench", "box", "plyo-box", "step", "kerb", "car-seat", "stairs"];
+export const SUPPORT_PROPS = ["chair", "bench", "box", "plyo-box", "step", "kerb", "car-seat", "stairs", "hospital-bed", "wheelchair", "treadmill", "static-cycle", "table", "parallel-bars"];
 const BALL_R = { "ball-soccer": 11, "ball-basketball": 12, "ball-rugby": 10, "ball-cricket": 3.6, "ball-tennis": 3.4, "ball-volleyball": 10.5 };
 
 const NS = "http://www.w3.org/2000/svg";
@@ -66,7 +66,192 @@ function supportPlace(type, body, target, view) {
   return { type, x, y: -top, w: W, h: top, facing: m, view, body, target };
 }
 
+/* ---------------- hospital equipment ----------------
+ * One geometry for both renderers: placeClinic() finds the equipment's place in the room from the body, clinicPrims() returns boxes,
+ * cylinders and ellipsoids in world cm { k: "box" | "cyl" | "sph", o: centre, b: [X, Y, Z] half axes, m: material name }.
+ * gl/moi3d.js lights them; the SVG fallback and the exercise cards project them flat (drawClinic). */
+export const CLINIC = ["hospital-bed", "walking-frame", "walking-stick", "crutches", "wheelchair", "drip-stand", "monitor", "ventilator", "pillow", "treadmill", "static-cycle", "table", "cup", "oxygen-mask", "parallel-bars",
+  "_tilt", "_trainer", "_armcycle", "_bedcycle", "_towel", "_obstacle"];
+/** Equipment that stays where it is in the room; everything else goes with the person. */
+export const CLINIC_FIXED = ["hospital-bed", "drip-stand", "monitor", "ventilator", "treadmill", "static-cycle", "table", "cup", "parallel-bars", "_tilt", "_armcycle", "_bedcycle", "_towel", "_obstacle"];
+export const TREAD_H = 14;
+/** Things a pose needs that the author did not list. */
+export function autoProps(pose, listed = [], onBed = false) {
+  const h = pose.hints || {}, has = (...t) => t.some((x) => listed.includes(x)), out = [];
+  if (onBed && !has("hospital-bed")) out.push("hospital-bed");
+  if (h.tilt && !onBed) out.push("_tilt");
+  if (h.pillow && !has("pillow")) out.push("pillow");
+  if (h.trainer) out.push("_trainer");
+  if (h.armCycle) out.push("_armcycle");
+  if (h.cycle === "bed") out.push("_bedcycle");
+  if (h.cycle === "seat" && !has("static-cycle", "bike")) out.push("static-cycle");
+  if (h.towel) out.push("_towel");
+  if ((h.table || h.lean) && !has("table", "desk", "walking-frame", "parallel-bars") && !(h.lean && has("chair", "bench", "wall"))) out.push("table");
+  if (h.obstacle && !has("step", "box", "hurdle", "kerb", "foam-roller")) out.push("_obstacle");
+  return out;
+}
+const vA = (...a) => a.reduce((p, q) => [p[0] + q[0], p[1] + q[1], p[2] + q[2]]), vM = (a, k) => [a[0] * k, a[1] * k, a[2] * k], vS = (a, b) => vA(a, vM(b, -1)), vL = (a) => Math.hypot(...a), vN = (a) => vM(a, 1 / (vL(a) || 1));
+const vD = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], vX = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+/** World position and directions of a closed hand. */
+export function grip(body, s) {
+  const f = body.frames["hand" + s], S = body.scale, d = worldDir(body), pd = vM(f.l, s === "R" ? 1 : -1);
+  return { p: body.place(vA(body.pts["wrist" + s], vM(f.u, 7.6 * S), vM(pd, 2.6 * S))), u: d(f.u), a: d(f.a), n: d(pd) };
+}
+const worldDir = (body) => { const o = body.place([0, 0, 0]); return (v) => vS(body.place(v), o); };
+export function placeClinic(type, body, hints = {}, opts = {}) {
+  const S = body.scale, pose = body.pose, d = worldDir(body), W = (id) => body.place(body.pts[id]), pel = W("pelvis"), bed = pose.bed;
+  const lat = body.view !== "anterior", TO = lat ? [0, 0, -1] : [1, 0, 0], RT = lat ? [1, 0, 0] : [0, 0, 1];
+  let f = d(body.frames.pelvis.a); f = Math.hypot(f[0], f[2]) > 0.35 ? vN([f[0], 0, f[2]]) : vN([d(body.frames.pelvis.u)[0], 0, d(body.frames.pelvis.u)[2]]);
+  const r = vN(vX(f, [0, 1, 0])), P = { type, clinic: true, S, f, r, pel, lat }; // r: the person's right (unless the figure is mirrored)
+  const hd = body.frames.head, hs = S * (body.kit.head || 1), face = { o: body.place(hd.o), u: d(hd.u), a: d(hd.a), l: d(hd.l), hs };
+  const bedPt = (s, n, y = 0) => [bed.o[0] + bed.ax[0] * s + bed.nx[0] * n, y, bed.o[1] + bed.ax[1] * s + bed.nx[1] * n];
+  const ground = (v) => [v[0], 0, v[2]];
+  switch (type) {
+    case "hospital-bed": {
+      if (!bed) return null;
+      let hn = null; if (pose.side) { const c = body.place(body.pts.cranium), q = (c[0] - bed.o[0]) * bed.ax[0] + (c[2] - bed.o[1]) * bed.ax[1]; hn = { s: q, y: c[1] - 9.2 * hs, low: Math.min(...["cranium", "face"].map((k) => body.place(body.pts[k])[1])) }; }
+      return { ...P, bed, back: pose.back || 0, head: hn, gown: !!opts.static };
+    }
+    case "walking-frame": { const held = pose.aid > 0.5 || opts.held, h = 80 * S; const g = held ? ["R", "L"].map((s) => grip(body, s).p) : [1, -1].map((k) => vA(ground(pel), vM(f, 36 * S), vM(r, k * 24 * S), [0, h, 0])); return { ...P, g }; }
+    case "walking-stick": { const s = /R$/.test(opts.attach || "L") ? "R" : "L"; return { ...P, g: [grip(body, s)], side: s }; }
+    case "crutches": return { ...P, g: [grip(body, "R"), grip(body, "L")], e: [W("elbowR"), W("elbowL")] };
+    case "wheelchair": { const y = pel[1] - 14 * S; return { ...P, c: ground(pel), y }; }
+    case "drip-stand": return { ...P, c: bed ? bedPt(-22, -(bed.hw + 17)) : vA(ground(pel), vM(f, -8), vM(TO, -40)), to: vA(W("wristL"), [0, 2.5, 0]) };
+    case "monitor": return { ...P, c: bed ? bedPt(bed.plinth ? -40 : -66, -(bed.hw + 26)) : vA(ground(pel), vM(RT, -62 * (body.facing || 1)), vM(TO, -58)), RT, TO, to: W("wristL") };
+    case "ventilator": return { ...P, c: bed ? bedPt(-(bed.Lh + 34), -6) : vA(ground(pel), vM(RT, -74 * (body.facing || 1)), vM(TO, -44)), RT, TO, face };
+    case "pillow": {
+      if (hints.pillow === "hold" || !(pose.side || Math.abs(pose.root.rot) > 45)) { const t = body.frames.thorax; return { ...P, p: body.place(vA(t.o, vM(t.u, -1 * S), vM(t.a, 16.5 * S))), u: d(t.u), a: d(t.a), l: d(t.l) }; }
+      if (bed) return null;                                     // the bed has its own
+      const c = body.place(body.pts.cranium); return { ...P, under: true, p: [c[0], Math.max(3, (c[1] - 9 * hs) / 2), c[2]], h: Math.max(3, (c[1] - 8 * hs) / 2), l: r };
+    }
+    case "treadmill": return { ...P, c: vA(ground(pel), vM(f, 6)) };
+    case "static-cycle": { const hR = grip(body, "R").p, hL = grip(body, "L").p, h = vM(vA(hR, hL), 0.5); return { ...P, c: pel, h, hw: Math.abs(vD(vS(hR, hL), r)) / 2, feet: ["R", "L"].map((s) => { const q = body.frames["foot" + s]; return body.place(vA(q.o, vM(q.u, 9 * S), vM(q.a, -8 * S))); }) }; }
+    case "table": {
+      const lean = hints.lean, y = lean ? Math.min(...["elbowR", "wristR", "elbowL", "wristL"].map((k) => W(k)[1])) - 4 * S : pose.seat > 0.5 ? pel[1] + TABLE_UP * S : 74;
+      const near = lean ? vD(vS(W("elbowR"), pel), f) - 8 : 24 * S; return { ...P, y, c: vA(ground(pel), vM(f, near + 29)) };
+    }
+    case "cup": {
+      if (opts.attach) { const g = grip(body, /L$/.test(opts.attach) ? "L" : "R"); return { ...P, p: vA(g.p, vM(g.n, 3.2)), up: vN(g.a) }; }
+      if (hints.table) { const g = grip(body, "R"); return { ...P, p: [g.p[0] + g.n[0] * 3.2, pel[1] + TABLE_UP * S + 5, g.p[2] + g.n[2] * 3.2], up: [0, 1, 0] }; }
+      return { ...P, p: vA(ground(pel), vM(f, 46 * S), vM(r, 14 * S), [0, (pose.seat > 0.5 ? pel[1] + TABLE_UP * S : 74) + 5, 0]), up: [0, 1, 0] };
+    }
+    case "oxygen-mask": return { ...P, face, chest: body.place(body.world.chest) };
+    case "parallel-bars": { const g = pose.ik?.R?.some((e) => e.to === "bars") ? grip(body, "R") : null; return { ...P, c: ground(pel), y: (g ? g.p[1] + 0.5 : pel[1] + 1 * S) - 2.2, out: 27.5 * S }; }
+    case "_tilt": return { ...P, c: pel, u: d(body.frames.pelvis.u), a: d(body.frames.pelvis.a), l: d(body.frames.pelvis.l), foot: ["R", "L"].map((s) => W("heel" + s)) };
+    case "_trainer": { const g = grip(body, "R"); return { ...P, face, g }; }
+    case "_armcycle": return { ...P, g: [grip(body, "R").p, grip(body, "L").p] };
+    case "_bedcycle": return { ...P, feet: ["R", "L"].map((s) => { const q = body.frames["foot" + s]; return body.place(vA(q.o, vM(q.u, 9 * S), vM(q.a, -7.5 * S))); }), hip: pel, base: bed ? bed.H : 0 };
+    case "_towel": { const t = body.frames.thighR, c = body.place(vA(t.o, vM(t.u, 32 * S))), base = bed ? bed.H : 0; return { ...P, c, base, rr: Math.max(3, (c[1] - 6.5 * S - base) / 2) }; }
+    case "_obstacle": return { ...P, c: vA(ground(W("footR")), vM(f, -6)), h: Math.max(6, Math.min(16, W("footR")[1] - 14)) };
+  }
+  return null;
+}
+
+export function clinicPrims(pl, t = 0) {
+  const out = [], { S, f, r } = pl, U = [0, 1, 0], N = (v) => vN(v);
+  const box = (o, X, Y, Z, m) => out.push({ k: "box", o, b: [X, Y, Z], m });
+  const cyl = (a, b, rad, m) => { const dd = vS(b, a), l = vL(dd); if (l < 0.01) return; const y = vM(dd, 1 / l), x = N(vX(Math.abs(y[1]) > 0.9 ? [1, 0, 0] : U, y)), z = vX(x, y); out.push({ k: "cyl", o: vM(vA(a, b), 0.5), b: [vM(x, rad), vM(y, l / 2), vM(z, rad)], m, a, e: b, r: rad }); };
+  const sph = (o, X, Y, Z, m) => out.push({ k: "sph", o, b: [X, Y, Z], m });
+  const ball = (o, q, m) => sph(o, [q, 0, 0], [0, q, 0], [0, 0, q], m);
+  const pipe = (pts, rad, m) => { for (let i = 1; i < pts.length; i++) { cyl(pts[i - 1], pts[i], rad, m); if (i < pts.length - 1) ball(pts[i], rad, m); } };
+  const hose = (a, b, sag, rad, m, n = 12) => { const q = []; for (let i = 0; i <= n; i++) { const u = i / n, p = vA(vM(a, 1 - u), vM(b, u)); p[1] = Math.max(1.5, p[1] - sag * 4 * u * (1 - u)); q.push(p); } pipe(q, rad, m); };
+  const ring = (c, X, Y, rad, m, n = 20) => { const q = []; for (let i = 0; i <= n; i++) { const a = (i / n) * Math.PI * 2; q.push(vA(c, vM(X, Math.cos(a)), vM(Y, Math.sin(a)))); } pipe(q, rad, m); };
+  const q = (c, F, u, R) => vA(c, vM(f, F), vM(r, R), [0, u, 0]);
+  const castor = (p) => { cyl([p[0], 7, p[2]], [p[0], 12, p[2]], 1.4, "steel"); out.push({ k: "cyl", o: [p[0], 4.5, p[2]], b: [vM(f, 4.5), vM(r, 1.4), [0, 4.5, 0]], m: "rubber", a: vA([p[0], 4.5, p[2]], vM(r, -1.4)), e: vA([p[0], 4.5, p[2]], vM(r, 1.4)), r: 4.5 }); };
+  switch (pl.type) {
+    case "hospital-bed": {
+      const b = pl.bed, H = b.H, ax = [b.ax[0], 0, b.ax[1]], nx = [b.nx[0], 0, b.nx[1]], at = (s, n, y) => [b.o[0] + ax[0] * s + nx[0] * n, y, b.o[1] + ax[2] * s + nx[2] * n];
+      const th = b.plinth ? 7 : 12, hw = b.hw, L1 = b.Lf - b.hinge, L0 = b.Lh + b.hinge, be = (pl.back * Math.PI) / 180, bu = vA(vM(ax, -Math.cos(be)), [0, Math.sin(be), 0]), bn = vA(vM(ax, Math.sin(be)), [0, Math.cos(be), 0]);
+      const mat = b.plinth ? "vinyl" : "sheet";
+      box(at(b.hinge + L1 / 2, 0, H - th / 2), vM(ax, L1 / 2 + 0.5), [0, th / 2, 0], vM(nx, hw), mat);
+      const hc = at(b.hinge, 0, H); box(vA(hc, vM(bu, L0 / 2), vM(bn, -th / 2)), vM(bu, L0 / 2), vM(bn, th / 2), vM(nx, hw), mat);
+      if (!b.plinth) { box(at(b.hinge + L1 / 2, 0, H - th - 1.5), vM(ax, L1 / 2), [0, 1.5, 0], vM(nx, hw - 1), "bedframe"); box(vA(hc, vM(bu, L0 / 2), vM(bn, -th - 1.5)), vM(bu, L0 / 2), vM(bn, 1.5), vM(nx, hw - 1), "bedframe"); }
+      const y1 = H - th - (b.plinth ? 2 : 5);
+      box(at((b.Lf - b.Lh) / 2, 0, y1 - 2), vM(ax, (b.Lf + b.Lh) / 2 - 3), [0, 2, 0], vM(nx, hw - 6), "steel");
+      if (b.plinth) for (const s of [-b.Lh + 12, b.Lf - 14]) for (const n of [-hw + 8, hw - 8]) cyl(at(s, n, 0), at(s, n, y1), 2.2, "steel");
+      else {
+        for (const s of [-b.Lh + 16, b.Lf - 18]) for (const n of [-hw + 7, hw - 7]) { const p = at(s, n, 0); cyl([p[0], 9, p[2]], [p[0], y1 - 3, p[2]], 2, "steel"); out.push({ k: "cyl", o: [p[0], 5.5, p[2]], b: [vM(ax, 5.5), vM(nx, 2), [0, 5.5, 0]], m: "rubber", a: vA([p[0], 5.5, p[2]], vM(nx, -2)), e: vA([p[0], 5.5, p[2]], vM(nx, 2)), r: 5.5 }); }
+        // head and foot boards
+        box(at(-b.Lh - 3.5, 0, H + 12), vM(ax, 1.6), [0, 24, 0], vM(nx, hw), "board"); box(at(b.Lf + 3.5, 0, H + 4), vM(ax, 1.6), [0, 15, 0], vM(nx, hw), "board");
+        // rail on the far side only, so it never hides the person or blocks the edge they sit on
+        const n0 = -hw - 1.5; for (const y of [10, 19, 28]) cyl(at(-50, n0, H + y), at(28, n0, H + y), 1.1, "chrome"); for (const s of [-50, -11, 28]) cyl(at(s, n0, H - 8), at(s, n0, H + 28), 1.2, "chrome");
+        // pillow: fills the space between the mattress and the head
+        const hd = pl.head, along = hd ? (b.hinge - hd.s) / Math.max(0.3, Math.cos(be)) : L0 - 20, cs = Math.max(20, Math.min(L0 - 16, along + 2)), base = vA(hc, vM(bu, cs));
+        const gap = hd && Math.cos(be) > 0.05 ? (hd.y - (H + (b.hinge - hd.s) * Math.tan(be))) * Math.cos(be) : 9, h = Math.max(3.4, Math.min(9, gap / 2 + 1.6));
+        sph(vA(base, vM(bn, h * 0.75)), vM(bu, 17), vM(bn, h), vM(nx, 31), "pillow");
+      }
+      break;
+    }
+    case "walking-frame": {
+      const [a, b] = pl.g, side = N(vS([a[0], 0, a[2]], [b[0], 0, b[2]])), fw0 = N(vX(U, side)), fw = vD(fw0, f) < 0 ? vM(fw0, -1) : fw0, h = (a[1] + b[1]) / 2, bot = [];
+      for (const g of [a, b]) {
+        const s = g === a ? 1 : -1, p = (F, y, o = 0) => vA([g[0], 0, g[2]], vM(fw, F), vM(side, s * o), [0, y, 0]);
+        pipe([p(20, 5, 3), p(14, h - 3), p(9, h), p(-9, h), p(-14, h - 3), p(-20, 1, 3)], 1.3, "chrome"); cyl(p(-8, h), p(7, h), 1.9, "rubber"); cyl(p(-17.4, h * 0.42, 1.8), p(17.4, h * 0.42, 1.8), 1.1, "chrome");
+        cyl(p(-20, 0, 3), p(-20, 4, 3), 2, "rubber"); const w = p(20, 5, 3); out.push({ k: "cyl", o: w, b: [vM(fw, 5), vM(side, 1.4), [0, 5, 0]], m: "rubber", a: vA(w, vM(side, -1.4)), e: vA(w, vM(side, 1.4)), r: 5 }); bot.push([p(17, h * 0.55, 1.5), p(15, h * 0.85, 0.5)]);
+      }
+      cyl(bot[0][0], bot[1][0], 1.2, "chrome"); cyl(bot[0][1], bot[1][1], 1.2, "chrome"); break;
+    }
+    case "walking-stick": { const g = pl.g[0], h = Math.max(6, g.p[1]), foot = [g.p[0] + f[0] * 3, 0, g.p[2] + f[2] * 3], top = [g.p[0], h, g.p[2]]; if (h > 45) { pipe([foot, vA(foot, [0, 3, 0])], 1.9, "rubber"); cyl(vA(foot, [0, 2, 0]), vA(top, vM(f, 3)), 1.15, "wood"); cyl(vA(top, vM(f, -7)), vA(top, vM(f, 6)), 1.6, "woodDark"); ball(vA(top, vM(f, 6)), 1.6, "woodDark"); } break; }
+    case "crutches": pl.g.forEach((g, i) => { const e = pl.e[i], h = g.p, up = N(vS(e, h)), foot = [h[0] + r[0] * (i ? -7 : 7), 0, h[2] + r[2] * (i ? -7 : 7)], back = vA(h, vM(up, 24), vM(f, -5)); cyl(foot, vA(foot, [0, 4, 0]), 2, "rubber"); cyl(vA(foot, [0, 3, 0]), vA(h, vM(f, -2)), 1.2, "chrome"); cyl(vA(h, vM(f, -2)), back, 1.2, "chrome"); cyl(vA(h, vM(f, -4)), vA(h, vM(f, 7)), 1.7, "rubber"); ring(back, vM(f, 6), vM(r, 6), 1, "rubber", 12); }); break;
+    case "wheelchair": {
+      const c = pl.c, y = pl.y, w = 23 * S; box(q(c, 4, y - 2.5, 0), vM(f, 21), [0, 2.5, 0], vM(r, w - 1), "vinylDark"); const bk = N(vA(U, vM(f, -0.12))); box(vA(q(c, -18, y + 22, 0), vM(f, 0)), vM(N(vA(f, [0, 0.12, 0])), 1.6), vM(bk, 21), vM(r, w - 1), "vinylDark");
+      for (const s of [-1, 1]) { const o = s * (w + 4), wc = q(c, -4, 30, o); ring(wc, vM(f, 29), [0, 29, 0], 1.5, "rubber", 28); ring(vA(wc, vM(r, s * 2.4)), vM(f, 25.5), [0, 25.5, 0], 0.7, "chrome", 28); for (let i = 0; i < 6; i++) { const a = (i * Math.PI) / 6, dv = vA(vM(f, 28 * Math.cos(a)), [0, 28 * Math.sin(a), 0]); cyl(vS(wc, dv), vA(wc, dv), 0.22, "chrome"); } ball(wc, 2.6, "steel");
+        const k = s * w; pipe([q(c, -19, y + 46, k), q(c, -17, y, k), q(c, 23, y - 1, k), q(c, 28, 14, k)], 1.2, "frameBlue"); pipe([q(c, -20, y + 46, k), q(c, -30, y + 46, k)], 1.6, "rubber"); cyl(q(c, -17, 24, k), q(c, -17, y, k), 1.2, "frameBlue"); cyl(q(c, -17, 24, k), q(c, 22, 24, k), 1.1, "frameBlue"); cyl(q(c, 20, 24, k), q(c, 20, y, k), 1.1, "frameBlue");
+        box(q(c, -2, y + 20, k), vM(f, 13), [0, 1.4, 0], vM(r, 2), "vinylDark"); cyl(q(c, 10, y, k), q(c, 10, y + 19, k), 1, "frameBlue"); const cw = q(c, 24, 8, s * (w - 3)); ring(cw, vM(f, 7), [0, 7, 0], 1.3, "rubber", 14); cyl(cw, q(c, 20, 24, k), 1, "steel"); box(q(c, 42, pl.foot ?? 3, s * 9 * S), vM(f, 9), [0, 0.8, 0], vM(r, 7.5), "steel"); cyl(q(c, 28, 14, k), q(c, 36, 4, s * 15 * S), 1.1, "frameBlue"); }
+      break;
+    }
+    case "drip-stand": { const c = pl.c, y = 188; for (let i = 0; i < 5; i++) { const a = i * 1.2566 + 0.3, e = vA(c, [Math.cos(a) * 24, 4, Math.sin(a) * 24]); cyl(vA(c, [0, 8, 0]), e, 1.2, "steel"); ball([e[0], 2.6, e[2]], 2.6, "rubber"); } cyl(vA(c, [0, 6, 0]), vA(c, [0, y, 0]), 1.2, "chrome"); const h = vA(c, vM(r, 11), [0, y, 0]), h2 = vA(c, vM(r, -11), [0, y, 0]); cyl(h, h2, 0.8, "chrome");
+      const bag = vA(h, [0, -14, 0]); box(bag, vM(r, 5.5), [0, 9.5, 0], vM(f, 1.8), "fluid"); cyl(h, vA(h, [0, -5, 0]), 0.5, "chrome"); cyl(vA(bag, [0, -9, 0]), vA(bag, [0, -17, 0]), 1.5, "clear"); box(vA(c, [0, 112, 0], vM(r, 2)), vM(r, 7), [0, 9, 0], vM(f, 5), "device"); hose(vA(bag, [0, -17, 0]), pl.to, 26, 0.45, "clear", 14); break; }
+    case "monitor": { const c = pl.c, y = 138, R = pl.RT, T = pl.TO; box(vA(c, [0, 4, 0]), vM(R, 21), [0, 1.6, 0], vM(T, 21), "steel"); for (const i of [-1, 1]) for (const j of [-1, 1]) ball(vA(c, vM(R, i * 18), vM(T, j * 18), [0, 2.6, 0]), 2.6, "rubber"); cyl(vA(c, [0, 5, 0]), vA(c, [0, y - 14, 0]), 1.9, "chrome"); box(vA(c, [0, y, 0]), vM(R, 25), [0, 18, 0], vM(T, 4), "device"); box(vA(c, [0, y + 1, 0], vM(T, 4.2)), vM(R, 22.5), [0, 14.5, 0], vM(T, 0.4), "ecg"); box(vA(c, [0, 92, 0]), vM(R, 17), [0, 1.2, 0], vM(T, 13), "steel"); break; }
+    case "ventilator": { const c = pl.c, R = pl.RT, T = pl.TO, fc = pl.face; box(vA(c, [0, 42, 0]), vM(R, 18), [0, 34, 0], vM(T, 19), "device"); box(vA(c, [0, 4, 0]), vM(R, 23), [0, 1.8, 0], vM(T, 23), "steel"); for (const i of [-1, 1]) for (const j of [-1, 1]) ball(vA(c, vM(R, i * 19), vM(T, j * 19), [0, 2.8, 0]), 2.8, "rubber"); box(vA(c, [0, 96, 0]), vM(R, 21), [0, 15, 0], vM(T, 4), "device"); box(vA(c, [0, 97, 0], vM(T, 4.2)), vM(R, 18.5), [0, 12, 0], vM(T, 0.4), "ecg"); cyl(vA(c, [0, 74, 0]), vA(c, [0, 84, 0]), 2.2, "steel"); box(vA(c, [0, 56, 0], vM(T, 19.2)), vM(R, 12), [0, 6, 0], vM(T, 0.4), "panel");
+      const mouth = vA(fc.o, vM(fc.u, 2.4 * fc.hs), vM(fc.a, 11.5 * fc.hs)), y = vA(mouth, vM(fc.a, 9)); cyl(mouth, y, 1.1, "clear"); box(vA(mouth, vM(fc.a, 0.8)), vM(fc.l, 4.5), vM(fc.u, 1), vM(fc.a, 0.7), "device"); for (const s of [-1, 1]) { const st = vA(c, vM(T, 14 + s * 3.4), [0, 70, 0], vM(R, vD(R, vS(fc.o, c)) > 0 ? 18 : -18)); const mid = vA(vM(vA(st, y), 0.5), [0, Math.max(0, 14), 0], vM(T, s * 2)); const pts = []; for (let i = 0; i <= 14; i++) { const u = i / 14; pts.push(vA(vM(st, (1 - u) * (1 - u)), vM(mid, 2 * u * (1 - u)), vM(vA(y, vM(fc.l, s * 1.2)), u * u))); } pipe(pts, 1.25, s > 0 ? "hoseBlue" : "clear"); } break; }
+    case "pillow": if (pl.under) sph(pl.p, vM(f, 16), [0, pl.h + 1.5, 0], vM(pl.l, 26), "pillow"); else sph(pl.p, vM(pl.l, 19 * S), vM(pl.u, 13.5 * S), vM(pl.a, 7.2 * S), "pillow"); break;
+    case "treadmill": { const c = pl.c, H = TREAD_H; box(q(c, 0, H - 3.5, 0), vM(f, 82), [0, 3, 0], vM(r, 24), "belt"); for (const s of [-1, 1]) { box(q(c, 0, H - 3.5, s * 29), vM(f, 86), [0, 4, 0], vM(r, 5), "device"); cyl(q(c, 72, H, s * 31), q(c, 60, 122, s * 31), 2.6, "steel"); pipe([q(c, 62, 104, s * 31), q(c, 10, 98, s * 31), q(c, 6, H, s * 31)], 1.7, "rubber"); } box(q(c, 84, H + 1, 0), vM(f, 14), [0, 8, 0], vM(r, 33), "device"); box(q(c, 60, 124, 0), vM(N(vA(f, [0, 0.5, 0])), 3), vM(N(vA(U, vM(f, -0.5))), 11), vM(r, 33), "device"); box(vA(q(c, 60, 126, 0), vM(N(vA(f, [0, 0.5, 0])), -3.2)), vM(N(vA(f, [0, 0.5, 0])), 0.4), vM(N(vA(U, vM(f, -0.5))), 7), vM(r, 15), "panel"); break; }
+    case "static-cycle": {
+      const c = [pl.c[0], 0, pl.c[2]], y = pl.c[1] - 15.5 * S, cr = vM(vA(...pl.feet), 0.5), cx = vD(vS(cr, c), f), cy = cr[1], hx = vD(vS(pl.h, c), f), hy = pl.h[1] - 2.6;
+      box(q(c, -26, 3, 0), vM(f, 4), [0, 3, 0], vM(r, 26), "device"); box(q(c, hx + 16, 3, 0), vM(f, 4), [0, 3, 0], vM(r, 26), "device"); pipe([q(c, -26, 6, 0), q(c, cx + 6, 15, 0), q(c, hx + 16, 6, 0)], 3.4, "frameBlue"); cyl(q(c, cx + 2, 12, 0), q(c, -4, y - 4, 0), 2.6, "frameBlue"); cyl(q(c, cx + 12, 14, 0), q(c, hx - 2, hy + 1, 0), 2.6, "frameBlue");
+      out.push({ k: "cyl", o: q(c, cx + 30, 34, 0), b: [vM(f, 23), vM(r, 3.2), [0, 23, 0]], m: "device", a: q(c, cx + 30, 34, -3.2), e: q(c, cx + 30, 34, 3.2), r: 23 }); box(q(c, cx + 4, cy, 0), vM(f, 9), [0, 9, 0], vM(r, 4.4), "device");
+      sph(q(c, -4, y, 0), vM(f, 14), [0, 3.4, 0], vM(r, 10), "rubber"); for (const s of [1, -1]) { cyl(q(c, hx - 5, hy, s * pl.hw), q(c, hx + 6, hy, s * pl.hw), 1.7, "rubber"); } cyl(q(c, hx + 3, hy, -pl.hw), q(c, hx + 3, hy, pl.hw), 1.5, "steel"); box(q(c, hx + 9, hy + 12, 0), vM(N(vA(f, [0, 0.4, 0])), 1.6), vM(N(vA(U, vM(f, -0.4))), 8), vM(r, 11), "device"); box(q(c, hx + 6.6, hy + 13, 0), vM(N(vA(f, [0, 0.4, 0])), 0.4), vM(N(vA(U, vM(f, -0.4))), 5.5), vM(r, 8), "panel");
+      pl.feet.forEach((p, i) => { const s = i ? -1 : 1, e = vA(cr, vM(r, s * 5)), k = vS(p, e), pe = vA(p, vM(r, -vD(k, r) + s * 0)); cyl(vA(cr, vM(r, s * 4)), pe, 1.4, "steel"); cyl(pe, p, 1, "steel"); box(p, vM(f, 5), [0, 1.1, 0], vM(r, 5), "rubber"); }); break;
+    }
+    case "table": { const c = pl.c, y = pl.y; box(q(c, 0, y - 1.5, 0), vM(f, 30), [0, 1.5, 0], vM(r, 48), "wood"); for (const s of [-1, 1]) for (const g of [-1, 1]) cyl(q(c, g * 25, 0, s * 43), q(c, g * 25, y - 3, s * 43), 1.9, "steel"); break; }
+    case "cup": { const a = vA(pl.p, vM(pl.up, -5)), b = vA(pl.p, vM(pl.up, 5)); cyl(a, b, 3.7, "cup"); cyl(vA(pl.p, vM(pl.up, 4.7)), vA(pl.p, vM(pl.up, 5.1)), 3.1, "tea"); break; }
+    case "oxygen-mask": { const F = pl.face, h = F.hs, p = (u, a, l) => vA(F.o, vM(F.u, u * h), vM(F.a, a * h), vM(F.l, l * h)); sph(p(2.8, 9.2, 0), vM(F.l, 3.7 * h), vM(F.u, 4.4 * h), vM(F.a, 3.6 * h), "mask"); cyl(p(1.2, 11.8, 0), p(-0.4, 14.4, 0), 1.2, "clear"); for (const s of [-1, 1]) pipe([p(3, 9.6, s * 3.2), p(4.6, 5, s * 7.4), p(5.4, -1, s * 8.6), p(6, -7, s * 6), p(6, -9, 0)], 0.32, "band"); hose(p(-0.4, 14.4, 0), vA(pl.chest, vM(pl.f, 1)), 3, 0.5, "hoseGreen", 8); break; }
+    case "parallel-bars": { const c = pl.c, y = pl.y; for (const s of [-1, 1]) { const o = s * pl.out; cyl(q(c, -130, y, o), q(c, 150, y, o), 2.1, "wood"); for (const g of [-105, 10 + 0, 125]) { cyl(q(c, g, 0, o + s * 5), q(c, g, y - 6, o + s * 5), 1.9, "steel"); cyl(q(c, g, y - 6, o + s * 5), q(c, g, y, o), 1.4, "steel"); } } for (const g of [-105, 125]) box(q(c, g, 0.8, 0), vM(f, 5), [0, 0.8, 0], vM(r, pl.out + 9), "steel"); break; }
+    case "_tilt": { const at = (a, u, l) => vA(pl.c, vM(pl.a, a * S), vM(pl.u, u * S), vM(pl.l, l * S)); box(at(-16, -4, 0), vM(pl.a, 3), vM(pl.u, 94 * S), vM(pl.l, 30), "vinyl"); box(at(-20, -4, 0), vM(pl.a, 1.4), vM(pl.u, 92 * S), vM(pl.l, 24), "steel"); box(at(-2, -97, 0), vM(pl.a, 17), vM(pl.u, 1.2), vM(pl.l, 28), "steel"); for (const [u, w] of [[12, 21], [-44, 20]]) for (const s of [-1, 1]) { pipe([at(-14, u, s * (w + 1)), at(u > 0 ? 6 : 4, u, s * w), at(u > 0 ? 12.5 : 8.5, u, s * (w - 11)), at(u > 0 ? 13 : 8.5, u, 0)], 1.7, "strap"); }
+      const mid = at(-21, -30, 0); cyl(mid, [mid[0], 6, mid[2]], 4, "steel"); box([mid[0], 4, mid[2]], vM(f, 42), [0, 3, 0], vM(r, 30), "device"); break; }
+    case "_trainer": { const F = pl.face, h = F.hs, m = vA(F.o, vM(F.u, 2.6 * h), vM(F.a, 10.4 * h)), g = pl.g, b = vA(g.p, vM(g.n, 1.5)), top = vA(b, vM(N(vS(m, b)), 0)); const e = vA(m, vM(F.a, 8 * h)); cyl(m, e, 1.6, "clear"); cyl(vA(e, vM(F.u, 2.5)), vA(e, vM(F.u, -12)), 2.7, "hoseBlue"); void top; break; }
+    case "_armcycle": { const [a, b] = pl.g, c = vM(vA(a, b), 0.5), o = [c[0], 0, c[2]], y = c[1] - 2.6, d1 = vA(a, [0, -2.6, 0]), d2 = vA(b, [0, -2.6, 0]); const e = vA([c[0], y, c[2]], vM(f, 0)); box(vA(e, vM(f, 3)), vM(f, 11), [0, 11, 0], vM(r, 4), "device"); for (const [p, s] of [[d1, 1], [d2, -1]]) { const i = vA(p, vM(r, -s * 5)), j = vA(e, vM(r, vD(vS(i, e), r))); cyl(j, i, 1.3, "steel"); cyl(e, j, 1.2, "steel"); cyl(i, vA(p, vM(r, s * 5)), 1.6, "rubber"); } cyl(vA(o, [0, 3, 0], vM(f, 4)), vA(e, vM(f, 4)), 3, "steel"); box(vA(o, [0, 1.8, 0], vM(f, 8)), vM(f, 26), [0, 1.8, 0], vM(r, 22), "device"); break; }
+    case "_bedcycle": { const c = vM(vA(...pl.feet), 0.5), ay = N([c[0] - pl.hip[0], 0, c[2] - pl.hip[2]]), side = vX(ay, U), z = (F, y, R) => vA([c[0], y, c[2]], vM(ay, F), vM(side, R)); box(z(14, (c[1] + pl.base) / 2 + 1, 0), vM(ay, 11), [0, (c[1] - pl.base) / 2 + 3, 0], vM(side, 5), "device"); cyl(c, z(14, c[1], 0), 2.4, "device"); box(z(6, pl.base + 1.4, 0), vM(ay, 28), [0, 1.4, 0], vM(side, 17), "steel"); pl.feet.forEach((p) => { const pe = vA(p, vM(side, -vD(vS(p, c), side) + Math.sign(vD(vS(p, c), side)) * 4)); cyl(c, pe, 1.4, "steel"); cyl(pe, p, 1, "steel"); const q0 = N(vS(p, pl.hip)); box(p, vM(q0, 1.2), vM(N(vX(side, q0)), 9), vM(side, 5), "rubber"); }); break; }
+    case "_towel": { const c = pl.c, side = N(vX(vN([vS(c, pl.pel)[0], 0, vS(c, pl.pel)[2]]), U)); cyl(vA([c[0], pl.base + pl.rr, c[2]], vM(side, -17)), vA([c[0], pl.base + pl.rr, c[2]], vM(side, 17)), pl.rr, "towel"); break; }
+    case "_obstacle": { const c = pl.c; box(vA(c, [0, pl.h / 2, 0]), vM(f, 4), [0, pl.h / 2, 0], vM(r, 34), "vinyl"); break; }
+  }
+  return out;
+}
+const CMAT = {
+  sheet: [mx("--stage-ink", 72, "--anat-fluid"), 1], pillow: [mx("--stage-ink", 90, "--anat-fluid"), 1], vinyl: [mx("--fig-kit-far", 62, "--stage-ink-2"), 1], vinylDark: [mx("--fig-kit-far", 40, "--stage-bg"), 1], bedframe: [mx("--stage-ink-2", 62, "--stage-bg"), 1], board: [mx("--anat-fluid", 34, "--stage-ink-2"), 1],
+  steel: [mx("--stage-ink-2", 78, "--stage-bg"), 0], chrome: ["var(--stage-ink-2)", 0], rubber: [mx("--stage-ink-2", 30, "--stage-bg"), 0], wood: [C.wood, 1], woodDark: [mx("--anat-fat", 48, "--stage-bg"), 0], frameBlue: [mx("--fig-kit", 70, "--stage-bg"), 0], device: [mx("--stage-ink-2", 46, "--stage-bg-2"), 1], panel: [mx("--fig-kit", 40, "--stage-bg"), 1], ecg: ["var(--stage-bg)", 1],
+  fluid: [mx("--anat-fluid", 70, "--stage-ink"), 1], clear: [mx("--anat-fluid", 60, "--stage-ink-2"), 0], hoseBlue: ["var(--fig-kit)", 0], hoseGreen: ["var(--fx-heal)", 0], mask: [mx("--fx-heal", 45, "--stage-ink"), 1], band: ["var(--fx-heal)", 0], cup: ["var(--fig-opponent)", 1], tea: [mx("--fig-opponent", 40, "--stage-bg"), 0], belt: [mx("--stage-ink-2", 26, "--stage-bg"), 1], strap: ["var(--fig-opponent)", 0], towel: [mx("--stage-ink", 70, "--fig-kit"), 1]
+};
+/** Flat drawing of the same geometry. part: "back" | "front" splits it around the figure. */
+function drawClinic(g, pl, o) {
+  const ax = pl.lat ? 0 : 2, dp = (p) => (pl.lat ? -p[2] : p[0]), P2 = (p) => [p[ax], -p[1]], mid = pl.mid ?? dp(pl.pel), list = clinicPrims(pl, o.t || 0);
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; const see = (x, y, r = 0) => { x0 = Math.min(x0, x - r); x1 = Math.max(x1, x + r); y0 = Math.min(y0, y - r); y1 = Math.max(y1, y + r); };
+  const small = pl.type === "cup" || pl.type === "oxygen-mask" || pl.type === "pillow" || pl.type === "_trainer";
+  for (const q of list.map((z) => ({ z, d: dp(z.o) })).sort((a, b) => a.d - b.d)) {
+    const z = q.z, front = small || q.d > mid + 6; if (pl.part && (pl.part === "front") !== front) continue;
+    const [fill, edge] = CMAT[z.m] || [C.metal, 0]; let d = "";
+    if (z.k === "cyl") { const a = P2(z.a), b = P2(z.e); if (Math.hypot(a[0] - b[0], a[1] - b[1]) > z.r * 0.9 || z.r < 2.2) d = hullPath([[...a, z.r], [...b, z.r]]); else { const h = (v) => Math.hypot(...v); const X = P2(z.b[0]), Y = P2(z.b[2]); void h; const pts = []; for (let i = 0; i < 24; i++) { const t = (i / 24) * 6.2832; pts.push([P2(z.o)[0] + X[0] * Math.cos(t) + Y[0] * Math.sin(t), P2(z.o)[1] + X[1] * Math.cos(t) + Y[1] * Math.sin(t)]); } d = "M" + pts.map((p) => p.map(f2).join(",")).join("L") + "Z"; } see(...a, z.r); see(...b, z.r); }
+    else if (z.k === "sph") { const c = P2(z.o), V2 = z.b.map(P2); const pts = []; for (let i = 0; i < 28; i++) { const t = (i / 28) * 6.2832, u = [Math.cos(t), Math.sin(t)], l = Math.hypot(...V2.map((v) => v[0] * u[0] + v[1] * u[1])) || 1; const p = V2.reduce((s, v) => { const k = (v[0] * u[0] + v[1] * u[1]) / l; return [s[0] + v[0] * k, s[1] + v[1] * k]; }, [0, 0]); pts.push([c[0] + p[0], c[1] + p[1]]); see(c[0] + p[0], c[1] + p[1]); } d = "M" + pts.map((p) => p.map(f2).join(",")).join("L") + "Z"; }
+    else { const c = P2(z.o), V2 = z.b.map(P2), pts = []; for (const i of [-1, 1]) for (const j of [-1, 1]) for (const k of [-1, 1]) { const x = c[0] + i * V2[0][0] + j * V2[1][0] + k * V2[2][0], y = c[1] + i * V2[0][1] + j * V2[1][1] + k * V2[2][1]; pts.push([x, y, 0.35]); see(x, y); } d = hullPath(pts); }
+    E(g, "path", { d, style: S(fill, edge ? "var(--stage-bg)" : null, 0.5) });
+    if (z.m === "ecg") { const c = P2(z.o), w = Math.abs(z.b[0][ax]) * 0.86, h = z.b[1][1]; let s = `M${f2(c[0] - w)},${f2(c[1])}`; for (let i = 0; i < 3; i++) { const a = c[0] - w + (2 * w * i) / 3, u = (2 * w) / 3; s += `L${f2(a + u * 0.4)},${f2(c[1])}l${f2(u * 0.06)},${f2(-h * 0.7)}l${f2(u * 0.07)},${f2(h * 0.95)}l${f2(u * 0.06)},${f2(-h * 0.25)}L${f2(a + u)},${f2(c[1])}`; } E(g, "path", { d: s, style: S(null, "var(--fx-heal)", 0.8, "stroke-linejoin: round") }); }
+  }
+  return x0 < x1 ? bb(x0, x1, y0, y1) : null;
+}
+
 export function placeProp(type, body, hints = {}, opts = {}) {
+  if (CLINIC.includes(type)) { const pl = placeClinic(type, body, hints, opts); if (!pl) return null; pl.mid = body.depth === undefined ? undefined : (pl.lat ? -pl.pel[2] : pl.pel[0]); return ["oxygen-mask", "_trainer", "cup"].includes(type) ? { ...pl, front: true } : type === "pillow" && !pl.under ? { ...pl, front: true } : [{ ...pl, part: "back" }, { ...pl, part: "front", front: true }]; }
   const view = opts.view || body.view, m = body.facing;
   const F = opts.frames || targetFrames(body);
   const attach = opts.attach;
@@ -95,8 +280,9 @@ export function placeProp(type, body, hints = {}, opts = {}) {
     return { type, x: fr.p[0], y: fr.p[1], dir: fr.dir, side: s, front: view === "anterior" || s === "R", view };
   }
   if (SUPPORT_PROPS.includes(type)) {
-    const target = attach && !/^(hand|foot|toe|heel|knee|shin)/.test(attach) ? attach : attach || hints.support || (opts.seat ? "pelvis" : null);
+    const target = attach && !/^(hand|foot|toe|heel|knee|shin)/.test(attach) ? attach : attach || hints.support || (opts.seat || (type === "chair" && body.pose.seat > 0.4) ? "pelvis" : null);
     const pl = supportPlace(type, body, target, view);
+    if (type === "chair" && hints.rise) { const p = tp(body, "pelvis"); pl.h = 41 * body.scale; pl.y = -pl.h; pl.x = p[0] - (view === "anterior" ? 0 : m * 24); }
     if (type === "car-seat") { pl.back = tp(body, "upperBack"); pl.low = tp(body, "lowBack"); pl.head = tp(body, "head"); }
     if (type === "chair") pl.back = tp(body, "upperBack");
     return pl;
@@ -131,7 +317,8 @@ export function placeStaticProps(ids, body, hints = {}, opts = {}) {
   const out = [];
   for (const id of ids) { const pl = placeProp(id, body, hints, { ...opts, frames }); if (pl) out.push(...[].concat(pl)); }
   if (hints.desk && !ids.includes("desk")) { const pl = placeProp("desk", body, hints, { ...opts, frames }); if (pl) out.push(pl); }
-  if (opts.seat && !ids.some((i) => SUPPORT_PROPS.includes(i))) { const pl = placeProp(hints.seatProp || "chair", body, hints, { ...opts, frames, seat: true }); if (pl) out.push(pl); }
+  if (hints.rise && !ids.some((i) => SUPPORT_PROPS.includes(i))) out.push(placeProp("chair", body, hints, { ...opts, frames, seat: true }));
+  if (opts.seat && !body.pose.bed && !ids.some((i) => SUPPORT_PROPS.includes(i) && i !== "table")) { const pl = placeProp(hints.seatProp || "chair", body, hints, { ...opts, frames, seat: true }); if (pl) out.push(...[].concat(pl)); }
   if (hints.anchor === "ankles") out.push({ type: "_anchor", x: (body.targets.heelR[0] + body.targets.heelL[0]) / 2, y: -Math.max(body.targets.heelR[1], body.targets.heelL[1]) - 4, front: true });
   if (hints.arcAt) { const p = body.targets[hints.arcAt]; out.push({ type: "_arc", x: p[0], y: -p[1], front: true }); }
   return out;
@@ -438,6 +625,7 @@ export function drawProp(g, type, pl, opts = {}) {
   if (!pl) return null;
   const G = E(g, "g", { class: "prop prop-" + type });
   if (BALL_R[type]) return drawBall(G, pl, opts.t || 0);
+  if (pl.clinic) return drawClinic(G, pl, opts);
   const fn = DRAW[type];
   if (!fn) return null;
   return fn(G, pl, opts);

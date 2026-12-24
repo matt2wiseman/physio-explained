@@ -65,6 +65,8 @@ def smooth(V, F, it=6, lam=.5):
     e = np.unique(np.sort(np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]), 1), axis=0); n = len(V); W = sparse.coo_matrix((np.ones(2 * len(e)), (np.r_[e[:, 0], e[:, 1]], np.r_[e[:, 1], e[:, 0]])), (n, n)).tocsr(); d = np.maximum(np.asarray(W.sum(1)).ravel(), 1)
     for i in range(it): V = V + (W @ V / d[:, None] - V) * (lam if i % 2 == 0 else -lam * 1.03)
     return V
+def smooth_sub(M, n=10 ** 7, it=1):
+    V, F = trimesh.remesh.subdivide(*M) if it else M; return lowpoly(smooth(V, F, 4, .4), F, n)
 def along(*src):
     """Position along a branching tree (vessels, nerves) measured from a point; loose pieces are bridged to their nearest neighbour."""
     a = np.array(src, float)
@@ -114,6 +116,141 @@ def pial(sd, it=1):
 CEREB = lambda sd=("l", "r"): ["N:" + k.split(".")[1] for k in A.S if k.startswith("nervous") and any(k.endswith("_" + x) for x in sd) and any(w in k for w in ("semilunar", "biventral", "quadrangular", "gracile_lob", "tonsil", "flocculus", "wing_of"))] + (["N:" + x for x in ("central_lobule", "culmen", "declive", "folium_of_vermis", "tuber_of_vermis", "pyramis_of_vermis", "uvula_of_vermis", "nodule_of_vermis")])
 CV = lambda *k: ["C:" + x for x in k]
 
+
+
+
+@scene
+def brain_lateral(s):
+    V, F, lb = pial("l", 0); N = normals(V, F); keep = (V[F].mean(1)[:, 0] > .9) | (N[F].mean(1)[:, 0] > .25); T = cKDTree(V); nr = lambda q: N[T.query(q)[1]]
+    c0 = v(3.4, 164, 4.4)
+    for l in ("frontalLobe", "motorCortex", "sensoryCortex", "parietalLobe", "temporalLobe", "occipitalLobe", "languageArea"):
+        q, f, _ = compact(V, F[keep & (lb == l)], np.zeros(len(V))); seg(s, l, (q, f), nrm=nr, axis=(c0 + v(0, 6, 0), c0 - v(0, 6, 0)))
+    seg(s, "cerebellum", smooth_sub(G(CEREB(("l",))), 14000), axis=(v(0, 161, -1), v(0, 155, -1))); seg(s, "brainstem", smooth_sub(G(["N:pons_l", "N:pons_r", "N:midbrain_l", "N:midbrain_r", "N:medulla_oblongata_l", "N:medulla_oblongata_r", "N:base_of_peduncle_l"]), 6000), axis=(v(0, 162, 5), v(0, 154, 3)))
+    # arteries (left side). The carotid bifurcation sits at the high end of normal (C2–C3) so that it stays in the picture
+    bif = v(3.05, 150.35, 5.35); ica = G(CV("internal_carotid_artery_l")); q = ica[0]; q0 = q[np.argmin(q[:, 1])].copy(); y1 = 155.; m = q[:, 1] < y1; q[m, 1] = y1 - (y1 - q[m, 1]) * (y1 - bif[1] - .5) / (y1 - q0[1])
+    cca = tubes([[v(2.75, 145, 5.6), v(2.9, 148.5, 5.45), bif, q[np.argsort(q[:, 1])[:12]].mean(0) + v(0, .3, 0)]], .36, m=14); bulb = blob(bif + v(.02, .25, -.05), (.46, .75, .46), sub=3); eca = tubes([[bif + v(0, -.2, .1), bif + v(.35, .9, .75), bif + v(.6, 2.4, .8), bif + v(1.0, 4.2, .3)]], .2)
+    seg(s, "internalCarotidArtery", join(cca, bulb, eca, (q, ica[1])), ufn=along(v(2.75, 145, 5.6)))
+    mca = G(CV("middle_cerebral_artery_m1_segment_l", "insular_branches_of_middle_cerebral_artery_m2_segment_l", "middle_cerebral_artery_m3_segment_l", "artery_of_precentral_sulcus_l", "artery_of_central_sulcus_l", "parietal_branches_of_middle_cerebral_artery_l", "temporal_branches_of_middle_cerebral_artery_l", *[k.split(".")[1] for k in A.S if k.startswith("cardio") and k.endswith("_l") and any(w in k for w in ("prefrontal_artery", "lateral_frontobasal", "anterior_temporal_branch", "posterior_temporal_branch", "temporo_occipital", "angular_gyrus", "posterior_parietal_artery", "postcentral_arterial", "polar_temporal"))]))
+    pj = T.query(mca[0])[1]; h = ((mca[0] - V[pj]) * N[pj]).sum(1); mca = (mca[0] - N[pj] * np.maximum(h - .10, 0)[:, None], mca[1])        # keep surface branches on the cortex, under the skull
+    seg(s, "middleCerebralArtery", lowpoly(mca[0] + normals(*mca) * .035, mca[1], 13000), ufn=along(v(1.0, 160.6, 7.4)))
+    seg(s, "vertebrobasilarArtery", lowpoly(*G(CV("vertebral_artery_l", "basilar_artery", "posterior_inferior_cerebellar_artery_l", "superior_cerebellar_artery_l", "posterior_cerebral_artery_l")), 7000), ufn=along(v(2.5, 142.5, 3)))
+    sk = ["frontal_bone", "occipital_bone", "sphenoid_bone", "mandible", "parietal_bone_l", "temporal_bone_l", "zygomatic_bone_l", "maxilla_l", "nasal_bone_l"]; S = G(["S:" + x for x in sk if any(f"skeletal.{x}{e}" in A.S for e in ("", "_r"))] + ["S:atlas_c1", "S:axis_c2", "S:vertebra_c3"]); S = (S[0] + np.where(S[0][:, 1:2] > 159, 1, 0) * (lambda d: d / np.linalg.norm(d, axis=1, keepdims=True))(S[0] - c0) * .16, S[1]); f = S[1][S[0][S[1]].mean(1)[:, 0] > -.2]; seg(s, "skull", lowpoly(*compact(S[0], f, S[0])[:2], 18000), ghost=.10)
+    # dura: the brain's own envelope, moved outward and evened out
+    D = trimesh.creation.icosphere(subdivisions=4); d = np.array(D.vertices); c = v(1.2, 164, 4.4); r = V - c; rl = np.linalg.norm(r, axis=1); t = cKDTree(r / rl[:, None]); dd, j = t.query(d, 40); R = (rl[j]).max(1) + .28; Vd = smooth(c + d * R[:, None], np.array(D.faces), 6); f = np.array(D.faces); f = f[(Vd[f].mean(1)[:, 0] > .4)]
+    seg(s, "meninges", compact(Vd, f, d)[:2], ghost=0., axis=(c + v(0, 6, 0), c - v(0, 6, 0)))
+    sc = G("N:white_matter_of_spinal_cord_2"); C = [sc[0][np.abs(sc[0][:, 1] - y) < 1.2].mean(0) * v(0, 0, 1) + v(0, y, 0) for y in (154.2, 152.5, 150, 147, 144)]; seg(s, "spinalCord", band([v(0, 155, C[0][2] + .15), *C], 1.25, .95, flat=An, flare=0, m=24), axis=(C[0], C[-1]))
+    on = lambda i, y, z: (lambda q: q[np.argsort(np.hypot(q[:, 1] - y, q[:, 2] - z) - .35 * q[:, 0])[:3]].mean(0))(s.V(i)); mo, se = s.V("motorCortex"), s.V("sensoryCortex")
+    at = lambda q, h: (lambda w: w[np.argsort(-w[:, 0])[:6]].mean(0))(q[np.abs(q[:, 1] - (q[:, 1].min() + h * np.ptp(q[:, 1]))) < .35]); m1 = G(CV("middle_cerebral_artery_m1_segment_l"))[0]; m2 = G(CV("insular_branches_of_middle_cerebral_artery_m2_segment_l"))[0]
+    s.write(OUT, (1, .07, .10), v(0, 159.7, 4.6), 38, dict(mcaTrunk=m1.mean(0), mcaSuperiorDivision=m2[np.argsort(-m2[:, 1])[:20]].mean(0), motorHand=at(mo, .68), motorFace=at(mo, .22), motorLeg=mo[np.argsort(-mo[:, 1])[:10]].mean(0), sensoryHand=at(se, .68), broca=(lambda q: q[np.argsort(-q[:, 0])[:30]].mean(0))(s.V("languageArea")), wernicke=on("temporalLobe", 163.9, 1.6),
+        occipitalPole=s.ext("occipitalLobe", Po), frontalPole=s.ext("frontalLobe", An), temporalPole=(lambda q: q[np.argsort(-q[:, 2] - .4 * q[:, 0])[:20]].mean(0))(A.get("N:temporal_pole_l")[0]), carotidBifurcation=bif, cerebellarHemisphere=(lambda q: q[np.argsort(-q[:, 0])[:30]].mean(0))(s.V("cerebellum")), pons=s.c("brainstem") * 0 + v(1.6, 159, 4.8), medulla=v(.8, 156, 3.6)), dirs=dict(lateral=Md, medial=Lt, anterior=An, posterior=Po), occ_types=("brain", "vessel"), ao_len=2.2)
+@scene
+def brain_deep(s):
+    z0 = 5.4; ex, ey = v(1, 0, 0), v(0, 1, 0); p0 = v(0, 0, z0); two = lambda *n: G([f"N:{x}_{e}" for x in n for e in "lr"]); one = lambda M: smooth(*subdiv(*M), 2), 
+    PL, PR = pial("l", 0), pial("r", 0); P = join((PL[0], PL[1]), (PR[0], PR[1]))[:2]; W = two("white_matter_of_telencephalon"); lv, tv = two("lateral_ventricle"), G("N:third_ventricle"); sm = lambda M, it=1: smooth_sub(M, it=it)
+    lv = sm(lv); g, gf = grid2(-7.3, 7.3, 157.5, 170.6, .095); gp = np.c_[g, np.full(len(g), z0)]; f = {k: wind2(*M, p0, ex, ey)(g) for k, M in dict(p=P, w=W, lv=lv, tv=tv).items()}
+    vent = np.maximum(f["lv"], f["tv"]); core = .55 - np.maximum(np.abs(g[:, 0]) - 2.95, np.abs(g[:, 1] - 163.1) - .95); core = np.where(core > .5, .5, core)      # capsule region, which the atlas leaves open
+    wm = np.minimum(np.maximum(np.maximum(f["w"], core), np.where(np.abs(g[:, 0]) < 2.6, -np.hypot(g[:, 0] * .55, g[:, 1] - 164.55) + .6, -1)), -vent); cx = np.minimum(np.maximum(f["p"], f["w"]), np.minimum(-np.maximum(f["w"], core), -vent))
+    face = lambda h, z=0.: (lambda q: (q[0] + v(0, 0, z), q[1]))(clipf(gp, gf, h)); back = lambda M, z=z0, d=9.: clipf(*plane(*M, v(0, 0, z), An), (plane(*M, v(0, 0, z), An)[0][:, 2] - z + d))
+    shell = back(P); shell = lowpoly(*shell[:2], 19000); cut = face(cx); M = join((*shell, K["brain"]), (*cut, K["grey-matter"])); seg(s, "cortex", M, M[2], axis=(v(0, 170, 5), v(0, 158, 5)))
+    wall = flip(back(join(lv, tv)[:2], z0, 2.2)); wf = face(wm); wsh = lowpoly(*back(W, z0, 1.2)[:2], 6000); M = join((*wf, 0), (*wall, 0), (*wsh, 0)); seg(s, "whiteMatter", M, K["white-matter"], axis=(v(0, 170, 5), v(0, 158, 5)))
+    # nuclei: cut just in front of the white-matter face so each stands out as a low relief with a flat section
+    def nucleus(sid, M, z=.16, kind="grey-matter", **k):
+        V, F = sm(M); p = v(0, 0, z0 + z); q, _ = grid2(V[:, 0].min() - .1, V[:, 0].max() + .1, V[:, 1].min() - .1, V[:, 1].max() + .1, .06); h = wind2(V, F, p, ex, ey)(q); cp = clipf(np.c_[q, np.full(len(q), z0 + z)], _, h); b = back((V, F), z0 + z, 1.4); seg(s, sid, join(cp, b)[:2], K[kind], axis=(v(0, 166, 5), v(0, 160, 5)), **k)
+    nucleus("thalamus", two("thalamus")); nucleus("putamen", two("putamen")); nucleus("globusPallidus", two("globus_pallidus"), .2); nucleus("caudate", two("caudate_nucleus")); nucleus("hippocampus", two("hippocampus")); nucleus("corpusCallosum", G("N:corpus_callosum"), .14, "white-matter")
+    for sid, M in (("lateralVentricles", lv), ("thirdVentricle", tv)): b = back(M, z0 - .05, 2.); seg(s, sid, b[:2], ghost=.35)
+    # midbrain cut a little further back, so the substantia nigra shows between the crus and the tegmentum
+    zm = 5.15; mb = join(G(["N:midbrain_l"]), G(["N:midbrain_r"]), two("base_of_peduncle"))[:2]; q, qf = grid2(-2.3, 2.3, 159.9, 162.1, .05); h = wind2(*mb, v(0, 0, zm), ex, ey)(q); b = back(mb, zm, 3.); cp = clipf(np.c_[q, np.full(len(q), zm)], qf, h); seg(s, "midbrain", join(cp, b)[:2], K["brain"], axis=(v(0, 162, 5), v(0, 160, 5)))
+    t = q[:, 1] - 161; hs = np.minimum(.155 - np.abs(np.abs(q[:, 0]) - (.90 + .42 * t - .12 * t * t)) * .92, .62 - np.abs(t - .02)); fr = clipf(np.c_[q, np.full(len(q), zm + .07)], qf, hs); sk = fr[1]; e = np.sort(np.concatenate([sk[:, [0, 1]], sk[:, [1, 2]], sk[:, [2, 0]]]), 1)
+    rim = np.concatenate([sk[:, [0, 1]], sk[:, [1, 2]], sk[:, [2, 0]]]); _, i, n = np.unique(e, axis=0, return_index=True, return_counts=True); rim = rim[i[n == 1]]; nv = len(fr[0]); sv = np.r_[fr[0], fr[0] - v(0, 0, .12)]; sf = np.r_[sk, np.stack([rim[:, 0], rim[:, 0] + nv, rim[:, 1]], 1), np.stack([rim[:, 1], rim[:, 0] + nv, rim[:, 1] + nv], 1)]; seg(s, "substantiaNigra", (sv, sf), K["grey-matter"], axis=(v(0, 162, 5), v(0, 160, 5)))
+    seg(s, "pons", smooth_sub(join(G("N:pons_l"), G("N:pons_r"), G("N:medulla_oblongata_l"), G("N:medulla_oblongata_r"))[:2], 6000), axis=(v(0, 160.4, 5), v(0, 154, 5))); seg(s, "cerebellum", smooth_sub(G(CEREB()), 10000), axis=(v(0, 161, 0), v(0, 155, 0)))
+    # corticospinal fibres: corona radiata → posterior limb (between lentiform nucleus and thalamus) → crus → pons
+    def fan(g):
+        for i in range(11):
+            a = i / 10; top = v(1.7 + 3.0 * a, 168.6 - 2.6 * a ** 1.6, z0 + .16); c = (a - .5) * .42; yield [top, v(1.75 + 1.5 * a, 166.3 - .7 * a, z0 + .18), v(2.32 + c * .8, 164.4, z0 + .24), v(1.92 + c * .8, 162.9, z0 + .30), v(1.48 + c * .7, 161.6, 5.62), v(1.12 + c, 160.7, 5.75), v(.72 + c * .8, 160.1, 6.25), v(.55 + c * .7, 158.9, 6.32), v(.42 + c * .5, 157.4, 5.35)]
+    C = [q for q in fan(1)]; T = tubes(C, .058, m=6, n=36); T = join(T, mir(T))[:2]; seg(s, "internalCapsule", T, axis=(v(0, 169, z0), v(0, 157, z0)), ufn=lambda V, F: (169 - V[:, 1]) / 12)
+    for i, t in dict(substantiaNigra=.12, putamen=.72, caudate=.72, thalamus=.85, hippocampus=.8).items(): s.st[i]["tone"] = t
+    # arteries: M1 on each side under the basal ganglia, with perforators rising into them (procedural, in the plane of the cut)
+    m1 = lambda g: [v(1.15, 159.7, 7.35), v(1.2, 160.5, 7.2), v(1.9, 161.15, 6.75), v(3.0, 161.35, 6.45), v(4.05, 161.7, 6.2), v(4.75, 162.6, 5.95)]; up = [v(4.75, 162.6, 5.95), v(4.95, 163.5, 5.75), v(5.5, 164.35, 5.7), v(6.1, 164.7, 5.6), v(6.5, 165.05, 5.3)]; dn = [v(4.35, 161.95, 6.1), v(5.1, 162.1, 5.9), v(5.9, 161.9, 5.65), v(6.4, 161.75, 5.3)]
+    T = tubes([m1(1), up, dn], [.15, .11, .10], m=12); T = join(T, mir(T))[:2]; seg(s, "middleCerebralArteries", T, ufn=pair(6.9))
+    ls = [[v(1.75 + .34 * i, 161.08 + .08 * i, 6.7 - .1 * i), v(2.0 + .33 * i, 161.75, 6.2), v(2.12 + .36 * i, 162.5, z0 + .42), v(2.05 + .33 * i + .1 * (i % 2), 163.3 + .12 * (i % 3), z0 + .34), v(1.95 + .26 * i, 163.9 + .16 * (i % 2), z0 + .27)] for i in range(5)]; T = tubes(ls, .04, m=7, n=26); T = join(T, mir(T))[:2]; seg(s, "lenticulostriateArteries", T, axis=(v(0, 161, 6), v(0, 164, 6)), ufn=pair(3.6))
+    L = lambda n, dz=.2: (lambda q: q[(q[:, 0] > 0) & (np.abs(q[:, 2] - z0) < .5)].mean(0) * v(1, 1, 0) + v(0, 0, z0 + dz))(s.V(n)); R = lambda p: p * v(-1, 1, 1); ni = s.V("substantiaNigra"); ni = ni[ni[:, 0] > 0].mean(0); st = (L("putamen") + L("caudate")) / 2; pv = v(1.95, 165.15, z0); ws = v(3.9, 168.3, z0)
+    s.write(OUT, (0, .05, 1), v(0, 162.4, z0), 30, dict(leftPutamen=L("putamen"), leftInternalCapsule=v(1.98, 163.1, z0 + .3), leftThalamus=L("thalamus"), nigraLeft=ni, nigraRight=R(ni), striatumLeft=L("putamen") * .75 + L("caudate") * .25, striatumRight=R(L("putamen") * .75 + L("caudate") * .25), hippocampusLeft=L("hippocampus"), hippocampusRight=R(L("hippocampus")), periventricularLeft=pv, periventricularRight=R(pv), ventricleCentre=v(0, 164, z0),
+        watershedLeft=ws, watershedRight=R(ws), midbrainCentre=v(0, 160.9, zm), ponsCentre=v(0, 159, 6.1), leftHemisphere=v(4.0, 165.9, z0)), dirs=dict(lateral=Md, medial=Lt), occ_types=("brain",), ao_len=1.6)
+def extrude(h, g, gf, path, t0, t1, n=2, top=True, scale=None):
+    """Prism over the region h >= 0 of a 2-D grid, swept along path(t) → (origin, ex, ey) from t0 to t1, with an end cap at t1 (and t0)."""
+    q, f = clipf(np.c_[g, np.zeros(len(g))], gf, h); T = np.linspace(t0, t1, n); L = len(q); P = []
+    for t in T: o, ex, ey = path(t); k = scale(t) if scale else 1.; P.append(o + q[:, :1] * k * ex + q[:, 1:2] * k * ey)
+    e = np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]); _, i, c = np.unique(np.sort(e, 1), axis=0, return_index=True, return_counts=True); e = e[i[c == 1]]; W = []
+    for i in range(n - 1): a, b = e[:, 0] + i * L, e[:, 1] + i * L; W += [np.stack([a, b, a + L], 1), np.stack([b, b + L, a + L], 1)]
+    # walls and caps keep their own vertices so that edges stay crisp
+    up = np.cross(P[-1][f[0, 1]] - P[-1][f[0, 0]], P[-1][f[0, 2]] - P[-1][f[0, 0]]) @ (P[-1].mean(0) - P[0].mean(0)) > 0; V = np.concatenate(P); W = np.concatenate(W); W = W if up else W[:, ::-1]; ids, iv = np.unique(W, return_inverse=True)
+    M = [(V[ids], iv.reshape(-1, 3)), (P[-1], f if up else f[:, ::-1])] + ([(P[0], f[:, ::-1] if up else f)] if top else []); return join(*M)[:2]
+def extrude(h, g, gf, path, t0, t1, n=2, top=True, scale=None):
+    """Prism over the region h >= 0 of a 2-D grid, swept along path(t) → (origin, ex, ey) from t0 to t1, with an end cap at t1 (and t0)."""
+    q, f = clipf(np.c_[g, np.zeros(len(g))], gf, h); T = np.linspace(t0, t1, n); L = len(q); P = []
+    for t in T: o, ex, ey = path(t); k = scale(t) if scale else 1.; P.append(o + q[:, :1] * k * ex + q[:, 1:2] * k * ey)
+    e = np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]); _, i, c = np.unique(np.sort(e, 1), axis=0, return_index=True, return_counts=True); e = e[i[c == 1]]; W = []
+    for i in range(n - 1): a, b = e[:, 0] + i * L, e[:, 1] + i * L; W += [np.stack([a, b, a + L], 1), np.stack([b, b + L, a + L], 1)]
+    # walls and caps keep their own vertices so that edges stay crisp
+    up = np.cross(P[-1][f[0, 1]] - P[-1][f[0, 0]], P[-1][f[0, 2]] - P[-1][f[0, 0]]) @ (P[-1].mean(0) - P[0].mean(0)) > 0; V = np.concatenate(P); W = np.concatenate(W); W = W if up else W[:, ::-1]; ids, iv = np.unique(W, return_inverse=True)
+    M = [(V[ids], iv.reshape(-1, 3)), (P[-1], f if up else f[:, ::-1])] + ([(P[0], f[:, ::-1] if up else f)] if top else []); return join(*M)[:2]
+@scene
+def spinal_cord(s):
+    a, b = .74, .54; yt = 150.75; zc = lambda y: np.interp(y, [143, 145, 147, 149, 152], [1.35, 2.2, 2.86, 3.08, 3.10]); q0 = 1.2; path = lambda y: (v(0, y, zc(y) - .04), v(q0, 0, 0), v(0, 0, q0)); g, gf = grid2(-.85, .85, -.66, .66, .02); X, Z = g[:, 0], g[:, 1]; ax = np.abs(X)
+    el = lambda x0, z0, rx, rz, th=0.: (lambda dx, dz: 1 - np.hypot((dx * np.cos(th) + dz * np.sin(th)) / rx, (-dx * np.sin(th) + dz * np.cos(th)) / rz))(ax - x0, Z - z0) * 1.
+    cord = (1 - (np.abs(X / a) ** 2.2 + np.abs(Z / b) ** 2.2) ** (1 / 2.2)) * b; cord = np.minimum(cord, np.maximum(ax - .028, .20 - Z)); cord = np.minimum(cord, np.maximum(ax - .012, Z + .47))
+    horn = el(.27, .17, .17, .19, -.35) * .17; post = np.minimum(.075 - np.abs(ax - (.20 - .42 * (Z + .05))), np.minimum(Z + .42, .1 - Z)); comm = np.minimum(.065 - np.abs(Z + .0), .3 - ax); lat = el(.30, .02, .13, .12) * .12; canal = .028 - np.hypot(X, Z)
+    grey = np.maximum.reduce([horn, post, comm, lat]); grey = np.minimum(grey, -canal); wm = np.minimum(cord, -canal)
+    seg(s, "whiteMatter", extrude(wm, g, gf, path, 143.2, yt, 14, scale=lambda t: 1.), K["white-matter"], axis=(v(0, yt, 3), v(0, 143, 2))); seg(s, "greyMatter", extrude(np.minimum(grey, -horn + .012), g, gf, path, yt - .3, yt + .05), K["grey-matter"]); seg(s, "anteriorHorn", extrude(horn, g, gf, path, yt - .3, yt + .2), K["grey-matter"]); s.st["anteriorHorn"]["tone"] = .8
+    inn = cord - .035; lcst = np.minimum(np.minimum(el(.47, -.15, .15, .16) * .15, -grey - .02), inn); acst = np.minimum(np.minimum(np.minimum(.10 - ax, ax - .045), Z - .13), inn); lst = np.minimum(np.minimum(el(.50, .20, .10, .17, .5) * .1, -grey - .02), inn); dc = np.minimum(np.minimum(-Z - .10, .20 - .42 * (Z + .05) - .11 - ax), np.minimum(inn, ax - .012)); dc = np.minimum(dc, np.maximum(np.abs(ax - .13 + .12 * (Z + .5)) - .008, Z + .25))
+    for sid, h, up in (("corticospinalTract", np.maximum(lcst, acst), .42), ("spinothalamicTract", lst, .28), ("dorsalColumns", dc, .34)): seg(s, sid, extrude(h, g, gf, path, yt - .03, yt + up), axis=(v(0, yt + up, 3), v(0, yt - .3, 3)), ufn=lambda V, F: (yt + .3 - V[:, 1]) / .6)
+    s.st["spinothalamicTract"]["tone"] = .8
+    # coverings: the dura is cut lower than the cord; the epidural space fills the canal around it
+    ring = lambda k, y0, y1, n=44: band([np.array(path(y)[0]) for y in np.linspace(y1, y0, 9)], 2 * (a * q0 + k), 2 * (b * q0 + k), flat=An, flare=0, n=n, m=40)
+    D = ring(.13, 143.2, 149.95); f = D[1][:-80]; cz = D[0][f].mean(1)[:, 1]; seg(s, "dura", (D[0], f[(cz < 149.8) & (cz > 143.4)]), ghost=.58, axis=(v(0, 150, 3), v(0, 143, 2))); E = ring(.30, 143.4, 149.6); seg(s, "epiduralSpace", E, ghost=0., axis=(v(0, 150, 3), v(0, 143, 2)))
+    s.add("vertebra", ["S:vertebra_c5", "S:vertebra_c6"], target=.1, maxf=22000, ghost=.62); disc = A.get("J:intervertebral_disc_c5_c6"); s.add("disc", "J:intervertebral_disc_c5_c6", kind="annulus", target=.1, maxf=5000)
+    # rootlets → root → ganglion → spinal nerve, at the foramen above C5 and the one above C6
+    vr, dr, dg = [], [], []
+    for y, G0 in ((149.55, v(1.50, 148.98, 3.62)), (147.75, v(1.72, 147.30, 3.55))):
+        for sg in (1, -1):
+            S = v(sg, 1, 1); o = path(y)[0]; w = G0 * S; out = v(sg * 1.35, -.62, 1.0); jn = w + v(sg * .62, -.22, .40); vp, dp = w + v(-sg * .42, .16, .30), w + v(-sg * .42, .10, -.12)
+            for i in range(5): dy = .34 - .17 * i; vr.append([o + v(sg * .42, dy, .53), o + v(sg * .80, dy * .8 - .05, .62), vp + v(0, dy * .18, 0), w + v(sg * .1, -.02, .27), jn]); dr.append([o + v(sg * .48, dy, -.56), o + v(sg * .86, dy * .8 - .02, -.46), dp + v(0, dy * .18, 0), w - v(sg * .16, 0, 0)])
+            vr.append([jn - v(sg * .12, 0, .06), jn + out * .5, jn + out, jn + out * 1.6]); dr.append([w + v(sg * .1, -.02, 0), w + v(sg * .4, -.14, .16), jn]); dg.append((w, sg))
+    R = [.045] * 5 + [.15]; seg(s, "ventralRoot", tubes(vr, R * 4, m=9, n=26), ufn=lambda V, F: np.clip(np.abs(V[:, 0]) - .3, 0, 3) / 2.8, axis=(v(0, 149, 3), v(3, 148, 5))); seg(s, "dorsalRoot", tubes(dr, ([.045] * 5 + [.10]) * 4, m=9, n=26), ufn=lambda V, F: np.clip(np.abs(V[:, 0]) - .3, 0, 3) / 2.)
+    M = []
+    for w, sg in dg: ax0 = unit(v(sg, -.3, .15)); e2 = unit(np.cross(ax0, An)); M.append(blob(w, (.32, .17, .17), sub=3, ax=[ax0, e2, np.cross(ax0, e2)]))
+    seg(s, "dorsalRootGanglion", join(*M)[:2], axis=(v(-2, 148, 3.5), v(2, 148, 3.5))); s.st["dorsalRootGanglion"]["tone"] = .85
+    seg(s, "anteriorSpinalArtery", band([np.array(path(y)[0]) + v(0, 0, b * q0 - .06 + .015 * np.sin(y * 4)) for y in np.linspace(yt - .02, 143.3, 14)], .12, .12, flare=0, n=70, m=10), axis=(v(0, yt, 3.6), v(0, 143, 2)))
+    top = lambda x, z: v(x * q0, yt + .25, zc(yt) + z * q0); s.write(OUT, (.10, 1.25, 1), v(0, 149.15, 3.3), 10.2, dict(cordCentre=v(0, yt, zc(yt)), injuryLevel=v(0, 148.1, zc(148.1) + .3), anteriorHornRight=top(-.27, .17), anteriorHornLeft=top(.27, .17), corticospinalRight=top(-.47, -.15), corticospinalLeft=top(.47, -.15), dorsalColumnMid=top(0, -.32), vertebralBody=v(0, 148.35, 4.7), epiduralAnterior=v(0, 148.6, zc(148.6) + b + .25), rootExit=v(1.55, 149.0, 3.75), posteriorArch=s.ext("vertebra", Su, (v(0, 148, 1.2), 1.3))),
+        dirs=dict(lateral=Md, medial=Lt), occ_types=("bone", "disc", "brain", "nerve"), ao_len=1.0)
+SKULL = lambda sd: ["S:" + x for x in ["frontal_bone", "occipital_bone", "sphenoid_bone", "ethmoid_bone", "mandible", "vomer", *(f"{b}_{sd}" for b in ("parietal_bone", "temporal_bone", "zygomatic_bone", "maxilla", "nasal_bone", "palatine_bone", "lacrimal_bone"))] if any(f"skeletal.{x}{e}" in A.S for e in ("", "_r"))]
+def skull_r(s, sid, n=26000, xmax=.25, **k):
+    T = [k_.split(".")[1] for k_ in A.S if k_.startswith("skeletal") and k_.endswith("_r") and any(w in k_ for w in ("incisor", "molar", "canine", "premolar"))]
+    S = G(SKULL("r") + ["S:" + t for t in T]); f = S[1][S[0][S[1]].mean(1)[:, 0] < xmax]; seg(s, sid, lowpoly(*compact(S[0], f, S[0])[:2], n), **k)
+fat = lambda M, d: (M[0] + normals(*M) * d, M[1])
+SKULL = lambda sd: ["S:" + x for x in ["frontal_bone", "occipital_bone", "sphenoid_bone", "ethmoid_bone", "mandible", "vomer", *(f"{b}_{sd}" for b in ("parietal_bone", "temporal_bone", "zygomatic_bone", "maxilla", "nasal_bone", "palatine_bone", "lacrimal_bone"))] if any(f"skeletal.{x}{e}" in A.S for e in ("", "_r"))]
+def skull_r(s, sid, n=26000, xmax=.25, **k):
+    T = [k_.split(".")[1] for k_ in A.S if k_.startswith("skeletal") and k_.endswith("_r") and any(w in k_ for w in ("incisor", "molar", "canine", "premolar"))]
+    S = G(SKULL("r") + ["S:" + t for t in T]); f = S[1][S[0][S[1]].mean(1)[:, 0] < xmax]; seg(s, sid, lowpoly(*compact(S[0], f, S[0])[:2], n), **k)
+fat = lambda M, d: (M[0] + normals(*M) * d, M[1])
+@scene
+def head_trigeminal(s):
+    skull_r(s, "skull", ghost=.12); V, F, _ = pial("r", 0); f = V[F].mean(1)[:, 0] < -.5; seg(s, "cerebrum", lowpoly(*compact(V, F[f], V)[:2], 30000), ghost=.22, axis=(v(-3, 170, 4), v(-3, 158, 4)))
+    seg(s, "brainstem", smooth_sub(join(*[G("N:" + n) for n in ("pons_l", "pons_r", "midbrain_l", "midbrain_r", "medulla_oblongata_l", "medulla_oblongata_r")])[:2], 6000), axis=(v(0, 162, 5), v(0, 154, 3))); seg(s, "_cerebellum", smooth_sub(G(CEREB(("r",))), 9000), K["brain"], ghost=.22)
+    N = lambda *n: G(["N:" + x for x in n]); tr = N("trigeminal_nerve_v_r"); q = tr[0]; g0 = q[q[:, 2] > np.percentile(q[:, 2], 60)].mean(0); ro = q[np.argsort(q[:, 2])[:8]].mean(0)
+    seg(s, "trigeminalGanglion", join(fat(tr, .05), blob(g0, (.50, .24, .72), sub=3, ax=[unit(v(-.7, -.5, .4)), unit(v(.5, .1, .9)), unit(v(-.5, .8, .2))]))[:2], axis=(ro, g0))
+    V1 = N("ophthalmic_nerve_r"); V2 = N("maxillary_nerve_r"); V3 = N("anterior_division_of_mandibular_nerve_r", "posterior_division_of_mandibular_nerve_r", "inferior_alveolar_nerve_r", "lingual_nerve_r", "mental_nerve_r", "buccal_nerve_r", "nerve_to_mylohyoid_muscle_r")
+    for sid, M in (("ophthalmicNerve", V1), ("maxillaryNerve", V2), ("mandibularNerve", V3)): M = fat(M, .05); seg(s, sid, lowpoly(*(subdiv(*M) if len(M[1]) < 2500 else M), 7000), ufn=along(g0), axis=(g0, g0 + v(0, 0, 5)))
+    ma = lowpoly(*fat(G(["C:middle_meningeal_artery_r", "N:meningeal_branch_of_maxillary_nerve_r"]), .03), 5000); m0 = s.A.get("C:middle_meningeal_artery_r")[0]; seg(s, "meningealArtery", ma, ufn=along(m0[np.argmin(m0[:, 1])]))
+    st = fat(G(CV("superficial_temporal_artery_r", "frontal_branch_of_superficial_temporal_artery_r")), .03); q = st[0]; seg(s, "superficialTemporalArtery", lowpoly(*st, 7000), ufn=along(q[np.argmin(q[:, 1])]), ghost=.7)
+    ax = A.get("S:axis_c2")[0]; ax = (ax.max(0) + ax.min(0)) / 2; oc = A.get("S:occipital_bone")[0]; surf = lambda y, x: (lambda w: w[np.argmin(w[:, 2])] + v(0, 0, -.45))(oc[(np.abs(oc[:, 1] - y) < .8) & (np.abs(oc[:, 0] - x) < .8)])
+    p2 = surf(158.8, -2.4); pierce = p2 + v(.25, -1.3, -.1); gon = [ax + v(-1.3, .6, -.8), ax + v(-1.7, .5, -2.3), ax + v(-1.6, 1.9, -3.5), pierce, p2, surf(161.5, -3.0), surf(163.8, -3.3)]; b2 = [p2, surf(160.6, -3.9) + v(-.05, 0, .1), surf(162., -4.7)]
+    seg(s, "greaterOccipitalNerve", tubes([gon, b2], [.09, .06], n=50), ufn=along(gon[0]))
+    s.add("temporalis", "M:temporalis_muscle", ghost=0., maxf=7000); s.add("occipitofrontalis", ["M:frontalis_muscle", "M:occipitalis_muscle"], ghost=0., maxf=6000, axis=(v(-3, 168, 12), v(-3, 160, -5)))
+    s.add("suboccipitals", ["M:" + x for x in ("obliquus_inferior_capitis_muscle", "obliquus_superior_capitis_muscle", "rectus_posterior_major_capitis_muscle", "rectus_posterior_minor_capitis_muscle")], ghost=.6, maxf=6000); s.add("upperTrapezius", "M:ascending_part_of_trapezius_muscle", ghost=0., maxf=6000, axis=(v(-1, 157, -3), v(-10, 143, 0)))   # the atlas swaps the names of the upper and lower parts; s.add("upperCervicalSpine", ["S:atlas_c1", "S:axis_c2", "S:vertebra_c3"], target=.14, maxf=14000)
+    sc, co, ir = G("N:sclera_r"), G("N:cornea_r"), G("N:iris_r"); E = join((*subdiv(*sc), K["crystal"]), (*fat(co, .02), K["nucleus"]), (*ir, K["vein"])); seg(s, "eye", E, E[2], axis=(v(-3, 160, 13), v(-3, 160, 10)))
+    br = v(-.6, 156.9, 3.6); C = s.V("cerebrum"); lat_ = lambda y, z: (lambda w: w[np.argsort(w[:, 0])[:3]].mean(0))(C[np.hypot(C[:, 1] - y, C[:, 2] - z) < .8]); mv = s.V("meningealArtery"); i = np.argmin(np.hypot(mv[:, 1] - 162.5, mv[:, 2] - 5)); t = s.V("temporalis")
+    s.write(OUT, (-1, .06, .14), v(0, 159.4, 4.8), 38, dict(occipitalCortex=s.ext("cerebrum", Po), visualWaveFront=lat_(167, 0.), trigeminalNucleus=br, ganglion=g0, orbit=s.c("eye"), temple=(lambda w: w[np.argsort(w[:, 0])[:5]].mean(0))(t[np.abs(t[:, 1] - 161.5) + np.abs(t[:, 2] - 8.) < 1.2]), occiput=surf(161.5, -1), greaterOccipitalExit=pierce, meningealBranch=mv[i], cheek=v(-3.6, 156.2, 12.4), jaw=v(-3.4, 151.8, 11.4), c2=ax + v(-1.2, 0, 0)), dirs=dict(lateral=Lt, medial=Md), occ_types=("bone", "brain", "nerve"), ao_len=1.6)
 def _main():
     global A, OUT
     A = Atlas(sys.argv[1]); CAT = json.load(open(sys.argv[2])); OUT = sys.argv[3]; ONLY = sys.argv[4:]
@@ -124,3 +261,5 @@ def _main():
             miss = [x for x in c["structures"] if x not in s.st]
             if miss: print("   ! missing structures:", *miss)
         except Exception as e: print("FAIL", n, type(e).__name__, e); traceback.print_exc()
+
+if __name__ == "__main__": _main()

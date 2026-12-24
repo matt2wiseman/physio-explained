@@ -34,11 +34,11 @@ export async function render(main, params, ctx) {
     .sort((a, b) => collator.compare(a.term, b.term));
   M.byId = new Map(M.terms.map((t) => [t.id, t]));
   if (!M.terms.length) {
-    ui.list.replaceChildren(h("div", { class: "gl-empty" }, h("p", null, "The glossary is still being compiled. "), h("p", null, h("a", { href: "#library" }, "Browse the injury library"), " in the meantime.")));
+    ui.list.replaceChildren(h("div", { class: "gl-empty" }, h("p", null, "The glossary is still being compiled. "), h("p", null, h("a", { href: "#library" }, "Browse the condition library"), " in the meantime.")));
     ui.tools.hidden = true; ui.az.hidden = true;
     return;
   }
-  ui.lede.textContent = `${M.terms.length} terms you will meet across the injury pages, defined conservatively and in standard clinical usage. Use the filter, jump by letter, or follow links to the injuries where each term matters.`;
+  ui.lede.textContent = `${M.terms.length} terms you will meet across the condition pages, defined conservatively and in standard clinical usage. Use the filter, jump by letter, or follow links to the conditions where each term matters.`;
   ui.input.value = S.q;
   ui.clear.hidden = !S.q;
 
@@ -190,5 +190,5 @@ function termNode({ term: t, ranges, matches }) {
     h("p", { class: "gl-def" }, defMatch ? highlightNodes(t.definition, defMatch.ranges) : t.definition),
     h("div", { class: "gl-meta" },
       t.category ? h("span", { class: "gl-cat" }, CATEGORY_LABELS[t.category] || t.category) : null,
-      see.length ? h("ul", { class: "gl-see", role: "list", "aria-label": `Injuries related to ${t.term}` }, see.map((id) => h("li", null, h("a", { href: `#injury.${id}` }, nameOf(id))))) : null));
+      see.length ? h("ul", { class: "gl-see", role: "list", "aria-label": `Conditions related to ${t.term}` }, see.map((id) => h("li", null, h("a", { href: `#injury.${id}` }, nameOf(id))))) : null));
 }

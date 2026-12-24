@@ -161,7 +161,7 @@ class Scene:
                     dd = np.where((q["N"] @ d)[:, None] < 0, -d, d); w = np.abs(q["N"] @ d); loc, ri, _ = M.ray.intersects_location(O0, dd, multiple_hits=False); h = np.zeros(len(O0)); 
                     if len(ri): h[ri] = np.clip(1 - np.linalg.norm(loc - O0[ri], axis=1) / ao_len, 0, 1) ** .8
                     acc += w * h; wt += w
-                AO[i] = 1 - np.clip(np.nan_to_num(acc / np.maximum(wt, 1e-6)), 0, 1) * .92
+                AO[i] = 1 - np.clip(np.nan_to_num(acc / np.maximum(wt, 1e-6)), 0, 1) * .92 ; AO[i] = AO[i] * q.get("tone", 1.)   # tone < 1: a naturally darker structure
         except Exception as e: print("   ao failed", e); AO = {i: np.ones(len(s.st[i]["V"])) for i in s.order}
         dt = np.dtype([("p", "<i2", 3), ("u", "<u2"), ("n", "i1", 3), ("k", "u1"), ("q", "<i2", 2), ("ao", "u1"), ("x", "u1", 3)]); allV = np.concatenate([s.st[i]["V"] for i in s.order]) - centre; sc = np.abs(allV).max() * 1.001 / 32767
         nv = sum(len(s.st[i]["V"]) for i in s.order); arr = np.zeros(nv, dt); I = []; o = 0; info = {}; io = 0

@@ -93,11 +93,11 @@ export const labels = {
   tissue: (k) => pick(dom.TISSUE_LABELS, FB.tissue, k),
   urgency: (k) => pick(dom.URGENCY_LABELS, FB.urgency, k),
   onset: (k) => FB.onset[k] || pretty(k),
-  mechanism: (k) => FB.mechanism[k] || pretty(k)
+  mechanism: (k) => (dom.MECHANISM_LABELS && dom.MECHANISM_LABELS[k]) || FB.mechanism[k] || pretty(k)
 };
 
 const AREA_OF = { "hip-groin": "lower-limb", thigh: "lower-limb", knee: "lower-limb", "lower-leg": "lower-limb", ankle: "lower-limb", foot: "lower-limb", shoulder: "upper-limb", arm: "upper-limb", elbow: "upper-limb", "wrist-hand": "upper-limb", cervical: "spine", thoracic: "spine", lumbar: "spine", pelvis: "trunk", "chest-abdomen": "trunk", "head-face": "head", general: "general" };
-export const areaOf = (e) => e.bodyArea || AREA_OF[e.region] || "general";
+export const areaOf = (e) => e.bodyArea || AREA_OF[e.region] || dom.bodyAreaOf?.(e.region) || "general";
 // Areas that hold a single region would repeat themselves ("Head & face · Head") — show the region alone.
 const SINGLE_REGION_AREAS = new Set(["head", "general"]);
 
@@ -172,7 +172,9 @@ export function injuryCard(entry, opts = {}) {
   const urgency = e.urgency || "routine";
   const area = areaOf(e);
   const regionName = labels.region(e.region);
-  const areaName = SINGLE_REGION_AREAS.has(area) ? "" : labels.area(area);
+  // Medical pages show their category beside the group ("Heart · Heart & lungs" would repeat itself, so that one stays plain).
+  const cat = dom.mainCategoryOf ? dom.mainCategoryOf(e) : "musculoskeletal";
+  const areaName = cat !== "musculoskeletal" ? (cat === "cardiorespiratory" ? "Cardiorespiratory" : dom.CATEGORY_SHORT[cat]) : SINGLE_REGION_AREAS.has(area) ? "" : labels.area(area);
   const hl = `h${Math.min(6, Math.max(1, headingLevel | 0 || 3))}`;
 
   if (compact) {

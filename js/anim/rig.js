@@ -23,7 +23,7 @@
  */
 import { JOINT_NAMES, BODY_TARGETS, POSE_PRESETS } from "./catalogue.js";
 import { PRESETS, STAND } from "./poses.js";
-import { drawProp, placeStaticProps, PROP_IDS } from "./props.js";
+import { drawProp, placeStaticProps, autoProps, PROP_IDS } from "./props.js";
 
 export const NS = "http://www.w3.org/2000/svg";
 const D2R = Math.PI / 180;
@@ -110,6 +110,12 @@ export const KIT_DEFS = {
       shoe: [mixc("--fig-opponent-far", 62, "--stage-bg"), mixc("--fig-opponent-far", 40, "--stage-bg")], sole: ["var(--stage-bg)", "var(--stage-bg)"],
       hair: [mixc("--stage-bg", 70, "--fig-opponent-far"), mixc("--stage-bg", 82, "--fig-opponent-far")] } }
 };
+{ // hospital pyjamas and non-slip socks, on the adult and on the older body
+  const cloth = { skin: SKIN, shirt: [mixc("--anat-fluid", 42, "--stage-ink-2"), mixc("--anat-fluid", 30, "--stage-bg-2")], shorts: [mixc("--anat-fluid", 32, "--stage-ink-2"), mixc("--anat-fluid", 22, "--stage-bg-2")],
+    shoe: [mixc("--stage-ink-2", 72, "--stage-bg"), mixc("--stage-ink-2", 46, "--stage-bg")], sole: [mixc("--stage-ink-2", 60, "--stage-bg"), mixc("--stage-ink-2", 36, "--stage-bg")] };
+  KIT_DEFS.patient = { scale: 1, sleeves: "short", legs: "trousers", c: { ...cloth, hair: KIT_DEFS.athlete.c.hair } };
+  KIT_DEFS["patient-older"] = { ...KIT_DEFS["older-adult"], sleeves: "short", c: { ...cloth, hair: KIT_DEFS["older-adult"].c.hair } };
+}
 const OUTLINE = "var(--stage-bg)";
 
 /* ---------------- pose resolution & interpolation ---------------- */
@@ -117,10 +123,21 @@ const isEx = (name) => name.startsWith("ex-");
 const num = (v, d) => (typeof v === "number" && isFinite(v) ? v : d);
 
 function baseRoot() { return { x: 0, lift: 0, rot: 0, roll: 0, yaw: 0, grounded: 1 }; }
+const NOEXTRA = { ik: null, back: 0, cyc: 0, aid: 0, amp: 0, side: false, rest: "", off: null, bed: null };
 /** Fresh copy of the standing pose (full pose object). */
 export function standPose() {
   return { lat: { ...STAND.lat }, ant: { ...STAND.ant }, x: { ...X_DEFAULTS, ...(STAND.x || {}) }, root: baseRoot(),
-    flat: { lat: { L: true, R: true }, ant: { L: true, R: true } }, seat: 0, hints: null, name: "stand" };
+    flat: { lat: { L: true, R: true }, ant: { L: true, R: true } }, seat: 0, hints: null, name: "stand", ...NOEXTRA };
+}
+/** Leg angles for pedalling: both ankles ride a circle; phase a in radians. where: "seat" (upright cycle) | "bed" (in-bed cycle). */
+export function cycleLegs(where, a, pelvis = 0) {
+  const c = where === "bed" ? { x: 26, y: -58, r: 11 } : { x: 14, y: -63, r: 15 }, o = {};
+  for (const s of ["R", "L"]) {
+    const q = a + (s === "R" ? 0 : Math.PI), x = c.x + c.r * Math.cos(q), y = c.y - c.r * Math.sin(q);
+    const d = Math.min(84.5, Math.hypot(x, y)), al = Math.atan2(x, -y), g = Math.acos(d / 85), th = (al + g) / D2R, kn = (2 * g) / D2R;
+    o["hip" + s] = th + pelvis; o["knee" + s] = kn; o["ankle" + s] = where === "bed" ? 4 : kn - th - 8 + 8 * Math.sin(q);
+  }
+  return o;
 }
 function presetRoot(P, view) { return { ...(P.r || {}), ...((view === "anterior" ? P.ra : P.rl) || {}) }; }
 
@@ -135,7 +152,7 @@ export function hasView(name, view) {
 function applyPreset(prev, name, view, warn) {
   const P = PRESETS[name];
   const out = { lat: { ...STAND.lat }, ant: { ...STAND.ant }, x: { ...X_DEFAULTS, ...(STAND.x || {}) }, root: { ...baseRoot(), x: prev.root.x },
-    flat: { lat: { L: true, R: true }, ant: { L: true, R: true } }, seat: 0, hints: null, name };
+    flat: { lat: { L: true, R: true }, ant: { L: true, R: true } }, seat: 0, hints: null, name, ...NOEXTRA };
   if (!P) { if (warn) warn(`[rig] unknown pose preset "${name}"`); return { ...prev, lat: { ...prev.lat }, ant: { ...prev.ant }, x: { ...prev.x }, root: { ...prev.root } }; }
   for (const tbl of ["lat", "ant"]) {
     const src = P[tbl] || {};
@@ -150,7 +167,10 @@ function applyPreset(prev, name, view, warn) {
   Object.assign(out.x, P.x || {});
   const r = presetRoot(P, view);
   for (const k of ROOT_KEYS) if (k !== "x" && r[k] !== undefined) out.root[k] = k === "grounded" ? (r[k] ? 1 : 0) : r[k];
-  out.seat = P.seat ? 1 : 0;
+  out.seat = P.seat === true ? 1 : P.seat || 0;
+  if (P.ik) { out.ik = {}; for (const s of ["R", "L"]) if (P.ik[s]) out.ik[s] = [{ to: P.ik[s], w: 1 }]; }
+  out.back = P.back || 0; out.aid = P.aid ? 1 : 0; out.amp = P.amp ? 1 : 0; out.side = !!P.side; out.rest = P.bed || "";
+  if (P.hints?.cycle) { out.cyc = 1; Object.assign(out.lat, cycleLegs(P.hints.cycle, 0.5, out.lat.pelvis)); if (P.hints.cycle === "seat") out.flat.lat = { L: false, R: false }; }
   out.hints = P.hints || null;
   return out;
 }
@@ -176,6 +196,8 @@ export function resolvePose(prev, kf, view, warn) {
     p[tbl][k] = v;
     if (k === "ankleL") p.flat[tbl].L = false;
     if (k === "ankleR") p.flat[tbl].R = false;
+    if (/^(shoulder|elbow)/.test(k) && p.ik) { p.ik = { ...p.ik }; delete p.ik[k.slice(-1)]; }  // the author takes this arm over
+    if (/^(hip|knee)/.test(k)) p.cyc = 0;
   }
   if (kf.x) for (const k of X_KEYS) if (typeof kf.x[k] === "number") p.x[k] = kf.x[k];
   if (kf.root) for (const k of ROOT_KEYS) if (kf.root[k] !== undefined) p.root[k] = k === "grounded" ? (kf.root[k] ? 1 : 0) : num(kf.root[k], p.root[k]);
@@ -187,11 +209,37 @@ export function presetPose(name, view = "lateral", joints = {}, root = {}) {
   return resolvePose(standPose(), { pose: name, joints, root }, view);
 }
 
+function mixIk(a, b, u) {
+  if (!a && !b) return null;
+  const o = {};
+  for (const s of ["R", "L"]) {
+    const l = [];
+    for (const [src, k] of [[a, 1 - u], [b, u]]) for (const e of src?.[s] || []) { const w = e.w * k, f = l.find((q) => q.to === e.to); if (f) f.w += w; else if (w > 0) l.push({ to: e.to, w }); }
+    if (l.length) o[s] = l;
+  }
+  return o;
+}
+const qmul = (a, b) => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0], a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]];
+function rootQuat(r) { const h = D2R / 2, X = [Math.sin(-r.roll * h), 0, 0, Math.cos(r.roll * h)], Z = [0, 0, Math.sin(-r.rot * h), Math.cos(r.rot * h)], Y = [0, Math.sin(r.yaw * h), 0, Math.cos(r.yaw * h)]; return qmul(Y, qmul(Z, X)); }
+function slerp(a, b, u) {
+  let d = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3]; if (d < 0) { b = b.map((x) => -x); d = -d; }
+  const t = Math.acos(clamp(d)), k = t < 1e-4 ? [1 - u, u] : [Math.sin((1 - u) * t) / Math.sin(t), Math.sin(u * t) / Math.sin(t)], q = a.map((x, i) => x * k[0] + b[i] * k[1]), n = Math.hypot(...q);
+  return q.map((x) => x / n);
+}
+
 function lerpPose(a, b, u) {
-  const o = { lat: {}, ant: {}, x: {}, root: {}, flat: { lat: {}, ant: {} }, seat: lerp(a.seat, b.seat, u), hints: u < 0.5 ? a.hints : b.hints, name: u < 0.5 ? a.name : b.name };
-  for (const t of ["lat", "ant"]) { for (const k of JOINT_NAMES) o[t][k] = lerp(num(a[t][k], 0), num(b[t][k], 0), u); for (const s of ["L", "R"]) o.flat[t][s] = a.flat[t][s] && b.flat[t][s]; }
+  // getting in or out of bed: the legs swing over the edge first, the knees bend once they are clear, and the turn away from the bed waits until the person is up
+  const inOut = a.bed && a.rest !== b.rest && a.side !== b.side ? (a.side ? 1 : -1) : 0, up = a.bed && a.rest === "edge" && b.rest === "" ? 1 : a.bed && b.rest === "edge" && a.rest === "" ? -1 : 0;
+  const part = (p, q, dir) => { const v = clamp(((dir > 0 ? u : 1 - u) - p) / (q - p)), e = v * v * (3 - 2 * v); return dir > 0 ? e : 1 - e; };
+  const uTurn = inOut ? part(0, 0.62, inOut) : up ? part(0.45, 1, up) : u, uKnee = inOut ? part(0.5, 1, inOut) : u;
+  const o = { lat: {}, ant: {}, x: {}, root: {}, flat: { lat: {}, ant: {} }, seat: lerp(a.seat, b.seat, u), hints: u < 0.5 ? a.hints : b.hints, name: u < 0.5 ? a.name : b.name,
+    ik: mixIk(a.ik, b.ik, u), back: lerp(a.back || 0, b.back || 0, u), cyc: lerp(a.cyc || 0, b.cyc || 0, u), aid: lerp(a.aid || 0, b.aid || 0, u), amp: u < 0.5 ? a.amp : b.amp, side: u <= 0 ? a.side : u >= 1 ? b.side : a.side || b.side, rest: u < 0.5 ? a.rest : b.rest, bed: a.bed || b.bed || null, lift0: b.lift0 || 0,
+    off: a.off || b.off ? [0, 1].map((i) => lerp(a.off?.[i] || 0, b.off?.[i] || 0, inOut ? uTurn : u)) : null };
+  for (const t of ["lat", "ant"]) { for (const k of JOINT_NAMES) o[t][k] = lerp(num(a[t][k], 0), num(b[t][k], 0), t === "lat" && k[0] === "k" ? uKnee : u); for (const s of ["L", "R"]) o.flat[t][s] = a.flat[t][s] && b.flat[t][s]; }
   for (const k of X_KEYS) o.x[k] = lerp(num(a.x[k], X_DEFAULTS[k]), num(b.x[k], X_DEFAULTS[k]), u);
-  for (const k of ROOT_KEYS) o.root[k] = lerp(num(a.root[k], 0), num(b.root[k], 0), u);
+  for (const k of ROOT_KEYS) o.root[k] = lerp(num(a.root[k], 0), num(b.root[k], 0), k === "yaw" ? uTurn : u);
+  // big turns while lying (rolling over, proning): interpolate the orientation itself, the pitch/roll/yaw route would tumble
+  if ((a.side || b.side) && (Math.abs(a.root.roll) > 45 || Math.abs(b.root.roll) > 45 || Math.abs(a.root.yaw - b.root.yaw) > 120)) o.root.q = slerp(rootQuat(a.root), rootQuat(b.root), u);
   return flatten(o);
 }
 
@@ -236,8 +284,128 @@ export function viewBasis(view, flat = false) {
   return { right, up, toward, axis: lat ? 0 : 2 };
 }
 
+/* ---------------- hands placed by inverse kinematics ----------------
+ * Each target returns { p: where the palm touches, n: direction the palm faces, u: finger direction, pole: elbow direction }
+ * in the body frame. o = outward (away from the midline) for that side. */
+function legPoint(c, s, along, seg = "thigh") {
+  const sg = s === "R" ? 1 : -1, H = s === "R" ? c.hipR : c.hipL || c.hip;
+  const th = c.thP + num(c.L["hip" + s], 0), ph = c.phP + sg * num(c.A["hip" + s], 0), f = segFrame(th, ph, false, c.main);
+  if (seg === "thigh") return { p: at(H, along * c.LS, f.u), f };
+  const K = at(H, 42.5 * c.LS, f.u), g = segFrame(th - num(c.L["knee" + s], 0), ph + sg * num(c.A["knee" + s], 0), false, c.main);
+  return { p: at(K, along * c.LS, g.u), f: g };
+}
+const HAND_TARGETS = {
+  sternum: (c, o) => ({ p: at(c.T12, 15 * c.S, c.ft.u, 13.6 * c.S, c.ft.a, 1.5 * c.S, o), n: mul(c.ft.a, -1), u: at([0, 0, 0], -0.85, o, 0.5, c.ft.u), pole: at([0, 0, 0], -1, c.ft.u, 0.8, o) }),
+  belly: (c, o) => ({ p: at(c.T12, -5 * c.S, c.ft.u, 12.5 * c.S, c.ft.a, 4 * c.S, o), n: mul(c.ft.a, -1), u: at([0, 0, 0], -1, o, 0.12, c.ft.u), pole: at([0, 0, 0], -1, c.ft.u, 0.8, o, -0.4, c.ft.a) }),
+  pillow: (c, o) => ({ p: at(c.T12, -1 * c.S, c.ft.u, 22 * c.S, c.ft.a, 7 * c.S, o), n: mul(c.ft.a, -1), u: at([0, 0, 0], -1, o, 0.25, c.ft.u), pole: at([0, 0, 0], -1, c.ft.u, 0.9, o) }),
+  ribs: (c, o) => ({ p: at(c.T12, 5 * c.S, c.ft.u, 9 * c.S, c.ft.a, 11.5 * c.S, o), n: at([0, 0, 0], -0.8, c.ft.a, -0.6, o), u: at([0, 0, 0], -0.75, o, 0.6, c.ft.a, -0.15, c.ft.u), pole: at([0, 0, 0], 1, o, -0.45, c.ft.u, -0.35, c.ft.a) }),
+  temple: (c, o) => ({ p: at(c.HB, 9.5 * c.HS, c.fh.u, 3 * c.HS, c.fh.a, 9 * c.HS, o), n: mul(o, -1), u: at([0, 0, 0], 0.75, c.fh.u, -0.75, c.fh.a, -0.1, o), pole: at([0, 0, 0], 1, o, -0.5, c.ft.u, 0.6, c.ft.a) }),
+  forehead: (c, o) => ({ p: at(c.HB, 11.5 * c.HS, c.fh.u, 8.5 * c.HS, c.fh.a, 5 * c.HS, o), n: at([0, 0, 0], -0.8, c.fh.a, -0.45, o), u: at([0, 0, 0], 0.9, c.fh.u, -0.6, o), pole: at([0, 0, 0], 0.9, o, -0.6, c.ft.u, 0.3, c.ft.a) }),
+  brow: (c, o) => ({ p: at(c.HB, 9 * c.HS, c.fh.u, 8 * c.HS, c.fh.a, 6 * c.HS, o), n: at([0, 0, 0], -0.8, c.fh.a, -0.5, o), u: at([0, 0, 0], 0.8, c.fh.u, -0.6, o), pole: at([0, 0, 0], 0.35, o, -1, c.ft.u) }),
+  mouth: (c, o) => ({ p: at(c.HB, 2.2 * c.HS, c.fh.u, 12.2 * c.HS, c.fh.a, 1.5 * c.HS, o), n: mul(c.fh.a, -1), u: at([0, 0, 0], -0.8, o, 0.5, c.fh.u), pole: at([0, 0, 0], 0.7, o, -0.9, c.ft.u) }),
+  trainer: (c, o) => ({ p: at(c.HB, -1 * c.HS, c.fh.u, 19 * c.HS, c.fh.a, 1.5 * c.HS, o), n: mul(o, -1), u: at([0, 0, 0], 1, c.fh.u, 0.15, c.fh.a, -0.35, o), pole: at([0, 0, 0], 0.4, o, -1, c.ft.u) }),
+  thighMid: (c, o, s) => { const q = legPoint(c, s, 26); return { p: at(q.p, 7.6 * c.S, q.f.a, 1 * c.S, o), n: mul(q.f.a, -1), u: at([0, 0, 0], 1, q.f.u, -0.3, o), pole: at([0, 0, 0], 0.7, o, -0.5, c.ft.a, -0.4, c.ft.u) }; },
+  thighLow: (c, o, s) => { const q = legPoint(c, s, 34); return { p: at(q.p, 7 * c.S, q.f.a, 1 * c.S, o), n: mul(q.f.a, -1), u: at([0, 0, 0], 1, q.f.u, -0.35, o), pole: at([0, 0, 0], 0.8, o, -0.5, c.ft.a) }; },
+  kneeRest: (c, o, s) => { const q = legPoint(c, s, 48); return { p: at(q.p, 4 * c.S, q.f.a, -4 * c.S, o), n: at([0, 0, 0], -0.8, q.f.a, -0.5, o), u: at([0, 0, 0], 0.8, q.f.u, -0.6, o, -0.45, q.f.a), pole: at([0, 0, 0], 0.5, o, -1, q.f.a, -0.6, q.f.u) }; },
+  calfOut: (c, o) => { const q = legPoint(c, "R", 15, "shank"); return { p: at(q.p, -5.6 * c.S, q.f.a, 3.5 * c.S, o), n: at([0, 0, 0], 0.8, q.f.a, -0.6, o), u: at([0, 0, 0], 0.6, q.f.u, -0.6, q.f.a, -0.5, o), pole: at([0, 0, 0], 1, o, 0.3, c.ft.u) }; },
+  calfIn: (c, o) => { const q = legPoint(c, "R", 11, "shank"); return { p: at(q.p, 3.5 * c.S, q.f.a, 4.5 * c.S, o), n: at([0, 0, 0], -0.5, q.f.a, -0.8, o), u: at([0, 0, 0], 0.7, q.f.u, -0.6, q.f.a), pole: at([0, 0, 0], 1, o, 0.3, c.ft.u) }; },
+  // points on equipment, measured from the pelvis (forward, up, outward) in cm
+  frame: { fwd: 30, up: -4, out: 24, n: [0, -0.25, -1], u: [0.55, -1, 0], pole: [-1, -0.2, 0.35] },
+  stick: { fwd: 17, up: -4, out: 27, n: [0, -0.2, -1], u: [0.5, -1, 0], pole: [-1, -0.2, 0.3] },
+  bars: { fwd: 16, up: 1, out: 27, n: [0, -0.8, -0.6], u: [0.6, -0.8, 0.1], pole: [-1, 0, 0.5] },
+  rim: { fwd: 5, up: 2, out: 26.5, n: [0, -0.3, -1], u: [0.5, -1, 0], pole: [-1, 0.2, 0.7] },
+  handlebar: { fwd: 50, up: 22, out: 17, n: [0.25, -1, 0], u: [1, -0.1, -0.1], pole: [-0.2, -1, 0.7] },
+  crankR: { fwd: 52, up: 38, out: 11, n: [0.2, -1, 0], u: [1, 0, 0], pole: [0, -1, 0.6] },
+  crankL: { fwd: 36, up: 24, out: 11, n: [0.2, -1, 0], u: [1, 0, 0], pole: [0, -1, 0.6] },
+  cup: { fwd: 58, up: 24, out: 11, n: [0, 0, -1], u: [1, 0.1, 0], pole: [0, -1, 0.5] },
+  tableTop: { fwd: 36, up: 18.6, out: 12, n: [0, -1, 0], u: [0.8, 0, -0.6], pole: [0, -0.6, 1] }
+};
+export const HAND_TARGET_IDS = Object.keys(HAND_TARGETS);
+export const TABLE_UP = 18;          // table top above the hip joint, matches the "cup" and "tableTop" hand targets
+function armIk(list, s, Sh, c) {
+  const sg = s === "R" ? 1 : -1, o = mul(c.fp.l, -sg), z = [0, 0, -sg];
+  let p = [0, 0, 0], n = [0, 0, 0], u = [0, 0, 0], pole = [0, 0, 0], w = 0;
+  c = { ...c, hipL: s === "L" ? c.hip : null };
+  for (const e of list) {
+    let q = typeof e.to === "string" ? HAND_TARGETS[e.to] : e.to; if (!q) continue;
+    if (typeof q === "function") q = q(c, o, s);
+    else { const v = (a) => at([a[0], a[1], 0], a[2], z); q = { p: v([q.fwd * c.S, q.up * c.S, q.out * c.S]), n: v(q.n || [0, -1, 0]), u: v(q.u || [1, 0, 0]), pole: v(q.pole || [-1, -0.5, 0.5]) }; }
+    p = at(p, e.w, q.p); n = at(n, e.w, norm(q.n)); u = at(u, e.w, norm(q.u)); pole = at(pole, e.w, norm(q.pole)); w += e.w;
+  }
+  if (w < 1e-4) return null;
+  p = mul(p, 1 / w); u = norm(u); n = norm(sub(n, mul(u, dot(n, u))));
+  const l = mul(n, sg), a = cross(l, u);                                  // palm faces the midline when the arm hangs
+  const T = at(p, -7.6 * c.S, u, -2.7 * c.S, n), d0 = sub(T, Sh), D = Math.hypot(...d0), d = clamp(D, 14 * c.S, 56.4 * c.S), k = mul(d0, 1 / (D || 1));
+  const A = 31 * c.S, B = 26 * c.S, x = (A * A - B * B + d * d) / (2 * d), h = Math.sqrt(Math.max(0, A * A - x * x));
+  let q = sub(pole, mul(k, dot(pole, k))); q = norm(q);
+  const E = at(Sh, x, k, h, q), W = at(Sh, d, k), ua = norm(sub(E, Sh)), uf = norm(sub(W, E));
+  const fr = (v) => { let aa = cross(o, v); aa = norm(aa); if (dot(aa, [1, 0, 0]) < -0.2 && Math.abs(v[1]) > 0.5) aa = mul(aa, -1); return { u: v, a: aa, l: cross(v, aa) }; };
+  return { w: clamp(w), fa: fr(ua), ff: fr(uf), fw: { u, a, l }, miss: Math.max(0, D - 56.4 * c.S) };
+}
+/** Shortest-way blend of two orthonormal frames. */
+function blendFrame(f, g, k) {
+  if (k >= 0.9999) return g; if (k <= 1e-4) return f;
+  let u = at(mul(f.u, 1 - k), k, g.u); if (Math.hypot(...u) < 0.15) u = at(u, 0.3, f.a); u = norm(u);
+  let a = at(mul(f.a, 1 - k), k, g.a); if (Math.hypot(...a) < 0.15) a = at(a, 0.3, f.l); a = sub(a, mul(u, dot(a, u))); a = norm(Math.hypot(...a) < 1e-3 ? f.l : a);
+  return { u, a, l: cross(u, a) };
+}
+
+/* ---------------- the hospital bed as a support surface ----------------
+ * bed = { o: [x, z] point under the lying pelvis, ax: unit vector toward the foot end, nx: toward the side people get out,
+ *         H mattress height, hinge (cm along ax), Lh / Lf head and foot lengths from the pelvis, hw half width, S, plinth }.
+ * grounding drops the body until it rests on whatever is under it: mattress, raised backrest or floor. */
+const MAT_SINK = 1.6;
+function bedLift(pieces, bed, back, place) {
+  const tb = Math.tan(clamp(back, 0, 80) * D2R), cb = Math.cos(clamp(back, 0, 80) * D2R); let y0 = -Infinity;
+  for (const pc of pieces) {
+    if (pc.unit === "armR" || pc.unit === "armL") continue;
+    for (const q of pc.s) {
+      const w = place(q.w), dx = w[0] - bed.o[0], dz = w[2] - bed.o[1], s = dx * bed.ax[0] + dz * bed.ax[1], n = Math.abs(dx * bed.nx[0] + dz * bed.nx[1]);
+      const e = clamp(1 - (n - bed.hw) / 5) * clamp(1 + (s + bed.Lh) / 3) * clamp(1 - (s - bed.Lf) / 5);
+      let top = q.r - MAT_SINK + bed.H; const t = bed.hinge - s; if (tb > 0.001 && t > -8) top = Math.max(top, bed.H - MAT_SINK + t * tb + q.r / cb);
+      y0 = Math.max(y0, lerp(q.r, top, e) - q.w[1]);
+    }
+  }
+  return y0;
+}
+const bedH = new Map();
+/** Mattress height that lets this body sit on the edge with the feet flat on the floor. */
+export function bedHeight(kit) {
+  if (!bedH.has(kit)) {
+    const b = buildBody(presetPose("bed-edge", "lateral"), "lateral", { kit }); let m = Infinity;
+    for (const p of b.pieces) if (p.unit === "torso") for (const q of p.s) m = Math.min(m, q.w[1] - q.r);
+    bedH.set(kit, m + MAT_SINK);
+  }
+  return bedH.get(kit);
+}
+/** How a resolved pose uses a bed: "lie" | "edge" | "out". */
+export const bedUse = (p) => p.rest || (Math.abs(p.root.rot) > 45 || Math.abs(p.root.roll) > 45 ? "lie" : p.seat > 0.5 ? "edge" : "out");
+/**
+ * Put one hospital bed into a list of resolved poses (one actor): fixes the bed in the room, moves the person between
+ * the middle of the mattress, its edge and the floor beside it, and marks the poses so grounding uses the mattress. Mutates `poses`.
+ */
+export function attachBed(poses, view, kit, facing, opts = {}) {
+  const S = KIT_DEFS[kit]?.scale || 1, use = poses.map(bedUse), li = use.indexOf("lie"), ei = use.indexOf("edge"), hasLie = li >= 0;
+  const lat = view !== "anterior", TO = lat ? [0, -1] : [1, 0], RT = lat ? [1, 0] : [0, 1];
+  const ref = poses[hasLie ? li : ei >= 0 ? ei : 0], b = buildBody({ ...ref, off: null, bed: null }, view, { kit, facing });
+  const flatDir = (p, q) => { const a = b.place(p), c = b.place(q), d = [c[0] - a[0], c[2] - a[2]], l = Math.hypot(...d) || 1; return [d[0] / l, d[1] / l]; };
+  const d2 = (a, c) => a[0] * c[0] + a[1] * c[1];
+  let ax, nx;
+  if (hasLie) { ax = flatDir(b.pts.neckBase, b.pts.pelvis); nx = [-ax[1], ax[0]]; if (d2(nx, TO) < 0) nx = nx.map((v) => -v); }
+  else { nx = flatDir(b.pts.pelvis, at(b.pts.pelvis, 10, b.frames.pelvis.l[1] > 0.9 ? [1, 0, 0] : b.frames.pelvis.a)); ax = [-nx[1], nx[0]]; if ((Math.abs(d2(ax, TO)) > 0.3 ? d2(ax, TO) : d2(ax, RT)) < 0) ax = ax.map((v) => -v); }
+  const hw = opts.plinth ? 32 : 43, nE = hw - 21 * S, nO = hw + 17 * S, base = hasLie ? 0 : nO, pc = b.place(b.pts.pelvis);
+  const bed = { o: [pc[0] - nx[0] * base, pc[2] - nx[1] * base], ax, nx, hw, H: opts.H || bedHeight(kit), hinge: -5 * S, Lh: opts.plinth ? 52 * S : 92, Lf: opts.plinth ? 112 : 112, S, plinth: !!opts.plinth, base, hasLie };
+  poses.forEach((p, i) => {
+    const n = use[i] === "lie" ? 0 : use[i] === "edge" ? nE : lerp(nO, nE, p.seat || 0);
+    p.off = [nx[0] * (n - base), nx[1] * (n - base)]; p.bed = bed; p.rest = use[i] === "out" ? "" : use[i];
+    if (hasLie && lat && use[i] !== "lie" && !p.root.yaw && (use[i] === "edge" || p.seat > 0)) p.root = { ...p.root, yaw: 90 };
+  });
+  return bed;
+}
+
 /* ---------------- body construction ---------------- */
 function rootRotate(v, r) { // Ry(yaw)·Rz(−rot)·Rx(−roll)
+  if (r.q) { const q = r.q, c = cross(q, v), t = add(c, mul(v, q[3])), d = cross(q, t); return at(v, 2, d); }
   let w = rotX(v, -r.roll * D2R);
   w = rotZ(w, -r.rot * D2R);
   return rotY(w, r.yaw * D2R);
@@ -251,7 +419,7 @@ export function buildBody(pose, view = "lateral", opts = {}) {
   const kitName = KIT_DEFS[opts.kit] ? opts.kit : "athlete";
   const K = KIT_DEFS[kitName];
   const S = K.scale || 1, HS = (K.head || 1), LS = K.legScale || 1;
-  const main = view === "anterior" ? "anterior" : "lateral";
+  const main = view === "anterior" && !pose.side ? "anterior" : "lateral";
   const L = { ...pose.lat }, A = pose.ant, X = pose.x, R = pose.root;
   if (K.posture) for (const k in K.posture) L[k] = (L[k] || 0) + K.posture[k];
   if (K.posture && pose.flat.lat.R) L.ankleR = R.rot + L.pelvis - L.hipR + L.kneeR;
@@ -323,19 +491,23 @@ export function buildBody(pose, view = "lateral", opts = {}) {
   piece("head", "skin", [{ p: P.earL, r: 2.0 * hs }]);
 
   // arms
-  const tgtExtra = {};
+  const tgtExtra = {}, ikMiss = {};
   for (const s of ["R", "L"]) {
     const sg = s === "R" ? 1 : -1, U = "arm" + s;
     const Sh = P["shoulder" + s];
     const thA = thT + num(L["shoulder" + s], 0), phA = phT + sg * num(A["shoulder" + s], 0);
-    const fa = segFrame(thA, phA, false, main);
-    const E = at(Sh, 31 * S, fa.u);
+    let fa = segFrame(thA, phA, false, main);
+    let E = at(Sh, 31 * S, fa.u);
     const thF = thA + num(L["elbow" + s], 0), phF = phA - sg * num(A["elbow" + s], 0);
-    const ff = segFrame(thF, phF, false, main);
-    const W = at(E, 26 * S, ff.u);
+    let ff = segFrame(thF, phF, false, main);
+    let W = at(E, 26 * S, ff.u);
     const sup = num(X["sup" + s], 0), wsg = sup > 90 ? -1 : 1;
     const thW = thF + wsg * num(L["wrist" + s], 0), phW = phF + sg * num(A["wrist" + s], 0);
-    const fw = segFrame(thW, phW, false, main);
+    let fw = segFrame(thW, phW, false, main);
+    if (pose.ik?.[s]?.length) { // the hand is placed on a point of the body (or a prop): two-bone inverse kinematics
+      const r = armIk(pose.ik[s], s, Sh, { S, LS: S * LS, HS: hs, O, fp, ft, fh, T12, HB, NB, L, A, thP, phP, main, hip: P["hip" + s], hipR: P.hipR });
+      if (r) { const k = r.w; ikMiss[s] = r.miss * k; fa = blendFrame(fa, r.fa, k); ff = blendFrame(ff, r.ff, k); fw = blendFrame(fw, r.fw, k); E = at(Sh, 31 * S, fa.u); W = at(E, 26 * S, ff.u); }
+    }
     P["elbow" + s] = E; P["wrist" + s] = W; F["arm" + s] = { o: Sh, ...fa }; F["forearm" + s] = { o: E, ...ff }; F["hand" + s] = { o: W, ...fw };
     const Am = at(Sh, 12.5 * S, fa.u, 0.3 * S, fa.a), Fm = at(E, 8 * S, ff.u, 0.4 * S, ff.a);
     piece(U, "skin", [{ p: Sh, r: 5.0 * S }, { p: Am, r: 4.4 * S }]);
@@ -378,14 +550,19 @@ export function buildBody(pose, view = "lateral", opts = {}) {
     const C = at(Kn, 13 * LL, fs.u, -1.5 * S, fs.a), Lo = at(Kn, 29 * LL, fs.u, -0.4 * S, fs.a);
     piece(U, "skin", [{ p: H, r: 8.0 * S }, { p: Tm, r: 7.1 * S }]);
     piece(U, "skin", [{ p: Tm, r: 7.1 * S }, { p: Kn, r: 5.2 * S }, { p: at(Kn, 1.7 * S, fth.a, -1.2 * S, fth.u), r: 4.2 * S }]);
+    const stump = s === "R" && pose.amp === 1;
     piece(U, "skin", [{ p: Kn, r: 5.0 * S }, { p: C, r: 5.5 * S }]);
+    if (stump) piece(U, "shoe", [{ p: at(Kn, 11 * LL, fs.u, -0.6 * S, fs.a), r: 5.9 * S }, { p: at(Kn, 17 * LL, fs.u, -0.6 * S, fs.a), r: 5.0 * S }]);  // stump sock
+    else {
     piece(U, "skin", [{ p: C, r: 5.5 * S }, { p: Lo, r: 3.9 * S }]);
     piece(U, "skin", [{ p: Lo, r: 3.9 * S }, { p: An, r: 3.35 * S }]);
+    }
+    P["stump" + s] = at(Kn, 17 * LL, fs.u, -0.6 * S, fs.a);
     if (K.legs === "trousers") {
       piece(U, "shorts", [{ p: H, r: 8.7 * S }, { p: Tm, r: 7.8 * S }]);
       piece(U, "shorts", [{ p: Tm, r: 7.8 * S }, { p: Kn, r: 6.0 * S }]);
       piece(U, "shorts", [{ p: Kn, r: 5.9 * S }, { p: C, r: 6.1 * S }]);
-      piece(U, "shorts", [{ p: C, r: 6.1 * S }, { p: at(An, 3 * S, fs.u.map((v) => -v)), r: 4.9 * S }]);
+      if (!stump) piece(U, "shorts", [{ p: C, r: 6.1 * S }, { p: at(An, 3 * S, fs.u.map((v) => -v)), r: 4.9 * S }]);
     } else piece(U, "shorts", [{ p: H, r: 8.75 * S }, { p: at(H, 18.5 * LL, fth.u, 0.7 * S, fth.a), r: 7.95 * S }]);
     // foot frame: Ry(sg·toeOut)·Rz(θf)·Rx(φf)
     const thF = thS + num(L["ankle" + s], 0), phF = phS - sg * num(A["ankle" + s], 0), yaw = sg * num(X["toeOut" + s], 9) * D2R;
@@ -400,6 +577,7 @@ export function buildBody(pose, view = "lateral", opts = {}) {
     F["foot" + s] = { o: An, u: fa, a: fu, l: fl2 };
     F["toes" + s] = { o: mtp, u: ta, a: tu, l: fl2 };
     P["heel" + s] = heel; P["foot" + s] = fp2(5, -3, 0); P["toe" + s] = toe; P["mtp" + s] = mtp;
+    if (!stump) {
     piece(U, "shoe", [{ p: collar, r: (3.7 + boot) * S }, { p: heel, r: (3.4 + boot) * S }, { p: mid, r: (4.2 + boot * 0.6) * S }]);
     piece(U, "shoe", [{ p: mid, r: (4.2 + boot * 0.6) * S }, { p: ballM, r: (2.45 + boot * 0.4) * S }, { p: ballL, r: (2.45 + boot * 0.4) * S }]);
     piece(U, "shoe", [{ p: ballM, r: (2.45 + boot * 0.4) * S }, { p: ballL, r: (2.45 + boot * 0.4) * S }, { p: toe, r: (2.1 + boot * 0.4) * S }]);
@@ -407,6 +585,7 @@ export function buildBody(pose, view = "lateral", opts = {}) {
     const sb = (c, r, up) => at(c, -(r + 0.45) * S, up);
     const soleR = 1.15;
     piece(U, "sole", [{ p: sb(heel, 3.4 + boot, fu), r: soleR * S }, { p: sb(ballM, 2.45 + boot * 0.4, fu), r: soleR * S }, { p: sb(ballL, 2.45 + boot * 0.4, fu), r: soleR * S }, { p: sb(toe, 2.1 + boot * 0.4, tu), r: 0.95 * S }]);
+    }
     tgtExtra["thigh" + s] = at(H, 21 * LL, fth.u);
     tgtExtra["shin" + s] = at(Kn, 19 * LL, fs.u, 3.6 * S, fs.a);
     tgtExtra["calf" + s] = at(Kn, 13 * LL, fs.u, -6.4 * S, fs.a);
@@ -430,7 +609,10 @@ export function buildBody(pose, view = "lateral", opts = {}) {
   let minY = Infinity;
   for (const o of pieces) for (const q of o.s) minY = Math.min(minY, q.w[1] - q.r);
   const gnd = clamp(num(r.grounded, 1));
-  const y0 = lerp(92 * S * LS + 7 * S * (LS - 1), -minY, gnd) + num(r.lift, 0);
+  const m = opts.facing === "left" ? -1 : 1, off = pose.off || [0, 0], lateral = view !== "anterior", rx = num(r.x, 0) + off[lateral ? 0 : 1], oz = off[lateral ? 1 : 0];
+  const ax = lateral ? 0 : 2, place = (v) => { const w = [v[0], v[1], v[2]]; w[ax] = rx + m * w[ax]; w[2 - ax] += oz; return w; };       // body → world (facing + position)
+  const low = pose.bed ? bedLift(pieces, pose.bed, pose.back || 0, place) : -minY;
+  const y0 = lerp(92 * S * LS + 7 * S * (LS - 1), low, gnd) + num(r.lift, 0);
   const shift = (v) => [v[0], v[1] + y0, v[2]];
   for (const o of pieces) for (const q of o.s) q.w = shift(q.w);
   for (const k in P) P[k] = shift(P[k]);
@@ -438,11 +620,8 @@ export function buildBody(pose, view = "lateral", opts = {}) {
   for (const k in F) F[k].o = shift(F[k].o);
 
   // ---- projection ----
-  const m = opts.facing === "left" ? -1 : 1, rx = num(r.x, 0);
-  const lateral = view !== "anterior";
-  const cam = viewBasis(view), ax = lateral ? 0 : 2;
-  const place = (v) => { const w = [v[0], v[1], v[2]]; w[ax] = rx + m * w[ax]; return w; };       // body → world (facing + position)
-  const pr0 = (v) => [rx + m * (lateral ? v[0] : v[2]), v[1]], depth0 = (v) => (lateral ? -v[2] : v[0]);
+  const cam = viewBasis(view);
+  const pr0 = (v) => [rx + m * (lateral ? v[0] : v[2]), v[1]], depth0 = (v) => (lateral ? -v[2] - oz : v[0] + oz);
   const pd0 = (v) => [m * (lateral ? v[0] : v[2]), v[1]];
   const pr = CAM.on ? (v) => { const w = place(v); return [dot(w, cam.right), dot(w, cam.up)]; } : pr0;
   const depth = CAM.on ? (v) => dot(place(v), cam.toward) : depth0;
@@ -491,7 +670,7 @@ export function buildBody(pose, view = "lateral", opts = {}) {
     return { ...out, pr: pr0, pd: pd0, depth: depth0, targets: T0, targetDepth: D0, bounds: { x0: a0, x1: a1, y0: b0, y1: b1 }, flatView: null };
   };
   const out = {
-    place, flatView, rootX: rx, world: T,
+    place, flatView, rootX: rx, rootZ: oz, ikMiss, world: T,
     view: lateral ? "lateral" : "anterior", kitName, kit: K, scale: S, facing: m, pose, pieces, unitDepth, sortKey, far, frontal,
     pts: P, frames: F, targets, targetDepth, pr, pd, depth,
     bounds: { x0, x1, y0: ya, y1: yb }, // world y-up
@@ -620,7 +799,7 @@ function drawHeadDetails(g, body, scr, far) {
   const h2 = body.pd(h3), hl = Math.hypot(h2[0], h2[1]);
   if (hl > 0.25) {
     const th = Math.atan2(-h2[1], h2[0]); // screen angle (y down) of the hair direction
-    const kitHair = body.kitName === "older-adult" ? 0.42 : body.kitName === "child" ? 0.12 : 0.26;
+    const kitHair = /older/.test(body.kitName) ? 0.42 : body.kitName === "child" ? 0.12 : 0.26;
     const dlt = R * kitHair * hl, beta = Math.acos(Math.max(-1, Math.min(1, dlt / R)));
     const e1 = [cx + R * Math.cos(th - beta), cy + R * Math.sin(th - beta)], e2 = [cx + R * Math.cos(th + beta), cy + R * Math.sin(th + beta)];
     const ctrl = [cx + Math.cos(th) * (dlt - R * 0.3), cy + Math.sin(th) * (dlt - R * 0.3)];
@@ -701,12 +880,15 @@ function figureSvg(opts) {
   const name = PRESETS[pose] ? pose : "stand";
   if (view === "anterior" && !hasView(name, "anterior")) view = "lateral";
   const p = presetPose(name, view, joints);
+  const onBed = props.includes("hospital-bed") || (PRESETS[name].bed && !props.includes("mat") && !props.includes("bench")) || p.hints?.plinth;
+  if (onBed) attachBed([p], view, kit, "right", { plinth: p.hints?.plinth });
+  if (props.includes("treadmill")) p.root = { ...p.root, lift: p.root.lift + 14 };
   const body = buildBody(p, view, { kit });
   const svg = svgEl("svg", { xmlns: NS, width, height, role: "img", class: "rig-svg", "aria-label": POSE_PRESETS[name] || name, preserveAspectRatio: "xMidYMid meet" });
   const title = svgEl("title", null, svg); title.textContent = POSE_PRESETS[name] || name;
   const id = `rig-fig-${++figSeq}`;
   const g = svgEl("g", { class: "rig-root", "data-fig": id });
-  const placed = placeStaticProps(props.filter((x) => PROP_IDS.includes(x)), body, p.hints || {}, { seat: p.seat > 0.5, view });
+  const placed = placeStaticProps([...props.filter((x) => PROP_IDS.includes(x)), ...autoProps(p, props, onBed)], body, p.hints || {}, { seat: p.seat > 0.5, view, static: true });
   const back = svgEl("g", null, g), mid = svgEl("g", null, g), front = svgEl("g", null, g);
   let bx0 = body.bounds.x0, bx1 = body.bounds.x1, by0 = Math.min(0, body.bounds.y0), by1 = body.bounds.y1;
   for (const pl of placed) {

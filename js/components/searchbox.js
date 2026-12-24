@@ -18,7 +18,7 @@ const WHY_KEY = { aka: "also known as", tests: "test", structures: "structure", 
 
 const searchHash = (q) => { const s = queryToSlug(q); return s ? `#search.${s}` : "#search"; };
 
-export function mountSearchbox(container, { autofocus = false, onSubmit = null, placeholder = "Search injuries, tests, terms…" } = {}) {
+export function mountSearchbox(container, { autofocus = false, onSubmit = null, placeholder = "Search conditions, tests, terms…" } = {}) {
   const n = ++uid;
   const inputId = `sbx-input-${n}`, listId = `sbx-list-${n}`, optId = (i) => `sbx-${n}-opt-${i}`;
   let engine = null, enginePromise = null, rows = [], active = -1, open = false, lastQuery = null, destroyed = false;
@@ -27,7 +27,7 @@ export function mountSearchbox(container, { autofocus = false, onSubmit = null, 
   const input = h("input", {
     id: inputId, class: "sbx-input", type: "text", role: "combobox", autocomplete: "off", autocapitalize: "off", spellcheck: "false",
     enterkeyhint: "search", placeholder, "aria-autocomplete": "list", "aria-expanded": "false", "aria-controls": listId,
-    "aria-haspopup": "listbox", "aria-keyshortcuts": "/", "aria-label": "Search injuries, tests and glossary terms"
+    "aria-haspopup": "listbox", "aria-keyshortcuts": "/", "aria-label": "Search conditions, tests and glossary terms"
   });
   const clearBtn = h("button", { type: "button", class: "sbx-clear", "aria-label": "Clear search", hidden: true, tabindex: "-1" }, icon("close", { size: 16 }));
   const kbd = h("kbd", { class: "sbx-kbd", "aria-hidden": "true" }, "/");
@@ -88,7 +88,7 @@ export function mountSearchbox(container, { autofocus = false, onSubmit = null, 
       if (pops.length) {
         frag.append(h("li", { class: "sbx-group", role: "presentation" }, "Popular searches"));
         pops.forEach((p, i) => push(optionRow(rows.length, searchHash(p.label), h("span", { class: "sbx-main" }, p.label), h("span", { class: "sbx-meta" }, h("span", { class: "sbx-region" }, p.entry.shortName || p.entry.name)), "sbx-item--popular")));
-      } else if (loading) frag.append(h("li", { class: "sbx-empty", role: "presentation" }, "Loading the injury index…"));
+      } else if (loading) frag.append(h("li", { class: "sbx-empty", role: "presentation" }, "Loading the library…"));
       else return null;
       list.replaceChildren(frag);
       return pops.length;

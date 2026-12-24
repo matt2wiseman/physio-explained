@@ -84,7 +84,7 @@ function detectId() {
 export function specialTestsTable(tests, refs, opts = {}) {
   const list = arr(tests).filter((t) => t && typeof t === "object" && str(t.name));
   const ctx = { id: opts.injuryId || detectId(), refs: arr(refs) };
-  if (!list.length) return h("p", { class: "st-empty" }, "No special tests are listed for this injury.");
+  if (!list.length) return h("p", { class: "st-empty" }, "No tests are listed for this condition.");
 
   const cols = [
     ["test", "Test"], ["proc", "How to perform"], ["pos", "Positive finding"],
@@ -116,7 +116,7 @@ export function specialTestsTable(tests, refs, opts = {}) {
   });
 
   const table = h("table", { class: "st__table", role: "table" },
-    h("caption", { class: "visually-hidden" }, "Special tests with diagnostic accuracy where reported"),
+    h("caption", { class: "visually-hidden" }, "Tests with diagnostic accuracy where reported"),
     h("thead", { role: "rowgroup" }, head),
     h("tbody", { role: "rowgroup" }, rows));
 

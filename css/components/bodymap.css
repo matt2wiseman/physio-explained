@@ -127,3 +127,8 @@
 .sv-status__msg { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); margin: 0; padding: var(--sp-2) var(--sp-4); background: var(--ink); color: var(--paper); border-radius: var(--radius); box-shadow: var(--shadow-2); font-size: var(--fs-sm); }
 .sv-status__msg .sv-undo { background: transparent; border-color: color-mix(in srgb, var(--paper) 55%, transparent); color: var(--paper); }
 .sv-status__msg .sv-undo:hover { background: color-mix(in srgb, var(--paper) 18%, transparent); }
+
+/* medical groups beside a body region */
+.bmv-med { display: grid; gap: var(--sp-3); margin-top: var(--sp-5); padding-top: var(--sp-4); border-top: 2px solid var(--ink); }
+.bmv-med__h { font-size: var(--fs-md); }
+.bmv-med__all { display: inline-flex; align-items: center; min-height: 32px; padding: 0 var(--sp-1); font-size: var(--fs-sm); font-weight: 600; }

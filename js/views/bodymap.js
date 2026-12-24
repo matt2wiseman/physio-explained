@@ -3,12 +3,18 @@
 // A front/back figure (js/components/bodymap-svg.js) beside a panel listing the injuries in the chosen region.
 // The panel stacks under the figure on small screens. Every region is also reachable from a plain list of chips.
 
-import { h, icon, plural, REGIONS, BODY_AREAS, BODY_AREA_LABELS, bodyAreaOf } from "../util/dom.js";
-import { bodyMap, regionLabel, viewOf } from "../components/bodymap-svg.js";
+import { h, icon, plural, REGIONS, BODY_AREAS, BODY_AREA_LABELS, REGION_LABELS, RELATED_GROUPS, bodyAreaOf } from "../util/dom.js";
+import { bodyMap, regionLabel as mapLabel, viewOf } from "../components/bodymap-svg.js";
 
 const URG_RANK = { emergency: 0, urgent: 1, routine: 2 };
 const collator = new Intl.Collator("en", { sensitivity: "base", numeric: true });
 const reduced = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { return false; } };
+
+const MAPLESS = { "nerve-muscle": 1, "critical-care": 1, surgery: 1, medical: 1 };
+const regionLabel = (r) => REGION_LABELS[r] || mapLabel(r);
+// Medical groups have no tile of their own: choosing one lights up the part of the body it belongs to.
+const TILE = { brain: "head-face", headache: "head-face", vestibular: "head-face", "spinal-cord": "thoracic", heart: "chest-abdomen", lungs: "chest-abdomen", vessels: "lower-leg" };
+const tileOf = (r) => TILE[r] || (Object.hasOwn(MAPLESS, r) ? null : r);
 
 let M = null; // mounted instance
 
@@ -24,7 +30,7 @@ export async function render(main, params = [], ctx = {}) {
     h("header", { class: "bmv-head" },
       h("p", { class: "eyebrow" }, "Navigate by anatomy"),
       h("h1", { id: "bmv-title", tabindex: "-1" }, "Body map"),
-      h("p", { class: "lead bmv-lead" }, "Choose a region to see the injuries filed under it. Darker red means more injuries in the library.")),
+      h("p", { class: "lead bmv-lead" }, "Choose a region to see the conditions filed under it. Darker red means more pages in the library. Head, chest and spine also lead to the stroke, headache, heart, lung and spinal cord pages.")),
     h("div", { class: "bmv-loading", role: "status" }, "Loading the library…"));
   main.replaceChildren(root);
   inst.root = root;
@@ -79,7 +85,7 @@ function build(inst, startRegion) {
   const skip = h("a", {
     class: "bmv-skip", href: "#bmv-panel",
     on: { click: (e) => { e.preventDefault(); inst.panelHeading?.focus(); inst.panel.scrollIntoView({ block: "start", behavior: reduced() ? "auto" : "smooth" }); } }
-  }, "Skip the body map to the injury list");
+  }, "Skip the body map to the condition list");
 
   const mapCol = h("div", { class: "bmv-map" },
     skip,
@@ -96,7 +102,7 @@ function build(inst, startRegion) {
 
 function drawMap(inst) {
   inst.map = bodyMap({
-    view: inst.view, counts: inst.counts, selected: inst.region,
+    view: inst.view, counts: inst.counts, selected: tileOf(inst.region),
     onSelect: (r) => choose(inst, r, { fromMap: true })
   });
   inst.figHost.replaceChildren(inst.map);
@@ -115,11 +121,11 @@ function setView(inst, v, { silent = false } = {}) {
 /** Select a region (or null to clear). */
 function choose(inst, region, { fromMap = false, fromHash = false, initial = false } = {}) {
   // toggling the same region from the map again clears it
-  if (fromMap && region === inst.region) region = null;
+  if (fromMap && region === tileOf(inst.region)) region = null;
   inst.region = region;
-  const need = region && viewOf(region);
+  const need = region && tileOf(region) && viewOf(tileOf(region));
   if (need && need !== inst.view) setView(inst, need, { silent: true });
-  inst.map?.update({ selected: region });
+  inst.map?.update({ selected: tileOf(region) });
   inst.segs.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === inst.view)));
   renderPanel(inst);
   if (!fromHash && !initial) {
@@ -128,7 +134,7 @@ function choose(inst, region, { fromMap = false, fromHash = false, initial = fal
   }
   if (region) {
     const n = inst.counts[region] || 0;
-    inst.status.textContent = `${regionLabel(region)}: ${n ? plural(n, "injury", "injuries") : "no injuries published yet"}.`;
+    inst.status.textContent = `${regionLabel(region)}: ${n ? plural(n, "condition") : "no conditions published yet"}.`;
     // On stacked (mobile) layouts the list sits below the figure: bring it into view.
     if (fromMap && !initial) {
       const r = inst.panel.getBoundingClientRect();
@@ -162,7 +168,7 @@ function regionChips(inst, { exclude } = {}) {
         return h("li", null, h("button", {
           type: "button", class: "chip", "aria-pressed": String(inst.region === r),
           on: { click: () => choose(inst, r, { fromMap: false }) }
-        }, regionLabel(r), h("span", { class: "chip__count", "aria-label": plural(n, "injury", "injuries") }, String(n))));
+        }, regionLabel(r), h("span", { class: "chip__count", "aria-label": plural(n, "condition") }, String(n))));
       })));
   }));
 }
@@ -175,7 +181,7 @@ function renderPanel(inst) {
       h("header", { class: "bmv-panel__head" },
         h("p", { class: "eyebrow" }, "All regions"),
         h("h2", { id: "bmv-panel-h", tabindex: "-1" }, "Pick a region"),
-        h("p", { class: "muted" }, `${plural(inst.total, "injury", "injuries")} in the library${inst.planned && inst.planned > inst.total ? `, of ${inst.planned} planned` : ""}.`)),
+        h("p", { class: "muted" }, `${plural(inst.total, "condition")} in the library${inst.planned && inst.planned > inst.total ? `, of ${inst.planned} planned` : ""}.`)),
       regionChips(inst));
   } else {
     const list = sortEntries(inst.entries.filter((e) => e.region === region));
@@ -185,7 +191,7 @@ function renderPanel(inst) {
         h("p", { class: "eyebrow" }, BODY_AREA_LABELS?.[area] || area),
         h("div", { class: "bmv-panel__title" },
           h("h2", { id: "bmv-panel-h", tabindex: "-1" }, regionLabel(region)),
-          h("span", { class: "badge badge--tissue bmv-count" }, plural(list.length, "injury", "injuries"))),
+          h("span", { class: "badge badge--tissue bmv-count" }, plural(list.length, "condition"))),
         h("div", { class: "cluster cluster--sm bmv-actions" },
           h("a", { class: "btn btn--sm btn--primary", href: `#library.${region}` }, "Open in the library", icon("arrow-right")),
           h("button", { type: "button", class: "btn btn--sm btn--ghost", on: { click: () => choose(inst, null) } }, icon("close"), "Clear selection"))));
@@ -193,16 +199,36 @@ function renderPanel(inst) {
       kids.push(h("ul", { class: "bmv-list", role: "list" }, list.map((e) => h("li", null, card(inst, e)))));
     } else {
       kids.push(h("div", { class: "callout callout--info bmv-empty" },
-        h("p", { class: "callout__title" }, icon("info", { size: 16 }), "No injuries published here yet"),
-        h("p", null, `${regionLabel(region)} is on the list${inst.planned ? ` (${inst.planned} injuries are planned across the library)` : ""}, but no write-up has been published for it. Try a neighbouring region below, or browse everything.`),
+        h("p", { class: "callout__title" }, icon("info", { size: 16 }), "No conditions published here yet"),
+        h("p", null, `${regionLabel(region)} is on the list${inst.planned ? ` (${inst.planned} conditions are planned across the library)` : ""}, but no write-up has been published for it. Try a neighbouring region below, or browse everything.`),
         h("a", { class: "btn btn--sm", href: "#library" }, "Browse the whole library")));
     }
+    kids.push(...related(inst, region));
     kids.push(h("details", { class: "bmv-other" },
       h("summary", null, "Other regions"),
       regionChips(inst, { exclude: region })));
   }
   inst.panel.replaceChildren(...kids);
   inst.panelHeading = inst.panel.querySelector("#bmv-panel-h");
+}
+
+/** Medical groups that belong beside this part of the body, e.g. chest → heart, lungs, surgery. */
+function related(inst, region) {
+  const groups = RELATED_GROUPS[region] || [];
+  if (!groups.length) return [];
+  return [h("section", { class: "bmv-med", "aria-labelledby": "bmv-med-h" },
+    h("h3", { id: "bmv-med-h", class: "bmv-med__h" }, "Medical conditions in this area"),
+    groups.map((g) => {
+      const list = sortEntries(inst.entries.filter((e) => e.region === g));
+      const more = list.length - 6;
+      return h("div", { class: "bmv-med__g" },
+        h("h4", { class: "bmv-area__h" }, regionLabel(g)),
+        list.length
+          ? h("ul", { class: "bmv-chips", role: "list" },
+            list.slice(0, 6).map((e) => h("li", null, h("a", { class: "chip", href: `#injury.${e.id}` }, e.shortName || e.name))),
+            h("li", null, h("a", { class: "bmv-med__all", href: `#library.${g}` }, more > 0 ? `${more} more in ${regionLabel(g)}` : "Open in the library")))
+          : h("p", { class: "small muted" }, "Coming soon"));
+    }))];
 }
 
 function card(inst, e) {

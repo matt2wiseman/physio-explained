@@ -93,7 +93,7 @@ function iconList(cls, ic, items, ctx) {
 export function exerciseProgram(injury) {
   const stages = arr(injury?.rehab?.stages).filter((s) => s && typeof s === "object");
   const ctx = { id: str(injury?.id), refs: arr(injury?.references) };
-  if (!stages.length) return h("p", { class: "xp-empty" }, "No staged rehabilitation program is available for this injury yet.");
+  if (!stages.length) return h("p", { class: "xp-empty" }, "No staged rehabilitation program is available for this condition yet.");
 
   const id = `xp${++uid}`;
   const tabs = [], panels = [];

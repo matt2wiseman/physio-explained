@@ -21,13 +21,13 @@ export class List {
   block(kind, o) { this.b.push({ kind, ...o }); return this; }
   mark(name, p) { this.m[name] = p; return p; }
   /** curved open surface: f(u, v) → point, u and v 0–1. k surface: 0 plain tissue, 1 paved cells (x share stripped), 2 smooth-muscle layers, 3 collagen, 4 alveolar wall (x oxygen, y perfusion), 5 fluid, 6 lipid core.
-   *  us, vs texture units along u and v; col, x, y, hole may be functions of (u, v); hole 0–1 eats the surface away; op < 1 is see-through (draw back to front) */
+   *  us, vs texture units along u and v, or uv(u, v) → [s, t]; col, x, y, hole may be functions of (u, v); hole 0–1 eats the surface away; op < 1 is see-through (draw back to front) */
   sheet(nu, nv, f, o = {}) {
     const P = [], n = (nu + 1) * (nv + 1), d = new Float32Array(n * 18), ix = [], F = (q, u, v, e) => (typeof q === "function" ? q(u, v) : q ?? e), k = o.k ?? 0, op = o.op ?? 1; if (op < 0.02) return this;
     for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) P.push(f(i / nu, j / nv));
     for (let j = 0, q = 0; j <= nv; j++) for (let i = 0; i <= nu; i++, q++) {
       const u = i / nu, v = j / nv, p = P[q], a = P[i ? q - 1 : q], b = P[i < nu ? q + 1 : q], c = P[j ? q - nu - 1 : q], e = P[j < nv ? q + nu + 1 : q], N = V.norm(V.cross(V.sub(b, a), V.sub(e, c))), C0 = F(o.col, u, v, [0.7, 0.5, 0.45]);
-      d.set([p[0], p[1], p[2], N[0], N[1], N[2], C0[0], C0[1], C0[2], F(o.hole, u, v, 0), u * (o.us ?? 1), v * (o.vs ?? 1), F(o.x, u, v, 0), F(o.y, u, v, 0), k, op, o.seed ?? 0, o.gl ?? 0], q * 18);
+      d.set([p[0], p[1], p[2], N[0], N[1], N[2], C0[0], C0[1], C0[2], F(o.hole, u, v, 0), ...(o.uv ? o.uv(u, v) : [u * (o.us ?? 1), v * (o.vs ?? 1)]), F(o.x, u, v, 0), F(o.y, u, v, 0), k, op, o.seed ?? 0, o.gl ?? 0], q * 18);
       if (i < nu && j < nv) ix.push(q, q + 1, q + nu + 1, q + 1, q + nu + 2, q + nu + 1);
     }
     (this.s ||= []).push({ d, ix, n, op }); return this;
@@ -178,7 +178,13 @@ const SHOLE = `float hl(){ return vC.a>.001?vnoise(vec3(vU.xy*2.3,vS.z))*.62+vno
 const SDF = `in vec4 vC,vU; flat in vec4 vS; ${NOISE}${SHOLE} void main(){ if(hl()<0.) discard; }`;
 const SFS = `in vec3 vP,vN; in vec4 vC,vU; flat in vec4 vS; out vec4 o; ${NOISE}${LIGHT}${SHOLE}
 vec4 vor(vec2 p){ vec2 g=floor(p),f=fract(p); float a=9.,b=9.,id=0.; vec2 c=vec2(0.); for(int j=-1;j<=1;j++) for(int i=-1;i<=1;i++){ vec2 q=vec2(i,j),w=g+q; float h=h11(w.x*7.13+w.y*31.7+vS.z); vec2 r=q+.5+(vec2(h,h11(h*91.+3.))-.5)*.72-f; float d=dot(r,r); if(d<a){ b=a; a=d; id=h; c=r; } else if(d<b) b=d; } return vec4(sqrt(b)-sqrt(a),id,c); }
-vec3 bmp(vec3 n,float h,float k){ vec3 dx=dFdx(vP),dy=dFdy(vP),r1=cross(dy,n),r2=cross(n,dx); float d=dot(dx,r1); return normalize(abs(d)*n-k*sign(d)*(dFdx(h)*r1+dFdy(h)*r2)+1e-9*n); }
+float ht(int k,vec2 q){ float S=vS.z,n1=vnoise(vec3(q*3.,S)),n2=vnoise(vec3(q*11.,S+3.));
+ if(k==0) return n1*.6+n2*.4;
+ if(k==1||k==4){ vec4 w=vor(q); float h=smoothstep(0.,.5,w.x)*.7+.9*(1.-smoothstep(.0,.26,length(w.zw))); if(k==4) return h*.35+.9*(1.-smoothstep(.10,.46,vor(q*1.45+7.+.3*vec2(n1,n2)).x)); return w.y<vU.z*1.05?-.9+.5*n2:h; }
+ if(k==2){ float y=q.y+.16*sin(q.x*3.1+S)+.10*(n1-.5),row=floor(y),cx=fract(q.x*.62+h11(row+S)*7.)-.5; return smoothstep(.5,.34,abs(fract(y)-.5)+.22*pow(abs(cx)*2.,3.))+.2*n2; }
+ if(k==3){ float y=q.y+.30*sin(q.x*2.2+S+q.y*.5)+.5*(vnoise(vec3(q.x*.8,q.y*.7,S))-.5); return 1.6*(vnoise(vec3(q.x*.55,y*3.2,S))*.6+vnoise(vec3(q.x*1.2,y*9.,S+5.))*.4); }
+ if(k==5) return vnoise(vec3(q*1.6,uTime*.25+S)); return smoothstep(0.,.5,vor(q).x); }
+vec3 bmp(vec3 n,int m,float k){ vec2 q=vU.xy,qx=dFdx(q),qy=dFdy(q); vec3 dx=dFdx(vP),dy=dFdy(vP),r1=cross(dy,n),r2=cross(n,dx); float d=dot(dx,r1),h=ht(m,q); return normalize(abs(d)*n-k*sign(d)*((ht(m,q+qx)-h)*r1+(ht(m,q+qy)-h)*r2)+1e-9*n); }
 void main(){ float H=hl(); if(H<0.) discard; vec3 v=normalize(uEye-vP),n=normalize(vN),c=vC.rgb; if(dot(n,v)<0.) n=-n; float g=50.,sp=.3,ss=.65,ao=1.,S=vS.z,h=0.,bk=.06,al=vS.y; vec2 q=vU.xy; int k=int(vS.x+.5); float n1=vnoise(vec3(q*3.,S)),n2=vnoise(vec3(q*11.,S+3.)); 
  if(k==0){ c*=.72+.36*n1+.22*n2; h=n1*.6+n2*.4; }
  else if(k==1||k==4){ vec4 w=vor(q); float ed=smoothstep(0.,.16,w.x),dm=smoothstep(.25,.65,length(w.zw)); float off=k==1&&w.y<vU.z*1.05?1.:0.; h=smoothstep(0.,.5,w.x)*.7+.9*(1.-smoothstep(.0,.26,length(w.zw))); 
@@ -189,7 +195,7 @@ void main(){ float H=hl(); if(H<0.) discard; vec3 v=normalize(uEye-vP),n=normali
  else if(k==5){ h=vnoise(vec3(q*1.6,uTime*.25+S)); bk=.05; c*=.85+.25*n1; g=120.; sp=.9; ss=.9; }
  else { vec4 w=vor(q); c*=.62+.5*w.y+.25*n2; c=mix(c*.6,c,smoothstep(0.,.22,w.x)); h=smoothstep(0.,.5,w.x); float cl=smoothstep(.07,.02,abs(vnoise(vec3(q.x*1.1+q.y*.8,q.y*2.4-q.x,S+2.))-.5)); c=mix(c,vec3(.95,.90,.72),cl*.7); g=80.; sp=.6; bk=.09; }
  if(vC.a>.001) c=mix(vec3(.40,.08,.06),c,smoothstep(0.,.10,H)); 
- n=bmp(n,h,bk); c+=c*vS.w; vec4 z=lit(c,n,vP,g,sp,ss,ao,1.); if(al<.985){ float fr=pow(1.-abs(dot(n,v)),1.6),a=clamp(al*mix(.72,1.6,fr),0.,1.); z.rgb*=a; z.a=a; } o=z; }`;
+ n=bmp(n,k,bk); c+=c*vS.w; vec4 z=lit(c,n,vP,g,sp,ss,ao,1.); if(al<.985){ float fr=pow(1.-abs(dot(n,v)),1.6),a=clamp(al*mix(.72,1.6,fr),0.,1.); z.rgb*=a; z.a=a; } o=z; }`;
 function sheets(gl, list) {
   if (!G.sh) { const vb = gl.createBuffer(), ib = gl.createBuffer(), vao = gl.createVertexArray(); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, vb); [3, 3, 4, 4, 4].reduce((o, z, i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, z, gl.FLOAT, false, 72, o * 4); return o + z; }, 0); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bindVertexArray(null); G.sh = { vb, ib, vao }; }
   const nv = list.reduce((a, s) => a + s.n, 0), ni = list.reduce((a, s) => a + s.ix.length, 0), v = new Float32Array(nv * 18), x = new Uint32Array(ni); let a = 0, b = 0; for (const s of list) { v.set(s.d, a * 18); for (let i = 0; i < s.ix.length; i++) x[b++] = s.ix[i] + a; a += s.n; }

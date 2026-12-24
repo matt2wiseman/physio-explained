@@ -6,7 +6,10 @@
 //
 // Exports: render / destroy / title, plus phaseGlyph(kind) which the About page re-uses for the animation strip.
 
-import { h, icon, REGION_LABELS, plural } from "../util/dom.js";
+import {
+  h, icon, REGIONS, REGION_LABELS, plural, categoriesOf, mainCategoryOf,
+  CATEGORIES, CATEGORY_LABELS, CATEGORY_DESCRIPTIONS, CATEGORY_ICONS, CATEGORY_GROUPS
+} from "../util/dom.js";
 
 /* ------------------------------------------------------------------ constants */
 const AREAS = [
@@ -18,11 +21,11 @@ const AREAS = [
 const ALL_REGIONS = AREAS.flatMap((a) => a.regions);
 
 const STEPS = [
-  { id: "mechanism", title: "Mechanism", text: "How the injury happens: forces, joint positions and timing, shown as an animated sequence that zooms from the whole body to the cell.", inside: ["Step-by-step sequence", "Animated explainer", "Contact and non-contact variants"] },
-  { id: "pathophysiology", title: "Pathophysiology", text: "What fails, and what the body does next, from the injured structure to muscle, cells and wider systems.", inside: ["Structures injured", "Muscle inhibition and guarding", "Cellular phases"] },
-  { id: "timeframes", title: "Timeframes", text: "How long biology takes, on a log-scaled healing timeline with milestones, so expectations match the tissue.", inside: ["Healing phases in days", "Milestones", "Return-to-sport range"] },
-  { id: "assessment", title: "Assessment", text: "What to ask, see and test. Test accuracy is quoted only where a cited source supplies it.", inside: ["Special tests with Sn / Sp", "Clinical rules and outcome measures", "Imaging: when and why"] },
-  { id: "management", title: "Management", text: "Medical and physiotherapy options, each labelled with its evidence level and recommendation, including what not to do.", inside: ["Evidence level per treatment", "Medical versus physio", "Patient education"] },
+  { id: "mechanism", title: "Mechanism", text: "How the injury happens or the condition develops, shown as an animated sequence that zooms from the whole body to the cell.", inside: ["Step-by-step sequence", "Animated explainer", "Causes, triggers and variants"] },
+  { id: "pathophysiology", title: "Pathophysiology", text: "What fails, and what the body does next, from the affected structure to muscle, cells and wider systems.", inside: ["Structures affected", "Muscle and movement changes", "Cellular phases"] },
+  { id: "timeframes", title: "Timeframes", text: "How long recovery takes, on a log-scaled timeline with milestones, so expectations match the biology.", inside: ["Phases in days", "Milestones", "Return to sport or activity"] },
+  { id: "assessment", title: "Assessment", text: "What to ask, see and test. Test accuracy is quoted only where a cited source supplies it.", inside: ["Special tests with Sn / Sp", "Clinical rules and outcome measures", "Imaging and investigations"] },
+  { id: "management", title: "Management", text: "Medical and physiotherapy options, each labelled with its evidence level and recommendation, including what not to do.", inside: ["Evidence level per treatment", "Safety: when to hold or stop", "Patient education"] },
   { id: "rehab", title: "Staged rehab", text: "Criteria-based stages with goals, precautions, exercises with dosage and the tests that let a patient progress.", inside: ["Goals and precautions", "Exercises with dosage", "Progression criteria"] }
 ];
 
@@ -120,17 +123,17 @@ function filmStrip(compact = false) {
   const tiles = PHASES.map((p, i) => h("li", { class: "hm-film__tile" },
     h("div", { class: "hm-film__art" }, phaseGlyph(p.kind)),
     h("p", { class: "hm-film__cap" }, h("span", { class: "hm-film__n" }, String(i + 1)), h("b", null, p.label), compact ? null : h("span", { class: "hm-film__t" }, p.note))));
-  return h("ol", { class: ["hm-film", compact && "hm-film--compact"], "aria-label": "The four phases of an injury animation" }, tiles);
+  return h("ol", { class: ["hm-film", compact && "hm-film--compact"], "aria-label": "The four phases of an animation" }, tiles);
 }
 
 /* ------------------------------------------------------------------ lede */
 function buildLede(ctx) {
   const input = h("input", {
     type: "search", id: "hm-q", class: "hm-search__input", name: "q", autocomplete: "off", spellcheck: "false",
-    placeholder: window.innerWidth < 520 ? "Search injuries or tests" : "Search an injury, structure or test"
+    placeholder: window.innerWidth < 520 ? "Search conditions or tests" : "Search a condition, structure or test"
   });
   const form = h("form", {
-    class: "hm-search", role: "search", "aria-label": "Search injuries",
+    class: "hm-search", role: "search", "aria-label": "Search conditions",
     on: {
       submit: (e) => {
         e.preventDefault();
@@ -139,7 +142,7 @@ function buildLede(ctx) {
       }
     }
   },
-  h("label", { class: "visually-hidden", for: "hm-q" }, "Search injuries, structures or tests"),
+  h("label", { class: "visually-hidden", for: "hm-q" }, "Search conditions, structures or tests"),
   h("span", { class: "hm-search__icon" }, icon("search", { size: 22 })),
   input,
   h("button", { class: "btn btn--primary btn--lg hm-search__go", type: "submit" }, "Search"));
@@ -148,10 +151,10 @@ function buildLede(ctx) {
   const mapSlot = h("div", { class: "hm-map", "aria-label": "Body map" });
 
   const left = h("div", { class: "hm-lede__main" },
-    h("p", { class: "eyebrow hm-eyebrow" }, "Evidence-based injury education for physiotherapists"),
-    h("h1", { class: "hm-h1", tabindex: "-1" }, "Every injury, from mechanism to rehab: ", h("span", { class: "hm-h1__em" }, "explained, animated, referenced.")),
+    h("p", { class: "eyebrow hm-eyebrow" }, "Evidence-based education for physiotherapists"),
+    h("h1", { class: "hm-h1", tabindex: "-1" }, "Every condition, from mechanism to rehab: ", h("span", { class: "hm-h1__em" }, "explained, animated, referenced.")),
     h("p", { class: "lead hm-lede__lead" },
-      "See how an injury happens, what changes in the tissue, how long healing takes, how to assess it and how to rehabilitate it, with every claim traced to a verified PubMed reference."),
+      "From a sprained ankle to stroke, COPD and intensive care: how it happens, what changes in the body, how long recovery takes, how to assess it and how to rehabilitate it, with every claim traced to a verified PubMed reference."),
     form,
     tryRow,
     h("div", { class: "hm-cta cluster" },
@@ -200,7 +203,7 @@ async function mountMap(slot, counts, ctx) {
       h("p", { class: "eyebrow" }, "Browse by body map"),
       h("div", { class: "cluster cluster--sm", role: "group", "aria-label": "Body map view" }, toggles)),
     holder,
-    h("p", { class: "hm-map__cap small muted" }, "Select a region to see its injuries. Numbers show how many are in the library."));
+    h("p", { class: "hm-map__cap small muted" }, "Select a region to see its conditions. Numbers show how many are in the library. For stroke, heart, lung and ward conditions, use the categories below."));
   draw();
 }
 
@@ -216,10 +219,10 @@ function statsStrip() {
   const item = (k, label, extra) => h("div", { class: "hm-stat" }, h("dt", { class: "hm-stat__l" }, label), cells[k], extra || null);
   const el = h("section", { class: "hm-stats", "aria-label": "Library at a glance" },
     h("dl", { class: "hm-stats__grid" },
-      item("injuries", "Injuries", sub.injuries),
+      item("injuries", "Conditions", sub.injuries),
       item("refs", "Verified references"),
       item("anim", "Animated explainers"),
-      item("regions", "Body regions covered")));
+      item("regions", "Regions and systems")));
   return {
     el,
     fill({ entries, meta }) {
@@ -229,9 +232,30 @@ function statsStrip() {
       const refTotal = Number.isFinite(meta.references) ? meta.references : entries.reduce((a, e) => a + (e.refCount || 0), 0);
       cells.refs.textContent = refTotal.toLocaleString("en-AU");
       cells.anim.textContent = String(entries.filter((e) => e.hasAnimation).length);
-      cells.regions.textContent = `${new Set(entries.map((e) => e.region)).size} of ${ALL_REGIONS.length}`;
+      cells.regions.textContent = `${new Set(entries.map((e) => e.region)).size} of ${REGIONS.length}`;
     }
   };
+}
+
+/* ------------------------------------------------------------------ categories */
+function buildCategories(entries, counts) {
+  const cards = CATEGORIES.map((c) => {
+    const n = entries.filter((e) => categoriesOf(e).includes(c)).length;
+    const groups = CATEGORY_GROUPS[c].map(([loc, label]) => {
+      // body areas (lower limb…) hold several regions; the medical groups are regions themselves
+      const has = c === "musculoskeletal" || counts[loc];
+      return h("li", null, has ? h("a", { href: `#library.${c}.${loc}` }, label) : h("span", { class: "is-soon" }, label));
+    });
+    return h("article", { class: ["hm-cat", !n && "is-empty"] },
+      h("div", { class: "hm-cat__head" }, h("span", { class: "hm-cat__icon" }, icon(CATEGORY_ICONS[c], { size: 26 })),
+        h("span", { class: "hm-cat__n num" }, n ? plural(n, "page") : "Coming soon")),
+      h("h3", { class: "hm-cat__t" }, h("a", { href: `#library.${c}` }, CATEGORY_LABELS[c])),
+      h("p", { class: "hm-cat__d" }, CATEGORY_DESCRIPTIONS[c]),
+      h("ul", { class: "hm-cat__groups", role: "list", "aria-label": `${CATEGORY_LABELS[c]} groups` }, groups));
+  });
+  return h("section", { class: "hm-section", "aria-labelledby": "hm-cats-h" },
+    h("div", { class: "hm-section__head" }, h("h2", { id: "hm-cats-h" }, "Browse by category"), arrowLink("#library", "All conditions")),
+    h("div", { class: "hm-cats" }, cards));
 }
 
 /* ------------------------------------------------------------------ regions */
@@ -242,24 +266,27 @@ function buildRegions(counts) {
       ? h("a", { class: "hm-area__name", href: `#library.${a.id}` }, a.label)
       : h("span", { class: "hm-area__name" }, a.label);
     return h("div", { class: "hm-area" },
-      h("div", { class: "hm-area__head" }, head, h("span", { class: "hm-area__total num", "aria-label": plural(total, "injury", "injuries") }, String(total))),
+      h("div", { class: "hm-area__head" }, head, h("span", { class: "hm-area__total num", "aria-label": plural(total, "condition") }, String(total))),
       h("ul", { class: "hm-area__list", role: "list" }, a.regions.map((r) => {
         const n = counts[r] || 0;
-        return h("li", null, h("a", { class: ["hm-region", !n && "is-empty"], href: `#library.${r}`, "aria-label": `${regionLabel(r)}: ${plural(n, "injury", "injuries")}` },
+        return h("li", null, h("a", { class: ["hm-region", !n && "is-empty"], href: `#library.${r}`, "aria-label": `${regionLabel(r)}: ${plural(n, "condition")}` },
           h("span", { class: "hm-region__n" }, regionLabel(r)), h("span", { class: "hm-region__c num" }, String(n))));
       })));
   });
   return h("section", { class: "hm-section", "aria-labelledby": "hm-regions-h" },
     h("div", { class: "hm-section__head" },
-      h("h2", { id: "hm-regions-h" }, "Browse by body region"),
-      arrowLink("#library", "All injuries")),
+      h("h2", { id: "hm-regions-h" }, "Musculoskeletal, by body region"),
+      arrowLink("#library.musculoskeletal", "All musculoskeletal")),
     h("div", { class: "hm-areas" }, cols));
 }
 
 /* ------------------------------------------------------------------ featured + recent */
 function pickFeatured(entries) {
   const score = (e) => (e.hasAnimation ? 1000 : 0) + (e.refCount || 0);
-  return [...entries].sort((a, b) => score(b) - score(a) || String(a.name).localeCompare(String(b.name))).slice(0, 4);
+  const ranked = [...entries].sort((a, b) => score(b) - score(a) || String(a.name).localeCompare(String(b.name)));
+  // the best page of each category first, so the front page shows the whole scope, then the next best overall
+  const firsts = CATEGORIES.map((c) => ranked.find((e) => mainCategoryOf(e) === c)).filter(Boolean);
+  return [...new Set([...firsts, ...ranked])].slice(0, 4);
 }
 
 function factList(e, labels = ["Typical recovery", "Key test", "Peak age"]) {
@@ -273,7 +300,7 @@ function leadFeature(e) {
   const href = `#injury.${e.id}`;
   return h("article", { class: "hm-feature" },
     h("div", { class: "hm-feature__text" },
-      h("p", { class: "eyebrow" }, e.hasAnimation ? "Featured · animated explainer" : "Featured injury"),
+      h("p", { class: "eyebrow" }, e.hasAnimation ? "Featured · animated explainer" : "Featured condition"),
       h("h3", { class: "hm-feature__title" }, h("a", { href }, e.name)),
       h("p", { class: "hm-feature__sum" }, e.summary),
       factList(e),
@@ -330,8 +357,8 @@ function buildSequence() {
   const exampleSlot = h("p", { class: "hm-seq__example" });
   const el = h("section", { class: "hm-section hm-seq", "aria-labelledby": "hm-seq-h" },
     h("div", { class: "hm-section__head" },
-      h("h2", { id: "hm-seq-h" }, "How each injury is explained"),
-      h("p", { class: "hm-section__sub" }, "Every injury page follows the same order, so you can find what you need and compare injuries like for like.")),
+      h("h2", { id: "hm-seq-h" }, "How each condition is explained"),
+      h("p", { class: "hm-section__sub" }, "Every page follows the same order, so you can find what you need and compare conditions like for like.")),
     h("ol", { class: "hm-steps" }, items),
     exampleSlot);
   return {
@@ -360,7 +387,7 @@ function miniTimeline() {
   return h("figure", { class: "hm-mini-tl" },
     h("div", { class: "hm-mini-tl__rows", "aria-hidden": "true" }, rows,
       h("div", { class: "hm-mini-tl__axis" }, ticks.map(([d, t]) => h("span", { style: { left: `${pos(d)}%` } }, t)))),
-    h("figcaption", { class: "small muted" }, "Typical phase timings on a log scale: inflammatory, proliferative or repair, then remodelling. Ranges vary with injury, site, age and health."));
+    h("figcaption", { class: "small muted" }, "Typical phase timings on a log scale: inflammatory, proliferative or repair, then remodelling. Ranges vary with the injury, site, age and health."));
 }
 
 function buildHealing() {
@@ -422,13 +449,13 @@ export async function render(main, params, ctx) {
   for (const e of entries) counts[e.region] = (counts[e.region] || 0) + 1;
 
   stats.fill({ entries, meta: meta || {} });
-  regionsHost.replaceChildren(buildRegions(counts));
+  regionsHost.replaceChildren(...[failed ? null : buildCategories(entries, counts), buildRegions(counts)].filter(Boolean));
   mountMap(lede.mapSlot, counts, ctx);
 
   if (failed) {
     const retry = h("a", { href: "#home", on: { click: (ev) => { ev.preventDefault(); if (ctx.router.reload) ctx.router.reload(); else location.reload(); } } }, "try again");
     featured.querySelector(".hm-feature-body").replaceChildren(h("div", { class: "callout callout--warn", role: "alert" },
-      h("p", { class: "callout__title" }, "The injury index did not load"),
+      h("p", { class: "callout__title" }, "The library did not load"),
       h("p", null, "Check your connection and ", retry, ".")));
     return;
   }

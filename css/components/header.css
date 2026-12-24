@@ -104,7 +104,8 @@
 .site-nav .cm .cm__sub.is-soon { color: var(--ink-3); }
 .cm__soon { font-size: var(--fs-xs); font-weight: 400; color: var(--ink-3); }
 .site-nav .cm a:hover .cm__name, .site-nav .cm .cm__sub:hover, .site-nav .cm .cm__all:hover span:first-of-type { text-decoration: underline; text-underline-offset: 0.2em; }
-.site-nav .cm a[aria-current="page"] { background: var(--accent-soft); color: var(--ink); }
+.site-nav .cm a[aria-current="page"] { background: none; color: var(--accent); }
+.site-nav .cm .cm__sub[aria-current="page"] { color: var(--ink); font-weight: 700; }
 .site-nav .cm .cm__all { gap: var(--sp-2); font-size: var(--fs-sm); font-weight: 600; color: var(--accent); }
 .cm__all .cm__count { margin-left: var(--sp-1); }
 
@@ -186,7 +187,8 @@
   .cm__cats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-5); }
   .site-nav .cm__cat { display: block; }
   .cm__cat { padding-top: var(--sp-2); border-top: 2px solid var(--ink); }
-  .site-nav .cm .cm__main { flex-wrap: wrap; min-height: 3.1rem; align-content: flex-start; }
+  .site-nav .cm .cm__main { flex-wrap: wrap; min-height: 3.4rem; align-content: flex-start; }
+  .cm__main .cm__icon { align-self: flex-start; }
   .cm__main .cm__name { flex: 1 1 0; }
   .cm__main .cm__count { padding-top: 0.2em; align-self: flex-start; }
   .cm__desc { min-height: 4.35em; }

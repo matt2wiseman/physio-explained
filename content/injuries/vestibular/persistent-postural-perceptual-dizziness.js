@@ -12,7 +12,7 @@ export default {
   urgency: "routine",
   summary: "Dizziness or unsteadiness on most days for 3 months or more, worse when upright, moving or in busy visual places. A positive, treatable diagnosis, not a structural or psychiatric one.",
   keyFacts: [
-    { label: "Typical recovery", value: "Often persists without treatment [r1]; rehabilitation, medication and talking therapy can reduce disability, though evidence certainty is low to moderate [r2,r3]" },
+    { label: "Typical recovery", value: "Often persists without treatment [r1]; rehabilitation, medication and talking therapy can reduce disability, though evidence certainty is very low to moderate [r2,r3]" },
     { label: "Key test", value: "No laboratory test. Diagnosis needs all of the Bárány Society criteria A–E from the history [r1]" },
     { label: "Duration", value: "Symptoms on most days for 3 months or more [r1]" },
     { label: "Incidence", value: "Population frequency unknown; related diagnoses made up 15–20% of people seen for vestibular symptoms at specialist centres [r1]" },
@@ -200,7 +200,7 @@ export default {
   management: {
     principles: "Give a positive, plain-language diagnosis; the symptoms are real and the system can be retrained. Combine vestibular rehabilitation with psychological therapy and medication where appropriate, and treat coexisting disorders. Progress gently: doses that cause large flares tend to reinforce avoidance (clinical convention).",
     medical: [
-      { name: "SSRIs or SNRIs", description: "Commonly prescribed. A Cochrane review found no eligible placebo-controlled trials [r8]; a later meta-analysis with other comparisons found SSRIs plus rehabilitation better than either alone [r2]. Physio note: early nausea or dizziness can affect adherence.", evidence: "limited", recommendation: "consider", refs: ["r2", "r8"] },
+      { name: "SSRIs or SNRIs", description: "Commonly prescribed. A Cochrane review found no eligible placebo-controlled trials [r8]; a later meta-analysis with other comparisons found SSRIs plus rehabilitation better than either alone [r2]. Physio note: early nausea or dizziness can affect adherence; report worsening mood or thoughts of self-harm to the prescriber promptly.", evidence: "limited", recommendation: "consider", refs: ["r2", "r8"] },
       { name: "Cognitive behavioural therapy", description: "Adding CBT to other treatment improved disability and anxiety in a meta-analysis of six trials [r3].", evidence: "limited", recommendation: "recommended", refs: ["r3"] },
       { name: "Vestibular suppressant medicines", description: "Not a treatment for PPPD; sedation may slow adaptation.", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
     ],
@@ -222,7 +222,7 @@ export default {
   },
 
   rehab: {
-    overview: "Start at a level the person can do without a large flare, then increase one thing at a time: duration, complexity, visual load or attention demands. A common clinical convention is to keep the rise within about 2 points on a 0–10 scale, settling within 30 minutes.",
+    overview: "Start at a level the person can do without a large flare, then increase one thing at a time: duration, complexity, visual load or attention demands. A common clinical convention is to keep the rise within about 2 points on a 0–10 scale, settling within 30 minutes. Doses below are also conventions.",
     stages: [
       {
         name: "Settle and understand",
@@ -278,7 +278,7 @@ export default {
   clinicalPearls: [
     "It is a positive diagnosis from the history, not what is left when tests are normal [r1].",
     "PPPD can coexist with BPPV, migraine or vestibular loss; treat each [r1].",
-    "Many people describe supermarkets and scrolling screens as the worst [r1].",
+    "Supermarkets and scrolling screens are typical visual aggravators [r1].",
     "Watch how the person walks when distracted (clinical observation)."
   ],
   related: ["vestibular-migraine", "vestibular-neuritis", "bppv", "persisting-post-concussion-symptoms", "functional-neurological-disorder"],

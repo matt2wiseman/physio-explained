@@ -14,7 +14,7 @@ export default {
   keyFacts: [
     { label: "Typical recovery", value: "A long-term episodic condition. Attacks last from 5 minutes to 72 hours; some people take up to four weeks to recover fully from one [r1]" },
     { label: "Key test", value: "No test confirms it. Diagnosis uses the Bárány Society and International Headache Society criteria: at least 5 episodes, a migraine history and migraine features in at least half [r1]" },
-    { label: "Incidence", value: "Affects between 1% and 2.7% of the general population; about 65–85% of patients are female [r1]" },
+    { label: "Prevalence", value: "Affects between 1% and 2.7% of the general population; about 65–85% of patients are female [r1]" },
     { label: "Imaging", value: "Not used to make the diagnosis. Investigations are used to exclude other causes [r1]" },
     { label: "Physiotherapy", value: "Vestibular rehabilitation lowers Dizziness Handicap Inventory scores in pooled studies, with very high heterogeneity [r2,r3]" }
   ],
@@ -168,8 +168,8 @@ export default {
       "Tolerance of head turns while walking and of busy visual environments"
     ],
     specialTests: [
-      { name: "Dix-Hallpike and supine roll tests", purpose: "Detect benign paroxysmal positional vertigo as the cause or a coexisting problem", procedure: "Move the person into head-hanging or side-rolled positions while watching the eyes. Screen the neck first.", positive: "Brief, fatiguing positional nystagmus with vertigo suggests BPPV; persistent low-velocity nystagmus fits vestibular migraine better [r1].", refs: ["r1"] },
-      { name: "HINTS (head impulse, nystagmus, test of skew)", purpose: "In acute continuous vertigo with nystagmus, screen for stroke", procedure: "Trained clinician performs a head impulse test, checks gaze-evoked nystagmus and covers each eye alternately.", positive: "A normal head impulse test, direction-changing nystagmus or skew deviation points to stroke.", sensitivity: "100% for stroke in high-risk acute vestibular syndrome", specificity: "96%", refs: ["r11"] },
+      { name: "Dix-Hallpike and supine roll tests", purpose: "Detect benign paroxysmal positional vertigo as the cause or a coexisting problem", procedure: "Move the person into head-hanging or side-rolled positions while watching the eyes. Screen the neck first.", positive: "Brief, fatiguing positional nystagmus with vertigo suggests BPPV; persistent low-velocity nystagmus can fit vestibular migraine [r1] but also occurs with central lesions, so needs medical review if new or unexplained.", refs: ["r1"] },
+      { name: "HINTS (head impulse, nystagmus, test of skew)", purpose: "In acute continuous vertigo with nystagmus, screen for stroke", procedure: "Trained clinician performs a head impulse test, checks gaze-evoked nystagmus and covers each eye alternately.", positive: "A normal head impulse test, direction-changing nystagmus or skew deviation points to stroke. A peripheral-looking result from an untrained examiner does not exclude it.", sensitivity: "100% for stroke in high-risk acute vestibular syndrome (specialist examiners)", specificity: "96%", refs: ["r11"] },
       { name: "Vestibular and ocular motor screening", purpose: "Find which movements and visual tasks provoke symptoms so exercise can be dosed", procedure: "Rate symptoms 0–10 before and after pursuit, saccades, gaze stability and visual motion tasks.", positive: "Symptom rise or abnormal eye movement; used to plan, not to diagnose.", refs: [] }
     ],
     clinicalRules: [
@@ -228,7 +228,7 @@ export default {
   },
 
   rehab: {
-    overview: "Start between attacks, at a low dose, and progress by symptom response. The working rule of keeping the rise in symptoms mild (for example no more than 3 points on a 0–10 scale) and settled within about 20–30 minutes is a clinical convention. During a severe attack, pause exercise; restart at a lower level afterwards.",
+    overview: "Start between attacks, at a low dose, and progress by symptom response. The working rule of keeping the rise in symptoms mild (for example no more than 3 points on a 0–10 scale) and settled within about 20–30 minutes is a clinical convention, as are the doses below. During a severe attack, pause exercise; restart at a lower level afterwards.",
     stages: [
       {
         name: "Calm and map",

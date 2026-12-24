@@ -1,10 +1,13 @@
-// Injury page — route #injury.<id>[.<section>]   OWNER: P4
+// Condition page — route #injury.<id>[.<section>]   OWNER: P4
 // The most important page on the site: every schema field, rendered for a clinician who needs
 // "what are the key tests?" or "when can they run?" in seconds.
 //
 // Robustness: teammates' modules (dom utils, store, widgets, animation engine) are loaded dynamically
 // and every integration has a built-in fallback, so the page never breaks if one is missing or throws.
 // All content is inserted as text nodes (never as HTML).
+//
+// Wording: musculoskeletal pages talk about injuries. Pages whose main category is neurological, cardiorespiratory or
+// hospital use MED (headings) and WORDS.med (labels) instead. Section ids, and so links, are the same everywhere.
 
 import { evidenceBadge, EVIDENCE_LEVELS } from "../components/evidence-badge.js";
 import { referenceList, REF_TYPE_LABELS } from "../components/references.js";
@@ -23,18 +26,47 @@ const SECTIONS = [
   ["assessment", "Assessment", "Assessment"],
   ["differentials", "Differentials", "Differential diagnosis"],
   ["red-flags", "Red flags", "Red flags"],
+  ["safety", "Safety", "Safety: before you treat, and when to stop"],
   ["management", "Management", "Management"],
   ["rehab", "Rehabilitation", "Rehabilitation"],
   ["return-to-sport", "Return to sport", "Return to sport"],
   ["prognosis", "Prognosis", "Prognosis"],
   ["prevention", "Prevention", "Prevention"],
   ["pearls", "Clinical pearls", "Clinical pearls"],
-  ["related", "Related", "Related injuries"],
+  ["related", "Related", "Related conditions"],
   ["references", "References", "References"]
 ];
+const MED = {
+  mechanism: ["How it develops", "How it develops"],
+  timeframes: ["Course", "Course & timeframes"],
+  "return-to-sport": ["Return to activity", "Return to activity"]
+};
+const WORDS = {
+  msk: {
+    thing: "injury", cause: "Mechanism", tests: "Special tests", testsLong: "Special tests", imaging: "Imaging", when: "When to image",
+    steps: "How it happens, step by step", variants: "Other mechanisms", back: "Return to sport", backCrit: "RTS criteria", phases: "Healing phases",
+    neuro: "Neurological", functional: "Functional tests", times: "Timeframes", medical: "Medical & surgical",
+    damage: ["Tissue", "Tissue damage", "What fails, and why"], structures: ["Joint & region", "Structures injured", "What else is hurt"],
+    muscles: "How the muscles react", systems: "Effects beyond the tissue",
+    pathoIntro: "Read from the damaged tissue outwards: what fails, what else is hurt, how the muscles respond, what the cells do over time, and how the whole person is affected.",
+    fallback: "The mechanism, step by step:", full: "Read the full mechanism"
+  },
+  med: {
+    thing: "condition", cause: "Cause", tests: "Tests", testsLong: "Tests and measures", imaging: "Investigations", when: "When it is used",
+    steps: "How it develops, step by step", variants: "Types and other causes", back: "Return to activity", backCrit: "Return criteria", phases: "Phases of recovery",
+    neuro: "Neurological examination", functional: "Function and mobility", times: "Course", medical: "Medical & surgical",
+    damage: ["Tissue", "What goes wrong", "What fails, and why"], structures: ["Organ & region", "Structures affected", "Where the effects are"],
+    muscles: "How muscles and movement change", systems: "Effects on the whole person",
+    pathoIntro: "Read from the affected tissue outwards: what goes wrong, which structures are affected, how muscles and movement change, what the cells do over time, and how the whole person is affected.",
+    fallback: "How it develops, step by step:", full: "Read how it develops"
+  }
+};
+let W = WORDS.msk; // wording for the page being shown; set by render()
+const isMed = () => W === WORDS.med;
+
 // Sub-anchors shown in the desktop table of contents for the busiest sections.
 const SUBNAV = {
-  assessment: [["assessment-tests", "Special tests"], ["assessment-imaging", "Imaging"]],
+  assessment: [["assessment-tests", "tests"], ["assessment-imaging", "imaging"]],
   management: [["management-medical", "Medical"], ["management-physio", "Physiotherapy"]]
 };
 
@@ -63,6 +95,12 @@ const URGENCY = {
   emergency: { title: "Emergency", text: "Needs same-day medical or emergency department assessment. Do not start rehabilitation until serious injury is excluded.", icon: "alert" }
 };
 
+const URGENCY_MED = {
+  urgent: "Needs prompt medical review. Check the red flags and the safety section before you treat.",
+  emergency: "Needs emergency medical assessment. Do not start treatment until the medical team has assessed the patient and agreed that it is safe."
+};
+const HEALING_PAGES = new Set(["ligament", "tendon", "muscle", "bone", "cartilage", "nerve", "disc", "meniscus", "joint-capsule", "labrum"]);
+
 const SVGNS = "http://www.w3.org/2000/svg";
 const ICONS = {
   bookmark: "M6.5 3.5h11v17l-5.5-4-5.5 4z",
@@ -70,6 +108,8 @@ const ICONS = {
   link: "M10.6 13.4a3.6 3.6 0 0 0 5.1 0l3.1-3.1a3.6 3.6 0 0 0-5.1-5.1l-1.2 1.2M13.4 10.6a3.6 3.6 0 0 0-5.1 0l-3.1 3.1a3.6 3.6 0 0 0 5.1 5.1l1.2-1.2",
   warning: "M12 3.8 2.8 19.8h18.4zM12 9.8v4.6M12 17v.2",
   alert: "M12 2.8a9.2 9.2 0 1 0 0 18.4 9.2 9.2 0 0 0 0-18.4zM12 7.4v6.2M12 16.6v.2",
+  shield: "M12 3l7.5 2.8v5.4c0 4.6-3 8-7.5 9.8-4.5-1.8-7.5-5.2-7.5-9.8V5.8zM8.8 12l2.3 2.3 4.3-4.6",
+  stop: "M8.3 3.5h7.4l4.8 4.8v7.4l-4.8 4.8H8.3l-4.8-4.8V8.3zM8.5 12h7",
   check: "M5 12.5 9.8 17 19 7.5",
   chevron: "M9.5 6l6 6-6 6",
   play: "M8 5.5v13l10-6.5z",
@@ -81,7 +121,7 @@ const ICONS = {
 
 let S = null;                     // per-render state (null when destroyed)
 const nameCache = new Map();      // id → display name, for title()
-const missing = new Set();        // ids that failed to load (title → "Injury not found")
+const missing = new Set();        // ids that failed to load (title → "Condition not found")
 
 /* ------------------------------------------------------------------ tiny DOM helpers (self-contained) */
 
@@ -359,13 +399,13 @@ function splitStat(s) {
 
 /* ------------------------------------------------------------------ header */
 
-function buildHeader(inj, T, store, dom, cleanup) {
+function buildHeader(inj, T, store, dom, cleanup, cat) {
   const maps = { region: dom?.REGION_LABELS, tissue: dom?.TISSUE_LABELS, onset: dom?.ONSET_LABELS, mechanism: dom?.MECHANISM_LABELS };
   const regionLabel = label("region", inj.region, maps);
   const crumbs = el("nav", { class: "inj-crumbs", "aria-label": "Breadcrumb" },
     el("ol", null,
-      el("li", null, el("a", { href: "#library" }, "Library")),
-      inj.region ? el("li", null, el("a", { href: `#library.${inj.region}` }, regionLabel)) : null,
+      el("li", null, isMed() ? el("a", { href: `#library.${cat}` }, dom?.CATEGORY_LABELS?.[cat] || humanise(cat)) : el("a", { href: "#library" }, "Library")),
+      inj.region ? el("li", null, el("a", { href: isMed() ? `#library.${cat}.${inj.region}` : `#library.${inj.region}` }, regionLabel)) : null,
       el("li", null, el("span", { "aria-current": "page" }, inj.shortName || inj.name))));
 
   const aka = arr(inj.aka).length
@@ -383,19 +423,20 @@ function buildHeader(inj, T, store, dom, cleanup) {
     : el("span", { class: `inj-chip ${cls}` }, text));
   const sports = arr(inj.sports);
   const tags = el("div", { class: "inj-tags" },
-    group("Region", inj.region ? [chip(regionLabel, "inj-chip--region", `#library.${inj.region}`, `Browse ${regionLabel} injuries`)] : []),
-    group("Tissue", arr(inj.tissues).map((t, i) => chip(label("tissue", t, maps), `inj-chip--tissue${i === 0 ? " is-primary" : ""}`, `#healing.${t}`, `How ${label("tissue", t, maps).toLowerCase()} heals`))),
+    group(isMed() ? "Group" : "Region", inj.region ? [chip(regionLabel, "inj-chip--region", `#library.${inj.region}`, `Browse ${regionLabel}`)] : []),
+    group("Tissue", arr(inj.tissues).map((t, i) => chip(label("tissue", t, maps), `inj-chip--tissue${i === 0 ? " is-primary" : ""}`, isMed() && !HEALING_PAGES.has(t) ? null : `#healing.${t}`, isMed() && !HEALING_PAGES.has(t) ? null : `How ${label("tissue", t, maps).toLowerCase()} heals`))),
     group("Onset", inj.onset ? [chip(label("onset", inj.onset, maps), "inj-chip--plain")] : []),
-    group("Mechanism", arr(inj.mechanismType).map((m) => chip(label("mechanism", m, maps), "inj-chip--plain"))),
+    group(W.cause, arr(inj.mechanismType).map((m) => chip(label("mechanism", m, maps), "inj-chip--plain"))),
     group("Sports", sports.map((s) => chip(cap(s), "inj-chip--quiet")), "inj-tags__group--sports"));
 
   const urg = URGENCY[inj.urgency];
   const banner = urg
-    ? el("div", { class: `inj-urgency inj-urgency--${inj.urgency}`, role: "note", "aria-label": `${urg.title} injury` },
+    ? el("div", { class: `inj-urgency inj-urgency--${inj.urgency}`, role: "note", "aria-label": `${urg.title} ${W.thing}` },
       el("span", { class: "inj-urgency__icon" }, icon(urg.icon, 22)),
       el("p", { class: "inj-urgency__text" },
-        el("strong", null, urg.title + ". "), urg.text, " ",
-        has(inj.redFlags) ? el("a", { href: `#injury.${inj.id}.red-flags`, class: "inj-urgency__link" }, "See red flags") : null))
+        el("strong", null, urg.title + ". "), isMed() ? URGENCY_MED[inj.urgency] : urg.text, " ",
+        has(inj.redFlags) ? el("a", { href: `#injury.${inj.id}.red-flags`, class: "inj-urgency__link" }, "See red flags") : null,
+        isMed() && hasSafety(inj) ? [" · ", el("a", { href: `#injury.${inj.id}.safety`, class: "inj-urgency__link" }, "Safety checks")] : null))
     : null;
 
   const summary = has(inj.summary) ? el("p", { class: "inj-summary" }, str(inj.summary)) : null;
@@ -481,7 +522,7 @@ function buildHero(inj, T) {
     stage,
     el("figcaption", { class: "inj-anim__cap", id: "inj-anim-cap" },
       el("span", { class: "inj-anim__kicker" }, "Animated explainer"),
-      el("span", { class: "inj-anim__title" }, str(anim?.title) || `How ${inj.shortName || inj.name} happens`)));
+      el("span", { class: "inj-anim__title" }, str(anim?.title) || `How ${inj.shortName || inj.name} ${isMed() ? "develops" : "happens"}`)));
 
   const facts = arr(inj.keyFacts);
   const aside = el("aside", { class: "inj-facts", "aria-labelledby": "inj-facts-h" },
@@ -491,9 +532,10 @@ function buildHero(inj, T) {
         el("dt", null, str(f.label)), el("dd", null, T.inline(f.value)))))
       : el("p", { class: "inj-muted" }, "No key facts recorded."),
     el("p", { class: "inj-facts__jump" },
-      quick(inj, "assessment-tests", "Special tests", has(inj.assessment?.specialTests)),
-      quick(inj, "timeframes", "Timeframes", true),
-      quick(inj, "return-to-sport", "RTS criteria", has(inj.returnToSport?.criteria)),
+      quick(inj, "safety", "Safety", hasSafety(inj)),
+      quick(inj, "assessment-tests", W.tests, has(inj.assessment?.specialTests)),
+      quick(inj, "timeframes", W.times, true),
+      quick(inj, "return-to-sport", W.backCrit, has(inj.returnToSport?.criteria)),
       quick(inj, "red-flags", "Red flags", has(inj.redFlags))));
   return { el: el("div", { class: "inj-hero" }, fig, aside), stage, fig };
 }
@@ -504,11 +546,17 @@ function quick(inj, target, text, show) {
 function animFallback(inj, reason) {
   const steps = arr(inj.mechanism?.sequence);
   return el("div", { class: "inj-anim__fallback" },
-    el("p", { class: "inj-anim__fb-title" }, reason || "The animation can't be shown here, so here is the mechanism step by step."),
+    el("p", { class: "inj-anim__fb-title" }, reason || "The animation can't be shown here, so here it is step by step."),
     steps.length
       ? el("ol", { class: "inj-anim__fb-steps" }, steps.map((s) => el("li", null, str(s).replace(/\s*\[r\d+(?:\s*,\s*r\d+)*\]/g, ""))))
       : null,
-    has(inj.mechanism) ? el("a", { class: "inj-jump", href: `#injury.${inj.id}.mechanism` }, "Read the full mechanism", icon("arrow", 14)) : null);
+    has(inj.mechanism) ? el("a", { class: "inj-jump", href: `#injury.${inj.id}.mechanism` }, W.full, icon("arrow", 14)) : null);
+}
+
+/** The player calls an unnamed first chapter "Mechanism"; on medical pages it is how the condition starts. */
+function named(anim) {
+  if (!isMed()) return anim;
+  return { ...anim, phases: anim.phases.map((p) => (p.kind === "moi" && !p.label ? { ...p, label: "How it develops" } : p)) };
 }
 
 async function mountHero(inj, stage, fig, token) {
@@ -521,14 +569,14 @@ async function mountHero(inj, stage, fig, token) {
     fig.classList.add("inj-anim--fallback");
     stage.replaceChildren(animFallback(inj, msg));
   };
-  if (!anim || !arr(anim.phases).length) return fail("No animation has been authored for this injury yet. The mechanism, step by step:");
+  if (!anim || !arr(anim.phases).length) return fail(`No animation has been made for this ${W.thing} yet. ${W.fallback}`);
   const mod = await tryImport("../anim/index.js", 8000);
   if (S !== token) return;
   const mount = pickFn(mod, "mountAnimation");
   if (!mount) return fail();
   try {
     stage.replaceChildren();
-    const player = mount(stage, anim, { autoplay: false, loop: false, showTitle: false });
+    const player = mount(stage, named(anim), { autoplay: false, loop: false, showTitle: false });
     token.player = player;
     stage.dataset.state = "ready";
     if (player?.ready && typeof player.ready.catch === "function") player.ready.catch((e) => { console.warn("[injury] player failed:", e?.message || e); fail(); });
@@ -572,17 +620,17 @@ function secMechanism(inj, T) {
   const seq = arr(m.sequence);
   const variants = arr(m.variants);
   // The step where the tissue actually fails gets the "tissue" emphasis (first match only).
-  const failAt = seq.findIndex((s) => /\b(ruptur|tear|tears|torn|fails?|failure|fractur|dislocat|avuls)/i.test(s));
+  const failAt = isMed() ? -1 : seq.findIndex((s) => /\b(ruptur|tear|tears|torn|fails?|failure|fractur|dislocat|avuls)/i.test(s));
   return [
     prose(T.block(m.summary)),
     seq.length ? [
-      h3("How it happens, step by step"),
+      h3(W.steps),
       el("ol", { class: "inj-steps" }, seq.map((s, i) => el("li", { class: `inj-steps__item${i === failAt ? " is-failure" : ""}` },
         el("span", { class: "inj-steps__n", "aria-hidden": "true" }, String(i + 1)),
         el("p", { class: "inj-steps__text" }, T.inline(s)))))
     ] : null,
     variants.length ? [
-      h3("Other mechanisms"),
+      h3(W.variants),
       el("dl", { class: "inj-variants" }, variants.map((v) => el("div", { class: "inj-variants__item" },
         el("dt", null, str(v.name)), el("dd", null, T.inline(v.description)))))
     ] : null
@@ -609,9 +657,9 @@ function secPatho(inj, T) {
         el("p", { class: "patho__q" }, question)),
       el("div", { class: "patho__content" }, content)));
 
-  if (has(p.tissueDamage)) layer(layers.length + 1, "Tissue", "Tissue damage", "What fails, and why", prose(T.block(p.tissueDamage)));
-  if (has(p.structures)) layer(layers.length + 1, "Joint & region", "Structures injured", "What else is hurt", dl(p.structures, (s) => s.name, (s) => s.effect, T, "inj-dl inj-dl--patho"));
-  if (has(p.muscles)) layer(layers.length + 1, "Muscle", "Muscle response", "How the muscles react", dl(p.muscles, (s) => s.name, (s) => s.effect, T, "inj-dl inj-dl--patho"));
+  if (has(p.tissueDamage)) layer(layers.length + 1, ...W.damage, prose(T.block(p.tissueDamage)));
+  if (has(p.structures)) layer(layers.length + 1, ...W.structures, dl(p.structures, (s) => s.name, (s) => s.effect, T, "inj-dl inj-dl--patho"));
+  if (has(p.muscles)) layer(layers.length + 1, "Muscle", "Muscle response", W.muscles, dl(p.muscles, (s) => s.name, (s) => s.effect, T, "inj-dl inj-dl--patho"));
   if (has(p.cellular)) {
     layer(layers.length + 1, "Cell", "Cellular timeline", "What the cells do, and when",
       el("ol", { class: "patho-cells" }, arr(p.cellular).map((c) => el("li", { class: `patho-cells__phase is-${phaseKind(c.phase)}` },
@@ -620,13 +668,13 @@ function secPatho(inj, T) {
         el("p", { class: "patho-cells__desc" }, T.inline(c.description))))));
   }
   if (has(p.systems)) {
-    layer(layers.length + 1, "Whole body", "Body systems", "Effects beyond the tissue",
+    layer(layers.length + 1, "Whole body", "Body systems", W.systems,
       el("dl", { class: "patho-sys" }, arr(p.systems).map((s) => el("div", { class: "patho-sys__item" },
         el("dt", null, str(s.system)), el("dd", null, T.inline(s.effect))))));
   }
   if (!layers.length) return [el("p", { class: "inj-muted" }, "Not yet documented.")];
   return [
-    el("p", { class: "patho-intro" }, "Read from the damaged tissue outwards: what fails, what else is hurt, how the muscles respond, what the cells do over time, and how the whole person is affected."),
+    el("p", { class: "patho-intro" }, W.pathoIntro),
     el("ol", { class: "patho", "aria-label": "Pathophysiology, from tissue to whole body" }, layers)
   ];
 }
@@ -652,12 +700,12 @@ function secGrading(inj, T) {
 function secTimeframes(inj, T, widgets) {
   const tf = inj.timeframes || {};
   const out = [prose(T.block(tf.summary))];
-  const w = tryWidget(widgets.healingTimeline, inj);
+  const w = tryWidget(widgets.healingTimeline, inj, { medical: isMed() });
   if (w) out.push(el("div", { class: "inj-widget inj-widget--timeline" }, w));
   else {
     const heal = arr(tf.healing);
     if (heal.length) {
-      out.push(h3("Healing phases"));
+      out.push(h3(W.phases));
       out.push(el("ol", { class: "inj-phases" }, heal.map((p) => el("li", { class: `inj-phases__item is-${phaseKind(p.phase)}` },
         el("span", { class: "inj-phases__time" }, fmtRange(p.startDay, p.endDay)),
         el("span", { class: "inj-phases__name" }, str(p.phase)),
@@ -678,9 +726,9 @@ function secTimeframes(inj, T, widgets) {
 }
 function rtsLine(inj, T, text, withLink = true) {
   return el("div", { class: "inj-rts-line" },
-    el("span", { class: "inj-rts-line__label" }, "Return to sport"),
+    el("span", { class: "inj-rts-line__label" }, W.back),
     el("p", { class: "inj-rts-line__text" }, T.inline(text),
-      withLink && has(inj.returnToSport?.criteria) ? [" ", el("a", { href: `#injury.${inj.id}.return-to-sport`, class: "inj-rts-line__link" }, "RTS criteria")] : null));
+      withLink && has(inj.returnToSport?.criteria) ? [" ", el("a", { href: `#injury.${inj.id}.return-to-sport`, class: "inj-rts-line__link" }, isMed() ? "See the criteria" : "RTS criteria")] : null));
 }
 
 function secPresentation(inj, T) {
@@ -724,7 +772,7 @@ function secAssessment(inj, T, widgets) {
   const a = inj.assessment || {};
   const groups = [
     ["subjective", "Subjective history"], ["observation", "Observation"], ["palpation", "Palpation"],
-    ["rangeOfMotion", "Range of motion"], ["strength", "Strength"], ["neuro", "Neurological"], ["functional", "Functional tests"]
+    ["rangeOfMotion", "Range of motion"], ["strength", "Strength"], ["neuro", W.neuro], ["functional", W.functional]
   ].filter(([k]) => has(a[k]));
   const out = [];
   if (groups.length) {
@@ -734,7 +782,7 @@ function secAssessment(inj, T, widgets) {
   }
   const tests = arr(a.specialTests);
   if (tests.length) {
-    out.push(h3("Special tests", "assessment-tests"));
+    out.push(h3(W.testsLong, "assessment-tests"));
     out.push(el("p", { class: "inj-sub" }, "Sn sensitivity · Sp specificity · LR likelihood ratio. Accuracy figures are shown only where a cited source reports them."));
     const w = tryWidget(widgets.specialTestsTable, tests, arr(inj.references));
     out.push(w ? el("div", { class: "inj-widget inj-widget--tests" }, w) : specialTestsFallback(tests, T));
@@ -748,8 +796,8 @@ function secAssessment(inj, T, widgets) {
     out.push(dl(a.outcomeMeasures, (r) => r.name, (r) => r.use, T, "inj-dl"));
   }
   if (has(a.imaging)) {
-    out.push(h3("Imaging", "assessment-imaging"));
-    out.push(table([{ label: "Modality", cls: "col-key" }, { label: "When to image" }, { label: "What it shows" }],
+    out.push(h3(W.imaging, "assessment-imaging"));
+    out.push(table([{ label: isMed() ? "Investigation" : "Modality", cls: "col-key" }, { label: W.when }, { label: "What it shows" }],
       arr(a.imaging).map((m) => [str(m.modality), T.inline(m.indication), T.inline(m.findings)]), { cls: "inj-table--imaging" }));
   }
   return out;
@@ -772,6 +820,26 @@ function secRedFlags(inj, T) {
   return [el("div", { class: "inj-redflags", role: "note", "aria-label": "Red flags" },
     el("p", { class: "inj-redflags__lead" }, icon("warning", 20), el("span", null, "Screen for these. If present, stop and refer for urgent medical assessment.")),
     el("ul", { class: "inj-redflags__list" }, arr(inj.redFlags).map((f) => el("li", null, T.inline(f)))))];
+}
+
+const hasSafety = (inj) => ["beforeTreatment", "stopCriteria", "precautions"].some((k) => has(inj.safety?.[k]));
+
+/** Checks before treating, stopping criteria and precautions: the part to re-read at the bedside. */
+function secSafety(inj, T) {
+  const sf = inj.safety || {};
+  const block = (key, cls, ic, title, sub) => (has(sf[key])
+    ? el("section", { class: `inj-safety__block inj-safety__block--${cls}`, "aria-labelledby": `safety-${cls}` },
+      el("h3", { class: "inj-safety__h", id: `safety-${cls}` }, icon(ic, 20), el("span", null, title)),
+      el("p", { class: "inj-sub" }, sub),
+      el("ul", { class: "inj-safety__list" }, arr(sf[key]).map((x) => el("li", null, T.inline(x)))))
+    : null);
+  return [
+    el("div", { class: "inj-safety" },
+      block("beforeTreatment", "before", "check", "Before you treat", "Check these first, every session"),
+      block("stopCriteria", "stop", "stop", "Stop if", "End the session, make the patient safe and escalate"),
+      block("precautions", "care", "warning", "Precautions", "Keep in mind throughout")),
+    el("p", { class: "inj-safety__note" }, el("strong", null, "Local policy, medical orders and the treating team’s limits for this patient take precedence."))
+  ];
 }
 
 function treatmentList(items, T) {
@@ -912,7 +980,7 @@ function buildFooter(inj) {
   return el("footer", { class: "inj-foot" },
     el("p", null,
       has(m.lastReviewed) ? ["Last reviewed ", el("time", { datetime: str(m.lastReviewed) }, str(m.lastReviewed)), ". "] : null,
-      "An educational resource for physiotherapists and students. It does not replace clinical assessment, local protocols or a surgeon’s instructions. ",
+      "An educational resource for physiotherapists and students. It does not replace clinical assessment, local protocols or the treating team’s instructions. ",
       el("a", { href: "#about" }, "Methods & disclaimer")));
 }
 
@@ -927,7 +995,7 @@ function buildToc(inj, present) {
     const subs = (SUBNAV[id] || []).filter(([sid]) => present.sub.has(sid));
     if (subs.length) {
       li.append(el("ol", { class: "inj-toc__sub" }, subs.map(([sid, lab]) => el("li", null,
-        el("a", { class: "inj-toc__sublink", href: `#injury.${inj.id}.${sid}`, "data-sub": sid }, lab)))));
+        el("a", { class: "inj-toc__sublink", href: `#injury.${inj.id}.${sid}`, "data-sub": sid }, W[lab] || lab)))));
     }
     ol.append(li);
   });
@@ -1114,7 +1182,7 @@ function backlinks(article, inj, present) {
 
 function skeleton() {
   return el("article", { class: "inj inj--loading", "aria-busy": "true" },
-    el("p", { class: "inj-sr", role: "status" }, "Loading injury…"),
+    el("p", { class: "inj-sr", role: "status" }, "Loading page…"),
     el("div", { class: "inj-skel", "aria-hidden": "true" },
       el("div", { class: "inj-skel__bar inj-skel__bar--crumb" }),
       el("div", { class: "inj-skel__bar inj-skel__bar--title" }),
@@ -1148,12 +1216,12 @@ function errorView(id, index, err) {
   const offline = err && !/404|not\s*found/i.test(String(err?.message || err)) && err?.name === "TypeError";
   return el("article", { class: "inj inj--error" },
     el("div", { class: "inj-error" },
-      el("p", { class: "inj-error__code", "aria-hidden": "true" }, id ? "No page" : "No injury"),
-      el("h1", { class: "inj-title", tabindex: "-1" }, id ? "We couldn’t find that injury" : "No injury selected"),
+      el("p", { class: "inj-error__code", "aria-hidden": "true" }, id ? "No page" : "Nothing selected"),
+      el("h1", { class: "inj-title", tabindex: "-1" }, id ? "We couldn’t find that condition" : "No condition selected"),
       el("p", { class: "inj-error__text" },
-        id ? ["There is no injury page for “", el("code", null, id), "”. ",
+        id ? ["There is no page for “", el("code", null, id), "”. ",
           offline ? "The content could not be loaded — check your connection and try again." : "It may still be in preparation, or the link may be mistyped."]
-          : "Choose an injury from the library or search for one."),
+          : "Choose a condition from the library or search for one."),
       sugg.length ? el("div", { class: "inj-error__sugg" },
         el("h2", { class: "inj-h3" }, "Did you mean"),
         el("ul", null, sugg.map((e) => el("li", null, el("a", { href: `#injury.${e.id}` }, str(e.name)))))) : null,
@@ -1166,8 +1234,8 @@ function errorView(id, index, err) {
 
 export const title = (params = []) => {
   const id = str(params[0]).toLowerCase();
-  if (!id) return "Injury";
-  return nameCache.get(id) || (missing.has(id) ? "Injury not found" : humanise(id));
+  if (!id) return "Condition";
+  return nameCache.get(id) || (missing.has(id) ? "Condition not found" : humanise(id));
 };
 
 export async function render(main, params = [], ctx = {}) {
@@ -1217,6 +1285,8 @@ export async function render(main, params = [], ctx = {}) {
   };
   const injuryCard = pickFn(cardMod, "injuryCard");
   const indexMap = Array.isArray(index) ? new Map(index.map((e) => [e.id, e])) : null;
+  const cat = injury.categories?.[0] || indexMap?.get(id)?.categories?.[0] || "musculoskeletal";
+  W = cat === "musculoskeletal" ? WORDS.msk : WORDS.med;
   const T = makeText(ctx, dom, injury);
   const inj = injury;
 
@@ -1233,6 +1303,7 @@ export async function render(main, params = [], ctx = {}) {
     assessment: !!inj.assessment,
     differentials: has(inj.differentials),
     "red-flags": has(inj.redFlags),
+    safety: hasSafety(inj),
     management: !!inj.management,
     rehab: has(inj.rehab?.overview) || has(inj.rehab?.stages),
     "return-to-sport": has(inj.returnToSport?.criteria) || has(inj.returnToSport?.tests) || has(inj.timeframes?.returnToSport),
@@ -1242,7 +1313,7 @@ export async function render(main, params = [], ctx = {}) {
     related: has(arr(inj.related).filter((r) => r !== inj.id)),
     references: has(inj.references)
   };
-  const present = SECTIONS.filter(([sid]) => content[sid]);
+  const present = SECTIONS.filter(([sid]) => content[sid]).map((x) => (isMed() && MED[x[0]] ? [x[0], ...MED[x[0]]] : x));
   present.sub = new Set([
     has(a.specialTests) && "assessment-tests", has(a.imaging) && "assessment-imaging",
     has(inj.management?.medical) && "management-medical", has(inj.management?.physio) && "management-physio"
@@ -1259,6 +1330,7 @@ export async function render(main, params = [], ctx = {}) {
     assessment: () => secAssessment(inj, T, widgets),
     differentials: () => secDifferentials(inj, T, indexMap),
     "red-flags": () => secRedFlags(inj, T),
+    safety: () => secSafety(inj, T),
     management: () => secManagement(inj, T),
     rehab: () => secRehab(inj, T, widgets),
     "return-to-sport": () => secRTS(inj, T),
@@ -1281,8 +1353,8 @@ export async function render(main, params = [], ctx = {}) {
   const hero = buildHero(inj, T);
   token.toc = buildToc(inj, present);
   const contentCol = el("div", { class: "inj-content" }, sections, buildFooter(inj));
-  const article = el("article", { class: "inj", "data-injury": inj.id, "data-urgency": inj.urgency || "routine", "data-region": inj.region || "" },
-    buildHeader(inj, T, store, dom, token.cleanup),
+  const article = el("article", { class: "inj", "data-injury": inj.id, "data-urgency": inj.urgency || "routine", "data-region": inj.region || "", "data-category": cat },
+    buildHeader(inj, T, store, dom, token.cleanup, cat),
     hero.el,
     el("div", { class: "inj-body" }, token.toc, contentCol));
 

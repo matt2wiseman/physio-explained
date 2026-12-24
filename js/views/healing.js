@@ -636,7 +636,7 @@ function renderPanel() {
     h("div", { class: "callout callout--tissue hl-watch" }, h("p", { class: "callout__title" }, icon("flag", { size: "1.05em" }), "Watch for"), h("p", null, fmt(v.watch))),
     h("div", { class: "hl-foot small" },
       h("p", null, h("span", { class: "hl-foot__k" }, "In this library: "),
-        related.length ? related.map((e, i) => [i ? ", " : "", h("a", { href: `#injury.${e.id}` }, e.shortName || e.name)]) : h("span", { class: "muted" }, "no published injuries involve this tissue yet.")),
+        related.length ? related.map((e, i) => [i ? ", " : "", h("a", { href: `#injury.${e.id}` }, e.shortName || e.name)]) : h("span", { class: "muted" }, "no published conditions involve this tissue yet.")),
       h("p", null, h("span", { class: "hl-foot__k" }, "Sources: "), cites.length ? cites.map((id, i) => [i ? ", " : "", h("a", { href: `#hl-ref-${id}` }, id.slice(1))]) : "see references")));
 
   panel.replaceChildren(

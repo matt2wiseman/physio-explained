@@ -3,13 +3,13 @@
 // and ctx.error (when relevant). Opened directly (#notfound) it behaves as "unknown".
 
 const VIEW_NAMES = {
-  home: "home page", library: "injury library", search: "search", injury: "injury page", bodymap: "body map",
-  compare: "compare view", saved: "saved injuries", healing: "healing science primer", glossary: "glossary", about: "about page"
+  home: "home page", library: "condition library", search: "search", injury: "condition page", bodymap: "body map",
+  compare: "compare view", saved: "saved conditions", healing: "healing science primer", glossary: "glossary", about: "about page"
 };
 
 const DESTINATIONS = [
-  ["#library", "Injury library", "Every published injury, filterable by region and tissue", "list"],
-  ["#bodymap", "Body map", "Find injuries by pointing at the body", "body"],
+  ["#library", "Condition library", "Every published condition, by category, region and tissue", "list"],
+  ["#bodymap", "Body map", "Find conditions by pointing at the body", "body"],
   ["#search", "Search", "Search names, synonyms, special tests and structures", "search"],
   ["#healing", "Healing science", "How ligament, tendon, muscle and bone heal", "layers"],
   ["#home", "Home", "Start again from the front page", "home"]

@@ -167,7 +167,7 @@ export function bodyMap(opts = {}) {
 
   const svg = h("svg", {
     class: `bm bm--${view}${compact ? " bm--compact" : ""}`, viewBox: `0 0 ${VIEWBOX[0]} ${VIEWBOX[1]}`,
-    role: "group", "aria-label": `Body map, ${view} view. Choose a region to see its injuries.`, "data-view": view,
+    role: "group", "aria-label": `Body map, ${view} view. Choose a region to see its conditions.`, "data-view": view,
     preserveAspectRatio: "xMidYMid meet"
   });
 
@@ -234,14 +234,14 @@ export function bodyMap(opts = {}) {
 
   /* ---- state */
   const countOf = (id) => counts.get(id) || 0;
-  const countText = (n) => (n === 1 ? "1 injury" : `${n} injuries`);
+  const countText = (n) => (n === 1 ? "1 condition" : `${n} conditions`);
   const max = () => Math.max(1, ...[...counts.values()].filter((n) => n > 0));
 
   function paint() {
     const m = max();
     for (const [id, { g }] of groups) {
       const n = countOf(id);
-      g.setAttribute("aria-label", `${labelFor(id)}, ${n ? countText(n) : "no injuries yet"}`);
+      g.setAttribute("aria-label", `${labelFor(id)}, ${n ? countText(n) : "no conditions yet"}`);
       g.setAttribute("aria-pressed", String(id === selected));
       g.classList.toggle("is-selected", id === selected);
       g.classList.toggle("has-count", n > 0);
@@ -271,7 +271,7 @@ export function bodyMap(opts = {}) {
   function showTip(id) {
     const item = groups.get(id); if (!item) return;
     const n = countOf(id);
-    const name = labelFor(id), cnt = n ? countText(n) : "No injuries yet";
+    const name = labelFor(id), cnt = n ? countText(n) : "No conditions yet";
     tipName.textContent = name; tipCount.textContent = cnt;
     const w = Math.max(bump(name, 6.1), bump(cnt, 5.8)) + 16;
     tipRect.setAttribute("width", fmt(w));

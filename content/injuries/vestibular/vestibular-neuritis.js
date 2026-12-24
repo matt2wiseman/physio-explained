@@ -16,9 +16,9 @@ export default {
     { label: "Key test", value: "Spontaneous, direction-fixed, horizontal-torsional nystagmus with a reduced vestibulo-ocular reflex on the affected side [r1]" },
     { label: "Peak age", value: "Usual onset 30–60 years, with no significant sex difference [r1]" },
     { label: "Incidence", value: "Annual incidence of 3.5 to 15.5 per 100,000 has been reported, though high-quality studies are lacking [r1]" },
-    { label: "Imaging", value: "Not routine in a clear peripheral picture; MRI confirms when the bedside eye examination is central or unclear [r3]" }
+    { label: "Imaging", value: "Not first-line if a HINTS-trained clinician finds a clearly peripheral pattern; MRI confirms when it is central or unclear [r3]" }
   ],
-  overview: "Vestibular neuritis, also called acute unilateral vestibulopathy, is an acute loss of balance-organ function on one side without central neurological or hearing signs. It causes continuous spinning or non-spinning vertigo with unsteadiness, nausea or vomiting and sometimes bouncing vision (oscillopsia) [r1]. Labyrinthitis is used for inflammation that also involves hearing, typically with hearing loss or tinnitus (clinical convention); those features are not part of vestibular neuritis [r1].\n\nThe most important job at first presentation is to exclude a posterior circulation stroke, which can look identical. A trained clinician can use the HINTS eye examination for this [r3,r4].\n\nPhysiotherapy is central to recovery. A clinical practice guideline found strong evidence that vestibular rehabilitation reduces symptoms and improves gaze, balance and function in people with vestibular hypofunction [r2]. It starts early, often on the ward or from the emergency department, and continues at home.",
+  overview: "Vestibular neuritis, also called acute unilateral vestibulopathy, is an acute loss of balance-organ function on one side without central neurological or hearing signs. It causes continuous spinning or non-spinning vertigo with unsteadiness, nausea or vomiting and sometimes bouncing vision (oscillopsia) [r1]. Labyrinthitis is used for inflammation that also involves hearing, typically with hearing loss or tinnitus (clinical convention); those features are not part of vestibular neuritis [r1].\n\nThe most important job at first presentation is to exclude a posterior circulation stroke, which can look identical. This page is marked emergency for that reason, not because neuritis itself is usually dangerous. A clinician trained in the HINTS eye examination can use it in people with continuous vertigo and nystagmus [r3,r4]. It is inaccurate in untrained hands [r3], so a physiotherapist without this training should not use it to rule out stroke.\n\nPhysiotherapy is central to recovery. A clinical practice guideline found strong evidence that vestibular rehabilitation reduces symptoms and improves gaze, balance and function in people with vestibular hypofunction [r2]. It starts early, often on the ward or from the emergency department, and continues at home.",
 
   epidemiology: {
     text: "No high-quality modern epidemiological studies exist. An annual incidence of 3.5 to 15.5 per 100,000 has been reported, and in a large series of more than 36,000 patients it was the sixth most common cause of vertigo or dizziness and the third most common peripheral vestibular disorder [r1]. Onset is usually between 30 and 60 years, with no significant sex difference, and reported recurrence ranges from 1.9% to 10.7% [r1].",
@@ -49,7 +49,7 @@ export default {
       { name: "Superior (most common)", description: "Affects the horizontal and anterior canal pathways; horizontal-torsional nystagmus [r1]." },
       { name: "Inferior (rare)", description: "Posterior canal pathway; vertical-torsional nystagmus, often mistaken for a central cause [r1]." },
       { name: "Total", description: "Both divisions of the vestibular nerve; mostly horizontal-torsional nystagmus [r1]." },
-      { name: "Labyrinthitis", description: "Inflammation of the labyrinth with hearing loss or tinnitus, sometimes ear pain; needs urgent ear review [r1]." }
+      { name: "Labyrinthitis", description: "Inflammation of the labyrinth with hearing loss or tinnitus, sometimes ear pain [r1]; needs urgent medical and ear review." }
     ]
   },
 
@@ -161,10 +161,10 @@ export default {
       "Static balance on firm and foam surfaces"
     ],
     specialTests: [
-      { name: "HINTS (head impulse, nystagmus, test of skew)", purpose: "Separate stroke from peripheral loss in acute continuous vertigo with nystagmus", procedure: "Trained clinician performs a head impulse test, checks nystagmus in left and right gaze and performs alternate cover testing.", positive: "Any one of: normal head impulse, direction-changing nystagmus or skew deviation suggests stroke [r4].", sensitivity: "100% for stroke in high-risk acute vestibular syndrome", specificity: "96%", refs: ["r4"] },
+      { name: "HINTS (head impulse, nystagmus, test of skew)", purpose: "Separate stroke from peripheral loss in acute continuous vertigo with nystagmus", procedure: "Only for continuous vertigo with spontaneous nystagmus. A trained clinician performs a head impulse test, checks nystagmus in left and right gaze and performs alternate cover testing.", positive: "Any one of: normal head impulse, direction-changing nystagmus or skew deviation suggests stroke [r4]. An abnormal head impulse alone does not exclude stroke. Accuracy figures come from one study of 101 patients with at least one stroke risk factor, examined by specialists [r4]; it is not reproduced by untrained examiners [r3].", sensitivity: "100% for stroke in high-risk acute vestibular syndrome (specialist examiners)", specificity: "96%", refs: ["r4", "r3"] },
       { name: "Bedside head impulse test", purpose: "Detect reduced vestibulo-ocular reflex", procedure: "Quick, small-amplitude head turn while the person fixes on your nose. Screen the neck first.", positive: "A catch-up saccade after turning toward the affected side. Sensitivity and specificity of the bedside version are low [r1].", refs: ["r1"] },
       { name: "Video head impulse test or caloric testing", purpose: "Document one-sided vestibular loss", procedure: "Performed by trained staff in a vestibular laboratory.", positive: "Reduced VOR gain or caloric response on the affected side [r1].", refs: ["r1"] },
-      { name: "Dix-Hallpike", purpose: "Detect BPPV that can follow neuritis", procedure: "Head-hanging position with the head turned 45°.", positive: "Brief torsional, upbeating nystagmus with vertigo.", refs: ["r1"] }
+      { name: "Dix-Hallpike", purpose: "Detect BPPV that can follow neuritis", procedure: "Head-hanging position with the head turned 45°.", positive: "Brief torsional, upbeating nystagmus with vertigo.", refs: [] }
     ],
     clinicalRules: [
       { name: "Bárány Society criteria for acute unilateral vestibulopathy", description: "Acute or subacute sustained vertigo for at least 24 hours, peripheral-pattern spontaneous nystagmus, reduced VOR on the side opposite the fast phase, no acute central, ear or hearing features, and no better explanation [r1]." },
@@ -192,6 +192,7 @@ export default {
     { name: "Vestibular schwannoma", id: "vestibular-schwannoma", distinguishing: "Usually gradual one-sided hearing loss and tinnitus rather than a sudden severe attack." }
   ],
   redFlags: [
+    "First episode of sudden, continuous vertigo not yet medically assessed: same-day emergency assessment for stroke, even without other neurological signs; call an ambulance. Stroke can mimic neuritis exactly [r4].",
     "New face, arm or leg weakness, numbness, speech or swallowing difficulty, double vision or severe inability to stand: call an ambulance or activate the rapid response team.",
     "Vertigo with new hearing loss: same-day medical review (possible labyrinthitis or stroke) [r1].",
     "New severe headache or neck pain: emergency assessment for haemorrhage or artery dissection.",
@@ -203,7 +204,7 @@ export default {
     principles: "Exclude central causes, settle symptoms briefly, then get moving. Limit vestibular suppressants to the first few days because they are thought to slow compensation (clinical convention). Start supervised gaze and balance exercise as soon as safe, set a home program and progress it by symptom response.",
     medical: [
       { name: "Short-term anti-vertigo and anti-nausea medicines", description: "For severe early symptoms; drugs may reduce intensity and duration [r1]. Physio note: sedation increases falls risk. Stop early (convention).", evidence: "expert-opinion", recommendation: "consider", refs: [] },
-      { name: "Corticosteroids", description: "Evidence is mixed. Meta-analyses found better caloric recovery, mostly short term, but no clear benefit for symptoms or disability [r7,r8,r9]. An emergency guideline suggests considering a short course [r3]. Physio note: watch blood glucose and mood.", evidence: "conflicting", recommendation: "consider", refs: ["r3", "r7", "r8", "r9"] },
+      { name: "Corticosteroids", description: "Evidence is mixed. Meta-analyses found better caloric recovery at some time points, but no clear benefit for symptoms or disability [r7,r8,r9]. An emergency guideline suggests considering a short course [r3]. Physio note: watch blood glucose and mood.", evidence: "conflicting", recommendation: "consider", refs: ["r3", "r7", "r8", "r9"] },
       { name: "Treatment of bacterial or zoster causes", description: "Urgent antimicrobial or antiviral treatment and ear specialist care when labyrinthitis is bacterial or zoster-related.", evidence: "expert-opinion", recommendation: "recommended", refs: [] }
     ],
     physio: [
@@ -224,7 +225,7 @@ export default {
   },
 
   rehab: {
-    overview: "Progress by symptom response and safety rather than by date. A common clinical convention is to allow mild symptoms during exercise that settle within about 15–30 minutes. In hospital, the first goal is safe mobility for discharge.",
+    overview: "Progress by symptom response and safety rather than by date. A common clinical convention is to allow mild symptoms during exercise that settle within about 15–30 minutes. Doses below are clinical conventions unless cited. In hospital, the first goal is safe mobility for discharge.",
     stages: [
       {
         name: "Ward and first days",
@@ -288,7 +289,7 @@ export default {
 
   safety: {
     beforeTreatment: [
-      "Confirm that medical staff have considered stroke, and check the latest eye and neurological findings [r3,r4]",
+      "Confirm that a medical assessment has excluded stroke, and check the latest eye and neurological findings; if not assessed, arrange emergency care instead of treating [r3,r4]",
       "Vital signs, level of consciousness, hydration, vomiting and blood glucose (convention)",
       "Sedating medicines given and timing, falls history, lines and drips",
       "Neck screen before head impulse or positional testing"

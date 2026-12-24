@@ -457,6 +457,26 @@ a.inj-chip:hover { border-color: var(--accent); color: var(--accent); }
 .inj-redflags__list li:last-child { margin-bottom: 0; }
 .inj-redflags__list li::marker { color: var(--danger); content: "▲  "; font-size: .7em; }
 
+/* ---------- safety: checks, stopping criteria, precautions */
+.inj-safety { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); }
+.inj-safety__block { --sf: var(--line-strong); padding: var(--sp-4); background: var(--surface); border: 1px solid var(--line-strong); border-top: 4px solid var(--sf); border-radius: var(--radius-sm); }
+.inj-safety__block--before { --sf: var(--ok); }
+.inj-safety__block--stop { --sf: var(--danger); background: var(--danger-soft); }
+.inj-safety__block--care { --sf: var(--warn); }
+.inj-safety__h { display: flex; align-items: center; gap: var(--sp-2); margin: 0; font-size: var(--fs-md); font-weight: 700; color: var(--ink); }
+.inj-safety__h .inj-icon { flex: none; color: var(--sf); }
+.inj-safety__list { margin: var(--sp-3) 0 0; padding-left: 1.15em; }
+.inj-safety__list li { margin-bottom: var(--sp-2); color: var(--ink); }
+.inj-safety__list li:last-child { margin-bottom: 0; }
+.inj-safety__list li::marker { color: var(--sf); }
+.inj-safety__note { max-width: var(--measure); margin-top: var(--sp-3); font-size: var(--fs-sm); }
+/* the stop list gets the full width; checks and precautions share the row below */
+@media (min-width: 720px) {
+  .inj-safety { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .inj-safety__block--stop { grid-column: 1 / -1; grid-row: 1; }
+  .inj-safety__block:only-child { grid-column: 1 / -1; }
+}
+
 /* ---------- management */
 .inj-evkey { margin: var(--sp-4) 0; max-width: var(--measure); font-size: var(--fs-sm); }
 .inj-evkey summary { cursor: pointer; color: var(--accent); font-weight: 600; width: fit-content; }
@@ -613,7 +633,7 @@ a.inj-chip:hover { border-color: var(--accent); color: var(--accent); }
   .inj-summary, .inj-prose--lead > p:first-child { font-size: 11.5pt; }
   .inj-sec { padding-block: 12pt 6pt; break-inside: auto; }
   .inj-sec__head, .inj-h3, .inj-h4, .patho__label { break-after: avoid; }
-  .inj-tx__item, .inj-test, .ref-list__item, .patho__layer, .inj-stage, .inj-table tr, .inj-ddx__item, .inj-dl__row, .inj-pearls li, .inj-redflags { break-inside: avoid; }
+  .inj-tx__item, .inj-test, .ref-list__item, .patho__layer, .inj-stage, .inj-table tr, .inj-ddx__item, .inj-dl__row, .inj-pearls li, .inj-redflags, .inj-safety__block { break-inside: avoid; }
   .inj-table-wrap { overflow: visible; }
   .inj a, .inj .cite__a { color: inherit; text-decoration: none; }
   .ref-list__ext { display: none; }

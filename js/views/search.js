@@ -37,7 +37,7 @@ export async function render(main, params, ctx) {
     M.engine = await getEngine(ctx.store);
   } catch (err) {
     console.error("[search] index failed to load", err);
-    ui.results.replaceChildren(h("div", { class: "srch-error", role: "alert" }, "The injury index couldn’t be loaded, so search is unavailable. ", h("a", { href: "#library" }, "Browse the library instead.")));
+    ui.results.replaceChildren(h("div", { class: "srch-error", role: "alert" }, "The library couldn’t be loaded, so search is unavailable. ", h("a", { href: "#library" }, "Browse the library instead.")));
     return;
   }
   if (M?.gone) return;
@@ -72,7 +72,7 @@ export function destroy() {
 function shell(ui) {
   ui.input = h("input", {
     id: "srch-q", class: "srch-input", type: "search", autocomplete: "off", autocapitalize: "off", spellcheck: "false", enterkeyhint: "search",
-    placeholder: "Search injuries, tests, terms…", "data-search-primary": "", "aria-describedby": "srch-hint"
+    placeholder: "Search conditions, tests, terms…", "data-search-primary": "", "aria-describedby": "srch-hint"
   });
   ui.clear = h("button", { type: "button", class: "srch-clear", "aria-label": "Clear search", hidden: true }, icon("close", { size: 18 }));
   ui.form = h("form", { class: "srch-form", role: "search", "aria-label": "Search the site" },
@@ -134,7 +134,7 @@ function run({ mirror = false } = {}) {
 
   // status line (live region)
   const parts = [];
-  if (all.length) parts.push(`${all.length} ${all.length === 1 ? "injury" : "injuries"}`);
+  if (all.length) parts.push(`${all.length} ${all.length === 1 ? "condition" : "conditions"}`);
   if (terms.length) parts.push(`${terms.length} glossary ${terms.length === 1 ? "definition" : "definitions"}`);
   ui.status.replaceChildren();
   if (parts.length) {
@@ -209,7 +209,7 @@ function injurySection(hits) {
   const blocks = [sub(full, part.length && full.length ? "Best matches" : null), sub(part, full.length ? "Partial matches" : null, full.length ? "These contain only some of your words." : "None contains every word you typed; these match part of it.")];
   const remaining = hits.length - S.shown;
   return h("section", { class: "srch-sec", "aria-labelledby": "srch-inj-h" },
-    h("div", { class: "srch-sec-head" }, h("h2", { id: "srch-inj-h" }, "Injuries"), h("span", { class: "srch-sec-n" }, String(hits.length))),
+    h("div", { class: "srch-sec-head" }, h("h2", { id: "srch-inj-h" }, "Conditions"), h("span", { class: "srch-sec-n" }, String(hits.length))),
     ...blocks,
     remaining > 0 ? h("button", { type: "button", class: "btn srch-more", on: { click: () => { S.shown += PAGE; run(); } } }, `Show ${Math.min(PAGE, remaining)} more`) : null);
 }
@@ -260,9 +260,9 @@ function paintStart() {
     h("section", { class: "srch-block", "aria-labelledby": "srch-pop-h" }, h("h2", { id: "srch-pop-h" }, "Popular searches"), popularList(engine)),
     h("section", { class: "srch-block", "aria-labelledby": "srch-by-h" }, h("h2", { id: "srch-by-h" }, "What you can search by"),
       h("ul", { class: "srch-by", role: "list" },
-        by("Name or nickname", "ACL, tennis elbow, dead leg", "Common names and abbreviations point to the right injury."),
-        by("Special test", "Lachman, Thessaly, Ottawa rules", "Find the injuries a test is used for."),
-        by("Structure", "labrum, syndesmosis, scaphoid", "Anatomy named in each injury page."),
+        by("Name or nickname", "ACL, tennis elbow, stroke, COPD", "Common names and abbreviations point to the right condition."),
+        by("Special test", "Lachman, Thessaly, Ottawa rules", "Find the conditions a test is used for."),
+        by("Structure", "labrum, syndesmosis, scaphoid", "Anatomy named in each page."),
         by("Sport or group", "netball, rowers, adolescent", "Who gets it and which sports are at risk."))),
-    groups.length ? h("section", { class: "srch-block", "aria-labelledby": "srch-reg-h" }, h("h2", { id: "srch-reg-h" }, "Browse by region"), h("div", { class: "srch-regions" }, groups)) : null));
+    groups.length ? h("section", { class: "srch-block", "aria-labelledby": "srch-reg-h" }, h("h2", { id: "srch-reg-h" }, "Browse by region or system"), h("div", { class: "srch-regions" }, groups)) : null));
 }

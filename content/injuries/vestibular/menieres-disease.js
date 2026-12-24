@@ -198,13 +198,13 @@ export default {
     medical: [
       { name: "Lifestyle and dietary advice", description: "Salt and caffeine restriction are often advised. A Cochrane review found no placebo-controlled trials of either and very uncertain evidence for other diet or lifestyle measures [r7].", evidence: "very-limited", recommendation: "consider", refs: ["r7"] },
       { name: "Betahistine and diuretics", description: "Widely used. A Cochrane review found the evidence very uncertain [r5]. A German review concluded preventive betahistine at 48 mg or 144 mg a day is not superior to placebo [r14].", evidence: "very-limited", recommendation: "consider", refs: ["r5", "r14"] },
-      { name: "Intratympanic corticosteroid", description: "Dexamethasone injected into the middle ear. Evidence uncertain; it may make little or no difference to the number reporting vertigo improvement at 6–12 months [r6].", evidence: "very-limited", recommendation: "consider", refs: ["r6"] },
+      { name: "Intratympanic corticosteroid", description: "Dexamethasone injected into the middle ear. Evidence uncertain; it may make little or no difference to the number reporting vertigo improvement at 6–12 months, and may slightly reduce vertigo frequency at 3–6 months (low certainty) [r6].", evidence: "very-limited", recommendation: "consider", refs: ["r6"] },
       { name: "Intratympanic gentamicin", description: "Deliberately reduces vestibular function for resistant attacks. More people may report vertigo improvement but evidence is very uncertain, and hearing loss is a possible harm [r15]. Refer for rehabilitation afterwards [r3].", evidence: "very-limited", recommendation: "consider", refs: ["r15", "r3"] },
-      { name: "Surgery", description: "Endolymphatic sac surgery, labyrinthectomy and others for refractory disease. Cochrane evidence is low or very low certainty [r16].", evidence: "very-limited", recommendation: "consider", refs: ["r16"] },
+      { name: "Surgery", description: "Endolymphatic sac surgery, labyrinthectomy and others for refractory disease. A Cochrane review found trials only for ventilation tubes and sac decompression, with low or very low certainty [r16].", evidence: "very-limited", recommendation: "consider", refs: ["r16"] },
       { name: "Positive pressure therapy", description: "Pressure pulse device; very uncertain evidence [r17].", evidence: "very-limited", recommendation: "not-recommended", refs: ["r17"] }
     ],
     physio: [
-      { name: "Vestibular rehabilitation for lasting deficit", description: "Supervised, individualised gaze and balance exercise for uncompensated loss, or after gentamicin or surgery; wait for stability [r3]. A meta-analysis of three studies found a medium immediate improvement in DHI, with high risk of bias and no long-term data [r4].", evidence: "limited", recommendation: "recommended", refs: ["r3", "r4"] },
+      { name: "Vestibular rehabilitation for lasting deficit", description: "Supervised, individualised gaze and balance exercise for uncompensated loss, or after gentamicin or surgery; wait for stability [r3]. A meta-analysis of three studies found a medium immediate improvement in DHI, with severe heterogeneity, high risk of bias and no long-term data [r4]. Gaze exercise doses are extrapolated from general vestibular hypofunction [r18].", evidence: "limited", recommendation: "recommended", refs: ["r3", "r4", "r18"] },
       { name: "Rehabilitation to stop attacks", description: "Exercise is not expected to reduce the frequency of fluctuating attacks; do not offer it for that purpose.", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] },
       { name: "Unsupervised self-directed rehabilitation", description: "French guidance advises supervision by a rehabilitation professional rather than self-rehabilitation [r3].", evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r3"] },
       { name: "Falls prevention and attack plan", description: "Home hazards, night lighting, safe position during attacks, and caution with ladders and water.", evidence: "expert-opinion", recommendation: "recommended", refs: [] }
@@ -218,7 +218,7 @@ export default {
   },
 
   rehab: {
-    overview: "Rehabilitation applies to the stable phase with lasting imbalance or after vestibular ablation [r3]. Stop progression and reassess if attacks return. Symptom limits and doses below are clinical conventions unless cited.",
+    overview: "Rehabilitation applies to the stable phase with lasting imbalance or after vestibular ablation [r3]. Stop progression and reassess if attacks return. Symptom limits and doses below are clinical conventions unless cited. No dose has been established for Ménière's disease: the American hypofunction guideline does not cover it, so its doses are an extrapolation, and it lists active Ménière's disease as a possible exclusion from exercise [r18].",
     stages: [
       {
         name: "Safety during active attacks",
@@ -230,7 +230,7 @@ export default {
           { name: "Walking", dosage: "10–30 minutes on attack-free days", cues: "Familiar routes, phone with you", figure: { pose: "walk-heel-strike", view: "lateral" } },
           { name: "Sit-to-stand", dosage: "2–3 × 10, 3 days a week", cues: "Chair against a wall", figure: { pose: "ex-sit-to-stand", view: "lateral", props: ["chair"] } }
         ],
-        progressionCriteria: ["Medical review of attack control", "Stable for about 3 months, or vestibular function removed by treatment [r3]"]
+        progressionCriteria: ["Medical review of attack control", "Stable for about 3 months [r3]; after surgery or ablation the treating team may start earlier, as practice differs (convention)"]
       },
       {
         name: "Gaze and static balance",
@@ -238,7 +238,7 @@ export default {
         goals: ["Stable vision with head movement", "Better standing balance"],
         precautions: ["Supervised; rail or corner available"],
         exercises: [
-          { name: "Gaze stability", dosage: "3–5 times a day, total at least 20 minutes, using the dose for chronic one-sided loss [r18]", cues: "Target stays clear", figure: { pose: "ex-gaze-stability", view: "lateral" } },
+          { name: "Gaze stability", dosage: "3–5 times a day, total at least 20 minutes: extrapolated from chronic one-sided hypofunction, not tested as a dose in Ménière's disease [r18]", cues: "Target stays clear; stop if an attack starts", figure: { pose: "ex-gaze-stability", view: "lateral" } },
           { name: "Tandem stance", dosage: "4 × 30 s each side, daily", cues: "Progress to eyes closed", figure: { pose: "ex-tandem-stand", view: "lateral", props: ["wall"] } },
           { name: "Weight shifts", dosage: "3 × 10 each direction", cues: "Move from the ankles", figure: { pose: "ex-weight-shift", view: "lateral" } }
         ],
@@ -292,6 +292,7 @@ export default {
     ],
     precautions: [
       "Guard closely during balance work in anyone with drop attacks",
+      "Pause balance and gaze progression while attacks are active or hearing is fluctuating [r18]",
       "After ear or skull base surgery, follow the surgeon's limits on straining and head position"
     ]
   },

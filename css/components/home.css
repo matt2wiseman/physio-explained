@@ -122,6 +122,27 @@
 .hm-arrow:hover .icon { transform: translateX(3px); }
 .hm-arrow:hover span { text-decoration: underline; }
 
+/* category cards */
+.hm-cats { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+@media (min-width: 600px) { .hm-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1080px) { .hm-cats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.hm-cat { position: relative; display: flex; flex-direction: column; padding: var(--sp-4); background: var(--surface); border: 1px solid var(--line); border-top: var(--hm-rule); }
+.hm-cat:hover { border-color: var(--line-strong); border-top-color: var(--accent); }
+.hm-cat__head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+.hm-cat__icon { display: inline-flex; color: var(--accent); }
+.hm-cat__n { font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--ink-3); }
+.hm-cat__t { margin-top: var(--sp-3); font-size: var(--fs-lg); font-weight: 700; font-stretch: 88%; line-height: 1.2; }
+.hm-cat__t a { color: var(--ink); text-decoration: none; }
+/* the whole card opens the category; the group links sit above that target */
+.hm-cat__t a::after { content: ""; position: absolute; inset: 0; }
+.hm-cat__t a:focus-visible { outline: none; box-shadow: none; }
+.hm-cat__t a:focus-visible::after { box-shadow: var(--focus-ring); }
+.hm-cat:hover .hm-cat__t a { text-decoration: underline; text-decoration-color: var(--accent); }
+.hm-cat__d { margin-top: var(--sp-2); font-size: var(--fs-sm); color: var(--ink-2); }
+.hm-cat__groups { display: flex; flex-wrap: wrap; gap: 0 var(--sp-4); margin: auto 0 0; padding: var(--sp-3) 0 0; list-style: none; font-size: var(--fs-sm); }
+.hm-cat__groups a, .hm-cat__groups .is-soon { position: relative; display: inline-flex; align-items: center; min-height: 32px; }
+.hm-cat__groups .is-soon { color: var(--ink-3); }
+
 /* region directory */
 .hm-areas { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
 @media (min-width: 600px) { .hm-areas { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--sp-6); } }
