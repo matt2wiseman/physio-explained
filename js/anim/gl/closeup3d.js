@@ -126,7 +126,7 @@ function stateAt(sc, P, t, rm) {
   for (const id in sc.S) {
     const q = sc.S[id], g = q.g; let op = g ?? 1;
     if (g !== undefined && P.first[id] !== undefined && (q.t !== "space" || g > 0)) {
-      const full = { capsule: 0.42, fascia: 0.6, muscle: 1, bursa: 0.75, fatpad: 0.95, physis: 1, space: 0.75 }[q.t] ?? 1; op = lerp(g, full, ease((t - P.first[id] + 0.7) / 0.9));
+      const veil = q.t === "muscle" && !(g > 0) && P.list.some((a) => a.do === "fracture" && a.t < P.first[id]); const full = veil ? 0.38 : { capsule: 0.42, fascia: 0.6, muscle: 1, bursa: 0.75, fatpad: 0.95, physis: 1, space: 0.75 }[q.t] ?? 1; op = lerp(g, full, ease((t - P.first[id] + 0.7) / 0.9));
       // superficial tissue that has made its point thins out so deeper events can be seen
       if (g < 0.5 && ["muscle", "capsule", "fascia"].includes(q.t)) { const later = P.list.find((a) => a.q && a.q.id !== id && a.t > P.last[id] + 0.3 && !["muscle", "fascia"].includes(a.q.t)); if (later) op = lerp(op, q.t === "muscle" ? 0.45 : 0.16, ease((t - later.t + 0.3) / 1)); }
     }
@@ -137,7 +137,7 @@ function stateAt(sc, P, t, rm) {
     const age = t - a.t, p = ease(age / a.dur), q = a.q, s = q && st[q.id], R = q ? Math.max(0.12, q.w) : 1;
     const spot = (pos, r, c, k) => s.spots.push({ p: pos, r, c, a: k * p });
     switch (a.do) {
-      case "camera": { const to = a.pt || (q ? q.at(0.5) : [0, 0, 0]), z = clamp(a.zoom ?? 1.4, 1, 3.2); sp.cam = { p: V.lerp(sp.cam.p, z <= 1.001 ? [0, 0, 0] : to, p), z: lerp(sp.cam.z, z, p) }; break; }
+      case "camera": { const to = a.pt || (q ? q.at(0.5) : [0, 0, 0]), z = clamp(a.zoom ?? 1.4, 0.6, 3.2); sp.cam = { p: V.lerp(sp.cam.p, Math.abs(z - 1) <= 0.001 ? [0, 0, 0] : to, p), z: lerp(sp.cam.z, z, p) }; break; }
       case "arrow": sp.arrows.push({ a, age, p: ease(age / 0.5) }); break;
       case "impact": sp.impacts.push({ a, age }); if (age < 0.5 && !rm) sp.shake += Math.sin(age * 60) * (1 - age / 0.5) * 0.10; break;
       case "pain": sp.pains.push({ a, age }); break;
@@ -271,7 +271,7 @@ void main(){
  bool fibrous=k==2||k==3||k==4||k==5||k==11;
  float we=0.; if(uWinOn>.5&&uWinR>0.){ float m=9.; for(int i=0;i<9;i++){ vec3 d=vW-uWin[i].xyz; float z=dot(d,uView); float l=length(d-uView*z)/uWinR; if(z>-.1) m=min(m,l); } if(uWinOn>1.5){ if(m>=1.||back) discard; al*=.05+.55*pow(1.-max(dot(n,v),0.),2.4); } else if(m<1.) discard; if(uWinOn<1.5) we=1.-smoothstep(1.,1.07,m); }
  // ---- tears open between fibres
- if(uCut.x>0.){ float uLat=uCutP.w>0.?smoothstep(uCutP.w,uCutP.w*.45,length(vP-uCutP.xyz)):1.; float d=(vU-uCut.y)*uLen; float fr=(vnoise(vec3(vQ*ns*8.,3.))-.5)+(vnoise(vec3(vQ*ns*20.,7.))-.5)*.7; float amp=uCut.z>2.5? clamp(uR*.9,.2,1.) : clamp(uR*.8,.18,1.4); float w= uCut.z>2.5? .08 : (uCut.z>1.5? max(uR*.55,.14)*(uCutP.w>0.?1.5:smoothstep(-.15,.45,vQ.x*ns*.6+.25)) : max(uR*.22,.05)*step(.60,vnoise(vec3(vQ*ns*7.,1.)))); w*=uLat; if(abs(d+fr*amp*uCut.x)<w*uCut.x){ if(uCut.z>2.5||!back) discard; hole=1.; } float near=exp(-abs(d)/clamp(uR*1.1,.25,1.6))*uCut.x*uLat; c=mix(c,vec3(.33,.02,.015),near*.55*step(.35,fib)); }
+ if(uCut.x>0.){ float uLat=uCutP.w>0.?smoothstep(uCutP.w,uCutP.w*.45,length(vP-uCutP.xyz)):1.; float d=(vU-uCut.y)*uLen; float fr=(vnoise(vec3(vQ*ns*8.,3.))-.5)+(vnoise(vec3(vQ*ns*20.,7.))-.5)*.7; float amp=uCut.z>2.5? clamp(uR*.9,.2,1.) : clamp(uR*.8,.18,1.4); float w= uCut.z>2.5? .08 : (uCut.z>1.5? max(uR*.55,.14)*(uCutP.w>0.?1.5:smoothstep(-.15,.45,vQ.x*ns*.6+.25)) : max(uR*.22,.05)*step(.60,vnoise(vec3(vQ*ns*7.,1.)))); w*=uLat; bool hit=uCut.z>2.5? abs(d)<(.09+amp*.75*(.35+fr))*uCut.x : abs(d+fr*amp*uCut.x)<w*uCut.x; if(hit){ if(uCut.z>2.5||!back) discard; hole=1.; } float near=exp(-abs(d)/clamp(uR*1.1,.25,1.6))*uCut.x*uLat; c=mix(c,vec3(.33,.02,.015),near*.55*step(.35,fib)); }
  // ---- fracture surfaces
  float fe=0.; if(uFrK>0.){ float s=fsdf(vP); if(uFragSide!=0.&&s*uFragSide<0.) discard; int m=int(uF0.w+.5); float lim= m==5? smoothstep(uFr*1.5,uFr*.4,length(vP-uF0.xyz)):1.; if(m==6) lim=0.; fe=(1.-smoothstep(.0,.055+.03*uFr,abs(s)))*uFrK*lim; if(m==3){ vec3 g=vP*1.5/max(uFr,.5); float cr=abs(vnoise(g*1.7)-.5); fe=max(fe,(1.-smoothstep(.0,.03,cr))*smoothstep(uFr*1.5,uFr*.5,length(vP-uF0.xyz))*uFrK); } if(m==6){ float q=abs(dot(vP-uF0.xyz,uFax)+(vnoise(vP*4.)-.5)*.4); fe=(1.-smoothstep(.02,.12,q))*uFrK*.9; } }
  if(uCrack.w>0.){ vec3 d=vP-uCrack.xyz; float l=length(d); float s=abs(dot(d,uFax)+(vnoise(vP*6.)-.5)*.22); fe=max(fe,(1.-smoothstep(.012,.05,s))*smoothstep(uR*.95,uR*.5,l)*uCrack.w); }
@@ -329,7 +329,7 @@ void main(){ vec3 n=normalize(vN); if(dot(n,uView)<0.) n=-n; vec3 h=normalize(uK
 function camera(sc, S, t, dur, rm) {
   const W = sc.W, yaw = rm ? 0 : 0.17 * Math.sin((t / Math.max(dur, 4)) * Math.PI * 1.25 - 0.62), c = Math.cos(yaw), s = Math.sin(yaw);
   const right = V.add(V.mul(W.right, c), V.mul(W.toward, -s)), toward = V.add(V.mul(W.toward, c), V.mul(W.right, s)), up = W.up;
-  const px = (800 / sc.H.width) * S.sp.cam.z; const ctr = S.sp.cam.p; const k = 1 - 1 / S.sp.cam.z; const cen = V.mul(ctr, S.sp.cam.z > 1 ? Math.min(1, 1.6 * k + 0.0) : 0);
+  const px = (800 / sc.H.width) * S.sp.cam.z; const ctr = S.sp.cam.p; const k = 1 - 1 / S.sp.cam.z; const cen = V.mul(ctr, S.sp.cam.z > 1 ? Math.min(1, 1.6 * k) : 1);
   const proj2 = (p) => { const d = V.sub(p, cen); return [400 + V.dot(d, right) * px + S.sp.shake * 40, 225 - V.dot(d, up) * px]; };
   return { right, up, toward, px, cen, proj2 };
 }
@@ -362,7 +362,12 @@ function draw(sc, S, cam, t, w, h) {
   for (const s of all) if (!soft(s)) pass(P, s, false);
   // extras: nucleus of a herniating disc, entrapment rings
   const drawX = (m, B3, O, C, A, rough) => { const X = program("cu-x", XVS, XFS).use(); X.set({ uVP: vp, ...E, uB: new Float32Array(B3), uO: O, uC: C, uA: A, uRough: rough }); gl.bindVertexArray(m.vao); gl.drawElements(gl.TRIANGLES, m.count, m.itype, 0); };
-  for (const s of all) if (s.her && s.her.f > 0) { const q = s.q, k = s.her.k, d = s.her.d, r = q.w * 0.42, reach = q.w * (0.25 + 1.12 * Math.min(1, k * 1.05)); const o = V.add(q.c, V.mul(d, reach)); const a = 0.42 * r * (0.7 + 0.6 * k), sd = V.norm(V.cross([0, 1, 0], d)); if (k > 0.35) { gl.disable(gl.BLEND); drawX(ICO, [...V.mul(d, a * 1.45), 0, a * 0.95, 0, ...V.mul(sd, a * 1.25)], ap(s.T0, o), [0.62, 0.20, 0.10], 1, 0.35); } }
+  for (const s of all) if (s.her && s.her.f > 0) {   // annular fissure track, then nuclear material tracking out along it
+    const q = s.q, k = s.her.k, d = s.her.d, ax = sc.H.id === "lumbar-axial", lift = ax ? V.mul(sc.W.toward, 0.42) : [0, 0, 0], rim = ax ? (Math.abs(d[0]) < 0.3 ? sc.A.central : d[0] > 0 ? sc.A.posterolateralLeft : sc.A.posterolateralRight) : V.add(q.c, V.mul(d, q.w));
+    const e = V.norm(V.sub(rim, q.c)), l = V.len(V.sub(rim, q.c)), sd = V.norm(V.cross(sc.W.toward, e)), nm = V.cross(e, sd), f = Math.max(s.her.f, k), C0 = [0.80, 0.42, 0.26];
+    const tl = l * 0.42 * f; drawX(ICO, [...V.mul(e, tl), ...V.mul(nm, 0.16), ...V.mul(sd, 0.10 + 0.22 * k)], ap(s.T0, V.add(V.add(q.c, lift), V.mul(e, l * 0.62))), k > 0.05 ? C0 : [0.34, 0.10, 0.07], 1, 0.25);
+    if (k > 0.05) { const a = q.w * (0.10 + 0.17 * k), o = V.add(V.add(rim, lift), V.mul(e, (k - 0.55) * (ax ? 0.75 : q.w * 0.35))); drawX(ICO, [...V.mul(e, a * 1.25), ...V.mul(nm, a * 0.9), ...V.mul(sd, a * 1.35)], ap(s.T0, o), C0, 1, 0.42); }
+  }
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   for (const x of S.sp.extra) if (x.k === "ring") { const y = x.ax, u = V.norm(V.cross(Math.abs(y[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0], y)), z = V.cross(u, y), r = x.r * lerp(1.5, 0.78, x.a); drawX(RING, [...V.mul(u, r), ...V.mul(y, r), ...V.mul(z, r)], x.p, [0.70, 0.58, 0.44], x.a, 0.15); }
   // translucent tissue: depth pre-pass per structure so inner faces do not show through, back → front

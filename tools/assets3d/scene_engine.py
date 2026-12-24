@@ -135,11 +135,11 @@ class Scene:
     def on(s, i, p): v = s.V(i); return v[np.argmin(np.linalg.norm(v - p, axis=1))]
     def at(s, i, u): C = s.st[i]["C"]; x = np.clip(u * 23, 0, 23); j = min(22, int(x)); return C[j] + (C[j + 1] - C[j]) * (x - j)
     # ---- output
-    def write(s, out, view, centre, width, anchors, up=Su, ctx=None, dirs=None, budget=60000, ao_len=3.5):
+    def write(s, out, view, centre, width, anchors, up=Su, ctx=None, dirs=None, budget=60000, ao_len=3.5, clip=1.):
         toward = unit(view); right = unit(np.cross(up, toward)); upv = np.cross(toward, right); hw = width / 2; hh = hw * 9 / 16; centre = np.array(centre, float)
         # clip far-away geometry
         for i in list(s.order):
-            q = s.st[i]; r = q["V"] - centre; ins = (np.abs(r @ right) < hw * 1.5 + 1) & (np.abs(r @ upv) < hh * 1.7 + 1); m = ins[q["F"]].any(1)
+            q = s.st[i]; r = q["V"] - centre; ins = (np.abs(r @ right) < hw * 1.5 * clip + 1) & (np.abs(r @ upv) < hh * 1.7 * clip + 1); m = ins[q["F"]].any(1)
             if not m.any(): print("   ! outside frame:", i); s.order.remove(i); del s.st[i]; continue
             ids, inv = np.unique(q["F"][m], return_inverse=True); q["F"] = inv.reshape(-1, 3); 
             for k in ("V", "k", "u", "q"): q[k] = q[k][ids]

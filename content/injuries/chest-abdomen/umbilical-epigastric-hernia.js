@@ -401,23 +401,25 @@ export default {
       {
         type: "closeup", label: "Abdominal wall", duration: 9, scene: "pelvis-anterior",
         actions: [
-          { t: 0, do: "highlight", target: "rectusAbdominis" },
-          { t: 0.3, do: "label", target: "rectusAbdominis", text: "Rectus muscles meet at the midline linea alba (not drawn)" },
-          { t: 1.4, do: "highlight", target: "transversusAbdominis" },
-          { t: 1.6, do: "label", target: "transversusAbdominis", text: "Deep layers brace the trunk" },
-          { t: 2.8, do: "arrow", at: "rectusInsertion", dir: "anterior", label: "Pressure pushes outward", size: "l" },
-          { t: 3.2, do: "stretch", target: "rectusAbdominis", amount: 0.25, dur: 1.2 },
-          { t: 4.8, do: "swell", target: "rectusAbdominis", amount: 0.3, dur: 1.2 },
-          { t: 5.0, do: "label", target: "rectusAbdominis", text: "Midline defect: contents bulge forward (schematic)" },
-          { t: 6.8, do: "reset", target: "rectusAbdominis" },
-          { t: 7.0, do: "camera", at: "rectusInsertion", zoom: 1.4, dur: 1.0 }
+          { t: 0, do: "camera", at: "umbilicus", zoom: 0.8, dur: 0.05 },
+          { t: 0, do: "highlight", target: "lineaAlba" },
+          { t: 0, do: "show", target: "rectusAbdominis" },
+          { t: 0, do: "show", target: "rectusAbdominisLeft" },
+          { t: 0.3, do: "label", target: "lineaAlba", at: "umbilicus", text: "Linea alba at the umbilicus" },
+          { t: 0.6, do: "move", target: "rectusAbdominis", dir: "lateral", amount: 0.18, dur: 1.2 },
+          { t: 0.6, do: "move", target: "rectusAbdominisLeft", dir: "medial", amount: 0.18, dur: 1.2 },
+          { t: 2.8, do: "arrow", at: "umbilicus", dir: "anterior", label: "Pressure pushes outward", size: "l", hold: 1.6 },
+          { t: 4.2, do: "tear", target: "lineaAlba", grade: 2, at: "umbilicus", dur: 1.0 },
+          { t: 4.6, do: "move", target: "herniaSac", dir: "anterior", amount: 1.05, dur: 1.6 },
+          { t: 5.4, do: "label", target: "herniaSac", text: "Fat or bowel bulges through the defect" },
+          { t: 6.4, do: "camera", at: "umbilicus", zoom: 1.35, dur: 1.0 }
         ],
         captions: [
           { t: 0, text: "The two rectus muscles are joined at the midline by the fibrous linea alba." },
           { t: 1.4, text: "Deeper layers, including transversus abdominis, brace the trunk and control abdominal pressure." },
           { t: 2.8, text: "When pressure rises, every layer of the wall takes load." },
           { t: 4.4, text: "A defect in the linea alba or umbilical ring gives way, and fat or bowel bulges through." },
-          { t: 5.8, text: "This scene shows the lower wall: the linea alba and umbilicus are not drawn, so the bulge is schematic." },
+          { t: 5.8, text: "The bulge sits in front of the muscle wall and grows when pressure rises." },
           { t: 7.2, text: "A tight neck traps contents: irreducible, tender or discoloured means emergency care." }
         ]
       },

@@ -393,7 +393,7 @@ export default {
           { t: 0.3, do: "label", target: "muscleBelly", text: "Muscle belly (for example quadriceps)" },
           { t: 1.0, do: "arrow", at: "distalMTJ", dir: "distal", label: "Repeated load", size: "m" },
           { t: 1.4, do: "stretch", target: "muscleBelly", amount: 0.3, dur: 1.0 },
-          { t: 2.8, do: "strain", target: "muscleBelly", grade: 2, at: 0.5 },
+          { t: 2.8, do: "strain", target: "muscleBelly", grade: 1, at: 0.5 },
           { t: 3.2, do: "label", target: "muscleBelly", text: "Fibres fail: the cell membrane is damaged" },
           { t: 4.2, do: "label", target: "bloodVessel", text: "CK and myoglobin leak into the blood" },
           { t: 4.4, do: "swell", target: "muscleBelly", amount: 0.5 },

@@ -402,6 +402,7 @@ export default {
       {
         type: "closeup", label: "Inside the bone", duration: 11, scene: "long-bone",
         actions: [
+          { t: 0, do: "camera", at: "distalPhysisCentre", zoom: 2, dur: 0.05 },
           { t: 0, do: "highlight", target: "distalPhysis" },
           { t: 0.3, do: "label", target: "distalPhysis", text: "Growth plate: the weak link in a child" },
           { t: 1.0, do: "arrow", at: "distalEpiphysisCentre", dir: 90, label: "Load through the bone", size: "m" },
@@ -411,9 +412,10 @@ export default {
           { t: 4.4, do: "pain", at: "distalPhysisCentre", hold: 2.5 },
           { t: 5.6, do: "reset", target: "distalPhysis", dur: 1.2 },
           { t: 5.8, do: "label", target: "distalEpiphysis", text: "Reduction and immobilisation realign the plate" },
+          { t: 6.7, do: "camera", at: "proximalPhysisCentre", zoom: 2, dur: 0.6 },
           { t: 7.2, do: "separate", target: "proximalPhysis", grade: "V", dur: 1.0 },
           { t: 7.5, do: "label", target: "proximalPhysis", text: "Type V: crush injury, often found late" },
-          { t: 9.0, do: "camera", at: "proximalPhysisCentre", zoom: 1.6, dur: 1.0 },
+          { t: 9.0, do: "camera", at: "proximalPhysisCentre", zoom: 2.2, dur: 1.0 },
           { t: 10.4, do: "camera", zoom: 1, dur: 0.5 }
         ],
         captions: [

@@ -398,6 +398,7 @@ export default {
       {
         type: "closeup", label: "At fibular neck", duration: 11, scene: "lower-leg-anterior",
         actions: [
+          { t: 0, do: "camera", at: "fibularNeck", zoom: 2, dur: 0.05 },
           { t: 0, do: "highlight", target: "commonPeronealNerve" },
           { t: 0.3, do: "label", target: "commonPeronealNerve", text: "Common peroneal nerve" },
           { t: 0.8, do: "label", target: "fibula", text: "Fibula: the nerve winds round its neck, high up" },
@@ -411,7 +412,7 @@ export default {
           { t: 5.8, do: "label", target: "tibialisAnterior", text: "Dorsiflexors lose their input: foot drop" },
           { t: 7.4, do: "reset", target: "commonPeronealNerve", dur: 1.4 },
           { t: 7.8, do: "label", target: "commonPeronealNerve", text: "If axons are intact, regrowth is slow" },
-          { t: 9.4, do: "camera", at: "fibularNeck", zoom: 1.4, dur: 1.0 }
+          { t: 9.4, do: "camera", at: "fibularNeck", zoom: 2.4, dur: 1.0 }
         ],
         captions: [
           { t: 0, text: "The common peroneal nerve wraps around the neck of the fibula." },

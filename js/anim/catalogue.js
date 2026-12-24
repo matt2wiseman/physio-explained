@@ -563,7 +563,7 @@ export const SCENES = {
     structures: {
       iliumLeft: ["bone", "Left ilium"], iliumRight: ["bone", "Right ilium"], sacrum: ["bone", "Sacrum"], coccyx: ["bone", "Coccyx"], pubicRamusRight: ["bone", "Right pubic rami"], pubicRamusLeft: ["bone", "Left pubic rami"],
       pubicSymphysis: ["cartilage", "Pubic symphysis"], sijLeft: ["capsule", "Left sacroiliac joint"], sijRight: ["capsule", "Right sacroiliac joint"], anteriorSIJLigaments: ["ligament", "Anterior SIJ ligaments"],
-      iliolumbarLigament: ["ligament", "Iliolumbar ligament"], inguinalLigament: ["ligament", "Inguinal ligament"], rectusAbdominis: ["muscle", "Rectus abdominis"], externalOblique: ["muscle", "External oblique"],
+      iliolumbarLigament: ["ligament", "Iliolumbar ligament"], inguinalLigament: ["ligament", "Inguinal ligament"], rectusAbdominis: ["muscle", "Rectus abdominis"], rectusAbdominisLeft: ["muscle", "Left rectus abdominis"], lineaAlba: ["ligament", "Linea alba"], herniaSac: ["fatpad", "Hernia contents"], externalOblique: ["muscle", "External oblique"],
       internalOblique: ["muscle", "Internal oblique"], transversusAbdominis: ["muscle", "Transversus abdominis"], conjointTendon: ["tendon", "Conjoint tendon"], adductorLongus: ["muscle", "Adductor longus (right)"],
       rectusAdductorAponeurosis: ["fascia", "Rectus–adductor aponeurosis"], pelvicFloor: ["muscle", "Pelvic floor"], inguinalCanal: ["space", "Inguinal canal"], ilioinguinalNerve: ["nerve", "Ilioinguinal nerve"],
       genitofemoralNerve: ["nerve", "Genitofemoral nerve"], lateralFemoralCutaneousNerve: ["nerve", "Lateral femoral cutaneous nerve"], iliacApophysis: ["physis", "Iliac crest apophysis"]
@@ -572,7 +572,7 @@ export const SCENES = {
       asisRight: "right ASIS", aiisRight: "right AIIS", asisLeft: "left ASIS", iliacCrestRight: "right iliac crest", pubicTubercleRight: "right pubic tubercle", pubicSymphysisCentre: "pubic symphysis",
       superiorPubicRamus: "superior pubic ramus", inferiorPubicRamus: "inferior pubic ramus (stress fracture site)", sijRightLine: "right SIJ line", sacralAla: "sacral ala (stress fracture site)",
       deepInguinalRing: "deep inguinal ring", superficialInguinalRing: "superficial inguinal ring", lfcnExit: "LFCN exit medial to ASIS", ischialTuberosityRight: "right ischial tuberosity",
-      coccyxTip: "coccyx tip", rectusInsertion: "rectus abdominis insertion on pubis"
+      coccyxTip: "coccyx tip", rectusInsertion: "rectus abdominis insertion on pubis", umbilicus: "umbilicus"
     }
   },
   "head-brain": {

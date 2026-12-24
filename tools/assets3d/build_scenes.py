@@ -168,9 +168,12 @@ def pelvis_anterior(s):
     s.add("pubicSymphysis", "J:interpubic_disc", kind="cartilage"); iv = A.get("M:inguinal_ligament")[0]; asis, pt = iv[np.argmin(iv[:, 0])], iv[np.argmax(iv[:, 0])]
     s.add("anteriorSIJLigaments", "J:anterior_sacro_iliac_ligament", ghost=.9); s.add("sijRight", "J:interosseous_sacro_iliac_ligament", kind="membrane"); s.add("iliolumbarLigament", "J:iliolumbar_ligament"); s.add("inguinalLigament", "M:inguinal_ligament", kind="ligament")
     for n, m in dict(rectusAbdominis="rectus_abdominis_muscle", externalOblique="external_abdominal_oblique_muscle", internalOblique="internal_abdominal_oblique_muscle", transversusAbdominis="transversus_abdominis_muscle").items(): s.add(n, "M:" + m, kind="muscle", ghost=0., target=.3)
+    rm = A.get("M:rectus_abdominis_muscle")[0]; um = v(0, asis[1] + 5.5, rm[(abs(rm[:, 1] - asis[1] - 5.5) < 1) & (abs(rm[:, 0]) < 3)][:, 2].max()); zz = lambda y: rm[(abs(rm[:, 1] - y) < 1.2) & (abs(rm[:, 0]) < 3)][:, 2].max() - .75
+    m = mirror(A.get("M:rectus_abdominis_muscle")); s.add("rectusAbdominisLeft", (m[0], m[1]), kind="muscle", ghost=0., target=.3, axis=(v(3, rm[:, 1].max(), rm[np.argmax(rm[:, 1])][2]), v(1, pt[1], pt[2])))
+    s.add("lineaAlba", band([v(0, y, zz(y)) for y in np.linspace(pt[1] + 1.5, rm[:, 1].max() - 5, 7)], 5.4, .22, flat=An, flare=0, n=90, m=22), kind="ligament", ghost=0.); s.add("herniaSac", blob(um + v(0, 0, -2.4), (1.7, 1.55, 1.35), rough=.14), kind="fat", ghost=0.)
     dr, sr = asis * .5 + pt * .5 + v(0, 1.0, .1), pt + v(-.7, 1.0, .4); s.add("inguinalCanal", band([dr, (dr + sr) / 2 + v(0, .1, .35), sr], 1.4, 1.0, flare=0), kind="fluid", ghost=0.); s.add("conjointTendon", band([pt + v(-3.2, 2.6, 0), pt + v(-1.4, 1.6, 0), pt + v(-.2, .1, 0)], 1.4, .2, flat=An, flare=0), ghost=0.)
     s.add("ilioinguinalNerve", "N:ilio_inguinal_nerve", ghost=0.); s.add("genitofemoralNerve", ["N:genitofemoral_nerve"], ghost=0.); s.add("lateralFemoralCutaneousNerve", "N:lateral_femoral_cutaneous_nerve", ghost=0.); s.add("adductorLongus", "M:adductor_longus", ghost=0.)
-    sj = s.c("sijRight"); s.write(OUT, (-.08, .12, 1), v(-3.2, (asis[1] + pt[1]) / 2 + 2.2, 0), 36, dict(asisRight=asis, pubicTubercleRight=pt, rectusInsertion=pt + v(1.2, .4, 0), deepInguinalRing=dr, superficialInguinalRing=sr, lfcnExit=asis + v(1.2, -.8, .1), sacralAla=sj + v(2.2, 1.2, 1), sijRightLine=s.ext("anteriorSIJLigaments", An), pubicSymphysisCentre=s.c("pubicSymphysis")))
+    sj = s.c("sijRight"); s.write(OUT, (-.08, .12, 1), v(-3.2, (asis[1] + pt[1]) / 2 + 2.2, 0), 36, dict(asisRight=asis, pubicTubercleRight=pt, rectusInsertion=pt + v(1.2, .4, 0), deepInguinalRing=dr, superficialInguinalRing=sr, lfcnExit=asis + v(1.2, -.8, .1), sacralAla=sj + v(2.2, 1.2, 1), sijRightLine=s.ext("anteriorSIJLigaments", An), pubicSymphysisCentre=s.c("pubicSymphysis"), umbilicus=um), clip=2.3)
 def mirror(t): V, F, k = t; V = V.copy(); V[:, 0] *= -1; return V, F[:, ::-1]
 
 # ---------------------------------------------------------------- knee & leg
@@ -302,7 +305,7 @@ def lumbar_axial(s):
     for i in range(14): a, r = i * 2.4, .16 * np.sqrt(i) + .08; q, f = band([c + v(r * np.cos(a) * 1.25, 1.5, r * np.sin(a) * .9), c + v(r * np.cos(a) * 1.25, -2, r * np.sin(a) * .9)], .2, .2, flare=0, m=10); V.append(q); F.append(f + o); o += len(q)
     s.add("caudaEquina", (np.concatenate(V), np.concatenate(F)), kind="nerve", maxf=14000)
     for sid, g in (("nerveRootLeft", 1), ("nerveRootRight", -1)): s.add(sid, band([c + v(.95 * g, 1.2, .25), c + v(1.15 * g, .2, .35), c + v(1.7 * g, -1.3, .5), c + v(3.4 * g, -2.4, 1.6)], .48, .42, flare=0), axis=(c + Su, c + v(3 * g, -2, 1)))
-    s.add("ligamentumFlavum", "J:ligamenta_flava", keep=lambda q: abs(q[:, 1] - d[1]) < 1.4, target=.1); s.add("posteriorLongitudinalLigament", band([v(0, d[1] + 1.2, zc + .02), v(0, d[1] - 1.2, zc + .02)], 1.3, .1, flat=An, flare=0), ghost=.6)
+    s.add("ligamentumFlavum", "J:ligamenta_flava", keep=lambda q: abs(q[:, 1] - d[1]) < 1.4, target=.1); s.add("posteriorLongitudinalLigament", band([v(0, d[1] + 1.2, zc + .02), v(0, d[1] - 1.2, zc + .02)], 1.3, .1, flat=An, flare=0))
     pv = s.V("posteriorElements"); 
     for sid, g in (("facetJointLeft", 1), ("facetJointRight", -1)): q = pv[(pv[:, 0] * g > 1.2) & (pv[:, 1] > d[1] - 1.6)]; q = q[np.argsort(-q[:, 1])[:40]].mean(0); s.add(sid, blob(q, (.7, .6, .8), rough=.08), kind="membrane", ghost=.5)
     nr = lambda q: abs(q[:, 1] - d[1]) < 2.4

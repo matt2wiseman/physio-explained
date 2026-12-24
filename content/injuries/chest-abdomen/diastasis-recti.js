@@ -414,25 +414,24 @@ export default {
       {
         type: "closeup", label: "Abdominal wall", duration: 9, scene: "pelvis-anterior",
         actions: [
-          { t: 0, do: "highlight", target: "rectusAbdominis" },
-          { t: 0.3, do: "label", target: "rectusAbdominis", text: "Rectus abdominis: two bellies either side of the linea alba (not drawn)" },
-          { t: 1.6, do: "highlight", target: "transversusAbdominis" },
-          { t: 1.8, do: "label", target: "transversusAbdominis", text: "Deep layers brace and join the midline" },
-          { t: 3.0, do: "arrow", at: "rectusInsertion", dir: "left", label: "Rectus drawn apart", size: "m" },
-          { t: 3.0, do: "arrow", at: "rectusInsertion", dir: "right", label: "", size: "m" },
-          { t: 3.4, do: "stretch", target: "externalOblique", amount: 0.25, dur: 1.2 },
-          { t: 3.4, do: "stretch", target: "internalOblique", amount: 0.25, dur: 1.2 },
-          { t: 5.0, do: "label", target: "externalOblique", text: "Wider inter-rectus distance (schematic)" },
-          { t: 6.8, do: "reset", target: "externalOblique" },
-          { t: 6.8, do: "reset", target: "internalOblique" },
-          { t: 7.0, do: "camera", at: "rectusInsertion", zoom: 1.4, dur: 1.0 }
+          { t: 0, do: "camera", at: "umbilicus", zoom: 0.8, dur: 0.05 },
+          { t: 0, do: "highlight", target: "lineaAlba" },
+          { t: 0, do: "show", target: "rectusAbdominis" },
+          { t: 0, do: "show", target: "rectusAbdominisLeft" },
+          { t: 0.3, do: "label", target: "rectusAbdominis", at: "umbilicus", text: "Two rectus bellies, joined by the linea alba" },
+          { t: 2.6, do: "arrow", at: "umbilicus", dir: "anterior", label: "Pressure from within", size: "l" },
+          { t: 3.0, do: "move", target: "rectusAbdominis", dir: "lateral", amount: 0.42, dur: 1.8 },
+          { t: 3.0, do: "move", target: "rectusAbdominisLeft", dir: "medial", amount: 0.42, dur: 1.8 },
+          { t: 4.6, do: "label", target: "lineaAlba", at: "umbilicus", text: "Linea alba: wider and thinner, but not torn" },
+          { t: 5.2, do: "degenerate", target: "lineaAlba", dur: 1.4 },
+          { t: 6.4, do: "camera", at: "umbilicus", zoom: 1.2, dur: 1.0 }
         ],
         captions: [
           { t: 0, text: "The two rectus muscles lie either side of the linea alba." },
           { t: 1.6, text: "The deep and oblique layers brace the trunk and feed into the midline." },
           { t: 3.0, text: "Sustained pressure draws the rectus bellies apart and stretches the midline." },
           { t: 4.6, text: "The muscles are intact; the gap is a widened, thinned midline." },
-          { t: 5.8, text: "This scene shows the lower wall: the linea alba is not drawn, so the widening is schematic." },
+          { t: 5.8, text: "The gap can be measured as the inter-rectus distance; nothing has burst through." },
           { t: 7.2, text: "Many women narrow over months; exercise trains control, but trial evidence is weak." }
         ]
       },
