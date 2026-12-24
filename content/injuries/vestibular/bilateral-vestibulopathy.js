@@ -206,7 +206,7 @@ export default {
   ],
   redFlags: [
     "New unsteadiness or bouncing vision during or after an aminoglycoside course: tell the prescribing team the same day; delayed toxicity can occur after stopping [r7,r8].",
-    "Sudden hearing loss: same-day medical review.",
+    "Sudden hearing loss: emergency. Arrange ENT or emergency department review the same day, because treatment is time-critical (clinical convention).",
     "New weakness, numbness, speech or swallowing difficulty, double vision or severe headache: call an ambulance or activate the rapid response team.",
     "Progressive limb ataxia or speech change: neurology referral.",
     "Fever, neck stiffness or confusion: emergency care for possible meningitis."
@@ -215,7 +215,7 @@ export default {
   management: {
     principles: "Find and remove causes where possible, protect what function remains, train the other balance systems and prevent falls. Set goals around daily life: most people do not regain vestibular function [r3], but activity and symptoms can still improve with rehabilitation [r6].",
     medical: [
-      { name: "Avoid or monitor ototoxic medicines", description: "Review aminoglycosides and other ototoxic drugs; symptom and vestibular checks during courses. Blood level monitoring did not necessarily prevent delayed toxicity [r8]. Physio note: daily balance and head impulse checks on the ward can flag change early.", evidence: "limited", recommendation: "recommended", refs: ["r7", "r8"] },
+      { name: "Avoid or monitor ototoxic medicines", description: "Review aminoglycosides and other ototoxic drugs; symptom and vestibular checks during courses. Aminoglycoside ear drops can also be toxic when the eardrum is perforated [r7]. Blood level monitoring did not necessarily prevent delayed toxicity [r8]. Physio note: daily balance and head impulse checks on the ward can flag change early.", evidence: "limited", recommendation: "recommended", refs: ["r7", "r8"] },
       { name: "Treat the underlying cause", description: "For example immune therapy for autoimmune inner-ear disease, or management of Ménière's disease. Many cases have no treatable cause [r2].", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Vestibular suppressant medicines", description: "Sedating anti-vertigo medicines do not restore function and can add to falls; ask for review.", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] },
       { name: "Vestibular implant", description: "Experimental device; a review found 36 recipients across four centres with promising but variable results [r12]. Available in research settings only.", evidence: "very-limited", recommendation: "consider", refs: ["r12"] }
@@ -232,8 +232,10 @@ export default {
       "Both balance organs are sending little or no signal, so your eyes and feet now do more of the work.",
       "Darkness, soft ground and water take away the cues you rely on; plan for them.",
       "Head movement practice may feel blurry or unsteady at first; do it safely and often.",
-      "Do not swim alone or climb ladders, and get advice before driving.",
-      "Tell any doctor about your condition before receiving antibiotics by drip."
+      "Under water you may not know which way is up. Get advice before swimming, never swim alone, and avoid diving and swimming in dark or murky water.",
+      "Avoid ladders and unprotected heights.",
+      "Get medical advice before driving: blurred vision with head movement may affect safety, and licensing rules may require you to report the condition.",
+      "Tell every prescriber about your condition before any antibiotic by drip or injection, and before ear drops if your eardrum has a hole [r7]."
     ]
   },
 
@@ -327,7 +329,8 @@ export default {
     ],
     precautions: [
       "High falls risk: gait belt, rail and guarding",
-      "No unsupervised eyes-closed, foam or water-based balance work early on",
+      "No unsupervised eyes-closed or foam balance work early on",
+      "Pool or hydrotherapy only with one-to-one supervision within arm's reach (clinical convention)",
       "Cervical instability or suspected artery dissection: no rapid head movements"
     ]
   },

@@ -38,3 +38,4 @@ The 37 other unwritten musculoskeletal pages are NOT part of this request.
 - Audited: N2, C9 (36 pages). C2 audit edits did not reach disk (3 of 4 pages): sent back. Orchestrator now greps every claimed fix.
 - Written: N8 (audit running). Still queued: resume N4 N5; then N10-N12 C3 C4 C11 C12 H1-H7
 - Audited: C2 (40 pages). Engine E4, E6 done.
+- 2026-12-24 19:40 UTC: third limit stop. Resumed E1 E2 E3 E5 E6 E7, audit N8, writers C6 C8 N9; queued: C10 N5 N4, then audits C6 C8 C9.. as written

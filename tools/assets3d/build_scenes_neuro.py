@@ -408,6 +408,43 @@ def hip_replacement(s):
     for sid, ms, gh in (("gluteusMedius", ["gluteus_medius_muscle"], 0.), ("gluteusMaximus", ["gluteus_maximus_muscle"], 0.), ("externalRotators", ["piriformis_muscle", "superior_gemellus_muscle", "inferior_gemellus_muscle", "obturator_internus", "quadratus_femoris_muscle"], 0.), ("tensorFasciaeLatae", ["tensor_fasciae_latae"], 0.)): s.add(sid, [M(x) for x in ms], kind="muscle", ghost=gh, keep=box, maxf=8000)
     s.add("sciaticNerve", "N:sciatic_nerve", keep=box, axis=(h + Su * 6, h + In * 15), ghost=.55); s.add("capsule", "J:articular_capsule_of_hip_joint", ghost=0., axis=(h, h + v(-3, -3, 0)))
     gt = s.ext("femur", unit(Lt + Su * .25)); s.write(OUT, (-.16, .05, 1), h + v(-.2, -5.2, 0), 41, dict(jointCentre=h, neckCut=cut, greaterTrochanter=gt, femoralCanal=ax(h[1] - 9), posteriorDislocation=h + v(-1.4, 3.4, -3.6), calcar=s.on("femur", lt + v(.1, 1.6, .4)), stemTip=yb), occ_types=("bone", "cartilage"), ao_len=3.)
+def capface(M, p, ex, ey, lim=None, h=.09, size=6., inset=0.):
+    """Triangulated section of closed mesh M by the plane through p spanned by ex, ey; lim(g) >= 0 restricts it."""
+    g, gf = grid2(-size, size, -size, size, h); sd = wind2(*M, p, ex, ey)(g) - inset
+    if lim is not None: sd = np.minimum(sd, lim(g))
+    q, f = clipf(np.c_[g, g[:, 0] * 0], gf, sd); return p + q[:, :1] * ex + q[:, 1:2] * ey, f
+def facing(M, n): V, F = M; k = np.cross(V[F[0, 1]] - V[F[0, 0]], V[F[0, 2]] - V[F[0, 0]]) @ n > 0; return V, F if k else F[:, ::-1]
+def prism(M, lo, hi):
+    """Solid between two heights lo(V), hi(V) over a flat, horizontal mesh."""
+    V, F = weld(*M); F = facing((V, F), Su)[1]; T, Bm = V.copy(), V.copy(); T[:, 1] = hi(V); Bm[:, 1] = lo(V); e = np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]); s_ = set(map(tuple, e)); b = np.array([x for x in e if (x[1], x[0]) not in s_]); n = len(V)
+    W = np.r_[T, Bm]; w = np.concatenate([np.stack([b[:, 0], b[:, 0] + n, b[:, 1]], 1), np.stack([b[:, 1], b[:, 0] + n, b[:, 1] + n], 1)]); return join((T, F), (Bm, F[:, ::-1]), (W, w))[:2]
+@scene
+def knee_replacement(s):
+    tv = A.get("S:tibia")[0]; ty = tv[:, 1].max(); c = tv[tv[:, 1] > ty - 2]; K0 = v(0, ty, 0); K0[[0, 2]] = ((c.max(0) + c.min(0)) / 2)[[0, 2]]; F = subdiv(*G("S:femur")); T = subdiv(*G("S:tibia")); crop = lambda M, lo, hi: (lambda y: compact(M[0], M[1][(y > lo) & (y < hi)], M[0])[:2])(M[0][M[1]].mean(1)[:, 1])
+    fd = F[0][F[0][:, 1] < 50]; yD = fd[:, 1].min() + .95; zP = fd[fd[:, 1] < 48][:, 2].min() + .9; zA = F[0][np.abs(F[0][:, 1] - (K0[1] + 6.6)) < .4][:, 2].max() - .08; ch = 1.15; r2 = np.sqrt(.5); print("   cuts", yD.round(2), zP.round(2), zA.round(2), K0.round(1))
+    # box cuts of the distal femur (anterior, distal, posterior and two chamfers); g > 0 is removed bone
+    P = [(v(0, 0, zA), v(0, 0, 1)), (v(0, yD, 0), v(0, -1, 0)), (v(0, 0, zP), v(0, 0, -1)), (v(0, yD + ch, zA), v(0, -r2, r2)), (v(0, yD + ch, zP), v(0, -r2, -r2))]; g = lambda V: np.max([(V - p) @ n for p, n in P], 0); top = K0[1] + 6.4
+    FF = crop(F, 0, K0[1] + 13); keep = clipf(*FF, np.maximum(-g(FF[0]), FF[0][:, 1] - top)); off = clipf(*FF, np.minimum(g(FF[0]), top - FF[0][:, 1])); caps, icaps = [], []; Fo = fat(F, .10)
+    for i, (p, n) in enumerate(P):
+        o = p + v(K0[0], 0, 0) + (Su * (K0[1] + 2.5) if i in (0, 2) else An * (zA + zP) / 2 if i == 1 else 0); ey = np.cross(n, Md); lim = lambda q, o=o, ey=ey, i=i: (lambda W: np.minimum(np.min([-(W - p2) @ n2 for j, (p2, n2) in enumerate(P) if j != i], 0), top - W[:, 1]))(o + q[:, :1] * Md + q[:, 1:] * ey)
+        caps.append(facing(capface(F, o, Md, ey, lim), n)); icaps.append(facing(capface(Fo, o, Md, ey, lim), -n))
+    inward = lambda M: (M[0], M[1][:, ::-1]); seg(s, "femur", join(lowpoly(*keep, 15000), *[inward(m) for m in caps])[:2], axis=(K0 + Su * 12, K0))
+    comp = clipf(*Fo, np.minimum(g(Fo[0]), top - Fo[0][:, 1])); pegs = tubes([[v(K0[0] + x, yD - .1, (zA + zP) / 2 - .4), v(K0[0] + x, yD + 1.3, (zA + zP) / 2 - .4)] for x in (-2.2, 2.2)], [.33, .33], m=14, n=6); seg(s, "femoralComponent", join(comp, *icaps, pegs)[:2], K["metal"], ghost=0., axis=(K0 + v(0, 5, 3), K0 - v(0, 0, 2)))
+    # tibial resection, tray with keel, and a dished plastic insert that matches the femoral component
+    yT = K0[1] - 1.75; o = v(K0[0], yT, K0[2]); TT = crop(T, K0[1] - 13, 99); seg(s, "tibia", join(lowpoly(*clipf(*TT, yT - TT[0][:, 1]), 13000), inward(facing(capface(T, o, Md, An), Su)))[:2], axis=(K0, K0 - Su * 12)); rt = clipf(*TT, TT[0][:, 1] - yT)
+    base = capface(T, o, Md, An, inset=-.10); tray = prism(base, lambda V: V[:, 1] * 0 + yT + .01, lambda V: V[:, 1] * 0 + yT + .36); kc = o + v(0, 0, -.2); keel = revolve([(.0, -4.2), (.55, -4.0), (.62, -2.), (.78, 0.05), (0, .05)][::-1], 24); fins = [(lambda b: (b[0], b[1]))(prism((np.array([[a, 0, -.12], [b_, 0, -.12], [b_, 0, .12], [a, 0, .12]], float), np.array([[0, 2, 1], [0, 3, 2]])), lambda V: -.2 - 2.6 * (1 - np.abs(V[:, 0]) / 2.3), lambda V: V[:, 1] * 0 + .05)) for a, b_ in ((-2.2, -.3), (.3, 2.2))]
+    seg(s, "tibialTray", join(tray, (keel[0] + kc, keel[1]), *[(f[0] + kc, f[1]) for f in fins])[:2], K["metal"], ghost=0., axis=(K0, K0 - Su * 5)); lowf = comp[0][comp[0][:, 1] < K0[1] + 2.5]; tr = cKDTree(lowf[:, [0, 2]])
+    def under(V):      # underside of the femoral component above (x, z)
+        q = tr.query_ball_point(V[:, [0, 2]], .22); return np.array([lowf[i, 1].min() if len(i) else 99. for i in q])
+    y1 = yT + .37; hiF = lambda V: np.clip(np.minimum(y1 + 1.15, under(V) - .03), y1 + .28, None); seg(s, "polyethyleneInsert", prism(capface(T, o, Md, An, inset=-.06, h=.12), lambda V: V[:, 1] * 0 + y1, hiF), K["plastic"], ghost=0., axis=(K0, K0 - Su))
+    # worn cartilage together with the bone slices that the cuts remove, so that hiding it shows the prepared bone
+    cart = []; nz = lambda V: .35 * np.sin(V @ v(3.1, 1.3, 2.2)) + .25 * np.sin(V @ v(-1.7, 2.6, 4.1)); md = K0 + v(2.3, 0, .6)
+    for nm, lo, hi in (("S:femur@cartilage", 0, K0[1] + 8), ("S:tibia@cartilage", K0[1] - 4, 99)): m = crop(subdiv(*G(nm)), lo, hi); m = (m[0] + normals(*m) * .05, m[1]); q = (m[0] - md) * np.array([1, .6, .8]); cart.append((*clipf(*m, np.linalg.norm(q, axis=1) - 1.55 - nz(m[0])), K["cartilage"]))
+    W = join(*cart, (*lowpoly(*off, 12000), K["bone"]), (*lowpoly(*rt, 5000), K["bone"])); seg(s, "femoralCartilage", W, W[2], axis=(K0 + Su * 3, K0 - Su * 2))
+    s.add("fibula", "S:fibula", keep=lambda q: q[:, 1] > K0[1] - 13); s.add("patella", "S:patella", target=.1, ghost=.22); pv = s.V("patella"); p = s.c("patella"); sp, ip = pv[np.argmax(pv[:, 1])], pv[np.argmin(pv[:, 1])]; tt = tv[(tv[:, 1] < K0[1] - 3) & (tv[:, 1] > K0[1] - 8)]; tt = tt[np.argmax(tt[:, 2])]
+    s.add("patellarTendon", band([ip + v(0, .4, .35), (ip + tt) / 2 + v(0, 0, .55), tt + v(0, -.1, .1)], 2.6, .42, flat=An, flare=.10), axis=(ip, tt), target=.1, ghost=.0); s.add("quadricepsTendon", band([sp + v(0, 6.5, .2), sp + v(0, 3, .35), sp + v(0, -.3, .2)], 3.0, .7, flat=An, flare=.1), axis=(sp + Su * 6, sp), target=.1, ghost=0.); s.add("quadriceps", ["M:rectus_femoris_muscle", "M:vastus_intermedius_muscle", "M:vastus_medialis_muscle", "M:vastus_lateralis_muscle"], kind="muscle", keep=lambda q: (q[:, 1] > p[1]) & (q[:, 1] < K0[1] + 14), ghost=0.)
+    s.add("mcl", ["J:superficial_part_of_tibial_collateral_ligament"], target=.1); s.add("lcl", "J:fibular_collateral_ligament", target=.08); s.add("jointSpace", blob(K0 + v(0, .9, .6), (3.9, 2.4, 2.7), rough=.14), ghost=0.)
+    s.write(OUT, (-.10, .10, 1), K0 + v(0, .6, 0), 23, dict(medialCompartment=K0 + v(2.3, -.35, 1.9), lateralCompartment=K0 + v(-2.3, -.35, 1.9), jointCentre=K0 + v(0, .1, 1.2), suprapatellar=sp + v(0, 1.2, -.6), tibialCut=v(K0[0], yT, K0[2] + 2.2), femoralCut=v(K0[0] + .2, yD + .3, zA), incision=p + v(0, 0, 1.6)), occ_types=("bone", "cartilage", "implant"), ao_len=1.6)
 def _main():
     global A, OUT
     A = Atlas(sys.argv[1]); CAT = json.load(open(sys.argv[2])); OUT = sys.argv[3]; ONLY = sys.argv[4:]

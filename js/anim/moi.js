@@ -64,6 +64,13 @@ function prepare(phase, warn) {
       if (chairs && seated && poses.some((p) => p.seat <= 0.5)) {   // feet stay put, the pelvis travels back to the seat
         const b = buildBody(seated, view, { kit: a.kit, facing: a.facing }), o = b.place([0, 0, 0]), q = b.place(b.frames.pelvis.a), l = Math.hypot(q[0] - o[0], q[2] - o[2]) || 1, d = [(q[0] - o[0]) / l, (q[2] - o[2]) / l];
         for (const p of poses) p.off = [-d[0] * 38 * (p.seat || 0), -d[1] * 38 * (p.seat || 0)];
+        const cr = [-d[1], d[0]], tv = view === "anterior" ? [0, 1] : [0, -1], sg = cr[0] * tv[0] + cr[1] * tv[1] < 0 ? -1 : 1, seat = [o[0] - d[0] * 38, o[2] - d[1] * 38], along = (w) => (w[0] - seat[0]) * d[0] + (w[2] - seat[1]) * d[1], across = (w) => sg * ((w[0] - seat[0]) * cr[0] + (w[2] - seat[1]) * cr[1]);
+        for (const p of poses) if (!(p.seat > 0.02)) {   // up on their feet: clear of the chair, in front of it or, when walking past, on the viewer's side of it
+          const c = buildBody({ ...p, off: null }, view, { kit: a.kit, facing: a.facing }); let s0 = 1e9, n0 = 1e9;
+          for (const pc of c.pieces) if (!/^arm/.test(pc.unit)) for (const s of pc.s) { const w = c.place(s.w); if (w[1] - s.r > 92) continue; s0 = Math.min(s0, along(w) - s.r); n0 = Math.min(n0, across(w) - s.r); }
+          const go = Math.max(0, 33 - s0), side = Math.max(0, 30 - n0);
+          p.off = go <= 24 ? [d[0] * go, d[1] * go] : [cr[0] * sg * side, cr[1] * sg * side];
+        }
         a.fixedSeat = true;
       }
     }
@@ -82,8 +89,17 @@ function prepare(phase, warn) {
     const k = a.kfs.find((q) => want[pr.type]?.(q.pose)) || (hasBed && a.kfs.find((q) => q.pose.rest)) || (a.kfs.find((q) => q.pose.seat > 0.5)) || a.kfs[0];
     return placeClinic(pr.type, buildBody(k.pose, view, { kit: a.kit, facing: a.facing }), k.pose.hints || {}, { view });
   });
-  // where the walking frame waits: at the hands of the nearest keyframe that holds it
+  // where the walking frame is: in the hands, in front of someone about to take it, or parked past the foot of the bed while they are in it
   const frames = Object.fromEntries(actors.map((a) => [a.id, a.kfs.filter((k) => k.pose.aid).map((k) => ({ t: k.t, g: ["R", "L"].map((q) => grip(buildBody(k.pose, view, { kit: a.kit, facing: a.facing }), q).p) }))]));
+  for (const a of actors) {
+    const held = frames[a.id]; if (!held.length) continue;
+    const bed = a.kfs.find((k) => k.pose.bed)?.pose.bed;
+    frames[a.id] = a.kfs.map((k) => {
+      const h = held.find((q) => q.t >= k.t) || held[held.length - 1]; if (!(bed && k.pose.rest)) return { t: k.t, g: h.g };
+      const m = [0, 2].map((i) => (h.g[0][i] + h.g[1][i]) / 2), go = bed.Lf + 34 - ((m[0] - bed.o[0]) * bed.ax[0] + (m[1] - bed.o[1]) * bed.ax[1]);
+      return { t: k.t, parked: true, g: h.g.map((v) => [v[0] + bed.ax[0] * go, v[1], v[2] + bed.ax[1] * go]) };
+    });
+  }
 
   // reference body for environment alignment & seats: first actor at its first seated keyframe (else first keyframe)
   const a0 = actors[0];
@@ -251,7 +267,9 @@ export function renderMoiFrame(g, phase, t, ctx = {}) {
       if (CLINIC.includes(pr.type) && !(kf && !kf[0].at && kf[0].x !== undefined && !CLINIC_FIXED.includes(pr.type))) {
         const cur = bodies[ai]; pl = P.fixed[pi] || placeClinic(pr.type, cur, cur.pose.hints || {}, { view, attach: pr.attach });
         if (!pl) continue;
-        if (pr.type === "walking-frame" && P.frames[P.actors[ai].id].length && !(cur.pose.aid > 0.995)) { const l = P.frames[P.actors[ai].id]; pl.g = (l.find((q) => q.t >= t) || l[l.length - 1]).g; }
+        if (pr.type === "walking-frame" && P.frames[P.actors[ai].id].length && !(cur.pose.aid > 0.995)) { const l = P.frames[P.actors[ai].id], j = l.findIndex((q) => q.t >= t), q1 = l[j < 0 ? l.length - 1 : j], q0 = l[Math.max(0, (j < 0 ? l.length : j) - 1)], v = clamp((t - q0.t) / (q1.t - q0.t || 1)), e = v * v * (3 - 2 * v);
+          pl.g = q0.parked || q1.parked ? q1.g.map((p, i) => p.map((c, n) => lerp(q0.g[i][n], c, e))) : q1.g; pl.still = true;
+          for (const p of pl.g) { const w = cur.pr3(p); grow({ x0: w[0] - 14, x1: w[0] + 14, y0: w[1], y1: w[1] }); } }
         if (pr.type === "drip-stand" || pr.type === "monitor") pl = { ...pl, to: placeClinic(pr.type, cur, {}, { view }).to };
         if (pr.type === "ventilator") pl = { ...pl, face: placeClinic("oxygen-mask", cur, {}, { view }).face };
         if (pr.type === "static-cycle" || pr.type === "_bedcycle") pl = { ...pl, feet: placeClinic(pr.type, cur, {}, { view }).feet, still: pl.feet };

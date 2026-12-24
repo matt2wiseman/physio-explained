@@ -29,7 +29,7 @@ export default {
       ],
       extrinsic: [
         "No established modifiable risk factor for sporadic tumours (clinical convention)",
-        "More frequent head MRI increases detection of tumours without symptoms [r9]"
+        "Head MRI for other reasons finds tumours without symptoms; this affects detection, not cause [r9]"
       ]
     }
   },
@@ -63,7 +63,7 @@ export default {
   },
 
   pathophysiology: {
-    tissueDamage: "The tumour is benign and does not spread, but it takes up space. In one series of 111 conservatively managed patients (average age 71), average growth was 0.7 mm a year; 82% grew less than 1 mm a year and 13% more than 2 mm a year, with growth noted on average 2.2 years after diagnosis [r11].\n\nAfter surgery, remaining vestibular function on that side is usually lost, so the person can have acute nystagmus, vertigo and imbalance [r5]. People with little function left before surgery may have less to compensate for.",
+    tissueDamage: "The tumour is benign and does not spread, but it takes up space. In one series of 111 conservatively managed patients (average age 71), average growth was 0.7 mm a year; 82% grew less than 1 mm a year and 13% more than 2 mm a year; in that faster group, growth was noted on average 2.2 years after diagnosis [r11].\n\nAfter surgery, remaining vestibular function on that side is usually lost, so the person can have acute nystagmus, vertigo and imbalance [r5]. People with little function left before surgery may have less to compensate for.",
     structures: [
       { name: "Vestibular and cochlear nerves", effect: "Progressive loss of function on one side" },
       { name: "Facial nerve", effect: "At risk during surgery; facial quality-of-life scores declined more after microsurgery than with observation or radiosurgery [r12]" },
@@ -200,11 +200,13 @@ export default {
   ],
   redFlags: [
     "After surgery, increasing drowsiness, confusion, severe or worsening headache, repeated vomiting or new weakness: activate the rapid response team (possible bleeding or hydrocephalus).",
-    "Clear watery fluid from the nose or wound, or salty taste: possible cerebrospinal fluid leak; notify the surgical team the same day.",
+    "Clear watery fluid from the nose, ear or wound, a drip on leaning forward, a salty or metallic taste, a soft swelling under the wound or headache that is worse upright: possible cerebrospinal fluid leak, which can appear after discharge. Contact the surgical team the same day; do not pack the nose.",
+    "New or worsening facial weakness in the days or weeks after surgery or radiosurgery: contact the treating team the same day.",
+    "While under observation or after radiotherapy: new facial numbness, swallowing or voice change, worsening walking, confusion or incontinence needs urgent review (tumour growth or hydrocephalus); severe headache with vomiting or drowsiness is an emergency.",
     "Fever, neck stiffness or light sensitivity: possible meningitis; emergency medical review.",
     "Calf swelling, chest pain or breathlessness: possible venous thromboembolism; call for urgent review or an ambulance.",
-    "Incomplete eye closure with pain, redness or blurred vision: urgent eye care.",
-    "Sudden hearing loss: same-day medical review."
+    "Incomplete eye closure with pain, redness or blurred vision: urgent eye care. A numb cornea may not hurt, so redness or blur alone is enough.",
+    "Sudden hearing loss in either ear: emergency; same-day ENT or emergency department review (clinical convention)."
   ],
 
   management: {
@@ -229,7 +231,7 @@ export default {
       "This tumour is benign and usually grows slowly; watching it is a reasonable choice for many people.",
       "Dizziness after surgery is expected; moving your head helps your brain adjust.",
       "Protect an eye that does not close fully.",
-      "Report clear fluid from the nose, worsening headache or fever straight away.",
+      "Report clear fluid from the nose or wound, worsening headache, fever or new facial weakness straight away, including after you go home.",
       "Hearing on one side may not return; tell people which side to stand on."
     ]
   },
@@ -314,7 +316,8 @@ export default {
       "Operation note: approach, drains, head position, lifting and activity orders",
       "Neurological observations, level of consciousness, pain, nausea and vital signs",
       "Wound and nose for fluid leak; calves; thromboprophylaxis status [r14]",
-      "Facial function and eye protection; which ear can hear"
+      "Facial function, eye closure, corneal sensation and eye protection; which ear can hear",
+      "Voice, cough and swallow screen before offering food or drink (lower cranial nerves)"
     ],
     stopCriteria: [
       "New drowsiness, confusion, worsening headache, vomiting or weakness: stop and activate the rapid response team",
@@ -371,21 +374,21 @@ export default {
           { t: 3.5, text: "Balance can feel slightly off, especially with quick head turns." }
         ]
       },
-      { type: "zoom", label: "Zoom in", duration: 1.5, to: "head", captions: [{ t: 0, text: "Zooming to the nerve between the right inner ear and the brainstem." }] },
+      { type: "zoom", label: "Zoom in", duration: 1.5, to: "head", captions: [{ t: 0, text: "Zooming to the nerve between the left inner ear and the brainstem." }] },
       {
         type: "closeup", label: "Base of the brain", duration: 9, scene: "brain-base",
         actions: [
           { t: 0, do: "highlight", target: "vestibulocochlearNerve" },
           { t: 0.3, do: "label", target: "vestibulocochlearNerve", text: "Hearing and balance nerve" },
-          { t: 2.0, do: "swell", target: "vestibulocochlearNerve", amount: 0.9, dur: 2 },
+          { t: 2.0, do: "lesion", target: "pons", at: "cerebellopontineAngle", type: "tumour", amount: 0.6, dur: 2 },
           { t: 2.2, do: "arrow", at: "cerebellopontineAngle", dir: "up", label: "Tumour growth" },
-          { t: 4.2, do: "compress", target: "vestibulocochlearNerve", at: 0.5 },
+          { t: 4.2, do: "compress", target: "vestibulocochlearNerve", at: "cerebellopontineAngle" },
           { t: 5.0, do: "label", target: "facialNerve", text: "Facial nerve runs alongside" },
           { t: 6.8, do: "label", target: "pons", text: "Brainstem: at risk if large" }
         ],
         captions: [
           { t: 0, text: "The hearing and balance nerve enters the brainstem at the cerebellopontine angle." },
-          { t: 2.0, text: "A benign Schwann cell tumour slowly swells the nerve." },
+          { t: 2.0, text: "A benign Schwann cell tumour slowly grows on the nerve on one side." },
           { t: 4.2, text: "Crowded fibres carry hearing and balance signals poorly." },
           { t: 6.8, text: "A large tumour can press on nearby nerves and the brainstem." }
         ]

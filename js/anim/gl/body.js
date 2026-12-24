@@ -6,9 +6,23 @@ import { getGL, program, mesh, fetchBin, V, NOISE, TONEMAP, SHADOW, lin } from "
 
 const cache = new Map();
 /** Which body stands in for which kit. `sex` picks the athlete. */
-export function shapeFor(kit, sex = "m") {
+export function shapeFor(kit, sex = "m", person) {
+  const who = personFor(kit, sex, person); if (who) return who.body;
   return { athlete: sex === "f" ? "athlete-f" : "athlete-m", opponent: "athlete-m", worker: "worker", "older-adult": "older", "patient-older": "older", patient: sex === "f" ? "athlete-f" : "athlete-m", child: "child" }[kit] || "athlete-m";
 }
+/**
+ * Who the patient is on one page: chosen from the condition id, so a page always shows the same person and pages differ.
+ * An author's sex: "f" is respected. Returns null for other kits or when no id is known.
+ */
+export function personFor(kit, sex, id) {
+  if (!id || !/^patient(-older)?$/.test(kit)) return null;
+  let h = 2166136261; for (const c of String(id)) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  const pick = (n, salt) => { let x = Math.imul(h ^ salt, 2654435761); x ^= x >>> 15; x = Math.imul(x, 2246822519); x ^= x >>> 13; return (x >>> 0) % n; };
+  const old = kit === "patient-older", f = sex === "f" || pick(2, 11) === 0, tone = pick(4, 23), cloth = WEAR[pick(3, 37)];
+  const hair = old ? ["#b9b7b4", "#8b8783", "#d6d3cf"][pick(3, 53)] : (tone > 1 ? ["#120d0b", "#1b1310", "#6f6a66"] : ["#4a2d1b", "#17100d", "#7c7772"])[pick(3, 53)];
+  return { body: f ? (old ? "older" : "athlete-f") : "athlete-m", look: { ...LOOKS[old ? "patient-older" : "patient"], ...cloth, skin: ["#d6b19c", "#c0967a", "#94694f", "#684634"][tone], hair, beard: f ? 0 : [0, .35, .8][pick(3, 71)], seed: 30 + pick(40, 97) } };
+}
+const WEAR = [{ shirt: "#8fb3c6", shirt2: "#dfeaf0", pants: "#7d9fb4" }, { shirt: "#94b59c", shirt2: "#e4eee4", pants: "#7f9f88" }, { shirt: "#ab9dbd", shirt2: "#ece6f1", pants: "#9285a5" }];
 export function loadBody(name) {
   if (!cache.has(name)) {
     const e = { ready: false, data: null };
@@ -153,7 +167,7 @@ const CUT = `
 uniform float uSleeve; uniform float uLeg; uniform float uSock; uniform float uHairy; uniform vec3 uHB; uniform vec3 uEye; uniform float uAmp; uniform float uBare;
 // garment outlines are cut per pixel so hems stay crisp
 bool cutAway(){
- if(uAmp>.5 && vR.z<-1. && vR.y<-59.5 && (uAmp<1.5 || vR.y>-83. || vMat==2)) return true; // right below-knee limb loss: 1 = residual limb, 2 = on a prosthesis (its foot stays)
+ if(uAmp>.5 && vR.z<-1. && vR.y<-59.5) return true; // right below-knee limb loss; moi3d draws the sock or the prosthesis
  if(vMat==1){ if(vC.x>uSleeve) return true; if(vC.z<-6.5+.6*sin(vR.z*.9)) return true; float col=7.4+1.6*smoothstep(-2.,5.,vR.x); if(vC.z>50. && vC.w<col) return true; if(vC.z>62.) return true; }
  if(vMat==2){ if(vC.y>uLeg) return true; if(vC.z>10.5) return true; }
  if(vMat==3){ if(uBare>.5) return true; if(vC.z>2.4+.06*vC.w) return true; }

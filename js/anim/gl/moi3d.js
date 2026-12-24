@@ -3,7 +3,7 @@
  * Input is the `scene3d` record returned by moi.js; the camera is the stage's 2-D camera (cm → stage px).
  */
 import { getGL, program, mesh, V, orthoMatrix, lightMatrix, shadowPass, bindShadow, beginFrame, NOISE, TONEMAP, SHADOW, lin } from "./core.js";
-import { getBody, prepareBody, drawBodyGL, drawBodyDepth, LOOKS, shapeFor } from "./body.js";
+import { getBody, prepareBody, drawBodyGL, drawBodyDepth, LOOKS, shapeFor, personFor } from "./body.js";
 import { viewBasis } from "../rig.js";
 import { clinicPrims, CLINIC } from "../props.js";
 
@@ -202,7 +202,10 @@ function limbPrims(b) {
   const tube = (p, q, r, m) => { const c = V.mul(V.add(p, q), .5); out.push({ k: "cyl", o: c, b: [V.mul(a, r * S), V.mul(u, V.len(V.sub(q, p)) / 2), V.mul(l, r * S)], m }); };
   const dome = (p, r, h, m) => out.push({ k: "sph", o: p, b: [V.mul(a, r * S), V.mul(u, h * S), V.mul(l, r * S)], m });
   if (amp === 1) dome(at(13.5, -1.2), 6.5, 8.6, M.pillow);
-  else { dome(at(14, -1), 7, 10.5, M.plastic); tube(at(21, -.6), at(26, -.2), 3.1, M.steel); tube(at(24, -.2), at(42, 0), 1.6, M.chrome); }
+  else { dome(at(14, -1), 7, 10.5, M.plastic); tube(at(21, -.6), at(26, -.2), 3.1, M.steel); tube(at(24, -.2), at(41, 0), 1.6, M.chrome);
+    const g = b.frames.footR, fu = dir(g.u), fa = dir(g.a), fl = dir(g.l), fp = (x, y) => V.add(b.place(g.o), V.add(V.mul(fu, x * S), V.mul(fa, y * S))), shoe = { c: LOOKS.patient.shoe, rough: .7 };
+    const part = (k, x, y, rx, ry, rz, m) => out.push({ k, o: fp(x, y), b: [V.mul(fu, rx * S), V.mul(fa, ry * S), V.mul(fl, rz * S)], m });
+    part("sph", 5.5, -5, 12.6, 3.1, 4.4, shoe); part("sph", -1.6, -2.9, 5.2, 4.6, 3.9, shoe); part("sph", 5.6, -6.4, 13, 1.5, 4.7, M.plastic); }
   return out;
 }
 /** Fixed furniture of the clinical rooms, set well behind the action. */
@@ -220,14 +223,14 @@ function roomPrims(sc, W, RT, UP, TO) {
 }
 
 /* ------------------------------------------------------------------- frame */
-export function moiBodies(kits, sex) { return kits.map((k) => shapeFor(k, sex)); }
+export function moiBodies(kits, sex, person) { return kits.map((k) => shapeFor(k, sex, person)); }
 
 /**
  * Draw scene3d into the shared GL canvas. cam: stage camera { s, cx, cy, ox, oy } (cm, y down → 800 × 450 px).
  * @returns false when an asset is still loading.
  */
-export function drawMoi(sc, cam, w, h, { sex = "m" } = {}) {
-  const Ds = sc.kits.map((k) => getBody(shapeFor(k, sex)));
+export function drawMoi(sc, cam, w, h, { sex = "m", person } = {}) {
+  const Ds = sc.kits.map((k) => getBody(shapeFor(k, sex, person)));
   if (Ds.some((d) => !d)) return false;
   const B = viewBasis(sc.view), F0 = viewBasis(sc.view, true), ax = B.axis;
   const RT = F0.right, UP = F0.up, TO = F0.toward, lat = sc.view !== "anterior";
@@ -240,7 +243,7 @@ export function drawMoi(sc, cam, w, h, { sex = "m" } = {}) {
     const P = prepareBody(b, Ds[i]), mir = [1, 1, 1], off = [0, 0, 0]; mir[ax] = b.facing; off[ax] = b.rootX; off[2 - ax] = b.rootZ || 0;
     const kit = /^(athlete|patient)$/.test(sc.kits[i]) && sex === "f" ? sc.kits[i] + "-f" : sc.kits[i];
     const spots = (sc.heat || []).filter((q) => q.actor === i).map((q) => ({ p: b.place(b.world[q.at]), r: 9.5 * b.scale, c: q.hot ? [1, .30, .12] : [.95, .10, .06], a: q.a }));
-    return { ...P, mir, off, look: LOOKS[kit] || LOOKS.athlete, spots };
+    return { ...P, mir, off, look: personFor(sc.kits[i], sex, person)?.look || LOOKS[kit] || LOOKS.athlete, spots };
   });
   // prop placement helpers per actor
   const ctxs = sc.bodies.map((b) => {
