@@ -25,7 +25,7 @@ const LINK = { humerus: ["humeralCartilage", "capitellarCartilage", "distalHumer
 const NECK = V.norm([-0.76, -0.62, -0.15]);
 const DEEP = new Set(["caudaEquina", "spinalCanal", "ligamentumFlavum", "acl", "pcl", "conoidLigament", "trapezoidLigament", "interosseousLigament", "lisfrancLigament"]);
 // where a broad structure is hurt or labelled when the author gives no named point
-const SITE = { "thorax-ribs:internalOblique": "rib10Inferior", "thorax-ribs:externalOblique": "rib10Inferior", "thorax-ribs:intercostals": "rib7Lateral", "hip-anterior:femur": "headNeckJunction", "lumbar-sagittal:ligamentumFlavum": "canalL4L5", "lumbar-sagittal:caudaEquina": "canalL4L5", "lumbar-sagittal:spinalCanal": "canalL4L5" };
+const SITE = { "thorax-ribs:internalOblique": "rib10Inferior", "thorax-ribs:externalOblique": "rib10Inferior", "thorax-ribs:intercostals": "rib7Lateral", "hip-anterior:femur": "headNeckJunction", "hip-anterior:femoralHead": "subcapital", "hip-lateral:gluteusMediusTendon": "lateralFacet", "lumbar-sagittal:ligamentumFlavum": "canalL4L5", "lumbar-sagittal:caudaEquina": "canalL4L5", "lumbar-sagittal:spinalCanal": "canalL4L5" };
 const PIVOT = { humerus: ["glenohumeralJointCentre"], patella: ["patellaCentre"], ulna: ["olecranon"], radius: ["radialHead"], clavicle: ["scJoint"], proximalPhalanx1: ["firstMTPJoint"], distalPhalanx1: ["firstMTPJoint"], fdpTendon: 1 };
 const pivotOf = (sc, q) => { const k = PIVOT[q.id]; if (typeof k === "number") return q.at(k); for (const a of k || []) if (sc.A[a]) return sc.A[a]; return q.t === "bone" && q.id === "femoralHead" ? q.c : q.at(0.5); };
 const clamp = (x, a = 0, b = 1) => (x < a ? a : x > b ? b : x), lerp = (a, b, u) => a + (b - a) * u;
@@ -103,7 +103,7 @@ function plan(sc, phase, warn) {
 /** Soft structures that lie in front of q, with the share of q each one covers. */
 function covers(sc, q) {
   if (q.cov) return q.cov; const { right, up, toward } = sc.W, cell = 0.4, k = (p) => `${Math.round(V.dot(p, right) / cell)},${Math.round(V.dot(p, up) / cell)}`, out = [], mine = q.smp.filter((x) => x[2] > 0);
-  for (const id in sc.S) { const o = sc.S[id]; if (o === q || ["bone", "cartilage", "space", "disc", "brain", "physis"].includes(o.t)) continue; const g = new Map(); for (const [p, , f] of o.smp) if (f > 0) { const c = k(p), z = V.dot(p, toward); if (!(g.get(c) >= z)) g.set(c, z); } let h = 0; for (const [p] of mine) if ((g.get(k(p)) ?? -1e9) > V.dot(p, toward) + 0.06) h++; if (mine.length && h / mine.length > 0.18) out.push(o.id); }
+  for (const id in sc.S) { const o = sc.S[id]; if (o === q || o.id.startsWith(q.id) || q.id.startsWith(o.id) || ["bone", "cartilage", "space", "disc", "brain", "physis"].includes(o.t)) continue; const g = new Map(); for (const [p, , f] of o.smp) if (f > 0) { const c = k(p), z = V.dot(p, toward); if (!(g.get(c) >= z)) g.set(c, z); } let h = 0; for (const [p] of mine) if ((g.get(k(p)) ?? -1e9) > V.dot(p, toward) + 0.06) h++; if (mine.length && h / mine.length > 0.18) out.push(o.id); }
   return (q.cov = out);
 }
 /** Fibre parameter u of the sampled surface point nearest to p (broad muscles, whose centre line says little). */
@@ -144,12 +144,12 @@ function stateAt(sc, P, t, rm) {
       case "highlight": s.glow = lerp(s.glow, 1, p); break;
       case "unhighlight": s.glow = lerp(s.glow, 0, p); break;
       case "pulse": s.pulse = p; break;
-      case "fade": s.op = lerp(s.op, clamp(a.to ?? 0.3), p); break;
+      case "fade": { const to = clamp(a.to ?? 0.3); s.op = lerp(s.op, q.t === "muscle" && to < 0.5 ? to * 0.4 : to, p); break; }
       case "show": s.op = lerp(s.op, 1, p); break;
       case "hide": s.op = lerp(s.op, 0, p); break;
       case "swell": s.swell = lerp(s.swell, a.amount ?? 0.5, p); s.infl = Math.max(s.infl, 0.22 * p); break;
       case "inflame": s.infl = lerp(s.infl, a.amount ?? 0.7, p); s.swell = Math.max(s.swell, 0.3 * p); break;
-      case "move": { const u = clamp((q.id === "patella" ? 4 : 2) * R, 0.8, 6); const d = a.tp ? V.sub(a.tp, a.pt || pivotOf(sc, q)) : V.mul(dir3(sc, a.dir), (a.amount ?? 0.3) * u); s.mv = a.tp ? V.lerp(s.mv, d, p) : V.add(s.mv, V.mul(d, p)); break; }
+      case "move": { if (q.id === "femoralHead") break; const u = clamp((q.id === "patella" ? 4 : 2) * R, 0.8, 6); const d = a.tp ? V.sub(a.tp, a.pt || pivotOf(sc, q)) : V.mul(dir3(sc, a.dir), (a.amount ?? 0.3) * u); s.mv = a.tp ? V.lerp(s.mv, d, p) : V.add(s.mv, V.mul(d, p)); break; }
       case "rotate": s.rot = { deg: (s.rot?.deg || 0) + (a.deg || 0) * p }; break;
       case "reset": { const k = 1 - p; s.mv = V.mul(s.mv, k); if (s.rot) s.rot.deg *= k; for (const n of ["str", "con", "spasm", "pinch", "irr", "swell", "infl", "glow", "pulse", "press"]) s[n] *= k; if (s.frac) s.frac.k *= k; if (s.her) s.her.k *= k; if (s.fluid) s.fluid.a *= k; for (const x of s.spots) x.a *= 0.35 + 0.65 * k; break; }
       case "stretch": s.str = lerp(s.str, a.amount ?? 0.4, p); break;
@@ -175,7 +175,7 @@ function stateAt(sc, P, t, rm) {
       case "separate": physisBone(sc, st, q, s, a, p, a.grade || "II"); break;
       case "lesion": s.lesion = { p: a.pt || q.front(q.at(a.s)), k: p, d: a.depth || "partial" }; break;
       case "compress": if (["nerve", "vessel"].includes(q.t)) { s.pinch = (q.id === "caudaEquina" ? 0.34 : 0.62) * p * (a.amount ?? 1); s.ps = a.s; if (q.t === "nerve") s.irr = Math.max(s.irr, 0.7 * p); } else { s.squash = 0.4 * p * (a.amount ?? 1); } break;
-      case "entrap": s.pinch = 0.6 * p; s.ps = a.s; s.irr = Math.max(s.irr, 0.6 * p); sp.extra.push({ k: "ring", p: q.at(a.s), ax: V.norm(V.sub(q.at(a.s + 0.03), q.at(a.s - 0.03))), r: R * 1.35, a: p }); break;
+      case "entrap": s.pinch = 0.6 * p; s.ps = a.s; s.irr = Math.max(s.irr, 0.6 * p); if (!/^(wrist-hand|elbow-medial|ankle-medial|hip-posterior)$/.test(sc.H.id)) sp.extra.push({ k: "ring", p: q.at(a.s), ax: V.norm(V.sub(q.at(a.s + 0.03), q.at(a.s - 0.03))), r: Math.min(R * 1.35, 0.5), a: p }); break;
       case "occlude": s.pinch = Math.max(s.pinch, 0.45 * p); s.ps = a.s; s.occ = a.s; break;
       case "herniate": case "fissure": { const d = dir3(sc, String(a.dir || "posterior").replace("posterolateral-left", "PL").replace("posterolateral-right", "PR")); const h = { "posterolateral-left": [0.72, 0, -0.7], "posterolateral-right": [-0.72, 0, -0.7], "foraminal-left": [0.95, 0, -0.3], "foraminal-right": [-0.95, 0, -0.3] }[a.dir] || d; const gk = a.do === "fissure" ? 0.0 : { bulge: 0.3, protrusion: 0.6, extrusion: 1, sequestration: 1.15 }[a.grade] ?? 0.6; s.her = { d: V.norm(h), k: gk * p, f: p }; s.op = Math.min(s.op, 1); break; }
       case "bleed": s.fluid = { c: [0.42, 0.012, 0.010], a: 0.66 * p, k: p, blood: 1 }; break;
@@ -217,12 +217,12 @@ function physisBone(sc, st, q, s, a, p, grade) {
 function prepFrac(sc, s, f, up) {
   const q = s.q, r = Math.max(0.35, Math.min(q.w * 1.15, 2.6)); let ax = V.norm(V.sub(q.at(proj(q, f.p) + 0.09), q.at(proj(q, f.p) - 0.09))); if (!Number.isFinite(ax[0])) ax = V.mul(up, -1);
   const neck = sc.H.id === "hip-anterior" && /^femur/.test(q.id) && sc.A.subcapital; if (neck) ax = NECK;
-  if (f.pat === "physis") ax = V.mul(up, V.dot(ax, up) < 0 ? -1 : 1);
+  if (f.pat === "physis" && !neck) ax = V.mul(up, V.dot(ax, up) < 0 ? -1 : 1);
   const side = V.norm(V.cross(ax, sc.W.toward)); f.ax = ax; f.r = r; f.side = side;
   const M = { transverse: 0, oblique: 1, spiral: 2, comminuted: 3, avulsion: 4, stress: 5, compression: 6, greenstick: 0, "hill-sachs": 7, osteochondral: 4, split: 8, physis: 0, buckle: 6, torus: 6, burst: 6, wedge: 6 }; f.m = M[f.pat] ?? 0;
   f.n = f.m === 1 && !neck ? V.norm(V.add(ax, V.mul(side, 0.85))) : f.m === 8 ? side : ax;
   if (f.m === 4) { f.r = f.apo ? f.apo : f.tend ? Math.min(0.42, q.w * 0.5) : q.w < 1 ? Math.max(0.16, q.w * 0.55) : f.small ? 0.5 : 0.85; f.T = { R: I3, t: V.mul(f.along || V.norm(V.add(sc.W.toward, V.mul(up, 0.5))), (f.apo ? 0.3 : 0.25 + 0.6 * f.r) * f.k) }; }
-  else if (neck && f.disp) f.T = rigid(rotM(sc.W.toward, -7 * f.k), f.p, V.mul([-0.12, 1, 0], 1.25 * f.k));
+  else if (neck && f.disp) f.T = f.pat === "physis" ? rigid(rotM(sc.W.toward, -5 * f.k), f.p, V.mul([-0.45, 0.75, 0.55], 1.0 * f.k)) : rigid(rotM(sc.W.toward, -7 * f.k), f.p, V.mul([-0.12, 1, 0], 1.25 * f.k));
   else if (f.disp && ![5, 6, 7].includes(f.m)) f.T = rigid(rotM(sc.W.toward, 9 * f.k * (f.m === 8 ? 0.4 : 1)), f.p, V.add(V.mul(side, 0.42 * r * f.k * (f.pat === "physis" ? 0.7 : 1)), V.mul(ax, (f.m === 3 ? 0.10 : -0.12) * r * f.k + 0.04)));
 }
 /** Same side test as the shader (without the jagged noise): < 0 = moving fragment. */
@@ -363,12 +363,15 @@ function draw(sc, S, cam, t, w, h) {
   // extras: nucleus of a herniating disc, entrapment rings
   const drawX = (m, B3, O, C, A, rough) => { const X = program("cu-x", XVS, XFS).use(); X.set({ uVP: vp, ...E, uB: new Float32Array(B3), uO: O, uC: C, uA: A, uRough: rough }); gl.bindVertexArray(m.vao); gl.drawElements(gl.TRIANGLES, m.count, m.itype, 0); };
   for (const s of all) if (s.her && s.her.f > 0) { const q = s.q, k = s.her.k, d = s.her.d, r = q.w * 0.42, reach = q.w * (0.25 + 1.12 * Math.min(1, k * 1.05)); const o = V.add(q.c, V.mul(d, reach)); const a = 0.42 * r * (0.7 + 0.6 * k), sd = V.norm(V.cross([0, 1, 0], d)); if (k > 0.35) { gl.disable(gl.BLEND); drawX(ICO, [...V.mul(d, a * 1.45), 0, a * 0.95, 0, ...V.mul(sd, a * 1.25)], ap(s.T0, o), [0.62, 0.20, 0.10], 1, 0.35); } }
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   for (const x of S.sp.extra) if (x.k === "ring") { const y = x.ax, u = V.norm(V.cross(Math.abs(y[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0], y)), z = V.cross(u, y), r = x.r * lerp(1.5, 0.78, x.a); drawX(RING, [...V.mul(u, r), ...V.mul(y, r), ...V.mul(z, r)], x.p, [0.70, 0.58, 0.44], x.a, 0.15); }
   // translucent tissue: depth pre-pass per structure so inner faces do not show through, back → front
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); P.use(); gl.bindVertexArray(sc.m.vao);
   if (S.win) { P.glass = true; gl.depthMask(false); for (const s of all) if (!soft(s) && s.q !== S.win.q && ["bone", "cartilage"].includes(s.q.t)) pass(P, s, false); P.glass = false; gl.depthMask(true); }   // the cut-away part stays as a faint glass outline
-  const depthOf = (s) => V.dot(s.q.c, cam.toward) + (s.q.t === "space" ? -40 : s.q.t === "muscle" || s.q.t === "fascia" ? 40 : 0);
-  for (const s of all.filter((x) => soft(x) && !(x.q.t === "space" && !(x.q.g > 0))).sort((a, b) => depthOf(a) - depthOf(b))) { gl.colorMask(false, false, false, false); gl.depthMask(true); pass(P, s, false); gl.colorMask(true, true, true, true); gl.depthMask(false); gl.depthFunc(gl.EQUAL); pass(P, s, false); gl.depthFunc(gl.LEQUAL); if (s.q.t === "space" || s.op < 0.9) { /* keep depth from hiding deeper soft tissue drawn later */ } gl.depthMask(true); }
+  const zf = (s) => (s.q.zf ??= Math.max(...s.q.smp.map(([p]) => V.dot(p, sc.W.toward)))), order = all.filter((x) => soft(x) && !(x.q.t === "space" && !(x.q.g > 0))), firm = (s) => s.op > 0.55;
+  // nearly solid tissue first (own depth pre-pass), then faint tissue back → front without writing depth, so a ghost never blanks what lies behind it
+  for (const s of order.filter(firm).sort((a, b) => zf(a) - zf(b))) { gl.colorMask(false, false, false, false); pass(P, s, false); gl.colorMask(true, true, true, true); gl.depthMask(false); gl.depthFunc(gl.EQUAL); pass(P, s, false); gl.depthFunc(gl.LEQUAL); gl.depthMask(true); }
+  gl.enable(gl.CULL_FACE); gl.depthMask(false); for (const s of order.filter((s) => !firm(s)).sort((a, b) => zf(a) - zf(b))) pass(P, s, false); gl.depthMask(true); gl.disable(gl.CULL_FACE);
   gl.enable(gl.CULL_FACE); gl.depthMask(false); for (const s of all) if (s.q.t === "space" && !(s.q.g > 0)) pass(P, s, false);
   gl.disable(gl.CULL_FACE); gl.depthMask(true); gl.disable(gl.BLEND); gl.bindVertexArray(null);
   return true;

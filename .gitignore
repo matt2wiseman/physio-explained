@@ -5,3 +5,4 @@ tools/output/
 *.log
 data/.injuries-tmp-*
 dist/
+__pycache__/

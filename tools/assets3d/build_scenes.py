@@ -133,10 +133,11 @@ def hip_anterior(s):
 @scene
 def hip_lateral(s):
     fv, h = hipbase(s); s.add("pelvis", "S:hip_bone", maxf=14000, target=.2); s.add("femur", "S:femur", keep=lambda q: q[:, 1] > h[1] - 18, maxf=12000, target=.18); gt = fv[fv[:, 1] > h[1] - 8]; gt = gt[np.argmin(gt[:, 0])]
+    ins = {}
     for n, mm in dict(gluteusMedius="gluteus_medius_muscle", gluteusMinimus="gluteus_minimus_muscle").items():
-        m = A.get("M:" + mm)[0]; i = m[np.argsort(np.linalg.norm(m - (gt + v(.2, 1.4, 0)), axis=1))[:8]].mean(0); s.add(n, "M:" + mm, kind="muscle", axis=(i + Su * 14, i), keep=lambda q: np.linalg.norm(q - i, axis=1) > 4.6, ghost=.92 if n == "gluteusMedius" else 0.); s.add(n + "Tendon", "M:" + mm, kind="tendon", axis=(i + Su * 5, i), keep=lambda q: np.linalg.norm(q - i, axis=1) < 5.0, target=.12, ghost=None if n == "gluteusMedius" else 0.)
+        m = A.get("M:" + mm)[0]; i = ins[n] = m[np.argsort(np.linalg.norm(m - (gt + v(.2, 1.4, 0)), axis=1))[:8]].mean(0); s.add(n, "M:" + mm, kind="muscle", axis=(i + Su * 14, i), keep=lambda q: np.linalg.norm(q - i, axis=1) > 4.6, ghost=.92 if n == "gluteusMedius" else 0.); s.add(n + "Tendon", "M:" + mm, kind="tendon", axis=(i + Su * 5, i), keep=lambda q: np.linalg.norm(q - i, axis=1) < 5.0, target=.12, ghost=None if n == "gluteusMedius" else 0.)
     s.add("gluteusMaximus", "M:gluteus_maximus_muscle", ghost=.0); s.add("tensorFasciaeLatae", "M:tensor_fasciae_latae", ghost=.0); s.add("itBand", "M:iliotibial_tract", ghost=.18); s.add("trochantericBursa", blob(gt + v(-.45, -.4, -.5), (.55, 2.0, 1.5), rough=.08), ghost=0.); s.add("subgluteusMediusBursa", "M:trochanteric_bursa_of_gluteus_medius_muscle", ghost=0.)
-    s.write(OUT, (-1, .08, .25), gt + v(0, 3.2, 0), 32, dict(itbOverTrochanter=gt + v(-.8, 0, 0), greaterTrochanter=gt, lateralFacet=gt + v(.1, .9, .3)))
+    s.write(OUT, (-1, .08, .25), gt + v(0, 3.2, 0), 32, dict(itbOverTrochanter=gt + v(-.8, 0, 0), greaterTrochanter=gt, lateralFacet=ins["gluteusMedius"] + v(-.2, .9, 0)))
 @scene
 def hip_posterior(s):
     fv, h = hipbase(s); s.add("pelvis", "S:hip_bone", maxf=14000, target=.2); s.add("sacrum", "S:sacrum", maxf=9000, target=.2); s.add("femur", "S:femur", keep=lambda q: q[:, 1] > h[1] - 18, maxf=10000, target=.18)
