@@ -144,7 +144,7 @@ export default {
   ],
   redFlags: [
     "Thunderclap or worst-ever headache: call an ambulance.",
-    "In a known SAH patient: new or worse headache, drop in alertness, new weakness, speech change or seizure needs immediate medical review (rebleed, delayed ischaemia or hydrocephalus).",
+    "In a known SAH patient: new or worse headache, drop in alertness (even slight), new confusion, agitation or unusual quietness, new weakness in an arm or leg, speech, vision or attention change, or seizure needs immediate medical review (rebleed, delayed ischaemia or hydrocephalus).",
     "New calf swelling, breathlessness or chest pain.",
     "Vomiting or a new pupil change."
   ],
@@ -172,7 +172,7 @@ export default {
         name: "Intensive care: protect and prepare",
         timeframe: "First days, especially before the aneurysm is secured",
         goals: ["Keep lungs clear", "Prevent complications of bed rest"],
-        precautions: ["Before the aneurysm is secured, only activity approved by the neurosurgical team", "Keep head of bed as ordered", "Avoid breath-holding and straining"],
+        precautions: ["Before the aneurysm is secured, usually bed rest: only activity approved by the neurosurgical team, with no resisted exercise, mobilising or percussion and suction unless cleared (clinical convention)", "Nil by mouth until a swallow screen is passed", "Keep head of bed as ordered", "Avoid breath-holding and straining"],
         exercises: [
           { name: "Deep breathing", dosage: "5–10 breaths hourly while awake", cues: "Gentle, no forceful coughing", figure: { pose: "bed-semi", view: "lateral", props: ["hospital-bed"] } },
           { name: "Ankle pumps", dosage: "10 each hour awake", cues: "Relaxed breathing", figure: { pose: "ex-bed-ankle-pump", view: "lateral", props: ["hospital-bed"] } },
@@ -184,7 +184,7 @@ export default {
         name: "Early mobilisation",
         timeframe: "Once secured and stable, often within the first week",
         goals: ["Sit out of bed", "Stand, transfer and walk"],
-        precautions: ["Check neurological status and blood pressure in each new position", "Pause for suspected delayed ischaemia until the team clears"],
+        precautions: ["Check neurological status and blood pressure in each new position", "Have a ventricular or lumbar drain clamped if local policy requires, then re-levelled, by trained staff", "Pause for suspected delayed ischaemia until the team clears"],
         exercises: [
           { name: "Sitting on the edge of the bed", dosage: "5–15 minutes, 1–2 times a day", cues: "Feet supported, watch symptoms", figure: { pose: "bed-edge", view: "lateral", props: ["hospital-bed"] } },
           { name: "Sit-to-stand", dosage: "2 × 5, progressing to 2 × 10", cues: "Breathe out as you stand", figure: { pose: "ex-sit-to-stand", view: "lateral", props: ["chair"] } },
@@ -218,9 +218,8 @@ export default {
 
   safety: {
     beforeTreatment: ["Confirm with the team that the aneurysm is secured, or what activity is allowed if not", "Read the latest neurological observations and delayed ischaemia status", "Check blood pressure, heart rate, oxygen saturation, intracranial pressure and drain orders if present"],
-    stopCriteria: ["New or worsening headache, reduced alertness, new weakness, speech or pupil change, or seizure", "Mean arterial pressure below 70 or above 120 mmHg, or heart rate above 130 (adverse-event limits in one programme [r8]; follow local targets)", "Drain problem, marked desaturation, chest pain or breathlessness (clinical convention; follow local policy)"],
-    precautions: ["One programme deferred sessions for transcranial Doppler signs of vasospasm, intracranial pressure above 15 mmHg or no eye opening to voice [r8]", "External ventricular drain: clamp or level only by trained staff", "Falls and deconditioning risk"],
-    contraindications: ["Exertion with an unsecured ruptured aneurysm unless specifically ordered (clinical convention)"]
+    stopCriteria: ["New or worsening headache, reduced alertness, new weakness, speech or pupil change, or seizure", "Mean arterial pressure below 70 or above 120 mmHg, or heart rate above 130 (adverse-event limits in one programme [r8]; follow local targets)", "Drain dislodged, leaking or left open or unlevelled, marked desaturation, chest pain or breathlessness (clinical convention; follow local policy)"],
+    precautions: ["Unsecured ruptured aneurysm: no exertion, straining or breath-holding, and nothing beyond what the neurosurgical team has ordered (clinical convention)", "One programme deferred sessions for transcranial Doppler signs of vasospasm, intracranial pressure above 15 mmHg, no eye opening to voice, mean arterial pressure below 80 or above 110 mmHg, or heart rate below 40 [r8]", "External ventricular or lumbar drain: only trained staff level, clamp or unclamp it. Arrange this before sitting, standing, turning or changing bed height, and confirm afterwards that it is level and open as ordered (follow local policy)", "No food, drink or oral medicines until a swallow screen is passed (clinical convention)", "Falls and deconditioning risk"]
   },
 
   references: [

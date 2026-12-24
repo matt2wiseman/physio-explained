@@ -7,7 +7,7 @@ import { getGL, program, mesh, fetchBin, V, NOISE, TONEMAP, SHADOW, lin } from "
 const cache = new Map();
 /** Which body stands in for which kit. `sex` picks the athlete. */
 export function shapeFor(kit, sex = "m") {
-  return { athlete: sex === "f" ? "athlete-f" : "athlete-m", opponent: "athlete-m", worker: "worker", "older-adult": "older", child: "child" }[kit] || "athlete-m";
+  return { athlete: sex === "f" ? "athlete-f" : "athlete-m", opponent: "athlete-m", worker: "worker", "older-adult": "older", "patient-older": "older", patient: sex === "f" ? "athlete-f" : "athlete-m", child: "child" }[kit] || "athlete-m";
 }
 export function loadBody(name) {
   if (!cache.has(name)) {
@@ -150,14 +150,15 @@ void main(){ vec3 p=aP/250.; vMat=int(aM.x+.5); vMask=aM.y/255.; vHead=aN.w; vC=
  vW=w; vN=n; vQ=r; gl_Position=uVP*vec4(w,1.); }`;
 
 const CUT = `
-uniform float uSleeve; uniform float uLeg; uniform float uSock; uniform float uHairy; uniform vec3 uHB; uniform vec3 uEye;
+uniform float uSleeve; uniform float uLeg; uniform float uSock; uniform float uHairy; uniform vec3 uHB; uniform vec3 uEye; uniform float uAmp; uniform float uBare;
 // garment outlines are cut per pixel so hems stay crisp
 bool cutAway(){
+ if(uAmp>.5 && vR.z<-1. && vR.y<-59.5 && (uAmp<1.5 || vR.y>-83. || vMat==2)) return true; // right below-knee limb loss: 1 = residual limb, 2 = on a prosthesis (its foot stays)
  if(vMat==1){ if(vC.x>uSleeve) return true; if(vC.z<-6.5+.6*sin(vR.z*.9)) return true; float col=7.4+1.6*smoothstep(-2.,5.,vR.x); if(vC.z>50. && vC.w<col) return true; if(vC.z>62.) return true; }
  if(vMat==2){ if(vC.y>uLeg) return true; if(vC.z>10.5) return true; }
- if(vMat==3){ if(vC.z>2.4+.06*vC.w) return true; }
+ if(vMat==3){ if(uBare>.5) return true; if(vC.z>2.4+.06*vC.w) return true; }
  if(vMat==4){ vec3 vC=vR-uHB-vec3(uEye.xy,0.); if(length(vec2(vC.x+8.6,(vC.y+1.2)*.8))<3.1&&abs(vC.z)>5.) return true; float side=abs(vC.z); float line=vC.x>-3.? mix(4.6,3.4,smoothstep(0.,5.,side)) : mix(3.4,-6.2,smoothstep(-3.,-11.5,vC.x));  line+=.7*(vnoise(vR*vec3(3.,1.,3.))-.5); if(vC.y<line*uHairy+ (1.-uHairy)*(vC.x>-6.?9.:1.)) return true; }
- if(vMat==0){ if(vHead<.5){ bool inShirt=vC.x<uSleeve-.12 && vC.z>-3. && vC.z<47. ; bool inPants=vC.y<uLeg-.1 && vC.z<5. && vC.x<.6; if(inShirt||inPants) return true; if(vC.y>1.975) return true; } }
+ if(vMat==0){ if(vHead<.5){ bool inShirt=vC.x<uSleeve-.12 && vC.z>-3. && vC.z<47. ; bool inPants=vC.y<uLeg-.1 && vC.z<5. && vC.x<.6; if(inShirt||inPants) return true; if(vC.y>1.975&&uBare<.5) return true; } }
  return false; }
 `;
 const FS = `
@@ -188,7 +189,7 @@ void main(){
    float st=jaw*uBeard*(1.-vMask); st*=smoothstep(.25,.75,vnoise(vR*16.))*.5+.5; alb=mix(alb,alb*vec3(.60,.58,.60),st*.55);
    if(uAge>.5){ float wr=sin(vC.y*5.+vnoise(vR*1.2)*4.)*smoothstep(3.,5.,vC.y)+sin((zz+vC.y*.7)*6.+vnoise(vR)*3.)*smoothstep(4.4,6.2,zz)*smoothstep(3.,0.,abs(vC.y)); n=bump(n,vW,wr,.03); }
   } else { alb=mix(alb,alb*vec3(1.08,.86,.82),.5*smoothstep(.06,.0,abs(vC.y-1.))+.45*smoothstep(.05,0.,abs(vC.x-1.))+.35*smoothstep(1.95,2.4,vC.x));
-   if(vC.y>uSock){ alb=vec3(.80)*(.92+.08*sin(vC.y*900.)); sss=0.; rough=.9;} }
+   if(vC.y>uSock){ alb=(uBare>.5?uShoe:vec3(.80))*(.92+.08*sin(vC.y*900.)); sss=0.; rough=.9;} }
  } else if(vMat==1||vMat==2){
   bool top=vMat==1; alb=top?uShirt:uPants; rough=.82; spec=.03;
   vec3 q=vR; vec3 fq=top? vec3(q.x*.10+q.y*.045,q.y*.15,q.z*.10+q.y*.04)+uSeed : vec3(q.x*.20,q.y*.085,q.z*.20)+uSeed;
@@ -229,6 +230,9 @@ export const LOOKS = {
   opponent: { skin: "#7a5744", shirt: "#b5472a", shirt2: "#f3e7d8", pants: "#2a1713", shoe: "#d8d8d8", hair: "#0c0909", sleeve: .47, leg: .50, sock: 1.80, beard: .4, seed: 7 },
   worker: { skin: "#b58e76", shirt: "#33475a", shirt2: "#33475a", pants: "#2b3036", shoe: "#4a3322", hair: "#231a15", sleeve: 1.88, leg: 1.955, sock: 3, beard: .9, seed: 11, vest: 1 },
   "older-adult": { skin: "#d2b09b", shirt: "#7d5f74", shirt2: "#7d5f74", pants: "#4c545e", shoe: "#5c4a40", hair: "#b9b7b4", sleeve: 1.86, leg: 1.955, sock: 3, beard: 0, seed: 15, age: 1 },
+  patient: { skin: "#c29a80", shirt: "#8fb3c6", shirt2: "#dfeaf0", pants: "#7d9fb4", shoe: "#8a939b", hair: "#1c1210", sleeve: .55, leg: 1.955, sock: 1.93, bare: 1, beard: .55, seed: 23 },
+  "patient-f": { skin: "#cda58c", shirt: "#8fb3c6", shirt2: "#dfeaf0", pants: "#7d9fb4", shoe: "#8a939b", hair: "#2a1a12", sleeve: .55, leg: 1.955, sock: 1.93, bare: 1, beard: 0, seed: 24 },
+  "patient-older": { skin: "#d2b09b", shirt: "#8fb3c6", shirt2: "#dfeaf0", pants: "#7d9fb4", shoe: "#8a939b", hair: "#b9b7b4", sleeve: .55, leg: 1.955, sock: 1.93, bare: 1, beard: 0, seed: 25, age: 1 },
   child: { skin: "#cba287", shirt: "#3f9a63", shirt2: "#f4f1de", pants: "#2c3b66", shoe: "#c74634", hair: "#2f1d12", sleeve: .52, leg: .62, sock: 1.80, beard: 0, seed: 19 }
 };
 
@@ -241,7 +245,7 @@ export function prepareBody(body, D) {
 }
 function common(P, B, U) {
   const lk = B.look;
-  P.set({ uDQ: B.dq, uS: B.S, uVP: U.vp, uMir: B.mir, uOff: B.off, uSleeve: lk.sleeve, uLeg: lk.leg, uSock: lk.sock, uHairy: 1, uHB: B.D.H.rest.head.o, uEye: B.D.H.eye });
+  P.set({ uDQ: B.dq, uS: B.S, uVP: U.vp, uMir: B.mir, uOff: B.off, uSleeve: lk.sleeve, uLeg: lk.leg, uSock: lk.sock, uHairy: 1, uHB: B.D.H.rest.head.o, uEye: B.D.H.eye, uAmp: B.body.pose.amp || 0, uBare: lk.bare || 0 });
 }
 export function drawBodyDepth(B, U) {
   const { gl } = getGL(), P = program("body-depth", VS, FS_DEPTH).use();

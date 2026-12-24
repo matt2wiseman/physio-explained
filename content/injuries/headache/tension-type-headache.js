@@ -16,7 +16,7 @@ export default {
     { label: "Attack length", value: "30 minutes to 7 days in episodic forms (ICHD-3 criteria as quoted in a review) [r2]" },
     { label: "Key test", value: "Diagnosis is from the history; pericranial tenderness on palpation supports it [r2]" },
     { label: "Imaging", value: "Not needed unless red flags suggest a secondary headache [r3]" },
-    { label: "Physiotherapy", value: "Exercise, manual therapy and education are reasonable, on low-certainty evidence [r4]" }
+    { label: "Physiotherapy", value: "Exercise, manual therapy and education are reasonable, on low or very low certainty evidence [r4]" }
   ],
   overview: "Tension-type headache (TTH) is a primary headache: no other disease causes it. It is usually a pressing or tightening ache on both sides of the head, mild to moderate, and not made worse by routine activity [r2,r3].\n\nIt is very common, with an estimated 1.89 billion people affected in 2016, although each person's disability is much lower than with migraine [r1]. A review reports a one-year prevalence of 26.8% worldwide [r2].\n\nMost people manage occasional headaches themselves. Those with frequent or chronic headache benefit from a plan that limits painkiller days and builds exercise and self-management.",
 
@@ -139,7 +139,9 @@ export default {
     "Fever, neck stiffness, confusion or new neurological signs: emergency assessment [r3].",
     "New headache after age 50, or with jaw pain on chewing or visual symptoms: same-day medical review [r3,r10].",
     "Progressive or positional headache, or provoked by cough or exertion: medical review [r10].",
-    "History of cancer or immune compromise with new headache: prompt medical review [r10]."
+    "History of cancer or immune compromise with new headache: urgent medical review [r10].",
+    "Papilloedema, or new or changed headache in pregnancy or after birth (check blood pressure): same-day medical assessment [r10].",
+    "New or unusual neck pain or headache, even with no neurological signs: emergency assessment for cervical artery dissection, which can present with pain alone; no neck manual therapy [r14]."
   ],
 
   management: {
@@ -155,8 +157,8 @@ export default {
       { name: "Craniocervical and neck–shoulder exercise", description: "Craniocervical training added to physiotherapy reduced headache frequency, intensity and duration at 6 months in 81 people [r7]. A trial of 10 weeks of band strengthening did no better than ergonomic and posture correction [r8].", evidence: "conflicting", recommendation: "consider", refs: ["r7","r8"] },
       { name: "Supervised physical activity and aerobic exercise", description: "May reduce pain intensity and later frequency; very low to low certainty [r4,r12].", evidence: "limited", recommendation: "recommended", refs: ["r4","r12"] },
       { name: "Manual therapy (joint mobilisation)", description: "In 82 people with chronic TTH, manual therapy gave 6.4 fewer headache days than usual GP care at 8 weeks (95% CI 4.5–8.3) [r9]. Reviews are positive but low certainty [r4,r13].", evidence: "limited", recommendation: "consider", refs: ["r9","r4","r13"] },
-      { name: "Manual therapy combined with exercise or TENS", description: "A network meta-analysis favoured combinations for short-term intensity and frequency; longer-term effects are unclear [r13].", evidence: "limited", recommendation: "consider", refs: ["r13"] },
-      { name: "Acupuncture or dry needling", description: "Acupuncture might help frequency and quality of life, on low-certainty evidence [r4].", evidence: "limited", recommendation: "consider", refs: ["r4"] },
+      { name: "Manual therapy with exercise, or TENS with physiotherapy", description: "A network meta-analysis favoured TENS with physiotherapy for short-term intensity and joint mobilisation with exercise for short-term frequency; longer-term effects are unclear [r13].", evidence: "limited", recommendation: "consider", refs: ["r13"] },
+      { name: "Acupuncture", description: "Might help frequency and quality of life, on low-certainty evidence from a single trial; this does not establish an effect for dry needling [r4].", evidence: "limited", recommendation: "consider", refs: ["r4"] },
       { name: "Passive treatment alone for chronic TTH", description: "Clinical opinion: use passive care as a bridge to active care, not as the whole plan. The EFNS guideline says physical therapy may be a valuable option for frequent headache but lacks robust evidence [r5].", evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r5"] }
     ],
     education: ["This headache is real but not a sign of damage.", "Counting painkiller days matters: frequent use can keep the headache going.", "Regular exercise, sleep and breaks from long sitting help many people.", "Seek urgent care for a sudden severe or very different headache."]
@@ -206,7 +208,7 @@ export default {
   safety: {
     beforeTreatment: ["Screen red flags and any change in headache pattern [r10]", "Check painkiller days and sedating medicines", "Screen for neck arterial or instability features before manual neck techniques"],
     stopCriteria: ["Sudden severe headache: stop and call an ambulance", "New neurological symptoms, dizziness with visual or speech change, or fainting: stop and seek emergency care", "Headache clearly escalating during treatment: stop and reassess (clinical convention)"],
-    precautions: ["Keep neck loading comfortable and avoid end-range thrust without screening (clinical convention)", "Amitriptyline can cause drowsiness and dizziness"]
+    precautions: ["Keep neck loading comfortable and avoid end-range thrust without screening (clinical convention)", "Amitriptyline can cause drowsiness, dizziness and a blood pressure drop on standing: watch for falls, especially in older people (clinical convention)"]
   },
 
   references: [
@@ -222,7 +224,8 @@ export default {
     {"id": "r10", "citation": "Do TP, Remmers A, Schytz HW, et al. Red and orange flags for secondary headaches in clinical practice: SNNOOP10 list. Neurology. 2019;92(3):134-144.", "pmid": "30587518", "doi": "10.1212/WNL.0000000000006697", "type": "narrative-review", "year": 2019},
     {"id": "r11", "citation": "Luedtke K, Boissonnault W, Caspersen N, et al. International consensus on the most useful physical examination tests used by physiotherapists for patients with headache: a Delphi study. Man Ther. 2016;23:17-24.", "pmid": "27183831", "doi": "10.1016/j.math.2016.02.010", "type": "consensus-statement", "year": 2016},
     {"id": "r12", "citation": "Varangot-Reille C, Suso-Martí L, Romero-Palau M, et al. Effects of different therapeutic exercise modalities on migraine or tension-type headache: a systematic review and meta-analysis with a replicability analysis. J Pain. 2022;23(7):1099-1122.", "pmid": "34929374", "doi": "10.1016/j.jpain.2021.12.003", "type": "meta-analysis", "year": 2022},
-    {"id": "r13", "citation": "Jung A, Eschke RC, Struss J, et al. Effectiveness of physiotherapy interventions on headache intensity, frequency, duration and quality of life of patients with tension-type headache. A systematic review and network meta-analysis. Cephalalgia. 2022;42(9):944-965.", "pmid": "35236143", "doi": "10.1177/03331024221082073", "type": "meta-analysis", "year": 2022}
+    {"id": "r13", "citation": "Jung A, Eschke RC, Struss J, et al. Effectiveness of physiotherapy interventions on headache intensity, frequency, duration and quality of life of patients with tension-type headache. A systematic review and network meta-analysis. Cephalalgia. 2022;42(9):944-965.", "pmid": "35236143", "doi": "10.1177/03331024221082073", "type": "meta-analysis", "year": 2022},
+    {"id": "r14", "citation": "Arnold M, Cumurciuc R, Stapf C, et al. Pain as the only symptom of cervical artery dissection. J Neurol Neurosurg Psychiatry. 2006;77(9):1021-1024.", "pmid": "16820416", "doi": "10.1136/jnnp.2006.094359", "type": "cohort", "year": 2006}
   ],
 
   animation: {

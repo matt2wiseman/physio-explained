@@ -3,7 +3,7 @@ export default {
   name: "Sport-related concussion",
   shortName: "Concussion",
   aka: ["concussion", "mild traumatic brain injury", "mTBI", "SRC", "head knock", "bell ringer", "minor head injury", "sports concussion"],
-  region: "head-face",
+  region: "brain",
   tissues: ["brain"],
   onset: "acute",
   mechanismType: ["contact", "collision", "fall"],
@@ -450,6 +450,26 @@ export default {
     "The SCAT6 is for the first 72 hours to 7 days. Beyond that it has limited value as a clearance tool, so base return-to-sport decisions on a full clinical assessment and a staged return [r16]."
   ],
   related: ["persisting-post-concussion-symptoms", "bppv", "cervicogenic-dizziness", "whiplash-associated-disorder", "cervical-spine-fracture", "cervicogenic-headache"],
+
+  safety: {
+    beforeTreatment: [
+      "Check red flags and level of consciousness at every contact: worsening headache, repeated vomiting, seizure, drowsiness, confusion, focal signs or neck pain mean emergency assessment, not treatment (clinical convention; follow local policy).",
+      "Suspected concussion means removal from play and no return the same day, even if symptoms settle (clinical convention; follow local policy).",
+      "Confirm the cervical spine has been cleared, and screen for cervical artery dissection and posterior circulation stroke, before neck techniques or positional tests (clinical convention; follow local policy).",
+      "Record resting symptoms, heart rate and blood pressure before exertion, and check medical clearance and cardiac history before treadmill testing (clinical convention; follow local policy)."
+    ],
+    stopCriteria: [
+      "Falling level of consciousness, increasing drowsiness or confusion, seizure, repeated vomiting, severe or worsening headache, or new weakness, speech or vision change: stop and call an ambulance (clinical convention; follow local policy).",
+      "In graded exercise testing, stop at symptom exacerbation and record the heart rate, which is used to set sub-symptom threshold exercise [r19,r21].",
+      "In exercise or rehabilitation, more than a mild, brief rise in symptoms: stop that task and drop back a level (clinical convention; follow local policy).",
+      "Exertional chest pain, palpitations, fainting or unusual breathlessness: stop and obtain medical assessment (clinical convention; follow local policy)."
+    ],
+    precautions: [
+      "Prescribe aerobic exercise below the symptom threshold, not to it or through it [r9,r21].",
+      "No contact, collision or high fall-risk activity until medically cleared (clinical convention; follow local policy).",
+      "If the neck is painful or not cleared, do not use neck extension or rotation for Dix-Hallpike or manual therapy; defer or use a neck-neutral alternative once cleared (clinical convention; follow local policy)."
+    ]
+  },
 
   references: [
     { id: "r1", citation: "Kuppermann N, Holmes JF, Dayan PS, et al. Identification of children at very low risk of clinically-important brain injuries after head trauma: a prospective cohort study. Lancet. 2009;374(9696):1160-70.", pmid: "19758692", doi: "10.1016/S0140-6736(09)61558-0", type: "cohort", year: 2009 },

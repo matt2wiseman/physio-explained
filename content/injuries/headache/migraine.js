@@ -42,7 +42,7 @@ export default {
       { name: "Migraine without aura", description: "The commonest form: recurrent attacks with typical headache features and nausea or light and sound sensitivity [r2]." },
       { name: "Migraine with aura", description: "Fully reversible neurological symptoms, usually visual, that spread gradually and usually precede the headache [r2]." },
       { name: "Chronic migraine", description: "Headache on at least 15 days a month for more than 3 months, with migraine features on at least 8 days [r2]." },
-      { name: "Hemiplegic migraine", description: "A rare form with motor weakness. New weakness is treated as a stroke until a doctor has excluded it [r2]." }
+      { name: "Hemiplegic migraine", description: "A rare form with motor weakness. New weakness is treated as a stroke until a doctor has excluded it (clinical convention)." }
     ]
   },
 
@@ -71,7 +71,7 @@ export default {
     ],
     cellular: [
       { phase: "Prodrome", timing: "Hours to days before", description: "Changes in mood, appetite and alertness, without pain [r2]." },
-      { phase: "Aura (some attacks)", timing: "Each symptom 5–60 minutes [r2]", description: "A slow wave of cortical excitation followed by suppression [r2]." },
+      { phase: "Aura (some attacks)", timing: "Each symptom 5–60 minutes [r2]", description: "Thought to reflect cortical spreading depression, a slow wave of excitation followed by suppression [r2]." },
       { phase: "Headache", timing: "4–72 hours [r2]", description: "Trigeminovascular activation with neuropeptide release including CGRP, then sensitisation [r2,r6]." },
       { phase: "Postdrome", timing: "Up to 48 hours [r2]", description: "Fatigue, concentration difficulty and neck stiffness while the system settles [r2]." }
     ],
@@ -141,12 +141,12 @@ export default {
     ],
     imaging: [
       { modality: "MRI brain", indication: "Only when red flags or an abnormal examination suggest a secondary cause; preferred to CT [r2]", findings: "Normal in migraine apart from incidental findings, which can cause unnecessary worry [r2]" },
-      { modality: "CT head", indication: "Emergency assessment of a thunderclap or traumatic headache", findings: "Used to exclude haemorrhage; not needed for typical migraine" }
+      { modality: "CT head", indication: "Emergency assessment of a thunderclap or traumatic headache", findings: "Looks for haemorrhage. A normal CT does not always exclude it, so further tests such as lumbar puncture may follow (clinical convention)" }
     ]
   },
 
   differentials: [
-    { name: "Tension-type headache", id: "tension-type-headache", distinguishing: "Bilateral, pressing, mild to moderate, not worse with activity and without nausea [r2]." },
+    { name: "Tension-type headache", id: "tension-type-headache", distinguishing: "Bilateral, pressing, mild to moderate, not worse with activity and usually without nausea (mild nausea can occur in the chronic form) [r2]." },
     { name: "Cluster headache", id: "cluster-headache", distinguishing: "Very severe, short (15–180 minutes), strictly one-sided around the eye, with tearing and restlessness [r2]." },
     { name: "Medication-overuse headache", id: "medication-overuse-headache", distinguishing: "Headache on 15 or more days a month with regular overuse of acute medicines for more than 3 months [r2]." },
     { name: "Cervicogenic headache", id: "cervicogenic-headache", distinguishing: "Headache linked to neck movement or posture, with reproducible neck findings and usually no nausea." },
@@ -159,23 +159,25 @@ export default {
     "Thunderclap (sudden, severe) headache: call an ambulance [r2,r11].",
     "New weakness, numbness, speech or visual loss, especially of sudden onset or unlike previous aura: call an ambulance [r2].",
     "Fever, neck stiffness or altered consciousness: emergency assessment for meningitis or haemorrhage [r2].",
-    "New headache after age 50, or a clear change in pattern: medical review [r2,r11].",
+    "New headache after age 50, or a clear change in pattern: medical review [r2]; with scalp tenderness, jaw pain on chewing or visual symptoms, same day for giant cell arteritis.",
+    "New or unusual neck pain or headache, even with no neurological signs: call an ambulance or arrange emergency assessment for cervical artery dissection, which can present with pain alone [r19]. No neck manual therapy.",
     "Headache that is progressive, positional, or brought on by cough, sneeze or exertion: medical review [r11].",
-    "Cancer, immune compromise, pregnancy or the weeks after birth, head trauma, or papilloedema: prompt medical review [r11]."
+    "Papilloedema, or new or changed headache in pregnancy or the weeks after birth (check blood pressure): same-day medical assessment [r11].",
+    "Cancer, immune compromise or head trauma with new or changed headache: urgent medical review [r11]."
   ],
 
   management: {
     principles: "Management is shared with the GP or neurologist. It combines explanation, a diary, early and limited acute medicine, preventive treatment when attacks keep affecting life despite good acute care, and lifestyle measures [r2]. The aim is fewer and less disabling attacks, not a cure [r2]. Physiotherapy is an adjunct: exercise for general prevention, and neck care when there is a clear neck problem.",
     medical: [
-      { name: "Acute medicines: simple analgesics and NSAIDs, then triptans", description: "Taken early in the headache phase. Anti-nausea medicines may be added. Triptans are contraindicated with cardiovascular or cerebrovascular disease and some aura types. Opioids and barbiturates should be avoided [r2].", evidence: "strong", recommendation: "recommended", refs: ["r2","r13"] },
-      { name: "Newer acute medicines (gepants, ditans)", description: "For people who cannot use or do not respond to triptans. Lasmiditan causes temporary driving impairment [r2,r14].", evidence: "moderate", recommendation: "consider", refs: ["r14","r2"] },
+      { name: "Acute medicines: simple analgesics and NSAIDs, then triptans", description: "Taken early in the headache phase. Anti-nausea medicines may be added. Triptans are contraindicated with cardiovascular or cerebrovascular disease, uncontrolled high blood pressure, hemiplegic migraine and migraine with brainstem aura. NSAIDs have their own limits, including gastrointestinal bleeding and heart failure. Opioids and barbiturates should be avoided [r2].", evidence: "strong", recommendation: "recommended", refs: ["r2","r13"] },
+      { name: "Newer acute medicines (gepants, ditans)", description: "For people who cannot use or do not respond to triptans. Lasmiditan causes temporary driving impairment: no driving or machinery for at least 8 hours after a dose [r2,r14].", evidence: "moderate", recommendation: "consider", refs: ["r14","r2"] },
       { name: "Preventive medicines", description: "Considered when migraine affects the person on 2 or more days a month despite optimised acute treatment. Options include beta blockers, candesartan, topiramate, amitriptyline and, for chronic migraine, onabotulinumtoxinA [r2]. For physiotherapy: beta blockers blunt heart rate; some medicines cause dizziness or sleepiness.", evidence: "moderate", recommendation: "consider", refs: ["r2","r13"] },
       { name: "CGRP-targeting therapies", description: "Monoclonal antibodies and gepants. The American Headache Society considers them a first-line preventive option without requiring other drugs to fail first [r7]. Access rules differ between countries [r2].", evidence: "strong", recommendation: "consider", refs: ["r7","r2"] },
       { name: "Behavioural therapies and neuromodulation", description: "Cognitive behavioural therapy, biofeedback, relaxation, mindfulness and devices may be appropriate acutely or preventively [r14].", evidence: "moderate", recommendation: "consider", refs: ["r14","r13"] },
-      { name: "Review of combined hormonal contraception in migraine with aura", description: "Migraine and combined hormonal contraceptives both raise ischaemic stroke risk in young women, and the signal is driven by aura [r9]. Refer to the prescriber; do not advise stopping medicines yourself.", evidence: "limited", recommendation: "recommended", refs: ["r9"] }
+      { name: "Review of combined hormonal contraception in migraine with aura", description: "Combined (oestrogen-containing) hormonal contraceptives are contraindicated in migraine with aura because of stroke risk [r2]; the observational evidence suggests the association is driven by aura [r9]. Refer to the prescriber promptly; do not advise stopping medicines yourself.", evidence: "limited", recommendation: "recommended", refs: ["r2","r9"] }
     ],
     physio: [
-      { name: "Aerobic exercise", description: "Moderate to higher intensity, about 3 times a week, built gradually. In a trial of 91 adults, 40 minutes three times a week for 3 months reduced attack frequency by a similar amount to relaxation and topiramate, with no significant difference between groups [r10]. Meta-analyses support benefit with low or very low certainty [r15,r16,r4].", evidence: "limited", recommendation: "recommended", refs: ["r10","r15","r16","r4"] },
+      { name: "Aerobic exercise", description: "Moderate to higher intensity, about 3 times a week, built gradually. In a trial of 91 adults, 40 minutes three times a week for 3 months reduced attack frequency by a similar amount to relaxation and topiramate, with no significant difference between groups [r10]. Meta-analyses support benefit, with certainty ranging from very low to moderate [r15,r16,r4].", evidence: "limited", recommendation: "recommended", refs: ["r10","r15","r16","r4"] },
       { name: "Strength training", description: "Progressive whole-body resistance work. A network meta-analysis ranked it highest for reducing monthly migraine frequency, but comparisons were partly indirect [r3].", evidence: "limited", recommendation: "consider", refs: ["r3"] },
       { name: "Yoga", description: "A network meta-analysis favoured yoga for frequency and intensity, on very low quality evidence [r16].", evidence: "very-limited", recommendation: "consider", refs: ["r16"] },
       { name: "Manual therapy and combined physiotherapy for neck findings", description: "Some meta-analyses show fewer hours of pain or less intensity, with low quality evidence [r17]. A European consensus judged the evidence for physical therapy as little to none [r2]. Use when a neck problem coexists, and stop if it provokes attacks.", evidence: "conflicting", recommendation: "consider", refs: ["r17","r2"] },
@@ -233,9 +235,9 @@ export default {
   related: ["tension-type-headache", "medication-overuse-headache", "cluster-headache", "vestibular-migraine", "cervicogenic-headache"],
 
   safety: {
-    beforeTreatment: ["Screen for red flags and any change from the usual headache pattern [r11]", "Check today's symptoms, aura and medicines taken", "Check heart and stroke history and vascular risk before vigorous exercise", "Check for neck trauma or arterial risk features before any manual neck technique"],
+    beforeTreatment: ["Screen for red flags and any change from the usual headache pattern [r11]", "Check today's symptoms, aura and medicines taken", "Check heart and stroke history and vascular risk before vigorous exercise", "Check for neck trauma, new or unusual neck pain or other arterial features before any manual neck technique; if present, do not treat the neck and refer [r19]"],
     stopCriteria: ["Sudden severe headache during exercise: stop and call an ambulance", "New weakness, speech or visual disturbance, or loss of coordination: call an ambulance", "Chest pain, collapse or fainting: call an ambulance", "Escalating migraine symptoms: stop, rest and follow the personal acute plan (clinical convention)"],
-    precautions: ["Avoid high-velocity cervical manipulation as a migraine treatment [r18]", "Dim bright lights and reduce noise in the clinic if sensitive", "Sedating medicines and lasmiditan affect driving and machinery use [r2]"]
+    precautions: ["Avoid high-velocity cervical manipulation as a migraine treatment [r18]", "Dim bright lights and reduce noise in the clinic if sensitive", "Sedating medicines and lasmiditan affect driving and machinery use; no driving for at least 8 hours after lasmiditan [r2]"]
   },
 
   references: [
@@ -256,7 +258,8 @@ export default {
     {"id": "r15", "citation": "La Touche R, Fernández Pérez JJ, Proy Acosta A, et al. Is aerobic exercise helpful in patients with migraine? A systematic review and meta-analysis. Scand J Med Sci Sports. 2020;30(6):965-982.", "pmid": "31904889", "doi": "10.1111/sms.13625", "type": "meta-analysis", "year": 2020},
     {"id": "r16", "citation": "Reina-Varona Á, Madroñero-Miguel B, Fierro-Marrero J, et al. Efficacy of various exercise interventions for migraine treatment: a systematic review and network meta-analysis. Headache. 2024;64(7):873-900.", "pmid": "38597252", "doi": "10.1111/head.14696", "type": "meta-analysis", "year": 2024},
     {"id": "r17", "citation": "Luedtke K, Allers A, Schulte LH, et al. Efficacy of interventions used by physiotherapists for patients with headache and migraine-systematic review and meta-analysis. Cephalalgia. 2016;36(5):474-492.", "pmid": "26229071", "doi": "10.1177/0333102415597889", "type": "meta-analysis", "year": 2016},
-    {"id": "r18", "citation": "Posadzki P, Klimek AT, Ernst E. Spinal manipulations for migraine: an updated systematic review and meta-analysis of randomized clinical trials. Syst Rev. 2024;13(1):296.", "pmid": "39614402", "doi": "10.1186/s13643-024-02719-6", "type": "meta-analysis", "year": 2024}
+    {"id": "r18", "citation": "Posadzki P, Klimek AT, Ernst E. Spinal manipulations for migraine: an updated systematic review and meta-analysis of randomized clinical trials. Syst Rev. 2024;13(1):296.", "pmid": "39614402", "doi": "10.1186/s13643-024-02719-6", "type": "meta-analysis", "year": 2024},
+    {"id": "r19", "citation": "Arnold M, Cumurciuc R, Stapf C, et al. Pain as the only symptom of cervical artery dissection. J Neurol Neurosurg Psychiatry. 2006;77(9):1021-1024.", "pmid": "16820416", "doi": "10.1136/jnnp.2006.094359", "type": "cohort", "year": 2006}
   ],
 
   animation: {

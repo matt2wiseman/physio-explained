@@ -294,7 +294,7 @@ export default {
     "A sudden fall in exercise tolerance on day 2–4 is often new atrial fibrillation: take the pulse",
     "New left lower zone signs or a raised hemidiaphragm can point to phrenic nerve irritation"
   ],
-  related: ["valvular-heart-disease", "stable-coronary-artery-disease", "acute-coronary-syndrome", "atrial-fibrillation", "thoracic-surgery", "postoperative-recovery"],
+  related: ["valvular-heart-disease", "stable-coronary-artery-disease", "acute-coronary-syndrome", "atrial-fibrillation", "lung-cancer-thoracic-surgery", "postoperative-pulmonary-complications"],
 
   safety: {
     beforeTreatment: [

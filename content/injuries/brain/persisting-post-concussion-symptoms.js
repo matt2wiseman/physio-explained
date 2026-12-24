@@ -3,7 +3,7 @@ export default {
   name: "Persisting post-concussion symptoms",
   shortName: "Persisting post-concussion",
   aka: ["PPCS", "persistent post-concussive symptoms", "post-concussion syndrome", "PCS", "prolonged concussion", "persistent concussion symptoms", "delayed concussion recovery"],
-  region: "head-face",
+  region: "brain",
   tissues: ["brain", "multiple"],
   onset: "acute",
   mechanismType: ["contact", "collision", "fall"],
@@ -439,6 +439,26 @@ export default {
     "Screen the neck for cervical artery dysfunction before manual therapy, and expect recurrence after neck treatment, so teach self-management [r19]."
   ],
   related: ["concussion", "cervicogenic-dizziness", "bppv", "cervicogenic-headache", "whiplash-associated-disorder", "cervical-arterial-dysfunction"],
+
+  safety: {
+    beforeTreatment: [
+      "Ask what has changed since the last visit: new or worsening headache, drowsiness, confusion, seizure, vomiting or focal signs need medical assessment before any session (clinical convention; follow local policy).",
+      "Screen for cervical artery dissection, posterior circulation stroke and neck instability before neck treatment or positional tests; check neck range and vertebrobasilar history before Dix-Hallpike, using a side-lying alternative or referring if limited (clinical convention; follow local policy).",
+      "Before exercise testing, check resting heart rate and blood pressure, cardiac history, medicines that alter heart rate and medical clearance (clinical convention; follow local policy).",
+      "Ask about mood and suicidal thoughts; any current risk needs same-day escalation (clinical convention; follow local policy)."
+    ],
+    stopCriteria: [
+      "Seizure, reduced consciousness, sudden severe headache or neck pain, or new weakness, speech, swallow or vision change: stop and call an ambulance (clinical convention; follow local policy).",
+      "On the graded treadmill test, stop at symptom exacerbation or voluntary maximal exertion and record the heart rate [r14].",
+      "Exertional chest pain, palpitations, fainting or severe breathlessness: stop and refer for urgent cardiac assessment (clinical convention; follow local policy).",
+      "Symptoms rising more than mildly during treatment, or not settling soon after: stop and lower the dose at the next session (clinical convention; follow local policy)."
+    ],
+    precautions: [
+      "Keep aerobic exercise below the symptom-provoking heart rate and retest regularly [r14].",
+      "Guard balance and vestibular tasks to prevent falls and further head impact (clinical convention; follow local policy).",
+      "No return to contact or collision activity until medically cleared (clinical convention; follow local policy)."
+    ]
+  },
 
   references: [
     { id: "r1", citation: "Makdissi M, Schneider KJ, Feddermann-Demont N, et al. Approach to investigation and treatment of persistent symptoms following sport-related concussion: a systematic review. Br J Sports Med. 2017;51(12):958-68.", pmid: "28483928", doi: "10.1136/bjsports-2016-097470", type: "systematic-review", year: 2017 },

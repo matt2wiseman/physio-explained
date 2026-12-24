@@ -108,7 +108,7 @@ export async function render(main, params, ctx) {
     h("p", { class: "ab-note" }, "A condition can sit in more than one category: stroke is both neurological and hospital care."),
     h("div", { class: "callout callout--warn ab-callout ab-after" },
       h("p", { class: "callout__title" }, icon("shield", { size: "1.1em" }), "Medical and hospital sections"),
-      h("p", null, "These are written for physiotherapists working with the treating team. Local policy, medical orders and the team’s limits for the patient take precedence over anything on this site. Vital-sign limits and stopping criteria are general figures from the cited sources, not orders for an individual.")));
+      h("p", null, "These are written for physiotherapists working with the treating team. Local policy, medical orders and the team’s limits for the patient take precedence over anything on this site. Vital-sign limits and stopping criteria are general guides, from cited sources or usual clinical practice, not orders for an individual.")));
 
   /* method */
   const live = [];

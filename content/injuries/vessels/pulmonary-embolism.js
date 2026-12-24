@@ -18,7 +18,7 @@ export default {
     { label: "Imaging", value: "CTPA; ventilation/perfusion scan when CTPA is unsuitable" },
     { label: "Typical recovery", value: "Symptoms and walking distance improve on average over a year, but many remain limited" }
   ],
-  overview: "A pulmonary embolism (PE) is a blockage of one or more pulmonary arteries, usually by a clot that has travelled from a deep vein in the leg or pelvis. PE and deep vein thrombosis (DVT) together are called venous thromboembolism [r1]. Severity runs from a small clot found by chance to sudden collapse, and European guidelines sort people by early risk to decide how and where they are treated [r2].\n\nFor physiotherapists the job changes with the phase: recognise a possible PE and escalate at once, mobilise safely after anticoagulation has started, and later help the person who is still breathless, deconditioned or anxious. In one cohort, almost half had measurably reduced exercise capacity a year after a first PE [r3].",
+  overview: "A pulmonary embolism (PE) is a blockage of one or more pulmonary arteries, usually by a clot that has travelled from a deep vein in the leg or pelvis. PE and deep vein thrombosis (DVT) together are called venous thromboembolism [r1]. Severity runs from a small clot found by chance to sudden collapse, and European guidelines sort people by early risk to decide how and where they are treated [r2,r15].\n\nFor physiotherapists the job changes with the phase: recognise a possible PE and escalate at once, mobilise safely after anticoagulation has started, and later help the person who is still breathless, deconditioned or anxious. In one cohort, almost half had measurably reduced exercise capacity a year after a first PE [r3].",
 
   epidemiology: {
     text: "Venous thromboembolism is described as the third leading cause of cardiovascular death in the world [r1]. It is fairly common, becomes more so with age and often recurs [r4]. Major risk factors include hospital admission for surgery or acute illness, active cancer, neurological disease with leg weakness, nursing-home care, trauma or fracture, and in women pregnancy, the period after birth, oral contraception and hormone therapy [r4].",
@@ -41,7 +41,7 @@ export default {
     summary: "A thrombus, usually from the deep leg or pelvic veins, breaks free, passes through the right side of the heart and lodges in the pulmonary arteries. Blocked lung units are ventilated but not perfused, and a large burden raises the load on the right ventricle.",
     sequence: [
       "A clot forms in a deep vein, often after surgery, illness or immobility.",
-      "Part of it breaks away, sometimes when the person starts to move or strain.",
+      "Part of it breaks away and is carried in the bloodstream.",
       "It travels up the inferior vena cava, through the right heart, into the pulmonary arteries.",
       "Blood flow to part of the lung is blocked, creating wasted ventilation and low oxygen levels.",
       "Breathing rate and heart rate rise; breathlessness or chest pain appears.",
@@ -50,7 +50,7 @@ export default {
     variants: [
       { name: "Saddle or central embolus", description: "Clot sitting at the division of the pulmonary trunk or in main branches." },
       { name: "Segmental and subsegmental emboli", description: "Smaller branches; may cause pleuritic chest pain and haemoptysis." },
-      { name: "Haemodynamically unstable PE", description: "Shock, low blood pressure or cardiac arrest; the highest early risk group in guidelines [r2]." }
+      { name: "Haemodynamically unstable PE", description: "Shock, low blood pressure or cardiac arrest; the highest early risk group in guidelines [r2,r15]." }
     ]
   },
 
@@ -90,10 +90,10 @@ export default {
   },
 
   grading: {
-    system: "Early mortality risk categories (European Society of Cardiology approach) [r2]",
+    system: "Early mortality risk categories (European Society of Cardiology approach) [r2,r15]",
     grades: [
-      { grade: "High risk", description: "Haemodynamic instability: cardiac arrest, obstructive shock or persistent low blood pressure.", prognosis: "Needs immediate reperfusion and critical care." },
-      { grade: "Intermediate risk", description: "Stable, with higher clinical severity scores and/or right ventricular dysfunction or raised cardiac markers.", prognosis: "Monitored in hospital." },
+      { grade: "High risk", description: "Haemodynamic instability: cardiac arrest, obstructive shock (systolic below 90 mmHg or needing vasopressors, with poor organ perfusion), or systolic below 90 mmHg or a fall of 40 mmHg or more for over 15 minutes without another cause [r15].", prognosis: "Needs immediate reperfusion and critical care [r15]." },
+      { grade: "Intermediate risk", description: "Stable, with higher clinical severity scores and/or right ventricular dysfunction or raised cardiac markers.", prognosis: "Monitored in hospital; higher-risk members of this group are watched for decompensation, with rescue reperfusion if it occurs [r15]." },
       { grade: "Low risk", description: "Stable without those features.", prognosis: "May be suitable for early discharge." }
     ]
   },
@@ -172,12 +172,12 @@ export default {
     principles: "Treat the acute event as a medical emergency, then restore activity in a graded way. The physiotherapist confirms stability and anticoagulation before moving someone, monitors closely, and follows up function rather than assuming recovery [r12].",
     medical: [
       { name: "Anticoagulation", description: "Core treatment, with choice and length guided by guidelines [r2,r13]. Plan for bleeding and falls precautions.", evidence: "strong", recommendation: "recommended", refs: ["r2", "r13"] },
-      { name: "Reperfusion (thrombolysis, catheter or surgical removal)", description: "For haemodynamically unstable PE [r2]. Expect bleeding precautions, lines and bed-based care at first.", evidence: "moderate", recommendation: "consider", refs: ["r2"] },
+      { name: "Reperfusion (thrombolysis, catheter or surgical removal)", description: "Treatment of choice for haemodynamically unstable PE, usually systemic thrombolysis; surgery or catheter treatment if thrombolysis is contraindicated. Not routine in stable intermediate-risk PE [r2,r15]. Expect high bleeding risk, lines and bed-based care at first.", evidence: "moderate", recommendation: "recommended", refs: ["r2", "r15"] },
       { name: "Oxygen and circulatory support", description: "Titrated to targets set by the team; critical care for shock.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
-      { name: "Follow-up for persisting symptoms", description: "Assessment for residual obstruction and chronic thromboembolic pulmonary hypertension [r2,r5].", evidence: "moderate", recommendation: "recommended", refs: ["r2", "r5"] }
+      { name: "Follow-up for persisting symptoms", description: "Assessment for residual obstruction and chronic thromboembolic pulmonary hypertension [r2,r5,r15].", evidence: "moderate", recommendation: "recommended", refs: ["r2", "r5", "r15"] }
     ],
     physio: [
-      { name: "Early mobility once stable and anticoagulated", description: "The APTA guideline update covers mobility after PE [r12]. In DVT, early walking on anticoagulation was not linked to more new PE than bed rest [r14].", evidence: "limited", recommendation: "recommended", refs: ["r12", "r14"] },
+      { name: "Early mobility once stable and anticoagulated", description: "Start once the person is haemodynamically stable, anticoagulation has reached a therapeutic level and the team agrees (clinical convention; follow local policy). The APTA guideline update covers mobility after PE [r12]. The supporting comparison is indirect: in people with DVT, early walking on anticoagulation was not linked to more new PE than bed rest [r14].", evidence: "limited", recommendation: "recommended", refs: ["r12", "r14"] },
       { name: "Home-based exercise program after PE", description: "In 140 people, adding an 8-week physiotherapist-guided program to nurse consultations did not significantly improve walking distance or quality of life; it was safe, and the sample was low risk with a ceiling effect [r11].", evidence: "limited", recommendation: "consider", refs: ["r11"] },
       { name: "Targeted rehabilitation for those still limited", description: "Offer graded aerobic and strength training to people with reduced capacity at follow-up after medical causes are checked. Deconditioning may underlie the limitation [r3].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r3"] },
       { name: "Education, pacing and reassurance", description: "Clear follow-up, guided return to exercise and peer support were valued by patients and clinicians [r6].", evidence: "very-limited", recommendation: "recommended", refs: ["r6"] },
@@ -250,17 +250,20 @@ export default {
   safety: {
     beforeTreatment: [
       "Confirm the diagnosis, risk category, reperfusion treatment and any activity order.",
-      "Confirm therapeutic anticoagulation and timing (clinical convention; follow local policy).",
+      "Confirm anticoagulation has been given and has reached a therapeutic level for that drug, with no missed doses; the waiting time differs between drugs (clinical convention; follow local policy).",
+      "Confirm haemodynamic stability without new or rising oxygen or vasopressor needs; with right heart strain or raised cardiac markers, get explicit medical clearance first (clinical convention; follow local policy).",
+      "After thrombolysis or catheter treatment, mobilise only on a specific medical order that states when bed rest ends (clinical convention; follow local policy).",
       "Check blood pressure, heart rate, rhythm, respiratory rate, saturation, oxygen delivery and trends.",
       "Check platelets, haemoglobin, line or puncture sites after catheter treatment, and leg symptoms."
     ],
     stopCriteria: [
       "Chest pain, fainting, dizziness, new confusion or coughing blood: stop and activate the rapid response team.",
-      "Saturation below the ordered target, a marked rise in heart or breathing rate, or systolic pressure below about 90 mmHg (clinical convention; follow local policy): stop and escalate.",
+      "Saturation below the ordered target, a marked rise in heart or breathing rate, or systolic pressure below 90 mmHg or a fall of 40 mmHg or more: stop and escalate. These pressures form part of the definition of haemodynamic instability [r15]; other limits follow local policy.",
       "Bleeding from a puncture site or elsewhere: apply pressure and call the team."
     ],
     precautions: [
-      "No mobilisation while haemodynamically unstable.",
+      "No mobilisation or exercise while haemodynamically unstable [r15] (clinical convention; follow local policy).",
+      "After thrombolysis: very high bleeding risk, so no manual chest techniques, resisted or forceful exercise, or unsupervised transfers until cleared; report headache or any new neurological sign at once (clinical convention; follow local policy).",
       "Bleeding and falls precautions; avoid manual chest percussion on anticoagulants without medical agreement.",
       "Avoid breath holding and heavy straining early."
     ]
@@ -299,7 +302,8 @@ export default {
     { id: "r11", citation: "Rolving N, Brocki BC, Bloch-Nielsen JR, et al. Effect of a Physiotherapist-Guided Home-Based Exercise Intervention on Physical Capacity and Patient-Reported Outcomes Among Patients With Acute Pulmonary Embolism: A Randomized Clinical Trial. JAMA Netw Open. 2020;3(2):e200064.", pmid: "32108888", doi: "10.1001/jamanetworkopen.2020.0064", type: "rct", year: 2020 },
     { id: "r12", citation: "Hillegass E, Lukaszewicz K, Puthoff M. Role of Physical Therapists in the Management of Individuals at Risk for or Diagnosed With Venous Thromboembolism: Evidence-Based Clinical Practice Guideline 2022. Phys Ther. 2022;102(8).", pmid: "35567347", doi: "10.1093/ptj/pzac057", type: "clinical-practice-guideline", year: 2022 },
     { id: "r13", citation: "Stevens SM, Woller SC, Baumann Kreuziger L, et al. Antithrombotic Therapy for VTE Disease: Compendium and Review of CHEST Guidelines 2012-2021. Chest. 2024;166(2):388-404.", pmid: "38458430", doi: "10.1016/j.chest.2024.03.003", type: "clinical-practice-guideline", year: 2024 },
-    { id: "r14", citation: "Liu Z, Tao X, Chen Y, et al. Bed rest versus early ambulation with standard anticoagulation in the management of deep vein thrombosis: a meta-analysis. PLoS One. 2015;10(4):e0121388.", pmid: "25860350", doi: "10.1371/journal.pone.0121388", type: "meta-analysis", year: 2015 }
+    { id: "r14", citation: "Liu Z, Tao X, Chen Y, et al. Bed rest versus early ambulation with standard anticoagulation in the management of deep vein thrombosis: a meta-analysis. PLoS One. 2015;10(4):e0121388.", pmid: "25860350", doi: "10.1371/journal.pone.0121388", type: "meta-analysis", year: 2015 },
+    { id: "r15", citation: "Konstantinides S, Meyer G. Management of acute pulmonary embolism 2019: what is new in the updated European guidelines? Intern Emerg Med. 2020;15(6):957-966.", pmid: "32458205", doi: "10.1007/s11739-020-02340-0", type: "narrative-review", year: 2020 }
   ],
 
   animation: {

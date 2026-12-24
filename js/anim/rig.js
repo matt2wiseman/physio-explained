@@ -233,7 +233,7 @@ function lerpPose(a, b, u) {
   const part = (p, q, dir) => { const v = clamp(((dir > 0 ? u : 1 - u) - p) / (q - p)), e = v * v * (3 - 2 * v); return dir > 0 ? e : 1 - e; };
   const uTurn = inOut ? part(0, 0.62, inOut) : up ? part(0.45, 1, up) : u, uKnee = inOut ? part(0.5, 1, inOut) : u;
   const o = { lat: {}, ant: {}, x: {}, root: {}, flat: { lat: {}, ant: {} }, seat: lerp(a.seat, b.seat, u), hints: u < 0.5 ? a.hints : b.hints, name: u < 0.5 ? a.name : b.name,
-    ik: mixIk(a.ik, b.ik, u), back: lerp(a.back || 0, b.back || 0, u), cyc: lerp(a.cyc || 0, b.cyc || 0, u), aid: lerp(a.aid || 0, b.aid || 0, u), amp: u < 0.5 ? a.amp : b.amp, side: u <= 0 ? a.side : u >= 1 ? b.side : a.side || b.side, rest: u < 0.5 ? a.rest : b.rest, bed: a.bed || b.bed || null, lift0: b.lift0 || 0,
+    ik: mixIk(a.ik, b.ik, u), back: lerp(a.back || 0, b.back || 0, u), cyc: lerp(a.cyc || 0, b.cyc || 0, u), aid: lerp(a.aid || 0, b.aid || 0, u), amp: u < 0.5 ? a.amp : b.amp, side: u <= 0 ? a.side : u >= 1 ? b.side : a.side || b.side, rest: u < 0.5 ? a.rest : b.rest, upright: a.rest !== "lie" && b.rest !== "lie", bed: a.bed || b.bed || null, lift0: b.lift0 || 0,
     off: a.off || b.off ? [0, 1].map((i) => lerp(a.off?.[i] || 0, b.off?.[i] || 0, inOut ? uTurn : u)) : null };
   for (const t of ["lat", "ant"]) { for (const k of JOINT_NAMES) o[t][k] = lerp(num(a[t][k], 0), num(b[t][k], 0), t === "lat" && k[0] === "k" ? uKnee : u); for (const s of ["L", "R"]) o.flat[t][s] = a.flat[t][s] && b.flat[t][s]; }
   for (const k of X_KEYS) o.x[k] = lerp(num(a.x[k], X_DEFAULTS[k]), num(b.x[k], X_DEFAULTS[k]), u);
@@ -301,9 +301,9 @@ const HAND_TARGETS = {
   ribs: (c, o) => ({ p: at(c.T12, 5 * c.S, c.ft.u, 9 * c.S, c.ft.a, 11.5 * c.S, o), n: at([0, 0, 0], -0.8, c.ft.a, -0.6, o), u: at([0, 0, 0], -0.75, o, 0.6, c.ft.a, -0.15, c.ft.u), pole: at([0, 0, 0], 1, o, -0.45, c.ft.u, -0.35, c.ft.a) }),
   temple: (c, o) => ({ p: at(c.HB, 9.5 * c.HS, c.fh.u, 3 * c.HS, c.fh.a, 9 * c.HS, o), n: mul(o, -1), u: at([0, 0, 0], 0.75, c.fh.u, -0.75, c.fh.a, -0.1, o), pole: at([0, 0, 0], 1, o, -0.5, c.ft.u, 0.6, c.ft.a) }),
   forehead: (c, o) => ({ p: at(c.HB, 11.5 * c.HS, c.fh.u, 8.5 * c.HS, c.fh.a, 5 * c.HS, o), n: at([0, 0, 0], -0.8, c.fh.a, -0.45, o), u: at([0, 0, 0], 0.9, c.fh.u, -0.6, o), pole: at([0, 0, 0], 0.9, o, -0.6, c.ft.u, 0.3, c.ft.a) }),
-  brow: (c, o) => ({ p: at(c.HB, 9 * c.HS, c.fh.u, 8 * c.HS, c.fh.a, 6 * c.HS, o), n: at([0, 0, 0], -0.8, c.fh.a, -0.5, o), u: at([0, 0, 0], 0.8, c.fh.u, -0.6, o), pole: at([0, 0, 0], 0.35, o, -1, c.ft.u) }),
-  mouth: (c, o) => ({ p: at(c.HB, 2.2 * c.HS, c.fh.u, 12.2 * c.HS, c.fh.a, 1.5 * c.HS, o), n: mul(c.fh.a, -1), u: at([0, 0, 0], -0.8, o, 0.5, c.fh.u), pole: at([0, 0, 0], 0.7, o, -0.9, c.ft.u) }),
-  trainer: (c, o) => ({ p: at(c.HB, -1 * c.HS, c.fh.u, 19 * c.HS, c.fh.a, 1.5 * c.HS, o), n: mul(o, -1), u: at([0, 0, 0], 1, c.fh.u, 0.15, c.fh.a, -0.35, o), pole: at([0, 0, 0], 0.4, o, -1, c.ft.u) }),
+  brow: (c, o) => ({ p: at(c.HB, 8.2 * c.HS, c.fh.u, 8.4 * c.HS, c.fh.a, 6 * c.HS, o), n: at([0, 0, 0], -0.8, c.fh.a, -0.5, o), u: at([0, 0, 0], 0.8, c.fh.u, -0.6, o), pole: at([0, 0, 0], 0.35, o, -1, c.ft.u) }),
+  mouth: (c, o) => ({ p: at(c.HB, -2.5 * c.HS, c.fh.u, 11.6 * c.HS, c.fh.a, 1.5 * c.HS, o), n: mul(c.fh.a, -1), u: at([0, 0, 0], -0.8, o, 0.5, c.fh.u), pole: at([0, 0, 0], 0.7, o, -0.9, c.ft.u) }),
+  trainer: (c, o) => ({ p: at(c.HB, -6 * c.HS, c.fh.u, 18 * c.HS, c.fh.a, 1.5 * c.HS, o), n: mul(o, -1), u: at([0, 0, 0], 1, c.fh.u, 0.15, c.fh.a, -0.35, o), pole: at([0, 0, 0], 0.4, o, -1, c.ft.u) }),
   thighMid: (c, o, s) => { const q = legPoint(c, s, 26); return { p: at(q.p, 7.6 * c.S, q.f.a, 1 * c.S, o), n: mul(q.f.a, -1), u: at([0, 0, 0], 1, q.f.u, -0.3, o), pole: at([0, 0, 0], 0.7, o, -0.5, c.ft.a, -0.4, c.ft.u) }; },
   thighLow: (c, o, s) => { const q = legPoint(c, s, 34); return { p: at(q.p, 7 * c.S, q.f.a, 1 * c.S, o), n: mul(q.f.a, -1), u: at([0, 0, 0], 1, q.f.u, -0.35, o), pole: at([0, 0, 0], 0.8, o, -0.5, c.ft.a) }; },
   kneeRest: (c, o, s) => { const q = legPoint(c, s, 48); return { p: at(q.p, 4 * c.S, q.f.a, -4 * c.S, o), n: at([0, 0, 0], -0.8, q.f.a, -0.5, o), u: at([0, 0, 0], 0.8, q.f.u, -0.6, o, -0.45, q.f.a), pole: at([0, 0, 0], 0.5, o, -1, q.f.a, -0.6, q.f.u) }; },
@@ -354,8 +354,8 @@ function blendFrame(f, g, k) {
  * bed = { o: [x, z] point under the lying pelvis, ax: unit vector toward the foot end, nx: toward the side people get out,
  *         H mattress height, hinge (cm along ax), Lh / Lf head and foot lengths from the pelvis, hw half width, S, plinth }.
  * grounding drops the body until it rests on whatever is under it: mattress, raised backrest or floor. */
-const MAT_SINK = 1.6;
-function bedLift(pieces, bed, back, place) {
+const MAT_SINK = 1.6, LOW = /^leg/;
+function bedLift(pieces, bed, back, place, upright) {
   const tb = Math.tan(clamp(back, 0, 80) * D2R), cb = Math.cos(clamp(back, 0, 80) * D2R); let y0 = -Infinity;
   for (const pc of pieces) {
     if (pc.unit === "armR" || pc.unit === "armL") continue;
@@ -363,7 +363,8 @@ function bedLift(pieces, bed, back, place) {
       const w = place(q.w), dx = w[0] - bed.o[0], dz = w[2] - bed.o[1], s = dx * bed.ax[0] + dz * bed.ax[1], n = Math.abs(dx * bed.nx[0] + dz * bed.nx[1]);
       const e = clamp(1 - (n - bed.hw) / 5) * clamp(1 + (s + bed.Lh) / 3) * clamp(1 - (s - bed.Lf) / 5);
       let top = q.r - MAT_SINK + bed.H; const t = bed.hinge - s; if (tb > 0.001 && t > -8) top = Math.max(top, bed.H - MAT_SINK + t * tb + q.r / cb);
-      y0 = Math.max(y0, lerp(q.r, top, e) - q.w[1]);
+      // sitting on the edge, standing up or walking: feet and shins are beside the bed and only ever meet the floor
+      y0 = Math.max(y0, lerp(q.r, top, upright && LOW.test(pc.unit) ? 0 : e) - q.w[1]);
     }
   }
   return y0;
@@ -394,9 +395,15 @@ export function attachBed(poses, view, kit, facing, opts = {}) {
   if (hasLie) { ax = flatDir(b.pts.neckBase, b.pts.pelvis); nx = [-ax[1], ax[0]]; if (d2(nx, TO) < 0) nx = nx.map((v) => -v); }
   else { nx = flatDir(b.pts.pelvis, at(b.pts.pelvis, 10, b.frames.pelvis.l[1] > 0.9 ? [1, 0, 0] : b.frames.pelvis.a)); ax = [-nx[1], nx[0]]; if ((Math.abs(d2(ax, TO)) > 0.3 ? d2(ax, TO) : d2(ax, RT)) < 0) ax = ax.map((v) => -v); }
   const hw = opts.plinth ? 32 : 43, nE = hw - 21 * S, nO = hw + 17 * S, base = hasLie ? 0 : nO, pc = b.place(b.pts.pelvis);
-  const bed = { o: [pc[0] - nx[0] * base, pc[2] - nx[1] * base], ax, nx, hw, H: opts.H || bedHeight(kit), hinge: -5 * S, Lh: opts.plinth ? 52 * S : 92, Lf: opts.plinth ? 112 : 112, S, plinth: !!opts.plinth, base, hasLie };
+  const bed = { o: [pc[0] - nx[0] * base, pc[2] - nx[1] * base], ax, nx, hw, H: opts.H || bedHeight(kit), hinge: -5 * S, Lh: opts.plinth ? 52 * S : 92, Lf: opts.plinth ? 112 : 117, S, plinth: !!opts.plinth, base, hasLie };
+  // someone standing beside the bed stands clear of it: nothing below the knee may overlap the mattress
+  const clear = (p) => {
+    const q = buildBody({ ...p, off: null, bed: null }, view, { kit, facing }), c = q.place(q.pts.pelvis); let m = 0;
+    for (const pc of q.pieces) if (LOW.test(pc.unit)) for (const s of pc.s) { const w = q.place(s.w); if (w[1] < bed.H) m = Math.min(m, (w[0] - c[0]) * nx[0] + (w[2] - c[2]) * nx[1] - s.r); }
+    return Math.max(nO, hw + 2 - m);
+  };
   poses.forEach((p, i) => {
-    const n = use[i] === "lie" ? 0 : use[i] === "edge" ? nE : lerp(nO, nE, p.seat || 0);
+    const n = use[i] === "lie" ? 0 : use[i] === "edge" ? nE : lerp(p.seat > 0.02 ? nO : clear(p), nE, p.seat || 0);
     p.off = [nx[0] * (n - base), nx[1] * (n - base)]; p.bed = bed; p.rest = use[i] === "out" ? "" : use[i];
     if (hasLie && lat && use[i] !== "lie" && !p.root.yaw && (use[i] === "edge" || p.seat > 0)) p.root = { ...p.root, yaw: 90 };
   });
@@ -611,7 +618,7 @@ export function buildBody(pose, view = "lateral", opts = {}) {
   const gnd = clamp(num(r.grounded, 1));
   const m = opts.facing === "left" ? -1 : 1, off = pose.off || [0, 0], lateral = view !== "anterior", rx = num(r.x, 0) + off[lateral ? 0 : 1], oz = off[lateral ? 1 : 0];
   const ax = lateral ? 0 : 2, place = (v) => { const w = [v[0], v[1], v[2]]; w[ax] = rx + m * w[ax]; w[2 - ax] += oz; return w; };       // body → world (facing + position)
-  const low = pose.bed ? bedLift(pieces, pose.bed, pose.back || 0, place) : -minY;
+  const low = pose.bed ? bedLift(pieces, pose.bed, pose.back || 0, place, pose.upright ?? pose.rest !== "lie") : -minY;
   const y0 = lerp(92 * S * LS + 7 * S * (LS - 1), low, gnd) + num(r.lift, 0);
   const shift = (v) => [v[0], v[1] + y0, v[2]];
   for (const o of pieces) for (const q of o.s) q.w = shift(q.w);
@@ -670,7 +677,7 @@ export function buildBody(pose, view = "lateral", opts = {}) {
     return { ...out, pr: pr0, pd: pd0, depth: depth0, targets: T0, targetDepth: D0, bounds: { x0: a0, x1: a1, y0: b0, y1: b1 }, flatView: null };
   };
   const out = {
-    place, flatView, rootX: rx, rootZ: oz, ikMiss, world: T,
+    place, pr3: CAM.on ? (w) => [dot(w, cam.right), dot(w, cam.up)] : (w) => [w[ax], w[1]], flatView, rootX: rx, rootZ: oz, ikMiss, world: T,
     view: lateral ? "lateral" : "anterior", kitName, kit: K, scale: S, facing: m, pose, pieces, unitDepth, sortKey, far, frontal,
     pts: P, frames: F, targets, targetDepth, pr, pd, depth,
     bounds: { x0, x1, y0: ya, y1: yb }, // world y-up

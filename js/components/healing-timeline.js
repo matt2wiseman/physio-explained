@@ -140,7 +140,8 @@ function buildModel(injury, medical = false) {
     .map((m) => ({ label: String(m?.label ?? ""), day: num(m?.day), note: m?.note ? String(m.note) : "" }))
     .filter((m) => m.label && isFinite(m.day) && m.day >= 0)
     .sort((a, b) => a.day - b.day);
-  const rts = parseWindow(tf.returnToSport);
+  // Medical pages describe return in prose ("gains fade within 3–6 months"), so a range found there is not a return window.
+  const rts = medical ? null : parseWindow(tf.returnToSport);
   let maxD = 1;
   for (const p of phases) maxD = Math.max(maxD, p.end);
   for (const m of milestones) maxD = Math.max(maxD, m.day);

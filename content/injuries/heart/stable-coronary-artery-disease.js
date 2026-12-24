@@ -160,7 +160,7 @@ export default {
     ],
     imaging: [
       { modality: "Resting 12-lead ECG", indication: "Baseline and any change in symptoms", findings: "Often normal; may show old infarction or rhythm problems" },
-      { modality: "CT coronary angiography or functional imaging", indication: "Diagnosis, chosen by the pre-test likelihood [r1]", findings: "Plaque and narrowing, or regions of ischaemia" },
+      { modality: "CT coronary angiography or functional imaging", indication: "Diagnosis, chosen by the pre-test likelihood", findings: "Plaque and narrowing, or regions of ischaemia" },
       { modality: "Invasive coronary angiography with function testing", indication: "High risk, persistent symptoms, or suspected INOCA [r3]", findings: "Obstruction, spasm or microvascular dysfunction" },
       { modality: "Echocardiogram", indication: "Assess pump and valve function", findings: "Wall motion, ejection fraction, valve disease" }
     ]
@@ -176,7 +176,7 @@ export default {
   ],
   redFlags: [
     "Angina at rest, new onset, or clearly worse: stop and call an ambulance.",
-    "Pain not relieved by rest and the person's action plan within a few minutes: call an ambulance (000 in Australia).",
+    "Pain still present after 10 minutes of rest and the person's nitrate plan, or severe or worsening at any point: call an ambulance (000 in Australia); do not drive them.",
     "Fainting or palpitations with exertion: stop exercise and arrange urgent medical review.",
     "New breathlessness at rest or swelling: same-day medical review."
   ],
@@ -184,8 +184,8 @@ export default {
   management: {
     principles: "Combine lifestyle change, exercise, medicines to reduce events and relieve angina, and revascularisation for selected people, decided with the person [r1,r2]. Stable does not mean static: reassess symptoms and risk at every contact.",
     medical: [
-      { name: "Preventive medicines (antiplatelet, statin and blood pressure treatment as indicated)", description: "Reduce future events [r1,r2]. Watch for bruising, muscle symptoms on statins and postural dizziness.", evidence: "strong", recommendation: "recommended", refs: ["r1", "r2"] },
-      { name: "Anti-anginal medicines", description: "Beta-blockers, calcium channel blockers and nitrates. Beta-blockers lower heart rate; nitrates can cause headache and low blood pressure.", evidence: "moderate", recommendation: "recommended", refs: ["r1", "r2"] },
+      { name: "Preventive medicines (antiplatelet, statin and blood pressure treatment as indicated)", description: "Aspirin in established vascular disease [r17] and statin lowering of LDL cholesterol [r18] reduce future vascular events; guidelines set out who should take what [r1,r2]. Watch for bleeding, muscle symptoms on statins and postural dizziness.", evidence: "strong", recommendation: "recommended", refs: ["r17", "r18", "r1", "r2"] },
+      { name: "Anti-anginal medicines", description: "Beta-blockers, calcium channel blockers and short-acting nitrates are common first-line choices [r16]. Beta-blockers lower exercise heart rate, so use exertion ratings; nitrates can cause headache and low blood pressure.", evidence: "moderate", recommendation: "recommended", refs: ["r16"] },
       { name: "Routine early invasive treatment for stable disease", description: "In people with moderate or severe ischaemia, an initial invasive strategy did not reduce ischaemic events or death over a median 3.2 years compared with medical therapy first [r9].", evidence: "moderate", recommendation: "not-recommended", refs: ["r9"] },
       { name: "PCI or bypass surgery for selected people", description: "For high-risk anatomy or troublesome angina despite treatment. In a small blinded trial of single-vessel disease, PCI did not add significant exercise time over a placebo procedure at 6 weeks [r10].", evidence: "conflicting", recommendation: "consider", refs: ["r2", "r10"] }
     ],
@@ -200,20 +200,20 @@ export default {
     education: [
       "Know your usual pattern, and what counts as a change",
       "Carry your nitrate if prescribed and sit down before using it",
-      "Call an ambulance if pain does not settle as your plan describes",
+      "Follow your own action plan. A common one: stop and rest, take a nitrate dose, repeat after 5 minutes, and call 000 if pain is still there at 10 minutes, or sooner if it is severe or worsening",
       "Warm up for longer; go more slowly in cold air and after meals",
       "Exercise is a treatment, not a risk to avoid"
     ]
   },
 
   rehab: {
-    overview: "Train below the angina or ischaemic threshold, using heart rate (allowing for medicines), ratings of exertion and the talk test. Progress duration first, then intensity. Doses below are common clinical conventions.",
+    overview: "Train below the angina or ischaemic threshold. Beta-blockers blunt heart rate, so use ratings of exertion and the talk test, and a heart rate target only if it comes from an exercise test on the same medicines (keeping about 10 beats per minute under any ischaemic threshold is a common convention). Progress duration first, then intensity. Doses below are common clinical conventions.",
     stages: [
       {
         name: "Assess and settle",
         timeframe: "Weeks 0–2 (typical)",
         goals: ["Baseline capacity and risk", "Clear angina action plan", "Start easy daily activity"],
-        precautions: ["No training if symptoms have recently changed until reviewed"],
+        precautions: ["No training with rest pain, unstable angina or recently changed symptoms until medically reviewed"],
         exercises: [
           { name: "Easy walking", dosage: "10–15 minutes daily, rating 9–11 on the 6–20 scale, below symptoms" },
           { name: "Sit-to-stand", dosage: "2 × 8, daily, breathe out on effort", figure: { pose: "ex-sit-to-stand", view: "lateral", props: ["chair"] } },
@@ -286,16 +286,19 @@ export default {
       "Ask about any change in angina pattern, pain at rest or nitrate use since the last session",
       "Check heart rate, rhythm and blood pressure at rest",
       "Confirm nitrate spray is with the person and in date, and that medicines were taken as usual",
-      "Check glucose if diabetic and on glucose-lowering medicine, and review comorbidities"
+      "Check glucose if diabetic and on glucose-lowering medicine, and review comorbidities",
+      "Do not exercise, and refer the same day or call an ambulance, with unstable angina (new, at rest or worsening), decompensated heart failure, uncontrolled arrhythmia, symptomatic severe aortic stenosis or acute febrile illness (clinical convention; follow local policy)",
+      "Hold and seek review if resting systolic blood pressure is over 180 or under 90 mmHg, diastolic over 110 mmHg or heart rate over 120 per minute (clinical convention; local limits and medical orders take precedence)"
     ],
     stopCriteria: [
-      "Angina above the agreed level: stop and sit; follow the action plan and call an ambulance if it does not settle (clinical convention; follow local policy)",
+      "Angina above the agreed level: stop and sit; follow the person's action plan (commonly a nitrate dose, a second after 5 minutes, and 000 if pain remains at 10 minutes, sooner if severe). In hospital, call the nurse or rapid response team at once (clinical convention; follow local policy)",
       "Fall in blood pressure with rising workload, or faintness (clinical convention; follow local policy)",
       "New irregular rhythm, marked breathlessness, pallor or confusion"
     ],
     precautions: [
       "Longer warm-up and cool-down; take care in heat, cold and after large meals",
-      "No nitrates with phosphodiesterase-5 inhibitors (erectile dysfunction medicines)",
+      "No nitrates with phosphodiesterase-5 inhibitors (erectile dysfunction medicines) or with low blood pressure; sit before using one",
+      "After PCI or angiography, respect wrist or groin access-site lifting and activity limits (clinical convention)",
       "Avoid maximal lifts with breath-holding unless specifically cleared",
       "Have a defibrillator and emergency plan at exercise venues"
     ]
@@ -316,7 +319,10 @@ export default {
     { id: "r12", citation: "Terada T, Pap R, Thomas A, et al. Effects of muscle strength training combined with aerobic training versus aerobic training alone on cardiovascular disease risk indicators in patients with coronary artery disease: a systematic review and meta-analysis of randomised clinical trials. Br J Sports Med. 2024;58(20):1225-1234.", pmid: "39214675", doi: "10.1136/bjsports-2024-108530", type: "meta-analysis", year: 2024 },
     { id: "r13", citation: "Taylor JL, Holland DJ, Keating SE, et al. Short-term and Long-term Feasibility, Safety, and Efficacy of High-Intensity Interval Training in Cardiac Rehabilitation: The FITR Heart Study Randomized Clinical Trial. JAMA Cardiol. 2020;5(12):1382-1389.", pmid: "32876655", doi: "10.1001/jamacardio.2020.3511", type: "rct", year: 2020 },
     { id: "r14", citation: "McDonagh ST, Dalal H, Moore S, et al. Home-based versus centre-based cardiac rehabilitation. Cochrane Database Syst Rev. 2023;10(10):CD007130.", pmid: "37888805", doi: "10.1002/14651858.CD007130.pub5", type: "systematic-review", year: 2023 },
-    { id: "r15", citation: "Pelliccia A, Sharma S, Gati S, et al. 2020 ESC Guidelines on sports cardiology and exercise in patients with cardiovascular disease. Eur Heart J. 2021;42(1):17-96.", pmid: "32860412", doi: "10.1093/eurheartj/ehaa605", type: "clinical-practice-guideline", year: 2021 }
+    { id: "r15", citation: "Pelliccia A, Sharma S, Gati S, et al. 2020 ESC Guidelines on sports cardiology and exercise in patients with cardiovascular disease. Eur Heart J. 2021;42(1):17-96.", pmid: "32860412", doi: "10.1093/eurheartj/ehaa605", type: "clinical-practice-guideline", year: 2021 },
+    { id: "r16", citation: "Sharma A, Roy T, Bhattacharya P, et al. Stable Angina Pectoris: A Review of Pathophysiology, Diagnosis, and Its Management. J Assoc Physicians India. 2024;72(11):92-97.", pmid: "39563128", doi: "10.59556/japi.72.0704", type: "narrative-review", year: 2024 },
+    { id: "r17", citation: "Antithrombotic Trialists' (ATT) Collaboration. Aspirin in the primary and secondary prevention of vascular disease: collaborative meta-analysis of individual participant data from randomised trials. Lancet. 2009;373(9678):1849-60.", pmid: "19482214", doi: "10.1016/S0140-6736(09)60503-1", type: "meta-analysis", year: 2009 },
+    { id: "r18", citation: "Cholesterol Treatment Trialists' (CTT) Collaboration. Efficacy and safety of more intensive lowering of LDL cholesterol: a meta-analysis of data from 170,000 participants in 26 randomised trials. Lancet. 2010;376(9753):1670-81.", pmid: "21067804", doi: "10.1016/S0140-6736(10)61350-5", type: "meta-analysis", year: 2010 }
   ],
 
   animation: {

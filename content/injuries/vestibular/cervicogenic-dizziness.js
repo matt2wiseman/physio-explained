@@ -3,7 +3,7 @@ export default {
   name: "Cervicogenic dizziness",
   shortName: "Cervicogenic dizziness",
   aka: ["cervical dizziness", "cervical vertigo", "neck-related dizziness", "proprioceptive dizziness", "CGD", "neck dizziness", "cervical proprioceptive dizziness"],
-  region: "head-face",
+  region: "vestibular",
   tissues: ["joint-capsule", "muscle"],
   onset: "acute-or-gradual",
   mechanismType: ["insidious", "non-contact", "traction"],
@@ -432,6 +432,24 @@ export default {
     "Concussion changes the odds. When persisting dizziness, neck pain and headaches follow a concussion, combine cervical and vestibular rehabilitation, which shortened time to clearance in a randomised trial [r9]."
   ],
   related: ["persisting-post-concussion-symptoms", "bppv", "whiplash-associated-disorder", "cervicogenic-headache", "cervical-arterial-dysfunction", "concussion"],
+
+  safety: {
+    beforeTreatment: [
+      "Screen for cervical artery dissection and vascular pathology by history and examination before any positional test, end-range movement or manual therapy [r14].",
+      "Exclude central causes, including posterior circulation stroke, and BPPV and vestibular migraine before treating the neck [r4]. Continuous vertigo needs urgent HINTS-based medical assessment [r19].",
+      "Exclude neck instability and myelopathy: recent trauma not yet cleared, rheumatoid arthritis, Down syndrome, connective tissue disorder, bilateral limb symptoms or upper motor neuron signs (clinical convention; follow local policy).",
+      "Before Dix-Hallpike, check neck range and vertebrobasilar history; if limited, use a side-lying or whole-body tilt alternative, or refer (clinical convention; follow local policy)."
+    ],
+    stopCriteria: [
+      "New diplopia, dysarthria, dysphagia, facial or limb numbness or weakness, incoordination, drop attack or fainting: stop and call an ambulance (clinical convention; follow local policy).",
+      "Sharp new neck pain or headache, nausea, vomiting, dizziness or altered sensation during or within 48 hours after treatment: stop and arrange medical assessment [r7].",
+      "Dizziness that does not settle soon after stopping the movement, or worsening symptoms from session to session: stop the technique and reassess the diagnosis (clinical convention; follow local policy)."
+    ],
+    precautions: [
+      "No high-velocity thrust where vascular pathology or instability is possible; serious adverse events have followed manipulation, gentle mobilisation, exercise and vestibular testing [r7].",
+      "Keep movements within comfortable range and guard standing balance and gait tasks to prevent falls (clinical convention; follow local policy)."
+    ]
+  },
 
   references: [
     { id: "r1", citation: "Reiley AS, Vickory FM, Funderburg SE, et al. How to diagnose cervicogenic dizziness. Arch Physiother. 2017;7:12.", pmid: "29340206", doi: "10.1186/s40945-017-0040-x", type: "narrative-review", year: 2017 },

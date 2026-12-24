@@ -16,7 +16,7 @@ export default {
     { label: "Key test", value: "Diagnosis is clinical; extra tests are reserved for atypical presentations" },
     { label: "Exercise", value: "Most types of exercise improve movement signs and quality of life, with little difference between types" },
     { label: "Prevalence", value: "About 6.1 million people worldwide in 2016" },
-    { label: "Ward priority", value: "Levodopa on time, every time: check the dose timing before mobilising (clinical convention)" }
+    { label: "Ward priority", value: "Never stop or delay levodopa: check dose times and escalate any missed dose" }
   ],
   overview: "Parkinson's disease (PD) is a progressive neurodegenerative condition. The diagnosis is clinical and rests on bradykinesia combined with rest tremor, rigidity or both [r1,r2]. It also causes many non-motor symptoms, such as constipation, and has a potentially long prodromal period before the movement signs appear [r1].\n\nNo treatment yet slows or stops the disease, but symptoms are treatable, levodopa is the most common first-line medicine, and care works best when it is multidisciplinary and starts at diagnosis [r1]. Physiotherapists see people with PD at every stage: in the community, in rehabilitation and on wards after falls, fractures, infections or surgery.",
 
@@ -123,7 +123,8 @@ export default {
       "Falls and near falls in the last year, freezing, and where and when they happen.",
       "Dizziness or fainting on standing, hallucinations, memory or attention changes, sleepiness.",
       "Current activity, exercise preferences, goals, driving, work, carer support and home set-up.",
-      "Deep brain stimulator or infusion pump, swallowing problems and recent infections."
+      "Deep brain stimulator or infusion pump, swallowing problems and recent infections.",
+      "In hospital: any missed or late doses, nil-by-mouth orders, and new anti-nausea or antipsychotic medicines."
     ],
     observation: ["Posture, facial expression, tremor, dyskinesia", "Gait: step length, arm swing, turning, gait initiation and freezing at doorways", "Transfers: sit to stand, bed mobility and turning in bed"],
     palpation: ["Rigidity felt on slow passive movement of the neck, wrist and knee, with and without a distracting task", "Sore areas around shoulders and spine from posture and stiffness"],
@@ -134,7 +135,7 @@ export default {
     specialTests: [
       { name: "Pull test (retropulsion)", purpose: "Screens postural reactions.", procedure: "Stand behind the person, explain, then give a brisk backward pull at the shoulders, ready to catch them.", positive: "More than a couple of corrective steps, or no step and a fall without support (clinical convention).", refs: [] },
       { name: "Three-step falls prediction tool", purpose: "Estimates risk of falling.", procedure: "Ask about a fall in the past year and freezing of gait in the past month, and measure comfortable gait speed.", positive: "Higher combined score means higher risk; a review reports it predicts falls with high accuracy [r6].", refs: ["r6"] },
-      { name: "Lying and standing blood pressure", purpose: "Detects orthostatic hypotension.", procedure: "Measure after resting supine, then within the first minutes of standing.", positive: "A fall of 20 mmHg systolic or 10 mmHg diastolic is the usual definition (clinical convention).", refs: [] }
+      { name: "Lying and standing blood pressure", purpose: "Detects orthostatic hypotension.", procedure: "Measure after resting supine, then during the first 3 minutes of standing.", positive: "A fall of 20 mmHg systolic or 10 mmHg diastolic is the usual definition (clinical convention).", refs: [] }
     ],
     clinicalRules: [],
     outcomeMeasures: [
@@ -160,7 +161,7 @@ export default {
   ],
 
   redFlags: [
-    "Sudden inability to move or severe stiffness with fever, confusion or reduced consciousness, especially after missed medicine: possible parkinsonism–hyperpyrexia syndrome; call an ambulance or activate the rapid response team.",
+    "Sudden inability to move or severe stiffness with fever, confusion or reduced consciousness, especially after missed or stopped medicine or a deep brain stimulator failure: possible parkinsonism–hyperpyrexia syndrome, a potentially fatal emergency [r19]; call an ambulance or activate the rapid response team.",
     "Falls in the first year, fast decline or poor response to medicine: refer back to the neurologist to reconsider the diagnosis.",
     "New hallucinations, delirium or sudden worsening: screen for infection, dehydration, constipation or medicine change and refer the same day.",
     "Coughing with meals, wet voice or recurrent chest infections: refer to speech pathology and medical review.",
@@ -170,7 +171,7 @@ export default {
   management: {
     principles: "Individualise to the person's stage, goals and medicine cycle [r1]. Start exercise at diagnosis and keep it going; choose the types the person will continue, then add specific training for gait, balance, transfers and freezing. Train in the 'on' state to build capacity, and also practise strategies for 'off' periods.",
     medical: [
-      { name: "Levodopa and other dopaminergic medicines", description: "Levodopa with a decarboxylase inhibitor, dopamine agonists and MAO-B inhibitors treat motor symptoms. For physiotherapy: timing matters, and dizziness, sleepiness and dyskinesia can affect sessions.", evidence: "strong", recommendation: "recommended", refs: ["r1", "r7"] },
+      { name: "Levodopa and other dopaminergic medicines", description: "Levodopa with a decarboxylase inhibitor, dopamine agonists and MAO-B inhibitors treat motor symptoms. For physiotherapy: timing matters, and dizziness, sleepiness and dyskinesia can affect sessions. Ask about sudden sleep and impulsive behaviour, especially with dopamine agonists, and report them. Doses must not be stopped abruptly.", evidence: "strong", recommendation: "recommended", refs: ["r1", "r7"] },
       { name: "Device-assisted therapies", description: "Deep brain stimulation or infusion therapies for fluctuations, tremor or dyskinesia not controlled by tablets, in selected people.", evidence: "strong", recommendation: "consider", refs: ["r7"] },
       { name: "Non-motor symptom care", description: "Treatment of orthostatic hypotension, mood, sleep, pain, constipation and cognition.", evidence: "expert-opinion", recommendation: "recommended", refs: [] }
     ],
@@ -258,15 +259,18 @@ export default {
   clinicalPearls: [
     "Always record time since the last dose next to every outcome measure.",
     "Freezing often improves with attention and an external cue: rhythm, a line to step over or counting.",
+    "If a person on the ward is suddenly much slower or stiffer, check the medicine chart for missed doses before blaming fatigue or low effort.",
     "Dual-task practice should be graded; a meta-analysis found dual-task training did not significantly improve outcomes [r9].",
-    "Severe freezers may be harmed by unsupervised high-challenge programs: supervise [r16].",
+    "A home falls program may have increased falling in severe disease, especially with freezing (subgroup finding): match challenge to supervision [r16].",
     "Check standing blood pressure before blaming a fall on balance alone."
   ],
   related: ["atypical-parkinsonism", "normal-pressure-hydrocephalus", "dementia", "frailty-falls", "orthostatic-hypotension"],
 
   safety: {
     beforeTreatment: [
-      "Medicine chart and time of last and next levodopa dose; escalate missed or late doses.",
+      "Medicine chart and time of last and next levodopa dose. Levodopa must not be stopped or delayed: escalate any missed or late dose at once; omitted doses in hospital are linked with longer stays and higher mortality [r17].",
+      "Nil by mouth, vomiting or unsafe swallow: ask the medical team or pharmacist the same day how dopaminergic medicine will still be given.",
+      "New anti-nausea or antipsychotic medicines: dopamine blockers such as metoclopramide, prochlorperazine or haloperidol can worsen parkinsonism; query them with the prescriber. Such prescribing in hospital is linked with higher mortality [r17].",
       "Lying and standing blood pressure and symptoms on standing.",
       "Falls history, freezing, cognition, hallucinations and swallowing advice.",
       "Deep brain stimulator or infusion pump: note device, lines and site."
@@ -279,7 +283,7 @@ export default {
     ],
     precautions: [
       "Guard from the side or front-side and use a belt for balance work.",
-      "Deep brain stimulation: avoid diathermy and check device advice before any electrotherapy (manufacturer guidance).",
+      "Deep brain stimulation: never use shortwave, microwave or other diathermy on any part of the body; diathermy has caused permanent brain damage [r18]. Check device advice before therapeutic ultrasound, electrical stimulation or MRI (manufacturer guidance).",
       "Do not give food or drink unless swallow advice allows it.",
       "Allow extra time for responses; do not pull the person through a freeze."
     ]
@@ -301,7 +305,10 @@ export default {
     { id: "r13", citation: "Robinson AG, Dennett AM, Snowdon DA. Treadmill training may be an effective form of task-specific training for improving mobility in people with Parkinson's disease and multiple sclerosis: a systematic review and meta-analysis. Physiotherapy. 2019;105(2):174-186.", pmid: "30876717", doi: "10.1016/j.physio.2018.11.007", type: "meta-analysis", year: 2019 },
     { id: "r14", citation: "Nieuwboer A, Kwakkel G, Rochester L, et al. Cueing training in the home improves gait-related mobility in Parkinson's disease: the RESCUE trial. J Neurol Neurosurg Psychiatry. 2007;78(2):134-40.", pmid: "17229744", doi: "10.1136/jnnp.200X.097923", type: "rct", year: 2007 },
     { id: "r15", citation: "Nieuwboer A, Baker K, Willems AM, et al. The short-term effects of different cueing modalities on turn speed in people with Parkinson's disease. Neurorehabil Neural Repair. 2009;23(8):831-6.", pmid: "19491396", doi: "10.1177/1545968309337136", type: "rct", year: 2009 },
-    { id: "r16", citation: "Ashburn A, Pickering R, McIntosh E, et al. Exercise- and strategy-based physiotherapy-delivered intervention for preventing repeat falls in people with Parkinson's: the PDSAFE RCT. Health Technol Assess. 2019;23(36):1-150.", pmid: "31339100", doi: "10.3310/hta23360", type: "rct", year: 2019 }
+    { id: "r16", citation: "Ashburn A, Pickering R, McIntosh E, et al. Exercise- and strategy-based physiotherapy-delivered intervention for preventing repeat falls in people with Parkinson's: the PDSAFE RCT. Health Technol Assess. 2019;23(36):1-150.", pmid: "31339100", doi: "10.3310/hta23360", type: "rct", year: 2019 },
+    { id: "r17", citation: "Lertxundi U, Isla A, Solinís MÁ, et al. Medication errors in Parkinson's disease inpatients in the Basque Country. Parkinsonism Relat Disord. 2017;36:57-62.", pmid: "28065403", doi: "10.1016/j.parkreldis.2016.12.028", type: "cohort", year: 2017 },
+    { id: "r18", citation: "Nutt JG, Anderson VC, Peacock JH, et al. DBS and diathermy interaction induces severe CNS damage. Neurology. 2001;56(10):1384-6.", pmid: "11376192", doi: "10.1212/wnl.56.10.1384", type: "other", year: 2001 },
+    { id: "r19", citation: "Azar J, Jaber Y, Ayyad M, et al. Parkinsonism-Hyperpyrexia Syndrome: A Case Series and Literature Review. Cureus. 2022;14(9):e29646.", pmid: "36320988", doi: "10.7759/cureus.29646", type: "other", year: 2022 }
   ],
 
   animation: {

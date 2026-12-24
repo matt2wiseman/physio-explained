@@ -18,7 +18,7 @@ export default {
     { label: "Treatment", value: "Urgent preventive medicines, started the same day where appropriate, cut early stroke risk markedly in one population study" },
     { label: "Physio role", value: "Recognise, send for urgent care, then exercise and risk-factor support once cleared" }
   ],
-  overview: "If symptoms of stroke appear, even if they have already stopped, treat it as an emergency: call an ambulance or go straight to an emergency department. Do not wait and do not exercise [r1,r2].\n\nA transient ischaemic attack (TIA) is a short episode of neurological dysfunction from ischaemia of the brain, spinal cord or retina without infarction on imaging [r3]. Symptoms often last minutes. The risk of a stroke is concentrated in the first days, and it can be lowered greatly by fast assessment and treatment [r4,r5].\n\nPhysiotherapists meet TIA in two ways: recognising it in a clinic or gym, and helping people reduce long-term risk through exercise after medical clearance [r6].",
+  overview: "If symptoms of stroke appear, even if they have already stopped, treat it as an emergency: call an ambulance or go straight to an emergency department. Do not drive yourself. Do not wait and do not exercise [r1,r2].\n\nA transient ischaemic attack (TIA) is a short episode of neurological dysfunction from ischaemia of the brain, spinal cord or retina without infarction on imaging [r3]. Symptoms often last minutes. The risk of a stroke is concentrated in the first days, and it can be lowered greatly by fast assessment and treatment [r4,r5].\n\nPhysiotherapists meet TIA in two ways: recognising it in a clinic or gym, and helping people reduce long-term risk through exercise after medical clearance [r6].",
 
   epidemiology: {
     text: "At least 240 000 people each year in the United States have a TIA, and the 90-day stroke risk has been reported as high as 17.8% in some series, with almost half within 2 days [r2]. In the TIAregistry.org cohort of 4789 people with TIA or minor stroke seen in specialist services, stroke occurred in 1.5% by 2 days, 2.1% by 7 days, 3.7% by 90 days and 5.1% by 1 year, with 33.4% showing an acute infarct on imaging [r5]. The cohorts differ, which partly explains the different risk figures.",
@@ -42,7 +42,7 @@ export default {
       { name: "Carotid territory", description: "One-sided weakness or speech disturbance, or loss of vision in one eye." },
       { name: "Vertebrobasilar territory", description: "Dizziness, double vision, imbalance, slurred speech, often with other brainstem signs." },
       { name: "Retinal", description: "Painless temporary loss of vision in one eye (amaurosis fugax) [r3]." },
-      { name: "Cardioembolic", description: "Commonly from atrial fibrillation; needs anticoagulation rather than antiplatelet therapy [r8]." }
+      { name: "Cardioembolic", description: "Commonly from atrial fibrillation, which is usually treated with anticoagulation rather than antiplatelet therapy [r8]." }
     ]
   },
 
@@ -151,10 +151,10 @@ export default {
   ],
 
   management: {
-    principles: "Speed matters: rapid assessment and immediate preventive treatment [r4]. Then address the cause and risk factors over the long term with shared goals, including physical activity [r8,r6]. Physiotherapy does not treat the acute TIA; its role is recognition, referral and later exercise-based risk reduction.",
+    principles: "Speed matters: rapid assessment and immediate preventive treatment [r4]. Then address the cause and risk factors over the long term with shared goals, including physical activity [r8,r6]. In Australia, check the current online version of the living Clinical Guidelines for Stroke Management [r10]. Physiotherapy does not treat the acute TIA; its role is recognition, referral and later exercise-based risk reduction.",
     medical: [
       { name: "Urgent specialist assessment and treatment", description: "In a population study of TIA or minor stroke, cutting the median wait for clinic assessment from 3 days to under 1 day, with immediate treatment, lowered 90-day stroke from 10.3% to 2.1% [r4]. This was a before-and-after study.", evidence: "moderate", recommendation: "recommended", refs: ["r4", "r2"] },
-      { name: "Short-course dual antiplatelet therapy for high-risk TIA", description: "In the POINT trial, clopidogrel plus aspirin reduced major ischaemic events (5.0% versus 6.5%) but increased major bleeding (0.9% versus 0.4%) over 90 days [r10]. The doctor selects the medicines and duration.", evidence: "strong", recommendation: "recommended", refs: ["r10"] },
+      { name: "Short-course dual antiplatelet therapy for high-risk TIA", description: "In the POINT trial of minor stroke or high-risk TIA, clopidogrel plus aspirin reduced major ischaemic events (5.0% versus 6.5%) but increased major bleeding (0.9% versus 0.4%) over 90 days [r11]. The doctor selects the medicines and duration.", evidence: "strong", recommendation: "recommended", refs: ["r11"] },
       { name: "Anticoagulation, carotid surgery or stenting, blood pressure and lipid control", description: "Chosen according to the cause [r8]. Watch for bleeding and dizziness.", evidence: "strong", recommendation: "recommended", refs: ["r8"] }
     ],
     physio: [
@@ -163,7 +163,7 @@ export default {
       { name: "Education and behaviour change", description: "Cover warning signs, medicine adherence, smoking, activity and sitting time [r8].", evidence: "moderate", recommendation: "recommended", refs: ["r8", "r6"] },
       { name: "Waiting to see whether symptoms return", description: "Delay loses the window when stroke risk is highest [r2,r5].", evidence: "moderate", recommendation: "not-recommended", refs: ["r2", "r5"] }
     ],
-    education: ["A TIA is a warning, not a minor event.", "If symptoms return, call an ambulance straight away.", "Take prevention medicines and do not stop them without advice.", "Regular exercise helps lower blood pressure.", "Ask when you can drive and return to heavier exercise."]
+    education: ["A TIA is a warning, not a minor event.", "If symptoms return, call an ambulance straight away; do not drive yourself.", "Take prevention medicines and do not stop them without advice.", "Regular exercise helps lower blood pressure.", "Ask when you can drive and return to heavier exercise."]
   },
 
   rehab: {
@@ -213,14 +213,14 @@ export default {
     tests: []
   },
   prognosis: "Prognosis depends on the cause and how fast it is treated. Early risk fell markedly with urgent care [r4], and contemporary specialist services report lower rates than older estimates, though the risk continues through the first year [r5]. Multiple infarcts on imaging, large-artery atherosclerosis and ABCD2 of 6–7 more than doubled the risk [r5].",
-  prevention: ["Treat blood pressure, lipids, diabetes and atrial fibrillation [r8]", "Exercise regularly [r6]", "Stop smoking", "Take antithrombotic medicines as prescribed [r10]"],
+  prevention: ["Treat blood pressure, lipids, diabetes and atrial fibrillation [r8]", "Exercise regularly [r6]", "Stop smoking", "Take antithrombotic medicines as prescribed [r11]"],
   clinicalPearls: ["A patient who says it has passed is still an emergency.", "Do not let ABCD2 talk you out of referral; a low score is not zero [r7].", "An irregular pulse found in clinic is worth reporting the same day.", "Blood pressure is a useful thing to check at every session."],
   related: ["ischaemic-stroke", "haemorrhagic-stroke", "subarachnoid-haemorrhage", "migraine"],
 
   safety: {
     beforeTreatment: ["Confirm the episode has been medically assessed and clearance given", "Ask about new symptoms since the last visit", "Check blood pressure, pulse rhythm and medicines"],
     stopCriteria: ["Any new weakness, speech, vision or balance change: stop and call an ambulance", "Chest pain, severe breathlessness, fainting or new irregular pulse (clinical convention; follow local policy)", "Severe sudden headache"],
-    precautions: ["Falls and bleeding risk if on antithrombotics", "Blood pressure monitoring; defer hard exercise when very high (follow local policy)"]
+    precautions: ["Falls and bleeding risk if on antithrombotics; a head knock on anticoagulants or antiplatelets needs medical review", "No neck manipulation or forceful neck techniques after recent unexplained neurological symptoms or new neck pain until dissection is excluded (clinical convention)", "Blood pressure monitoring; defer hard exercise when very high (follow local policy)"]
   },
 
   references: [
@@ -233,7 +233,8 @@ export default {
     { id: "r7", citation: "Johnston SC, Rothwell PM, Nguyen-Huynh MN, et al. Validation and refinement of scores to predict very early stroke risk after transient ischaemic attack. Lancet. 2007;369(9558):283-92.", pmid: "17258668", doi: "10.1016/S0140-6736(07)60150-0", type: "cohort", year: 2007 },
     { id: "r8", citation: "Kleindorfer DO, Towfighi A, Chaturvedi S, et al. 2021 Guideline for the Prevention of Stroke in Patients With Stroke and Transient Ischemic Attack: A Guideline From the American Heart Association/American Stroke Association. Stroke. 2021;52(7):e364-e467.", pmid: "34024117", doi: "10.1161/STR.0000000000000375", type: "clinical-practice-guideline", year: 2021 },
     { id: "r9", citation: "MacKay-Lyons M, Billinger SA, Eng JJ, et al. Aerobic Exercise Recommendations to Optimize Best Practices in Care After Stroke: AEROBICS 2019 Update. Phys Ther. 2020;100(1):149-156.", pmid: "31596465", doi: "10.1093/ptj/pzz153", type: "clinical-practice-guideline", year: 2020 },
-    { id: "r10", citation: "Johnston SC, Easton JD, Farrant M, et al. Clopidogrel and Aspirin in Acute Ischemic Stroke and High-Risk TIA. N Engl J Med. 2018;379(3):215-225.", pmid: "29766750", doi: "10.1056/NEJMoa1800410", type: "rct", year: 2018 }
+    { id: "r10", citation: "Hill K, English C, Campbell BCV, McDonald S, Pattuwage L, Bates P, et al. Feasibility of national living guideline methods: The Australian Stroke Guidelines. J Clin Epidemiol. 2022;142:184-193.", pmid: "34785347", doi: "10.1016/j.jclinepi.2021.11.020", type: "other", year: 2022 },
+    { id: "r11", citation: "Johnston SC, Easton JD, Farrant M, et al. Clopidogrel and Aspirin in Acute Ischemic Stroke and High-Risk TIA. N Engl J Med. 2018;379(3):215-225.", pmid: "29766750", doi: "10.1056/NEJMoa1800410", type: "rct", year: 2018 }
   ],
 
   animation: {

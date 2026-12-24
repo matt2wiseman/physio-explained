@@ -176,7 +176,8 @@ export default {
   redFlags: [
     "Sudden face droop, arm or leg weakness, speech or vision change: call an ambulance (stroke).",
     "Fast irregular pulse with chest pain, fainting, low blood pressure or severe breathlessness: emergency response.",
-    "Head strike or major fall while anticoagulated, black stools or bleeding that will not stop: urgent medical care.",
+    "Any head strike while anticoagulated, even without symptoms, or a major fall: emergency department the same day; call an ambulance with headache, vomiting, drowsiness or confusion. Black stools or bleeding that will not stop: urgent medical care.",
+    "After catheter ablation: fever, chest pain, pain on swallowing or new neurological signs, often 1–4 weeks later: call an ambulance [r1].",
     "New irregular pulse in a clinic: arrange same-day medical assessment before exercising."
   ],
 
@@ -184,7 +185,7 @@ export default {
     principles: "Prevent stroke, manage symptoms by rate or rhythm control, and treat comorbidities and risk factors, with shared decisions and regular review [r2,r1].",
     medical: [
       { name: "Oral anticoagulation for people at raised stroke risk", description: "Reduces stroke [r2,r1]. Physiotherapists plan falls prevention and watch bleeding.", evidence: "strong", recommendation: "recommended", refs: ["r2", "r1"] },
-      { name: "Rate control medicines", description: "Beta-blockers, some calcium channel blockers or digoxin. They blunt exercise heart rate.", evidence: "moderate", recommendation: "recommended", refs: ["r2", "r1"] },
+      { name: "Rate control medicines", description: "Beta-blockers, diltiazem or verapamil (not in reduced ejection fraction) or digoxin [r1]. Beta-blockers and these calcium channel blockers blunt exercise heart rate.", evidence: "moderate", recommendation: "recommended", refs: ["r2", "r1"] },
       { name: "Rhythm control: cardioversion, antiarrhythmics or catheter ablation", description: "For symptoms and selected people. Check post-procedure groin access restrictions.", evidence: "moderate", recommendation: "consider", refs: ["r2", "r1"] }
     ],
     physio: [
@@ -193,6 +194,7 @@ export default {
       { name: "Aerobic interval training", description: "In 51 people with non-permanent AF, 12 weeks of 4 × 4-minute intervals reduced time in AF in the short term [r9].", evidence: "limited", recommendation: "consider", refs: ["r9"] },
       { name: "Weight management with activity", description: "In a cohort of people with BMI of 27 or more, sustained weight loss of 10% or more was linked to far better arrhythmia-free survival [r10], and fitness gain added benefit [r6]. Observational evidence.", evidence: "limited", recommendation: "recommended", refs: ["r10", "r6"] },
       { name: "Very high-volume extreme endurance training", description: "Associated with more AF; discuss reducing load in affected athletes [r9].", evidence: "limited", recommendation: "consider", refs: ["r9"] },
+      { name: "Regular moderate-to-vigorous exercise target", description: "Guideline advice is to build to about 210 minutes a week to reduce symptoms and burden and improve capacity, except where AF is related to excessive training [r1].", evidence: "moderate", recommendation: "recommended", refs: ["r1"] },
       { name: "Avoiding exercise because of AF", description: "Leads to deconditioning; rate-controlled people can usually train.", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
     ],
     education: [
@@ -211,7 +213,7 @@ export default {
         name: "New or unstable episode (hospital)",
         timeframe: "Until rate controlled",
         goals: ["Safe mobility", "Explain stroke signs", "Prevent deconditioning"],
-        precautions: ["Hold exertion with uncontrolled rate, low blood pressure or symptoms"],
+        precautions: ["Hold exertion with resting heart rate over about 110 per minute, low blood pressure or symptoms, unless the team sets another limit (convention)"],
         exercises: [
           { name: "Sit out and ankle pumps", dosage: "Sit as tolerated; 10 pumps hourly", figure: { pose: "ex-bed-ankle-pump", view: "lateral", props: ["hospital-bed"] } },
           { name: "Sit to stand", dosage: "2 × 5, with monitoring", figure: { pose: "ex-sit-to-stand", view: "lateral", props: ["chair"] } },
@@ -238,7 +240,7 @@ export default {
         goals: ["Raise peak capacity", "Reduce AF burden"],
         precautions: ["Screen before intervals", "Stop if an episode starts with symptoms"],
         exercises: [
-          { name: "Intervals", dosage: "4 × 4 minutes at 85–95% of peak heart rate, 3 times weekly as studied [r9]; use exertion ratings during AF", figure: { pose: "ex-static-cycle", view: "lateral", props: ["static-cycle"] } },
+          { name: "Intervals", dosage: "4 × 4 minutes at 85–95% of peak heart rate, 3 times weekly as studied [r9]; only after screening. In AF or on rate-control medicines use exertion ratings, not heart rate", figure: { pose: "ex-static-cycle", view: "lateral", props: ["static-cycle"] } },
           { name: "Treadmill", dosage: "Progress incline or speed", figure: { pose: "ex-treadmill-walk", view: "lateral", props: ["treadmill"] } },
           { name: "Strength", dosage: "3 × 8–12 major muscle groups", figure: { pose: "ex-squat", view: "lateral" } }
         ],
@@ -250,7 +252,7 @@ export default {
         goals: ["Keep fitness and weight goals", "Act early on change"],
         precautions: ["Review after new procedures or medicines"],
         exercises: [
-          { name: "Moderate aerobic activity", dosage: "150–300 minutes weekly (general activity guidance)" },
+          { name: "Moderate aerobic activity", dosage: "Build toward about 210 minutes of moderate-to-vigorous activity weekly if suitable [r1]" },
           { name: "Strength training", dosage: "2 days weekly", figure: { pose: "ex-squat", view: "lateral" } },
           { name: "Balance for older adults", dosage: "2–3 days weekly", figure: { pose: "ex-single-leg-balance", view: "lateral" } }
         ],
@@ -276,9 +278,11 @@ export default {
 
   safety: {
     beforeTreatment: [
-      "Heart rate, rhythm, blood pressure, saturation and symptoms at rest",
+      "Heart rate, rhythm, blood pressure, saturation and symptoms at rest; count the apex beat or read the monitor, as the wrist pulse can undercount in AF",
+      "Hold exercise and seek review with a new or undiagnosed irregular rhythm, resting heart rate over about 110 per minute (the lenient rate-control target is below 100–110 [r1]; using it as a hold point is a convention), symptomatic low blood pressure, decompensated heart failure, chest pain or acute febrile illness",
       "Anticoagulant status, recent bleeding or falls, INR if on warfarin",
       "Recent cardioversion, ablation or device implant and any access-site restrictions",
+      "In the weeks after catheter ablation: chest pain, pain on swallowing, fever or stroke signs may mean a rare injury between the left atrium and oesophagus (usually 1–4 weeks): emergency department at once [r1]",
       "Neurological screen if new confusion, weakness or speech change"
     ],
     stopCriteria: [

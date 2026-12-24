@@ -233,6 +233,11 @@ def skull_r(s, sid, n=26000, xmax=.25, **k):
     T = [k_.split(".")[1] for k_ in A.S if k_.startswith("skeletal") and k_.endswith("_r") and any(w in k_ for w in ("incisor", "molar", "canine", "premolar"))]
     S = G(SKULL("r") + ["S:" + t for t in T]); f = S[1][S[0][S[1]].mean(1)[:, 0] < xmax]; seg(s, sid, lowpoly(*compact(S[0], f, S[0])[:2], n), **k)
 fat = lambda M, d: (M[0] + normals(*M) * d, M[1])
+SKULL = lambda sd: ["S:" + x for x in ["frontal_bone", "occipital_bone", "sphenoid_bone", "ethmoid_bone", "mandible", "vomer", *(f"{b}_{sd}" for b in ("parietal_bone", "temporal_bone", "zygomatic_bone", "maxilla", "nasal_bone", "palatine_bone", "lacrimal_bone"))] if any(f"skeletal.{x}{e}" in A.S for e in ("", "_r"))]
+def skull_r(s, sid, n=26000, xmax=.25, **k):
+    T = [k_.split(".")[1] for k_ in A.S if k_.startswith("skeletal") and k_.endswith("_r") and any(w in k_ for w in ("incisor", "molar", "canine", "premolar"))]
+    S = G(SKULL("r") + ["S:" + t for t in T]); f = S[1][S[0][S[1]].mean(1)[:, 0] < xmax]; seg(s, sid, lowpoly(*compact(S[0], f, S[0])[:2], n), **k)
+fat = lambda M, d: (M[0] + normals(*M) * d, M[1])
 @scene
 def head_trigeminal(s):
     skull_r(s, "skull", ghost=.12); V, F, _ = pial("r", 0); f = V[F].mean(1)[:, 0] < -.5; seg(s, "cerebrum", lowpoly(*compact(V, F[f], V)[:2], 30000), ghost=.22, axis=(v(-3, 170, 4), v(-3, 158, 4)))
@@ -246,11 +251,32 @@ def head_trigeminal(s):
     ax = A.get("S:axis_c2")[0]; ax = (ax.max(0) + ax.min(0)) / 2; oc = A.get("S:occipital_bone")[0]; surf = lambda y, x: (lambda w: w[np.argmin(w[:, 2])] + v(0, 0, -.45))(oc[(np.abs(oc[:, 1] - y) < .8) & (np.abs(oc[:, 0] - x) < .8)])
     p2 = surf(158.8, -2.4); pierce = p2 + v(.25, -1.3, -.1); gon = [ax + v(-1.3, .6, -.8), ax + v(-1.7, .5, -2.3), ax + v(-1.6, 1.9, -3.5), pierce, p2, surf(161.5, -3.0), surf(163.8, -3.3)]; b2 = [p2, surf(160.6, -3.9) + v(-.05, 0, .1), surf(162., -4.7)]
     seg(s, "greaterOccipitalNerve", tubes([gon, b2], [.09, .06], n=50), ufn=along(gon[0]))
+    # (the atlas swaps the names of the upper and lower trapezius)
     s.add("temporalis", "M:temporalis_muscle", ghost=0., maxf=7000); s.add("occipitofrontalis", ["M:frontalis_muscle", "M:occipitalis_muscle"], ghost=0., maxf=6000, axis=(v(-3, 168, 12), v(-3, 160, -5)))
-    s.add("suboccipitals", ["M:" + x for x in ("obliquus_inferior_capitis_muscle", "obliquus_superior_capitis_muscle", "rectus_posterior_major_capitis_muscle", "rectus_posterior_minor_capitis_muscle")], ghost=.6, maxf=6000); s.add("upperTrapezius", "M:ascending_part_of_trapezius_muscle", ghost=0., maxf=6000, axis=(v(-1, 157, -3), v(-10, 143, 0)))   # the atlas swaps the names of the upper and lower parts; s.add("upperCervicalSpine", ["S:atlas_c1", "S:axis_c2", "S:vertebra_c3"], target=.14, maxf=14000)
+    s.add("suboccipitals", ["M:" + x for x in ("obliquus_inferior_capitis_muscle", "obliquus_superior_capitis_muscle", "rectus_posterior_major_capitis_muscle", "rectus_posterior_minor_capitis_muscle")], ghost=.6, maxf=6000); s.add("upperTrapezius", "M:ascending_part_of_trapezius_muscle", ghost=0., maxf=6000, axis=(v(-1, 157, -3), v(-10, 143, 0))); s.add("upperCervicalSpine", ["S:atlas_c1", "S:axis_c2", "S:vertebra_c3"], target=.14, maxf=14000)
     sc, co, ir = G("N:sclera_r"), G("N:cornea_r"), G("N:iris_r"); E = join((*subdiv(*sc), K["crystal"]), (*fat(co, .02), K["nucleus"]), (*ir, K["vein"])); seg(s, "eye", E, E[2], axis=(v(-3, 160, 13), v(-3, 160, 10)))
     br = v(-.6, 156.9, 3.6); C = s.V("cerebrum"); lat_ = lambda y, z: (lambda w: w[np.argsort(w[:, 0])[:3]].mean(0))(C[np.hypot(C[:, 1] - y, C[:, 2] - z) < .8]); mv = s.V("meningealArtery"); i = np.argmin(np.hypot(mv[:, 1] - 162.5, mv[:, 2] - 5)); t = s.V("temporalis")
     s.write(OUT, (-1, .06, .14), v(0, 159.4, 4.8), 38, dict(occipitalCortex=s.ext("cerebrum", Po), visualWaveFront=lat_(167, 0.), trigeminalNucleus=br, ganglion=g0, orbit=s.c("eye"), temple=(lambda w: w[np.argsort(w[:, 0])[:5]].mean(0))(t[np.abs(t[:, 1] - 161.5) + np.abs(t[:, 2] - 8.) < 1.2]), occiput=surf(161.5, -1), greaterOccipitalExit=pierce, meningealBranch=mv[i], cheek=v(-3.6, 156.2, 12.4), jaw=v(-3.4, 151.8, 11.4), c2=ax + v(-1.2, 0, 0)), dirs=dict(lateral=Lt, medial=Md), occ_types=("bone", "brain", "nerve"), ao_len=1.6)
+def retube(M, src, r, bins=14, lo=0., hi=1.):
+    """Rebuild a vessel or nerve whose atlas mesh is open or thin as a clean tube along its own centre line."""
+    u = along(src)(*M); P = [M[0][(u >= a) & (u <= a + 1.3 / bins)] for a in np.linspace(0, 1, bins)]; C = [p.mean(0) for p in P if len(p)]; C = C[int(lo * len(C)):max(2, int(np.ceil(hi * len(C))))]; return tubes([C], r, m=14, n=60)
+@scene
+def brain_base(s):
+    P = [pial(e, 0)[:2] for e in "lr"]; V, F = join(*P)[:2]; N = normals(V, F); c = V[F].mean(1); f = (c[:, 1] < 165.5) & (N[F].mean(1)[:, 1] < .35); seg(s, "cerebrum", lowpoly(*compact(V, F[f], V)[:2], 36000), axis=(v(0, 160, 13), v(0, 160, -4)))
+    cb = G(CEREB()); f = cb[0][cb[1]].mean(1)[:, 1] < 160.3; seg(s, "cerebellum", smooth_sub(compact(cb[0], cb[1][f], cb[0])[:2], 14000), axis=(v(0, 158, 2), v(0, 158, -4)))
+    two = lambda *n: join(*[G(f"N:{x}_{e}") for x in n for e in "lr"])[:2]; seg(s, "pons", smooth_sub(two("pons", "midbrain", "base_of_peduncle"), 7000), axis=(v(0, 158, 7), v(0, 158, 3))); seg(s, "medulla", smooth_sub(two("medulla_oblongata", "pyramid_of_medulla_oblongata", "olive"), 5000), axis=(v(0, 158, 5), v(0, 154, 3)))
+    ve = lambda *n: G(CV(*[f"{x}_{e}" for x in n for e in "lr"])); cut = lambda M, f, n=7000: lowpoly(*compact(M[0], M[1][f(M[0][M[1]].mean(1))], M[0])[:2], n); fatv = lambda M, d=.025: fat(M, d)
+    ic = [G(f"C:internal_carotid_artery_{e}") for e in "lr"]; ic = [retube(m, m[0][np.argmin(m[0][:, 1])], .20, 34, .66) for m in ic]; ic = join(*ic); ic = plane(ic[0], ic[1], v(0, 159., 0), In); seg(s, "internalCarotids", ic[:2], ufn=pair(2.4))
+    seg(s, "middleCerebrals", cut(fatv(ve("middle_cerebral_artery_m1_segment", "distal_lateral_striate_branches", *["insular_branches_of_middle_cerebral_artery_m2_segment"] * 0)), lambda q: q[:, 1] < 170), ufn=pair(5.))
+    M2 = [G(["C:insular_branches_of_middle_cerebral_artery_m2_segment_l"]), G(["C:insular_branches_of_middle_cerebral_artery_m2_r"])]; q = s.st.pop("middleCerebrals"); s.order.remove("middleCerebrals"); seg(s, "middleCerebrals", join((q["V"], q["F"]), *[fatv(m) for m in M2])[:2], ufn=pair(5.))
+    seg(s, "anteriorCerebrals", fatv(join(ve("anterior_cerebral_artery", "orbitofrontal_branches_of_anterior_cerebral_artery"), G("C:anterior_communicating_artery"))[:2]), ufn=pair(1.4)); seg(s, "posteriorCerebrals", cut(fatv(ve("posterior_cerebral_artery", "posterior_communicating_artery")), lambda q: q[:, 1] < 170), ufn=pair(4.5))
+    b0 = G("C:basilar_artery")[0]; ba = join(retube(G("C:basilar_artery"), b0[np.argmin(b0[:, 1])], .165, 9), fatv(ve("anterior_inferior_cerebellar_artery", "superior_cerebellar_artery")))[:2]; seg(s, "basilarArtery", lowpoly(*ba, 6000), ufn=along(b0[np.argmin(b0[:, 1])])); va = cut(fatv(ve("vertebral_artery", "posterior_inferior_cerebellar_artery")), lambda q: (q[:, 1] > 154.8) & (np.abs(q[:, 0]) < 3.6), 8000); seg(s, "vertebralArteries", va, ufn=pair(3.))
+    tri = two("trigeminal_nerve_v"); stub = tubes([[v(1.9, 158.55, 5.2), v(2.05, 158.3, 6.3), v(2.25, 158., 7.0)]], .16); seg(s, "trigeminalNerve", join(fat(tri, .05), stub, mir(stub))[:2], ufn=pair(2.4))
+    fc = two("facial_nerve_vii"); seg(s, "facialNerve", cut(fat(fc, .035), lambda q: (q[:, 2] < 5.4) & (np.abs(q[:, 0]) < 2.9) & (np.abs(q[:, 0]) > .5) & (q[:, 1] > 157.2)), ufn=pair(2.9)); seg(s, "vestibulocochlearNerve", fat(two("vestibulocochlear_nerve_viii"), .04), ufn=pair(2.3))
+    op = cut(fat(two("optic_chiasm", "optic_nerve_ii", "optic_tract"), .03), lambda q: q[:, 2] < 9.6); seg(s, "opticChiasm", op, axis=(v(0, 161, 10), v(0, 161, 4))); seg(s, "subarachnoidSpace", blob(v(0, 159.4, 5.6), (3.4, 1.5, 3.6), rough=.08), ghost=0.)
+    ac = G("C:anterior_communicating_artery")[0].mean(0); pc = G("C:posterior_communicating_artery_l")[0].mean(0); m1 = G("C:middle_cerebral_artery_m1_segment_l")[0]; bt = b0[np.argmax(b0[:, 1])]; il = s.V("internalCarotids"); il = il[il[:, 0] > 0]; vv = s.V("vertebralArteries"); T = tri[0][tri[0][:, 0] > 0]
+    s.write(OUT, (.05, -1, .16), v(0, 159, 4.9), 27, dict(anteriorCommunicating=ac, posteriorCommunicating=pc, mcaBifurcation=m1[np.argsort(-m1[:, 0])[:8]].mean(0), basilarTip=bt, vertebralDissection=v(.75, 156.6, 4.7) * 0 + (lambda w: w[np.argmin(np.linalg.norm(w - v(.9, 156.2, 4.4), axis=1))])(vv), trigeminalRoot=v(1.9, 158.55, 5.2), cerebellopontineAngle=G("N:vestibulocochlear_nerve_viii_l")[0].mean(0), ponsCentre=v(0, 158.6, 5.9), leftCarotid=il[np.argsort(il[:, 1])[:12]].mean(0)),
+        up=An, dirs=dict(lateral=Md, medial=Lt, superior=Su, inferior=In), occ_types=("brain", "vessel", "nerve"), ao_len=1.6)
 def _main():
     global A, OUT
     A = Atlas(sys.argv[1]); CAT = json.load(open(sys.argv[2])); OUT = sys.argv[3]; ONLY = sys.argv[4:]

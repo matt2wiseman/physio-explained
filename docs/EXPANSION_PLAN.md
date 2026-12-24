@@ -28,3 +28,6 @@ The 37 other unwritten musculoskeletal pages are NOT part of this request.
 - 2026-12-24: written N1 N3 N6 N7 C1 C5 C7 (audits running); writing N2 N4 N5 N8 C2 C6 C8 C9; not started N9-N12 C3 C4 C10-C12 H1-H7. No micro phase by design: PPPD, breathing-pattern-disorder, inducible-laryngeal-obstruction
 - Audited: N7 (clinician points go in docs/CLINICIAN_REVIEW.md)
 - 2026-12-24 14:40 UTC: second usage-limit stop. RULE: run about 10 agents at a time, resume before starting new ones (each stop re-reads whole contexts). Queue order: P1 E3 E6 E1, audits N1 C1 C5, writers N2 C2 N8; then E2 E4 E5 E7, audits N3 N6 C7 C9, writers N4 N5 N9 C6 C8 C10; then not started: N10-N12 C3 C4 C11 C12 H1-H7.
+- Audited: C5
+- Audited: C1; P1 done (menu, category pages)
+- Audited: N1. BPPV, cervicogenic dizziness, concussion, PPCS, cervicogenic headache moved to vestibular/brain/headache groups

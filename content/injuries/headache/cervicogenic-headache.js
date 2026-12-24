@@ -3,7 +3,7 @@ export default {
   name: "Cervicogenic headache",
   shortName: "Cervicogenic headache",
   aka: ["CGH", "neck headache", "headache from the neck", "cervical headache", "upper cervical headache", "third occipital nerve headache", "C2–3 headache", "occipital headache of cervical origin"],
-  region: "cervical",
+  region: "headache",
   tissues: ["joint-capsule", "muscle", "nerve"],
   onset: "acute-or-gradual",
   mechanismType: ["insidious", "overuse"],
@@ -317,6 +317,23 @@ export default {
     "Set honest expectations. Trials show a sustained benefit, but a meta-analysis found pain and frequency reductions that did not reach clinically relevant effect sizes, with low-grade evidence [r7,r9]."
   ],
   related: ["whiplash-associated-disorder", "cervical-arterial-dysfunction", "acute-wry-neck", "cervical-radiculopathy", "persisting-post-concussion-symptoms", "tmj-disc-displacement"],
+
+  safety: {
+    beforeTreatment: [
+      "Screen for secondary headache with the SNNOOP10 red flags, and ask whether the pattern has changed since last visit [r10].",
+      "Screen for cervical artery dissection and posterior circulation stroke before manual therapy, end-range testing including the flexion-rotation test, or positional tests [r11].",
+      "Exclude neck instability and fracture: recent trauma not yet cleared, rheumatoid arthritis, Down syndrome, connective tissue disorder, or myelopathy signs (clinical convention; follow local policy)."
+    ],
+    stopCriteria: [
+      "Sudden severe (thunderclap) headache or neck pain: stop and call an ambulance (clinical convention; follow local policy).",
+      "New diplopia, dysarthria, dysphagia, facial or limb numbness or weakness, incoordination, drop attack, fainting, seizure or reduced consciousness: stop and call an ambulance (clinical convention; follow local policy).",
+      "New dizziness, nausea or altered sensation with treatment, or headache clearly worse than usual: stop, do not repeat the technique and arrange medical assessment (clinical convention; follow local policy)."
+    ],
+    precautions: [
+      "No thrust or end-range techniques where vascular pathology or instability is possible (clinical convention; follow local policy).",
+      "If positional testing is needed and neck extension or vertebrobasilar history limits Dix-Hallpike, use a side-lying alternative or refer (clinical convention; follow local policy)."
+    ]
+  },
 
   references: [
     { id: "r1", citation: "Bogduk N, Govind J. Cervicogenic headache: an assessment of the evidence on clinical diagnosis, invasive tests, and treatment. Lancet Neurol. 2009;8(10):959-68.", pmid: "19747657", doi: "10.1016/S1474-4422(09)70209-1", type: "narrative-review", year: 2009 },

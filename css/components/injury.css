@@ -465,11 +465,12 @@ a.inj-chip:hover { border-color: var(--accent); color: var(--accent); }
 .inj-safety__block--care { --sf: var(--warn); }
 .inj-safety__h { display: flex; align-items: center; gap: var(--sp-2); margin: 0; font-size: var(--fs-md); font-weight: 700; color: var(--ink); }
 .inj-safety__h .inj-icon { flex: none; color: var(--sf); }
+.inj .inj-safety__block .inj-sub { margin: var(--sp-1) 0 0 !important; }
 .inj-safety__list { margin: var(--sp-3) 0 0; padding-left: 1.15em; }
 .inj-safety__list li { margin-bottom: var(--sp-2); color: var(--ink); }
 .inj-safety__list li:last-child { margin-bottom: 0; }
 .inj-safety__list li::marker { color: var(--sf); }
-.inj-safety__note { max-width: var(--measure); margin-top: var(--sp-3); font-size: var(--fs-sm); }
+.inj .inj-safety__note { max-width: var(--measure); margin-top: var(--sp-3); font-size: var(--fs-sm); }
 /* the stop list gets the full width; checks and precautions share the row below */
 @media (min-width: 720px) {
   .inj-safety { grid-template-columns: repeat(2, minmax(0, 1fr)); }

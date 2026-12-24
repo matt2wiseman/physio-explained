@@ -178,7 +178,7 @@ export default {
   ],
   redFlags: [
     "Severe or rapidly worsening breathlessness at rest, confusion, drowsiness, cyanosis or falling oxygen saturation: activate the rapid response team or call an ambulance [r1].",
-    "Drowsiness or headache in someone on oxygen may signal carbon dioxide retention: tell medical staff at once and check the oxygen prescription and flow.",
+    "Drowsiness, confusion or headache in someone on oxygen may signal carbon dioxide retention: call for urgent medical review (blood gas) and check the oxygen prescription and flow; do not abruptly stop the oxygen [r15].",
     "Sudden pleuritic chest pain with breathlessness: consider pneumothorax or pulmonary embolism and arrange emergency assessment.",
     "Chest pain, new irregular pulse or syncope: stop exercise and arrange urgent cardiac assessment.",
     "Haemoptysis, unexplained weight loss or night sweats: refer for medical review."
@@ -190,8 +190,8 @@ export default {
       { name: "Smoking cessation support", description: "Offer counselling and medicines to everyone who smokes [r1,r4].", evidence: "strong", recommendation: "recommended", refs: ["r1", "r4"] },
       { name: "Inhaled long-acting bronchodilators, with inhaled corticosteroid for selected people", description: "Choice depends on symptoms, exacerbations and blood eosinophils [r1]. Physiotherapists check inhaler technique and timing around exercise.", evidence: "strong", recommendation: "recommended", refs: ["r1"] },
       { name: "Vaccination", description: "Influenza, pneumococcal, COVID-19, pertussis and zoster according to local guidance [r1].", evidence: "moderate", recommendation: "recommended", refs: ["r1"] },
-      { name: "Controlled oxygen in an exacerbation", description: "Titrate to a prescribed saturation target, commonly 88–92% in people at risk of carbon dioxide retention (follow the prescription). Titrated oxygen lowered prehospital and in-hospital mortality compared with high-flow oxygen in a cluster trial [r10].", evidence: "moderate", recommendation: "recommended", refs: ["r10"] },
-      { name: "Non-invasive ventilation", description: "First-choice ventilatory support for acute hypercapnic respiratory failure; lowers intubation, length of stay and mortality [r1].", evidence: "strong", recommendation: "recommended", refs: ["r1"] },
+      { name: "Controlled oxygen in an exacerbation", description: "Titrate to the prescribed saturation target, usually 88–92% in a COPD exacerbation [r1,r15]; give oxygen if SpO2 is below 88% [r15] and check blood gases for carbon dioxide retention and acidosis in severe exacerbations [r1]. In a prehospital cluster trial, titrated oxygen lowered mortality compared with high-flow oxygen [r10].", evidence: "moderate", recommendation: "recommended", refs: ["r1", "r10", "r15"] },
+      { name: "Non-invasive ventilation", description: "First-choice ventilatory support for acute hypercapnic respiratory failure; lowers intubation, length of stay and mortality [r1]. Australasian guidance says to consider it (or invasive ventilation) when arterial pH is below 7.35 and PaCO2 above 45 mmHg, with intensive monitoring if pH is below 7.26 [r15].", evidence: "strong", recommendation: "recommended", refs: ["r1", "r15"] },
       { name: "Antibiotics and short courses of oral corticosteroids for exacerbations", description: "Used when indicated; watch for muscle weakness, raised glucose and bone loss with repeated steroid courses [r1].", evidence: "moderate", recommendation: "recommended", refs: ["r1"] },
       { name: "Lung volume reduction or transplantation", description: "For selected people with advanced disease despite optimal care [r1].", evidence: "moderate", recommendation: "consider", refs: ["r1"] }
     ],
@@ -202,7 +202,7 @@ export default {
       { name: "Inspiratory muscle training", description: "Improves inspiratory muscle strength [r7,r13]; adding it to pulmonary rehabilitation did not improve walking distance in a meta-analysis of older adults [r7].", evidence: "limited", recommendation: "consider", refs: ["r7", "r13"] },
       { name: "Breathlessness strategies", description: "Pursed-lip breathing, positions that support the arms, pacing and a hand-held fan.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Self-management education and action plan", description: "Recognising exacerbations, when to seek help, inhaler technique and activity planning [r4].", evidence: "moderate", recommendation: "recommended", refs: ["r4"] },
-      { name: "Progressive exercise training started early in an acute admission", description: "A six-week progressive programme begun within 48 hours of admission did not reduce readmission, and 12-month mortality was higher in that group [r14]. Keep ward care to mobility, function and breathlessness support; progress training after the acute phase.", evidence: "moderate", recommendation: "not-recommended", refs: ["r14"] }
+      { name: "Progressive exercise training started early in an acute admission", description: "In a trial of people admitted with chronic respiratory disease (mostly COPD), a six-week progressive programme begun within 48 hours of admission did not reduce readmission, and 12-month mortality was higher in that group [r14]. Keep ward care to mobility, function and breathlessness support; progress training after the acute phase.", evidence: "moderate", recommendation: "not-recommended", refs: ["r14"] }
     ],
     education: [
       "Feeling breathless during exercise is expected and, within your agreed limits, is not damaging your lungs.",
@@ -289,18 +289,23 @@ export default {
 
   safety: {
     beforeTreatment: [
-      "Read the latest observations, early warning score, oxygen prescription with target range and any blood gas.",
+      "Read the latest observations, early warning score, oxygen prescription with target range (usually 88–92% in an exacerbation [r1,r15]) and any blood gas.",
       "Check for chest pain, new arrhythmia, DVT or PE signs, pneumothorax and recent results (chest X-ray, ECG).",
       "Ask about drowsiness, confusion, headache and ability to speak in sentences.",
-      "Have the reliever inhaler or nebuliser available and confirm lines, NIV settings and infection-control needs."
+      "Have the reliever inhaler or nebuliser available and confirm lines, NIV settings and infection-control needs.",
+      "In anyone at risk of carbon dioxide retention, drive nebulisers with air, not oxygen, or use an inhaler and spacer, keeping nasal oxygen on as prescribed [r15]."
     ],
     stopCriteria: [
-      "SpO2 falling below the prescribed target or below 85–88% during exercise (clinical convention; follow local policy): stop, sit, give prescribed oxygen and tell staff.",
+      "SpO2 below the exercise limit set for this person: stop, sit, use prescribed oxygen and tell the treating team. Limits vary: 80% is often used to stop walk tests and 85–88% for training (clinical convention; follow local policy).",
+      "On the ward, SpO2 persistently below the prescribed target at rest: do not start or continue the session and ask for medical review (clinical convention; follow local policy).",
       "Chest pain, new irregular pulse, dizziness, pallor or cold sweat: stop and seek urgent medical review.",
       "Breathlessness that does not settle with rest and breathing strategies, confusion or drowsiness: activate the rapid response team or call an ambulance."
     ],
     precautions: [
       "Never raise oxygen above the prescription for someone at risk of carbon dioxide retention without medical direction.",
+      "If oxygen has caused carbon dioxide retention, do not take it off abruptly, because saturation can fall sharply; titrate back to the 88–92% target [r15].",
+      "Pulse oximetry is less accurate than blood gas analysis and may overestimate oxygenation in people with darker skin [r1].",
+      "Do not remove or adjust non-invasive ventilation for treatment unless agreed with nursing or medical staff (clinical convention).",
       "Infection-control precautions for airway clearance, which is aerosol-generating (follow local policy).",
       "Avoid head-down postural drainage in breathless people, or those with reflux, raised intracranial pressure or recent surgery.",
       "Take care with positive-pressure devices if there is an undrained pneumothorax or recent haemoptysis."
@@ -321,7 +326,8 @@ export default {
     { id: "r11", citation: "Weber M, Gimeno-Santos E, Wuyts M, et al. Pulmonary rehabilitation following exacerbations of chronic obstructive pulmonary disease. Cochrane Database Syst Rev. 2026;11(11):CD005305.", pmid: "43042775", doi: "10.1002/14651858.CD005305.pub5", type: "meta-analysis", year: 2026 },
     { id: "r12", citation: "Osadnik CR, McDonald CF, Jones AP, et al. Airway clearance techniques for chronic obstructive pulmonary disease. Cochrane Database Syst Rev. 2012;2012(3):CD008328.", pmid: "22419331", doi: "10.1002/14651858.CD008328.pub2", type: "meta-analysis", year: 2012 },
     { id: "r13", citation: "Beaumont M, Forget P, Couturaud F, et al. Effects of inspiratory muscle training in COPD patients: A systematic review and meta-analysis. Clin Respir J. 2018;12(7):2178-2188.", pmid: "29665262", doi: "10.1111/crj.12905", type: "meta-analysis", year: 2018 },
-    { id: "r14", citation: "Greening NJ, Williams JE, Hussain SF, et al. An early rehabilitation intervention to enhance recovery during hospital admission for an exacerbation of chronic respiratory disease: randomised controlled trial. BMJ. 2014;349:g4315.", pmid: "25004917", doi: "10.1136/bmj.g4315", type: "rct", year: 2014 }
+    { id: "r14", citation: "Greening NJ, Williams JE, Hussain SF, et al. An early rehabilitation intervention to enhance recovery during hospital admission for an exacerbation of chronic respiratory disease: randomised controlled trial. BMJ. 2014;349:g4315.", pmid: "25004917", doi: "10.1136/bmj.g4315", type: "rct", year: 2014 },
+    { id: "r15", citation: "Beasley R, Chien J, Douglas J, et al. Thoracic Society of Australia and New Zealand oxygen guidelines for acute oxygen use in adults: 'Swimming between the flags'. Respirology. 2015;20(8):1182-91.", pmid: "26486092", doi: "10.1111/resp.12620", type: "clinical-practice-guideline", year: 2015 }
   ],
 
   animation: {

@@ -137,18 +137,18 @@ export default {
     "Suicidal thoughts or plans: stay with the person and arrange immediate mental health or emergency help [r8,r9].",
     "First-ever attack, or a changed pattern: urgent medical review to exclude a secondary cause [r10].",
     "Thunderclap headache, new weakness, speech or vision loss: call an ambulance [r10].",
-    "Persisting drooping lid or small pupil with new neck or head pain: emergency assessment for arterial dissection.",
-    "Chest pain or faintness after sumatriptan, or slow or irregular pulse on verapamil: urgent medical care."
+    "New or unusual head or neck pain, with or without a drooping lid or small pupil: call an ambulance for possible arterial dissection, which can present with pain alone [r15]. A drooping lid that persists after a cluster attack still needs medical assessment the first time.",
+    "Chest pain or collapse, including after sumatriptan: call an ambulance.", "Fainting, new breathlessness, or a very slow or irregular pulse on verapamil: urgent medical care and ECG [r12].", "New headache after about age 50, scalp tenderness, jaw pain on chewing or any visual loss: same-day medical review for giant cell arteritis or eye emergency."
   ],
 
   management: {
     principles: "Medical treatment does the work: a fast acute plan, a preventive for the bout, and sometimes a short bridging course. Physiotherapy supports sleep, activity, mood screening and safety, and avoids treating the neck as the cause. Exercise has no demonstrated effect on attacks.",
     medical: [
-      { name: "100% high-flow oxygen", description: "At least 12 L/min for 15 minutes via mask (guideline, strong) [r3]. In a randomised crossover trial, 78% of attacks were pain-free or adequately relieved at 15 minutes with oxygen versus 20% with air [r11].", evidence: "strong", recommendation: "recommended", refs: ["r3","r11"] },
-      { name: "Subcutaneous sumatriptan", description: "Strongly recommended for acute attacks [r3]. Triptans are contraindicated with cardiovascular or cerebrovascular disease [r7].", evidence: "strong", recommendation: "recommended", refs: ["r3","r7"] },
-      { name: "Verapamil for prevention", description: "Recommended, at doses set and monitored by the doctor [r3]. Heart rhythm monitoring is usual (clinical convention), and it can lower blood pressure and heart rate.", evidence: "moderate", recommendation: "recommended", refs: ["r3"] },
-      { name: "Corticosteroids and greater occipital nerve block", description: "Short courses or injections used to control a bout [r3].", evidence: "moderate", recommendation: "recommended", refs: ["r3"] },
-      { name: "Other preventives and neuromodulation", description: "Lithium, topiramate, galcanezumab for episodic disease only, and non-invasive vagus nerve stimulation for episodic disease [r3]. Galcanezumab availability differs between countries [r5].", evidence: "limited", recommendation: "consider", refs: ["r3","r5"] },
+      { name: "100% high-flow oxygen", description: "At least 12 L/min for 15 minutes (guideline, strong) [r3], usually through a non-rebreathing mask (clinical convention). In a randomised crossover trial, 78% of attacks were pain-free or adequately relieved at 15 minutes with oxygen versus 20% with air [r11]. It is prescribed, with a home fire and smoking risk assessment [r14]. People at risk of carbon dioxide retention, such as some with COPD, need a doctor to decide whether and how it can be used (clinical convention).", evidence: "strong", recommendation: "recommended", refs: ["r3","r11","r14"] },
+      { name: "Subcutaneous sumatriptan", description: "Strongly recommended for acute attacks [r3]. Triptans are contraindicated with cardiovascular or cerebrovascular disease and uncontrolled high blood pressure [r7]. Attacks can recur many times a day, so the prescriber's 24-hour limit matters.", evidence: "strong", recommendation: "recommended", refs: ["r3","r7"] },
+      { name: "Verapamil for prevention", description: "Recommended, at doses set by the doctor, which are often high [r3]. It needs an ECG before starting [r13]. In an audit of 108 people with cluster headache who had ECGs on verapamil, 19% had rhythm abnormalities, mostly first-degree heart block, and 36% had a heart rate below 60; the authors advise ECG monitoring during treatment [r12]. It is not used with significant heart block, sick sinus syndrome without a pacemaker or severe left ventricular impairment (product information; check the local label).", evidence: "moderate", recommendation: "recommended", refs: ["r3","r12","r13"] },
+      { name: "Corticosteroids and greater occipital nerve block", description: "Short courses or injections used to control a bout [r3]. High-dose corticosteroids can raise blood glucose and affect mood and sleep (clinical convention).", evidence: "moderate", recommendation: "recommended", refs: ["r3"] },
+      { name: "Other preventives and neuromodulation", description: "Lithium, topiramate, galcanezumab for episodic disease only, and non-invasive vagus nerve stimulation for episodic disease [r3]. Galcanezumab availability differs between countries [r5]. Dehydration and NSAIDs can raise lithium levels, so tell the prescriber about hard training, heat or vomiting (clinical convention).", evidence: "limited", recommendation: "consider", refs: ["r3","r5"] },
       { name: "Psychological care", description: "Approaches such as acceptance and commitment therapy may help with distress; evidence specific to cluster headache is limited [r9].", evidence: "very-limited", recommendation: "consider", refs: ["r9"] }
     ],
     physio: [
@@ -157,7 +157,7 @@ export default {
       { name: "Maintaining general exercise and strength", description: "For general health and mood. No study was found showing that exercise changes cluster attacks.", evidence: "expert-opinion", recommendation: "consider", refs: [] },
       { name: "Manual therapy, dry needling or exercise to treat the attacks", description: "Clinical opinion: no evidence was found that these change cluster attacks, and they must not delay oxygen or medicine.", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
     ],
-    education: ["This is a recognised disorder with effective acute and preventive treatments.", "Have your treatment to hand during a bout and follow your doctor's plan.", "Oxygen and smoking or flames do not mix: keep well away from ignition.", "If you have thoughts of harming yourself, seek help immediately."]
+    education: ["This is a recognised disorder with effective acute and preventive treatments.", "Have your treatment to hand during a bout and follow your doctor's plan.", "Oxygen and smoking or flames do not mix: keep well away from ignition [r14].", "Report fainting, unusual breathlessness, ankle swelling or a very slow or irregular pulse if you take verapamil.", "If you have thoughts of harming yourself, seek help immediately."]
   },
 
   rehab: {
@@ -194,9 +194,9 @@ export default {
   related: ["migraine", "trigeminal-neuralgia", "occipital-neuralgia", "tension-type-headache"],
 
   safety: {
-    beforeTreatment: ["Confirm a medical diagnosis and a current acute plan", "Ask about attacks in the past 24 hours, medicines and heart history", "Screen mood and self-harm risk [r8]", "Check pulse and blood pressure if on verapamil (clinical convention; follow local policy)"],
-    stopCriteria: ["An attack starts: stop and let the person use their acute treatment", "Chest pain, fainting, new slow or irregular pulse: call for urgent help", "New neurological sign or thunderclap headache: call an ambulance", "Expressed intent to self-harm: do not leave the person alone; get emergency help"],
-    precautions: ["High-flow oxygen: no smoking or naked flames; use with caution in lung disease, under medical advice (clinical convention)", "No manual therapy as attack treatment", "Triptans are contraindicated in vascular disease [r7]"]
+    beforeTreatment: ["Confirm a medical diagnosis and a current acute plan", "Ask about attacks in the past 24 hours, medicines and heart history", "Screen mood and self-harm risk [r8]", "If on verapamil: confirm ECG follow-up is up to date [r12] and check pulse and blood pressure (clinical convention; follow local policy)"],
+    stopCriteria: ["An attack starts: stop and let the person use their acute treatment", "Chest pain or collapse: call an ambulance. Fainting or a new slow or irregular pulse: stop and arrange urgent medical care", "New neurological sign or thunderclap headache: call an ambulance", "Expressed intent to self-harm: do not leave the person alone; get emergency help"],
+    precautions: ["High-flow oxygen: only as prescribed; no smoking or naked flames [r14]; people at risk of carbon dioxide retention need specific medical advice (clinical convention)", "No manual therapy as attack treatment", "Triptans are contraindicated in vascular disease [r7]"]
   },
 
   references: [
@@ -210,7 +210,11 @@ export default {
     {"id": "r8", "citation": "Koo BB, Bayoumi A, Albanna A, et al. Demoralization predicts suicidality in patients with cluster headache. J Headache Pain. 2021;22(1):28.", "pmid": "33879041", "doi": "10.1186/s10194-021-01241-7", "type": "case-control", "year": 2021},
     {"id": "r9", "citation": "Grinberg AS, Best RD, Min KM, et al. Cluster headache: clinical characteristics and opportunities to enhance quality of life. Curr Pain Headache Rep. 2021;25(10):65.", "pmid": "34668084", "doi": "10.1007/s11916-021-00979-8", "type": "narrative-review", "year": 2021},
     {"id": "r10", "citation": "Do TP, Remmers A, Schytz HW, et al. Red and orange flags for secondary headaches in clinical practice: SNNOOP10 list. Neurology. 2019;92(3):134-144.", "pmid": "30587518", "doi": "10.1212/WNL.0000000000006697", "type": "narrative-review", "year": 2019},
-    {"id": "r11", "citation": "Cohen AS, Burns B, Goadsby PJ. High-flow oxygen for treatment of cluster headache: a randomized trial. JAMA. 2009;302(22):2451-2457.", "pmid": "19996400", "doi": "10.1001/jama.2009.1855", "type": "rct", "year": 2009}
+    {"id": "r11", "citation": "Cohen AS, Burns B, Goadsby PJ. High-flow oxygen for treatment of cluster headache: a randomized trial. JAMA. 2009;302(22):2451-2457.", "pmid": "19996400", "doi": "10.1001/jama.2009.1855", "type": "rct", "year": 2009},
+    {"id": "r12", "citation": "Cohen AS, Matharu MS, Goadsby PJ. Electrocardiographic abnormalities in patients with cluster headache on verapamil therapy. Neurology. 2007;69(7):668-675.", "pmid": "17698788", "doi": "10.1212/01.wnl.0000267319.18123.d3", "type": "cohort", "year": 2007},
+    {"id": "r13", "citation": "Koppen H, Stolwijk J, Wilms EB, et al. Cardiac monitoring of high-dose verapamil in cluster headache: an international Delphi study. Cephalalgia. 2016;36(14):1385-1388.", "pmid": "26868817", "doi": "10.1177/0333102416631968", "type": "consensus-statement", "year": 2016},
+    {"id": "r14", "citation": "Suntharalingam J, Wilkinson T, Annandale J, et al. British Thoracic Society quality standards for home oxygen use in adults. BMJ Open Respir Res. 2017;4(1):e000223.", "pmid": "29018527", "doi": "10.1136/bmjresp-2017-000223", "type": "clinical-practice-guideline", "year": 2017},
+    {"id": "r15", "citation": "Arnold M, Cumurciuc R, Stapf C, et al. Pain as the only symptom of cervical artery dissection. J Neurol Neurosurg Psychiatry. 2006;77(9):1021-1024.", "pmid": "16820416", "doi": "10.1136/jnnp.2006.094359", "type": "cohort", "year": 2006}
   ],
 
   animation: {

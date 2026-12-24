@@ -130,7 +130,7 @@ function filmStrip(compact = false) {
 function buildLede(ctx) {
   const input = h("input", {
     type: "search", id: "hm-q", class: "hm-search__input", name: "q", autocomplete: "off", spellcheck: "false",
-    placeholder: window.innerWidth < 520 ? "Search conditions or tests" : "Search a condition, structure or test"
+    placeholder: window.innerWidth < 520 ? "Condition or test" : "Search a condition, structure or test"
   });
   const form = h("form", {
     class: "hm-search", role: "search", "aria-label": "Search conditions",
@@ -154,7 +154,7 @@ function buildLede(ctx) {
     h("p", { class: "eyebrow hm-eyebrow" }, "Evidence-based education for physiotherapists"),
     h("h1", { class: "hm-h1", tabindex: "-1" }, "Every condition, from mechanism to rehab: ", h("span", { class: "hm-h1__em" }, "explained, animated, referenced.")),
     h("p", { class: "lead hm-lede__lead" },
-      "From a sprained ankle to stroke, COPD and intensive care: how it happens, what changes in the body, how long recovery takes, how to assess it and how to rehabilitate it, with every claim traced to a verified PubMed reference."),
+      "From a sprained ankle to stroke, COPD and intensive care: how it happens, what changes in the body, how long recovery takes, how to assess it and how to rehabilitate it, with references verified on PubMed."),
     form,
     tryRow,
     h("div", { class: "hm-cta cluster" },

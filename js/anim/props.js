@@ -204,7 +204,7 @@ export function clinicPrims(pl, t = 0) {
       const bag = vA(h, [0, -14, 0]); box(bag, vM(r, 5.5), [0, 9.5, 0], vM(f, 1.8), "fluid"); cyl(h, vA(h, [0, -5, 0]), 0.5, "chrome"); cyl(vA(bag, [0, -9, 0]), vA(bag, [0, -17, 0]), 1.5, "clear"); box(vA(c, [0, 112, 0], vM(r, 2)), vM(r, 7), [0, 9, 0], vM(f, 5), "device"); hose(vA(bag, [0, -17, 0]), pl.to, 26, 0.45, "clear", 14); break; }
     case "monitor": { const c = pl.c, y = 138, R = pl.RT, T = pl.TO; box(vA(c, [0, 4, 0]), vM(R, 21), [0, 1.6, 0], vM(T, 21), "steel"); for (const i of [-1, 1]) for (const j of [-1, 1]) ball(vA(c, vM(R, i * 18), vM(T, j * 18), [0, 2.6, 0]), 2.6, "rubber"); cyl(vA(c, [0, 5, 0]), vA(c, [0, y - 14, 0]), 1.9, "chrome"); box(vA(c, [0, y, 0]), vM(R, 25), [0, 18, 0], vM(T, 4), "device"); box(vA(c, [0, y + 1, 0], vM(T, 4.2)), vM(R, 22.5), [0, 14.5, 0], vM(T, 0.4), "ecg"); box(vA(c, [0, 92, 0]), vM(R, 17), [0, 1.2, 0], vM(T, 13), "steel"); break; }
     case "ventilator": { const c = pl.c, R = pl.RT, T = pl.TO, fc = pl.face; box(vA(c, [0, 42, 0]), vM(R, 18), [0, 34, 0], vM(T, 19), "device"); box(vA(c, [0, 4, 0]), vM(R, 23), [0, 1.8, 0], vM(T, 23), "steel"); for (const i of [-1, 1]) for (const j of [-1, 1]) ball(vA(c, vM(R, i * 19), vM(T, j * 19), [0, 2.8, 0]), 2.8, "rubber"); box(vA(c, [0, 96, 0]), vM(R, 21), [0, 15, 0], vM(T, 4), "device"); box(vA(c, [0, 97, 0], vM(T, 4.2)), vM(R, 18.5), [0, 12, 0], vM(T, 0.4), "ecg"); cyl(vA(c, [0, 74, 0]), vA(c, [0, 84, 0]), 2.2, "steel"); box(vA(c, [0, 56, 0], vM(T, 19.2)), vM(R, 12), [0, 6, 0], vM(T, 0.4), "panel");
-      const mouth = vA(fc.o, vM(fc.u, 2.4 * fc.hs), vM(fc.a, 11.5 * fc.hs)), y = vA(mouth, vM(fc.a, 9)); cyl(mouth, y, 1.1, "clear"); box(vA(mouth, vM(fc.a, 0.8)), vM(fc.l, 4.5), vM(fc.u, 1), vM(fc.a, 0.7), "device"); for (const s of [-1, 1]) { const st = vA(c, vM(T, 14 + s * 3.4), [0, 70, 0], vM(R, vD(R, vS(fc.o, c)) > 0 ? 18 : -18)); const mid = vA(vM(vA(st, y), 0.5), [0, Math.max(0, 14), 0], vM(T, s * 2)); const pts = []; for (let i = 0; i <= 14; i++) { const u = i / 14; pts.push(vA(vM(st, (1 - u) * (1 - u)), vM(mid, 2 * u * (1 - u)), vM(vA(y, vM(fc.l, s * 1.2)), u * u))); } pipe(pts, 1.25, s > 0 ? "hoseBlue" : "clear"); } break; }
+      const mouth = vA(fc.o, vM(fc.u, -1.6 * fc.hs), vM(fc.a, 10.6 * fc.hs)), y = vA(mouth, vM(fc.a, 9)); cyl(mouth, y, 1.1, "clear"); box(vA(mouth, vM(fc.a, 0.8)), vM(fc.l, 4.5), vM(fc.u, 1), vM(fc.a, 0.7), "device"); for (const s of [-1, 1]) { const st = vA(c, vM(T, 14 + s * 3.4), [0, 70, 0], vM(R, vD(R, vS(fc.o, c)) > 0 ? 18 : -18)); const mid = vA(vM(vA(st, y), 0.5), [0, Math.max(0, 14), 0], vM(T, s * 2)); const pts = []; for (let i = 0; i <= 14; i++) { const u = i / 14; pts.push(vA(vM(st, (1 - u) * (1 - u)), vM(mid, 2 * u * (1 - u)), vM(vA(y, vM(fc.l, s * 1.2)), u * u))); } pipe(pts, 1.25, s > 0 ? "hoseBlue" : "clear"); } break; }
     case "pillow": if (pl.under) sph(pl.p, vM(f, 16), [0, pl.h + 1.5, 0], vM(pl.l, 26), "pillow"); else sph(pl.p, vM(pl.l, 19 * S), vM(pl.u, 13.5 * S), vM(pl.a, 7.2 * S), "pillow"); break;
     case "treadmill": { const c = pl.c, H = TREAD_H; box(q(c, 0, H - 3.5, 0), vM(f, 82), [0, 3, 0], vM(r, 24), "belt"); for (const s of [-1, 1]) { box(q(c, 0, H - 3.5, s * 29), vM(f, 86), [0, 4, 0], vM(r, 5), "device"); cyl(q(c, 72, H, s * 31), q(c, 60, 122, s * 31), 2.6, "steel"); pipe([q(c, 62, 104, s * 31), q(c, 10, 98, s * 31), q(c, 6, H, s * 31)], 1.7, "rubber"); } box(q(c, 84, H + 1, 0), vM(f, 14), [0, 8, 0], vM(r, 33), "device"); box(q(c, 60, 124, 0), vM(N(vA(f, [0, 0.5, 0])), 3), vM(N(vA(U, vM(f, -0.5))), 11), vM(r, 33), "device"); box(vA(q(c, 60, 126, 0), vM(N(vA(f, [0, 0.5, 0])), -3.2)), vM(N(vA(f, [0, 0.5, 0])), 0.4), vM(N(vA(U, vM(f, -0.5))), 7), vM(r, 15), "panel"); break; }
     case "static-cycle": {
@@ -216,11 +216,11 @@ export function clinicPrims(pl, t = 0) {
     }
     case "table": { const c = pl.c, y = pl.y; box(q(c, 0, y - 1.5, 0), vM(f, 30), [0, 1.5, 0], vM(r, 48), "wood"); for (const s of [-1, 1]) for (const g of [-1, 1]) cyl(q(c, g * 25, 0, s * 43), q(c, g * 25, y - 3, s * 43), 1.9, "steel"); break; }
     case "cup": { const a = vA(pl.p, vM(pl.up, -5)), b = vA(pl.p, vM(pl.up, 5)); cyl(a, b, 3.7, "cup"); cyl(vA(pl.p, vM(pl.up, 4.7)), vA(pl.p, vM(pl.up, 5.1)), 3.1, "tea"); break; }
-    case "oxygen-mask": { const F = pl.face, h = F.hs, p = (u, a, l) => vA(F.o, vM(F.u, u * h), vM(F.a, a * h), vM(F.l, l * h)); sph(p(2.8, 9.2, 0), vM(F.l, 3.7 * h), vM(F.u, 4.4 * h), vM(F.a, 3.6 * h), "mask"); cyl(p(1.2, 11.8, 0), p(-0.4, 14.4, 0), 1.2, "clear"); for (const s of [-1, 1]) pipe([p(3, 9.6, s * 3.2), p(4.6, 5, s * 7.4), p(5.4, -1, s * 8.6), p(6, -7, s * 6), p(6, -9, 0)], 0.32, "band"); hose(p(-0.4, 14.4, 0), vA(pl.chest, vM(pl.f, 1)), 3, 0.5, "hoseGreen", 8); break; }
+    case "oxygen-mask": { const F = pl.face, h = F.hs, p = (u, a, l) => vA(F.o, vM(F.u, u * h), vM(F.a, a * h), vM(F.l, l * h)); sph(p(-0.6, 8.6, 0), vM(F.l, 3.7 * h), vM(F.u, 4.4 * h), vM(F.a, 3.6 * h), "mask"); cyl(p(-2, 11.2, 0), p(-3.6, 13.8, 0), 1.2, "clear"); for (const s of [-1, 1]) pipe([p(-0.6, 9, s * 3.4), p(0.6, 5, s * 6.6), p(2, -1, s * 7.9), p(3.4, -7, s * 6), p(3.6, -9, 0)], 0.3, "band"); hose(p(-3.6, 13.8, 0), vA(pl.chest, vM(pl.f, 1)), 3, 0.5, "hoseGreen", 8); break; }
     case "parallel-bars": { const c = pl.c, y = pl.y; for (const s of [-1, 1]) { const o = s * pl.out; cyl(q(c, -130, y, o), q(c, 150, y, o), 2.1, "wood"); for (const g of [-105, 10 + 0, 125]) { cyl(q(c, g, 0, o + s * 5), q(c, g, y - 6, o + s * 5), 1.9, "steel"); cyl(q(c, g, y - 6, o + s * 5), q(c, g, y, o), 1.4, "steel"); } } for (const g of [-105, 125]) box(q(c, g, 0.8, 0), vM(f, 5), [0, 0.8, 0], vM(r, pl.out + 9), "steel"); break; }
-    case "_tilt": { const at = (a, u, l) => vA(pl.c, vM(pl.a, a * S), vM(pl.u, u * S), vM(pl.l, l * S)); box(at(-16, -4, 0), vM(pl.a, 3), vM(pl.u, 94 * S), vM(pl.l, 30), "vinyl"); box(at(-20, -4, 0), vM(pl.a, 1.4), vM(pl.u, 92 * S), vM(pl.l, 24), "steel"); box(at(-2, -97, 0), vM(pl.a, 17), vM(pl.u, 1.2), vM(pl.l, 28), "steel"); for (const [u, w] of [[12, 21], [-44, 20]]) for (const s of [-1, 1]) { pipe([at(-14, u, s * (w + 1)), at(u > 0 ? 6 : 4, u, s * w), at(u > 0 ? 12.5 : 8.5, u, s * (w - 11)), at(u > 0 ? 13 : 8.5, u, 0)], 1.7, "strap"); }
+    case "_tilt": { const at = (a, u, l) => vA(pl.c, vM(pl.a, a * S), vM(pl.u, u * S), vM(pl.l, l * S)); box(at(-13.2, -4, 0), vM(pl.a, 3), vM(pl.u, 94 * S), vM(pl.l, 30), "vinyl"); box(at(-17.4, -4, 0), vM(pl.a, 1.4), vM(pl.u, 92 * S), vM(pl.l, 24), "steel"); box(at(-2, -97, 0), vM(pl.a, 17), vM(pl.u, 1.2), vM(pl.l, 28), "steel"); for (const [u, w] of [[12, 21], [-44, 20]]) for (const s of [-1, 1]) { pipe([at(-14, u, s * (w + 1)), at(u > 0 ? 6 : 4, u, s * w), at(u > 0 ? 12.5 : 8.5, u, s * (w - 11)), at(u > 0 ? 13 : 8.5, u, 0)], 1.7, "strap"); }
       const mid = at(-21, -30, 0); cyl(mid, [mid[0], 6, mid[2]], 4, "steel"); box([mid[0], 4, mid[2]], vM(f, 42), [0, 3, 0], vM(r, 30), "device"); break; }
-    case "_trainer": { const F = pl.face, h = F.hs, m = vA(F.o, vM(F.u, 2.6 * h), vM(F.a, 10.4 * h)), g = pl.g, b = vA(g.p, vM(g.n, 1.5)), top = vA(b, vM(N(vS(m, b)), 0)); const e = vA(m, vM(F.a, 8 * h)); cyl(m, e, 1.6, "clear"); cyl(vA(e, vM(F.u, 2.5)), vA(e, vM(F.u, -12)), 2.7, "hoseBlue"); void top; break; }
+    case "_trainer": { const F = pl.face, h = F.hs, m = vA(F.o, vM(F.u, -1.7 * h), vM(F.a, 10 * h)), g = pl.g, b = vA(g.p, vM(g.n, 1.5)), top = vA(b, vM(N(vS(m, b)), 0)); const e = vA(m, vM(F.a, 8 * h)); cyl(m, e, 1.6, "clear"); cyl(vA(e, vM(F.u, 2.5)), vA(e, vM(F.u, -12)), 2.7, "hoseBlue"); void top; break; }
     case "_armcycle": { const [a, b] = pl.g, c = vM(vA(a, b), 0.5), o = [c[0], 0, c[2]], y = c[1] - 2.6, d1 = vA(a, [0, -2.6, 0]), d2 = vA(b, [0, -2.6, 0]); const e = vA([c[0], y, c[2]], vM(f, 0)); box(vA(e, vM(f, 3)), vM(f, 11), [0, 11, 0], vM(r, 4), "device"); for (const [p, s] of [[d1, 1], [d2, -1]]) { const i = vA(p, vM(r, -s * 5)), j = vA(e, vM(r, vD(vS(i, e), r))); cyl(j, i, 1.3, "steel"); cyl(e, j, 1.2, "steel"); cyl(i, vA(p, vM(r, s * 5)), 1.6, "rubber"); } cyl(vA(o, [0, 3, 0], vM(f, 4)), vA(e, vM(f, 4)), 3, "steel"); box(vA(o, [0, 1.8, 0], vM(f, 8)), vM(f, 26), [0, 1.8, 0], vM(r, 22), "device"); break; }
     case "_bedcycle": { const c = vM(vA(...pl.feet), 0.5), ay = N([c[0] - pl.hip[0], 0, c[2] - pl.hip[2]]), side = vX(ay, U), z = (F, y, R) => vA([c[0], y, c[2]], vM(ay, F), vM(side, R)); box(z(14, (c[1] + pl.base) / 2 + 1, 0), vM(ay, 11), [0, (c[1] - pl.base) / 2 + 3, 0], vM(side, 5), "device"); cyl(c, z(14, c[1], 0), 2.4, "device"); box(z(6, pl.base + 1.4, 0), vM(ay, 28), [0, 1.4, 0], vM(side, 17), "steel"); pl.feet.forEach((p) => { const pe = vA(p, vM(side, -vD(vS(p, c), side) + Math.sign(vD(vS(p, c), side)) * 4)); cyl(c, pe, 1.4, "steel"); cyl(pe, p, 1, "steel"); const q0 = N(vS(p, pl.hip)); box(p, vM(q0, 1.2), vM(N(vX(side, q0)), 9), vM(side, 5), "rubber"); }); break; }
     case "_towel": { const c = pl.c, side = N(vX(vN([vS(c, pl.pel)[0], 0, vS(c, pl.pel)[2]]), U)); cyl(vA([c[0], pl.base + pl.rr, c[2]], vM(side, -17)), vA([c[0], pl.base + pl.rr, c[2]], vM(side, 17)), pl.rr, "towel"); break; }
@@ -762,6 +762,38 @@ const ENV = {
     E(g, "path", { d: hd, style: S("var(--fig-opponent)", null, 0, "opacity: .75") });
     ground(g, mx("--fig-ground", 46, "--stage-bg"), "var(--fig-ground)");
     E(g, "rect", { x: f2(m > 0 ? face - 220 : face), y: -9, width: 220, height: 9, rx: 3, style: S(C.pad) });
+  },
+  "hospital-ward"(g) {
+    backWall(g, 320, 0.75);
+    E(g, "path", { d: `M${X0},-92H${X0 + XW}`, style: S(null, C.grid, 1.4) });
+    E(g, "rect", { x: -190, y: -154, width: 340, height: 28, rx: 2, style: S(mx("--stage-ink-2", 20, "--stage-bg-2"), C.grid, 0.8) });
+    E(g, "path", { d: "M-184,-159H144", style: S(null, "var(--stage-ink)", 2, "opacity: .35") });
+    for (let i = 0; i < 8; i++) E(g, "circle", { cx: -165 + i * 41, cy: -140, r: 5, style: S(null, mx("--stage-ink-2", 50, "--stage-bg"), 1.2) });
+    E(g, "path", { d: `M${X0},-232H${X0 + XW}`, style: S(null, mx("--stage-ink-2", 45, "--stage-bg"), 1.6) });
+    let c = ""; for (let i = 0; i < 12; i++) c += `M${-330 + i * 10},-230V-26`;
+    E(g, "rect", { x: -335, y: -230, width: 120, height: 204, style: S(mx("--fig-kit-far", 34, "--stage-bg-2")) }); E(g, "path", { d: c, style: S(null, mx("--fig-kit-far", 60, "--stage-bg"), 2, "opacity: .6") });
+    E(g, "rect", { x: 200, y: -225, width: 120, height: 110, style: S(mx("--anat-fluid", 16, "--stage-bg-2"), C.grid, 2.4) }); E(g, "path", { d: "M260,-225V-115", style: S(null, C.grid, 1.6) });
+    ground(g, mx("--stage-ink-2", 13, "--stage-bg"), mx("--stage-ink-2", 32, "--stage-bg"));
+  },
+  icu(g) {
+    backWall(g, 320, 0.4);
+    E(g, "path", { d: "M-130,-320V-180", style: S(null, mx("--stage-ink-2", 30, "--stage-bg"), 9) });
+    E(g, "rect", { x: -160, y: -180, width: 60, height: 66, rx: 3, style: S(mx("--stage-ink-2", 24, "--stage-bg"), C.grid, 1) });
+    E(g, "rect", { x: -156, y: -174, width: 52, height: 32, rx: 2, style: S("var(--stage-bg)", C.grid, 0.8) });
+    E(g, "path", { d: "M-152,-158h14l3,-10l4,16l3,-6h20", style: S(null, "var(--fx-heal)", 1.2, "opacity: .8") });
+    E(g, "path", { d: "M130,0V-215H320V0M225,-215V0", style: S(null, C.grid, 2) });
+    ground(g, mx("--stage-ink-2", 8, "--stage-bg"), C.grid);
+  },
+  "rehab-gym"(g) {
+    backWall(g, 320, 0.8);
+    E(g, "rect", { x: -300, y: -216, width: 360, height: 176, style: S(mx("--stage-ink-2", 16, "--stage-bg-2"), C.grid, 1.4) });
+    E(g, "path", { d: "M-212,-216V-40M-124,-216V-40M-36,-216V-40", style: S(null, C.grid, 1) });
+    E(g, "path", { d: "M-280,-90H-40M-265,0V-90M-160,0V-90M-55,0V-90", style: S(null, mx("--anat-fat", 32, "--stage-bg"), 3) });
+    let r = "M112,0V-232M204,0V-232"; for (let i = 1; i < 15; i++) r += `M112,${-i * 15.5}H204`;
+    E(g, "path", { d: r, style: S(null, mx("--anat-fat", 30, "--stage-bg"), 2.4) });
+    E(g, "rect", { x: 230, y: -26, width: 150, height: 9, rx: 3, style: S(C.pad) }); E(g, "rect", { x: 240, y: -17, width: 130, height: 17, style: S(C.wood) });
+    ground(g, mx("--stage-ink-2", 15, "--stage-bg"), mx("--stage-ink-2", 34, "--stage-bg"));
+    lines(g, [8], "var(--fig-kit)", 1.6, 1.6, 0.4, 0.4);
   },
   "dance-studio"(g) {
     backWall(g, 300, 0.5);

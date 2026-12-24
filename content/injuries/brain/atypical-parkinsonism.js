@@ -57,7 +57,7 @@ export default {
   },
 
   pathophysiology: {
-    tissueDamage: "PSP is defined by its tau pathology [r1], and corticobasal degeneration is another tau disorder [r4]. MSA involves alpha-synuclein inclusions in oligodendrocytes, with loss of neurones in the striatum, cerebellar pathways and autonomic centres. Diagnosis in life is an estimate from the pattern of signs, and PSP-like, corticobasal and other presentations overlap [r1,r3].",
+    tissueDamage: "PSP is defined by its neuropathology [r1]; PSP and corticobasal degeneration are tau disorders [r4]. MSA involves alpha-synuclein inclusions in oligodendrocytes, with loss of neurones in the striatum, cerebellar pathways and autonomic centres. Diagnosis in life is an estimate from the pattern of signs, and PSP-like, corticobasal and other presentations overlap [r1,r3].",
     structures: [
       { name: "Midbrain and tectum", effect: "Vertical gaze limitation and backward instability in PSP." },
       { name: "Cerebellum and pons", effect: "Ataxia in MSA-C." },
@@ -157,14 +157,14 @@ export default {
   management: {
     principles: "Proactive, multidisciplinary and goal-led care, with palliative care involved early. Treat each symptom, anticipate the next need (aid, wheelchair, hoist, swallow plan) before a crisis, and include the family [r4].",
     medical: [
-      { name: "Trial of levodopa and symptom medicines", description: "Dopaminergic response is typically poor or absent for gait and freezing in PSP [r4]. Some people get partial benefit; watch for blood pressure drop.", evidence: "limited", recommendation: "consider", refs: ["r4"] },
-      { name: "Botulinum toxin for focal dystonia or rigidity", description: "Used by the CurePSP centres for PSP and corticobasal syndrome; evidence is from open-label series only [r4].", evidence: "very-limited", recommendation: "consider", refs: ["r4"] },
+      { name: "Trial of levodopa and symptom medicines", description: "Dopaminergic response is typically poor or absent for gait and freezing in PSP [r4]. Some people, more often with the PSP-parkinsonism form, get partial benefit, so a trial is advised when symptoms limit daily activities. It is reduced gradually, not stopped suddenly, as some people worsen [r4]. Watch for blood pressure drop.", evidence: "limited", recommendation: "consider", refs: ["r4"] },
+      { name: "Botulinum toxin for focal dystonia or rigidity", description: "Used by the CurePSP centres for PSP and corticobasal syndrome; evidence is from open-label series only. Neck injections can cause dysphagia and aspiration, especially if swallowing is already impaired [r4].", evidence: "very-limited", recommendation: "consider", refs: ["r4"] },
       { name: "Airway care for stridor", description: "CPAP and tracheostomy are suggested as symptomatic treatments for MSA stridor; whether they improve survival is uncertain [r7].", evidence: "expert-opinion", recommendation: "consider", refs: ["r7"] },
       { name: "Speech pathology and nutrition", description: "Swallow assessment, texture change and, in severe cases, discussion of tube feeding [r4].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r4"] }
     ],
     physio: [
       { name: "Early gait, balance and postural training", description: "Consensus recommends early physiotherapy focused on postural stability and gait, which may include eye movement and gaze training [r4].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r4"] },
-      { name: "Supported treadmill, robot-assisted or music-cued gait training (PSP)", description: "May help early on [r4]. A systematic review of 11 small studies did not find robust evidence, and pooled effects were not significant [r6].", evidence: "very-limited", recommendation: "consider", refs: ["r4", "r6"] },
+      { name: "Supported treadmill, robot-assisted or music-cued gait training (PSP)", description: "May help early on [r4]. A systematic review of 11 small studies did not find robust evidence, and the effects were not statistically significant [r6].", evidence: "very-limited", recommendation: "consider", refs: ["r4", "r6"] },
       { name: "Aerobic exercise, such as a recumbent bike", description: "Suggested if tolerated and safe, after cardiac clearance when relevant [r4].", evidence: "expert-opinion", recommendation: "consider", refs: ["r4"] },
       { name: "Weighted, wide-based walker and wheelchair planning", description: "For backward-falling PSP, the consensus prefers a heavier wide-based walker with reverse brakes over a light rollator; canes are prescribed with caution. Plan tilt-in-space seating early [r4].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r4"] },
       { name: "Range, positioning and splinting of dystonic limbs", description: "Keeps hygiene and comfort; no formal studies show that physiotherapy improves dystonia in PSP or CBD [r4].", evidence: "expert-opinion", recommendation: "consider", refs: ["r4"] },
@@ -233,7 +233,7 @@ export default {
     "Early backward falls in a 'Parkinson's' patient should make you think of PSP and refer back.",
     "In PSP, watch for the sudden impulsive stand-up (the 'rocket sign') [r4].",
     "Ask family about night-time stridor in anyone with possible MSA [r7].",
-    "Progressive lenses and bifocals raise fall risk when walking with limited downgaze [r4].",
+    "Advise against bifocals and progressive lenses while walking, as they may raise fall risk [r4].",
     "Introduce wheelchair and hoist conversations before they are urgent."
   ],
   related: ["parkinsons-disease", "cerebellar-ataxia", "normal-pressure-hydrocephalus", "dementia", "frailty-falls", "orthostatic-hypotension"],
@@ -243,10 +243,12 @@ export default {
       "Lying and standing blood pressure and symptoms, and any supine hypertension plan.",
       "Swallow recommendations, chest status and any history of stridor, CPAP or tracheostomy.",
       "Falls in the last week, injuries, impulsivity and level of supervision needed.",
-      "Medicine times, cognition, and agreed goals or limits of treatment."
+      "Medicine times, cognition, and agreed goals or limits of treatment.",
+      "In hospital: do not let levodopa be stopped or delayed without a medical plan; escalate missed doses and nil-by-mouth orders the same day.",
+      "Query dopamine-blocking anti-nausea and antipsychotic medicines (such as metoclopramide, prochlorperazine or haloperidol) with the prescriber; in Parkinson's disease inpatients they were linked with higher mortality [r10]."
     ],
     stopCriteria: [
-      "Fainting or symptomatic blood pressure drop: lie flat and inform the medical team (clinical convention; follow local policy).",
+      "Fainting or symptomatic blood pressure drop: lie flat and inform the medical team; if supine hypertension is known, do not leave the person lying flat once recovered without rechecking blood pressure (clinical convention; follow local policy).",
       "Stridor, choking, falling oxygen saturation or increased work of breathing: stop, sit upright and call for urgent help.",
       "Chest pain or new confusion: stop and escalate.",
       "Fatigue or behaviour that makes standing unsafe."
@@ -268,7 +270,8 @@ export default {
     { id: "r6", citation: "Slade SC, Finkelstein DI, McGinley JL, et al. Exercise and physical activity for people with Progressive Supranuclear Palsy: a systematic review. Clin Rehabil. 2020;34(1):23-33.", pmid: "31559853", doi: "10.1177/0269215519877235", type: "systematic-review", year: 2020 },
     { id: "r7", citation: "Cortelli P, Calandra-Buonaura G, Benarroch EE, et al. Stridor in multiple system atrophy: Consensus statement on diagnosis, prognosis, and treatment. Neurology. 2019;93(14):630-639.", pmid: "31570638", doi: "10.1212/WNL.0000000000008208", type: "consensus-statement", year: 2019 },
     { id: "r8", citation: "Postuma RB, Berg D, Stern M, et al. MDS clinical diagnostic criteria for Parkinson's disease. Mov Disord. 2015;30(12):1591-601.", pmid: "26474316", doi: "10.1002/mds.26424", type: "consensus-statement", year: 2015 },
-    { id: "r9", citation: "Lee HJ, Lee KE, Yi TI, et al. Feedback Facility-Assisted Balance Training in a Patient With Multiple System Atrophy: A Case Presentation. PM R. 2018;10(5):555-559.", pmid: "28943458", doi: "10.1016/j.pmrj.2017.09.007", type: "other", year: 2018 }
+    { id: "r9", citation: "Lee HJ, Lee KE, Yi TI, et al. Feedback Facility-Assisted Balance Training in a Patient With Multiple System Atrophy: A Case Presentation. PM R. 2018;10(5):555-559.", pmid: "28943458", doi: "10.1016/j.pmrj.2017.09.007", type: "other", year: 2018 },
+    { id: "r10", citation: "Lertxundi U, Isla A, Solinís MÁ, et al. Medication errors in Parkinson's disease inpatients in the Basque Country. Parkinsonism Relat Disord. 2017;36:57-62.", pmid: "28065403", doi: "10.1016/j.parkreldis.2016.12.028", type: "cohort", year: 2017 }
   ],
 
   animation: {

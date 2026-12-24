@@ -116,7 +116,7 @@ export default {
     subjective: [
       "Falls and near falls, where and how, and injuries.",
       "What the person and carers find hardest now, and their goals.",
-      "Mood, motivation, irritability and any thoughts of self-harm (escalate).",
+      "Mood, motivation, irritability; ask directly about thoughts of suicide or self-harm (escalate).",
       "Swallow, weight, chest infections and medicines (including anti-chorea drugs).",
       "Current activity, work, driving and support at home."
     ],
@@ -151,7 +151,8 @@ export default {
   ],
 
   redFlags: [
-    "Talk of suicide or self-harm: do not leave the person alone; get urgent mental health help or call emergency services.",
+    "Talk of suicide or self-harm: do not leave the person alone; get urgent mental health help or call emergency services. Suicidal thoughts and attempts are more common in HD at all stages, especially with depression or previous attempts [r12,r11].",
+    "Fever with new severe rigidity or confusion in someone taking or recently changing antipsychotic or anti-chorea medicines: possible neuroleptic malignant syndrome (clinical convention); call an ambulance or activate the rapid response team.",
     "Choking, fever or breathlessness after eating: possible aspiration pneumonia; same-day medical review.",
     "Fall with head strike, loss of consciousness or new weakness: urgent medical assessment.",
     "Sudden change over hours or days: look for infection, medicine side effect, head injury (including subdural bleed) or stroke."
@@ -160,7 +161,7 @@ export default {
   management: {
     principles: "Multidisciplinary, stage-based and family-centred care [r1,r11]. Start exercise early, adapt it for cognition (routine, simple steps, carer involvement), and plan ahead for seating, equipment and care [r2,r9].",
     medical: [
-      { name: "Medicines for chorea", description: "Deutetrabenazine lowered chorea scores compared with placebo over 12 weeks, without a significant balance benefit [r10]. Other options include tetrabenazine or antipsychotics. Watch for sleepiness, slowness, low mood and falls.", evidence: "moderate", recommendation: "consider", refs: ["r10", "r11"] },
+      { name: "Medicines for chorea", description: "Deutetrabenazine lowered chorea scores compared with placebo over 12 weeks, without a significant balance benefit [r10]. Other options include tetrabenazine or antipsychotics (neuroleptics). Tetrabenazine is avoided with poorly managed depression or suicidal thoughts, and both can cause or increase rigidity [r11]. Watch for sleepiness, slowness, low mood and falls, and report new low mood the same day.", evidence: "moderate", recommendation: "consider", refs: ["r10", "r11"] },
       { name: "Psychiatric, cognitive and behavioural care", description: "Assessment and treatment of depression, irritability, apathy and suicide risk, with specialist teams.", evidence: "expert-opinion", recommendation: "recommended", refs: ["r11"] },
       { name: "Nutrition and speech pathology", description: "Energy needs and swallow safety, including texture and tube feeding discussions.", evidence: "expert-opinion", recommendation: "recommended", refs: ["r11"] },
       { name: "Disease-modifying therapy", description: "None is established; trials are ongoing [r1].", evidence: "very-limited", recommendation: "not-recommended", refs: ["r1"] }
@@ -169,6 +170,7 @@ export default {
       { name: "Aerobic exercise, alone or with resistance training", description: "Recommended at grade A to improve fitness and motor function [r2].", evidence: "strong", recommendation: "recommended", refs: ["r2"] },
       { name: "Supervised gait training", description: "Recommended at grade A to improve spatial and timing features of walking [r2].", evidence: "strong", recommendation: "recommended", refs: ["r2"] },
       { name: "Balance and exercise training", description: "Weak (grade B) evidence for better balance; it has not been shown to reduce fall frequency [r2].", evidence: "limited", recommendation: "consider", refs: ["r2"] },
+      { name: "Walking aids, such as a four-wheeled walker", description: "The European guideline advises considering assistive devices recommended by a physiotherapist or occupational therapist to improve stability and reduce fall risk [r11].", evidence: "limited", recommendation: "consider", refs: ["r11"] },
       { name: "Respiratory muscle training", description: "Inspiratory and expiratory training improves breathing function (grade B) [r2]. A pilot trial in 18 people found higher mouth pressures but little effect on swallowing or walking distance [r6].", evidence: "limited", recommendation: "consider", refs: ["r2", "r6"] },
       { name: "Transfers, floor recovery and carer strategies", description: "Weak evidence that training these in mid-stage disease may improve performance [r2].", evidence: "limited", recommendation: "recommended", refs: ["r2"] },
       { name: "Late-stage positioning, seating and carer training", description: "Expert consensus [r2].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r2"] },
@@ -254,7 +256,7 @@ export default {
   safety: {
     beforeTreatment: [
       "Falls and injuries since last visit, and any head strike.",
-      "Mood, irritability, suicide risk and carer concerns.",
+      "Mood, irritability and carer concerns; assess suicide risk at every stage, especially around diagnosis and when daily life is first affected [r11].",
       "Swallow advice, chest status, fatigue and food intake.",
       "Sedating medicine changes and resting heart rate and blood pressure."
     ],
@@ -262,7 +264,8 @@ export default {
       "Chest pain, unusual breathlessness, faintness or new irregular pulse: stop and seek medical help (clinical convention; follow local policy).",
       "Choking or wet, gurgling voice: stop, sit upright, escalate.",
       "Rising agitation or distress: stop and try again later.",
-      "Disclosure of suicidal thoughts: stay with the person and escalate at once."
+      "Disclosure of suicidal thoughts: stay with the person and escalate at once.",
+      "Sudden drowsiness, new stiffness or new falls after a medicine change: stop and contact the prescriber."
     ],
     precautions: [
       "Belt and close guard for standing tasks; clear space for sudden movements.",
@@ -283,7 +286,8 @@ export default {
     { id: "r8", citation: "Tabrizi SJ, Schobel S, Gantman EC, et al. A biological classification of Huntington's disease: the Integrated Staging System. Lancet Neurol. 2022;21(7):632-644.", pmid: "35716693", doi: "10.1016/S1474-4422(22)00120-X", type: "consensus-statement", year: 2022 },
     { id: "r9", citation: "Fritz NE, Kegelmeyer DA, Rao AK, et al. Clinical Decision Trees to Guide Physical Therapy Management of Persons with Huntington's Disease. J Huntingtons Dis. 2022;11(4):435-453.", pmid: "36155527", doi: "10.3233/JHD-220549", type: "narrative-review", year: 2022 },
     { id: "r10", citation: "Huntington Study Group, Frank S, Testa CM, et al. Effect of Deutetrabenazine on Chorea Among Patients With Huntington Disease: A Randomized Clinical Trial. JAMA. 2016;316(1):40-50.", pmid: "27380342", doi: "10.1001/jama.2016.8655", type: "rct", year: 2016 },
-    { id: "r11", citation: "Bachoud-Lévi AC, Ferreira J, Massart R, et al. International Guidelines for the Treatment of Huntington's Disease. Front Neurol. 2019;10:710.", pmid: "31333565", doi: "10.3389/fneur.2019.00710", type: "clinical-practice-guideline", year: 2019 }
+    { id: "r11", citation: "Bachoud-Lévi AC, Ferreira J, Massart R, et al. International Guidelines for the Treatment of Huntington's Disease. Front Neurol. 2019;10:710.", pmid: "31333565", doi: "10.3389/fneur.2019.00710", type: "clinical-practice-guideline", year: 2019 },
+    { id: "r12", citation: "Kachian ZR, Cohen-Zimerman S, Bega D, et al. Suicidal ideation and behavior in Huntington's disease: Systematic review and recommendations. J Affect Disord. 2019;250:319-329.", pmid: "30875675", doi: "10.1016/j.jad.2019.03.043", type: "systematic-review", year: 2019 }
   ],
 
   animation: {

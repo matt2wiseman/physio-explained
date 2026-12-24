@@ -52,7 +52,7 @@ export default {
     variants: [
       { name: "HFrEF", description: "LVEF 40% or less: weak contraction, often with a dilated ventricle [r1]." },
       { name: "HFmrEF and HF with improved EF", description: "LVEF 41–49%, or a previously reduced value that has risen [r1]." },
-      { name: "HFpEF", description: "LVEF 50% or more with stiff filling; common with older age, hypertension, obesity and diabetes [r1]." },
+      { name: "HFpEF", description: "LVEF 50% or more [r1] with stiff filling; common with older age, hypertension, obesity and diabetes." },
       { name: "Right-sided failure", description: "Often from lung disease or pulmonary hypertension, or following left-sided failure; oedema and liver congestion dominate." }
     ]
   },
@@ -69,7 +69,7 @@ export default {
   },
 
   pathophysiology: {
-    tissueDamage: "Heart muscle cells are lost, enlarge or change their energy use, and collagen accumulates, so the chamber contracts weakly or relaxes poorly. Persistent sympathetic and renin–angiotensin–aldosterone activation increases load and remodelling, which is why medicines that block these systems are central to treatment [r3].\n\nExercise intolerance comes from the heart and from the periphery: impaired blood flow, smaller and less oxidative skeletal muscle, weak respiratory muscles and, in some people, anaemia or lung congestion.",
+    tissueDamage: "Heart muscle cells are lost, enlarge or change their energy use, and collagen accumulates, so the chamber contracts weakly or relaxes poorly. Persistent sympathetic and renin–angiotensin–aldosterone activation increases load and remodelling, which is why medicines that block these systems are central to treatment [r12].\n\nExercise intolerance comes from the heart and from the periphery: impaired blood flow, smaller and less oxidative skeletal muscle, weak respiratory muscles and, in some people, anaemia or lung congestion.",
     structures: [
       { name: "Myocardium", effect: "Loss or stiffening of muscle and fibrosis" },
       { name: "Lungs", effect: "Raised venous pressure, fluid and reduced compliance" },
@@ -78,7 +78,7 @@ export default {
     ],
     muscles: [
       { name: "Leg muscles", effect: "Wasting, fewer oxidative fibres and early fatigue" },
-      { name: "Respiratory muscles", effect: "Weakness adds to breathlessness; some benefit from training [r6]" },
+      { name: "Respiratory muscles", effect: "Weakness adds to breathlessness; inspiratory training may add to exercise capacity [r6]" },
       { name: "Whole body", effect: "Frailty is very common in older people admitted with decompensation [r7]" }
     ],
     cellular: [
@@ -189,9 +189,9 @@ export default {
   management: {
     principles: "Relieve congestion, give medicines that improve survival, treat causes and rhythm, and add exercise, education and self-management across a multidisciplinary team [r3,r4,r8].",
     medical: [
-      { name: "Guideline-directed medicines for HFrEF", description: "Drugs acting on the renin–angiotensin system, beta-blockers, mineralocorticoid antagonists and SGLT2 inhibitors [r3]. Expect lower blood pressure and heart rate and possible dizziness.", evidence: "strong", recommendation: "recommended", refs: ["r3"] },
-      { name: "Diuretics for congestion", description: "Relieve fluid. Plan sessions around timing, and watch for cramps, dizziness and falls.", evidence: "moderate", recommendation: "recommended", refs: ["r3", "r4"] },
-      { name: "Devices (CRT, ICD) and advanced therapy", description: "For selected people, including ventricular assist devices and transplant. Follow device and arm movement precautions.", evidence: "strong", recommendation: "consider", refs: ["r3"] }
+      { name: "Guideline-directed medicines for HFrEF", description: "Drugs acting on the renin–angiotensin system (such as an angiotensin receptor–neprilysin inhibitor), beta-blockers, mineralocorticoid antagonists and SGLT2 inhibitors [r12]. Expect lower blood pressure and possible dizziness; beta-blockers lower heart rate.", evidence: "strong", recommendation: "recommended", refs: ["r12", "r3"] },
+      { name: "Diuretics for congestion", description: "Standard care to relieve fluid. Plan sessions around timing, and watch for cramps, dizziness, falls and rhythm change from low potassium.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
+      { name: "Devices (CRT, ICD) and advanced therapy", description: "For selected people: cardiac resynchronisation [r13] and implantable defibrillators [r14], and in advanced disease ventricular assist devices or transplant. Follow device and arm movement precautions.", evidence: "strong", recommendation: "consider", refs: ["r13", "r14", "r3"] }
     ],
     physio: [
       { name: "Exercise-based cardiac rehabilitation", description: "Likely reduces all-cause hospital admissions (risk ratio 0.69) and improves quality of life; no clear short-term difference in death [r2]. Effects appeared consistent across centre and home models [r2].", evidence: "moderate", recommendation: "recommended", refs: ["r2", "r3", "r4"] },
@@ -202,7 +202,7 @@ export default {
       { name: "Prolonged rest for stable heart failure", description: "Speeds muscle loss; not recommended once stable.", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
     ],
     education: [
-      "Weigh each morning and know your action plan",
+      "Weigh each morning after the toilet and before breakfast; a common trigger to ring the team is a gain of about 2 kg over 2 days (follow your own plan)",
       "Take medicines as prescribed and check before using anti-inflammatory drugs",
       "Regular activity helps; pace it and recover between bouts",
       "Follow your own salt and fluid advice from your team",
@@ -274,7 +274,7 @@ export default {
 
   prognosis: "Heart failure remains a serious, life-limiting condition for many, with high morbidity and mortality [r5], but treatment has lengthened survival [r5] and some people's ejection fraction improves [r1]. Where the disease is advanced, goals move to comfort, energy conservation and independence.",
   prevention: [
-    "Treat high blood pressure, diabetes and coronary disease [r3]",
+    "Treat high blood pressure, diabetes and coronary disease [r4]",
     "Do not smoke; limit alcohol",
     "Stay active and manage weight"
   ],
@@ -282,13 +282,14 @@ export default {
     "Ask how many pillows they used last night",
     "Weight trend tells you more than one reading",
     "Older people with HFpEF often need strength and balance before endurance",
-    "With a defibrillator, know the shock threshold heart rate and train below it"
+    "With a defibrillator, know the shock threshold heart rate and train well below it (10–20 beats per minute under is a common convention)"
   ],
   related: ["acute-coronary-syndrome", "atrial-fibrillation", "valvular-heart-disease", "pacemaker-icd", "copd"],
 
   safety: {
     beforeTreatment: [
-      "Weight trend, breathlessness, orthopnoea and oedema since last session",
+      "Weight trend, breathlessness, orthopnoea and oedema since last session; hold exercise and contact the heart failure team with a gain of about 2 kg over 2 days, new orthopnoea or night breathlessness, or more oedema (common convention; follow the person's plan)",
+      "Do not train with decompensated heart failure, unstable angina, new or uncontrolled arrhythmia, symptomatic low blood pressure, resting heart rate over 120 per minute, symptomatic severe aortic stenosis, suspected myocarditis or acute febrile illness (clinical convention; follow local policy)",
       "Heart rate, rhythm, blood pressure and oxygen saturation at rest; current oxygen order",
       "Recent kidney function and potassium, medicine changes and diuretic timing",
       "Device type and settings, lines and drains, infusions such as intravenous diuretic or inotrope"
@@ -301,7 +302,8 @@ export default {
     precautions: [
       "No training during acute decompensation beyond gentle mobility agreed with the team",
       "Longer warm-up and cool-down; avoid breath-holding and lying flat if orthopnoeic",
-      "Falls care with diuretics and anticoagulants; keep a defibrillator available"
+      "Falls care with diuretics and anticoagulants; keep a defibrillator available",
+      "With a ventricular assist device the pulse and standard blood pressure may not be measurable: exercise only under the device team's protocol"
     ]
   },
 
@@ -316,7 +318,10 @@ export default {
     { id: "r8", citation: "Woodruffe S, Neubeck L, Clark RA, et al. Australian Cardiovascular Health and Rehabilitation Association (ACRA) core components of cardiovascular disease secondary prevention and cardiac rehabilitation 2014. Heart Lung Circ. 2015;24(5):430-41.", pmid: "25637253", doi: "10.1016/j.hlc.2014.12.008", type: "consensus-statement", year: 2015 },
     { id: "r9", citation: "O'Connor CM, Whellan DJ, Lee KL, et al. Efficacy and safety of exercise training in patients with chronic heart failure: HF-ACTION randomized controlled trial. JAMA. 2009;301(14):1439-50.", pmid: "19351941", doi: "10.1001/jama.2009.454", type: "rct", year: 2009 },
     { id: "r10", citation: "Ellingsen Ø, Halle M, Conraads V, et al. High-Intensity Interval Training in Patients With Heart Failure With Reduced Ejection Fraction. Circulation. 2017;135(9):839-849.", pmid: "28082387", doi: "10.1161/CIRCULATIONAHA.116.022924", type: "rct", year: 2017 },
-    { id: "r11", citation: "Pelliccia A, Sharma S, Gati S, et al. 2020 ESC Guidelines on sports cardiology and exercise in patients with cardiovascular disease. Eur Heart J. 2021;42(1):17-96.", pmid: "32860412", doi: "10.1093/eurheartj/ehaa605", type: "clinical-practice-guideline", year: 2021 }
+    { id: "r11", citation: "Pelliccia A, Sharma S, Gati S, et al. 2020 ESC Guidelines on sports cardiology and exercise in patients with cardiovascular disease. Eur Heart J. 2021;42(1):17-96.", pmid: "32860412", doi: "10.1093/eurheartj/ehaa605", type: "clinical-practice-guideline", year: 2021 },
+    { id: "r12", citation: "Vaduganathan M, Claggett BL, Jhund PS, et al. Estimating lifetime benefits of comprehensive disease-modifying pharmacological therapies in patients with heart failure with reduced ejection fraction: a comparative analysis of three randomised controlled trials. Lancet. 2020;396(10244):121-128.", pmid: "32446323", doi: "10.1016/S0140-6736(20)30748-0", type: "other", year: 2020 },
+    { id: "r13", citation: "Cleland JG, Daubert JC, Erdmann E, et al. The effect of cardiac resynchronization on morbidity and mortality in heart failure. N Engl J Med. 2005;352(15):1539-49.", pmid: "15753115", doi: "10.1056/NEJMoa050496", type: "rct", year: 2005 },
+    { id: "r14", citation: "Bardy GH, Lee KL, Mark DB, et al. Amiodarone or an implantable cardioverter-defibrillator for congestive heart failure. N Engl J Med. 2005;352(3):225-37.", pmid: "15659722", doi: "10.1056/NEJMoa043399", type: "rct", year: 2005 }
   ],
 
   animation: {

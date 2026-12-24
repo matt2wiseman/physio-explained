@@ -18,7 +18,7 @@ const WHY_KEY = { aka: "also known as", tests: "test", structures: "structure", 
 
 const searchHash = (q) => { const s = queryToSlug(q); return s ? `#search.${s}` : "#search"; };
 
-export function mountSearchbox(container, { autofocus = false, onSubmit = null, placeholder = "Search conditions, tests, terms…" } = {}) {
+export function mountSearchbox(container, { autofocus = false, onSubmit = null, placeholder = "Search conditions, tests…" } = {}) {
   const n = ++uid;
   const inputId = `sbx-input-${n}`, listId = `sbx-list-${n}`, optId = (i) => `sbx-${n}-opt-${i}`;
   let engine = null, enginePromise = null, rows = [], active = -1, open = false, lastQuery = null, destroyed = false;

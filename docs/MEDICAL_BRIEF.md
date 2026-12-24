@@ -1,7 +1,7 @@
 # Writer brief: neurological, cardiorespiratory and hospital conditions
 
 Read `docs/WRITER_BRIEF.md` first; all of it applies (PubMed-verified references, no invented numbers, criteria-based rehab, validation).
-This page adds what differs for conditions that are not injuries. Read as examples: `content/injuries/knee/acl-rupture.js` (depth and structure) and `content/injuries/head-face/concussion.js` (a neurological page).
+This page adds what differs for conditions that are not injuries. Read as examples: `content/injuries/knee/acl-rupture.js` (depth and structure) and `content/injuries/brain/concussion.js` (a neurological page).
 
 ## How to fill injury fields for a condition
 - `mechanism` = how the condition develops and what the onset looks like. `sequence` = onset and progression in order. `variants` = subtypes.

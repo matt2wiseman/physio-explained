@@ -72,7 +72,7 @@ export function destroy() {
 function shell(ui) {
   ui.input = h("input", {
     id: "srch-q", class: "srch-input", type: "search", autocomplete: "off", autocapitalize: "off", spellcheck: "false", enterkeyhint: "search",
-    placeholder: "Search conditions, tests, terms…", "data-search-primary": "", "aria-describedby": "srch-hint"
+    placeholder: "Search conditions, tests…", "data-search-primary": "", "aria-describedby": "srch-hint"
   });
   ui.clear = h("button", { type: "button", class: "srch-clear", "aria-label": "Clear search", hidden: true }, icon("close", { size: 18 }));
   ui.form = h("form", { class: "srch-form", role: "search", "aria-label": "Search the site" },

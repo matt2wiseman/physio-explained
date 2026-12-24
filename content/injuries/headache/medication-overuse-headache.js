@@ -24,7 +24,7 @@ export default {
     text: "A review estimates that MOH affects 1–2% of the general population and up to half of people with chronic headache [r2]. In a Norwegian population study, remission from chronic headache over 11 years was more likely in those without medication overuse at baseline [r5].",
     riskFactors: {
       intrinsic: ["Existing migraine or tension-type headache [r2,r1]", "Anxiety and low mood, linked to poorer long-term outcome [r6]", "History of substance use, suggested as a relapse factor [r2]"],
-      extrinsic: ["Frequent use of acute headache medicines [r1]", "Easy over-the-counter access and low awareness of the risk [r2]", "Opioid or barbiturate use linked with progression in migraine [r2]"]
+      extrinsic: ["Frequent use of acute headache medicines [r1]", "Low awareness of the risk [r2]", "Opioid or barbiturate use linked with progression in migraine [r2]"]
     }
   },
 
@@ -41,7 +41,7 @@ export default {
     variants: [
       { name: "Triptan or ergot overuse", description: "10 or more days a month [r2]." },
       { name: "Simple analgesic overuse", description: "Paracetamol or non-steroidal anti-inflammatory drugs on 15 or more days a month [r2]." },
-      { name: "Opioid, combination or mixed-class overuse", description: "10 or more days a month; opioids need gradual, supervised reduction [r2,r3]." }
+      { name: "Opioid, combination or mixed-class overuse", description: "10 or more days a month [r2]. Opioids, barbiturates and tranquillisers need slow, medically supervised tapering [r3]." }
     ]
   },
 
@@ -83,14 +83,14 @@ export default {
     system: "By overused medicine class (guideline approach to withdrawal) [r3]",
     grades: [
       { grade: "Simple", description: "Simple analgesics, ergots or triptans.", prognosis: "Abrupt stopping or restriction is usually possible, often as an outpatient [r3]." },
-      { grade: "Complicated", description: "Long-term opioids, barbiturates or tranquillisers.", prognosis: "Needs slow tapering and closer supervision [r3]." }
+      { grade: "Complicated", description: "Long-term opioids, barbiturates or tranquillisers.", prognosis: "Needs slow, medically supervised tapering; setting (outpatient, day or inpatient) is a medical decision [r3]." }
     ]
   },
 
   timeframes: {
     summary: "Builds over months. After medicines are reduced, headache may worsen for days before improving; trial outcomes were measured at 6 months [r2,r4].",
     healing: [
-      { phase: "Withdrawal symptoms", startDay: 0, endDay: 10, description: "Early worsening; about 4 days on average for triptans, up to 10 days for opioid withdrawal symptoms [r2]." },
+      { phase: "Withdrawal symptoms", startDay: 0, endDay: 10, description: "Early worsening; headache worsening averages about 4 days for triptans, and opioid withdrawal symptoms can last about 10 days [r2]." },
       { phase: "Early improvement", startDay: 10, endDay: 60, description: "Headache days start to fall (clinical convention)." },
       { phase: "Consolidation", startDay: 60, endDay: 180, description: "Trial reductions of about 8.5–12.3 headache days a month at 6 months [r4]." }
     ],
@@ -136,7 +136,9 @@ export default {
   redFlags: [
     "Thunderclap headache: call an ambulance [r8].",
     "New weakness, speech or vision change, confusion or fever with neck stiffness: emergency care [r8].",
-    "New headache after age 50 or a clear change in pattern: medical review [r8].",
+    "New headache after age 50 or a clear change in pattern: medical review [r1,r8]; with scalp tenderness, jaw pain on chewing or visual symptoms, same day for giant cell arteritis.",
+    "Headache that is positional, progressive or brought on by cough or exertion, papilloedema, or new headache in pregnancy or after birth, with cancer or immune compromise: urgent medical review [r8].",
+    "New or unusual neck pain or headache, even without other signs: emergency assessment for cervical artery dissection before any neck treatment.",
     "Black stools, jaundice, reduced urine or signs of medicine overdose: urgent medical care.",
     "Severe withdrawal symptoms, seizures or thoughts of self-harm: urgent medical or mental health care."
   ],
@@ -145,8 +147,8 @@ export default {
     principles: "Education first. If it is not enough, the doctor withdraws the overused medicine, starts a preventive, or both [r3]. A Danish trial favoured withdrawal plus preventive treatment from the start [r4]. Physiotherapy adds non-drug support and relapse prevention; never tell someone to stop a prescribed medicine yourself.",
     medical: [
       { name: "Education and counselling", description: "The first step in the European guideline [r3]. In primary care, brief advice about individual risk and reducing use lowered headache and medicine days by 7.3 and 7.9 a month more than usual care at 3 months, with benefit still present at 6 months [r9,r10].", evidence: "moderate", recommendation: "recommended", refs: ["r3","r9","r10"] },
-      { name: "Withdrawal of the overused medicine", description: "Can be abrupt for simple analgesics, ergots and triptans; taper opioids, barbiturates and tranquillisers [r3]. A complete stop was rated more feasible than restriction to 2 days a week in an open-label trial [r7].", evidence: "moderate", recommendation: "recommended", refs: ["r3","r7"] },
-      { name: "Preventive medicine for the underlying headache", description: "Use proven agents [r3]. In a trial, 96.8% of completers on withdrawal plus prevention no longer met MOH criteria at 6 months, versus 74.3% on prevention alone and 88.9% on withdrawal alone [r4].", evidence: "moderate", recommendation: "recommended", refs: ["r3","r4"] },
+      { name: "Withdrawal of the overused medicine", description: "Can be abrupt for simple analgesics, ergots and triptans; opioids, barbiturates and tranquillisers such as benzodiazepines must be tapered slowly under medical supervision [r3]. Stopping barbiturates or benzodiazepines suddenly can cause seizures, and opioid tolerance falls after withdrawal, raising overdose risk if the old dose is resumed (standard pharmacology; follow the prescriber). A complete stop was rated more feasible than restriction to 2 days a week in an open-label trial of people with migraine or tension-type headache [r7].", evidence: "moderate", recommendation: "recommended", refs: ["r3","r7"] },
+      { name: "Preventive medicine for the underlying headache", description: "Use proven agents [r3]. In a trial, 96.8% of completers on withdrawal plus prevention no longer met MOH criteria at 6 months, versus 74.3% on prevention alone and 88.9% on withdrawal alone; the primary outcome, change in headache days, did not differ significantly between groups [r4]. Trial patients were suitable for outpatient care and had no other addiction [r4].", evidence: "moderate", recommendation: "recommended", refs: ["r3","r4"] },
       { name: "Multidisciplinary and behavioural care", description: "Guideline advises a team including a behavioural psychologist [r3].", evidence: "limited", recommendation: "consider", refs: ["r3"] }
     ],
     physio: [
@@ -156,13 +158,13 @@ export default {
       { name: "Neck and jaw care where examination supports it", description: "Physiotherapy is part of multidisciplinary headache care [r12], with no trial evidence that it treats medication overuse itself.", evidence: "very-limited", recommendation: "consider", refs: ["r12"] },
       { name: "Passive treatment as a substitute for addressing overuse", description: "Clinical opinion: repeated passive care without a medicine plan is unlikely to resolve MOH.", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
     ],
-    education: ["Frequent use of headache medicines can itself keep headache going.", "Count days, not tablets: aim to keep well under your doctor's limit.", "Headache may feel worse for a few days when you cut down; plan support.", "Do not stop opioids, sedatives or other prescribed medicines without your doctor."]
+    education: ["Frequent use of headache medicines can itself keep headache going.", "Count days, not tablets: aim to keep well under your doctor's limit.", "Headache may feel worse for a few days when you cut down; plan support.", "Do not stop or cut down opioids (including codeine), barbiturates, benzodiazepines or other prescribed medicines on your own: sudden stopping can be dangerous and needs medical supervision."]
   },
 
   rehab: {
     overview: "A supporting programme alongside the medical plan. Keep the dose gentle during withdrawal and build as headaches settle. Dosages are typical clinical ranges, not MOH-specific trial protocols.",
     stages: [
-      { name: "Prepare", timeframe: "Weeks 0–2", goals: ["Understand the plan", "Start diary", "Set up support"], precautions: ["Medical plan confirmed before any medicine change"],
+      { name: "Prepare", timeframe: "Weeks 0–2", goals: ["Understand the plan", "Start diary", "Set up support"], precautions: ["Medical plan confirmed before any medicine change", "Opioids, barbiturates and benzodiazepines are tapered only under medical supervision [r3]"],
         exercises: [
           { name: "Diaphragmatic breathing", dosage: "5 minutes, 2–3 times a day", cues: "Slow out-breath", figure: { pose: "ex-deep-breathing", view: "lateral", props: ["chair"] } },
           { name: "Easy walking", dosage: "10–20 minutes daily", cues: "Conversational pace", figure: { pose: "walk-heel-strike", view: "lateral" } },
@@ -201,8 +203,8 @@ export default {
 
   safety: {
     beforeTreatment: ["Screen for red flags and a change in headache pattern [r8]", "Confirm which medicines are prescribed and who manages withdrawal", "Ask about opioids, sedatives, mood and self-harm risk", "Check for medicine side effects such as stomach pain or dizziness"],
-    stopCriteria: ["Thunderclap headache or new neurological sign: call an ambulance", "Confusion, seizure or severe withdrawal symptoms: urgent medical care", "Signs of gastrointestinal bleeding or overdose: emergency care", "Thoughts of self-harm: stay with the person and get urgent help"],
-    precautions: ["Do not advise stopping prescribed medicines; opioids and sedatives need medical tapering [r3]", "Keep exertion gentle during early withdrawal", "Neck techniques only after cervical arterial and neurological screening"]
+    stopCriteria: ["Thunderclap headache or new neurological sign: call an ambulance", "Confusion, seizure or severe withdrawal symptoms: call an ambulance", "Signs of gastrointestinal bleeding or overdose: emergency care", "Thoughts of self-harm: stay with the person and get urgent help"],
+    precautions: ["Never advise stopping or reducing opioids, barbiturates, benzodiazepines or other prescribed medicines; these need medically supervised tapering [r3]", "Keep exertion gentle during early withdrawal", "Neck techniques only after cervical arterial and neurological screening"]
   },
 
   references: [

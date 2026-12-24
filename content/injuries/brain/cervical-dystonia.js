@@ -18,7 +18,7 @@ export default {
     { label: "Main treatment", value: "Botulinum toxin injections into the overactive muscles, repeated as the effect wears off" },
     { label: "Physio evidence", value: "Mixed: specialised programs have not clearly beaten standard physiotherapy; one small trial favoured adding physiotherapy to injections" }
   ],
-  overview: "Dystonia is a movement disorder of sustained or intermittent muscle contractions that cause abnormal, often repetitive movements, postures or both; the movements are patterned and twisting and may be tremulous [r1]. Cervical dystonia affects the neck, and is the focal dystonia most often associated with pain [r2].\n\nIt is a neurological condition, not a psychological one or a stiff neck from a minor strain. Sensory tricks and pain are characteristic features [r2,r3], and dystonia is classified by clinical features and cause [r1].",
+  overview: "Dystonia is a movement disorder of sustained or intermittent muscle contractions that cause abnormal, often repetitive movements, postures or both; the movements are patterned and twisting and may be tremulous [r1]. Cervical dystonia affects the neck, and pain is relatively common with it [r2].\n\nIt is a neurological condition, not a psychological one or a stiff neck from a minor strain. Sensory tricks and pain are characteristic features [r2,r3], and dystonia is classified by clinical features and cause [r1].",
 
   epidemiology: {
     text: "A meta-analysis estimated the prevalence of all primary dystonia at 16.43 per 100,000, and the authors believe this is likely an underestimate [r4]. Most primary dystonias start in adulthood [r2]. Cervical dystonia is one of the common focal forms.",
@@ -35,7 +35,7 @@ export default {
       "The head turns, tilts, flexes or extends involuntarily, often worse with walking or stress.",
       "A light touch to the face or head may ease it for a moment.",
       "Muscles that are constantly active become painful and enlarged; antagonists weaken.",
-      "Symptoms often stabilise over time and occasionally remit for a period [r2].",
+      "Focal dystonia can occasionally remit, sometimes for years [r2].",
       "Without treatment, long-standing severe dystonia can lead to a fixed posture [r2]."
     ],
     variants: [
@@ -145,7 +145,9 @@ export default {
 
   redFlags: [
     "Sudden fixed torticollis after trauma, or with fever, neck stiffness, severe headache or neurological signs: urgent medical assessment or call an ambulance.",
-    "New difficulty swallowing, breathing or speaking after botulinum toxin injections: seek emergency care at once.",
+    "New difficulty swallowing, breathing or speaking after botulinum toxin injections, which can appear days or weeks later: seek emergency care at once.",
+    "Fever, chest signs or breathlessness in someone with swallowing difficulty: possible aspiration pneumonia; same-day medical review.",
+    "Sudden return of severe dystonia in someone with a deep brain stimulator: possible device or battery failure; contact the neurosurgical or neurology team urgently.",
     "Arm weakness, gait change or bladder or bowel change: urgent assessment for cord compression.",
     "Severe low mood or thoughts of self-harm: urgent mental health help."
   ],
@@ -153,7 +155,7 @@ export default {
   management: {
     principles: "Specialist diagnosis and botulinum toxin form the usual base, with physiotherapy to support pain, control and activity [r6,r5]. Set realistic goals, teach self-management, and time harder work around the injection cycle.",
     medical: [
-      { name: "Botulinum toxin injections", description: "A 2016 guideline update (since retired) rated abobotulinumtoxinA and rimabotulinumtoxinB established as effective and onabotulinumtoxinA and incobotulinumtoxinA probably effective. Watch for neck weakness and swallowing difficulty.", evidence: "strong", recommendation: "recommended", refs: ["r6"] },
+      { name: "Botulinum toxin injections", description: "A Cochrane review of botulinum toxin type A found a mean 8-point greater reduction in TWSTRS total score than placebo 4 weeks after one injection session, with more neck weakness (14%), dysphagia (11%) and tiredness or general weakness (8%) in treated people [r6]. Ask about swallowing and head control after every injection.", evidence: "moderate", recommendation: "recommended", refs: ["r6"] },
       { name: "Oral medicines", description: "Anticholinergics or other agents may be tried; side effects can include drowsiness and dry mouth.", evidence: "expert-opinion", recommendation: "consider", refs: [] },
       { name: "Pallidal deep brain stimulation", description: "For medication- and injection-refractory cases: a sham-controlled trial showed greater reduction in TWSTRS severity at 3 months (5.1 versus 1.3 points) [r7].", evidence: "moderate", recommendation: "consider", refs: ["r7"] }
     ],
@@ -169,7 +171,7 @@ export default {
       "Keep moving and exercising within comfort.",
       "Use your sensory trick and supportive positions when helpful.",
       "Plan demanding tasks around your injection cycle.",
-      "Report swallowing problems or marked neck weakness after injections straight away."
+      "Report swallowing problems or marked neck weakness after injections straight away; call emergency services if breathing or swallowing is hard."
     ]
   },
 
@@ -225,13 +227,13 @@ export default {
     "A sensory trick is a strong clue to dystonia [r3].",
     "Note the date of the last injection alongside every outcome score.",
     "In a small study, taping after injections did not add to the reduction in severity [r10].",
-    "Specialised programs are not clearly better than good standard neck physiotherapy [r5]."
+    "A specialised program was not clearly better than standard neck physiotherapy advice [r5]."
   ],
   related: ["acute-wry-neck", "cervical-radiculopathy", "cervicogenic-headache", "parkinsons-disease", "functional-neurological-disorder"],
 
   safety: {
     beforeTreatment: [
-      "Recent injections: date, muscles, any neck weakness, swallowing or breathing difficulty.",
+      "Recent injections: date, muscles, any neck weakness, swallowing or breathing difficulty (ask about coughing with food or drink); refer mild new swallowing change to the injector and speech pathology the same day.",
       "Recent trauma, fever, arm neurological signs or sudden change.",
       "Deep brain stimulator: note device and check electrotherapy advice.",
       "Mood and drowsiness from medicines."
@@ -244,7 +246,8 @@ export default {
     precautions: [
       "No manipulation or forceful passive correction.",
       "Reduce load if post-injection neck weakness is present.",
-      "Deep brain stimulation: avoid diathermy and check device advice before electrotherapy (manufacturer guidance)."
+      "Deep brain stimulation: never use shortwave, microwave or other diathermy on any part of the body; diathermy has caused permanent brain damage [r12]. Check device advice before therapeutic ultrasound, electrical stimulation or MRI (manufacturer guidance).",
+      "Neck weakness that stops the person holding the head up: no loaded neck work, and check they are safe to drive."
     ]
   },
 
@@ -254,12 +257,13 @@ export default {
     { id: "r3", citation: "Poisson A, Krack P, Thobois S, et al. History of the 'geste antagoniste' sign in cervical dystonia. J Neurol. 2012;259(8):1580-4.", pmid: "22234840", doi: "10.1007/s00415-011-6380-7", type: "narrative-review", year: 2012 },
     { id: "r4", citation: "Steeves TD, Day L, Dykeman J, et al. The prevalence of primary dystonia: a systematic review and meta-analysis. Mov Disord. 2012;27(14):1789-96.", pmid: "23114997", doi: "10.1002/mds.25244", type: "meta-analysis", year: 2012 },
     { id: "r5", citation: "Counsell C, Sinclair H, Fowlie J, et al. A randomized trial of specialized versus standard neck physiotherapy in cervical dystonia. Parkinsonism Relat Disord. 2016;23:72-9.", pmid: "26723272", doi: "10.1016/j.parkreldis.2015.12.010", type: "rct", year: 2016 },
-    { id: "r6", citation: "Simpson DM, Hallett M, Ashman EJ, et al. Practice guideline update summary: Botulinum neurotoxin for the treatment of blepharospasm, cervical dystonia, adult spasticity, and headache: Report of the Guideline Development Subcommittee of the American Academy of Neurology. Neurology. 2016;86(19):1818-26.", pmid: "27164716", doi: "10.1212/WNL.0000000000002560", type: "clinical-practice-guideline", year: 2016 },
+    { id: "r6", citation: "Rodrigues FB, Duarte GS, Marques RE, et al. Botulinum toxin type A therapy for cervical dystonia. Cochrane Database Syst Rev. 2020;11(11):CD003633.", pmid: "33180963", doi: "10.1002/14651858.CD003633.pub4", type: "systematic-review", year: 2020 },
     { id: "r7", citation: "Volkmann J, Mueller J, Deuschl G, et al. Pallidal neurostimulation in patients with medication-refractory cervical dystonia: a randomised, sham-controlled trial. Lancet Neurol. 2014;13(9):875-84.", pmid: "25127231", doi: "10.1016/S1474-4422(14)70143-7", type: "rct", year: 2014 },
     { id: "r8", citation: "Verriello L, Bellizzi F, Lettieri C, et al. Optimizing treatment for cervical dystonia: botulinum toxin alone or combined with physical therapy? Neurol Sci. 2026;47(1):69.", pmid: "41483253", doi: "10.1007/s10072-025-08636-3", type: "rct", year: 2026 },
     { id: "r9", citation: "van den Dool J, Visser B, Koelman JH, et al. Long-Term Specialized Physical Therapy in Cervical Dystonia: Outcomes of a Randomized Controlled Trial. Arch Phys Med Rehabil. 2019;100(8):1417-1425.", pmid: "30796919", doi: "10.1016/j.apmr.2019.01.013", type: "rct", year: 2019 },
     { id: "r10", citation: "Dec-Ćwiek M, Porębska K, Sawczyńska K, et al. KinesioTaping after botulinum toxin type A for cervical dystonia in adult patients. Brain Behav. 2022;12(4):e2541.", pmid: "35238494", doi: "10.1002/brb3.2541", type: "rct", year: 2022 },
-    { id: "r11", citation: "Dec-Ćwiek M, Sawczyńska K, Porębska K, et al. KinesioTaping: impact on non-motor symptoms in cervical dystonia patients treated with botulinum toxin injection. Neurol Neurochir Pol. 2024;58(1):127-133.", pmid: "37376975", doi: "10.5603/PJNNS.a2023.0042", type: "rct", year: 2024 }
+    { id: "r11", citation: "Dec-Ćwiek M, Sawczyńska K, Porębska K, et al. KinesioTaping: impact on non-motor symptoms in cervical dystonia patients treated with botulinum toxin injection. Neurol Neurochir Pol. 2024;58(1):127-133.", pmid: "37376975", doi: "10.5603/PJNNS.a2023.0042", type: "rct", year: 2024 },
+    { id: "r12", citation: "Nutt JG, Anderson VC, Peacock JH, et al. DBS and diathermy interaction induces severe CNS damage. Neurology. 2001;56(10):1384-6.", pmid: "11376192", doi: "10.1212/wnl.56.10.1384", type: "other", year: 2001 }
   ],
 
   animation: {

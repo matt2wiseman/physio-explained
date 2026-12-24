@@ -27,7 +27,7 @@ const base = `http://localhost:${server.address().port}/index.html`;
 
 const index = JSON.parse(readFileSync(join(ROOT, "data/index.json"), "utf8"));
 const ids = (index.injuries || index).map((i) => i.id);
-const routes = ["home", "library", "library.knee", "bodymap", "compare", "healing", "glossary", "about", "saved", "search.knee",
+const routes = ["home", "library", "library.knee", "library.musculoskeletal", "library.neurological", "library.cardiorespiratory", "library.hospital", "bodymap", "compare", "healing", "glossary", "about", "saved", "search.knee",
   ...ids.map((i) => `injury.${i}`)].filter((_, i) => i % PARTS === PART - 1);
 
 const browser = await chromium.launch();

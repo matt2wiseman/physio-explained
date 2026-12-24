@@ -114,7 +114,7 @@ export default {
       { phase: "Long-term secondary prevention", startDay: 90, endDay: 365, description: "Maintenance exercise, medicines and risk factor control for life" }
     ],
     milestones: [
-      { label: "Out of bed and walking on the ward", day: 2, note: "When pain-free and haemodynamically stable (clinical convention)" },
+      { label: "Out of bed and walking on the ward", day: 2, note: "Once cleared, pain-free and stable; often sooner after uncomplicated radial PCI (clinical convention)" },
       { label: "Cardiac rehabilitation starts", day: 14, note: "As soon as local protocol allows" },
       { label: "Rehabilitation review", day: 90, note: "Re-test capacity and set a maintenance plan" }
     ],
@@ -180,7 +180,7 @@ export default {
     { name: "Heart failure decompensation", id: "heart-failure", distinguishing: "Breathlessness, orthopnoea, oedema and weight gain; may be caused by ACS." }
   ],
   redFlags: [
-    "Chest pain or pressure at rest or lasting more than a few minutes, or with breathlessness, sweating, nausea or collapse: stop, call an ambulance, do not drive the person yourself.",
+    "Chest pain or pressure at rest or lasting more than a few minutes, or with breathlessness, sweating, nausea or collapse: stop, sit or half-sit the person, call an ambulance (000) and do not drive them yourself. Do not wait for a nitrate to work before calling.",
     "Unresponsive and not breathing normally: call for help, start CPR and use a defibrillator.",
     "After discharge: new breathlessness lying flat, rapid weight gain, fainting or palpitations need same-day medical review or an ambulance.",
     "Expanding swelling or bleeding at the access site, or a cold, pale or numb limb: apply pressure if bleeding and activate emergency response."
@@ -190,9 +190,9 @@ export default {
     principles: "Treat time as muscle: recognise, call an ambulance and reperfuse [r1]. After the acute phase, combine medicines, exercise-based cardiac rehabilitation, risk factor change, mental health care and vaccinations in one plan shared with the person [r1].",
     medical: [
       { name: "Emergency reperfusion (primary PCI or fibrinolysis)", description: "For acute coronary occlusion. The guideline wants primary PCI within 60 minutes of arrival at a PCI centre, or within 90 minutes of first hospital arrival after transfer, and fibrinolysis within 30 minutes of first medical contact when chosen [r1].", evidence: "strong", recommendation: "recommended", refs: ["r1"] },
-      { name: "Antiplatelet and anticoagulant therapy", description: "Aspirin plus a second antiplatelet is standard. Physiotherapists watch for bruising, bleeding and falls.", evidence: "strong", recommendation: "recommended", refs: ["r1"] },
+      { name: "Antiplatelet and anticoagulant therapy", description: "Aspirin is given for suspected ACS unless contraindicated, and treated ACS usually continues two antithrombotic medicines for a time [r1]. Physiotherapists watch for bruising, bleeding and falls.", evidence: "strong", recommendation: "recommended", refs: ["r1"] },
       { name: "Oxygen only if needed", description: "People with oxygen saturation of 90% or more do not need oxygen, and saturation should not exceed 96% on therapy [r1]. Routine oxygen is not helpful.", evidence: "moderate", recommendation: "not-recommended", refs: ["r1"] },
-      { name: "Lipid lowering, blood pressure and other secondary prevention medicines", description: "High-intensity statins toward an LDL cholesterol target below 1.4 mmol/L, plus other agents by indication. Beta-blockers lower exercise heart rate [r1].", evidence: "strong", recommendation: "recommended", refs: ["r1"] }
+      { name: "Lipid lowering, blood pressure and other secondary prevention medicines", description: "The highest tolerated statin dose toward an LDL cholesterol target below 1.4 mmol/L, plus other agents by indication. Beta-blockers are recommended with left ventricular impairment and may be withheld in some revascularised people with preserved function [r1]. Where taken, they lower exercise heart rate.", evidence: "strong", recommendation: "recommended", refs: ["r1"] }
     ],
     physio: [
       { name: "Exercise-based cardiac rehabilitation", description: "Supervised or supported exercise with education and psychosocial care. At 6–12 months it lowers repeat myocardial infarction and all-cause hospital admission, and likely slightly lowers death [r6]. An earlier meta-analysis found lower cardiovascular mortality [r7].", evidence: "strong", recommendation: "recommended", refs: ["r1", "r6", "r7"] },
@@ -211,16 +211,16 @@ export default {
   },
 
   rehab: {
-    overview: "Progress by symptoms, observations and capacity, not the calendar. Core components of Australian programs include assessment and monitoring, recovery and longer-term maintenance, and lifestyle and medicine adherence support [r11]. Intensities and dosages below are common clinical conventions; follow the local protocol.",
+    overview: "Progress by symptoms, observations and capacity, not the calendar. Core components of Australian programs include assessment and monitoring, recovery and longer-term maintenance, and lifestyle and medicine adherence support [r11]. Intensities and dosages below are common clinical conventions; follow the local protocol. Beta-blockers blunt heart rate, so guide effort by rating of perceived exertion and the talk test; use a heart rate target only if it comes from an exercise test on the same medicines.",
     stages: [
       {
         name: "Acute and ward phase",
         timeframe: "Days 0–5 (typical)",
         goals: ["Safe mobility and self-care", "Recognise warning symptoms", "Referral to cardiac rehabilitation before discharge [r1]"],
-        precautions: ["No activity with ongoing chest pain or unstable rhythm", "Respect access-site restrictions", "Confirm the medical order to mobilise"],
+        precautions: ["No activity with ongoing chest pain, unstable angina not yet treated and settled, unstable rhythm or decompensated heart failure", "Radial access: no pushing up, weight-bearing or heavy lifting through that wrist for the period ordered (clinical convention)", "Femoral access: stay on bed rest until the ordered time, then watch the groin as you mobilise (clinical convention)", "Confirm the medical order to mobilise"],
         exercises: [
           { name: "Ankle pumps and bed mobility", dosage: "10 reps each hour awake", figure: { pose: "ex-bed-ankle-pump", view: "lateral", props: ["hospital-bed"] } },
-          { name: "Sit out of bed and sit-to-stand", dosage: "2–3 × 5 reps, 2–3 times daily", cues: "Breathe out as you stand", figure: { pose: "ex-sit-to-stand", view: "lateral", props: ["chair"] } },
+          { name: "Sit out of bed and sit-to-stand", dosage: "2–3 × 5 reps, 2–3 times daily", cues: "Breathe out as you stand; do not push off with a wrist used for access", figure: { pose: "ex-sit-to-stand", view: "lateral", props: ["chair"] } },
           { name: "Corridor walking", dosage: "3–5 minutes, 2–4 times daily, very light to light effort", cues: "Able to talk in full sentences" },
           { name: "Stair practice if needed at home", dosage: "One flight before discharge with observations" }
         ],
@@ -293,10 +293,13 @@ export default {
       "Review the latest ECG, troponin trend, blood pressure, heart rate, rhythm and oxygen saturation",
       "Ask about chest pain, breathlessness, dizziness or palpitations since the last review",
       "Check the access site or sternal wound, lines, and anticoagulant or antiplatelet therapy",
+      "Do not exercise, and refer back, with rest pain or unstable angina, new ECG change, uncontrolled arrhythmia, decompensated heart failure, symptomatic severe aortic stenosis, suspected myocarditis, pulmonary embolus or aortic dissection, or acute febrile illness (clinical convention; follow local policy)",
+      "Hold and seek review if resting systolic blood pressure is over 180 or under 90 mmHg, diastolic over 110 mmHg or heart rate over 120 per minute (clinical convention; local limits and medical orders take precedence)",
       "Check blood glucose if diabetic and on glucose-lowering medicine"
     ],
     stopCriteria: [
-      "Chest pain or angina-like symptoms: stop, sit, call the nurse or rapid response team, or an ambulance in the community (clinical convention; follow local policy)",
+      "Chest pain or angina-like symptoms: stop, sit and, in hospital, call the nurse or rapid response team; in the community after a heart attack, call an ambulance (000) if it is severe, worsening or not settling at once (clinical convention; follow local policy)",
+      "While help is coming, ongoing chest pain is treated with sublingual glyceryl trinitrate every 5 minutes for up to three doses if there is no contraindication, and aspirin 300 mg chewed unless contraindicated [r1]; follow your scope, the prescription and the emergency call-taker. Do not give a nitrate with low blood pressure or after a recent erectile dysfunction medicine (phosphodiesterase-5 inhibitor)",
       "Fall in systolic blood pressure with exercise, or marked rise above the agreed limit (clinical convention; follow local policy)",
       "New irregular or very fast rhythm, faintness, confusion, pallor or cold sweat",
       "Oxygen saturation falling below the ordered target, or disproportionate breathlessness"
@@ -304,7 +307,7 @@ export default {
     precautions: [
       "Keep a defibrillator and an emergency plan available in rehabilitation settings",
       "Avoid breath-holding and maximal straining early on",
-      "Protect the radial or femoral access site as ordered",
+      "Protect the radial or femoral access site as ordered; bleeding or expanding swelling: firm pressure and call for help",
       "Falls and bleeding care while on antithrombotic medicines"
     ]
   },

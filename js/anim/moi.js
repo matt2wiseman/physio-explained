@@ -10,8 +10,8 @@
  * Also exported: moiBounds(phase) — union bbox over the whole phase (stable camera framing).
  */
 import { BODY_TARGETS, FORCE_DIRS } from "./catalogue.js";
-import { camera3D, buildBody, drawBody, drawShadow, resolveKeyframes, poseAt, targetFrames, svgEl, fmt, clamp, lerp, EASE, mixc } from "./rig.js";
-import { drawProp, drawEnvironment, placeProp, ENV_IDS, PROP_IDS, SUPPORT_PROPS } from "./props.js";
+import { camera3D, buildBody, drawBody, drawShadow, resolveKeyframes, poseAt, targetFrames, svgEl, fmt, clamp, lerp, EASE, mixc, attachBed, cycleLegs } from "./rig.js";
+import { drawProp, drawEnvironment, placeProp, ENV_IDS, PROP_IDS, SUPPORT_PROPS, CLINIC, CLINIC_FIXED, TREAD_H, placeClinic, autoProps, grip } from "./props.js";
 
 const cache = new WeakMap();
 const sigOf = (ph) => JSON.stringify([camera3D(), ph.view, ph.actors, ph.keyframes, ph.props, ph.environment]);
@@ -50,6 +50,41 @@ function prepare(phase, warn) {
   for (const p of phase.props || []) if (!PROP_IDS.includes(p.type)) warn(`[moi] unknown prop type "${p.type}"`);
   for (const f of phase.forces || []) { if (!BODY_TARGETS.includes(f.at)) warn(`[moi] unknown force target "${f.at}"`); if (f.dir !== undefined && !FORCE_DIRS.includes(f.dir)) warn(`[moi] unknown force dir "${f.dir}"`); }
   for (const h of [...(phase.highlights || []), ...(phase.impacts || [])]) if (!BODY_TARGETS.includes(h.at)) warn(`[moi] unknown target "${h.at}"`);
+  // hospital equipment: bed under the person, belt under the feet, a seat to step away from, limb loss that lasts the whole phase
+  const extra = [];
+  for (const a of actors) {
+    const mine = (phase.props || []).filter((p) => (p.actor || firstId) === a.id), listed = mine.map((p) => p.type), poses = a.kfs.map((k) => k.pose);
+    const plinth = poses.some((p) => p.hints?.plinth), bench = listed.includes("bench");
+    const onBed = listed.includes("hospital-bed") || poses.some((p) => p.rest) || (plinth && !bench);
+    if (onBed) attachBed(poses, view, a.kit, a.facing, { plinth });
+    else {
+      const bi = mine.find((p) => p.type === "bench" && plinth && (p.keyframes?.length === 1)); if (bi) attachBed(poses, view, a.kit, a.facing, { plinth, H: bi.h || 44 });
+      const chairs = (!mine.some((p) => SUPPORT_PROPS.includes(p.type) && (p.attach || !["chair", "wheelchair", "table"].includes(p.type)))) && phase.environment !== "car";
+      const seated = poses.find((p) => p.seat > 0.5 && p.hints?.seatProp !== "car-seat");
+      if (chairs && seated && poses.some((p) => p.seat <= 0.5)) {   // feet stay put, the pelvis travels back to the seat
+        const b = buildBody(seated, view, { kit: a.kit, facing: a.facing }), o = b.place([0, 0, 0]), q = b.place(b.frames.pelvis.a), l = Math.hypot(q[0] - o[0], q[2] - o[2]) || 1, d = [(q[0] - o[0]) / l, (q[2] - o[2]) / l];
+        for (const p of poses) p.off = [-d[0] * 38 * (p.seat || 0), -d[1] * 38 * (p.seat || 0)];
+        a.fixedSeat = true;
+      }
+    }
+    if (listed.includes("treadmill")) for (const p of poses) p.root = { ...p.root, lift: p.root.lift + TREAD_H };
+    if (poses.some((p) => p.amp)) for (const p of poses) if (!p.amp) p.amp = p.rest === "lie" || Math.abs(p.root.rot) > 45 || p.seat > 0.5 ? 1 : 2;   // 2 = walking on a prosthesis
+    const auto = new Set(); for (const p of poses) for (const t of autoProps(p, listed, onBed)) if (!(t === "hospital-bed" && bench)) auto.add(t);
+    for (const t of auto) extra.push({ type: t, actor: a.id, auto: true });
+  }
+  const props = [...(phase.props || []), ...extra];
+  // equipment that stays in the room is placed once, from the keyframe that uses it
+  const want = { table: (p) => p.hints?.table || p.hints?.lean, cup: (p) => p.hints?.table, "static-cycle": (p) => p.cyc, _bedcycle: (p) => p.cyc, _armcycle: (p) => p.hints?.armCycle, _tilt: (p) => p.hints?.tilt, _towel: (p) => p.hints?.towel, _obstacle: (p) => p.hints?.obstacle, "parallel-bars": (p) => p.ik?.R?.some((e) => e.to === "bars") };
+  const fixed = props.map((pr) => {
+    if (!CLINIC.includes(pr.type) || pr.attach || pr.type === "hospital-bed" || pr.keyframes?.length) return null;
+    const a = actors.find((x) => x.id === (pr.actor || firstId)) || actors[0], hasBed = a.kfs.some((k) => k.pose.bed);
+    if (!CLINIC_FIXED.includes(pr.type) || (pr.type === "drip-stand" && !hasBed)) return null;
+    const k = a.kfs.find((q) => want[pr.type]?.(q.pose)) || (hasBed && a.kfs.find((q) => q.pose.rest)) || (a.kfs.find((q) => q.pose.seat > 0.5)) || a.kfs[0];
+    return placeClinic(pr.type, buildBody(k.pose, view, { kit: a.kit, facing: a.facing }), k.pose.hints || {}, { view });
+  });
+  // where the walking frame waits: at the hands of the nearest keyframe that holds it
+  const frames = Object.fromEntries(actors.map((a) => [a.id, a.kfs.filter((k) => k.pose.aid).map((k) => ({ t: k.t, g: ["R", "L"].map((q) => grip(buildBody(k.pose, view, { kit: a.kit, facing: a.facing }), q).p) }))]));
+
   // reference body for environment alignment & seats: first actor at its first seated keyframe (else first keyframe)
   const a0 = actors[0];
   const seatK = a0.kfs.find((k) => k.pose.seat > 0.5) || a0.kfs[0];
@@ -58,12 +93,15 @@ function prepare(phase, warn) {
   actors.forEach((a, i) => {
     const k = a.kfs.find((q) => q.pose.seat > 0.5);
     if (!k) return;
-    const hasSupport = (phase.props || []).some((p) => SUPPORT_PROPS.includes(p.type) && (p.actor || firstId) === a.id);
-    if (hasSupport) return;
+    const mine = props.filter((p) => (p.actor || firstId) === a.id);
+    // an unattached chair is the seat itself
+    if (k.pose.bed || mine.some((p) => SUPPORT_PROPS.includes(p.type) && p.type !== "table" && p.type !== "parallel-bars" && !(p.type === "chair" && !p.attach) && !(p.type === "wheelchair" && a.fixedSeat))) return;
     if (i === 0 && phase.environment === "car" && !camera3D()) return; // the car environment draws its own seat
     const b = i === 0 ? ref : buildBody(k.pose, view, { kit: a.kit, facing: a.facing }).flatView();
-    const pl = placeProp(k.pose.hints?.seatProp || "chair", b, k.pose.hints || {}, { view, seat: true, frames: targetFrames(b) });
-    if (pl) seats.push(pl);
+    const chair = mine.some((p) => p.type === "wheelchair") ? "wheelchair" : mine.some((p) => p.type === "chair") ? "chair" : k.pose.hints?.seatProp || "chair";
+    if (chair === "wheelchair" && !a.fixedSeat) { extra.push({ type: "wheelchair", actor: a.id, auto: true }); props.push({ type: "wheelchair", actor: a.id }); fixed.push(null); return; }   // rolls with the person
+    const pl = placeProp(chair, b, k.pose.hints || {}, { view, seat: true, frames: targetFrames(b) });
+    for (const one of [].concat(pl || [])) seats.push({ ...one, actor: i, fixed: !!a.fixedSeat, depth: b.depth(b.pts.pelvis) });
   });
   // phase extent (for label sizing & moiBounds)
   const dur = Math.max(0.01, phase.duration || 5);
@@ -77,7 +115,7 @@ function prepare(phase, warn) {
   }
   const ext = { x: bx0, y: by0, w: bx1 - bx0, h: by1 - by0 };
   const k = Math.min(800 / (Math.max(ext.w, 60) * 1.3), 450 / (Math.max(ext.h, 60) * 1.35));
-  const out = { sig, view, actors, firstId, ref, refFrames: targetFrames(ref), seats, ext, k };
+  const out = { sig, view, actors, firstId, props, fixed, frames, ref, refFrames: targetFrames(ref), seats, ext, k };
   cache.set(phase, out);
   return out;
 }
@@ -156,6 +194,8 @@ function dropped(pr, P, ai, view, t) {
 function alive(p, t, view) {
   const k = view === "anterior" ? "ant" : "lat", q = { ...p, [k]: { ...p[k] } }, o = q[k], add = (j, v) => { if (typeof o[j] === "number") o[j] += v; };
   const br = Math.sin(t * 2.6), sw = Math.sin(t * 1.1 + 0.6);
+  if (p.cyc > 0.01) { const c = cycleLegs(p.hints?.cycle || "seat", 0.5 + t * 4.2, p.lat.pelvis); for (const j in c) p = { ...p, lat: { ...p.lat, [j]: lerp(p.lat[j], c[j], p.cyc) } }; q.lat = k === "lat" ? Object.assign(o, Object.fromEntries(Object.keys(c).map((j) => [j, p.lat[j]]))) : p.lat; }
+  if (/^parkinson/.test(p.name)) { const tr = 2.4 * Math.sin(t * 29); add("elbowR", tr); add("wristR", -1.6 * tr); add("wristL", 0.5 * tr); }   // rest tremor, worse on one side
   add("trunk", 0.7 * br + 0.5 * sw); add("neck", -0.6 * br + 1.1 * sw); add("shoulderR", 1.0 * br); add("shoulderL", 1.0 * br - 0.4 * sw); add("elbowR", 1.2 * sw); add("elbowL", -1.0 * sw);
   if (p.hints?.desk) { add("wristR", 4 * Math.sin(t * 9)); add("wristL", 4 * Math.sin(t * 8.3 + 1)); }
   return q;
@@ -198,15 +238,31 @@ export function renderMoiFrame(g, phase, t, ctx = {}) {
   bodies.forEach((b, i) => grow({ x0: b.bounds.x0 + dxOf(i), x1: b.bounds.x1 + dxOf(i), y0: b.bounds.y0, y1: b.bounds.y1 }));
 
   // seats (static per phase)
-  for (const pl of P.seats) { if (g3) { props3d.push({ ...pl, actor: 0 }); continue; } try { drawProp(backG, pl.type, pl, { view }); } catch (e) { warn("[moi] seat: " + e.message); } }
+  for (const pl of P.seats) { if (g3) { if (pl.part !== "front") props3d.push(pl.actor === undefined ? { ...pl, actor: 0 } : pl); continue; } try { drawProp(pl.front ? frontG : backG, pl.type, pl, { view }); } catch (e) { warn("[moi] seat: " + e.message); } }
 
   // props
-  for (const pr of phase.props || []) {
-    if (!PROP_IDS.includes(pr.type)) continue;
+  for (const [pi, pr] of P.props.entries()) {
+    if (!PROP_IDS.includes(pr.type) && !pr.auto) continue;
+    if (((pr.type === "chair" && !pr.attach) || (pr.type === "wheelchair" && P.actors[byId[pr.actor || P.firstId] ?? 0].fixedSeat)) && P.actors[byId[pr.actor || P.firstId] ?? 0].kfs.some((q) => q.pose.seat > 0.5)) continue;   // drawn with the seats
     try {
       const ai = byId[pr.actor || P.firstId] ?? 0, body = flats[ai];
       let pl = null;
       const kf = Array.isArray(pr.keyframes) && pr.keyframes.length ? pr.keyframes.slice().sort((a, b) => a.t - b.t) : null;
+      if (CLINIC.includes(pr.type) && !(kf && !kf[0].at && kf[0].x !== undefined && !CLINIC_FIXED.includes(pr.type))) {
+        const cur = bodies[ai]; pl = P.fixed[pi] || placeClinic(pr.type, cur, cur.pose.hints || {}, { view, attach: pr.attach });
+        if (!pl) continue;
+        if (pr.type === "walking-frame" && P.frames[P.actors[ai].id].length && !(cur.pose.aid > 0.995)) { const l = P.frames[P.actors[ai].id]; pl.g = (l.find((q) => q.t >= t) || l[l.length - 1]).g; }
+        if (pr.type === "drip-stand" || pr.type === "monitor") pl = { ...pl, to: placeClinic(pr.type, cur, {}, { view }).to };
+        if (pr.type === "ventilator") pl = { ...pl, face: placeClinic("oxygen-mask", cur, {}, { view }).face };
+        if (pr.type === "static-cycle" || pr.type === "_bedcycle") pl = { ...pl, feet: placeClinic(pr.type, cur, {}, { view }).feet, still: pl.feet };
+        if (pr.type === "hospital-bed") { // its pillow stays where the head lies
+          const a = P.actors[ai], lk = a.kfs.find((q) => q.pose.rest === "lie"); if (!pl.head && lk) { const b0 = a.pillowRef ||= placeClinic("hospital-bed", buildBody(lk.pose, view, { kit: a.kit, facing: a.facing }), {}, { view }).head; pl = { ...pl, head: { ...b0, y: 0 } }; }
+          const c = pl.bed; for (const s1 of [-c.Lh - 5, c.Lf + 5]) for (const n1 of [-c.hw, c.hw]) for (const y1 of [0, c.H + 16]) { const w = cur.pr3([c.o[0] + c.ax[0] * s1 + c.nx[0] * n1, y1, c.o[1] + c.ax[1] * s1 + c.nx[1] * n1]); grow({ x0: w[0], x1: w[0], y0: w[1], y1: w[1] }); }
+        }
+        if (g3) { props3d.push({ ...pl, actor: ai, attach: pr.attach }); continue; }
+        const mid = view === "anterior" ? pl.pel[0] : -pl.pel[2]; for (const part of ["back", "front"]) grow(drawProp(part === "front" ? frontG : backG, pr.type, { ...pl, mid, part }, { view, t }));
+        continue;
+      }
       if (kf && (!pr.attach || t >= kf[0].t)) {
         const posOf = (q) => {
           if (q.at && frames[ai][q.at]) return [frames[ai][q.at].p[0], frames[ai][q.at].p[1]];

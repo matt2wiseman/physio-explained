@@ -179,14 +179,14 @@ export default {
       { name: "Anticoagulation", description: "The core treatment: it limits extension and recurrence [r1]. CHEST guidance covers choice and duration [r8]. For physio this means bleeding and falls precautions.", evidence: "strong", recommendation: "recommended", refs: ["r1", "r8"] },
       { name: "Catheter-directed thrombolysis", description: "Added to anticoagulation for proximal DVT it did not lower post-thrombotic syndrome (47% v 48%) and caused more major bleeding (1.7% v 0.3%); moderate-to-severe cases were fewer [r9]. Selected cases only.", evidence: "moderate", recommendation: "not-recommended", refs: ["r9"] },
       { name: "Inferior vena cava filter", description: "Considered by the medical team when anticoagulation cannot be given. It does not treat the leg clot.", evidence: "expert-opinion", recommendation: "consider", refs: [] },
-      { name: "Intermittent pneumatic compression for prevention", description: "In immobile people after stroke it reduced proximal DVT (8.5% v 12.1%), with more skin breaks [r10]. Do not apply to a leg with known DVT without medical advice.", evidence: "strong", recommendation: "recommended", refs: ["r10"] }
+      { name: "Intermittent pneumatic compression for prevention", description: "In immobile people after stroke it reduced proximal DVT (8.5% v 12.1%), with more skin breaks [r10]. Check the arterial supply first, and do not apply to a leg with known DVT without medical advice.", evidence: "strong", recommendation: "recommended", refs: ["r10"] }
     ],
     physio: [
       { name: "Screening and risk assessment", description: "Check risk and symptoms in every setting [r2], and refer the same day when DVT is possible.", evidence: "moderate", recommendation: "recommended", refs: ["r2"] },
       { name: "Early mobility for prevention", description: "Walking, sitting out and active leg exercise alongside prescribed mechanical or drug prophylaxis, as the APTA guideline addresses prevention [r2].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r2"] },
-      { name: "Early ambulation once anticoagulated", description: "Compared with bed rest, early walking was not associated with more new PE, clot progression or DVT-related death in 13 studies, and helped acute pain in those with moderate or severe pain [r11]. Confirm the drug has been given and is active before starting.", evidence: "moderate", recommendation: "recommended", refs: ["r11", "r2"] },
+      { name: "Early ambulation once anticoagulated", description: "Compared with bed rest, early walking was not associated with more new PE, clot progression or DVT-related death in 13 studies, and helped acute pain in those with moderate or severe pain [r11]. Start once anticoagulation has reached a therapeutic level and the person is haemodynamically stable with no signs of PE (clinical convention; follow local policy).", evidence: "moderate", recommendation: "recommended", refs: ["r11", "r2"] },
       { name: "Exercise training for post-thrombotic syndrome", description: "A six-month supervised program improved venous quality of life in a pilot trial of 43 people; the change in Villalta score was not significant [r7].", evidence: "limited", recommendation: "consider", refs: ["r7"] },
-      { name: "Routine elastic compression stockings to prevent post-thrombotic syndrome", description: "A placebo-controlled trial found no prevention after a first proximal DVT [r12]. Stockings may still be tried for symptom relief after arterial supply is checked.", evidence: "moderate", recommendation: "not-recommended", refs: ["r12"] },
+      { name: "Routine elastic compression stockings to prevent post-thrombotic syndrome", description: "A placebo-controlled trial found no prevention after a first proximal DVT [r12]. Compression may still be used for pain and swelling; a consensus statement holds that acute DVT itself is not a contraindication, but severe arterial disease is [r13].", evidence: "moderate", recommendation: "not-recommended", refs: ["r12", "r13"] },
       { name: "Massage of the affected leg", description: "Avoid deep massage over a suspected or recent clot because of concern about dislodging it.", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
     ],
     education: [
@@ -256,7 +256,8 @@ export default {
   safety: {
     beforeTreatment: [
       "Check the diagnosis, clot site, imaging and any activity orders.",
-      "Confirm the anticoagulant has been given and is in its active period, or that the team has another plan (clinical convention; follow local policy).",
+      "Confirm the anticoagulant has been given and has reached a therapeutic level, with no missed doses; the waiting time differs between drugs (clinical convention; follow local policy).",
+      "If anticoagulation is not being given or is interrupted (for example with a vena cava filter or active bleeding), get a specific medical decision before mobilising (clinical convention; follow local policy).",
       "Check respiratory rate, heart rate, blood pressure, oxygen saturation and new chest symptoms.",
       "Check platelets, haemoglobin, coagulation and bleeding signs as relevant."
     ],
@@ -270,7 +271,7 @@ export default {
       "Anticoagulation: manage falls risk and avoid forceful or high-impact techniques.",
       "No deep massage or vigorous passive stretching of an acutely affected leg.",
       "Do not apply pneumatic compression to a leg with known or suspected DVT without medical agreement.",
-      "Check arterial circulation before any compression garment."
+      "Check arterial circulation before any compression. Do not apply sustained compression stockings or elastic bandages with an ankle-brachial index below 0.6, ankle pressure below 60 mmHg or toe pressure below 30 mmHg [r13]."
     ]
   },
 
@@ -305,7 +306,8 @@ export default {
     { id: "r9", citation: "Vedantham S, Goldhaber SZ, Julian JA, et al. Pharmacomechanical Catheter-Directed Thrombolysis for Deep-Vein Thrombosis. N Engl J Med. 2017;377(23):2240-2252.", pmid: "29211671", doi: "10.1056/NEJMoa1615066", type: "rct", year: 2017 },
     { id: "r10", citation: "CLOTS (Clots in Legs Or sTockings after Stroke) Trials Collaboration, Dennis M, Sandercock P, et al. Effectiveness of intermittent pneumatic compression in reduction of risk of deep vein thrombosis in patients who have had a stroke (CLOTS 3): a multicentre randomised controlled trial. Lancet. 2013;382(9891):516-24.", pmid: "23727163", doi: "10.1016/S0140-6736(13)61050-8", type: "rct", year: 2013 },
     { id: "r11", citation: "Liu Z, Tao X, Chen Y, et al. Bed rest versus early ambulation with standard anticoagulation in the management of deep vein thrombosis: a meta-analysis. PLoS One. 2015;10(4):e0121388.", pmid: "25860350", doi: "10.1371/journal.pone.0121388", type: "meta-analysis", year: 2015 },
-    { id: "r12", citation: "Kahn SR, Shapiro S, Wells PS, et al. Compression stockings to prevent post-thrombotic syndrome: a randomised placebo-controlled trial. Lancet. 2014;383(9920):880-8.", pmid: "24315521", doi: "10.1016/S0140-6736(13)61902-9", type: "rct", year: 2014 }
+    { id: "r12", citation: "Kahn SR, Shapiro S, Wells PS, et al. Compression stockings to prevent post-thrombotic syndrome: a randomised placebo-controlled trial. Lancet. 2014;383(9920):880-8.", pmid: "24315521", doi: "10.1016/S0140-6736(13)61902-9", type: "rct", year: 2014 },
+    { id: "r13", citation: "Rabe E, Partsch H, Morrison N, et al. Risks and contraindications of medical compression treatment - A critical reappraisal. An international consensus statement. Phlebology. 2020;35(7):447-460.", pmid: "32122269", doi: "10.1177/0268355520909066", type: "consensus-statement", year: 2020 }
   ],
 
   animation: {

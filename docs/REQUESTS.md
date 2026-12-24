@@ -157,3 +157,11 @@ Append one line per request: `- [from <agent> → owner <agent/QC>] <what you ne
 - [from C7 → anim owner] lungs-anterior/upper-airway organ pages: copd, asthma, breathing-pattern-disorder and inducible-laryngeal-obstruction animations are validated but not render-checked.
 
 - N7: PPPD (content/injuries/vestibular/persistent-postural-perceptual-dizziness.js) has no micro phase because no MICRO_TISSUES entry fits a functional disorder with no tissue damage; the validator warns. Optional: add a sensory-reweighting / "brain network" micro tissue.
+
+## P1 (platform, categories) → head of QC / content leads
+- docs/ARCHITECTURE.md: please document `#library.<category>` and `#library.<category>.<region or area>` (category = musculoskeletal, neurological, cardiorespiratory, hospital) and the `safety` section anchor `#injury.<id>.safety`.
+- Content: `bppv`, `cervicogenic-dizziness`, `concussion` and `persisting-post-concussion-symptoms` are neurological but filed under region `head-face`, and `cervicogenic-headache` under `cervical`, so they do not appear in the Vestibular, Stroke & brain or Headache groups. Consider moving their region.
+- Animation: `copd` requests assets/3d/scene-lungs-anterior.bin, js/anim/scenes/lungs-anterior.js and js/anim/gl/tissue/airway.js, which returned 404 when tested.
+
+## E3 (close-up renderer) requests
+- [from E3 → E1] heart-anterior `proximalLAD` (1.97, -1.86, 5.04) sits on the tip of a small side branch of `leftAnteriorDescending` (u ≈ 0.66), so plaque, clot and stent appear on a twig. Please move it to the front trunk just below the left atrial appendage (visible trunk near x ≈ 3.3, y ≈ 0).

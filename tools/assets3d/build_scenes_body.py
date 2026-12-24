@@ -76,14 +76,16 @@ HEART = {}
 def heart():
     """Myocardium as one solid with walls; labels for the four chambers and the septum; blood cavities."""
     if HEART: return HEART
-    G = Grid((-5, 121.5, .5), (9.7, 137.5, 14.8), .1); g = {k: geom(n) for k, n in C4.items()}; X = G.solid(join(*g.values())); w = (X - .5) * .3; D = {k: G.dist(q) for k, q in g.items()}
+    G = Grid((-5, 120.5, .5), (9.7, 141.2, 14.8), .1); g = {k: geom(n) for k, n in C4.items()}; X = G.solid(join(*g.values())); w = (X - .5) * .3; D = {k: G.dist(q) for k, q in g.items()}
     one = {k: G.solid(q) for k, q in g.items()}; cav = {k: ndi.binary_opening(one[k] < -.22, iterations=2) & (X < .4) for k in one}
     HEART.update(G=G, w=w, D=D, cav=cav, one=one); return HEART
+def heart_hull(H):
+    full = H["w"] > 0
+    for k in H["cav"]: full = full | H["cav"][k]
+    full = ndi.binary_closing(full, iterations=3); return full, np.maximum(H["w"], (ndi.gaussian_filter(full.astype(float), .8) - .5) * .25)
 @scene
 def heart_anterior(s):
-    H = heart(); G, w = H["G"], H["w"]; names = dict(LV="leftVentricle", RV="rightVentricle", LA="leftAtrium", RA="rightAtrium"); full = ndi.binary_fill_holes(w > 0) if False else w > 0
-    for k in H["cav"]: full = full | H["cav"][k]
-    full = ndi.binary_closing(full, iterations=3); hull = np.maximum(w, (ndi.gaussian_filter(full.astype(float), .8) - .5) * .25); keys = list(names); lab = np.argmin([H["D"][k] for k in keys], 0)
+    H = heart(); full, hull = heart_hull(H); G = H["G"]; names = dict(LV="leftVentricle", RV="rightVentricle", LA="leftAtrium", RA="rightAtrium"); keys = list(names); lab = np.argmin([H["D"][k] for k in keys], 0)
     for i, k in enumerate(keys): sel = (ndi.gaussian_filter((lab == i).astype(float), 1.) - .46) * .3; s.add(names[k], body(G, np.minimum(hull, sel)), kind="myocardium", target=.1, maxf=15000 if k[1] == "V" else 9000)
     s.add("aorta", ["C:ascending_aorta", "C:aortic_arch", "C:brachiocephalic_trunk", "C:left_common_carotid_artery", "C:left_subclavian_artery", "C:thoracic_aorta"], kind="artery", keep=lambda q: q[:, 1] < 141.4, axis=(v(1.2, 131, 8), v(1.8, 122, 2.5)), target=.13, maxf=10000)
     s.add("pulmonaryTrunk", cut(geom("C:pulmonary_trunk", "C:bifurcation_of_pulmonary_trunk", "C:left_pulmonary_artery", "C:right_pulmonary_artery"), (v(-1, .5, 0), v(6.6, 134, 0)), (v(1, 0, 0), v(-3.6, 0, 0))), kind="vein", axis=(v(2.8, 132.4, 10), v(3, 135, 5)), target=.13)
@@ -95,7 +97,7 @@ def heart_anterior(s):
     s.write(OUT, (.12, .04, 1), v(2.2, 131.4, 8), 31, dict(proximalLAD=front("leftAnteriorDescending", 4.3, 130.6), midRCA=front("rightCoronaryArtery", -.6, 128.6), proximalCircumflex=f("circumflexArtery", (4.2, 131.9, 7.8)), anteriorWall=front("leftVentricle", 5.9, 128.3), apex=s.ext("leftVentricle", unit(v(.55, -.6, .55))), inferiorWall=s.ext("leftVentricle", In), sinoatrialNode=front("rightAtrium", -2.2, 133.6), leftAtrialAppendage=s.ext("leftAtrium", unit(v(.5, .1, 1))),
         aorticRoot=v(1.1, 131.6, 9.2), ascendingAorta=front("aorta", .3, 134), aorticArch=front("aorta", 1.7, 138.8), rightVentricleApex=front("rightVentricle", 4.4, 125.2), sternumMid=front("sternum", 0, 130.5)))
 
-CUT = [(-4, 137, 7.4), (-4, 131, 8), (-4, 125, 8), (-1.8, 137, 7.4), (-1.6, 133, 8), (-1.4, 129, 8.4), (-1.2, 125, 8.8), (.4, 133.6, 7.8), (.8, 131.4, 8.1), (.9, 129, 10), (1.2, 125, 10.8), (2.6, 134, 9.8), (2.7, 131.6, 10.3), (2.8, 128.6, 10.8), (3.6, 125.5, 10.4), (4.6, 131.6, 6.6), (4.6, 134, 6.4), (5, 129.8, 7.6), (5.3, 127.5, 8.6), (6, 125, 9), (7, 128, 8), (6.6, 131, 6.4), (9, 128, 7.4), (9, 134, 6), (1.2, 138, 7.2), (4, 138, 6), (0, 122, 9), (7, 122, 9)]
+CUT = [(-4, 136.6, 7.4), (-4, 131, 8), (-4, 125, 8), (-1.8, 136.6, 7.4), (-1.6, 133, 8), (-1.4, 129, 8.4), (-1.2, 125, 8.8), (.4, 133.6, 7.8), (.8, 131.4, 8.1), (.9, 129, 10), (1.2, 125, 10.8), (2.6, 134, 9.8), (2.7, 131.6, 10.3), (2.8, 128.6, 10.8), (3.6, 125.5, 10.4), (4.8, 131.8, 4.4), (5.6, 133.2, 4.6), (3.7, 134.2, 6.6), (5, 135.6, 6), (5, 129.9, 6.2), (5.3, 127.5, 8.6), (6, 125, 9), (7, 128, 8), (6.6, 131, 5.6), (9, 128, 7.4), (9, 134, 6), (1.2, 136.6, 7.4), (4, 137, 7), (-2, 139, 12), (1.5, 139, 12), (4, 139.5, 12), (0, 122, 9), (7, 122, 9)]
 @scene
 def heart_chambers(s):
     H = heart(); G, w, cav, one = H["G"], H["w"], H["cav"], H["one"]; q = np.array(CUT, float); rb = RBFInterpolator(q[:, :2], q[:, 2], smoothing=.6, kernel="thin_plate_spline"); f = lambda p, o=0.: rb(np.asarray(p)[:, :2]) + o - np.asarray(p)[:, 2]
@@ -103,17 +105,40 @@ def heart_chambers(s):
     pap = {"LV": ["C:inferior_papillary_muscle_of_left_ventricle"], "RV": ["C:anterior_papillary_muscle_of_right_ventricle", "C:inferior_papillary_muscle_of_right_ventricle", "C:septal_papillary_muscle_of_right_ventricle"]}; pf = {k: (G.solid(join(*[geom(n) for n in q])) - .5) * .3 for k, q in pap.items()}
     sep = (dl < 1.35) & (dr < 1.35) & (G.Y < 131.2); keys = ["LV", "RV", "LA", "RA"]; lab = np.argmin([D[k] for k in keys], 0); lab[sep] = 4; soft = lambda m: (ndi.gaussian_filter(m.astype(float), 1.1) - .48) * .4
     for i, (k, n) in enumerate(dict(LV="leftVentricleWall", RV="rightVentricleWall", LA="leftAtrium", RA="rightAtrium", SE="septum").items()):
-        x = np.minimum(w, soft(lab == i)); x = np.maximum(x, pf[k]) if k in pf else x; s.add(n, body(G, np.minimum(x, fz)), kind="myocardium", target=.1, maxf=14000 if i < 2 else 9000)
+        x = np.minimum(w, soft(lab == i)); x = np.maximum(x, pf[k]) if k in pf else x; s.add(n, body(G, np.minimum(x, fz)), kind="myocardium", target=.1, maxf=11500 if i < 2 else 7500)
     shell = lambda g, t=.12: body(G, np.minimum(t - G.dist(g), fz), it=4)
-    s.add("aorta", shell(cut(geom("C:ascending_aorta", "C:aortic_arch", "C:brachiocephalic_trunk", "C:left_common_carotid_artery", "C:left_subclavian_artery", "C:thoracic_aorta"), (Su, (0, 122, 0)))), kind="artery", axis=(v(1.2, 131, 8), v(1.8, 122, 2.5)), target=.1, maxf=11000)
-    s.add("pulmonaryTrunk", shell(cut(geom("C:pulmonary_trunk", "C:bifurcation_of_pulmonary_trunk", "C:left_pulmonary_artery", "C:right_pulmonary_artery"), (v(-1, .5, 0), v(6.6, 134, 0)), (v(1, 0, 0), v(-3.6, 0, 0)))), kind="vein", axis=(v(2.8, 132.4, 10), v(3, 135, 5)), target=.1)
-    s.add("venaCava", shell(geom("C:superior_vena_cava", "C:inferior_vena_cava_thoracic_part")), kind="vein", axis=(v(-1.6, 138, 7), v(-1.4, 121, 7)), target=.1); s.add("pulmonaryVeins", ["C:left_superior_pulmonary_vein", "C:left_inferior_pulmonary_vein", "C:right_superior_pulmonary_vein", "C:right_inferior_pulmonary_vein"], kind="artery", target=.1)
-    leaf = lambda i, names, o=.35, **k: s.add(i, cut(geom(*names), (lambda V: f(V, o), None)), kind="valve", target=.06, maxf=9000, **k)
+    s.add("aorta", shell(cut(geom("C:ascending_aorta", "C:aortic_arch", "C:brachiocephalic_trunk", "C:left_common_carotid_artery", "C:left_subclavian_artery", "C:thoracic_aorta"), (Su, (0, 121.2, 0)))), kind="artery", axis=(v(1.2, 131, 8), v(1.8, 122, 2.5)), target=.1, maxf=11000)
+    s.add("pulmonaryTrunk", shell(cut(geom("C:pulmonary_trunk", "C:bifurcation_of_pulmonary_trunk", "C:left_pulmonary_artery", "C:right_pulmonary_artery"), (v(-1, .35, 0), v(4.4, 134, 0)), (v(1, 0, 0), v(-3.6, 0, 0)))), kind="vein", axis=(v(2.8, 132.4, 10), v(3, 135, 5)), target=.1)
+    s.add("venaCava", shell(join(cut(geom("C:superior_vena_cava", "C:left_brachiocephalic_vein", "C:right_brachiocephalic_vein"), (Su, (0, 134.3, 0)), (In, (0, 140.8, 0))), cut(geom("C:inferior_vena_cava_thoracic_part"), (In, (0, 124.7, 0))))), kind="vein", axis=(v(-1.6, 138, 7), v(-1.4, 121, 7)), target=.1); s.add("pulmonaryVeins", ["C:left_superior_pulmonary_vein", "C:left_inferior_pulmonary_vein", "C:right_superior_pulmonary_vein", "C:right_inferior_pulmonary_vein"], kind="artery", target=.1)
+    leaf = lambda i, names, o=.35, **k: s.add(i, cut(geom(*names), (lambda V: f(V, o), None)), kind="valve", target=.06, maxf=6000, **k)
     leaf("aorticValve", ["C:left_coronary_leaflet", "C:right_coronary_leaflet", "C:non_coronary_leaflet"], .5); leaf("pulmonaryValve", ["C:left_semilunar_leaflet_of_pulmonary_valve", "C:anterior_semilunar_leaflet_of_pulmonary_valve", "C:right_semilunar_leaflet_of_pulmonary_valve"], .5); leaf("mitralValve", ["C:posterior_leaflet_of_left_atrioventricular_valve"], 3.); leaf("tricuspidValve", ["C:inferior_leaflet_of_right_atrioventricular_valve", "C:septal_leaflet_of_right_atrioventricular_valve"], 3.)
     for k, n in (("LV", "leftVentricleCavity"), ("RV", "rightVentricleCavity")): s.add(n, body(G, np.minimum((ndi.gaussian_filter(cav[k].astype(float), 1.5) - .5) * .4, fz - .1)), kind="fluid", target=.2, maxf=6000, ghost=0.)
     zf = lambda x, y, o=0.: v(x, y, float(rb([[x, y]])[0]) + o); lead = [v(-1.8, 138, 7), v(-1.7, 135, 7.1), v(-1.5, 131.5, 7.4), v(-.7, 128.9, 8.2), v(.9, 127.4, 9.6), v(2.4, 126.2, 10.6), v(4.1, 125.2, 11.0)]
     s.add("pacingLead", band(lead, .16, .16, flare=0, n=90), kind="metal", axis=(lead[0], lead[-1]), target=.06, ghost=0.); c = lambda i: s.V(i).mean(0); cc = lambda k: G.lo + np.argwhere(cav[k]).mean(0) * G.h
-    s.write(OUT, (.05, .03, 1), v(2.2, 130.4, 7), 31, dict(leftVentricleCentre=cc("LV"), rightVentricleCentre=cc("RV"), septumMid=s.on("septum", c("septum") + An), atrialSeptum=zf(.1, 130.3, -.4), ventricularSeptum=zf(1.9, 130.2, -.2), sinoatrialNode=zf(-2.6, 133.8), atrioventricularNode=zf(.1, 128.3, -.4), aorticValveCentre=c("aorticValve"), mitralValveCentre=c("mitralValve"), leftAtrialAppendage=v(5.6, 131.8, 7), outflowTract=v(2.1, 129.9, 7.6)))
+    s.write(OUT, (.05, .03, 1), v(2.2, 131.2, 7), 32.5, dict(leftVentricleCentre=cc("LV"), rightVentricleCentre=cc("RV"), septumMid=s.on("septum", c("septum") + An), atrialSeptum=zf(.1, 130.3, -.4), ventricularSeptum=zf(1.9, 130.2, -.2), sinoatrialNode=zf(-2.6, 133.8), atrioventricularNode=zf(.1, 128.3, -.4), aorticValveCentre=c("aorticValve"), mitralValveCentre=c("mitralValve"), leftAtrialAppendage=s.on("leftAtrium", v(5.1, 132, 6)), outflowTract=v(2.1, 129.9, 7.6)))
+
+# ---------------------------------------------------------------- lungs
+def names(sy, *words, no=()): return [sy + ":" + k.split(".")[1] for k in sorted(A.S) if k.startswith(SYS[sy] + ".") and any(w in k for w in words) and not any(w in k for w in no)]
+def both(*n): return [x + t for x in n for t in ("_r", "_l")]
+ORD = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth"]
+def ribs(a=0, b=12, sides=("_r", "_l"), cc=True): return [f"S:{o}_rib{t}" for o in ORD[a:b] for t in sides] + [f"S:costal_cartilage_of_{o}_rib{t}" for i, o in enumerate(ORD[:10]) if a <= i < b and cc for t in sides]
+LOBES = dict(rightUpperLobe="superior_lobe_of_right_lung", rightMiddleLobe="middle_lobe_of_right_lung", rightLowerLobe="inferior_lobe_of_right_lung", leftUpperLobe="superior_lobe_of_left_lung", leftLowerLobe="inferior_lobe_of_left_lung")
+@scene
+def lungs_anterior(s):
+    for i, n in LOBES.items(): s.add(i, "V:" + n, kind="lung", target=.4, maxf=8500, ghost=.5)
+    s.add("trachea", "V:trachea", kind="airway", axis=(v(0, 146, 7), v(0, 136, 4)), target=.15, maxf=7000); s.add("mainBronchi", ["V:right_main_bronchus", "V:left_main_bronchus", "V:intermediate_bronchus_r"], kind="airway", axis=(v(0, 137, 4), v(4.6, 132, 3)), target=.12)
+    s.add("bronchialTree", names("V", "bronchus", no=("main", "intermediate")), kind="airway", axis=(v(0, 135, 4), v(-6, 119, 0)), target=.14, maxf=17000)
+    arts = ["C:pulmonary_trunk", "C:bifurcation_of_pulmonary_trunk", "C:left_pulmonary_artery", "C:right_pulmonary_artery"] + names("C", "artery_of_left_lung", "artery_of_right_lung"); s.add("pulmonaryArteries", arts, kind="vein", axis=(v(2.8, 132, 10), v(-7, 120, 0)), target=.14, maxf=15000)
+    s.add("pulmonaryVeins", names("C", "vein_of_left_lung", "vein_of_right_lung", "pulmonary_vein"), kind="artery", axis=(v(1, 131, 4), v(-7, 120, 0)), target=.14, maxf=12000, ghost=0.)
+    H = heart(); s.add("heart", body(H["G"], heart_hull(H)[1]), kind="myocardium", target=.2, maxf=9000, ghost=.55)
+    for sd, i, t in (("right", "rightPleuralSpace", -1), ("left", "leftPleuralSpace", 1)):
+        G = Grid((-15 if t < 0 else -.5, 114.5, -5), (.5 if t < 0 else 15, 145.5, 17.5), .3); full = np.max([G.solid(geom("V:" + n)) for k, n in LOBES.items() if k.startswith(sd)], 0) > .5; full = ndi.binary_closing(np.pad(full, 6), iterations=5)[6:-6, 6:-6, 6:-6]
+        s.add(i, body(G, ndi.gaussian_filter(np.clip(.4 - G.edt(full), -1, 1), 1.2)), kind="fluid", target=.4, maxf=7000, ghost=0.)
+    s.add("diaphragm", "M:diaphragm", kind="muscle", axis=(v(0, 125, 5), v(-12, 112, 2)), target=.4, maxf=10000); s.add("ribs", ribs(), target=.3, maxf=26000, ghost=0.)
+    s.add("intercostals", both("M:external_intercostal_muscles", "M:internal_intercostal_muscles"), kind="muscle", axis=(v(0, 143, 0), v(0, 112, 0)), target=.4, maxf=14000, ghost=0.)
+    ap = lambda i: s.ext(i, Su); br = lambda n: A.get("V:" + n)[0].mean(0); D = s.V("diaphragm"); dome = D[D[:, 0] < -4]; dome = dome[np.argmax(dome[:, 1])]; cp = lambda i, t: s.ext(i, unit(v(t, -1.1, .1)), (v(t * 12, 118, 4), 6)); up = s.V("rightUpperLobe"); rb = A.get("S:sixth_rib")[0]
+    s.write(OUT, (0, 0, 1), v(0, 130.6, 5), 56, dict(carina=v(0, 136.4, 3.9), rightLowerBronchus=br("right_inferior_lobar_bronchus"), leftLowerBronchus=br("left_inferior_lobar_bronchus"), rightBase=v(-7.5, 120.5, 4), leftBase=v(7.5, 120, 4), rightApex=ap("rightUpperLobe"), leftApex=ap("leftUpperLobe"), rightHilum=v(-3.2, 132.5, 4), leftHilum=v(4.2, 132.6, 4),
+        rightPulmonaryArtery=A.get("C:right_pulmonary_artery")[0].mean(0), leftPulmonaryArtery=v(4.6, 134.8, 5), saddle=v(2.4, 134.8, 7), rightCostophrenicAngle=cp("rightLowerLobe", -1), leftCostophrenicAngle=cp("leftLowerLobe", 1), rightDome=dome, peripheralNodule=v(-9.3, 136, 7), ribFractureSite=rb[np.argmin(rb[:, 0])]), budget=70000)
 
 for n, f in B.items():
     if ONLY and n not in ONLY: continue

@@ -15,7 +15,7 @@ export default {
     { label: "Key test", value: "Ankle-brachial index (ABI); 0.90 or lower indicates PAD" },
     { label: "Key treatment", value: "Walking exercise into moderate leg discomfort, ideally supervised, plus cardiovascular risk reduction" },
     { label: "Classic symptom", value: "Calf pain on walking that settles with rest, though only a minority have it" },
-    { label: "Incidence", value: "About 202 million people worldwide were living with PAD in 2010" },
+    { label: "Prevalence", value: "About 202 million people worldwide were living with PAD in 2010" },
     { label: "Emergency", value: "Sudden cold, pale, painful or numb limb; rest pain, ulcers or gangrene need urgent vascular review" }
   ],
   overview: "Peripheral arterial disease (PAD) is atherosclerotic narrowing of the arteries supplying the legs. It is a marker of disease throughout the arterial system, so the risk of heart attack, stroke and death is raised even in people without leg symptoms [r1]. It ranges from no symptoms, through walking-related leg symptoms, to chronic limb-threatening ischaemia and acute limb ischaemia, which guidelines manage as distinct presentations [r2].\n\nOnly a minority of people have classic claudication; many describe atypical leg symptoms, and walking ability declines even without any [r1]. That makes physiotherapists important both for finding the condition and for delivering exercise, which improves pain-free and maximum walking distance [r3].",
@@ -137,8 +137,8 @@ export default {
     neuro: ["Foot sensation (especially with diabetes)", "Screen the lumbar spine where symptoms suggest neurogenic claudication"],
     functional: ["Six-minute walk or graded treadmill test recording onset of pain and maximum distance", "Balance and falls screen"],
     specialTests: [
-      { name: "Ankle-brachial index", purpose: "Confirm arterial disease", procedure: "Doppler systolic pressure at each ankle divided by the higher arm pressure, at rest, using a standardised method [r7].", positive: "0.90 or lower indicates PAD [r1,r4]. A very high value suggests stiff, incompressible arteries and needs another test.", refs: ["r1", "r4", "r7"] },
-      { name: "Exercise ankle-brachial index", purpose: "Detect disease when the resting value is normal but symptoms fit", procedure: "Repeat pressures after treadmill walking.", positive: "A clear fall in ankle pressure after exercise.", refs: [] },
+      { name: "Ankle-brachial index", purpose: "Confirm arterial disease", procedure: "Doppler systolic pressure at each ankle divided by the higher arm pressure, at rest, using a standardised method [r7].", positive: "0.90 or lower indicates PAD [r1,r2,r4]; 0.91–0.99 is borderline, 1.00–1.40 normal, and above 1.40 means the arteries cannot be compressed, so toe pressures are needed [r2].", refs: ["r1", "r2", "r4", "r7"] },
+      { name: "Exercise ankle-brachial index", purpose: "Detect disease when the resting value is normal but symptoms fit", procedure: "Repeat pressures after treadmill walking.", positive: "A clear fall in ankle pressure after exercise; the guideline advises this test when symptoms fit but the resting ABI is above 0.90 and not above 1.40 [r2].", refs: ["r2"] },
       { name: "Graded treadmill or six-minute walk test", purpose: "Measure capacity and set the program", procedure: "Record distance or time to first pain, to stopping, and total.", positive: "Early symptom onset and reduced distance; repeat to track change.", refs: [] }
     ],
     clinicalRules: [],
@@ -151,7 +151,7 @@ export default {
     imaging: [
       { modality: "Duplex ultrasound", indication: "Locate disease and follow grafts or stents", findings: "Flow velocity changes and occlusions." },
       { modality: "CT or MR angiography", indication: "Planning revascularisation", findings: "Map of stenoses and run-off." },
-      { modality: "Toe pressures", indication: "Incompressible ankle arteries, diabetes or wounds", findings: "Better estimate of foot perfusion." }
+      { modality: "Toe pressures", indication: "ABI above 1.40, or suspected limb-threatening ischaemia", findings: "A toe-brachial index of 0.70 or less is abnormal; toe pressure below 30 mmHg reflects severe ischaemia [r2]." }
     ]
   },
 
@@ -164,8 +164,8 @@ export default {
     { name: "Venous disease", id: "chronic-venous-insufficiency", distinguishing: "Heaviness and swelling, ulcers around the gaiter area, eased by elevation." }
   ],
   redFlags: [
-    "Sudden painful, pale, pulseless, cold, numb or weak limb: acute limb ischaemia. Call an ambulance; do not exercise or heat the limb.",
-    "Rest pain, new ulcer or gangrene: chronic limb-threatening ischaemia. Arrange urgent vascular review [r2].",
+    "Sudden painful, pale, pulseless, cold, numb or weak limb: acute limb ischaemia, a vascular emergency [r2]. Call an ambulance, or the rapid response team on a ward; do not exercise, compress or heat the limb. Not every sign need be present.",
+    "Ischaemic rest pain, non-healing ulcer or gangrene: chronic limb-threatening ischaemia, usually defined by symptoms for more than 2 weeks [r2]. Do not wait 2 weeks: arrange urgent vascular review for new rest pain or tissue loss.",
     "A hot, swollen, discharging foot wound or fever, especially with diabetes: same-day medical care.",
     "Chest pain, breathlessness out of proportion or new neurological signs during exercise: stop and call an ambulance."
   ],
@@ -251,7 +251,7 @@ export default {
     ],
     precautions: [
       "Defer exercise training with foot ulcers or rest pain, or before planned revascularisation, until treated and stable [r1].",
-      "No heat packs or tight compression on an ischaemic foot unless the vascular team agrees.",
+      "No heat packs on an ischaemic foot. No sustained compression (stockings or elastic bandages) with an ABI below 0.6, ankle pressure below 60 mmHg or toe pressure below 30 mmHg [r11]; with an ABI below 0.9, any compression needs close skin and circulation checks [r11]. Some local policies set stricter cut-offs, and an ABI above 1.40 cannot be relied on [r2].",
       "Antithrombotic medicines raise bleeding risk; manage falls.",
       "Beta-blockers change heart rate targets; use perceived exertion."
     ]
@@ -271,7 +271,7 @@ export default {
   clinicalPearls: [
     "Ask about slowing down or giving up activities, not only about pain.",
     "A normal resting ABI with a convincing history needs an exercise test.",
-    "Pain-free strolling is safe but not the training dose.",
+    "Pain-free strolling is not the training dose [r6].",
     "A sudden change in claudication distance is a referral, not a progression problem."
   ],
   related: ["deep-vein-thrombosis", "aortic-aneurysm-dissection", "lumbar-spinal-stenosis", "chronic-venous-insufficiency"],
@@ -286,7 +286,8 @@ export default {
     { id: "r7", citation: "Aboyans V, Criqui MH, Abraham P, et al. Measurement and interpretation of the ankle-brachial index: a scientific statement from the American Heart Association. Circulation. 2012;126(24):2890-909.", pmid: "23159553", doi: "10.1161/CIR.0b013e318276fbcb", type: "consensus-statement", year: 2012 },
     { id: "r8", citation: "Murphy TP, Cutlip DE, Regensteiner JG, et al. Supervised exercise versus primary stenting for claudication resulting from aortoiliac peripheral artery disease: six-month outcomes from the claudication: exercise versus endoluminal revascularization (CLEVER) study. Circulation. 2012;125(1):130-9.", pmid: "22090168", doi: "10.1161/CIRCULATIONAHA.111.075770", type: "rct", year: 2012 },
     { id: "r9", citation: "Hageman D, Fokkenrood HJ, Gommans LN, et al. Supervised exercise therapy versus home-based exercise therapy versus walking advice for intermittent claudication. Cochrane Database Syst Rev. 2018;4(4):CD005263.", pmid: "29627967", doi: "10.1002/14651858.CD005263.pub4", type: "systematic-review", year: 2018 },
-    { id: "r10", citation: "Anand SS, Bosch J, Eikelboom JW, et al. Rivaroxaban with or without aspirin in patients with stable peripheral or carotid artery disease: an international, randomised, double-blind, placebo-controlled trial. Lancet. 2018;391(10117):219-229.", pmid: "29132880", doi: "10.1016/S0140-6736(17)32409-1", type: "rct", year: 2018 }
+    { id: "r10", citation: "Anand SS, Bosch J, Eikelboom JW, et al. Rivaroxaban with or without aspirin in patients with stable peripheral or carotid artery disease: an international, randomised, double-blind, placebo-controlled trial. Lancet. 2018;391(10117):219-229.", pmid: "29132880", doi: "10.1016/S0140-6736(17)32409-1", type: "rct", year: 2018 },
+    { id: "r11", citation: "Rabe E, Partsch H, Morrison N, et al. Risks and contraindications of medical compression treatment - A critical reappraisal. An international consensus statement. Phlebology. 2020;35(7):447-460.", pmid: "32122269", doi: "10.1177/0268355520909066", type: "consensus-statement", year: 2020 }
   ],
 
   animation: {

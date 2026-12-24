@@ -3,7 +3,7 @@ export default {
   name: "Benign paroxysmal positional vertigo (post-traumatic)",
   shortName: "BPPV (post-traumatic)",
   aka: ["BPPV", "positional vertigo", "benign positional vertigo", "canalithiasis", "otoconia displacement", "post-traumatic BPPV", "crystals in the ear", "loose crystals vertigo"],
-  region: "head-face",
+  region: "vestibular",
   tissues: ["vestibular"],
   onset: "acute",
   mechanismType: ["contact", "fall", "collision", "degenerative"],
@@ -447,6 +447,26 @@ export default {
     "Do not give vestibular suppressants routinely, and do not order imaging for typical BPPV [r1]."
   ],
   related: ["concussion", "persisting-post-concussion-symptoms", "cervicogenic-dizziness", "cervical-arterial-dysfunction", "whiplash-associated-disorder"],
+
+  safety: {
+    beforeTreatment: [
+      "Ask about sudden severe neck pain or headache, recent neck trauma and new neurological symptoms. If cervical artery dissection or posterior circulation stroke is possible, do no positional test or manoeuvre and arrange emergency assessment [r9,r10].",
+      "If vertigo is continuous rather than brief and positional, do not treat as BPPV. A clinician trained in HINTS assesses for stroke, and early MRI can be falsely negative [r8].",
+      "Screen the neck before Dix-Hallpike or Epley: instability (recent trauma not yet cleared, rheumatoid arthritis, Down syndrome), recent neck surgery or fracture, myelopathy, and vertebrobasilar or other arterial disease. Check comfortable extension and rotation in sitting (clinical convention; follow local policy).",
+      "Check mobility, falls risk, nausea and any back, hip or cardiorespiratory limit on lying flat, and have help and a vomit bag ready (clinical convention; follow local policy)."
+    ],
+    stopCriteria: [
+      "New diplopia, dysarthria, dysphagia, facial or limb numbness or weakness, incoordination or drop attack: stop, do not continue the manoeuvre and call an ambulance (clinical convention; follow local policy).",
+      "New sharp neck pain or headache, altered sensation or unusual vomiting during or within 48 hours after testing: stop and arrange urgent medical assessment [r15].",
+      "Fainting, reduced consciousness, seizure or chest pain: stop, give first aid and call emergency services (clinical convention; follow local policy).",
+      "Vertical (especially downbeating) or direction-changing nystagmus, or nystagmus without the expected vertigo: stop and refer for medical assessment to exclude a central cause (clinical convention; follow local policy)."
+    ],
+    precautions: [
+      "Do not force neck extension or rotation. If the neck or vertebrobasilar history limits it, use a side-lying test or Semont-type manoeuvre, which avoid neck extension (they still need some head rotation), or tilt the whole bed or trunk, or refer. Where dissection or instability is suspected, use none of these until medically cleared (clinical convention; follow local policy).",
+      "Some people cannot tolerate the Epley positions because of cervical spine problems; modify or refer [r6].",
+      "Guard the person on sitting up and standing after a manoeuvre, as brief unsteadiness can cause a fall (clinical convention; follow local policy)."
+    ]
+  },
 
   references: [
     { id: "r1", citation: "Bhattacharyya N, Gubbels SP, Schwartz SR, et al. Clinical practice guideline: benign paroxysmal positional vertigo (update). Otolaryngol Head Neck Surg. 2017;156(3_suppl):S1-S47.", pmid: "28248609", doi: "10.1177/0194599816689667", type: "clinical-practice-guideline", year: 2017 },

@@ -97,7 +97,8 @@ export default {
       { grade: "Stanford A", description: "Involves the ascending aorta.", prognosis: "Surgical emergency; in an early registry, in-hospital mortality was 26% with surgery and 58% without [r4]." },
       { grade: "Stanford B", description: "Spares the ascending aorta.", prognosis: "In-hospital mortality 10.7% with medical treatment in the same registry [r4]." },
       { grade: "Small abdominal aneurysm", description: "3.0–5.4 cm diameter; ultrasound surveillance [r3]." },
-      { grade: "Large abdominal aneurysm", description: "About 5.5 cm or more, rapid growth or symptoms: considered for repair. Thresholds differ by sex, site and guideline [r1,r7]." }
+      { grade: "Large abdominal aneurysm", description: "Repair is recommended at 5.5 cm or more in men and 5.0 cm or more in women, or if the aneurysm causes symptoms [r1]. Rapid growth also prompts surgical review. Thresholds differ between guidelines." },
+      { grade: "Thoracic aneurysm", description: "Repair of the root, ascending or descending aorta is generally recommended at 5.5 cm, and earlier with inherited disease or other high-risk features [r1]." }
     ]
   },
 
@@ -114,7 +115,7 @@ export default {
       { label: "Start outpatient cardiac rehabilitation", day: 42, note: "Timing set by the surgical team (clinical convention)." },
       { label: "Imaging review", day: 180, note: "Schedule varies with repair and guideline." }
     ],
-    returnToSport: "Light to moderate aerobic activity is usually encouraged after specialist clearance. Heavy lifting, straining and competitive or contact sport are commonly restricted long term (clinical convention); follow the treating team."
+    returnToSport: "Light to moderate aerobic activity is usually encouraged after specialist clearance. Heavy lifting, straining, burst exertion and collision sport are advised against long term; follow the treating team on competitive sport."
   },
 
   clinicalPresentation: {
@@ -176,19 +177,21 @@ export default {
     medical: [
       { name: "Blood pressure, lipid and smoking management", description: "Core care for all aortic disease [r1].", evidence: "strong", recommendation: "recommended", refs: ["r1"] },
       { name: "Screening and surveillance", description: "Screening men aged 65–74 reduced aneurysm-related death (0.19% v 0.33%) [r9]. Small aneurysms are rescanned at intervals set by size; several years may be acceptable for the smallest [r3].", evidence: "strong", recommendation: "recommended", refs: ["r9", "r3"] },
-      { name: "Elective open or endovascular repair", description: "For large, fast-growing or symptomatic aneurysms, per guideline thresholds [r1,r7].", evidence: "strong", recommendation: "recommended", refs: ["r1", "r7"] },
+      { name: "Elective open or endovascular repair", description: "For abdominal aneurysms of 5.5 cm or more in men or 5.0 cm or more in women, symptomatic aneurysms, and thoracic aneurysms at site-specific thresholds [r1].", evidence: "strong", recommendation: "recommended", refs: ["r1"] },
       { name: "Emergency care for dissection or rupture", description: "Type A usually needs urgent surgery; type B is managed medically or with a stent graft depending on complications [r1].", evidence: "moderate", recommendation: "recommended", refs: ["r1"] }
     ],
     physio: [
-      { name: "Preoperative supervised exercise", description: "A trial of 124 people found 6 weeks reduced combined heart, lung and kidney complications (22.6% v 41.9%) [r12]. A Cochrane review rated the overall evidence low to very low certainty [r7].", evidence: "limited", recommendation: "consider", refs: ["r12", "r7"] },
+      { name: "Preoperative supervised exercise", description: "A trial of 124 people found 6 weeks reduced combined heart, lung and kidney complications (22.6% v 41.9%) [r12]. A Cochrane review rated the overall evidence low to very low certainty [r7]. Clear it with the vascular team and keep effort moderate without straining.", evidence: "limited", recommendation: "consider", refs: ["r12", "r7"] },
       { name: "Exercise for people on surveillance", description: "Moderate exercise may improve some fitness measures in people not yet needing surgery; reviewers judged the evidence premature for firm recommendations [r13].", evidence: "limited", recommendation: "consider", refs: ["r13"] },
       { name: "Early mobility and breathing exercise after repair", description: "Sit out, walk, deep breathe and cough with wound support as cleared.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
-      { name: "Cardiac rehabilitation after dissection", description: "Recommended by survey authors to support exercise, mood and confidence; 36% of type A survivors surveyed had not attended [r10].", evidence: "very-limited", recommendation: "consider", refs: ["r10"] },
-      { name: "Maximal lifting and hard straining", description: "Sudden blood pressure rises are presumed to raise risk, although direct data are sparse [r11].", evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r11"] }
+      { name: "Cardiac rehabilitation after aortic surgery or dissection", description: "Recommended after surgery for aneurysm or dissection, on expert consensus with limited data [r1]. Intensity of 3–5 METs, avoiding strenuous or exhaustive lifting and maximal effort [r1]. 36% of type A survivors surveyed had not attended [r10].", evidence: "limited", recommendation: "recommended", refs: ["r1", "r10"] },
+      { name: "Regular mild to moderate aerobic activity", description: "With blood pressure adequately controlled, 30–60 minutes at least 3–4 days a week is reasonable for thoracic or abdominal aneurysm [r1]. Build up gradually from current fitness.", evidence: "limited", recommendation: "recommended", refs: ["r1"] },
+      { name: "Heavy lifting, straining, burst exertion and collision sport", description: "Guidelines advise avoiding intense isometric exercise, Valsalva efforts, burst activities and collision sports [r1]. Heavy lifting with breath holding can push systolic pressure above 300 mmHg [r1]. Light weights are accepted by consensus [r1]; there is no agreed safe weight limit, and direct data are sparse [r11].", evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r1", "r11"] }
     ],
     education: [
       "Call an ambulance for sudden severe chest, back or tummy pain or collapse.",
       "Regular moderate activity is usually good for you; ask your team what limits apply.",
+      "Avoid heavy lifting, straining, sudden all-out efforts and collision sport [r1].",
       "Breathe out as you lift or stand, and avoid straining.",
       "Take blood pressure medicines and attend every scan.",
       "Ask whether your relatives should be screened."
@@ -196,7 +199,7 @@ export default {
   },
 
   rehab: {
-    overview: "Progress by surgical clearance, wound healing and blood pressure response. Keep effort light to moderate (about RPE 11–13 on the 6–20 scale, a common clinical convention) and follow any set systolic pressure ceiling.",
+    overview: "Progress by surgical clearance, wound healing and blood pressure response. Keep effort light to moderate (about RPE 11–13 on the 6–20 scale, a common clinical convention) and follow any set systolic pressure ceiling. Long-term blood pressure goals are usually below 130/80 mmHg [r1].",
     stages: [
       {
         name: "Ward phase after repair",
@@ -252,7 +255,8 @@ export default {
 
   safety: {
     beforeTreatment: [
-      "Confirm aneurysm size or dissection type, repair status and the team's activity and blood pressure orders.",
+      "Confirm aneurysm size or dissection type, repair status and the team's activity and blood pressure orders. If no exercise ceiling or lifting limit is written, ask for one.",
+      "Compare resting blood pressure with the target (usually below 130/80 mmHg long term [r1]); if it is well above, defer exercise and contact the team (clinical convention; follow local policy).",
       "Ask about new chest, back, abdominal or limb symptoms.",
       "Check blood pressure (both arms if advised), heart rate and saturation.",
       "After repair: check wounds, puncture sites, drains, pulses and leg movement."
@@ -263,8 +267,10 @@ export default {
       "New leg weakness, numbness or cold limb: emergency review."
     ],
     precautions: [
-      "No exercise for a symptomatic, leaking or untreated acute aortic syndrome.",
-      "Avoid maximal lifting, breath holding and straining.",
+      "No exercise for a symptomatic or leaking aneurysm or an untreated acute aortic syndrome.",
+      "Medically managed acute dissection: mobilise only on a specific medical order with heart rate and blood pressure limits (clinical convention; follow local policy).",
+      "After thoracic or thoracoabdominal repair: check spinal drain orders before moving, and avoid low as well as high blood pressure because of spinal cord ischaemia (clinical convention; follow local policy).",
+      "Avoid heavy or maximal lifting, breath holding, straining, burst exertion and collision sport [r1].",
       "No deep abdominal massage or forceful pressure over an aneurysm.",
       "Follow sternal precautions after open chest surgery and wound limits after abdominal surgery."
     ]
