@@ -46,3 +46,6 @@ The 37 other unwritten musculoskeletal pages are NOT part of this request.
 - Written: C8 (audit running); H3 started
 - E7 done (all 8 tissues); H5 started
 - Audited: N9 (52 pages). Running: E1 E2 E3 E5, C10 N4 N5 H1 H3 H5, audit C8. Next writers: N10 N11 N12 C3 C4 C11 C12 H2 H4 H6 H7
+- E2 done (all 11 scenes). Trapezius name swap in cervical-sagittal/shoulder-girdle being checked
+- Audited: C8 (56 pages). Written: C10 N4 N5 (audits running). E5 done. Trapezius swap fixed and both scenes re-baked. Variants added: brain-ischaemia haemorrhage, neuromuscular-junction antibody/botulinum, vestibular-hair-cell nerve
+- Running: E1 E3, writers H1 H3 H5 N10 N11 C3. Next writers: N12 C4 C11 C12 H2 H4 H6 H7

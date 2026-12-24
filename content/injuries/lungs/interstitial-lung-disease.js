@@ -18,10 +18,10 @@ export default {
     { label: "Ward safety", value: "Saturation can fall sharply with effort: monitor continuously and have oxygen ready" },
     { label: "Alarm", value: "Rapid worsening over days to weeks may be an acute exacerbation: urgent care" }
   ],
-  overview: "Interstitial lung disease (ILD) is an umbrella term for many conditions that affect the tissue around the air sacs, often with scarring (fibrosis). Idiopathic pulmonary fibrosis (IPF) is the best known. Other forms are linked to connective tissue disease, inhaled exposures such as asbestos, medicines or sarcoidosis.\n\nSome people with ILD other than IPF develop progressive pulmonary fibrosis, defined by at least two of worsening symptoms, radiological progression and physiological progression within a year, without another explanation [r1].\n\nPeople typically have breathlessness, reduced exercise capacity and low oxygen during exercise. Pulmonary rehabilitation probably improves walking distance, breathlessness and quality of life [r2] and has a strong guideline recommendation [r3]. Physiotherapists also help with oxygen titration during exercise, pacing, cough, deconditioning and advance planning.",
+  overview: "Interstitial lung disease (ILD) is an umbrella term for many conditions that affect the tissue around the air sacs, often with scarring (fibrosis). Idiopathic pulmonary fibrosis (IPF) is the best known. Other forms are linked to connective tissue disease, inhaled exposures such as asbestos, medicines or sarcoidosis.\n\nSome people with ILD other than IPF develop progressive pulmonary fibrosis, defined by at least two of worsening symptoms, radiological progression and physiological progression within a year, without another explanation [r1].\n\nPeople typically have breathlessness, reduced exercise capacity and low oxygen during exercise. Pulmonary rehabilitation probably improves walking distance and quality of life and may reduce breathlessness [r2]. It has a strong guideline recommendation [r3] and is advised by Australian and New Zealand guidelines [r4]. Physiotherapists also help with oxygen titration during exercise, pacing, cough, deconditioning and advance planning.",
 
   epidemiology: {
-    text: "IPF is rare: modelled estimates ranged from 0.09 to 1.30 per 10,000 for incidence and 0.33 to 4.51 per 10,000 for prevalence, with wide differences between countries and study methods [r4]. IPF mainly affects older adults, and men more than women (clinical convention). Other ILDs affect a wider age range.",
+    text: "IPF is rare: modelled estimates ranged from 0.09 to 1.30 per 10,000 for incidence and 0.33 to 4.51 per 10,000 for prevalence, with wide differences between countries and study methods [r5]. IPF mainly affects older adults, and men more than women (clinical convention). Other ILDs affect a wider age range.",
     riskFactors: {
       intrinsic: [
         "Older age and male sex, for IPF (clinical convention)",
@@ -52,7 +52,7 @@ export default {
       { name: "Connective tissue disease-related ILD", description: "Linked to autoimmune disease; joints, muscles and skin also matter." },
       { name: "Exposure-related ILD", description: "Asbestosis, silicosis and hypersensitivity pneumonitis; removing the exposure matters (clinical convention)." },
       { name: "Sarcoidosis and others", description: "Granulomatous and rarer forms with variable course (clinical convention)." },
-      { name: "Acute exacerbation", description: "An acute, clinically significant respiratory deterioration of unidentifiable cause, described in IPF [r5]." }
+      { name: "Acute exacerbation", description: "An acute, clinically significant respiratory deterioration of unidentifiable cause, described in IPF [r6]." }
     ]
   },
 
@@ -84,13 +84,13 @@ export default {
       { phase: "Injury", timing: "Ongoing, often unrecognised", description: "Alveolar lining cells are damaged (clinical convention)." },
       { phase: "Inflammation or aberrant repair", timing: "Months", description: "Immune cells and signalling molecules activate fibroblasts (clinical convention)." },
       { phase: "Fibrosis", timing: "Months to years", description: "Collagen builds up and alveoli are lost (clinical convention)." },
-      { phase: "Progression or exacerbation", timing: "Variable", description: "Steady decline, or sudden worsening with diffuse new damage [r5]." }
+      { phase: "Progression or exacerbation", timing: "Variable", description: "Steady decline, or sudden worsening with diffuse new damage [r6]." }
     ],
     systems: [
       { system: "Cardiovascular", effect: "Pulmonary hypertension and coexisting coronary disease limit exercise and raise risk (clinical convention)." },
       { system: "Musculoskeletal", effect: "Deconditioning, and steroid-related muscle weakness and bone loss (clinical convention)." },
       { system: "Psychological", effect: "Anxiety, low mood and uncertainty about the future are common (clinical convention)." },
-      { system: "Digestive", effect: "Reflux is common; antifibrotic medicines often cause gut side effects such as diarrhoea [r6]." },
+      { system: "Digestive", effect: "Reflux is common; antifibrotic medicines often cause gut side effects such as diarrhoea [r7]." },
       { system: "Sleep", effect: "Night-time desaturation and poor sleep can add fatigue (clinical convention)." }
     ]
   },
@@ -108,14 +108,14 @@ export default {
     summary: "Fibrotic ILD does not heal, and course differs greatly between types. The phases describe a rehabilitation course and afterwards.",
     healing: [
       { phase: "Assessment and set-up", startDay: 0, endDay: 14, description: "Walk test, oxygen titration, strength and goals." },
-      { phase: "Supervised rehabilitation", startDay: 14, endDay: 70, description: "For example 8 weeks of supervised training, as in a large trial [r7]." },
-      { phase: "Maintenance and review", startDay: 70, endDay: 365, description: "Continue exercise, adjust oxygen and plan ahead; gains can fade [r7]." }
+      { phase: "Supervised rehabilitation", startDay: 14, endDay: 70, description: "For example 8 weeks of supervised training, as in a large trial [r8]." },
+      { phase: "Maintenance and review", startDay: 70, endDay: 365, description: "Continue exercise, adjust oxygen and plan ahead; gains can fade [r8]." }
     ],
     milestones: [
       { label: "Exercise oxygen needs assessed", day: 7 },
       { label: "Start supervised rehabilitation", day: 14 },
       { label: "End-of-programme reassessment", day: 70 },
-      { label: "Six-month review", day: 180, note: "Check whether gains are kept [r7]" }
+      { label: "Six-month review", day: 180, note: "Check whether gains are kept [r8]" }
     ],
     returnToSport: "Aim to keep valued activity, adapted to breathlessness and oxygen need. In advanced disease the goals shift to comfort, independence and planning; recovery of lost lung is not expected."
   },
@@ -139,15 +139,15 @@ export default {
     rangeOfMotion: ["Thoracic and shoulder range", "Joint range where connective tissue disease is present"],
     strength: ["Quadriceps and grip strength", "Sit-to-stand", "Proximal strength for myopathy or steroid weakness"],
     neuro: [],
-    functional: ["Six-minute walk test with continuous pulse oximetry and Borg scores [r8]", "Daily activity tasks: stairs, showering, carrying"],
+    functional: ["Six-minute walk test with continuous pulse oximetry and Borg scores [r9]", "Daily activity tasks: stairs, showering, carrying"],
     specialTests: [
-      { name: "Six-minute walk test", purpose: "Capacity, exertional desaturation and change", procedure: "Standardised walk with two tests where possible [r8].", positive: "Distance and lowest saturation recorded; SpO2 of 88% or less was the eligibility threshold in an ambulatory oxygen trial [r9].", refs: ["r8", "r9"] },
+      { name: "Six-minute walk test", purpose: "Capacity, exertional desaturation and change", procedure: "Standardised walk with two tests where possible [r9].", positive: "Distance and lowest saturation recorded; SpO2 of 88% or less was the eligibility threshold in an ambulatory oxygen trial [r10].", refs: ["r9", "r10"] },
       { name: "Spirometry and gas transfer", purpose: "Severity and progression", procedure: "Performed by a lung function laboratory.", positive: "Restrictive pattern with reduced diffusing capacity; falls over time suggest progression [r1].", refs: ["r1"] },
       { name: "High-resolution CT", purpose: "Identify pattern and extent", procedure: "Thin-section chest CT reviewed by an ILD team.", positive: "Patterns such as usual interstitial pneumonia [r1].", refs: ["r1"] }
     ],
     clinicalRules: [],
     outcomeMeasures: [
-      { name: "King's Brief Interstitial Lung Disease questionnaire (K-BILD)", use: "Health status [r9]" },
+      { name: "King's Brief Interstitial Lung Disease questionnaire (K-BILD)", use: "Health status [r10]" },
       { name: "St George's Respiratory Questionnaire and Chronic Respiratory Questionnaire", use: "Quality of life before and after rehabilitation [r2]" },
       { name: "mMRC dyspnoea and Borg scales", use: "Breathlessness in daily life and during exercise" }
     ],
@@ -168,7 +168,7 @@ export default {
     { name: "Pulmonary hypertension", distinguishing: "Breathlessness or fainting out of proportion to lung function; can also complicate ILD." }
   ],
   redFlags: [
-    "Breathlessness or oxygen need worsening over days to a few weeks: possible acute exacerbation; arrange same-day emergency medical assessment [r5].",
+    "Breathlessness or oxygen need worsening over days to a few weeks (typically under a month): possible acute exacerbation; stop exercise and arrange same-day emergency medical assessment [r6,r11].",
     "Fainting, chest pain or new swelling with breathlessness: stop exercise and arrange urgent cardiac and pulmonary assessment.",
     "Sudden sharp chest pain and breathlessness: consider pneumothorax or pulmonary embolism; call an ambulance.",
     "Fever or new sputum in someone on immunosuppressants: urgent medical review for infection.",
@@ -178,17 +178,17 @@ export default {
   management: {
     principles: "Care depends on the type of ILD: remove exposures, treat inflammatory disease, consider antifibrotic medicines for fibrosing disease, and support symptoms, fitness and planning. A specialist multidisciplinary team should confirm the diagnosis. Rehabilitation, oxygen assessment and palliative care can run alongside disease treatment at any stage.",
     medical: [
-      { name: "Antifibrotic medicines for IPF (nintedanib or pirfenidone)", description: "In phase 3 trials, nintedanib [r10] and pirfenidone [r11] each slowed the decline in lung function compared with placebo. Watch for nausea, diarrhoea, weight loss and, with pirfenidone, sun sensitivity.", evidence: "moderate", recommendation: "recommended", refs: ["r10", "r11"] },
-      { name: "Nintedanib for progressive fibrosis other than IPF", description: "Slowed annual decline in forced vital capacity compared with placebo [r6]; conditional guideline recommendation [r1].", evidence: "moderate", recommendation: "consider", refs: ["r1", "r6"] },
-      { name: "Prednisone, azathioprine and N-acetylcysteine for IPF", description: "Increased death and hospitalisation compared with placebo; do not use [r12].", evidence: "strong", recommendation: "not-recommended", refs: ["r12"] },
+      { name: "Antifibrotic medicines for IPF (nintedanib or pirfenidone)", description: "In phase 3 trials, nintedanib [r12] and pirfenidone [r13] each slowed the decline in lung function compared with placebo. Watch for nausea, diarrhoea and weight loss; with pirfenidone, sun sensitivity and dizziness; with nintedanib, abnormal liver tests [r7] and bleeding risk, especially on anticoagulants (clinical convention).", evidence: "moderate", recommendation: "recommended", refs: ["r12", "r13"] },
+      { name: "Nintedanib for progressive fibrosis other than IPF", description: "Slowed annual decline in forced vital capacity compared with placebo [r7]; conditional guideline recommendation [r1].", evidence: "moderate", recommendation: "consider", refs: ["r1", "r7"] },
+      { name: "Prednisone, azathioprine and N-acetylcysteine combined, for IPF", description: "The three-drug combination increased death and hospitalisation compared with placebo; do not use [r14].", evidence: "strong", recommendation: "not-recommended", refs: ["r14"] },
       { name: "Immunosuppression for inflammatory ILD", description: "Used for connective tissue disease and some other forms; affects infection risk and muscle strength.", evidence: "expert-opinion", recommendation: "consider", refs: [] },
-      { name: "Ambulatory oxygen for exertional desaturation", description: "In a 2-week crossover trial it improved health status in fibrotic ILD with exertional hypoxia [r9]. Prescribed by the medical team.", evidence: "limited", recommendation: "consider", refs: ["r9"] },
-      { name: "Lung transplant assessment and palliative care", description: "Refer early for selected people; manage breathlessness and cough in parallel.", evidence: "expert-opinion", recommendation: "consider", refs: [] }
+      { name: "Ambulatory oxygen for exertional desaturation", description: "In a 2-week crossover trial it improved health status in fibrotic ILD with exertional hypoxia [r10]; TSANZ says it may be considered in some people with exertional desaturation [r11]. Prescribed by the medical team.", evidence: "limited", recommendation: "consider", refs: ["r10", "r11"] },
+      { name: "Lung transplant assessment and palliative care", description: "Consider both for people with IPF or progressive fibrosis, alongside disease treatment; palliative care covers symptom relief as well as end-of-life care, and being listed for transplant does not exclude it [r11].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r11"] }
     ],
     physio: [
-      { name: "Pulmonary rehabilitation", description: "Probably improves 6-minute walk distance (mean about 40 m), breathlessness and quality of life, with no adverse events reported during rehabilitation in the reviewed studies [r2]. Strong guideline recommendation [r3].", evidence: "moderate", recommendation: "recommended", refs: ["r2", "r3"] },
-      { name: "Progressive endurance and resistance training", description: "In a 142-person trial, 8 weeks of supervised training improved walking distance and quality of life; greater gains followed successful progression, and benefits declined by 6 months except in connective tissue disease [r7].", evidence: "moderate", recommendation: "recommended", refs: ["r7"] },
-      { name: "Refer early, not only when severe", description: "Sustained gains were associated with better lung function and less pulmonary hypertension [r7].", evidence: "limited", recommendation: "recommended", refs: ["r7"] },
+      { name: "Pulmonary rehabilitation", description: "Probably improves 6-minute walk distance (mean about 40 m) and quality of life and may reduce breathlessness; studies that reported adverse events found none during rehabilitation [r2]. Strong guideline recommendation [r3]. The TSANZ statement notes guidance to use a programme that can give oxygen for exercise desaturation and to re-refer if function or symptoms worsen [r11].", evidence: "moderate", recommendation: "recommended", refs: ["r2", "r3", "r11"] },
+      { name: "Progressive endurance and resistance training", description: "In a 142-person trial, 8 weeks of supervised training improved walking distance and quality of life; greater gains followed successful progression, and benefits declined by 6 months except in connective tissue disease [r8].", evidence: "moderate", recommendation: "recommended", refs: ["r8"] },
+      { name: "Refer early, not only when severe", description: "Sustained gains were associated with better lung function and less pulmonary hypertension [r8].", evidence: "limited", recommendation: "recommended", refs: ["r8"] },
       { name: "Oxygen titration during exercise", description: "Adjust flow to the prescribed target with continuous oximetry.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Breathlessness, pacing and energy conservation", description: "Positions, paced breathing with effort, planning tasks and a handheld fan.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Choice of centre-based or telerehabilitation", description: "Offering the choice is strongly recommended for chronic respiratory disease [r3].", evidence: "moderate", recommendation: "recommended", refs: ["r3"] },
@@ -205,7 +205,7 @@ export default {
   },
 
   rehab: {
-    overview: "Use intervals to build training time while keeping saturation at target. Aim for breathlessness and leg effort of about 3–5 on the 0–10 Borg scale (clinical convention), and progress whenever tolerated, as progression is linked to better gains [r7].",
+    overview: "Use intervals to build training time while keeping saturation at target. Aim for breathlessness and leg effort of about 3–5 on the 0–10 Borg scale (clinical convention), and progress whenever tolerated, as progression is linked to better gains [r8].",
     stages: [
       {
         name: "Ward or acute care",
@@ -265,7 +265,7 @@ export default {
     criteria: ["Stable symptoms", "Saturation acceptable for the activity with any prescribed oxygen", "No fainting or chest pain on exertion", "Medical advice before flying or altitude"],
     tests: ["Six-minute walk test with oximetry", "Sit-to-stand performance"]
   },
-  prognosis: "Course differs widely. IPF is progressive [r4], and some other ILDs develop progressive fibrosis [r1]. Antifibrotic treatment slows lung function decline [r6]; it is not expected to reverse scarring. Acute exacerbations are serious and often fatal in IPF (clinical convention).",
+  prognosis: "Course differs widely. IPF is progressive [r5], and some other ILDs develop progressive fibrosis [r1]. Antifibrotic treatment slows lung function decline [r7]; it is not expected to reverse scarring. Acute exacerbation of IPF has a poor prognosis, with in-hospital mortality above 50% in cohort data summarised by TSANZ [r11].",
   prevention: ["Avoid or reduce dust, bird and mould exposures (clinical convention)", "Do not smoke", "Keep vaccinations up to date", "Report new breathlessness early in people on lung-toxic medicines"],
   clinicalPearls: [
     "A normal resting saturation does not rule out major desaturation on walking.",
@@ -281,6 +281,7 @@ export default {
       "Check resting saturation, heart rate, blood pressure, respiratory rate, oxygen prescription and target.",
       "Ask about change over the past days, fever, chest pain, fainting and new swelling.",
       "Check echocardiogram or notes for pulmonary hypertension and cardiac disease.",
+      "In connective tissue disease, check for active myositis, swallowing problems and Raynaud phenomenon; a finger oximeter may read poorly with cold or sclerosed fingers, so use an ear or forehead probe (clinical convention).",
       "Check oxygen supply is enough for the whole session, plus antifibrotic side effects, steroids and infection risk."
     ],
     stopCriteria: [
@@ -293,6 +294,7 @@ export default {
       "Do not exercise train during a suspected acute exacerbation, active infection with fever or unstable heart disease (clinical convention).",
       "With pulmonary hypertension or fainting history, avoid breath-holding and heavy straining and get medical clearance (clinical convention).",
       "Long-term steroids: check for osteoporosis, skin fragility, high glucose and weakness before loading (clinical convention).",
+      "Immunosuppressed people: apply infection-control precautions and keep away from people with respiratory infections (clinical convention).",
       "Keep oxygen away from naked flames and check tubing as a trip hazard."
     ]
   },
@@ -301,15 +303,17 @@ export default {
     { id: "r1", citation: "Raghu G, Remy-Jardin M, Richeldi L, et al. Idiopathic Pulmonary Fibrosis (an Update) and Progressive Pulmonary Fibrosis in Adults: An Official ATS/ERS/JRS/ALAT Clinical Practice Guideline. Am J Respir Crit Care Med. 2022;205(9):e18-e47.", pmid: "35486072", doi: "10.1164/rccm.202202-0399ST", type: "clinical-practice-guideline", year: 2022 },
     { id: "r2", citation: "Dowman L, Hill CJ, May A, et al. Pulmonary rehabilitation for interstitial lung disease. Cochrane Database Syst Rev. 2021;2(2):CD006322.", pmid: "34559419", doi: "10.1002/14651858.CD006322.pub4", type: "meta-analysis", year: 2021 },
     { id: "r3", citation: "Rochester CL, Alison JA, Carlin B, et al. Pulmonary Rehabilitation for Adults with Chronic Respiratory Disease: An Official American Thoracic Society Clinical Practice Guideline. Am J Respir Crit Care Med. 2023;208(4):e7-e26.", pmid: "37581410", doi: "10.1164/rccm.202306-1066ST", type: "clinical-practice-guideline", year: 2023 },
-    { id: "r4", citation: "Maher TM, Bendstrup E, Dron L, et al. Global incidence and prevalence of idiopathic pulmonary fibrosis. Respir Res. 2021;22(1):197.", pmid: "34233665", doi: "10.1186/s12931-021-01791-z", type: "systematic-review", year: 2021 },
-    { id: "r5", citation: "Collard HR, Ryerson CJ, Corte TJ, et al. Acute Exacerbation of Idiopathic Pulmonary Fibrosis. An International Working Group Report. Am J Respir Crit Care Med. 2016;194(3):265-75.", pmid: "27299520", doi: "10.1164/rccm.201604-0801CI", type: "consensus-statement", year: 2016 },
-    { id: "r6", citation: "Flaherty KR, Wells AU, Cottin V, et al. Nintedanib in Progressive Fibrosing Interstitial Lung Diseases. N Engl J Med. 2019;381(18):1718-1727.", pmid: "31566307", doi: "10.1056/NEJMoa1908681", type: "rct", year: 2019 },
-    { id: "r7", citation: "Dowman LM, McDonald CF, Hill CJ, et al. The evidence of benefits of exercise training in interstitial lung disease: a randomised controlled trial. Thorax. 2017;72(7):610-619.", pmid: "28213592", doi: "10.1136/thoraxjnl-2016-208638", type: "rct", year: 2017 },
-    { id: "r8", citation: "Holland AE, Spruit MA, Troosters T, et al. An official European Respiratory Society/American Thoracic Society technical standard: field walking tests in chronic respiratory disease. Eur Respir J. 2014;44(6):1428-46.", pmid: "25359355", doi: "10.1183/09031936.00150314", type: "consensus-statement", year: 2014 },
-    { id: "r9", citation: "Visca D, Mori L, Tsipouri V, et al. Effect of ambulatory oxygen on quality of life for patients with fibrotic lung disease (AmbOx): a prospective, open-label, mixed-method, crossover randomised controlled trial. Lancet Respir Med. 2018;6(10):759-770.", pmid: "30170904", doi: "10.1016/S2213-2600(18)30289-3", type: "rct", year: 2018 },
-    { id: "r10", citation: "Richeldi L, du Bois RM, Raghu G, et al. Efficacy and safety of nintedanib in idiopathic pulmonary fibrosis. N Engl J Med. 2014;370(22):2071-82.", pmid: "24836310", doi: "10.1056/NEJMoa1402584", type: "rct", year: 2014 },
-    { id: "r11", citation: "King TE, Bradford WZ, Castro-Bernardini S, et al. A phase 3 trial of pirfenidone in patients with idiopathic pulmonary fibrosis. N Engl J Med. 2014;370(22):2083-92.", pmid: "24836312", doi: "10.1056/NEJMoa1402582", type: "rct", year: 2014 },
-    { id: "r12", citation: "Idiopathic Pulmonary Fibrosis Clinical Research Network, Raghu G, Anstrom KJ, et al. Prednisone, azathioprine, and N-acetylcysteine for pulmonary fibrosis. N Engl J Med. 2012;366(21):1968-77.", pmid: "22607134", doi: "10.1056/NEJMoa1113354", type: "rct", year: 2012 }
+    { id: "r4", citation: "Alison JA, McKeough ZJ, Johnston K, et al. Australian and New Zealand Pulmonary Rehabilitation Guidelines. Respirology. 2017;22(4):800-819.", pmid: "28339144", doi: "10.1111/resp.13025", type: "clinical-practice-guideline", year: 2017 },
+    { id: "r5", citation: "Maher TM, Bendstrup E, Dron L, et al. Global incidence and prevalence of idiopathic pulmonary fibrosis. Respir Res. 2021;22(1):197.", pmid: "34233665", doi: "10.1186/s12931-021-01791-z", type: "systematic-review", year: 2021 },
+    { id: "r6", citation: "Collard HR, Ryerson CJ, Corte TJ, et al. Acute Exacerbation of Idiopathic Pulmonary Fibrosis. An International Working Group Report. Am J Respir Crit Care Med. 2016;194(3):265-75.", pmid: "27299520", doi: "10.1164/rccm.201604-0801CI", type: "consensus-statement", year: 2016 },
+    { id: "r7", citation: "Flaherty KR, Wells AU, Cottin V, et al. Nintedanib in Progressive Fibrosing Interstitial Lung Diseases. N Engl J Med. 2019;381(18):1718-1727.", pmid: "31566307", doi: "10.1056/NEJMoa1908681", type: "rct", year: 2019 },
+    { id: "r8", citation: "Dowman LM, McDonald CF, Hill CJ, et al. The evidence of benefits of exercise training in interstitial lung disease: a randomised controlled trial. Thorax. 2017;72(7):610-619.", pmid: "28213592", doi: "10.1136/thoraxjnl-2016-208638", type: "rct", year: 2017 },
+    { id: "r9", citation: "Holland AE, Spruit MA, Troosters T, et al. An official European Respiratory Society/American Thoracic Society technical standard: field walking tests in chronic respiratory disease. Eur Respir J. 2014;44(6):1428-46.", pmid: "25359355", doi: "10.1183/09031936.00150314", type: "consensus-statement", year: 2014 },
+    { id: "r10", citation: "Visca D, Mori L, Tsipouri V, et al. Effect of ambulatory oxygen on quality of life for patients with fibrotic lung disease (AmbOx): a prospective, open-label, mixed-method, crossover randomised controlled trial. Lancet Respir Med. 2018;6(10):759-770.", pmid: "30170904", doi: "10.1016/S2213-2600(18)30289-3", type: "rct", year: 2018 },
+    { id: "r11", citation: "Mackintosh JA, Keir G, Troy LK, et al. Treatment of idiopathic pulmonary fibrosis and progressive pulmonary fibrosis: A position statement from the Thoracic Society of Australia and New Zealand 2023 revision. Respirology. 2024;29(2):105-135.", pmid: "38211978", doi: "10.1111/resp.14656", type: "consensus-statement", year: 2024 },
+    { id: "r12", citation: "Richeldi L, du Bois RM, Raghu G, et al. Efficacy and safety of nintedanib in idiopathic pulmonary fibrosis. N Engl J Med. 2014;370(22):2071-82.", pmid: "24836310", doi: "10.1056/NEJMoa1402584", type: "rct", year: 2014 },
+    { id: "r13", citation: "King TE, Bradford WZ, Castro-Bernardini S, et al. A phase 3 trial of pirfenidone in patients with idiopathic pulmonary fibrosis. N Engl J Med. 2014;370(22):2083-92.", pmid: "24836312", doi: "10.1056/NEJMoa1402582", type: "rct", year: 2014 },
+    { id: "r14", citation: "Idiopathic Pulmonary Fibrosis Clinical Research Network, Raghu G, Anstrom KJ, et al. Prednisone, azathioprine, and N-acetylcysteine for pulmonary fibrosis. N Engl J Med. 2012;366(21):1968-77.", pmid: "22607134", doi: "10.1056/NEJMoa1113354", type: "rct", year: 2012 }
   ],
 
   animation: {

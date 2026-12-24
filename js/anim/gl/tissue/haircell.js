@@ -19,9 +19,10 @@ function inputsHud(g, s, x, h) {
 /* ------------------------------------------------------------ hair cells */
 const NX = 9, SP = 1.42, top = (X) => 0.18 - 0.030 * X * X, nrm = (X) => V.norm([0.06 * X, 1, 0]), HUB = [0.3, -5.4, 0.2];
 const LOST = [0.9, 0.12, 0.62, 0.30, 0.95, 0.22, 0.70, 0.38, 0.8]; // order in which cells of a row disappear
+const NV = (v) => v === "nerve"; // variant "nerve": the nerve is damaged and the hair cells survive (vestibular neuritis)
 const hair = {
   rest: { inf: 0, pr: 0, loss: 0, asy: 0, comp: 0 },
-  ends: { healthy: {}, inflammation: { inf: 1, asy: 0.7 }, "endolymph-pressure": { pr: 1, asy: 0.3 }, "hair-cell-loss": { loss: 0.5, asy: 0.8 }, asymmetry: { loss: 0.5, asy: 1 }, compensation: { loss: 0.5, asy: 0.85, comp: 1 } },
+  ends: { healthy: {}, inflammation: { inf: 1, asy: 0.7 }, "endolymph-pressure": { pr: 1, asy: 0.3 }, "hair-cell-loss": { loss: 0.5, asy: 0.8 }, asymmetry: (v) => ({ loss: NV(v) ? 0 : 0.5, asy: 1 }), compensation: (v) => ({ loss: NV(v) ? 0 : 0.5, asy: 0.85, comp: 1 }) },
   cam: { yaw: 0.20, pitch: 0.17, zoom: 1 }, env: (s) => ({ fog: L3([0.016, 0.026, 0.040], [0.050, 0.018, 0.022], 0.75 * s.inf), tint: [0.2, 0.45, 0.6, 0.3], fogA: 7 }),
   build(s, x, L) {
     const move = x.still ? 0.55 : Math.sin(x.t * 1.3), sway = 0.30 * move * (1 - 0.65 * s.pr), rate = 1 - 0.78 * s.asy;
@@ -59,7 +60,7 @@ const hair = {
     "endolymph-pressure": [["Too much endolymph", "endo", "tr", 0.08], ["Membrane stretches", "roof", "tl", 0.35], ["Hair bundles pushed\nout of line", "bun5", "br", 0.6]],
     "hair-cell-loss": [["Hair cell lost", "gone", "tr", 0.12], ["Nerve signal falls", "nf2", "bl", 0.45]],
     asymmetry: [["Fewer signals from\nthis ear", "nf2", "bl", 0.1]],
-    compensation: [["Lost hair cells\ndo not grow back", "gone1", "bl", 0.1]]
+    compensation: (v) => (NV(v) ? [["Nerve signal may stay weaker", "nf2", "bl", 0.1]] : [["Lost hair cells\ndo not grow back", "gone1", "bl", 0.1]])
   },
   hud(g, s, x, h) {
     if (x.stage === "asymmetry") sidesHud(g, s, x, h); else if (x.stage === "compensation") inputsHud(g, s, x, h);

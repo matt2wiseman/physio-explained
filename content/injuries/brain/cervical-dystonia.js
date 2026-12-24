@@ -309,7 +309,7 @@ export default {
         ]
       },
       {
-        type: "micro", label: "Botulinum effect", duration: 9, tissue: "neuromuscular-junction",
+        type: "micro", label: "Botulinum effect", duration: 9, tissue: "neuromuscular-junction", variant: "botulinum",
         stages: [
           { t: 0, stage: "healthy" }, { t: 2.2, stage: "reduced-transmission" }, { t: 4.8, stage: "fibre-atrophy" }, { t: 6.8, stage: "reinnervation" }
         ],

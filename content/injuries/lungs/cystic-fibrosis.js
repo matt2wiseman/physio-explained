@@ -167,8 +167,8 @@ export default {
     { name: "Coeliac disease", distinguishing: "Poor growth and bowel symptoms without chronic lung infection." }
   ],
   redFlags: [
-    "Coughing up more than streaks of blood: stop airway clearance and exercise and contact the CF team at once; call an ambulance for large or ongoing bleeding.",
-    "Sudden chest pain or breathlessness: possible pneumothorax; stop, stop positive-pressure devices and arrange emergency assessment.",
+    "Coughing up more than streaks of blood: stop the session and contact the CF team at once. Large or ongoing bleeding (massive haemoptysis is defined as more than 240 mL in 24 hours) is an emergency: stop all airway clearance, hypertonic saline and non-invasive ventilation, keep the bleeding side down if known and call an ambulance or the rapid response team [r2].",
+    "Sudden chest pain or breathlessness: possible pneumothorax; stop the session and all positive-pressure devices (PEP, intrapulmonary percussive ventilation, non-invasive ventilation) and arrange emergency assessment [r2].",
     "Severe breathlessness, falling saturation, drowsiness or confusion: activate the rapid response team or call an ambulance.",
     "Severe abdominal pain, vomiting or no bowel motions: possible intestinal obstruction, urgent medical review.",
     "Shaky, sweaty or confused during exercise in someone with diabetes: treat hypoglycaemia per their plan and get help."
@@ -179,22 +179,22 @@ export default {
     medical: [
       { name: "CFTR modulator therapy (elexacaftor, tezacaftor, ivacaftor)", description: "For eligible genotypes. In people aged 12+ with one Phe508del and a minimal-function variant, FEV1 % predicted was 13.8 points higher than placebo at 4 weeks and exacerbations 63% lower over 24 weeks [r4]. Monitor for adverse effects [r6].", evidence: "strong", recommendation: "recommended", refs: ["r4", "r6"] },
       { name: "Dornase alfa", description: "Inhaled mucolytic; improves lung function and probably reduces exacerbations compared with placebo [r9].", evidence: "moderate", recommendation: "recommended", refs: ["r9"] },
-      { name: "Nebulised hypertonic saline", description: "Regular use has very uncertain effects on lung function; it appears a useful adjunct to physiotherapy during exacerbations in adults [r10]. A bronchodilator is usually given first (clinical convention).", evidence: "very-limited", recommendation: "consider", refs: ["r10"] },
-      { name: "Stopping mucoactives in people on triple therapy", description: "In people with well-preserved lung function, 6 weeks without hypertonic saline or dornase alfa did not cause a meaningful difference in lung function [r11]; longer-term effects are unknown.", evidence: "limited", recommendation: "consider", refs: ["r11"] },
+      { name: "Nebulised hypertonic saline", description: "Regular use has very uncertain effects on lung function; it appears a useful adjunct to physiotherapy during exacerbations in adults [r10]. Give a bronchodilator first and supervise a test dose with spirometry, saturation and symptoms before home use (clinical convention).", evidence: "very-limited", recommendation: "consider", refs: ["r10"] },
+      { name: "Stopping mucoactives in people on triple therapy", description: "In people with well-preserved lung function, 6 weeks without hypertonic saline or dornase alfa did not cause a meaningful difference in lung function, although more people who stopped had an adverse event [r11]; longer-term effects are unknown. This trial did not test stopping airway clearance.", evidence: "limited", recommendation: "consider", refs: ["r11"] },
       { name: "Antibiotics, nutrition and complication care", description: "Treat infection and exacerbations; enzyme and vitamin replacement, high-energy nutrition as needed and diabetes care [r3,r7].", evidence: "moderate", recommendation: "recommended", refs: ["r3", "r7"] },
       { name: "Lung transplant assessment", description: "For selected people with advanced disease [r3].", evidence: "expert-opinion", recommendation: "consider", refs: ["r3"] }
     ],
     physio: [
       { name: "Individualised airway clearance", description: "Techniques raise mucus transport in the short term; long-term effects are unproven and most data predate modulators [r12].", evidence: "limited", recommendation: "recommended", refs: ["r12"] },
       { name: "Choice of technique, including active cycle of breathing", description: "No technique is clearly superior; active cycle of breathing is comparable with others, so match to preference and age [r13].", evidence: "very-limited", recommendation: "consider", refs: ["r13"] },
-      { name: "PEP mask as a primary technique", description: "In a 1-year trial, PEP led to fewer exacerbations than high-frequency chest wall oscillation [r14].", evidence: "moderate", recommendation: "consider", refs: ["r14"] },
-      { name: "High-frequency chest wall oscillation as the main technique", description: "Not supported as the primary method by that trial [r14].", evidence: "moderate", recommendation: "not-recommended", refs: ["r14"] },
+      { name: "PEP mask as a primary technique", description: "In a 1-year trial, PEP led to fewer exacerbations than high-frequency chest wall oscillation [r14]. Do not use with a pneumothorax [r2].", evidence: "limited", recommendation: "consider", refs: ["r14"] },
+      { name: "High-frequency chest wall oscillation as the main technique", description: "Not supported as the primary method by that trial [r14].", evidence: "limited", recommendation: "not-recommended", refs: ["r14"] },
       { name: "Exercise training and physical activity", description: "Programmes of six months or longer likely improve exercise capacity, with little or no effect on lung function or quality of life; adverse events appear rare [r15]. Exercise does not automatically replace airway clearance (clinical convention).", evidence: "moderate", recommendation: "recommended", refs: ["r15", "r6"] },
       { name: "Posture, musculoskeletal and continence care", description: "Thoracic mobility, strength, pain management and pelvic floor training.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
-      { name: "Head-down postural drainage as routine", description: "Generally avoided, particularly with reflux (clinical convention).", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
+      { name: "Head-down postural drainage as routine", description: "Generally avoided, particularly in infants and anyone with reflux, haemoptysis or breathlessness (clinical convention).", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
     ],
     education: [
-      "Stay the recommended distance from other people with CF and follow your clinic's infection rules.",
+      "Stay well away from other people with CF (commonly at least 2 metres; follow your clinic's rule), and never share devices [r5].",
       "Do not stop or change inhaled treatments or airway clearance without talking to your CF team.",
       "Activity is good for you: choose things you enjoy.",
       "Replace fluid and salt in hot weather and long exercise, as your team advises.",
@@ -203,7 +203,7 @@ export default {
   },
 
   rehab: {
-    overview: "Keep a sustainable daily routine and scale it up during exacerbations. Exercise intensity is set from testing where possible, otherwise by moderate to hard effort (Borg about 4–6 of 10; clinical convention). Check saturation and, with diabetes, glucose.",
+    overview: "Keep a sustainable daily routine and scale it up during exacerbations. Exercise intensity is set from testing where possible, otherwise by moderate to hard effort (Borg about 4–6 of 10; clinical convention). Check saturation and, with diabetes, glucose. With insulin, check glucose before and after exercise, carry fast-acting carbohydrate and watch for low glucose for some hours afterwards (clinical convention).",
     stages: [
       {
         name: "Hospital care for an exacerbation",
@@ -267,17 +267,20 @@ export default {
       "Check organisms, isolation requirements and that no other person with CF shares the space [r5].",
       "Check observations, saturation, oxygen prescription and latest lung function.",
       "Ask about haemoptysis, chest pain, pneumothorax history and new breathlessness [r2].",
-      "Check blood glucose and the diabetes plan, last feed or meal, and reflux.",
+      "Check blood glucose and the diabetes plan (insulin raises the risk of hypoglycaemia with exercise), last feed or meal, and reflux (clinical convention).",
       "Check lines or ports, recent surgery, bone density, fractures, liver disease, spleen size and pregnancy."
     ],
     stopCriteria: [
-      "Haemoptysis beyond light streaking: stop and inform the CF doctor immediately (clinical convention; follow local policy).",
+      "Haemoptysis beyond light streaking: stop and inform the CF doctor immediately (clinical convention; follow local policy). Consensus advises that scant bleeding need not stop airway clearance, massive bleeding stops it, and amounts between are decided individually [r2].",
       "Sudden chest pain, breathlessness or one-sided reduced breath sounds: stop, give prescribed oxygen and arrange urgent assessment for pneumothorax.",
       "SpO2 below the prescribed target or below about 90% during exercise without an agreed plan (clinical convention; follow local policy).",
       "Hypoglycaemia symptoms, dizziness, chest pain or new irregular pulse: stop and treat or escalate."
     ],
     precautions: [
-      "With active or large-volume haemoptysis or a pneumothorax, airway clearance, positive-pressure devices, hard coughing and heavy exercise may need to stop or change; decide with the CF team, using CF Foundation consensus guidance [r2].",
+      "Massive haemoptysis: no airway clearance, hypertonic saline or non-invasive ventilation. Pneumothorax: no PEP, intrapulmonary percussive ventilation or non-invasive ventilation. Restart, and resume spirometry, lifting or air travel, only when the CF doctor agrees [r2].",
+      "Cross-infection: see one person with CF at a time, never pair them in a gym or group, use contact precautions, clean equipment and do not share devices [r5] (details by local policy).",
+      "Hypertonic saline, mannitol and inhaled antibiotics can cause bronchospasm: give the bronchodilator first and stop for chest tightness, wheeze or falling saturation (clinical convention).",
+      "Fluoroquinolones such as ciprofloxacin raise the risk of tendon injury, more so with older age and corticosteroids: reduce heavy and plyometric loading and stop with tendon pain [r16]. With aminoglycosides, ask about hearing, dizziness and balance (clinical convention).",
       "Do not use head-down drainage with reflux, haemoptysis or severe breathlessness (clinical convention).",
       "Use manual techniques cautiously with low bone density, rib fracture, implanted ports or low platelets (clinical convention).",
       "Avoid contact sport with an enlarged spleen or after some surgery until cleared (clinical convention)."
@@ -299,7 +302,8 @@ export default {
     { id: "r12", citation: "Warnock L, Gates A. Airway clearance techniques compared to no airway clearance techniques for cystic fibrosis. Cochrane Database Syst Rev. 2023;4(4):CD001401.", pmid: "37042825", doi: "10.1002/14651858.CD001401.pub4", type: "systematic-review", year: 2023 },
     { id: "r13", citation: "Wilson LM, Saldanha IJ, Robinson KA. Active cycle of breathing technique for cystic fibrosis. Cochrane Database Syst Rev. 2023;2(2):CD007862.", pmid: "36727723", doi: "10.1002/14651858.CD007862.pub5", type: "systematic-review", year: 2023 },
     { id: "r14", citation: "McIlwaine MP, Alarie N, Davidson GF, et al. Long-term multicentre randomised controlled study of high frequency chest wall oscillation versus positive expiratory pressure mask in cystic fibrosis. Thorax. 2013;68(8):746-51.", pmid: "23407019", doi: "10.1136/thoraxjnl-2012-202915", type: "rct", year: 2013 },
-    { id: "r15", citation: "Radtke T, Smith S, Nevitt SJ, et al. Physical activity and exercise training in cystic fibrosis. Cochrane Database Syst Rev. 2022;8(8):CD002768.", pmid: "35943025", doi: "10.1002/14651858.CD002768.pub5", type: "meta-analysis", year: 2022 }
+    { id: "r15", citation: "Radtke T, Smith S, Nevitt SJ, et al. Physical activity and exercise training in cystic fibrosis. Cochrane Database Syst Rev. 2022;8(8):CD002768.", pmid: "35943025", doi: "10.1002/14651858.CD002768.pub5", type: "meta-analysis", year: 2022 },
+    { id: "r16", citation: "Alves C, Mendes D, Marques FB. Fluoroquinolones and the risk of tendon injury: a systematic review and meta-analysis. Eur J Clin Pharmacol. 2019;75(10):1431-1443.", pmid: "31270563", doi: "10.1007/s00228-019-02713-1", type: "meta-analysis", year: 2019 }
   ],
 
   animation: {

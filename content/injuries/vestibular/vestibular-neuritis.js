@@ -362,7 +362,7 @@ export default {
         ]
       },
       {
-        type: "micro", label: "Loss & relearning", duration: 9, tissue: "vestibular-hair-cell",
+        type: "micro", label: "Loss & relearning", duration: 9, tissue: "vestibular-hair-cell", variant: "nerve",
         stages: [
           { t: 0, stage: "healthy" }, { t: 1.8, stage: "inflammation" }, { t: 3.6, stage: "asymmetry" }, { t: 6.0, stage: "compensation" }
         ],

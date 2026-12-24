@@ -292,7 +292,7 @@ export default {
           { t: 4.5, text: "The clot presses on the pathway that moves the opposite side." },
           { t: 6.5, text: "Swelling then builds around the clot over the following days." }
         ] },
-      { type: "micro", label: "Cells and repair", duration: 10, tissue: "brain-ischaemia",
+      { type: "micro", label: "Cells and repair", duration: 10, tissue: "brain-ischaemia", variant: "haemorrhage",
         stages: [
           { t: 0, stage: "healthy" }, { t: 1.8, stage: "haemorrhage" }, { t: 4, stage: "energy-failure" },
           { t: 6, stage: "inflammation" }, { t: 8, stage: "plasticity" }

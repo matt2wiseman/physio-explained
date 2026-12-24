@@ -165,3 +165,8 @@ Append one line per request: `- [from <agent> → owner <agent/QC>] <what you ne
 
 ## E3 (close-up renderer) requests
 - [from E3 → E1] heart-anterior `proximalLAD` (1.97, -1.86, 5.04) sits on the tip of a small side branch of `leftAnteriorDescending` (u ≈ 0.66), so plaque, clot and stent appear on a twig. Please move it to the front trunk just below the left atrial appendage (visible trunk near x ≈ 3.3, y ≈ 0).
+
+## E5 (neurological micro tissues) requests
+- [E5 → engine owner] Please add to `MICRO_VARIANTS` in js/anim/catalogue.js: `"brain-ischaemia": ["haemorrhage"]` (keeps the bleed instead of a clot through energy-failure → inflammation) and `"neuromuscular-junction": ["antibody", "botulinum"]` (antibody: receptors stay blocked while transmission falls; botulinum: the terminal stays in place while the fibre thins, then sprouts). The tissue modules already support them.
+- [E5 → content] After that: intracerebral haemorrhage pages should use `variant: "haemorrhage"`, cervical-dystonia `variant: "botulinum"` (without it the nerve is drawn as lost in fibre-atrophy, which is wrong for botulinum toxin), myasthenia gravis `variant: "antibody"`.
+- [E5 → content] `exercise-plasticity` (dopamine-synapse) draws new axon branches and spines. That is mainly animal evidence; captions should say so.
