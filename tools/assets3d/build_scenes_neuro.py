@@ -185,15 +185,6 @@ def extrude(h, g, gf, path, t0, t1, n=2, top=True, scale=None):
     # walls and caps keep their own vertices so that edges stay crisp
     up = np.cross(P[-1][f[0, 1]] - P[-1][f[0, 0]], P[-1][f[0, 2]] - P[-1][f[0, 0]]) @ (P[-1].mean(0) - P[0].mean(0)) > 0; V = np.concatenate(P); W = np.concatenate(W); W = W if up else W[:, ::-1]; ids, iv = np.unique(W, return_inverse=True)
     M = [(V[ids], iv.reshape(-1, 3)), (P[-1], f if up else f[:, ::-1])] + ([(P[0], f[:, ::-1] if up else f)] if top else []); return join(*M)[:2]
-def extrude(h, g, gf, path, t0, t1, n=2, top=True, scale=None):
-    """Prism over the region h >= 0 of a 2-D grid, swept along path(t) → (origin, ex, ey) from t0 to t1, with an end cap at t1 (and t0)."""
-    q, f = clipf(np.c_[g, np.zeros(len(g))], gf, h); T = np.linspace(t0, t1, n); L = len(q); P = []
-    for t in T: o, ex, ey = path(t); k = scale(t) if scale else 1.; P.append(o + q[:, :1] * k * ex + q[:, 1:2] * k * ey)
-    e = np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]); _, i, c = np.unique(np.sort(e, 1), axis=0, return_index=True, return_counts=True); e = e[i[c == 1]]; W = []
-    for i in range(n - 1): a, b = e[:, 0] + i * L, e[:, 1] + i * L; W += [np.stack([a, b, a + L], 1), np.stack([b, b + L, a + L], 1)]
-    # walls and caps keep their own vertices so that edges stay crisp
-    up = np.cross(P[-1][f[0, 1]] - P[-1][f[0, 0]], P[-1][f[0, 2]] - P[-1][f[0, 0]]) @ (P[-1].mean(0) - P[0].mean(0)) > 0; V = np.concatenate(P); W = np.concatenate(W); W = W if up else W[:, ::-1]; ids, iv = np.unique(W, return_inverse=True)
-    M = [(V[ids], iv.reshape(-1, 3)), (P[-1], f if up else f[:, ::-1])] + ([(P[0], f[:, ::-1] if up else f)] if top else []); return join(*M)[:2]
 @scene
 def spinal_cord(s):
     a, b = .74, .54; yt = 150.75; zc = lambda y: np.interp(y, [143, 145, 147, 149, 152], [1.35, 2.2, 2.86, 3.08, 3.10]); q0 = 1.2; path = lambda y: (v(0, y, zc(y) - .04), v(q0, 0, 0), v(0, 0, q0)); g, gf = grid2(-.85, .85, -.66, .66, .02); X, Z = g[:, 0], g[:, 1]; ax = np.abs(X)
@@ -226,16 +217,6 @@ def spinal_cord(s):
 SKULL = lambda sd: ["S:" + x for x in ["frontal_bone", "occipital_bone", "sphenoid_bone", "ethmoid_bone", "mandible", "vomer", *(f"{b}_{sd}" for b in ("parietal_bone", "temporal_bone", "zygomatic_bone", "maxilla", "nasal_bone", "palatine_bone", "lacrimal_bone"))] if any(f"skeletal.{x}{e}" in A.S for e in ("", "_r"))]
 def skull_r(s, sid, n=26000, xmax=.25, both=False, **k):
     T = [k_.split(".")[1] for k_ in A.S if k_.startswith("skeletal") and k_.endswith("_r") and any(w in k_ for w in ("incisor", "molar", "canine", "premolar"))]
-    S = G(SKULL("r") + ["S:" + t for t in T]); S = join(S, mir((S[0], S[1])))[:2] if both else S; f = S[1][S[0][S[1]].mean(1)[:, 0] < xmax]; seg(s, sid, lowpoly(*compact(S[0], f, S[0])[:2], n), **k)
-fat = lambda M, d: (M[0] + normals(*M) * d, M[1])
-SKULL = lambda sd: ["S:" + x for x in ["frontal_bone", "occipital_bone", "sphenoid_bone", "ethmoid_bone", "mandible", "vomer", *(f"{b}_{sd}" for b in ("parietal_bone", "temporal_bone", "zygomatic_bone", "maxilla", "nasal_bone", "palatine_bone", "lacrimal_bone"))] if any(f"skeletal.{x}{e}" in A.S for e in ("", "_r"))]
-def skull_r(s, sid, n=26000, xmax=.25, both=False, **k):
-    T = [k_.split(".")[1] for k_ in A.S if k_.startswith("skeletal") and k_.endswith("_r") and any(w in k_ for w in ("incisor", "molar", "canine", "premolar"))]
-    S = G(SKULL("r") + ["S:" + t for t in T]); S = join(S, mir(S))[:2] if both else S; f = S[1][S[0][S[1]].mean(1)[:, 0] < xmax]; seg(s, sid, lowpoly(*compact(S[0], f, S[0])[:2], n), **k)
-fat = lambda M, d: (M[0] + normals(*M) * d, M[1])
-SKULL = lambda sd: ["S:" + x for x in ["frontal_bone", "occipital_bone", "sphenoid_bone", "ethmoid_bone", "mandible", "vomer", *(f"{b}_{sd}" for b in ("parietal_bone", "temporal_bone", "zygomatic_bone", "maxilla", "nasal_bone", "palatine_bone", "lacrimal_bone"))] if any(f"skeletal.{x}{e}" in A.S for e in ("", "_r"))]
-def skull_r(s, sid, n=26000, xmax=.25, both=False, **k):
-    T = [k_.split(".")[1] for k_ in A.S if k_.startswith("skeletal") and k_.endswith("_r") and any(w in k_ for w in ("incisor", "molar", "canine", "premolar"))]
     S = G(SKULL("r") + ["S:" + t for t in T]); S = join(S, mir(S))[:2] if both else S; f = S[1][S[0][S[1]].mean(1)[:, 0] < xmax]; seg(s, sid, lowpoly(*compact(S[0], f, S[0])[:2], n), **k)
 fat = lambda M, d: (M[0] + normals(*M) * d, M[1])
 @scene
@@ -257,9 +238,6 @@ def head_trigeminal(s):
     sc, co, ir = G("N:sclera_r"), G("N:cornea_r"), G("N:iris_r"); E = join((*subdiv(*sc), K["crystal"]), (*fat(co, .02), K["nucleus"]), (*ir, K["vein"])); seg(s, "eye", E, E[2], axis=(v(-3, 160, 13), v(-3, 160, 10)))
     br = v(-.6, 156.9, 3.6); C = s.V("cerebrum"); lat_ = lambda y, z: (lambda w: w[np.argsort(w[:, 0])[:3]].mean(0))(C[np.hypot(C[:, 1] - y, C[:, 2] - z) < .8]); mv = s.V("meningealArtery"); i = np.argmin(np.hypot(mv[:, 1] - 162.5, mv[:, 2] - 5)); t = s.V("temporalis")
     s.write(OUT, (-1, .06, .14), v(0, 159.4, 4.8), 38, dict(occipitalCortex=s.ext("cerebrum", Po), visualWaveFront=lat_(167, 0.), trigeminalNucleus=br, ganglion=g0, orbit=s.c("eye"), temple=(lambda w: w[np.argsort(w[:, 0])[:5]].mean(0))(t[np.abs(t[:, 1] - 161.5) + np.abs(t[:, 2] - 8.) < 1.2]), occiput=surf(161.5, -1), greaterOccipitalExit=pierce, meningealBranch=mv[i], cheek=v(-3.6, 156.2, 12.4), jaw=v(-3.4, 151.8, 11.4), c2=ax + v(-1.2, 0, 0)), dirs=dict(lateral=Lt, medial=Md), occ_types=("bone", "brain", "nerve"), ao_len=1.6)
-def retube(M, src, r, bins=14, lo=0., hi=1.):
-    """Rebuild a vessel or nerve whose atlas mesh is open or thin as a clean tube along its own centre line."""
-    u = along(src)(*M); P = [M[0][(u >= a) & (u <= a + 1.3 / bins)] for a in np.linspace(0, 1, bins)]; C = [p.mean(0) for p in P if len(p)]; C = C[int(lo * len(C)):max(2, int(np.ceil(hi * len(C))))]; return tubes([C], r, m=14, n=60)
 def retube(M, src, r, bins=14, lo=0., hi=1.):
     """Rebuild a vessel or nerve whose atlas mesh is open or thin as a clean tube along its own centre line."""
     u = along(src)(*M); P = [M[0][(u >= a) & (u <= a + 1.3 / bins)] for a in np.linspace(0, 1, bins)]; C = [p.mean(0) for p in P if len(p)]; C = C[int(lo * len(C)):max(2, int(np.ceil(hi * len(C))))]; return tubes([C], r, m=14, n=60)
@@ -295,14 +273,6 @@ def neck_plexus(s):
     sc = A.get("S:scapula")[0]; cl = s.V("clavicle"); ss = s.V("suprascapularNerve"); co = sc[np.argmax(sc[:, 2])]; ut = s.V("upperTrunk"); erb = ut[np.argsort(np.linalg.norm(ut - v(-5.5, 145.4, 3.8), axis=1))[:20]].mean(0); ac = sc[np.argmin(sc[:, 0] - .3 * sc[:, 1])]
     top = sc[(sc[:, 1] > np.percentile(sc[:, 1], 70))]; sn = ss[np.argsort(cKDTree(top).query(ss)[0] + (ss[:, 0] > -9) * 9)[:10]].mean(0); r1 = s.V("firstRib"); av = s.V("subclavianArtery"); mid = av[np.argsort(np.abs(av[:, 0] + 6.6))[:20]].mean(0)
     s.write(OUT, (-.16, .10, 1), v(-8.0, 147.2, 3), 41, dict(interscaleneTriangle=s.near("anteriorScalene", "middleScalene", 60) * v(1, 0, 1) + v(0, 144.6, 0), costoclavicularSpace=mid + v(0, .1, .3), subpectoralSpace=co + v(1.0, -2.2, -1.2), erbsPoint=erb, shoulderTip=ac, headSide=v(-7.2, 157.2, 3.5), suprascapularNotch=sn, coracoid=co), dirs=dict(lateral=Lt, medial=Md))
-def slab(top, bot, X, Z, front=True):
-    """Closed layer between two height functions over the rectangle X × Z (front face at max Z)."""
-    nx, nz = len(X), len(Z); x, z = [q.ravel() for q in np.meshgrid(X, Z, indexing="ij")]; i = (np.arange(nx - 1)[:, None] * nz + np.arange(nz - 1)).ravel(); T = np.c_[x, top(x, z), z]; Bm = np.c_[x, bot(x, z), z]; f = np.concatenate([np.stack([i, i + 1, i + nz + 1], 1), np.stack([i, i + nz + 1, i + nz], 1)])
-    M = [(T, f), (Bm, f[:, ::-1])]
-    def wall(ix, flp, rows=5):
-        a, b = T[ix], Bm[ix]; n = len(ix); W = np.concatenate([b + (a - b) * t for t in np.linspace(0, 1, rows)]); j = (np.arange(rows - 1)[:, None] * n + np.arange(n - 1)).ravel(); g = np.concatenate([np.stack([j, j + 1, j + n + 1], 1), np.stack([j, j + n + 1, j + n], 1)]); return W, g[:, ::-1] if flp else g
-    if front: M.append(wall(np.arange(nx) * nz + nz - 1, False))
-    M += [wall(np.arange(nx) * nz, True), wall(np.arange(nz), False), wall((nx - 1) * nz + np.arange(nz), True)]; return join(*M)[:2]
 def slab(top, bot, X, Z, front=True):
     """Closed layer between two height functions over the rectangle X × Z (front face at max Z)."""
     nx, nz = len(X), len(Z); x, z = [q.ravel() for q in np.meshgrid(X, Z, indexing="ij")]; i = (np.arange(nx - 1)[:, None] * nz + np.arange(nz - 1)).ravel(); T = np.c_[x, top(x, z), z]; Bm = np.c_[x, bot(x, z), z]; f = np.concatenate([np.stack([i, i + 1, i + nz + 1], 1), np.stack([i, i + nz + 1, i + nz], 1)])
@@ -418,36 +388,6 @@ def prism(M, lo, hi):
     """Solid between two heights lo(V), hi(V) over a flat, horizontal mesh."""
     V, F = weld(*M); F = facing((V, F), Su)[1]; T, Bm = V.copy(), V.copy(); T[:, 1] = hi(V); Bm[:, 1] = lo(V); e = np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]); s_ = set(map(tuple, e)); b = np.array([x for x in e if (x[1], x[0]) not in s_]); n = len(V)
     W = np.r_[T, Bm]; w = np.concatenate([np.stack([b[:, 0], b[:, 0] + n, b[:, 1]], 1), np.stack([b[:, 1], b[:, 0] + n, b[:, 1] + n], 1)]); return join((T, F), (Bm, F[:, ::-1]), (W, w))[:2]
-def capface(M, p, ex, ey, lim=None, h=.09, size=6., inset=0.):
-    """Triangulated section of closed mesh M by the plane through p spanned by ex, ey; lim(g) >= 0 restricts it."""
-    g, gf = grid2(-size, size, -size, size, h); sd = wind2(*M, p, ex, ey)(g) - inset
-    if lim is not None: sd = np.minimum(sd, lim(g))
-    q, f = clipf(np.c_[g, g[:, 0] * 0], gf, sd); return p + q[:, :1] * ex + q[:, 1:2] * ey, f
-def facing(M, n): V, F = M; k = np.cross(V[F[0, 1]] - V[F[0, 0]], V[F[0, 2]] - V[F[0, 0]]) @ n > 0; return V, F if k else F[:, ::-1]
-def prism(M, lo, hi):
-    """Solid between two heights lo(V), hi(V) over a flat, horizontal mesh."""
-    V, F = weld(*M); F = facing((V, F), Su)[1]; T, Bm = V.copy(), V.copy(); T[:, 1] = hi(V); Bm[:, 1] = lo(V); e = np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]); s_ = set(map(tuple, e)); b = np.array([x for x in e if (x[1], x[0]) not in s_]); n = len(V)
-    W = np.r_[T, Bm]; w = np.concatenate([np.stack([b[:, 0], b[:, 0] + n, b[:, 1]], 1), np.stack([b[:, 1], b[:, 0] + n, b[:, 1] + n], 1)]); return join((T, F), (Bm, F[:, ::-1]), (W, w))[:2]
-def capface(M, p, ex, ey, lim=None, h=.09, size=6., inset=0.):
-    """Triangulated section of closed mesh M by the plane through p spanned by ex, ey; lim(g) >= 0 restricts it."""
-    g, gf = grid2(-size, size, -size, size, h); sd = wind2(*M, p, ex, ey)(g) - inset
-    if lim is not None: sd = np.minimum(sd, lim(g))
-    q, f = clipf(np.c_[g, g[:, 0] * 0], gf, sd); return p + q[:, :1] * ex + q[:, 1:2] * ey, f
-def facing(M, n): V, F = M; k = np.cross(V[F[0, 1]] - V[F[0, 0]], V[F[0, 2]] - V[F[0, 0]]) @ n > 0; return V, F if k else F[:, ::-1]
-def prism(M, lo, hi):
-    """Solid between two heights lo(V), hi(V) over a flat, horizontal mesh."""
-    V, F = weld(*M); F = facing((V, F), Su)[1]; T, Bm = V.copy(), V.copy(); T[:, 1] = hi(V); Bm[:, 1] = lo(V); e = np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]); s_ = set(map(tuple, e)); b = np.array([x for x in e if (x[1], x[0]) not in s_]); n = len(V)
-    W = np.r_[T, Bm]; w = np.concatenate([np.stack([b[:, 0], b[:, 0] + n, b[:, 1]], 1), np.stack([b[:, 1], b[:, 0] + n, b[:, 1] + n], 1)]); return join((T, F), (Bm, F[:, ::-1]), (W, w))[:2]
-def capface(M, p, ex, ey, lim=None, h=.09, size=6., inset=0.):
-    """Triangulated section of closed mesh M by the plane through p spanned by ex, ey; lim(g) >= 0 restricts it."""
-    g, gf = grid2(-size, size, -size, size, h); sd = wind2(*M, p, ex, ey)(g) - inset
-    if lim is not None: sd = np.minimum(sd, lim(g))
-    q, f = clipf(np.c_[g, g[:, 0] * 0], gf, sd); return p + q[:, :1] * ex + q[:, 1:2] * ey, f
-def facing(M, n): V, F = M; k = np.cross(V[F[0, 1]] - V[F[0, 0]], V[F[0, 2]] - V[F[0, 0]]) @ n > 0; return V, F if k else F[:, ::-1]
-def prism(M, lo, hi):
-    """Solid between two heights lo(V), hi(V) over a flat, horizontal mesh."""
-    V, F = weld(*M); F = facing((V, F), Su)[1]; T, Bm = V.copy(), V.copy(); T[:, 1] = hi(V); Bm[:, 1] = lo(V); e = np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]); s_ = set(map(tuple, e)); b = np.array([x for x in e if (x[1], x[0]) not in s_]); n = len(V)
-    W = np.r_[T, Bm]; w = np.concatenate([np.stack([b[:, 0], b[:, 0] + n, b[:, 1]], 1), np.stack([b[:, 1], b[:, 0] + n, b[:, 1] + n], 1)]); return join((T, F), (Bm, F[:, ::-1]), (W, w))[:2]
 @scene
 def knee_replacement(s):
     tv = A.get("S:tibia")[0]; ty = tv[:, 1].max(); c = tv[tv[:, 1] > ty - 2]; K0 = v(0, ty, 0); K0[[0, 2]] = ((c.max(0) + c.min(0)) / 2)[[0, 2]]; F = subdiv(*G("S:femur")); T = subdiv(*G("S:tibia")); crop = lambda M, lo, hi: (lambda y: compact(M[0], M[1][(y > lo) & (y < hi)], M[0])[:2])(M[0][M[1]].mean(1)[:, 1])
@@ -477,32 +417,34 @@ def knee_replacement(s):
     s.write(OUT, (-.10, .10, 1), K0 + v(0, .6, 0), 23, dict(medialCompartment=K0 + v(2.3, -.35, 1.9), lateralCompartment=K0 + v(-2.3, -.35, 1.9), jointCentre=K0 + v(0, .1, 1.2), suprapatellar=sp + v(0, 1.2, -.6), tibialCut=v(K0[0], yT, K0[2] + 2.2), femoralCut=v(K0[0] + 1.9, yD + .4, zA), incision=p + v(0, 0, 1.6)), occ_types=("bone", "cartilage", "implant"), ao_len=1.6)
 @scene
 def residual_limb(s):
+    def sub4(V, F):      # plain midpoint subdivision, also for non-manifold atlas meshes
+        e = np.sort(np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]), 1); u, i = np.unique(e, axis=0, return_inverse=True); i = i.ravel() + len(V); n = len(F); a, b, c = i[:n], i[n:2 * n], i[2 * n:]; return np.r_[V, V[u].mean(1)], np.concatenate([np.stack(x, 1) for x in ((F[:, 0], a, c), (F[:, 1], b, a), (F[:, 2], c, b), (a, b, c))])
     yT, yF, y0, zp = 30.2, 31.7, 29.5, 4.3; topc = 56.5; LG = ["fibularis_longus_muscle", "tibialis_anterior_muscle", "extensor_digitorum_longus"]; fv = A.get("S:femur")[0]
     def cutbone(n, y):      # stump with a cancellous cut face, and the part below
-        M = subdiv(*G(n)); q = M[0][np.abs(M[0][:, 1] - y) < 1]; o = (q.max(0) + q.min(0)) / 2; o[1] = y; c = facing(capface(M, o, Md, An, size=3., h=.07), In); return join(clipf(*M, M[0][:, 1] - y), (c[0], c[1][:, ::-1]))[:2], join(clipf(*M, y - M[0][:, 1]), (c[0], c[1]))[:2], o
+        M = sub4(*G(n)); q = M[0][np.abs(M[0][:, 1] - y) < 1]; o = (q.max(0) + q.min(0)) / 2; o[1] = y; c = facing(capface(M, o, Md, An, size=3., h=.07), In); return join(clipf(*M, M[0][:, 1] - y), (c[0], c[1][:, ::-1]))[:2], join(clipf(*M, y - M[0][:, 1]), (c[0], c[1]))[:2], o
     t0, t1, ot = cutbone("S:tibia", yT); f0, f1, of = cutbone("S:fibula", yF); s.add("femur", "S:femur", keep=lambda q: q[:, 1] < topc, maxf=9000, target=.2); s.add("patella", "S:patella", target=.12)
     seg(s, "tibia", lowpoly(*t0, 10000), axis=(v(ot[0], 43, 2), ot)); seg(s, "fibula", lowpoly(*f0, 6000), axis=(v(of[0], 41, 1), of)); foot = ["S:" + k.split(".")[1] for k in A.S if k.startswith("skeletal") and k.endswith("_r") and A.get("S:" + k.split(".")[1])[0][:, 1].max() < 9 and A.get("S:" + k.split(".")[1])[0][:, 0].mean() < -5]
     seg(s, "distalLeg", lowpoly(*join(t1, f1, G(foot))[:2], 16000), axis=(ot, v(-8, 6, 1)), ghost=.14)
     # long posterior flap: gastrocnemius and soleus, turned forward under the bone ends and sutured in front
-    C = subdiv(*G(["M:soleus_muscle", "M:medial_head_of_gastrocnemius", "M:lateral_head_of_gastrocnemius"])); C = clipf(*C, C[0][:, 1] - 21.0); V = C[0].copy(); sm = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1)); t = np.clip(y0 - V[:, 1], 0, None); a = t / 5.4; r = zp - V[:, 2]; k = sm(t / 4.5); r = r * (1 - k) + (1.0 + np.clip(r, 0, 9) * .42) * k; b = t > 0
+    C = sub4(*G(["M:soleus_muscle", "M:medial_head_of_gastrocnemius", "M:lateral_head_of_gastrocnemius"])); C = clipf(*C, C[0][:, 1] - 21.0); V = C[0].copy(); sm = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1)); t = np.clip(y0 - V[:, 1], 0, None); a = t / 4.5; r = zp - V[:, 2]; k = sm(t / 4.5); r = r * (1 - k) + (1.0 + np.clip(r, 0, 9) * .42) * k; b = t > 0
     V[b, 1] = y0 - (r * np.sin(a))[b]; V[b, 2] = zp - (r * np.cos(a))[b]; V[:, 0] += (ot[0] - V[:, 0]) * .22 * k; seg(s, "posteriorFlap", lowpoly(V, C[1], 15000), K["muscle"], axis=(v(-8, 49, -2), v(-8, 27, 4)), ufn=lambda V, F: np.clip((50 - V[:, 1]) / 26, 0, 1) * .8 + .1); fl = s.V("posteriorFlap")
     up = lambda q: (q[:, 1] < topc) & (q[:, 1] > 43); s.add("quadriceps", ["M:rectus_femoris_muscle", "M:vastus_intermedius_muscle", "M:vastus_medialis_muscle", "M:vastus_lateralis_muscle"], kind="muscle", keep=up, maxf=9000)
     s.add("hamstrings", ["M:long_head_of_biceps_femoris", "M:short_head_of_biceps_femoris", "M:semimembranosus_muscle", "M:semitendinosus_muscle"], kind="muscle", keep=lambda q: q[:, 1] < topc, maxf=9000)
     p = s.c("patella"); pv = s.V("patella"); ip = pv[np.argmin(pv[:, 1])]; tv = s.V("tibia"); tt = tv[(tv[:, 1] < 40.4) & (tv[:, 1] > 35.4)]; tt = tt[np.argmax(tt[:, 2])]; s.add("_patellarTendon", band([ip + v(0, .4, .35), (ip + tt) / 2 + v(0, 0, .45), tt + v(0, -.1, .1)], 2.6, .42, flat=An, flare=.10), axis=(ip, tt), target=.1); s.st["_patellarTendon"]["type"] = "tendon"; s.st["_patellarTendon"]["kind"] = K["tendon"]
     def nerve(ns, lo, bulb=.17):
-        M = G(ns); y = M[0][:, 1]; M = subdiv(*M); M = clipf(*M, np.minimum(M[0][:, 1] - lo, topc - M[0][:, 1])); q = M[0]; e = q[q[:, 1] < lo + .3].mean(0); return join(fat(M, .05), blob(e, (bulb, bulb * 1.3, bulb), sub=3))[:2], e
+        M = G(ns); y = M[0][:, 1]; M = sub4(*M); M = clipf(*M, np.minimum(M[0][:, 1] - lo, topc - M[0][:, 1])); q = M[0]; e = q[q[:, 1] < lo + .3].mean(0); return join(fat(M, .05), blob(e, (bulb, bulb * 1.3, bulb), sub=3))[:2], e
     tn, ne = nerve("N:tibial_nerve", 31.8, .26); cn, ce = nerve(["N:common_fibular_nerve", "N:deep_fibular_nerve"], 34.0, .2); seg(s, "tibialNerve", lowpoly(*tn, 5000), ufn=along(v(-8, 56, 1)), axis=(v(-8, 54, 0), ne)); seg(s, "commonPeronealNerve", lowpoly(*cn, 5000), ufn=along(v(-8, 56, 1)), axis=(v(-8, 54, 0), ce)); ar = G(["C:popliteal_artery", "C:posterior_tibial_artery"]); ar = smooth_sub(ar); ar = clipf(*ar, np.minimum(ar[0][:, 1] - 32.3, topc - ar[0][:, 1])); seg(s, "poplitealArtery", lowpoly(*ar, 5000), K["artery"], ufn=along(v(-6.5, 56, 3)), axis=(v(-7, 55, 2), v(-8, 32, 1)))
     # skin envelope from the section extents of everything in the limb, with a rounded end over the flap
-    Q = np.concatenate([subdiv(*G(["M:" + n for n in LG] + ["M:sartorius_muscle", "M:gracilis_muscle"]))[0], *[s.V(i) for i in ("femur", "patella", "tibia", "fibula", "quadriceps", "hamstrings", "_patellarTendon")], fl]); Q = Q[Q[:, 1] < topc]; ye = fl[:, 1].min() - .55; ys = np.linspace(topc - .5, y0, 34)
-    B = np.array([[*(lambda q: (np.percentile(q[:, 0], .3), np.percentile(q[:, 0], 99.7), np.percentile(q[:, 2], .3), np.percentile(q[:, 2], 99.7)))(Q[np.abs(Q[:, 1] - y) < .7])] for y in ys]); fz = np.percentile(fl[fl[:, 1] < y0][:, 2], 99.5); B[-1, 3] = max(B[-1, 3], fz); B = np.array([np.convolve(np.r_[[c[0]] * 2, c, [c[-1]] * 2], [.1, .2, .4, .2, .1], "valid") for c in B.T]).T; pad = .5
+    Q = np.concatenate([sub4(*G(["M:" + n for n in LG] + ["M:sartorius_muscle", "M:gracilis_muscle"]))[0], *[s.V(i) for i in ("femur", "patella", "tibia", "fibula", "quadriceps", "hamstrings", "_patellarTendon")], fl]); Q = Q[Q[:, 1] < topc]; ye = fl[:, 1].min() - .55; ys = np.linspace(topc - .5, y0, 34)
+    B = np.array([[*(lambda q: (np.percentile(q[:, 0], 0), np.percentile(q[:, 0], 100), np.percentile(q[:, 2], 0), np.percentile(q[:, 2], 100)))(Q[np.abs(Q[:, 1] - y) < 1.3])] for y in ys]); fz = np.percentile(fl[fl[:, 1] < y0][:, 2], 99.5); B[-1, 3] = max(B[-1, 3], fz); B = np.array([np.convolve(np.r_[[c[0]] * 2, c, [c[-1]] * 2], [.1, .2, .4, .2, .1], "valid") for c in B.T]).T; pad = .55
     def lim(off, ylo=None, yhi=99.):
-        S = [(v((x0 + x1) / 2, y, (z0 + z1) / 2), (x1 - x0) / 2 * 1.06 + pad + off, (z1 - z0) / 2 + pad + off, 2.25, Md, An) for y, (x0, x1, z0, z1) in zip(ys, B) if y < yhi]; c, a, b = S[-1][:3]; H = y0 - ye + off; return S + [(c + v(0, -H * np.sin(w), 0), a * max(np.cos(w), .02) ** .75, b * max(np.cos(w), .02) ** .75, 2.2, Md, An) for w in np.linspace(.12, np.pi / 2, 14)[:]]
+        S = [(v((x0 + x1) / 2, y, (z0 + z1) / 2), (x1 - x0) / 2 * 1.06 + pad + off, (z1 - z0) / 2 + pad + off, 2.7, Md, An) for y, (x0, x1, z0, z1) in zip(ys, B) if y < yhi]; c, a, b = S[-1][:3]; H = y0 - ye + off; return S + [(c + v(0, -H * np.sin(w), 0), a * max(np.cos(w), .02) ** .75, b * max(np.cos(w), .02) ** .75, 2.6, Md, An) for w in np.linspace(.12, np.pi / 2, 14)[:]]
     sk = loft(lim(0.), 64); seg(s, "skin", sk, K["skin"], ghost=.16, axis=(v(-8, 56, 1), v(-8, 26, 1)))
     # prosthesis: total-surface-bearing socket up to the patellar tendon, pylon, ankle and foot shell
-    out, inn = lim(.55, yhi=41.6), lim(.18, yhi=41.6); O = loft(out, 64); I = loft(inn, 64); brim = lambda V: np.minimum(39.6 + 1.6 * np.exp(-((V[:, 2] - 1.6) / 2.4) ** 2) - np.where(V[:, 2] < -1, .9, 0) - V[:, 1], 9); O = clipf(*O, brim(O[0])); I = clipf(*I, brim(I[0])); e = out[-1][0]; ax = v(e[0], 0, 1.6); py = lambda y: v(e[0], y, e[2] * .45 + ax[2] * .55)
-    cone = loft([(v(e[0], ye + 1.4, e[2]), 2.9, 2.9, 2, Md, An), (v(e[0], ye - .6, e[2] * .8 + py(0)[2] * .2), 2.4, 2.4, 2, Md, An), (py(ye - 2.2), 1.9, 1.9, 2, Md, An), (py(ye - 3.), 1.9, 1.9, 2, Md, An)], 40); ring = [(py(y), r_, r_, 2, Md, An) for y, r_ in ((ye - 2.9, 1.5), (ye - 3.7, 1.75), (ye - 4.6, 1.75), (ye - 4.7, 1.5), (ye - 4.8, 1.38), (9.6, 1.38), (9.5, 1.65), (8.2, 1.65), (8.1, 1.4), (6.4, 1.4))]
+    out, inn = lim(.55, yhi=41.6), lim(.18, yhi=41.6); O = loft(out, 64); I = loft(inn, 64); brim = lambda V: np.minimum(39.6 + 1.6 * np.exp(-((V[:, 2] - 1.6) / 2.4) ** 2) - np.where(V[:, 2] < -1, .9, 0) - V[:, 1], 9); O = clipf(*O, brim(O[0])); I = clipf(*I, brim(I[0])); e = out[-1][0]; ax = v(e[0], 0, 1.6); py = lambda y: v(e[0], y, e[2] * .8 + ax[2] * .2)
+    cone = loft([(v(e[0], ye + 1.4, e[2]), 2.9, 2.9, 2, Md, An), (v(e[0], ye - .6, e[2] * .5 + py(0)[2] * .5), 2.4, 2.4, 2, Md, An), (py(ye - 2.2), 1.9, 1.9, 2, Md, An), (py(ye - 3.), 1.9, 1.9, 2, Md, An)], 40); ring = [(py(y), r_, r_, 2, Md, An) for y, r_ in ((ye - 2.9, 1.5), (ye - 3.7, 1.75), (ye - 4.6, 1.75), (ye - 4.7, 1.5), (ye - 4.8, 1.38), (9.6, 1.38), (9.5, 1.65), (8.2, 1.65), (8.1, 1.4), (6.4, 1.4))]
     fs = [(-4.2, 2.6, 1.5, 1.7), (-3.6, 3.2, 2.5, 2.5), (-1.6, 3.7, 2.9, 3.1), (.6, 4.1, 3.0, 3.5), (3., 3.9, 3.1, 3.3), (6., 3.2, 3.5, 2.6), (9.5, 2.5, 4.0, 1.9), (13., 2.0, 4.1, 1.4), (16., 1.7, 3.4, 1.1), (18.2, 1.5, 2.2, .85), (19., 1.45, 1.0, .5)]; ft = loft([(v(-8.3 - .13 * z, y - .55, z), a_, b_, 2.5, unit(v(1, 0, .0)), Su) for z, y, a_, b_ in fs], 40)
-    PR = join((*O, K["plastic"]), (I[0], I[1][:, ::-1], K["plastic"]), (*cone, K["plastic"]), (*loft(ring, 32), K["metal"]), (*subdiv(*ft), K["plastic"])); seg(s, "prosthesis", PR, PR[2], ghost=0., axis=(v(-8, 41, 1), v(-8, 1, 3)))
+    PR = join((*O, K["plastic"]), (I[0], I[1][:, ::-1], K["plastic"]), (*cone, K["plastic"]), (*loft(ring, 32), K["metal"]), (*sub4(*ft), K["plastic"])); seg(s, "prosthesis", PR, PR[2], ghost=0., axis=(v(-8, 41, 1), v(-8, 1, 3)))
     kv = s.V("skin"); sl = kv[(kv[:, 1] < y0 - .3) & (np.abs(kv[:, 0] - ot[0]) < 1.4)]; sl = sl[np.argmax(sl[:, 2])]
     s.write(OUT, (-1, .05, .34), v(-8, 27.6, 2.2), 102, dict(boneCut=ot, fibularCut=of, sutureLine=sl, nerveEnd=ne, patellarTendon=(ip + tt) / 2 + v(0, 0, .6), kneeJoint=v(-7.7, 43, 2.2), distalEnd=v(ot[0], ye, float(e[2])), popliteal=v(-7.7, 43.5, float(B[np.argmin(np.abs(ys - 43.5)), 2]))), dirs=dict(lateral=Lt, medial=Md), occ_types=("bone", "muscle", "implant"), ao_len=3.)
 def _main():

@@ -16,7 +16,7 @@ export default {
     { label: "Imaging", value: "Urgent MRI of the whole spine to exclude compression, plus brain MRI" },
     { label: "Key test", value: "MRI, CSF, and serum AQP4-IgG and MOG-IgG antibodies" },
     { label: "Typical recovery", value: "Variable; poor functional outcome in 11% of one population cohort with myelitis of all causes" },
-    { label: "Emergency", value: "Rising weakness or breathlessness; autonomic dysreflexia with a level at T6 or above" }
+    { label: "Emergency", value: "Rising weakness or breathlessness: medical emergency. Dysreflexia (level T6 or above): sit up, loosen, check bladder, bowel" }
   ],
   overview: "Transverse myelitis (TM) is a focal inflammatory disorder of the spinal cord that disturbs motor, sensory and autonomic function [r1]. It can be idiopathic or part of another disease, such as multiple sclerosis, neuromyelitis optica spectrum disorder (NMOSD), MOG antibody-associated disease (MOGAD), a systemic autoimmune disease or an infection [r1,r2,r3].\n\nA person with a new, evolving cord picture needs emergency assessment. The first job is to rule out compression, which needs a different and time-critical treatment, and then to find a cause, because this changes treatment and relapse risk [r1,r4].\n\nRecovery ranges from complete to very limited. Physiotherapy protects breathing, skin and joints early, then trains strength, balance, walking or wheelchair skills and fitness. Most rehabilitation methods are borrowed from spinal cord injury and other neurological conditions, because TM-specific trials are lacking: the published physiotherapy evidence found was mainly case reports [r5].",
   epidemiology: {
@@ -159,7 +159,7 @@ export default {
     ],
     specialTests: [
       { name: "Serial neurological level and strength check", purpose: "Detect progression in the acute phase", procedure: "Record the sensory level, myotome strength and breathing at each contact using the same method.", positive: "A rising level or falling strength needs immediate medical review.", refs: [] },
-      { name: "Lhermitte sign", purpose: "Suggests cervical cord irritation", procedure: "Gentle neck flexion in sitting, only after compression and instability are excluded.", positive: "Electric sensation down the back or limbs.", refs: [] },
+      { name: "Lhermitte sign", purpose: "Suggests cervical cord irritation", procedure: "Ask about it first. If needed, gentle neck flexion in sitting, once only, and only after compression and instability are excluded (clinical convention).", positive: "Electric sensation down the back or limbs. It is not specific to myelitis and does not identify the cause; a new one can signal relapse (clinical convention).", refs: [] },
       { name: "Lying to standing blood pressure", purpose: "Orthostatic hypotension", procedure: "Measure lying and then sitting or standing with symptoms recorded.", positive: "About 20 mmHg systolic or 10 mmHg diastolic fall (general convention).", refs: [] }
     ],
     clinicalRules: [],
@@ -172,7 +172,7 @@ export default {
     imaging: [
       { modality: "MRI whole spine with contrast", indication: "Urgently for any new cord syndrome", findings: "Excludes compression; shows the lesion and its length [r1,r4]" },
       { modality: "MRI brain and optic nerves", indication: "Looking for multiple sclerosis, NMOSD or MOGAD", findings: "Brain features of multiple sclerosis help predict conversion after partial TM [r4]" },
-      { modality: "CSF and blood antibodies", indication: "Cause and relapse risk", findings: "Cells, oligoclonal bands, AQP4-IgG, MOG-IgG [r4,r3]" }
+      { modality: "CSF and blood antibodies", indication: "Cause and relapse risk", findings: "Cells, oligoclonal bands, AQP4-IgG, MOG-IgG [r3,r4]" }
     ]
   },
   differentials: [
@@ -185,18 +185,18 @@ export default {
   ],
   redFlags: [
     "Rising sensory level or worsening weakness over hours: stop and get urgent medical review",
-    "New breathlessness, weak cough, falling SpO2 or difficulty swallowing: activate the rapid response team",
-    "**Autonomic dysreflexia** with a lesion at T6 or above (sudden high blood pressure, headache, flushing, sweating): sit up, lower legs, loosen tight items, check bladder, bowel and skin, call for emergency medical help [r10]",
+    "New breathlessness, shallow or paradoxical breathing, rising respiratory rate, falling vital capacity, weak cough or difficulty swallowing or speaking (cervical or brainstem involvement): activate the rapid response team. SpO2 may fall late (clinical convention)",
+    "**Autonomic dysreflexia** with a lesion at T6 or above (sudden high blood pressure, headache, flushing, sweating, blocked nose): stop, sit up, lower legs, loosen tight items, check bladder then bowel then skin, recheck blood pressure every 2–5 minutes and call for emergency medical help [r10]",
     "New visual loss or eye pain (possible NMOSD or MOGAD attack): same-day neurology",
-    "Calf swelling, chest pain or sudden breathlessness: possible thromboembolism",
+    "Calf swelling, chest pain or sudden breathlessness: possible thromboembolism; do not exercise or massage the limb, escalate at once (clinical convention)",
     "Fever in an immunosuppressed person: urgent medical review",
-    "New neurological symptoms after recovery: possible relapse, contact the neurology team promptly"
+    "Possible relapse: new or returning weakness, numbness, sensory level, Lhermitte sensation, visual change or bladder change, especially if lasting more than 24 hours without fever or infection (usual convention). Contact neurology the same day, and at once if progressing"
   ],
   management: {
     principles: "Treat as an emergency until compression is excluded, find the cause, give immunotherapy early, and start rehabilitation as soon as the person is stable. Plan around the person's goals, adjust load to fatigue and be honest that recovery is uncertain.",
     medical: [
       { name: "Exclude compression and investigate cause", description: "MRI, CSF and antibody testing following a diagnostic framework [r1].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r1"] },
-      { name: "High-dose intravenous corticosteroids", description: "Usual first treatment. The guideline review found insufficient evidence for most TM therapies. Physio watches glucose, mood, sleep, blood pressure and infection.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
+      { name: "High-dose intravenous corticosteroids", description: "Usual first treatment by convention; the guideline review found insufficient evidence for therapies other than those it names, such as plasma exchange. Physio watches glucose, blood pressure, mood, sleep, muscle weakness and infection, which steroids can mask. Doses are changed or stopped only by the medical team.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Plasma exchange", description: "May be considered if the person fails to improve after corticosteroids [r4]. Protect the vascular catheter and check for hypotension before mobilising.", evidence: "limited", recommendation: "consider", refs: ["r4"] },
       { name: "Long-term immunotherapy for relapsing causes", description: "Rituximab may be considered to reduce relapses in TM due to NMO [r4]; other disease-specific agents are chosen by the neurologist.", evidence: "limited", recommendation: "consider", refs: ["r4"] },
       { name: "Symptom treatment", description: "Neuropathic pain drugs, antispasticity agents, bladder and bowel care, anticoagulant prophylaxis.", evidence: "expert-opinion", recommendation: "recommended", refs: [] }
@@ -212,6 +212,7 @@ export default {
     education: [
       "Know the signs of relapse and who to ring",
       "Recovery often continues for months; pace effort and rest",
+      "If injury level is T6 or above, know the dysreflexia steps and carry a card [r10]",
       "Heat or fever can briefly worsen old symptoms; cool down, and report anything lasting more than a day",
       "Check skin daily where feeling is reduced",
       "Infection precautions matter if on immunosuppressants"
@@ -221,15 +222,15 @@ export default {
     beforeTreatment: [
       "MRI has excluded compression and instability, and the team has cleared mobilisation",
       "Latest sensory level and strength compared with the previous session",
-      "Blood pressure lying and sitting, heart rate, SpO2, respiratory rate and temperature",
+      "Blood pressure lying and sitting, heart rate, SpO2, respiratory rate and temperature; vital capacity and cough in cervical or high thoracic lesions (clinical convention)",
       "Blood glucose and mood if on high-dose corticosteroids; dialysis-type catheter secure and no active bleeding on plasma exchange",
       "Thromboprophylaxis and any calf symptoms; platelets and clotting if on anticoagulants or after exchange",
       "Bladder and bowel emptied, skin intact, and pain or spasm level"
     ],
     stopCriteria: [
       "Progression of weakness or a rising sensory level: stop and call the medical team",
-      "Signs of autonomic dysreflexia, including a systolic rise of 20–40 mmHg above baseline in adults: follow emergency steps [r10]",
-      "Symptomatic hypotension on sitting or standing: lie back with legs raised and inform staff (clinical convention; follow local policy)",
+      "Signs of autonomic dysreflexia, including a systolic rise of 20–40 mmHg above baseline in adults: sit up, loosen, check bladder then bowel then skin and call for medical help [r10]",
+      "Symptomatic hypotension on sitting or standing: lie back with legs raised and inform staff. If there is headache or flushing, check pressure first: high pressure means dysreflexia, so stay upright (clinical convention; follow local policy)",
       "SpO2 below the prescribed target, increased work of breathing or chest pain (clinical convention; follow local policy)",
       "Fever, new eye pain or visual loss, or new severe headache: stop and escalate (clinical convention)"
     ],
@@ -238,6 +239,8 @@ export default {
       "No heat or ice on areas with reduced sensation",
       "Exercise load reduced during an acute attack and built as neurology stabilises (clinical convention)",
       "Infection control for immunosuppressed people",
+      "On or recently off corticosteroids: watch glucose, proximal muscle weakness, mood and infection, and progress load gradually (clinical convention)",
+      "Keep weight off red or broken skin, and do not pull on a paralysed arm (clinical convention)",
       "Avoid resisted or mobilising work near a plasma exchange catheter, and no abdominal thrusts or manual techniques without checking fractures, lines and platelets",
       "Electrical stimulation is contraindicated with a pacemaker, suspected thrombosis or pregnancy at the site (clinical convention)",
       "Falls risk: use a belt and aids for first stands and walks"

@@ -163,7 +163,7 @@ export default {
     { name: "Narcolepsy", distinguishing: "Sudden sleep attacks, sometimes with sudden muscle weakness on emotion." }
   ],
   redFlags: [
-    "Falling asleep while driving or a near miss: advise not to drive and arrange urgent medical review.",
+    "Falling asleep while driving or a near miss: advise not to drive (or operate machinery) until medically reviewed, arrange urgent review and document the advice. Licensing and notification duties vary by jurisdiction and are stricter for commercial drivers.",
     "Drowsy, confused or hard to rouse, especially after sedation, opioids or surgery: activate the rapid response team (possible hypercapnia).",
     "Chest pain, new irregular pulse or new neurological signs: stop and call for emergency help.",
     "Low daytime oxygen saturation, morning confusion or ankle swelling: refer promptly for hypoventilation or heart failure."
@@ -231,7 +231,7 @@ export default {
         exercises: [
           { name: "Interval walking or cycling", dosage: "4–6 × 2–4 min hard (RPE 6–7) with equal easy, 2 days a week", cues: "Only if medically cleared" },
           { name: "Progressive strength", dosage: "3 × 8–10, 2–3 days a week", cues: "Increase load when the top set feels manageable", figure: { pose: "ex-rdl", view: "lateral", props: ["dumbbell"] } },
-          { name: "Inspiratory muscle training", dosage: "30 breaths once or twice daily at a clinician-set load", cues: "Full, quick breath in through the trainer", figure: { pose: "ex-imt", view: "lateral", props: ["chair"] } }
+          { name: "Inspiratory muscle training", dosage: "30 breaths once or twice daily at a clinician-set load (clinical convention)", cues: "Full, quick breath in through the trainer", figure: { pose: "ex-imt", view: "lateral", props: ["chair"] } }
         ],
         progressionCriteria: ["Fitness improved from baseline", "Independent weekly plan"]
       },
@@ -263,6 +263,8 @@ export default {
       "Oxygen saturation or blood pressure outside the limits set for the person (clinical convention; follow local policy)."
     ],
     precautions: [
+      "Treat OSA, diagnosed or suspected, as a higher risk for complications with general or neuraxial anaesthesia and sedation; make sure the surgical and anaesthetic teams know before any procedure [r13].",
+      "Opioids, sedatives and sleeping tablets can worsen airway obstruction and breathing during sleep; watch for drowsiness and remember that oxygen can keep SpO2 normal while carbon dioxide rises (clinical convention; follow local policy).",
       "After surgery or sedation, keep the head up and use the person's airway pressure device when asleep if the team agrees (clinical convention; follow local policy).",
       "Do not fit or continue airway pressure without medical advice after recent skull base, facial, sinus, upper airway or upper gut surgery, facial trauma, vomiting, reduced consciousness or an undrained pneumothorax (clinical convention; follow local policy).",
       "Very sleepy people should not use a treadmill unsupervised or drive home after a session.",
@@ -296,7 +298,8 @@ export default {
     { id: "r9", citation: "Malhotra A, Grunstein RR, Fietze I, et al. Tirzepatide for the Treatment of Obstructive Sleep Apnea and Obesity. N Engl J Med. 2024;391(13):1193-1205.", pmid: "38912654", doi: "10.1056/NEJMoa2404881", type: "rct", year: 2024 },
     { id: "r10", citation: "Rueda JR, Mugueta-Aguinaga I, Vilaró J, et al. Myofunctional therapy (oropharyngeal exercises) for obstructive sleep apnoea. Cochrane Database Syst Rev. 2020;11(11):CD013449.", pmid: "33141943", doi: "10.1002/14651858.CD013449.pub2", type: "systematic-review", year: 2020 },
     { id: "r11", citation: "Srijithesh PR, Aghoram R, Goel A, et al. Positional therapy for obstructive sleep apnoea. Cochrane Database Syst Rev. 2019;5(5):CD010990.", pmid: "31041813", doi: "10.1002/14651858.CD010990.pub2", type: "systematic-review", year: 2019 },
-    { id: "r12", citation: "Castellanos MFI, da Costa JL, Oliveira LM, et al. Comparative effectiveness of CPAP and isolated or combined non-invasive therapies for obstructive sleep apnea: A network meta-analysis. Sleep Med. 2026;141:108795.", pmid: "41679243", doi: "10.1016/j.sleep.2026.108795", type: "meta-analysis", year: 2026 }
+    { id: "r12", citation: "Castellanos MFI, da Costa JL, Oliveira LM, et al. Comparative effectiveness of CPAP and isolated or combined non-invasive therapies for obstructive sleep apnea: A network meta-analysis. Sleep Med. 2026;141:108795.", pmid: "41679243", doi: "10.1016/j.sleep.2026.108795", type: "meta-analysis", year: 2026 },
+    { id: "r13", citation: "Chung F, Memtsoudis SG, Ramachandran SK, et al. Society of Anesthesia and Sleep Medicine Guidelines on Preoperative Screening and Assessment of Adult Patients With Obstructive Sleep Apnea. Anesth Analg. 2016;123(2):452-73.", pmid: "27442772", doi: "10.1213/ANE.0000000000001416", type: "clinical-practice-guideline", year: 2016 }
   ],
 
   animation: {

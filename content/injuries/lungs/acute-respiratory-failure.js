@@ -71,7 +71,7 @@ export default {
   grading: {
     system: "Gas exchange pattern, with ARDS oxygenation criteria where relevant",
     grades: [
-      { grade: "Type 1", description: "PaO2 below about 60 mmHg (8 kPa) with normal or low PaCO2 (clinical convention)." },
+      { grade: "Type 1", description: "PaO2 below 60 mmHg (8 kPa), the usual definition of hypoxaemia [r1], with normal or low PaCO2." },
       { grade: "Type 2", description: "PaCO2 above 45 mmHg (6 kPa), usually with low oxygen. With pH below 7.35 it is acute respiratory acidosis [r1]." },
       { grade: "ARDS", description: "Acute bilateral lung changes with PaO2:FiO2 of 300 or less, or SpO2:FiO2 of 315 or less when SpO2 is 97% or lower, plus the other criteria of the definition [r4]." }
     ]
@@ -138,13 +138,13 @@ export default {
       { name: "Titrated oxygen", description: "Oxygen is prescribed for low oxygen levels with a device, flow and SpO2 target: 92–96% for most, 88–92% if at risk of hypercapnia [r1].", evidence: "moderate", recommendation: "recommended", refs: ["r1"] },
       { name: "High-flow nasal oxygen", description: "In hypoxaemic respiratory failure, guidelines conditionally favour it over conventional oxygen and over non-invasive ventilation. In COPD with hypercapnia, try non-invasive ventilation first [r6].", evidence: "moderate", recommendation: "consider", refs: ["r6"] },
       { name: "Non-invasive ventilation (NIV)", description: "Should be considered, or invasive ventilation, when there is acute respiratory acidosis [r1]; specific indications are set out in national and international guidelines [r7] [r8].", evidence: "moderate", recommendation: "recommended", refs: ["r1", "r7", "r8"] },
-      { name: "Invasive ventilation", description: "For failure of less invasive support, airway protection or exhaustion, within agreed goals of care.", evidence: "expert-opinion", recommendation: "consider", refs: [] },
-      { name: "Prone positioning in severe ARDS", description: "Sessions of at least 16 hours in ventilated people with severe ARDS lowered 28-day and 90-day mortality [r2]. Delivered by a trained team.", evidence: "moderate", recommendation: "recommended", refs: ["r2"] },
+      { name: "Invasive ventilation", description: "For respiratory arrest, an airway the person cannot protect, exhaustion, or worsening oxygenation or acidosis despite non-invasive support (clinical convention), within agreed goals of care. High-flow, NIV or awake proning must not delay it.", evidence: "expert-opinion", recommendation: "consider", refs: [] },
+      { name: "Prone positioning in severe ARDS", description: "Sessions of at least 16 hours in ventilated people with severe ARDS (PaO2:FiO2 below 150 on FiO2 at least 0.6 in the trial) lowered 28-day and 90-day mortality [r2]. Delivered by a trained team.", evidence: "moderate", recommendation: "recommended", refs: ["r2"] },
       { name: "Treat the cause", description: "Antimicrobials, diuretics, bronchodilators, steroids, anticoagulation or drainage as indicated.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Oxygen for breathlessness without hypoxaemia", description: "Not advised; aiming high in people at risk of hypercapnia can cause harm [r1].", evidence: "moderate", recommendation: "not-recommended", refs: ["r1"] }
     ],
     physio: [
-      { name: "Positioning", description: "Upright or forward-lean sitting to reduce work of breathing; side lying with the better lung down for one-sided disease when the team agrees (clinical convention).", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
+      { name: "Positioning", description: "Upright or forward-lean sitting to reduce work of breathing; side lying with the better lung down for one-sided disease when the team agrees, but not with haemoptysis or lung abscess, where the affected side may need to be down (clinical convention).", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Awake prone positioning", description: "In COVID-19 hypoxaemic failure on high-flow oxygen it reduced intubation or death by 28 days from 46% to 40%; mortality alone was not clearly changed. Applies to COVID-19 only [r9].", evidence: "moderate", recommendation: "consider", refs: ["r9"] },
       { name: "Airway clearance when secretions are a problem", description: "Breathing techniques, assisted cough, positioning, manual techniques or suction, chosen for the person. Evidence for routine multimodal respiratory physiotherapy in ventilated adults is conflicting [r3].", evidence: "limited", recommendation: "consider", refs: ["r3"] },
       { name: "Early progressive mobilisation", description: "Feasible and safe with screening and can improve function and shorten stay [r3]. With daily sedation breaks, early therapy raised independence at discharge from 35% to 59% [r10].", evidence: "moderate", recommendation: "recommended", refs: ["r3", "r10"] },
@@ -199,19 +199,21 @@ export default {
     beforeTreatment: [
       "Read the chart: cause, goals of care, oxygen target, support settings and today's trend; speak with the nurse (clinical convention; follow local policy).",
       "Ventilated mobilisation: FiO2 below 0.6, SpO2 above 90% and respiratory rate below 30 are within the consensus safe range; also check cardiovascular, neurological and other criteria, and get senior advice when several sit at the limit [r5].",
-      "Before positive pressure (NIV, CPAP, IPPB, mechanical cough assistance): exclude undrained pneumothorax, facial trauma or recent facial, upper airway or upper gut surgery, vomiting, inability to protect the airway, fixed upper airway obstruction and haemodynamic instability (clinical convention; follow local policy).",
-      "Before manual or ventilator hyperinflation: avoid with undrained pneumothorax, unstable blood pressure, high PEEP or FiO2, raised intracranial pressure or severe bronchospasm (clinical convention; follow local policy).",
-      "Before manual chest techniques or head-down positioning: check rib or spinal fractures, low platelets or anticoagulation, raised intracranial pressure, haemoptysis, recent surgery and reflux or aspiration risk (clinical convention; follow local policy).",
+      "Before positive pressure (NIV, CPAP, IPPB, mechanical cough assistance): exclude undrained pneumothorax, facial trauma or recent facial, upper airway or upper gut surgery, vomiting, inability to protect the airway, fixed upper airway obstruction and haemodynamic instability; also facial burns, bowel obstruction, reduced consciousness and copious secretions. A pneumothorax should normally be drained first. Respiratory arrest or a need for immediate intubation rules out a trial of NIV (clinical convention; follow local policy).",
+      "Before manual or ventilator hyperinflation: avoid with undrained pneumothorax, unstable blood pressure, high PEEP or FiO2, raised intracranial pressure, severe bronchospasm, emphysematous bullae, bronchopleural fistula, haemoptysis or recent lung or upper airway surgery (clinical convention; follow local policy).",
+      "Before manual chest techniques or head-down positioning: check rib or spinal fractures, severe osteoporosis, bronchospasm, unstable oxygenation or blood pressure, low platelets or anticoagulation, raised intracranial pressure, haemoptysis, recent surgery and reflux or aspiration risk (clinical convention; follow local policy).",
+      "Before awake proning: the person must be alert, able to turn and able to call for help, without vomiting or haemodynamic instability, and with a clear plan for when to intubate (clinical convention; follow local policy).",
       "Before proning: screen for unstable spine, pelvis or face, open chest or abdomen, raised intracranial pressure, haemodynamic instability and pregnancy (clinical convention; follow local policy)."
     ],
     stopCriteria: [
       "SpO2 falls below the prescribed limit and does not recover with rest (clinical convention; follow local policy).",
       "Marked rise in respiratory rate or effort, exhaustion, or new drowsiness or agitation: stop, restore a supported upright position and escalate.",
+      "Escalate at once for possible intubation: reduced consciousness, inability to protect the airway, exhaustion or slowing breathing, or oxygenation or acidosis worsening despite NIV or high-flow. Call the rapid response or intensive care team (clinical convention; follow local policy).",
       "Chest pain, new arrhythmia or large change in blood pressure or heart rate (clinical convention; follow local policy).",
       "Airway, line or drain dislodgement, or ventilator distress: stop and call for help."
     ],
     precautions: [
-      "Nasal suction needs particular caution with skull base or facial fracture, coagulopathy or nasal surgery; suction can cause hypoxaemia and bradycardia (clinical convention; follow local policy).",
+      "Do not suction through the nose with a suspected base of skull fracture or CSF leak, and do not suction with stridor or suspected epiglottitis. Take particular care with facial fracture, coagulopathy, nasal or upper airway surgery and bronchospasm. Suction can cause hypoxaemia and bradycardia: pre-oxygenate and monitor (clinical convention; follow local policy).",
       "Before exercise in any setting, check for untreated deep vein thrombosis or pulmonary embolism, unstable fractures, unstable heart disease and recent surgical limits (clinical convention; follow local policy).",
       "A rising dose of blood pressure medicine calls for caution; there is no agreed dose cut-off [r5].",
       "Follow infection control and aerosol precautions for coughing, NIV and high-flow (clinical convention; follow local policy)."

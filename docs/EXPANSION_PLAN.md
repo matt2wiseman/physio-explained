@@ -42,3 +42,7 @@ The 37 other unwritten musculoskeletal pages are NOT part of this request.
 - Audited: N8 (44 pages)
 - Written: C6 (audit running); resumed C10 N4
 - Written: N9 (audit running); E6 done incl. patient variety (wired via anim.person = page id); resumed N5
+- Audited: C6 (48 pages). H1 started
+- Written: C8 (audit running); H3 started
+- E7 done (all 8 tissues); H5 started
+- Audited: N9 (52 pages). Running: E1 E2 E3 E5, C10 N4 N5 H1 H3 H5, audit C8. Next writers: N10 N11 N12 C3 C4 C11 C12 H2 H4 H6 H7
