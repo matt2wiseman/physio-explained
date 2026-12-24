@@ -86,6 +86,40 @@ export function buildTimeMap(authoredDuration, slowmo, warn = () => {}, where = 
   return { authored: L, play, pieces: merged, corners };
 }
 
+/**
+ * Reading pace: seconds a caption must stay on screen (≈ 200 words/min plus time to look at the picture).
+ * Callouts that appear while it is showing add time, because they are read too.
+ */
+export function readingTime(text, callouts = 0) {
+  const words = String(text || "").trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(2.8, 1.1 + words / 3.3) + Math.min(1.2, 0.4 * callouts);
+}
+/** Slow `map` wherever a caption window would play faster than it can be read. Slow-motion ratios inside a window are kept. */
+export function paceForReading(map, captions, callouts = []) {
+  if (!captions.length || !(map.authored > 0)) return map;
+  const edges = [...new Set([0, ...captions.map((c) => c.t), map.authored])].filter((t) => t >= 0 && t <= map.authored).sort((a, b) => a - b);
+  const pieces = [];
+  for (let i = 0; i < edges.length - 1; i++) {
+    const a = edges[i], b = edges[i + 1];
+    if (b - a < 1e-6) continue;
+    const parts = map.pieces.map((p) => ({ a0: Math.max(a, p.a0), a1: Math.min(b, p.a1), r: p.r, author: p.r })).filter((p) => p.a1 - p.a0 > 1e-6);
+    const play = parts.reduce((s, p) => s + (p.a1 - p.a0) / p.r, 0);
+    const cap = [...captions].reverse().find((c) => c.t <= a + 1e-6);
+    const need = cap ? readingTime(cap.text, callouts.filter((t) => t >= a && t < b).length) : 0;
+    const k = play > 0 ? Math.max(1, need / play) : 1;
+    for (const p of parts) pieces.push({ ...p, r: p.r / k });
+  }
+  let play = 0;
+  for (const p of pieces) { p.p0 = play; play += (p.a1 - p.a0) / p.r; p.p1 = play; }
+  const corners = [];
+  for (let k = 0; k < pieces.length - 1; k++) {
+    const A = pieces[k], B = pieces[k + 1];
+    const w = Math.min(0.5, 0.45 * (A.p1 - A.p0), 0.45 * (B.p1 - B.p0));
+    if (w > 1e-4 && Math.abs(A.r - B.r) > 1e-6) corners.push({ P: A.p1, A: A.a1, s1: A.r, s2: B.r, w });
+  }
+  return { authored: map.authored, play, pieces, corners };
+}
+
 /** Playback seconds into a phase → authored phase time. */
 export function toAuthored(map, p) {
   p = clamp(p, 0, map.play);
@@ -124,7 +158,7 @@ const DEFAULT_LABELS = { moi: "Mechanism", zoom: "Zoom in", closeup: "Close-up",
  * @returns {{ title:string, duration:number, phases: Array<{
  *   index, type, label, phase, authoredDuration, playDuration, start, end, map, captions }> }}
  */
-export function buildTimeline(spec, { warn = () => {} } = {}) {
+export function buildTimeline(spec, { warn = () => {}, pace = true } = {}) {
   const list = Array.isArray(spec?.phases) ? spec.phases : [];
   if (!list.length) warn("animation has no phases");
   let start = 0;
@@ -137,11 +171,22 @@ export function buildTimeline(spec, { warn = () => {} } = {}) {
     let dur = Number(phase.duration);
     if (!(dur > 0)) { dur = DEFAULT_DURATIONS[type] || 5; warn(`${where}: missing/invalid duration — using ${dur}s`); }
     dur = Math.min(dur, 120);
-    const map = buildTimeMap(dur, phase.slowmo, warn, where);
+    let map = buildTimeMap(dur, phase.slowmo, warn, where);
     const captions = (Array.isArray(phase.captions) ? phase.captions : [])
       .filter((c) => c && typeof c.text === "string" && c.text.trim())
       .map((c) => ({ t: clamp(finite(Number(c.t)) ? Number(c.t) : 0, 0, dur), text: c.text.trim() }))
       .sort((a, b) => a.t - b.t);
+    if (pace) {
+      const callouts = [...(phase.actions || []).filter((x) => x && (x.do === "label" || x.label)).map((x) => Number(x.t) || 0),
+        ...(phase.forces || []).filter((x) => x?.label && Array.isArray(x.t)).map((x) => x.t[0])];
+      // the mechanism first plays once at real speed, then again slowly with its captions
+      if (type === "moi" && captions.length) {
+        const real = buildTimeMap(dur, null);
+        phases.push({ index: phases.length, type, phase, realtime: true, label: "Real speed", authoredDuration: dur, playDuration: real.play, start, end: start + real.play, map: real, captions: [{ t: 0, text: "At real speed." }] });
+        start += real.play;
+      }
+      map = paceForReading(map, captions, callouts);
+    }
     const entry = {
       index: phases.length, type, phase,
       label: String(phase.label || DEFAULT_LABELS[type] || `Part ${phases.length + 1}`),
@@ -150,7 +195,10 @@ export function buildTimeline(spec, { warn = () => {} } = {}) {
     phases.push(entry);
     start = entry.end;
   });
-  return { title: String(spec?.title || "Animation"), duration: start, phases };
+  // the athlete is female when the author says so or the captions do ("she lands…")
+  const words = phases.flatMap((p) => p.captions.map((c) => c.text)).join(" ");
+  const sex = spec?.sex || (/\b(she|her)\b/i.test(words) ? "f" : "m");
+  return { title: String(spec?.title || "Animation"), duration: start, phases, sex };
 }
 
 /**
@@ -207,7 +255,7 @@ export function evenTimes(tl, n) {
 export function captionTimes(tl, { at = 0.55, includeZoom = false } = {}) {
   const out = [];
   for (const e of tl.phases) {
-    if (e.type === "zoom" && !includeZoom) continue;
+    if ((e.type === "zoom" && !includeZoom) || e.realtime) continue;
     e.captions.forEach((c, i) => {
       const end = i + 1 < e.captions.length ? e.captions[i + 1].t : e.authoredDuration;
       const t = lerp(c.t, end, at);
@@ -256,7 +304,7 @@ export function keyTimes(tl, n) {
  * with no moi phase, 60 % through the first phase.
  */
 export function posterTime(tl) {
-  const moi = tl.phases.find((p) => p.type === "moi");
+  const moi = tl.phases.find((p) => p.type === "moi" && !p.realtime) || tl.phases.find((p) => p.type === "moi");
   const e = moi || tl.phases[0];
   if (!e) return 0;
   const hits = (Array.isArray(e.phase.impacts) ? e.phase.impacts : []).map((x) => Number(x?.t)).filter(finite).sort((a, b) => a - b);

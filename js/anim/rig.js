@@ -218,6 +218,24 @@ export function poseAt(kfs, t, view = "lateral", warn) {
   return R[R.length - 1].pose;
 }
 
+/* ---------------- 3-D camera ----------------
+ * With the WebGL figure the MOI is seen by a real (orthographic, long-lens) camera: turned slightly toward the
+ * front and looking slightly down, so depth and the ground plane read. Every overlay goes through the same
+ * projection. Without WebGL the camera is flat and the original pure side / front views are used. */
+const CAM = { on: false, lateral: { yaw: 24, pitch: 9 }, anterior: { yaw: 16, pitch: 9 } };
+export function setCamera3D(on) { CAM.on = !!on; }
+export const camera3D = () => CAM.on;
+/** { right, up, toward } unit vectors in rig world axes (x forward, y up, z left) + the axis a facing flip mirrors. */
+export function viewBasis(view, flat = false) {
+  const lat = view !== "anterior", c = CAM[lat ? "lateral" : "anterior"], on = CAM.on && !flat;
+  const ya = on ? c.yaw * D2R : 0, pi = on ? c.pitch * D2R : 0;
+  const t0 = lat ? [Math.sin(ya), 0, -Math.cos(ya)] : [Math.cos(ya), 0, -Math.sin(ya)];
+  const right = lat ? [Math.cos(ya), 0, Math.sin(ya)] : [Math.sin(ya), 0, Math.cos(ya)];
+  const toward = [t0[0] * Math.cos(pi), Math.sin(pi), t0[2] * Math.cos(pi)];
+  const up = [-t0[0] * Math.sin(pi), Math.cos(pi), -t0[2] * Math.sin(pi)];
+  return { right, up, toward, axis: lat ? 0 : 2 };
+}
+
 /* ---------------- body construction ---------------- */
 function rootRotate(v, r) { // Ry(yaw)·Rz(−rot)·Rx(−roll)
   let w = rotX(v, -r.roll * D2R);
@@ -261,8 +279,10 @@ export function buildBody(pose, view = "lateral", opts = {}) {
   const NB = at(T12, 30.5 * S, ft.u);
   F.lumbar = { o: B, ...fl }; F.thorax = { o: T12, ...ft };
   P.lumbarBase = B; P.t12 = T12; P.neckBase = NB;
-  P.shoulderR = at(T12, 25.5 * S, ft.u, 0.4 * S, ft.a, -17.5 * S, ft.l);
-  P.shoulderL = at(T12, 25.5 * S, ft.u, 0.4 * S, ft.a, 17.5 * S, ft.l);
+  // the shoulder girdle rises and glides in as the arm passes ~60° (scapulohumeral rhythm)
+  const girdle = (s, sg) => { const u = segFrame(thT + num(L["shoulder" + s], 0), phT + sg * num(A["shoulder" + s], 0), false, main).u; const e = clamp((Math.acos(clamp(-dot(u, ft.u), -1, 1)) / D2R - 60) / 115); return at(T12, (25.5 + 5.2 * e) * S, ft.u, (0.4 + 1.2 * e) * S, ft.a, -sg * (17.5 - 3.2 * e) * S, ft.l); };
+  P.shoulderR = girdle("R", 1);
+  P.shoulderL = girdle("L", -1);
   // neck & head
   const thN = thT - 0.6 * L.neck, phN = phT - 0.6 * A.neck;
   const fn = segFrame(thN, phN, true, main, X.pelvisRot + X.trunkRot + 0.5 * X.neckRot);
@@ -378,6 +398,7 @@ export function buildBody(pose, view = "lateral", opts = {}) {
     const heel = fp2(-4.0, -3.7, 0), mid = fp2(4.4, -2.6, 0), ballM = fp2(12, -4.6, sg * 2.4), ballL = fp2(11.6, -4.6, -sg * 2.6), collar = fp2(0.4, -0.3, 0);
     const mtp = fp2(12, -4.5, 0), toe = at(mtp, 4.4 * S, ta, -0.15 * S, tu);
     F["foot" + s] = { o: An, u: fa, a: fu, l: fl2 };
+    F["toes" + s] = { o: mtp, u: ta, a: tu, l: fl2 };
     P["heel" + s] = heel; P["foot" + s] = fp2(5, -3, 0); P["toe" + s] = toe; P["mtp" + s] = mtp;
     piece(U, "shoe", [{ p: collar, r: (3.7 + boot) * S }, { p: heel, r: (3.4 + boot) * S }, { p: mid, r: (4.2 + boot * 0.6) * S }]);
     piece(U, "shoe", [{ p: mid, r: (4.2 + boot * 0.6) * S }, { p: ballM, r: (2.45 + boot * 0.4) * S }, { p: ballL, r: (2.45 + boot * 0.4) * S }]);
@@ -419,9 +440,13 @@ export function buildBody(pose, view = "lateral", opts = {}) {
   // ---- projection ----
   const m = opts.facing === "left" ? -1 : 1, rx = num(r.x, 0);
   const lateral = view !== "anterior";
-  const pr = (v) => [rx + m * (lateral ? v[0] : v[2]), v[1]];
-  const depth = (v) => (lateral ? -v[2] : v[0]);
-  const pd = (v) => [m * (lateral ? v[0] : v[2]), v[1]]; // projected direction (no offset)
+  const cam = viewBasis(view), ax = lateral ? 0 : 2;
+  const place = (v) => { const w = [v[0], v[1], v[2]]; w[ax] = rx + m * w[ax]; return w; };       // body → world (facing + position)
+  const pr0 = (v) => [rx + m * (lateral ? v[0] : v[2]), v[1]], depth0 = (v) => (lateral ? -v[2] : v[0]);
+  const pd0 = (v) => [m * (lateral ? v[0] : v[2]), v[1]];
+  const pr = CAM.on ? (v) => { const w = place(v); return [dot(w, cam.right), dot(w, cam.up)]; } : pr0;
+  const depth = CAM.on ? (v) => dot(place(v), cam.toward) : depth0;
+  const pd = CAM.on ? (v) => { const w = [v[0], v[1], v[2]]; w[ax] *= m; return [dot(w, cam.right), dot(w, cam.up)]; } : pd0; // projected direction (no offset)
 
   // units: depth sort + far test
   const fwd = xform([1, 0, 0]);
@@ -456,12 +481,23 @@ export function buildBody(pose, view = "lateral", opts = {}) {
   let x0 = Infinity, x1 = -Infinity, ya = Infinity, yb = -Infinity;
   for (const o of pieces) for (const q of o.s) { const [x, y] = pr(q.w); x0 = Math.min(x0, x - q.r); x1 = Math.max(x1, x + q.r); ya = Math.min(ya, y - q.r); yb = Math.max(yb, y + q.r); }
 
-  return {
+  /** The same body seen without the 3-D camera: props are placed in the pure side/front plane, then drawn in 3-D. */
+  const flatView = () => {
+    if (!CAM.on) return out;
+    const T0 = {}, D0 = {};
+    for (const id of BODY_TARGETS) { T0[id] = pr0(T[id]); D0[id] = depth0(T[id]); }
+    let a0 = Infinity, a1 = -Infinity, b0 = Infinity, b1 = -Infinity;
+    for (const o of pieces) for (const q of o.s) { const [x, y] = pr0(q.w); a0 = Math.min(a0, x - q.r); a1 = Math.max(a1, x + q.r); b0 = Math.min(b0, y - q.r); b1 = Math.max(b1, y + q.r); }
+    return { ...out, pr: pr0, pd: pd0, depth: depth0, targets: T0, targetDepth: D0, bounds: { x0: a0, x1: a1, y0: b0, y1: b1 }, flatView: null };
+  };
+  const out = {
+    place, flatView, rootX: rx, world: T,
     view: lateral ? "lateral" : "anterior", kitName, kit: K, scale: S, facing: m, pose, pieces, unitDepth, sortKey, far, frontal,
     pts: P, frames: F, targets, targetDepth, pr, pd, depth,
     bounds: { x0, x1, y0: ya, y1: yb }, // world y-up
     minY: ya
   };
+  return out;
 }
 
 /* ---------------- hull of circles → SVG path (screen coords, y down) ---------------- */

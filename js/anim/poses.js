@@ -39,7 +39,7 @@ export const PRESETS = {
   /* ---- locomotion ---- */
   "stand": {},
   "walk-heel-strike": {
-    lat: { trunk: 2, hipR: 25, kneeR: 4, ankleR: 0, hipL: -14, kneeL: 14, ankleL: -8, toeL: 22, shoulderR: -18, elbowR: 22, shoulderL: 20, elbowL: 28 },
+    lat: { trunk: 2, hipR: 25, kneeR: 4, ankleR: 0, hipL: -14, kneeL: 27, ankleL: -8, toeL: 22, shoulderR: -18, elbowR: 22, shoulderL: 20, elbowL: 28 },
     ant: { hipR: 3, hipL: 3, shoulderR: 6, shoulderL: 6, elbowR: 8, elbowL: 8 } },
   "walk-push-off": {
     lat: { trunk: 2, hipR: -16, kneeR: 22, ankleR: -14, toeR: 32, hipL: 22, kneeL: 6, shoulderR: 20, elbowR: 28, shoulderL: -18, elbowL: 22 },
@@ -80,19 +80,19 @@ export const PRESETS = {
     lat: { trunk: -4, neck: 2, hipR: 16, kneeR: 12, ankleR: 2, hipL: 16, kneeL: 12, ankleL: 2, shoulderR: 40, elbowR: 25, shoulderL: 40, elbowL: 25 },
     ant: { hipR: 5, hipL: 5, kneeR: 4, kneeL: 4, shoulderR: 30, shoulderL: 30, elbowR: 15, elbowL: 15 } },
   "cut-plant": { r: { rot: -8 },
-    lat: { trunk: -2, neck: 4, hipR: 36, kneeR: 22, hipL: -8, kneeL: 55, ankleL: -22, shoulderR: 30, elbowR: 60, shoulderL: 40, elbowL: 55 },
+    lat: { trunk: -2, neck: 4, hipR: 36, kneeR: 22, hipL: -8, kneeL: 77, ankleL: -22, shoulderR: 30, elbowR: 60, shoulderL: 40, elbowL: 55 },
     ant: { trunk: -10, pelvis: 4, hipR: 22, kneeR: -2, hipL: 6, kneeL: -6, ankleL: -5, shoulderR: 34, elbowR: 40, shoulderL: 30, elbowL: 50 } },
   "pivot": { x: { trunkRot: -40, pelvisRot: -18 },
-    lat: { trunk: 10, neck: -6, hipR: 22, kneeR: 26, hipL: -6, kneeL: 34, ankleL: -24, toeL: 30, shoulderR: 50, elbowR: 55, shoulderL: -15, elbowL: 45 },
+    lat: { trunk: 10, neck: -6, hipR: 22, kneeR: 26, hipL: -6, kneeL: 42, ankleL: -24, toeL: 30, shoulderR: 50, elbowR: 55, shoulderL: -15, elbowL: 45 },
     ant: { trunk: 6, hipR: 8, kneeR: 6, hipL: 10, kneeL: -2, shoulderR: 25, shoulderL: 30, elbowR: 40, elbowL: 30 } },
   "valgus-collapse": {
-    lat: { trunk: 16, neck: -10, hipR: 32, kneeR: 32, hipL: 14, kneeL: 48, ankleL: -22, shoulderR: 38, elbowR: 42, shoulderL: 44, elbowL: 45 },
+    lat: { trunk: 16, neck: -10, hipR: 32, kneeR: 32, hipL: 14, kneeL: 72, ankleL: -22, shoulderR: 38, elbowR: 42, shoulderL: 44, elbowL: 45 },
     ant: { trunk: 12, neck: -6, pelvis: 6, hipR: -8, kneeR: 16, hipL: 12, kneeL: -2, ankleL: -4, shoulderR: 34, elbowR: 30, shoulderL: 40, elbowL: 32 } },
   "ankle-inversion": { r: { roll: 4 },
     lat: { trunk: 8, neck: -6, hipR: 18, kneeR: 22, ankleR: -32, hipL: 34, kneeL: 62, ankleL: -12, shoulderR: 38, elbowR: 30, shoulderL: 32, elbowL: 30 },
     ant: { trunk: -8, pelvis: -4, hipR: 6, kneeR: 0, ankleR: 38, hipL: 16, kneeL: -4, ankleL: 0, shoulderR: 45, elbowR: 20, shoulderL: 55, elbowL: 20 } },
   "heel-strike-hard": {
-    lat: { hipR: 30, kneeR: 2, ankleR: 6, hipL: -16, kneeL: 22, ankleL: -14, toeL: 30, shoulderR: -24, elbowR: 25, shoulderL: 24, elbowL: 30 },
+    lat: { hipR: 30, kneeR: 2, ankleR: 6, hipL: -16, kneeL: 38, ankleL: -14, toeL: 30, shoulderR: -24, elbowR: 25, shoulderL: 24, elbowL: 30 },
     ant: { hipR: 3, hipL: 3 } },
 
   /* ---- squat / lunge / kneel ---- */

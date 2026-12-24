@@ -10,11 +10,11 @@
  * Also exported: moiBounds(phase) — union bbox over the whole phase (stable camera framing).
  */
 import { BODY_TARGETS, FORCE_DIRS } from "./catalogue.js";
-import { buildBody, drawBody, drawShadow, resolveKeyframes, poseAt, targetFrames, svgEl, fmt, clamp, lerp, EASE, mixc } from "./rig.js";
+import { camera3D, buildBody, drawBody, drawShadow, resolveKeyframes, poseAt, targetFrames, svgEl, fmt, clamp, lerp, EASE, mixc } from "./rig.js";
 import { drawProp, drawEnvironment, placeProp, ENV_IDS, PROP_IDS, SUPPORT_PROPS } from "./props.js";
 
 const cache = new WeakMap();
-const sigOf = (ph) => JSON.stringify([ph.view, ph.actors, ph.keyframes, ph.props, ph.environment]);
+const sigOf = (ph) => JSON.stringify([camera3D(), ph.view, ph.actors, ph.keyframes, ph.props, ph.environment]);
 
 function prepare(phase, warn) {
   const sig = sigOf(phase);
@@ -36,15 +36,15 @@ function prepare(phase, warn) {
   // reference body for environment alignment & seats: first actor at its first seated keyframe (else first keyframe)
   const a0 = actors[0];
   const seatK = a0.kfs.find((k) => k.pose.seat > 0.5) || a0.kfs[0];
-  const ref = buildBody(seatK.pose, view, { kit: a0.kit, facing: a0.facing });
+  const ref = buildBody(seatK.pose, view, { kit: a0.kit, facing: a0.facing }).flatView();
   const seats = [];
   actors.forEach((a, i) => {
     const k = a.kfs.find((q) => q.pose.seat > 0.5);
     if (!k) return;
     const hasSupport = (phase.props || []).some((p) => SUPPORT_PROPS.includes(p.type) && (p.actor || firstId) === a.id);
     if (hasSupport) return;
-    if (i === 0 && phase.environment === "car") return; // the car environment draws its own seat
-    const b = i === 0 ? ref : buildBody(k.pose, view, { kit: a.kit, facing: a.facing });
+    if (i === 0 && phase.environment === "car" && !camera3D()) return; // the car environment draws its own seat
+    const b = i === 0 ? ref : buildBody(k.pose, view, { kit: a.kit, facing: a.facing }).flatView();
     const pl = placeProp(k.pose.hints?.seatProp || "chair", b, k.pose.hints || {}, { view, seat: true, frames: targetFrames(b) });
     if (pl) seats.push(pl);
   });
@@ -132,7 +132,8 @@ export function renderMoiFrame(g, phase, t, ctx = {}) {
   const fxG = svgEl("g", { class: "moi-fx" }, W);
   const labG = svgEl("g", { class: "moi-labels" }, W);
 
-  try { drawEnvironment(envG, phase.environment || "plain", { view, ref: P.ref, frames: P.refFrames }); } catch (e) { warn("[moi] environment: " + e.message); }
+  const g3 = !!ctx.gl3d;                       // the WebGL layer draws the world; this SVG only carries the teaching overlays
+  if (!g3) try { drawEnvironment(envG, phase.environment || "plain", { view, ref: P.ref, frames: P.refFrames }); } catch (e) { warn("[moi] environment: " + e.message); }
 
   // bodies
   const bodies = P.actors.map((a) => buildBody(poseAt(a.kfs, t, view), view, { kit: a.kit, facing: a.facing }));
@@ -140,8 +141,10 @@ export function renderMoiFrame(g, phase, t, ctx = {}) {
   // impact shake (first actor)
   let shake = 0;
   if (!rm) for (const im of phase.impacts || []) { const dt = t - im.t; if (dt >= 0 && dt < 0.32) shake += 1.3 * Math.sin(dt * 75) * (1 - dt / 0.32); }
+  const flats = g3 ? bodies.map((b) => b.flatView()) : bodies, props3d = [];
+  if (g3) shake = 0;
   const dxOf = (i) => (i === 0 ? shake : 0);
-  const frames = bodies.map((b, i) => { const F = targetFrames(b); if (dxOf(i)) for (const id in F) F[id].p = [F[id].p[0] + dxOf(i), F[id].p[1]]; return F; });
+  const frames = bodies.map((b, i) => { const F = targetFrames(flats[i]); if (dxOf(i)) for (const id in F) F[id].p = [F[id].p[0] + dxOf(i), F[id].p[1]]; return F; });
 
   // bbox accumulator (screen y-down)
   let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
@@ -149,13 +152,13 @@ export function renderMoiFrame(g, phase, t, ctx = {}) {
   bodies.forEach((b, i) => grow({ x0: b.bounds.x0 + dxOf(i), x1: b.bounds.x1 + dxOf(i), y0: b.bounds.y0, y1: b.bounds.y1 }));
 
   // seats (static per phase)
-  for (const pl of P.seats) { try { drawProp(backG, pl.type, pl, { view }); } catch (e) { warn("[moi] seat: " + e.message); } }
+  for (const pl of P.seats) { if (g3) { props3d.push({ ...pl, actor: 0 }); continue; } try { drawProp(backG, pl.type, pl, { view }); } catch (e) { warn("[moi] seat: " + e.message); } }
 
   // props
   for (const pr of phase.props || []) {
     if (!PROP_IDS.includes(pr.type)) continue;
     try {
-      const ai = byId[pr.actor || P.firstId] ?? 0, body = bodies[ai];
+      const ai = byId[pr.actor || P.firstId] ?? 0, body = flats[ai];
       let pl = null;
       const kf = Array.isArray(pr.keyframes) && pr.keyframes.length ? pr.keyframes.slice().sort((a, b) => a.t - b.t) : null;
       if (kf && (!pr.attach || t >= kf[0].t)) {
@@ -174,13 +177,14 @@ export function renderMoiFrame(g, phase, t, ctx = {}) {
         pl = placeProp(pr.type, body, body.pose.hints || {}, { view, frames: frames[ai] });
       }
       if (!pl) continue;
+      if (g3) { for (const one of [].concat(pl)) props3d.push({ ...one, actor: ai, attach: pr.attach }); continue; }
       for (const one of [].concat(pl)) grow(drawProp(one.front ? frontG : backG, one.type, one, { view, t }));
     } catch (e) { warn(`[moi] prop ${pr.type}: ${e.message}`); }
   }
 
   // figures: other actors first, the patient (first actor) on top
   const order = bodies.map((_, i) => i).sort((a, b) => (a === 0 ? 1 : b === 0 ? -1 : a - b));
-  for (const i of order) {
+  if (!g3) for (const i of order) {
     drawShadow(shadowG, bodies[i], { dx: dxOf(i) });
     drawBody(figG, bodies[i], { dx: dxOf(i) });
   }
@@ -194,9 +198,9 @@ export function renderMoiFrame(g, phase, t, ctx = {}) {
 
   // highlights
   const glow = ensureDefs(ctx, g);
-  for (const h of phase.highlights || []) {
+  for (const h of ctx.realtime ? [] : phase.highlights || []) {
     const r = Array.isArray(h.t) ? h.t : [h.t, h.t + 1];
-    const a = win(t, r[0], r[1], 0.3, 0.3);
+    const a = win(t, r[0], r[1], 0.3, 0.3) * (g3 ? 0.3 : 1);
     if (a <= 0) continue;
     const p = tg(h.at, h.actor); if (!p) continue;
     const pulse = rm ? 0.6 : 0.5 + 0.5 * Math.sin((2 * Math.PI * (t - r[0])) / 1.15);
@@ -245,7 +249,7 @@ export function renderMoiFrame(g, phase, t, ctx = {}) {
     const yy = place(bx, y - h / 2, w, h) + h / 2;
     textEl(labG, x, yy, String(str), fs, anchor, color);
   };
-  for (const f of phase.forces || []) {
+  for (const f of ctx.realtime ? [] : phase.forces || []) {
     const r = Array.isArray(f.t) ? f.t : [0, phase.duration || 5];
     const a = win(t, r[0], r[1], 0.18, 0.25);
     if (a <= 0) continue;
@@ -259,7 +263,8 @@ export function renderMoiFrame(g, phase, t, ctx = {}) {
       const [ux, uy] = fv.u, n = Math.hypot(ux, uy) || 1, vx = ux / n, vy = uy / n;
       const push = rm ? 0 : 1.6 * Math.sin((t - r[0]) * 9);
       const grow2 = 0.55 + 0.45 * clamp((t - r[0]) / 0.25);
-      const gap = 8.5 * S0, len = 30 * sc * grow2;
+      const upFromFloor = vy < -0.8 && p[1] > -30;     // ground reaction: keep it (and its label) clear of the caption bar
+      const gap = (upFromFloor ? 5 : 8.5) * S0, len = (upFromFloor ? 17 : 30) * sc * grow2;
       const tip = [p[0] - vx * (gap - push), p[1] - vy * (gap - push)];
       const tail = [tip[0] - vx * len, tip[1] - vy * len];
       const hw = 4.2 * sc, hl = 7.5 * sc, base = [tip[0] - vx * hl, tip[1] - vy * hl];
@@ -272,8 +277,8 @@ export function renderMoiFrame(g, phase, t, ctx = {}) {
       svgEl("path", { d: shaft, style: `fill: none; stroke: ${col}; stroke-width: ${fmt(2.6 * sc)}; stroke-linecap: round` }, ag);
       svgEl("path", { d: head, style: `fill: ${col}` }, ag);
       if (f.label && a > 0.3) {
-        const lx = tail[0] - vx * fs * 0.5, ly = tail[1] - vy * fs * 0.8;
-        const anchor = Math.abs(vx) < 0.35 ? "middle" : vx > 0 ? "end" : "start";
+        const lx = upFromFloor ? tail[0] + fs * 0.8 : tail[0] - vx * fs * 0.5, ly = upFromFloor ? tail[1] - fs * 0.6 : tail[1] - vy * fs * 0.8;
+        const anchor = upFromFloor ? "start" : Math.abs(vx) < 0.35 ? "middle" : vx > 0 ? "end" : "start";
         label(lx, ly, f.label, anchor, col);
       }
     } else {
@@ -288,6 +293,11 @@ export function renderMoiFrame(g, phase, t, ctx = {}) {
     }
   }
 
+  const heat = [];
+  if (g3) {
+    for (const h of phase.highlights || []) { const r = Array.isArray(h.t) ? h.t : [h.t, h.t + 1], a = win(t, r[0], r[1], 0.5, 0.4), ai = byId[h.actor || P.firstId] ?? 0; if (a > 0) heat.push({ at: h.at, actor: ai, a: a * (rm ? 0.6 : 0.5 + 0.14 * Math.sin((2 * Math.PI * (t - r[0])) / 1.6)) }); }
+    for (const im of phase.impacts || []) { const dt = t - im.t; if (dt >= 0 && dt < 0.75) heat.push({ at: im.at, actor: byId[im.actor || P.firstId] ?? 0, a: 0.8 * (1 - dt / 0.75), hot: 1 }); }
+  }
   const targets = {}, actorsOut = {};
   bodies.forEach((b, i) => {
     const o = {};
@@ -296,5 +306,5 @@ export function renderMoiFrame(g, phase, t, ctx = {}) {
     if (i === 0) Object.assign(targets, o);
   });
   if (!isFinite(x0)) { x0 = -60; x1 = 60; y0 = -190; y1 = 0; }
-  return { bbox: { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }, targets, actors: actorsOut, pxPerCm: k };
+  return { bbox: { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }, targets, actors: actorsOut, pxPerCm: k, scene3d: g3 ? { view, bodies, props: props3d, heat, env: phase.environment || "plain", kits: P.actors.map((a) => a.kit), t } : null };
 }

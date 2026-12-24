@@ -318,3 +318,9 @@
 @media (prefers-reduced-motion: reduce) {
   .pe-player *, .pe-player *::before, .pe-player *::after { transition: none !important; }
 }
+
+/* 3-D layer (WebGL frames copied into a 2-D canvas) under the SVG overlays */
+.pe-stage__wrap { position: absolute; inset: 0; }
+.pe-storyboard__stage { position: relative; }
+.pe-stage__gl { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+.pe-stage__wrap > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }

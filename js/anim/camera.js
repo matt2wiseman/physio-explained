@@ -99,6 +99,7 @@ function readMatrix(g) {
 export function normalizeMoiResult(raw, g) {
   const out = { bbox: null, targets: {} };
   if (!raw || typeof raw !== "object") return out;
+  if (raw.scene3d) out.scene3d = raw.scene3d;
   const M = readMatrix(g);
   const tx = ([x, y]) => (M ? [M.a * x + M.c * y + M.e, M.b * x + M.d * y + M.f] : [x, y]);
   for (const [k, v] of Object.entries(raw.targets || {})) {

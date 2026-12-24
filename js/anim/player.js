@@ -14,6 +14,9 @@ import { buildTimeline, locate, captionAt, rateAt, posterTime, formatTime, capti
 import { STAGE_W, STAGE_H, IDENTITY, SAFE, SAFE_DOCKED, camTransform, viewBoxCamera, zoomCamera, scaleAboutCentre, unproject,
   normalizeMoiResult, createMoiCamera, planFrame } from "./camera.js";
 
+import { has3D, blit } from "./gl/core.js";
+import { setCamera3D } from "./rig.js";
+
 const NS = "http://www.w3.org/2000/svg";
 let uid = 0;
 
@@ -124,6 +127,14 @@ async function loadRenderers(tl, overrides = {}, warn) {
   const types = new Set(tl.phases.map((p) => p.type));
   if (types.has("zoom")) types.add("moi");
   const out = { __preload: {} };
+  if (types.has("moi") && has3D() && !overrides?.moi) {
+    try {
+      const [m3, bd] = await Promise.all([import("./gl/moi3d.js"), import("./gl/body.js")]);
+      const kits = new Set(tl.phases.filter((e) => e.type === "moi").flatMap((e) => (e.phase.actors?.length ? e.phase.actors.map((a) => a.kit || "athlete") : ["athlete"])));
+      await Promise.all([...kits].map((k) => bd.loadBody(bd.shapeFor(k, tl.sex)).promise));
+      out.moi3d = m3;
+    } catch (err) { warn(`3-D figure unavailable: ${err?.message || err}`); }
+  }
   await Promise.all([...types].map(async (type) => {
     if (typeof overrides?.[type] === "function") { out[type] = overrides[type]; return; }
     const m = MODULES[type];
@@ -178,20 +189,23 @@ class Stage {
     this.warn = warn;
     this.rm = reducedMotion;
     this.shared = shared || { moiCams: new Map() };
-    this.shared.moiSamples ||= new Map();
+    this.shared.moiSamples ||= new Map(); this.shared.sex = timeline.sex;
     this.docked = false;          // captions docked below the stage → frame the MOI into a taller safe area
     this.renderers = null;
     this.onRedraw = null;
     this.slots = new Map();
     this.warned = new Set();
     this.svg = s("svg", { viewBox: `0 0 ${STAGE_W} ${STAGE_H}`, class: className, "aria-hidden": "true", focusable: "false", preserveAspectRatio: "xMidYMid meet" });
-    const bg = s("g", { class: "pe-layer-bg" }, this.svg);
+    this.gl3d = has3D();
+    if (this.gl3d) { setCamera3D(true); this.canvas = h("canvas", { class: "pe-stage__gl", width: 800, height: 450, "aria-hidden": "true" }); this.c2d = this.canvas.getContext("2d"); }
+    this.el = this.gl3d ? h("div", { class: "pe-stage__wrap" }, this.canvas, this.svg) : this.svg;
+    const bg = this.bg = s("g", { class: "pe-layer-bg" }, this.svg);
     s("rect", { width: STAGE_W, height: STAGE_H, style: "fill:var(--stage-bg)" }, bg);
     s("rect", { width: STAGE_W, height: STAGE_H, fill: "url(#player-spot)" }, bg);
     this.phasesLayer = s("g", { class: "pe-layer-phases" }, this.svg);
     const ov = s("g", { class: "pe-layer-overlay", "pointer-events": "none" }, this.svg);
     s("rect", { width: STAGE_W, height: STAGE_H, fill: "url(#player-vignette)" }, ov);
-    this.ctx = { reducedMotion: this.rm, width: STAGE_W, height: STAGE_H, defs: getSharedDefs(), warn: (m) => this.warn(m), requestRender: () => this.requestRender() };
+    this.ctx = { reducedMotion: this.rm, width: STAGE_W, height: STAGE_H, defs: getSharedDefs(), gl3d: this.gl3d, warn: (m) => this.warn(m), requestRender: () => this.requestRender() };
   }
   /** Renderers call ctx.requestRender() when async assets land; coalesced and deferred to a task (never a microtask loop). */
   requestRender() {
@@ -230,7 +244,7 @@ class Stage {
       if (slot.placeholder) { this.fresh(slot); slot.placeholder = false; }
       try {
         // moi: tell A2 the real camera scale (stage px per cm) so force labels render at a constant ≈ 14 px
-        const ctx = entry.type === "moi" ? { ...this.ctx, pxPerCm: this.moiCamera(entry).at(t).s } : this.ctx;
+        const ctx = entry.type === "moi" ? { ...this.ctx, realtime: !!entry.realtime, gl3d: this.gl3d && !!this.renderers.moi3d, pxPerCm: this.moiCamera(entry).at(t).s } : { ...this.ctx, gl3d: this.gl3d };
         const raw = fn(slot.g, entry.phase, t, ctx);
         if (raw && typeof raw.then === "function") { this.warnOnce(`async${entry.index}`, `${entry.type} renderer returned a Promise — frames must render synchronously`); res = {}; }
         else res = entry.type === "moi" ? normalizeMoiResult(raw, slot.g) : raw || {};
@@ -300,28 +314,54 @@ class Stage {
     return cam;
   }
 
+  /** Device-pixel size of the 3-D layer: sharp on the stage it is shown on, capped for speed. */
+  glSize() {
+    const w = this.svg.clientWidth || this.canvas.clientWidth || 800, dpr = typeof devicePixelRatio === "number" ? devicePixelRatio : 1;
+    const W = Math.round(Math.max(480, Math.min(1920, w * Math.min(2, dpr))) / 16) * 16;
+    if (this.canvas.width !== W) { this.canvas.width = W; this.canvas.height = (W * 9) / 16; }
+    return [this.canvas.width, this.canvas.height];
+  }
+  /** Paint the WebGL layer for the visible shots (back → front). The SVG above carries only the overlays. */
+  draw3D(layers) {
+    if (!this.gl3d) return;
+    const live = layers.filter((l) => l.opacity > 0.002);
+    this.bg.setAttribute("display", live.length ? "none" : "inline");
+    this.canvas.style.visibility = live.length ? "" : "hidden";
+    if (!live.length) return;
+    const [w, hh] = this.glSize(), c = this.c2d;
+    c.globalAlpha = 1; c.fillStyle = "#0b1217"; c.fillRect(0, 0, w, hh);
+    for (const l of live) {
+      try { if (l.paint(w, hh) === false) { this.pending3D = true; continue; } blit(c, w, hh, l.opacity); }
+      catch (err) { this.warnOnce(`gl:${err?.message}`, `3-D view failed: ${err?.message || err}`); }
+    }
+  }
+
   /** Draw global time T. Returns the timeline location. */
   renderAt(T) {
     const plan = planFrame(this.tl, T, { reducedMotion: this.rm });
-    const seen = new Set();
+    const seen = new Set(), layers = [];
     for (const shot of plan.shots) {
       const entry = this.tl.phases[shot.index];
       const slot = this.slot(shot.index);
       seen.add(shot.index);
       const res = this.draw(slot, entry, shot.t);
-      slot.wrap.setAttribute("transform", camTransform(this.cameraFor(slot, entry, shot, res)));
+      const cam = this.cameraFor(slot, entry, shot, res);
+      slot.wrap.setAttribute("transform", camTransform(cam));
       const op = clamp(shot.opacity);
+      if (res?.scene3d && this.renderers.moi3d) layers.push({ opacity: op, paint: (w, hh) => this.renderers.moi3d.drawMoi(res.scene3d, cam, w, hh, { sex: this.shared.sex || "m" }) });
+      else if (res?.paint3d) layers.push({ opacity: op, paint: (w, hh) => res.paint3d(w, hh, cam) });
       if (slot.op !== op) { slot.wrap.style.opacity = op >= 1 ? "" : op.toFixed(3); slot.op = op; }
       if (slot.hidden) { slot.wrap.removeAttribute("display"); slot.hidden = false; }
     }
     for (const [i, slot] of this.slots) if (!seen.has(i) && !slot.hidden) { slot.wrap.setAttribute("display", "none"); slot.hidden = true; }
+    this.draw3D(layers);
     return plan.loc;
   }
-  destroy() { this.dead = true; clearTimeout(this.rrTimer); this.svg.remove(); this.slots.clear(); this.onRedraw = null; }
+  destroy() { this.dead = true; clearTimeout(this.rrTimer); this.el.remove(); this.slots.clear(); this.onRedraw = null; }
 }
 
 /* =============================================================== Player */
-const SPEEDS = [0.5, 1, 1.5];
+const SPEEDS = [0.5, 0.75, 1, 1.5, 2];
 const fmtRate = (r) => `${r}×`;
 
 class Player {
@@ -373,7 +413,7 @@ class Player {
     ui.posterMeta = h("p", { class: "pe-player__poster-meta", text: `${formatTime(tl.duration)} · ${tl.phases.length} ${tl.phases.length === 1 ? "chapter" : "chapters"}${this.rm ? " · reduced motion" : ""}` });
     ui.posterSteps = h("button", { type: "button", class: "pe-player__poster-steps", hidden: !this.rm }, icon("steps"), h("span", { text: "View as steps" }));
     ui.poster = h("div", { class: "pe-player__poster" }, ui.bigPlay, ui.posterTitle, ui.posterMeta, ui.posterSteps);
-    ui.stage = h("div", { class: "pe-player__stage" }, this.stage.svg, ui.chip, ui.slowmo, ui.poster);
+    ui.stage = h("div", { class: "pe-player__stage" }, this.stage.el, ui.chip, ui.slowmo, ui.poster);
     ui.caption = h("p", { class: "pe-player__caption" }, ui.captionText = h("span"));
     ui.captions = h("div", { class: "pe-player__captions", "aria-live": "polite", "aria-atomic": "true", "data-empty": "" }, ui.caption);
     ui.capHint = h("p", { class: "pe-player__cap-hint", "aria-hidden": "true", text: `${formatTime(tl.duration)} · ${tl.phases.length} ${tl.phases.length === 1 ? "chapter" : "chapters"} · captions appear here` });
@@ -712,8 +752,8 @@ class Player {
     // slow-motion badge
     const rate = loc && this.started ? rateAt(loc.entry, loc.t) : 1;
     if (rate !== this.lastRate) {
-      ui.slowmo.hidden = rate >= 1;
-      ui.slowmoText.textContent = `Slow motion · ${+rate.toFixed(2)}×`;
+      ui.slowmo.hidden = rate >= 0.95 || loc.entry.type !== "moi";
+      ui.slowmoText.textContent = "Slow motion";
       this.lastRate = rate;
     }
     // captions (DOM touched only when the caption changes → calm for screen readers)
@@ -828,7 +868,7 @@ export function renderStoryboard(container, spec, opts = {}) {
           h("span", { text: loc ? loc.entry.label : "" }),
           h("span", { class: "pe-storyboard__time", text: formatTime(it.T) }));
         list.append(h("li", { class: "pe-storyboard__frame" }, h("figure", {},
-          h("div", { class: "pe-storyboard__stage" }, stage.svg),
+          h("div", { class: "pe-storyboard__stage" }, stage.el),
           h("figcaption", {}, meta, cap ? h("p", { class: "pe-storyboard__caption", text: cap }) : null))));
         if (i % 3 === 2) await nextTask();     // keep the page responsive while drawing many frames
       }
