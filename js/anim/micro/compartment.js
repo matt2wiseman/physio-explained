@@ -182,6 +182,7 @@ function labels(g, stage, s, p) {
 export default {
   id: "compartment",
   scale: "≈ 200 µm",
+  hud: (g, { stage, progress }) => gauge(g, params(stage, progress)), 
   labels: { "pressure-rise": "Pressure rise", decompression: "Decompression (fasciotomy)" },
   render(g, { stage, progress = 0 }) {
     const p = clamp(progress);

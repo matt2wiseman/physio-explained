@@ -792,6 +792,17 @@ function makeRoot(g) {
   return { root, body };
 }
 
+let _g3 = null; // gl/micro3d.js once loaded; false when 3-D is unavailable
+export function preloadMicro3D(tissue) {
+  if (_g3 === false || (typeof location !== "undefined" && /[?&]anim3d=0/.test(location.search)) || typeof document === "undefined") return Promise.resolve(null);
+  return import("../gl/micro3d.js").then((m) => m.preload3D(tissue).then(() => (_g3 = m))).catch((e) => { _g3 = false; console.warn("[micro] 3-D view unavailable", e?.message || e); return null; });
+}
+function draw3D(body, tissue, info, phase, opts, extra) {
+  if (!_g3 || !_g3.has3D(tissue)) return null;
+  try { const f3 = _g3.frame3D(tissue, info, phase, opts); if (!f3) return null; f3.draw(body); getLoadedMicro(tissue)?.hud?.(body, { stage: info.stage, progress: info.progress, ...extra }); return f3; }
+  catch (e) { while (body.firstChild) body.removeChild(body.firstChild); console.warn(`[micro] 3-D ${tissue} failed`, e); return null; }
+}
+
 export function renderMicroFrame(g, phase, t = 0, ctx = {}) {
   const tissue = phase?.tissue;
   const info = stageAt(phase, t);
@@ -802,6 +813,10 @@ export function renderMicroFrame(g, phase, t = 0, ctx = {}) {
   if (rec?.failed && !rec.warned && typeof ctx.warn === "function") { rec.warned = true; ctx.warn(`[micro] tissue module "${tissue}" missing — placeholder shown`); }
   if (!rec && typeof ctx.warn === "function" && !_badTissue.has(String(tissue))) { _badTissue.add(String(tissue)); ctx.warn(`[micro] invalid tissue id "${tissue}"`); }
   const { body } = makeRoot(g);
+  if (ctx.gl3d) {
+    const f3 = draw3D(body, tissue, info, phase, { still: !!ctx.reducedMotion, tm: t }, { phase });
+    if (f3) { overlays(body, info, mod, phase, t); return { viewBox: [0, 0, MICRO_W, MICRO_H], stage: info.stage, progress: info.progress, ready: true, whenReady: rec?.promise || null, paint3d: f3.paint3d }; }
+  }
   const fadeLen = Math.min(CROSSFADE, info.dur * 0.4);
   const k = info.prevStage && !ctx.reducedMotion && info.since < fadeLen ? ease(info.since / fadeLen) : 1;
   const extra = { t, ctx, phase, loading };
@@ -825,6 +840,10 @@ export function renderMicroStage(g, tissue, stage, progress = 0.6, opts = {}) {
   const mod = rec?.mod || null;
   const { body } = makeRoot(g);
   const phase = { type: "micro", tissue, variant: opts.variant, stages: [{ t: 0, stage }], duration: 1, timeLabels: opts.timeLabel ? [{ t: 0, text: opts.timeLabel }] : [] };
+  if (opts.gl3d) {
+    const info = { stage, prevStage: opts.prevStage ?? null, progress, since: 1, dur: 1, index: opts.index ?? 0, count: opts.count ?? 1 }, f3 = draw3D(body, tissue, info, phase, { still: true }, { phase });
+    if (f3) { overlays(body, info, mod, phase, 1); return { viewBox: [0, 0, MICRO_W, MICRO_H], stage, progress, ready: true, whenReady: rec?.promise || null, paint3d: f3.paint3d }; }
+  }
   drawStage(body, mod, tissue, stage, progress, { t: progress, ctx: opts.ctx || {}, phase, prevStage: opts.prevStage ?? null, loading: !!rec && !mod && !rec.failed });
   overlays(body, { stage, index: opts.index ?? 0, count: opts.count ?? 1, progress }, mod, phase, 1);
   return { viewBox: [0, 0, MICRO_W, MICRO_H], stage, progress, ready: !!mod || !!rec?.failed, whenReady: rec?.promise || null };

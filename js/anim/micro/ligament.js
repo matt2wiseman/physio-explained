@@ -323,7 +323,9 @@ export function makeAcuteCollagen(cfg) {
       }
     }
   }
-  return { id: C.id, scale: C.scale, render, _geo: geo };
+  // gauge shown over the 3-D view
+  const hud = (g, { stage, progress: q }) => { if (stage === "loaded") curveInset(g, 0.02 + 0.5 * ease(q), false); else if (stage === "overload") curveInset(g, 0.52 + 0.26 * ease(q), true); };
+  return { id: C.id, scale: C.scale, render, hud, _geo: geo };
 }
 
 const ligament = makeAcuteCollagen({ id: "ligament" });

@@ -206,6 +206,7 @@ function labels(g, stage, s, p, C, intima, sub, T) {
 export default {
   id: "capsule",
   scale: "≈ 500 µm",
+  hud(g, { stage, progress }) { romBar(g, params(stage, progress)); },
   labels: { inflammation: "Inflammation (synovitis)" },
   render
 };

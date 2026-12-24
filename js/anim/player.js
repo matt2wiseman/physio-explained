@@ -145,7 +145,7 @@ async function loadRenderers(tl, overrides = {}, warn) {
     if (typeof fn !== "function") { warn(`${m.path} does not export ${m.fn}()`); return; }
     out[type] = fn;
     // optional warm-up hooks so the first visible frame is complete (A7: preloadMicro, A8: preloadCloseup)
-    const preFn = type === "micro" ? (ph) => mod.preloadMicro?.(ph.tissue)
+    const preFn = type === "micro" ? (ph) => Promise.all([mod.preloadMicro?.(ph.tissue), has3D() ? mod.preloadMicro3D?.(ph.tissue) : null])
       : type === "closeup" ? (ph) => (mod.preloadCloseup ? mod.preloadCloseup(ph) : mod.preloadScene?.(ph.scene))
       : (ph) => mod.preload?.(ph);
     out.__preload[type] = preFn;

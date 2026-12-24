@@ -229,6 +229,7 @@ function labels(g, stage, s, p, X) {
 export default {
   id: "vestibular",
   scale: "≈ 1 mm",
+  hud(g, { stage, progress }) { const s = params(stage, progress); headIcon(g, s.phi, stage); gravity(g); eyePanel(g, s.eye, progress); },
   labels: { dislodged: "Otoconia dislodged", "endolymph-drag": "Endolymph drag → cupula", repositioned: "Repositioned" },
   render(g, { stage, progress = 0 }) {
     const p = clamp(progress);
@@ -243,3 +244,6 @@ export default {
     labels(g, stage, s, p, X);
   }
 };
+
+/** geometry shared with the 3-D view (gl/tissue/disc.js) */
+export const VEST = { params, makeXf, crystals, canalPt, CRUS, AMP, AMP_T, AMP_N, UT, URX, URY, RC, R, SWEEP, maculaY, oto: G.oto };

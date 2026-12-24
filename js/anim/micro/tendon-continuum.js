@@ -168,4 +168,4 @@ function render(g, { stage, progress: p }) {
   }
 }
 
-export default { id: "tendon-continuum", scale: "≈ 50 µm", render };
+export default { id: "tendon-continuum", scale: "≈ 50 µm", render, hud: (g, { stage, progress }) => stage !== "healthy" && continuumBar(g, state(stage, progress).bar ?? -1) };

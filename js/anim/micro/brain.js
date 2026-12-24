@@ -174,6 +174,7 @@ function gauges(g, s, p) {
 }
 
 function key(g) {
+  if (g.getAttribute("transform")) el("rect", { x: 20, y: 62, width: 202, height: 24, rx: 7, fill: col("stage-caption-bg") }, g);
   const items = [["K⁺", ION.K], ["Na⁺", ION.Na], ["Ca²⁺", ION.Ca], ["Glutamate", ION.Glu]];
   let x = 20;
   items.forEach(([t, c]) => {
@@ -223,6 +224,7 @@ function labels(g, stage, s, p) {
 
 export default {
   id: "brain",
+  hud(g, { stage, progress }) { gauges(g, params(stage, progress), progress); if (stage === "ionic-flux" || stage === "energy-crisis") key(el("g", { transform: "translate(566,96)" }, g)); },
   scale: "≈ 10 µm",
   labels: { "energy-crisis": "Energy crisis", "ionic-flux": "Ionic flux & glutamate" },
   render(g, { stage, progress = 0 }) {
