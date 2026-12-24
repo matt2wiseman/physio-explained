@@ -1,0 +1,70 @@
+/** Muscle fibre size and quality: a fascicle cut across, so fibre size, nuclei, capillaries, fat and fibrous tissue can be compared between stages. */
+import { T, C, V, P, clamp, lerp, sm, L3, rnd, make, grow, shade, macrophage, neutrophil, fibroblast } from "./kit.js";
+import { nearest } from "./path.js";
+
+const SX = 2.02, SY = 1.76;
+const FB = (() => { const R = rnd(8), o = []; for (let j = -3; j <= 3; j++) for (let i = -6; i <= 5; i++) { const x = (i + (j & 1 ? 0.5 : 0)) * SX + (R() - 0.5) * 0.14, y = j * SY + (R() - 0.5) * 0.12; o.push({ x, y, z: 0.7 - 0.13 * x - 0.36 * y + (R() - 0.5) * 0.7, a: R(), ty: R() < 0.45, s: R(), an: R() * 6.28 }); } return o; })();
+const near = (x, y) => FB.reduce((b, f, i) => (Math.hypot(f.x - x, f.y - y) < Math.hypot(FB[b].x - x, FB[b].y - y) ? i : b), 0);
+const HERO = near(-1.0, -1.7), NEC = [near(1.0, 0), near(-3.0, 0), near(4.0, -1.8), near(-2, 1.8)], ANG = new Set([near(3, 0), near(5, 0), near(0, 1.8), near(2, 1.8), near(-4, -1.8), near(-5, 0), near(2, -1.8), near(1, -3.6), near(-3, 3.5)]);
+const HEROES = [HERO, near(1, -1.8), near(-3, -1.8), near(-2, 0)];
+const wasting = {
+  rest: { small: 0, vary: 0, cat: 0, leak: 0, nec: 0, mac: 0, fat: 0, fib: 0, cap: 0.62, sat: 0, syn: 0, big: 0, zm: 0 },
+  ends: {
+    healthy: {}, catabolism: { small: 0.35, cat: 1, cap: 0.5 }, "membrane-fragility": { small: 0.12, leak: 1, zm: 1 }, necrosis: { small: 0.2, vary: 0.4, nec: 1, mac: 1, cap: 0.5, zm: 0.45 },
+    atrophy: { small: 1, vary: 1, cap: 0.3 }, "fat-infiltration": { small: 0.95, vary: 1, cap: 0.25, fat: 1, fib: 1 }, "resistance-training": { small: 0.55, vary: 0.45, cap: 0.6, fat: 0.4, fib: 0.45, sat: 1, syn: 1 }, regrowth: { small: 0.04, vary: 0.12, cap: 1, fat: 0.1, fib: 0.12, sat: 0.4, big: 1 }
+  },
+  cam: (s) => ({ yaw: 0.36 + 0.06 * s.zm, pitch: 0.27 + 0.05 * s.zm, zoom: 1 + 0.5 * s.zm, pan: [0.1 * s.zm, -0.35 * s.zm, 0.4 * s.zm] }), env: { fog: [0.040, 0.014, 0.014], tint: [0.6, 0.12, 0.08, 0.25], fogA: 8 },
+  build(s, x, L) {
+    const zb = -8, rad = (f, i) => (ANG.has(i) ? lerp(0.98, 0.42, s.small * lerp(0.75, 1, s.vary)) : lerp(0.98, 0.74 + 0.20 * s.vary * (f.a - 0.55), s.small)) * (1 + 0.03 * s.big);
+    FB.forEach((f, i) => {
+      const up = HEROES.includes(i) ? 1.15 * s.zm * (1 - s.nec) : 0, nk = NEC.includes(i) ? s.nec : 0, ang = ANG.has(i) ? clamp(s.small * 1.2 - 0.2) * s.vary : 0, r = rad(f, i) * (1 - 0.06 * nk), hero = i === HERO, z1 = f.z + (hero ? 0.9 : 0) + up - 0.5 * nk;
+      const base = L3(L3(P.muscle, f.ty ? [0.44, 0.075, 0.075] : [0.64, 0.17, 0.13], 0.8), [0.52, 0.42, 0.34], nk * 0.8), side = L3(base, [0.4, 0.2, 0.18], 0.15 * s.small);
+      const lobes = ang > 0.02 ? [[0, 0, 1], [0.72, 0, 0.74], [1.28, 0, 0.46]] : [[0, 0, 1]];
+      lobes.forEach(([d, , k], q) => { const px = f.x + Math.cos(f.an) * (d - 0.35 * ang) * r * (q ? ang : 1), py = f.y + Math.sin(f.an) * (d - 0.35 * ang) * r * (q ? ang : 1), rr = r * k; L.tube([px, py, zb], [px, py, z1], rr, { k: T.muscle, col: side, x: nk > 0.5 ? 0.001 : 2.1, seed: i, capA: 0, capB: 0 }); L.cell(C.disc, [px, py, z1 + 0.004 * q], rr * 0.985, { d: [0, 0, 1], col: shade(base, 1.45), nuc: 0, seed: f.s }); });
+      const seen = f.y < 4.5; if (!seen) return;
+      // basal lamina with thin endomysium: stays the original size as the fibre shrinks
+      const op = 0.12 + 0.12 * nk; if (!ang) L.tube([f.x, f.y, zb], [f.x, f.y, z1 - 0.12], r * 1.045 + 0.05 * nk, { k: T.membrane, col: [0.70, 0.50, 0.40], op, seed: i, capA: 0, capB: 0 });
+      // myonuclei under the membrane, on the visible upper and right sides
+      const R = rnd(300 + i), nn = nk > 0.6 ? 0 : 6 + (s.big > 0.5 ? 2 : 0); for (let k = 0; k < nn; k++) { const a = -0.2 + R() * 2.3 + (ang ? f.an * 0 : 0), z = z1 - 0.35 - k * 0.72 - R() * 0.35, q = r * 0.955; L.cell(C.fat, [f.x + Math.cos(a) * q, f.y + Math.sin(a) * q, z], 0.125, { d: [0, 0, 1], asp: 2.2, col: [0.20, 0.08, 0.34], nuc: 0, seed: R() }); if (hero && k === 0) L.mark("nucS", [f.x + Math.cos(a) * q, f.y + Math.sin(a) * q, z]); }
+      for (let k = 0; k < 3; k++) { const a = R() * 6.28, q = r * 0.93, p = [f.x + Math.cos(a) * q, f.y + Math.sin(a) * q, z1 + 0.05]; if (nk < 0.6 && !ang) { L.cell(C.fat, p, 0.115, { d: [-Math.sin(a), Math.cos(a), 0], asp: 1.9, col: [0.20, 0.08, 0.34], nuc: 0, seed: R() }); if (f.y > 0.5 && f.y < 2.6 && f.x > 1.2 && f.x < 5 && a < 3.14) L.mark("nuc", p); } }
+      if (ang > 0.6) for (let k = 0; k < 3; k++) L.cell(C.fat, [f.x + (R() - 0.5) * 0.4, f.y + r * 0.9 + 0.08 * k, z1 - 0.1 - 0.22 * k], 0.13, { d: [0, 0, 1], asp: 1.6, col: [0.20, 0.08, 0.34], nuc: 0 }); // clumped nuclei
+      if (nk > 0.03) { for (let k = 0; k < 16; k++) { const a = R() * 6.28, q = r * 0.85 * Math.sqrt(R()), p = [f.x + Math.cos(a) * q, f.y + Math.sin(a) * q, z1 + 0.05]; L.cell(C.clot, p, (0.14 + R() * 0.16) * nk, { d: [R(), R(), R()], col: L3([0.52, 0.30, 0.24], [0.62, 0.52, 0.42], R()), nuc: 0, seed: R(), asp: 1.4 }); } if (i === NEC[0]) L.mark("nec", [f.x + 0.2, f.y - 0.45, z1 + 0.2]); }
+      if (i === near(1.0, -1.8)) L.mark("fib", [f.x + 0.2, f.y - 0.1, z1 + 0.05]); if (i === near(3, 0)) L.mark("ang", [f.x, f.y, z1 + 0.1]); if (i === near(-3, 0)) L.mark("face", [f.x + 0.1, f.y + 0.1, z1 + 0.05]); if (i === near(3, 1.8)) L.mark("gap", [f.x - 0.95, f.y - 0.85, z1 - 0.4]);
+      const act = s.sat, sa = 0.95, sp = [f.x + Math.cos(sa) * r * 1.02, f.y + Math.sin(sa) * r * 1.02, z1 - 0.8]; if (i % 4 === 1 || hero) { L.cell(C.spindle, sp, lerp(0.17, 0.26, act), { d: [0, 0.05, 1], asp: 2.7, col: P.msc, nuc: 0.66, nc: P.nucD, seed: f.s }); if (hero) L.mark("sat", sp); if (act > 0.05) { L.cell(C.spindle, V.add(sp, [0.12, -0.1, 0.62 * act]), 0.24 * act, { d: [0.1, 0, 1], asp: 2.4, col: P.msc, nuc: 0.66, nc: P.nucD, seed: f.s + 0.3 }); L.cell(C.spindle, V.add(sp, [-0.25, 0.12, -0.7 * act]), 0.23 * act, { d: [0, 0.1, 1], asp: 2.4, col: P.msc, nuc: 0.66, nc: P.nucD, seed: f.s + 0.6 }); } }
+      // capillaries in the corners between fibres
+      for (const e of [0, 1]) { const g = clamp((s.cap * 1.25 - ((i * 7 + e * 5) % 11) / 11) / 0.25); if (g < 0.03) continue; const px = f.x + SX / 2 * (e ? 1 : 0.02) + (e ? 0 : 0), py = f.y + (e ? 0.60 : -1.17), pz = f.z + 0.2, cr = 0.165 * g; if (Math.abs(px) > 9.5) continue; L.tube([px, py, zb], [px, py, pz], cr, { k: T.vessel, col: P.vessel, seed: i + e, capA: 0, capB: 0 }); L.cell(C.disc, [px, py, pz], cr * 0.74, { d: [0, 0, 1], col: [0.20, 0.01, 0.02], nuc: 0 }); L.cell(C.rbc, [px, py, pz + 0.05], cr * 0.7, { d: [0.5, 0.3, 0.8], col: P.rbc, nuc: 0 }); if (px > 1 && px < 5.4 && py < -1 && py > -3) L.mark("cap", [px, py, pz + 0.1]); if (px > 1 && px < 5 && py > 0 && py < 2) L.mark("cap2", [px, py, pz + 0.1]); }
+    });
+    const H = FB[HERO], hz = H.z + 0.9, hr = rad(H, HERO);
+    // proteolysis: filaments come off the cut faces, fragments leave through the capillaries
+    if (s.cat > 0.02) FB.forEach((f, i) => { if (Math.abs(f.x) > 8 || Math.abs(f.y) > 4.6) return; const R = rnd(500 + i), z1 = f.z + (i === HERO ? 0.9 : 0), r = rad(f, i); for (let k = 0; k < 9; k++) { const g = grow(s.cat, k, 9), a = R() * 6.28, q = r * (0.25 + 0.75 * R()), w = R() * 6.28 + 0.15 * x.t, l = 0.10 + R() * 0.13, h = 0.12 + R() * 0.35 * g; if (g < 0.05) continue; const p = [f.x + Math.cos(a) * q, f.y + Math.sin(a) * q, z1 + h]; const d = [Math.cos(w) * l, Math.sin(w) * l, (R() - 0.5) * 0.2]; L.tube(V.sub(p, d), V.add(p, d), 0.04, { k: T.filament, col: k % 2 ? [0.70, 0.20, 0.22] : [0.25, 0.50, 0.58], seed: k }); if (i === near(-3, 0) && k === 3) L.mark("prot", p); }
+      for (let k = 0; k < 5; k++) { const g = grow(s.cat, k, 5), a = R() * 6.28, q = r * R() * 0.8; if (g > 0.05) { const p = [f.x + Math.cos(a) * q, f.y + Math.sin(a) * q, z1 + 0.2]; for (let e = 0; e < 3; e++) L.cell(C.round, V.add(p, [0, 0, 0.085 * e]), 0.105 * g, { d: [0, 0, 1], col: [0.20, 0.42, 0.62], nuc: 0, seed: e }); } }
+      for (let k = 0; k < 7; k++) { const u = (R() + x.t * 0.07) % 1, a = R() * 6.28, p = L3([f.x + Math.cos(a) * r * 0.6, f.y + Math.sin(a) * r * 0.6, z1 + 0.25], [f.x + SX / 2, f.y + 0.6, f.z + 0.35], sm(u)); L.cell(C.round, p, 0.055 * clamp(s.cat * 2), { col: [0.92, 0.66, 0.20], nuc: 0, gl: 0.6 }); if (i === near(1, 0) && k === 2) L.mark("aa", p); } });
+    // fragile membrane: tears along the exposed sides; calcium in, creatine kinase out
+    if (s.leak > 0.02) { const spots = [[HERO, 1.25, 0.95], [HERO, 0.65, 2.0], [near(1, -1.8), 1.2, 0.85], [near(-3, -1.8), 1.15, 0.95], [near(-2, 0), 1.1, 0.95], [near(1, -1.8), 1.0, 2.1], [near(-3, -1.8), 1.3, 2.2], [near(-2, 0), 0.9, 2.2], [near(2, 0), 1.2, 0.8]]; spots.forEach(([i, a, dz], n) => { const g = grow(s.leak, n, spots.length), f = FB[i], r = rad(f, i), z = f.z + (i === HERO ? 0.9 : 0) + (HEROES.includes(i) ? 1.15 * s.zm * (1 - s.nec) : 0) - dz, N = [Math.cos(a), Math.sin(a), 0], T1 = [-Math.sin(a), Math.cos(a), 0], o = V.add([f.x, f.y, z], V.mul(N, r * 1.0)), R = rnd(700 + n); if (g < 0.03) return;
+        L.cell(C.clot, V.sub(o, V.mul(N, 0.05)), 0.27 * g, { d: [0, 0, 1], asp: 1.7, col: [0.16, 0.01, 0.015], nuc: 0, seed: n * 0.2 }); for (let k = 0; k < 9; k++) { const q = k / 9 * 6.28, e = V.add(o, V.add(V.mul(T1, Math.cos(q) * 0.30 * g), [0, 0, Math.sin(q) * 0.46 * g])), up = V.add(e, V.add(V.mul(N, (0.12 + 0.18 * R()) * g), V.add(V.mul(T1, Math.cos(q) * 0.14), [0, 0, Math.sin(q) * 0.16]))); L.tube(e, up, 0.085 * g, { r1: 0.04, k: T.membrane, col: [0.72, 0.46, 0.38], seed: k }); }
+        for (let k = 0; k < 9; k++) { const u = (R() + x.t * 0.10) % 1, w = (R() - 0.5) * 1.1, p = V.add(o, V.add(V.mul(N, 0.1 + u * 1.25), V.add(V.mul(T1, w * u), [0, 0, (R() - 0.3) * u]))); L.cell(C.round, p, 0.085 * g * (1 - 0.4 * u), { col: [0.88, 0.56, 0.42], nuc: 0, seed: R() }); if (n === 0 && k === 3) L.mark("ck", p); }
+        for (let k = 0; k < 7; k++) { const u = 1 - ((R() + x.t * 0.12) % 1), w = (R() - 0.5) * 1.6, p = V.add(o, V.add(V.mul(N, 0.05 + u * 1.0), V.add(V.mul(T1, w * u), [0, 0, (R() - 0.6) * 1.2 * u]))); L.cell(C.round, p, 0.06 * g, { col: [0.98, 0.70, 0.12], nuc: 0, gl: 1 }); if (n === 2 && u < 0.7) nearest(L, "ca", p, [2.2, -0.8]); }
+        if (n === 0) L.mark("tear", o); }); }
+    L.m.tear ||= [H.x, H.y + hr, hz - 0.8];
+    // macrophages and neutrophils in the dead fibres
+    NEC.forEach((i, n) => { const f = FB[i], R = rnd(800 + i); for (let k = 0; k < 6; k++) { const g = grow(s.mac, n * 6 + k, 24), a = k * 1.05 + R(), q = k ? 0.62 : 0, p = [f.x + Math.cos(a) * q, f.y + Math.sin(a) * q, f.z - 0.05 + R() * 0.25]; if (g < 0.03) continue; if (k % 3 === 2) neutrophil(L, p, 0.22 * g, { seed: R() }); else macrophage(L, V.add(p, [0.04 * Math.sin(x.t * 0.4 + k), 0, 0]), 0.40 * g, { seed: R() }); if (n === 0 && k === 1) L.mark("mac", V.add(p, [0, 0, 0.3])); } });
+    // fat cells and collagen take the space left between shrunken fibres
+    make(31, 64, (R, k) => { const f = FB[(k * 17 + 5) % FB.length], e = R() < 0.5, g = grow(s.fat, k, 64), rr = 0.42 + R() * 0.42, p = [f.x + (e ? SX / 2 : 0.05), f.y + (e ? 0.58 : -1.16), f.z - 0.15 - 0.45 * (k % 3) + 0.4 * R()]; if (g < 0.03 || Math.abs(p[0]) > 9.5) return; L.cell(C.fat, p, rr * g, { d: [0.2, 0.3, 1], asp: 1.15, col: P.fat, nuc: 0.3, nc: [0.3, 0.12, 0.05], seed: R() }); if (rr > 0.55) nearest(L, "fat", V.add(p, [0, 0, rr * 0.9]), [3.6, 1.4]); });
+    make(32, 300, (R, k) => { const f = FB[(k * 13 + 3) % FB.length], g = grow(s.fib, k, 300), a = R() * 6.28, q = 0.92, z = f.z - 0.05 - R() * 1.1, l = 0.35 + R() * 0.4, p = [f.x + Math.cos(a) * q, f.y + Math.sin(a) * q, z]; if (g < 0.03 || Math.abs(p[0]) > 9.5) return; const d = [-Math.sin(a) * l * g, Math.cos(a) * l * g, (R() - 0.5) * 0.5]; L.tube(V.sub(p, d), V.add(p, d), 0.055 + 0.04 * R(), { k: T.collagen, col: P.scar, wob: 0.35, bend: [Math.cos(a) * 0.14, Math.sin(a) * 0.14, 0], seed: R() * 9 }); if (z > f.z - 0.4) nearest(L, "col", V.add(p, [Math.cos(a) * 0.1, Math.sin(a) * 0.1, 0]), [-3.6, -1.4]); });
+    make(33, 7, (R, k) => { const f = FB[(k * 19 + 9) % FB.length], g = grow(s.fib, k, 7); if (g > 0.03) fibroblast(L, [f.x + 0.9, f.y + 0.7, f.z + 0.1], 0.19 * g, [0.5, -0.7, 0.4], { asp: 3.6, seed: R() }); });
+    // new myofibrils packed in at the edge of each fibre
+    if (s.syn > 0.02) FB.forEach((f, i) => { if (Math.abs(f.x) > 8 || Math.abs(f.y) > 4.6 || ANG.has(i) && s.vary > 0.6) return; const r = rad(f, i), z1 = f.z + (i === HERO ? 0.9 : 0); for (let k = 0; k < 44; k++) { const g = grow(s.syn, (k * 5) % 44, 44, 0.5), a = k * 0.1428, q = r * lerp(1.3, 1.0, g) + (k % 2) * 0.05; if (g < 0.03) continue; const p = [f.x + Math.cos(a) * q, f.y + Math.sin(a) * q]; L.tube([p[0], p[1], z1 - 0.9 * g], [p[0], p[1], z1 + 0.06], 0.062, { k: T.muscle, col: [0.80, 0.25, 0.19], x: 5, seed: k }); } if (i === near(1, 0)) L.mark("add", [f.x + 0.55 * r, f.y + 0.82 * r, z1 + 0.1]); });
+    return L;
+  },
+  labels: {
+    healthy: [["Muscle fibre (cut across)", "fib", "br", 0], ["Myonuclei at the edge", "nuc", "tr", 0], ["Satellite cell", "sat", "bl", 0], ["Capillary", "cap2", "mr", 0]],
+    catabolism: [["Contractile proteins broken down", "prot", "tl", 0.1], ["Amino acids leave in the blood", "aa", "br", 0.4]],
+    "membrane-fragility": [["Sarcolemma tears under load", "tear", "bl", 0.1], ["Calcium floods in", "ca", "br", 0.35, 1.2, { color: "fx-force" }], ["Creatine kinase leaks out", "ck", "tl", 0.55]],
+    necrosis: [["Necrotic fibre", "nec", "br", 0.1], ["Macrophages clear debris", "mac", "tr", 0.4]],
+    atrophy: [["Small, angular fibres", "ang", "tr", 0.12], ["Wider gaps, fewer capillaries", "gap", "br", 0.45]],
+    "fat-infiltration": [["Fat cells replace muscle", "fat", "tr", 0.12], ["Fibrous tissue (collagen)", "col", "bl", 0.45]],
+    "resistance-training": [["Satellite cells activate", "sat", "bl", 0.1], ["New myofibrils added", "add", "tr", 0.35], ["Mechanical load", null, "br", 0.05, 1.2, { color: "fx-force" }]],
+    regrowth: [["Fibres regain size", "fib", "br", 0.12], ["More capillaries", "cap2", "tr", 0.4], ["Less fat and fibrous tissue", null, "bl", 0.6, 1.2, { color: "fx-heal" }]]
+  }
+};
+export default { "muscle-wasting": wasting };

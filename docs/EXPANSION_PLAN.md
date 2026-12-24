@@ -22,3 +22,5 @@ The 37 other unwritten musculoskeletal pages are NOT part of this request.
 - [ ] Delete the hourly restart task and report
 
 ## Log
+- 2026-12-24: engine E1–E7, platform P1 and first writers launched
+- 2026-12-24: usage limit stopped all 16 agents; checkpoint committed (11 new pages, part of menu, search, stroke/alveolus/wasting tissues, neuro scene baker); agents resumed after 09:00 UTC

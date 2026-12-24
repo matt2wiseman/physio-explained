@@ -2,6 +2,7 @@
 import { router } from "./router.js";
 import { store } from "./store.js";
 import { h, icon } from "./util/dom.js";
+import { mountConditionsMenu } from "./components/conditions-menu.js";
 
 const root = document.documentElement;
 const DESKTOP = "(min-width: 70em)";
@@ -45,20 +46,27 @@ store.prefs.onChange((k) => { if (k === "theme" || k === null) applyTheme(curren
 const header = document.getElementById("site-header");
 const menuBtn = document.getElementById("menu-toggle");
 const nav = document.getElementById("site-nav");
+const condItem = document.getElementById("nav-conditions");
+const conditions = condItem ? mountConditionsMenu(condItem, { store, router }) : null;
 const isOpen = () => header?.dataset.menu === "open";
 function setMenu(open, { focusButton = false } = {}) {
   if (!header || !menuBtn) return;
   header.dataset.menu = open ? "open" : "closed";
   menuBtn.setAttribute("aria-expanded", String(open));
   menuBtn.replaceChildren(icon(open ? "close" : "menu"), h("span", { class: "visually-hidden" }, open ? "Close menu" : "Menu"));
+  if (!open) conditions?.close();
   if (focusButton) menuBtn.focus();
 }
 menuBtn?.addEventListener("click", () => {
   const open = !isOpen();
   setMenu(open);
-  if (open) nav?.querySelector("a")?.focus({ preventScroll: true });
+  if (open) nav?.querySelector("button, a")?.focus({ preventScroll: true });
 });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape" && isOpen()) setMenu(false, { focusButton: true }); });
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  if (conditions?.isOpen()) conditions.close({ focus: true });      // one level at a time: the drop-down first, then the menu
+  else if (isOpen()) setMenu(false, { focusButton: true });
+});
 document.addEventListener("click", (e) => { if (isOpen() && !e.composedPath().includes(header)) setMenu(false); });
 nav?.addEventListener("focusout", (e) => {
   if (!isOpen() || matchMedia(DESKTOP).matches) return;
@@ -69,11 +77,12 @@ setMenu(false);
 
 // Clicking the link for the page you're already on: back to the top (no hashchange fires).
 document.addEventListener("click", (e) => {
-  const a = e.target.closest?.("a[data-nav], a.brand");
+  const a = e.target.closest?.("a[data-nav], a.brand, .cm a");
   if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
   const target = a.getAttribute("href");
   if (target === location.hash || (target === "#home" && !location.hash)) {
     e.preventDefault();
+    conditions?.close();
     setMenu(false);
     window.scrollTo({ top: 0 });
     const h1 = document.querySelector("#main h1");
@@ -115,7 +124,7 @@ const stats = document.getElementById("footer-stats");
 if (stats) {
   store.meta().then((m) => {
     if (!m || typeof m.injuries !== "number") return;
-    const parts = [`${m.injuries} of ${m.planned ?? m.injuries} injuries published`];
+    const parts = [`${m.injuries} of ${m.planned ?? m.injuries} conditions published`];
     if (m.references) parts.push(`${m.references} verified references`);
     if (m.builtAt) {
       const d = new Date(m.builtAt);

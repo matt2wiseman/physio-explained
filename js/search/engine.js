@@ -21,32 +21,45 @@ export const REGION_LABELS = {
   "hip-groin": "Hip & groin", thigh: "Thigh", knee: "Knee", "lower-leg": "Lower leg", ankle: "Ankle", foot: "Foot",
   shoulder: "Shoulder", arm: "Arm", elbow: "Elbow", "wrist-hand": "Wrist & hand", cervical: "Cervical spine",
   thoracic: "Thoracic spine", lumbar: "Lumbar spine", pelvis: "Pelvis", "chest-abdomen": "Chest & abdomen",
-  "head-face": "Head & face", general: "General"
+  "head-face": "Head & face", general: "General",
+  brain: "Stroke & brain", headache: "Headache & migraine", vestibular: "Vestibular", "spinal-cord": "Spinal cord", "nerve-muscle": "Nerve & muscle",
+  heart: "Heart", vessels: "Blood vessels", lungs: "Lungs", "critical-care": "Intensive care", surgery: "Surgery", medical: "Medical wards"
 };
-export const BODY_AREA_LABELS = { "lower-limb": "Lower limb", "upper-limb": "Upper limb", spine: "Spine", trunk: "Trunk", head: "Head", general: "General" };
-export const BODY_AREA_ORDER = ["lower-limb", "upper-limb", "spine", "trunk", "head", "general"];
+export const BODY_AREA_LABELS = { "lower-limb": "Lower limb", "upper-limb": "Upper limb", spine: "Spine", trunk: "Trunk", head: "Head", general: "General", "nervous-system": "Nervous system", "heart-lungs": "Heart & lungs", "hospital-care": "Hospital care" };
+export const BODY_AREA_ORDER = ["lower-limb", "upper-limb", "spine", "trunk", "head", "general", "nervous-system", "heart-lungs", "hospital-care"];
+/** Page categories, with the everyday words people type for them (CATEGORY_LABELS below is for glossary terms). */
+export const PAGE_CATEGORY_LABELS = {
+  musculoskeletal: "Musculoskeletal", neurological: "Neurological", cardiorespiratory: "Cardiovascular & respiratory", hospital: "Hospital & acute care"
+};
+const PAGE_CATEGORY_WORDS = {
+  musculoskeletal: "Musculoskeletal MSK orthopaedic", neurological: "Neurological neurology neuro", cardiorespiratory: "Cardiovascular respiratory cardiorespiratory cardiac pulmonary cardiothoracic",
+  hospital: "Hospital acute care inpatient ward"
+};
 export const TISSUE_LABELS = {
   ligament: "Ligament", tendon: "Tendon", muscle: "Muscle", bone: "Bone", cartilage: "Cartilage", meniscus: "Meniscus",
   labrum: "Labrum", "joint-capsule": "Joint capsule", nerve: "Nerve", bursa: "Bursa", disc: "Disc", fascia: "Fascia",
-  "fat-pad": "Fat pad", physis: "Growth plate", vascular: "Vascular", brain: "Brain", vestibular: "Vestibular", multiple: "Multiple tissues"
+  "fat-pad": "Fat pad", physis: "Growth plate", vascular: "Vascular", brain: "Brain", vestibular: "Vestibular",
+  "spinal-cord": "Spinal cord", heart: "Heart", lung: "Lung", airway: "Airway", skin: "Skin", lymphatic: "Lymphatic system", kidney: "Kidney", immune: "Immune system", multiple: "Multiple tissues"
 };
 const BODY_AREA_OF = {
   "hip-groin": "lower-limb", thigh: "lower-limb", knee: "lower-limb", "lower-leg": "lower-limb", ankle: "lower-limb", foot: "lower-limb",
   shoulder: "upper-limb", arm: "upper-limb", elbow: "upper-limb", "wrist-hand": "upper-limb", cervical: "spine", thoracic: "spine",
-  lumbar: "spine", pelvis: "trunk", "chest-abdomen": "trunk", "head-face": "head", general: "general"
+  lumbar: "spine", pelvis: "trunk", "chest-abdomen": "trunk", "head-face": "head", general: "general",
+  brain: "nervous-system", headache: "nervous-system", vestibular: "nervous-system", "spinal-cord": "nervous-system", "nerve-muscle": "nervous-system",
+  heart: "heart-lungs", vessels: "heart-lungs", lungs: "heart-lungs", "critical-care": "hospital-care", surgery: "hospital-care", medical: "hospital-care"
 };
 export const areaOf = (e) => e.bodyArea || BODY_AREA_OF[e.region] || "general";
 const humanize = (k) => String(k ?? "").replace(/[-_]+/g, " ").trim();
 
 export const FIELD_LABELS = {
-  name: "Name", shortName: "Name", aka: "Also known as", tests: "Special test", structures: "Structure", differentials: "Differential",
+  name: "Name", shortName: "Name", aka: "Also known as", tests: "Test", structures: "Structure", differentials: "Differential",
   region: "Region", bodyArea: "Body area", tissues: "Tissue", sports: "Sport", populations: "Population", summary: "Summary",
   keyFacts: "Key fact", mechanism: "Mechanism", grading: "Grading", mechanismType: "Mechanism type", onset: "Onset", urgency: "Urgency",
-  synonym: "Also called", term: "Term", definition: "Definition", category: "Category"
+  synonym: "Also called", term: "Term", definition: "Definition", category: "Category", categories: "Category", safety: "Safety"
 };
 const WEIGHTS = {
   name: 10, shortName: 10, aka: 9, tests: 6.5, structures: 4.5, region: 3.5, tissues: 3.5, sports: 3, populations: 2.5,
-  bodyArea: 2, summary: 2, differentials: 2.2, keyFacts: 1.8, grading: 1.5, mechanismType: 1.5, mechanism: 1.2, onset: 1, urgency: 1
+  bodyArea: 2, categories: 1.6, summary: 2, differentials: 2.2, keyFacts: 1.8, grading: 1.5, mechanismType: 1.5, mechanism: 1.2, onset: 1, urgency: 1
 };
 
 /* ================================================================== text normalisation */
@@ -180,7 +193,7 @@ const SYNONYMS = [
   [["achilles pain", "heel cord", "achilles tendonitis", "sore achilles"], ["midportion-achilles-tendinopathy", "insertional-achilles-tendinopathy"]],
   [["snapped achilles", "achilles tear", "thompson test", "calf squeeze test", "achilles rupture"], ["achilles-rupture"]],
   [["compartment syndrome", "exertional leg pain", "tight calves exercise"], ["chronic-exertional-compartment-syndrome", "acute-compartment-syndrome"]],
-  [["foot drop", "drop foot", "peroneal nerve", "fibular nerve"], ["common-peroneal-nerve-injury", "lumbar-disc-herniation"]],
+  [["foot drop", "drop foot", "peroneal nerve", "fibular nerve"], ["common-peroneal-nerve-injury", "lumbar-disc-herniation", "charcot-marie-tooth-disease"]],
   [["broken leg", "tib fib fracture", "broken shin", "tibia fracture"], ["tibia-fibula-shaft-fracture"]],
   // knee
   [["lachman", "pivot shift", "anterior drawer", "torn acl", "acl tear", "cruciate", "unhappy triad", "o donoghue triad"], ["acl-rupture"]],
@@ -285,7 +298,7 @@ const SYNONYMS = [
   [["slipped vertebra", "vertebral slip", "olisthesis"], ["spondylolisthesis"]],
   [["saddle numbness", "saddle anaesthesia", "bladder dysfunction back", "cauda equina", "bowel bladder"], ["cauda-equina-syndrome"]],
   [["facet joint", "facet pain", "facet sprain", "extension pain back"], ["lumbar-facet-joint-pain", "thoracic-costovertebral-sprain"]],
-  [["claudication", "spinal stenosis", "neurogenic claudication", "shopping trolley sign"], ["lumbar-spinal-stenosis"]],
+  [["spinal stenosis", "neurogenic claudication", "shopping trolley sign"], ["lumbar-spinal-stenosis"]],
   [["si joint", "sij", "sacroiliac", "sacroiliac joint", "posterior pelvic pain"], ["sacroiliac-joint-pain", "pregnancy-pelvic-girdle-pain"]],
   [["pelvic girdle pain", "pregnancy back pain", "pregnancy pelvic pain", "pgp", "pregnancy hip pain"], ["pregnancy-pelvic-girdle-pain"]],
   [["tailbone", "tail bone", "coccyx", "tailbone pain", "sitting pain tailbone"], ["coccydynia"]],
@@ -294,10 +307,10 @@ const SYNONYMS = [
   [["wry neck", "stiff neck", "torticollis", "crick in neck", "cricked neck", "neck locked", "woke up with stiff neck"], ["acute-wry-neck"]],
   [["whiplash", "whiplash injury", "car accident neck", "rear end collision", "wad", "canadian c spine"], ["whiplash-associated-disorder", "cervical-spine-fracture"]],
   [["pinched nerve neck", "neck radiculopathy", "arm pain from neck", "spurling", "spurlings test"], ["cervical-radiculopathy"]],
-  [["broken neck", "cervical fracture", "c spine fracture", "c spine injury", "spinal cord injury"], ["cervical-spine-fracture"]],
+  [["broken neck", "cervical fracture", "c spine fracture", "c spine injury"], ["cervical-spine-fracture"]],
   [["neck headache", "cervicogenic", "headache from neck", "flexion rotation test"], ["cervicogenic-headache", "cervicogenic-dizziness"]],
   [["myelopathy", "dcm", "hoffmann sign", "clumsy hands", "cervical myelopathy"], ["degenerative-cervical-myelopathy"]],
-  [["vertebral artery", "cervical artery dissection", "cad", "dissection", "neck artery", "5 ds and 3 ns", "carotid dissection"], ["cervical-arterial-dysfunction"]],
+  [["vertebral artery", "cervical artery dissection", "neck dissection", "neck artery", "5 ds and 3 ns", "carotid dissection"], ["cervical-arterial-dysfunction"]],
   [["burner", "stinger", "brachial plexus", "football neck", "shoulder burning contact"], ["stinger-burner"]],
   [["thoracic outlet", "tos", "cervical rib", "scalene", "roos test"], ["thoracic-outlet-syndrome"]],
   [["rib out", "thoracic facet", "costovertebral", "mid back pain", "thoracic pain", "middle back pain"], ["thoracic-costovertebral-sprain"]],
@@ -311,7 +324,7 @@ const SYNONYMS = [
   // head, nerve & general
   [["head injury", "concussion", "mild tbi", "mtbi", "knocked out", "scat6", "sport concussion", "head knock"], ["concussion", "persisting-post-concussion-symptoms"]],
   [["post concussion", "ppcs", "persistent concussion", "long concussion", "slow concussion recovery"], ["persisting-post-concussion-symptoms"]],
-  [["vertigo", "dizzy", "dizziness", "spinning", "crystals in ear", "dix hallpike", "epley", "bppv"], ["bppv", "cervicogenic-dizziness", "concussion"]],
+  [["vertigo", "dizzy", "dizziness", "spinning", "crystals in ear", "dix hallpike", "epley", "bppv"], ["bppv", "vestibular-neuritis", "vestibular-migraine", "cervicogenic-dizziness", "persistent-postural-perceptual-dizziness"]],
   [["jaw pain", "tmj", "tmd", "temporomandibular", "clicking jaw", "jaw clicking", "locked jaw"], ["tmj-disc-displacement"]],
   [["rsd", "crps", "complex regional", "reflex sympathetic", "budapest criteria"], ["complex-regional-pain-syndrome"]],
   [["rhabdo", "rhabdomyolysis", "dark urine exercise", "crossfit injury"], ["exertional-rhabdomyolysis"]],
@@ -319,7 +332,128 @@ const SYNONYMS = [
   [["red s", "reds", "relative energy deficiency", "female athlete triad", "low energy availability", "stress fracture", "stress reaction", "bone stress"], ["bone-stress-injury"]],
   [["growth plate", "salter harris", "physeal", "physis fracture", "child fracture"], ["physeal-fracture", "supracondylar-fracture"]],
   [["nerve injury", "nerve damage", "neurapraxia", "axonotmesis", "neurotmesis", "seddon", "sunderland", "wallerian", "pins and needles", "numbness"], ["peripheral-nerve-injury"]],
-  [["red flags", "emergency", "serious pathology", "urgent referral"], ["cauda-equina-syndrome", "cervical-arterial-dysfunction", "acute-compartment-syndrome"]]
+  [["red flags", "emergency", "serious pathology", "urgent referral"], ["cauda-equina-syndrome", "cervical-arterial-dysfunction", "acute-compartment-syndrome"]],
+  // brain
+  [["stroke", "cva", "cerebrovascular accident", "brain attack", "hemiplegia", "hemiparesis", "fast test", "nihss", "mca stroke", "thrombectomy", "thrombolysis", "blocked brain artery"], ["ischaemic-stroke", "haemorrhagic-stroke", "transient-ischaemic-attack"]],
+  [["ich", "bleed on the brain", "brain bleed", "brain haemorrhage", "haemorrhagic stroke", "intracerebral haemorrhage"], ["haemorrhagic-stroke", "subarachnoid-haemorrhage"]],
+  [["tia", "mini stroke", "ministroke"], ["transient-ischaemic-attack"]],
+  [["sah", "brain aneurysm", "ruptured aneurysm", "thunderclap headache"], ["subarachnoid-haemorrhage"]],
+  [["tbi", "severe head injury", "acquired brain injury", "abi", "diffuse axonal injury", "subdural", "extradural"], ["traumatic-brain-injury", "hypoxic-brain-injury", "concussion"]],
+  [["hibi", "hie", "anoxic brain injury", "hypoxic brain injury"], ["hypoxic-brain-injury"]],
+  [["glioma", "glioblastoma", "gbm", "meningioma", "brain cancer", "brain metastases"], ["brain-tumour"]],
+  [["meningitis", "encephalitis", "brain infection"], ["meningitis-encephalitis"]],
+  [["pd", "parkinson", "parkinsons", "shuffling gait", "freezing of gait", "resting tremor", "bradykinesia"], ["parkinsons-disease", "atypical-parkinsonism"]],
+  [["psp", "msa", "cbd", "progressive supranuclear palsy", "multiple system atrophy", "corticobasal", "parkinson plus"], ["atypical-parkinsonism"]],
+  [["hd", "huntington", "chorea"], ["huntingtons-disease"]],
+  [["spasmodic torticollis", "dystonia"], ["cervical-dystonia"]],
+  [["ms", "multiple sclerosis", "demyelinating", "rrms", "uhthoff"], ["multiple-sclerosis"]],
+  [["ataxia", "friedreich", "sca", "cerebellar"], ["cerebellar-ataxia"]],
+  [["alzheimer", "alzheimers", "lewy body", "cognitive impairment", "memory loss"], ["dementia", "delirium"]],
+  [["nph", "hydrocephalus"], ["normal-pressure-hydrocephalus"]],
+  [["fnd", "functional weakness", "functional gait", "hoover sign", "conversion disorder"], ["functional-neurological-disorder"]],
+  [["cp", "gmfcs", "spastic diplegia"], ["cerebral-palsy"]],
+  [["seizure", "seizures", "fits", "convulsion"], ["epilepsy"]],
+  // headache, face & vestibular
+  [["migraine", "aura", "migraines"], ["migraine", "vestibular-migraine"]],
+  [["tth", "tension headache", "stress headache"], ["tension-type-headache"]],
+  [["cluster headaches", "suicide headache"], ["cluster-headache"]],
+  [["moh", "rebound headache", "painkiller headache"], ["medication-overuse-headache"]],
+  [["tic douloureux", "facial pain", "face pain"], ["trigeminal-neuralgia"]],
+  [["facial palsy", "face droop", "facial droop", "facial nerve", "bells"], ["bells-palsy", "ischaemic-stroke"]],
+  [["labyrinthitis", "head impulse test", "hints", "vestibular neuronitis"], ["vestibular-neuritis"]],
+  [["meniere", "menieres", "endolymphatic hydrops"], ["menieres-disease"]],
+  [["pppd", "3pd", "chronic dizziness"], ["persistent-postural-perceptual-dizziness"]],
+  [["oscillopsia", "gentamicin ototoxicity", "bilateral vestibular loss"], ["bilateral-vestibulopathy"]],
+  [["acoustic neuroma"], ["vestibular-schwannoma"]],
+  // spinal cord, nerve & muscle
+  [["sci", "spinal cord injury", "paraplegia", "tetraplegia", "quadriplegia", "autonomic dysreflexia", "asia scale", "isncsci"], ["spinal-cord-injury", "cervical-spine-fracture"]],
+  [["mscc", "cord compression"], ["metastatic-spinal-cord-compression", "degenerative-cervical-myelopathy"]],
+  [["myelomeningocele", "spinal dysraphism"], ["spina-bifida"]],
+  [["gbs", "guillain barre", "ascending paralysis", "aidp"], ["guillain-barre-syndrome", "cidp"]],
+  [["mnd", "als", "amyotrophic lateral sclerosis", "motor neuron disease", "lou gehrig"], ["motor-neurone-disease"]],
+  [["mg", "myasthenic crisis", "fatigable weakness"], ["myasthenia-gravis"]],
+  [["dmd", "duchenne", "muscular dystrophy", "gowers sign"], ["duchenne-muscular-dystrophy"]],
+  [["sma"], ["spinal-muscular-atrophy"]],
+  [["cmt", "hereditary neuropathy", "hmsn"], ["charcot-marie-tooth-disease"]],
+  [["polio", "poliomyelitis"], ["post-polio-syndrome"]],
+  [["diabetic neuropathy", "dpn", "numb feet", "burning feet", "peripheral neuropathy"], ["diabetic-peripheral-neuropathy", "diabetic-foot-disease"]],
+  [["erbs palsy", "erb palsy", "klumpke", "birth palsy", "obpp"], ["obstetric-brachial-plexus-palsy"]],
+  // heart
+  [["mi", "ami", "heart attack", "myocardial infarction", "acs", "stemi", "nstemi", "unstable angina", "troponin"], ["acute-coronary-syndrome", "stable-coronary-artery-disease"]],
+  [["cad", "ihd", "chd", "angina", "ischaemic heart disease", "coronary artery disease", "stent", "pci"], ["stable-coronary-artery-disease", "acute-coronary-syndrome"]],
+  [["hf", "chf", "ccf", "hfref", "hfpef", "congestive cardiac failure", "cardiomyopathy", "nyha"], ["heart-failure", "hypertrophic-cardiomyopathy"]],
+  [["af", "afib", "irregular heartbeat", "arrhythmia", "palpitations"], ["atrial-fibrillation"]],
+  [["cabg", "cabgs", "bypass surgery", "heart bypass", "open heart surgery", "sternotomy", "sternal precautions", "valve replacement", "avr"], ["cardiac-surgery", "valvular-heart-disease"]],
+  [["aortic stenosis", "mitral regurgitation", "heart murmur", "tavi", "valve disease"], ["valvular-heart-disease"]],
+  [["hcm", "hocm", "athlete sudden death"], ["hypertrophic-cardiomyopathy"]],
+  [["myocarditis", "pericarditis"], ["myocarditis-pericarditis"]],
+  [["endocarditis", "heart infection"], ["infective-endocarditis"]],
+  [["cpr", "ohca", "resuscitation", "rosc"], ["cardiac-arrest", "hypoxic-brain-injury"]],
+  [["icd", "ppm", "pacemaker", "defibrillator"], ["pacemaker-icd"]],
+  [["tetralogy of fallot", "fontan", "hole in the heart", "vsd", "asd"], ["congenital-heart-disease"]],
+  [["htn", "high blood pressure", "bp"], ["hypertension"]],
+  [["pots", "dysautonomia", "tilt table"], ["postural-orthostatic-tachycardia-syndrome", "orthostatic-hypotension"]],
+  [["postural hypotension", "low blood pressure", "postural drop", "dizzy on standing"], ["orthostatic-hypotension"]],
+  // blood vessels & lymphatics
+  [["dvt", "leg clot", "blood clot", "blood clot in leg", "wells score", "vte", "venous thromboembolism"], ["deep-vein-thrombosis", "pulmonary-embolism"]],
+  [["pe", "clot in lung", "lung clot"], ["pulmonary-embolism", "deep-vein-thrombosis"]],
+  [["ph", "pah", "cteph", "right heart failure"], ["pulmonary-hypertension"]],
+  [["pad", "pvd", "intermittent claudication", "claudication", "peripheral vascular disease", "critical limb ischaemia", "abpi"], ["peripheral-arterial-disease", "lumbar-spinal-stenosis"]],
+  [["aaa", "aortic dissection", "aortic aneurysm"], ["aortic-aneurysm-dissection"]],
+  [["cvi", "venous ulcer", "leg ulcer", "varicose veins"], ["chronic-venous-insufficiency"]],
+  [["lymphedema", "swollen arm after breast cancer"], ["lymphoedema", "breast-cancer-surgery"]],
+  // lungs
+  [["osa", "sleep apnoea", "cpap", "snoring"], ["obstructive-sleep-apnoea"]],
+  [["type 2 respiratory failure", "type 1 respiratory failure", "niv", "bipap", "hypercapnia"], ["acute-respiratory-failure"]],
+  [["copd", "emphysema", "chronic bronchitis", "coad", "pink puffer", "pulmonary rehab"], ["copd"]],
+  [["wheeze", "wheezing", "exercise induced bronchoconstriction"], ["asthma", "bronchiolitis"]],
+  [["hyperventilation", "dysfunctional breathing"], ["breathing-pattern-disorder"]],
+  [["vocal cord dysfunction", "vcd", "ilo", "eilo"], ["inducible-laryngeal-obstruction"]],
+  [["airway clearance", "sputum clearance", "chest physio"], ["bronchiectasis", "cystic-fibrosis"]],
+  [["cf"], ["cystic-fibrosis"]],
+  [["ild", "ipf", "pulmonary fibrosis", "lung scarring"], ["interstitial-lung-disease"]],
+  [["tb"], ["tuberculosis"]],
+  [["chest infection", "cap", "hap", "lung infection"], ["pneumonia", "aspiration-pneumonia"]],
+  [["covid", "covid 19", "coronavirus", "sars cov 2", "flu"], ["influenza-covid-19", "long-covid"]],
+  [["post covid", "pem"], ["long-covid", "me-cfs"]],
+  [["empyema", "pleural effusion", "fluid on the lung", "chest drain"], ["pleural-effusion-empyema", "pneumothorax"]],
+  [["collapsed lung", "punctured lung"], ["pneumothorax", "atelectasis"]],
+  [["lobar collapse"], ["atelectasis"]],
+  [["apo", "flash pulmonary oedema"], ["acute-pulmonary-oedema"]],
+  [["ards", "prone positioning", "proning"], ["acute-respiratory-distress-syndrome"]],
+  [["lung cancer", "lobectomy", "thoracotomy", "vats", "pneumonectomy"], ["lung-cancer-thoracic-surgery"]],
+  [["rsv", "baby breathing"], ["bronchiolitis"]],
+  [["bpd", "rds", "chronic lung disease of prematurity", "premature baby lungs"], ["preterm-lung-disease"]],
+  // intensive care, surgery & wards
+  [["icu", "intensive care", "critical care", "critical illness", "itu"], ["icu-acquired-weakness", "mechanical-ventilation-weaning", "post-intensive-care-syndrome", "sepsis"]],
+  [["icuaw", "critical illness polyneuropathy", "critical illness myopathy"], ["icu-acquired-weakness"]],
+  [["ventilator", "ventilated", "intubated", "extubation", "life support"], ["mechanical-ventilation-weaning", "tracheostomy"]],
+  [["septic shock", "blood poisoning", "septicaemia"], ["sepsis"]],
+  [["acute confusion", "confusion", "cam icu"], ["delirium", "dementia"]],
+  [["pics"], ["post-intensive-care-syndrome"]],
+  [["major trauma", "multitrauma", "multiple injuries"], ["polytrauma"]],
+  [["burn", "scald", "burn injury"], ["burns"]],
+  [["trache", "trachy", "speaking valve"], ["tracheostomy"]],
+  [["laparotomy", "bowel surgery", "eras", "abdominal surgery"], ["abdominal-surgery-recovery", "postoperative-pulmonary-complications"]],
+  [["ppc", "post op chest infection"], ["postoperative-pulmonary-complications"]],
+  [["thr", "tha", "hip replacement", "hip arthroplasty", "hip precautions"], ["total-hip-replacement"]],
+  [["tkr", "tka", "knee replacement", "knee arthroplasty"], ["total-knee-replacement"]],
+  [["bka", "aka", "amputee", "phantom limb", "prosthesis", "below knee amputation", "above knee amputation"], ["lower-limb-amputation"]],
+  [["laminectomy", "spinal fusion", "discectomy", "microdiscectomy"], ["spinal-surgery"]],
+  [["mastectomy", "breast cancer"], ["breast-cancer-surgery", "lymphoedema"]],
+  [["heart transplant", "lung transplant", "liver transplant"], ["organ-transplant"]],
+  [["falls", "faller", "frailty", "falls prevention"], ["frailty-falls", "sarcopenia"]],
+  [["deconditioning", "bed rest", "hospital acquired deconditioning"], ["hospital-associated-deconditioning"]],
+  [["muscle loss ageing", "muscle wasting"], ["sarcopenia"]],
+  [["bed sore", "bedsore", "pressure sore", "pressure ulcer"], ["pressure-injury"]],
+  [["foot ulcer", "charcot foot"], ["diabetic-foot-disease"]],
+  [["t2dm", "diabetes", "diabetic", "high blood sugar"], ["type-2-diabetes", "diabetic-foot-disease", "diabetic-peripheral-neuropathy"]],
+  [["ckd", "dialysis", "kidney failure", "renal failure", "haemodialysis"], ["chronic-kidney-disease"]],
+  [["cancer rehab", "chemotherapy fatigue", "cancer fatigue"], ["cancer-related-fatigue"]],
+  [["cirrhosis", "liver failure", "ascites"], ["cirrhosis-chronic-liver-disease"]],
+  [["cfs", "chronic fatigue", "chronic fatigue syndrome", "myalgic encephalomyelitis", "post exertional malaise"], ["me-cfs", "long-covid"]],
+  [["bone infection", "joint infection", "osteomyelitis"], ["septic-arthritis-osteomyelitis"]],
+  [["palliative", "palliative care", "terminal", "hospice"], ["end-of-life-care"]]
 ];
 export const GLOSSARY_CATEGORIES = [
   ["anatomy", "Anatomy & tissue"], ["injury", "Injury & pathology"], ["healing", "Healing & biology"], ["nerve", "Nerve"],
@@ -327,7 +461,7 @@ export const GLOSSARY_CATEGORIES = [
   ["pain", "Pain & psychosocial"], ["evidence", "Evidence & measurement"]
 ];
 export const CATEGORY_LABELS = Object.fromEntries(GLOSSARY_CATEGORIES);
-export const POPULAR = ["ACL", "Shin splints", "Tennis elbow", "Rotator cuff", "Hamstring strain", "Ankle sprain", "Concussion", "Plantar heel pain", "Frozen shoulder", "Low back pain"];
+export const POPULAR = ["Stroke", "ACL", "COPD", "Migraine", "Tennis elbow", "Heart attack", "Vertigo", "Rotator cuff", "Ankle sprain", "Hip replacement", "Concussion", "Shin splints", "Plantar heel pain", "Frozen shoulder", "Low back pain"];
 
 /* ================================================================== indexing */
 const lowerBound = (arr, key) => { let lo = 0, hi = arr.length; while (lo < hi) { const mid = (lo + hi) >> 1; if (arr[mid] < key) lo = mid + 1; else hi = mid; } return lo; };
@@ -670,6 +804,7 @@ export function createSearch(entriesIn, { glossary = [] } = {}) {
     for (const dd of e.keywords?.differentials || []) push("differentials", dd);
     push("region", REGION_LABELS[e.region] || humanize(e.region));
     push("bodyArea", BODY_AREA_LABELS[areaOf(e)] || humanize(areaOf(e)));
+    for (const c of e.categories || []) push("categories", PAGE_CATEGORY_WORDS[c] || humanize(c), { label: "Category" });
     for (const t of e.tissues || []) push("tissues", TISSUE_LABELS[t] || humanize(t));
     for (const s of e.sports || []) push("sports", s);
     for (const p of e.populations || []) push("populations", p);
@@ -677,7 +812,7 @@ export function createSearch(entriesIn, { glossary = [] } = {}) {
     for (const k of e.keyFacts || []) push("keyFacts", `${k.label}: ${k.value}`);
     push("mechanism", String(e.keywords?.mechanism || "").replace(/\[(?:r\d+(?:\s*,\s*r\d+)*)\]/g, ""));
     push("grading", e.grading);
-    for (const m of e.mechanismType || []) push("mechanismType", m);
+    for (const m of e.mechanismType || []) push("mechanismType", humanize(m));
     push("onset", humanize(e.onset));
     push("urgency", e.urgency);
     return { ref: e, label: e.name, items };
@@ -713,7 +848,8 @@ export function createSearch(entriesIn, { glossary = [] } = {}) {
   const passFilters = (e, f) => {
     if (!f) return true;
     const any = (v) => (Array.isArray(v) ? v : v == null || v === "" ? null : [v]);
-    const area = any(f.bodyArea), region = any(f.region), tissue = any(f.tissue), urg = any(f.urgency), onset = any(f.onset), mech = any(f.mechanismType), sport = any(f.sport);
+    const area = any(f.bodyArea), region = any(f.region), tissue = any(f.tissue), urg = any(f.urgency), onset = any(f.onset), mech = any(f.mechanismType), sport = any(f.sport), cat = any(f.category);
+    if (cat && !(e.categories || []).some((c) => cat.includes(c))) return false;
     if (area && !area.includes(areaOf(e))) return false;
     if (region && !region.includes(e.region)) return false;
     if (tissue && !(e.tissues || []).some((t) => tissue.includes(t))) return false;

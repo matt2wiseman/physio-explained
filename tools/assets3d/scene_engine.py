@@ -6,8 +6,9 @@ from scipy import sparse
 from scipy.sparse.csgraph import dijkstra
 from scipy.spatial import cKDTree
 Lt, Md, An, Po, Su, In = map(np.array, ([-1., 0, 0], [1., 0, 0], [0, 0, 1.], [0, 0, -1.], [0, 1., 0], [0, -1., 0]))
-KIND = {"bone": 0, "cartilage": 1, "ligament": 2, "tendon": 3, "muscle": 4, "nerve": 5, "artery": 6, "vein": 7, "annulus": 8, "nucleus": 9, "fat": 10, "membrane": 11, "bursa": 12, "fluid": 13, "brain": 14, "skin": 15, "physis": 16, "crystal": 17}
-SYS = {"S": "skeletal", "J": "joints", "M": "muscular", "N": "nervous", "C": "cardiovascular", "R": "regions", "I": "insertions"}
+KIND = {"bone": 0, "cartilage": 1, "ligament": 2, "tendon": 3, "muscle": 4, "nerve": 5, "artery": 6, "vein": 7, "annulus": 8, "nucleus": 9, "fat": 10, "membrane": 11, "bursa": 12, "fluid": 13, "brain": 14, "skin": 15, "physis": 16, "crystal": 17,
+        "myocardium": 18, "lung": 19, "airway": 20, "valve": 21, "liver": 22, "bowel": 23, "metal": 24, "plastic": 25, "gland": 26, "epidermis": 27, "dermis": 28, "white-matter": 29, "grey-matter": 30}
+SYS = {"S": "skeletal", "J": "joints", "M": "muscular", "N": "nervous", "C": "cardiovascular", "R": "regions", "I": "insertions", "V": "visceral", "L": "lymphoid"}
 unit = lambda a: np.asarray(a, float) / (np.linalg.norm(a) + 1e-12)
 
 class Atlas:
@@ -93,7 +94,7 @@ def blob(c, r, seed=1, rough=.0, sub=4, ax=None):
 class Scene:
     def __init__(s, A, name, cat): s.A, s.name, s.cat = A, name, cat; s.st = {}; s.order = []
     # ---- structure construction
-    def add(s, sid, src, kind=None, axis=None, part=None, target=.16, maxf=9000, ghost=None, keep=None, thick=None):
+    def add(s, sid, src, kind=None, axis=None, part=None, target=.16, maxf=9000, ghost=None, keep=None, thick=None, ufn=None, nrm=None):
         """src: name | list of names | (V, F) procedural. axis: (from, to) points. part: (lo, hi) along the axis (geodesic)."""
         if isinstance(src, tuple) and not isinstance(src[0], str): V, F = src; k = np.full(len(V), KIND.get(kind, 2))
         else: V, F, k = merge([s.A.get(x) for x in ([src] if isinstance(src, str) else src)])
@@ -106,13 +107,14 @@ class Scene:
         if part is not None:
             d = geo(V, F, a); d /= np.percentile(d, 99.5); m = (d[F].mean(1) >= part[0]) & (d[F].mean(1) <= part[1]); V, F, k = compact(V, F[m], k)
         V, F, k = refine(V, F, k, target, maxf)
-        dk = {"bone": 0, "ligament": 2, "tendon": 3, "muscle": 4, "cartilage": 1, "nerve": 5, "vessel": 6, "bursa": 12, "disc": 8, "capsule": 11, "fatpad": 10, "fascia": 11, "space": 13, "physis": 16, "brain": 14, "particles": 17}[ty]
+        dk = {"bone": 0, "ligament": 2, "tendon": 3, "muscle": 4, "cartilage": 1, "nerve": 5, "vessel": 6, "bursa": 12, "disc": 8, "capsule": 11, "fatpad": 10, "fascia": 11, "space": 13, "physis": 16, "brain": 14, "particles": 17, "organ": 18, "airway": 20, "valve": 21, "implant": 25, "skin": 15}.get(ty, 2)
         if kind: k[:] = KIND[kind]
         elif ty != "bone" and not (ty == "muscle"): k[:] = dk
         else: k = np.where(np.isin(k, [0, 1, 3, 4]), k, dk); k = np.where((ty == "muscle") & np.isin(k, [0, 1]), 4, k)
         if thick: V = V + normals(V, F) * thick
-        if ty in ("bone", "space", "bursa", "fatpad", "brain", "disc", "physis"): d = (V - a) @ unit(b - a); d = (d - d.min()) / (np.ptp(d) + 1e-9)
+        if ty in ("bone", "space", "bursa", "fatpad", "brain", "disc", "physis", "organ", "skin"): d = (V - a) @ unit(b - a); d = (d - d.min()) / (np.ptp(d) + 1e-9)
         else: d = geo(V, F, a); d = np.clip(d / (np.percentile(d, 99.7) + 1e-9), 0, 1)
+        if ufn is not None: d = np.clip(ufn(V, F), 0, 1)   # author-supplied position along the structure (e.g. left/right pairs)
         N = 24; C = np.zeros((N, 3)); w = np.zeros(N); ib = np.clip((d * N).astype(int), 0, N - 1)
         for i in range(3): C[:, i] = np.bincount(ib, V[:, i], N)
         w = np.bincount(ib, minlength=N); ok = w > 0; C[ok] /= w[ok][:, None]; x = np.arange(N); C = np.stack([np.interp(x, x[ok], C[ok, i]) for i in range(3)], 1)
@@ -121,7 +123,7 @@ class Scene:
         X = np.zeros_like(T); X[0] = unit(np.cross(T[0], [.31, .2, .93])); 
         for i in range(1, N): X[i] = unit(X[i - 1] - T[i] * (X[i - 1] @ T[i]))
         Y = np.cross(T, X); f = np.clip(d * N - .5, 0, N - 1); i0 = np.clip(f.astype(int), 0, N - 2); t = (f - i0)[:, None]; cc = C[i0] * (1 - t) + C[i0 + 1] * t; r = V - cc; xx = X[i0] * (1 - t) + X[i0 + 1] * t; yy = Y[i0] * (1 - t) + Y[i0 + 1] * t
-        s.st[sid] = dict(V=V, F=F, k=k, u=d, q=np.stack([(r * xx).sum(1), (r * yy).sum(1)], 1), C=C, L=float(np.linalg.norm(np.diff(C, axis=0), axis=1).sum()), type=ty, ghost=ghost, a=a, b=b); s.order.append(sid); return s
+        s.st[sid] = dict(V=V, F=F, k=k, u=d, q=np.stack([(r * xx).sum(1), (r * yy).sum(1)], 1), C=C, L=float(np.linalg.norm(np.diff(C, axis=0), axis=1).sum()), type=ty, ghost=ghost, a=a, b=b, **({} if nrm is None else dict(N0=np.asarray(nrm(V))))); s.order.append(sid); return s
     # ---- point helpers
     def V(s, i): return s.st[i]["V"] if isinstance(i, str) and i in s.st else s.A.get(i)[0]
     def c(s, i): v = s.V(i); return (v.max(0) + v.min(0)) / 2
@@ -135,17 +137,17 @@ class Scene:
     def on(s, i, p): v = s.V(i); return v[np.argmin(np.linalg.norm(v - p, axis=1))]
     def at(s, i, u): C = s.st[i]["C"]; x = np.clip(u * 23, 0, 23); j = min(22, int(x)); return C[j] + (C[j + 1] - C[j]) * (x - j)
     # ---- output
-    def write(s, out, view, centre, width, anchors, up=Su, ctx=None, dirs=None, budget=60000, ao_len=3.5, clip=1.):
+    def write(s, out, view, centre, width, anchors, up=Su, ctx=None, dirs=None, budget=60000, ao_len=3.5, clip=1., occ_types=("bone", "cartilage", "ligament", "disc", "tendon")):
         toward = unit(view); right = unit(np.cross(up, toward)); upv = np.cross(toward, right); hw = width / 2; hh = hw * 9 / 16; centre = np.array(centre, float)
         # clip far-away geometry
         for i in list(s.order):
             q = s.st[i]; r = q["V"] - centre; ins = (np.abs(r @ right) < hw * 1.5 * clip + 1) & (np.abs(r @ upv) < hh * 1.7 * clip + 1); m = ins[q["F"]].any(1)
             if not m.any(): print("   ! outside frame:", i); s.order.remove(i); del s.st[i]; continue
             ids, inv = np.unique(q["F"][m], return_inverse=True); q["F"] = inv.reshape(-1, 3); 
-            for k in ("V", "k", "u", "q"): q[k] = q[k][ids]
-        for i in s.order: s.st[i]["N"] = np.nan_to_num(normals(s.st[i]["V"], s.st[i]["F"]))
+            for k in ("V", "k", "u", "q", *(["N0"] if "N0" in q else [])): q[k] = q[k][ids]
+        for i in s.order: s.st[i]["N"] = s.st[i]["N0"] if "N0" in s.st[i] else np.nan_to_num(normals(s.st[i]["V"], s.st[i]["F"]))
         # outward normals for closed-ish shapes (atlas winding is outward already; procedural bands checked here)
-        occ = [i for i in s.order if s.st[i]["type"] in ("bone", "cartilage", "ligament", "disc", "tendon") and not s.st[i]["ghost"] == 0]
+        occ = [i for i in s.order if s.st[i]["type"] in ("bone", "cartilage", "ligament", "disc", "tendon", "organ", "airway", "valve", "implant", "brain") and not s.st[i]["ghost"] == 0]
         AO = {}
         try:
             VV, FF, o = [], [], 0

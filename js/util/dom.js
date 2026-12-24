@@ -237,6 +237,9 @@ const ICONS = {
   nerve: [C(7, 7, 2.6), P("M8.9 8.9c2.1 2.1 2.6 4.9 4.6 6.2s3.6 1.1 5.75 4.65"), P("M5.1 5.1L3.5 3.5M7 4.4V2.5M4.4 7H2.5"), P("M11.4 11.6l1.5-1.2M14.4 15.2l1.1-1.5")],
   tendon: [P("M12 2.75v4"), P("M12 6.75c3 1.25 3.5 6 0 7.25-3.5-1.25-3-6 0-7.25z"), P("M11 14.5c-.5 2 .5 3 1 4.5s-.25 1.75-.25 2.25")],
   cartilage: [P("M4.5 9.5a7.5 4.5 0 0 1 15 0"), P("M4.5 13a7.5 4.5 0 0 0 15 0"), P("M4.5 9.5v3.5M19.5 9.5v3.5")],
+  brain: [P("M12 5.25a2.75 2.75 0 0 0-5.2-1.2A3 3 0 0 0 4.4 8.2a3.4 3.4 0 0 0-.4 5.6 3.3 3.3 0 0 0 3 4.6 2.7 2.7 0 0 0 5 .6z"), P("M12 5.25a2.75 2.75 0 0 1 5.2-1.2 3 3 0 0 1 2.4 4.15 3.4 3.4 0 0 1 .4 5.6 3.3 3.3 0 0 1-3 4.6 2.7 2.7 0 0 1-5 .6z"), P("M8.25 9.5c0 1.5 1 2.25 2 2.25M15.75 9.5c0 1.5-1 2.25-2 2.25M7.5 15c.75-.9 1.9-1 2.6-.5M16.5 15c-.75-.9-1.9-1-2.6-.5")],
+  heart: [P("M12 19.75C6.4 15.9 3.5 12.8 3.5 9.2a4.45 4.45 0 0 1 8.5-1.9 4.45 4.45 0 0 1 8.5 1.9c0 3.6-2.9 6.7-8.5 10.55z"), P("M6.5 11.75h2.75l1.5-2.75 2.25 5 1.4-2.25h3.1")],
+  hospital: [P("M5 20.25V5.5A1.25 1.25 0 0 1 6.25 4.25h11.5A1.25 1.25 0 0 1 19 5.5v14.75M3 20.25h18"), P("M12 7.25v5.5M9.25 10h5.5"), P("M10 20.25V16.5h4v3.75")],
   joint: [P("M7.5 3.5v5a4.5 4.5 0 0 0 9 0v-5"), P("M6.5 20.5v-3.75a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v3.75")]
 };
 const ICON_ALIASES = { chevron: "chevron-right", x: "close", "bookmark-fill": "bookmark-filled", alert: "warning", error: "danger", sliders: "filter" };
@@ -273,30 +276,78 @@ export const ICON_NAMES = Object.keys(ICONS);
 
 /* ------------------------------------------------------------------ labels
    Region / body-area lists mirror scripts/lib/validate.mjs (REGIONS, BODY_AREAS). */
-export const REGIONS = ["hip-groin", "thigh", "knee", "lower-leg", "ankle", "foot", "shoulder", "arm", "elbow", "wrist-hand", "cervical", "thoracic", "lumbar", "pelvis", "chest-abdomen", "head-face", "general"];
+export const REGIONS = ["hip-groin", "thigh", "knee", "lower-leg", "ankle", "foot", "shoulder", "arm", "elbow", "wrist-hand", "cervical", "thoracic", "lumbar", "pelvis", "chest-abdomen", "head-face", "general",
+  "brain", "headache", "vestibular", "spinal-cord", "nerve-muscle", "heart", "vessels", "lungs", "critical-care", "surgery", "medical"];
 export const BODY_AREAS = {
   "lower-limb": ["hip-groin", "thigh", "knee", "lower-leg", "ankle", "foot"],
   "upper-limb": ["shoulder", "arm", "elbow", "wrist-hand"],
   "spine": ["cervical", "thoracic", "lumbar"],
   "trunk": ["pelvis", "chest-abdomen"],
   "head": ["head-face"],
-  "general": ["general"]
+  "general": ["general"],
+  "nervous-system": ["brain", "headache", "vestibular", "spinal-cord", "nerve-muscle"],
+  "heart-lungs": ["heart", "vessels", "lungs"],
+  "hospital-care": ["critical-care", "surgery", "medical"]
 };
+/** Body areas holding the musculoskeletal regions (the ones drawn on the body map). */
+export const MSK_AREAS = ["lower-limb", "upper-limb", "spine", "trunk", "head", "general"];
 export const bodyAreaOf = (region) => Object.keys(BODY_AREAS).find((k) => BODY_AREAS[k].includes(region)) || "general";
 
 export const REGION_LABELS = {
   "hip-groin": "Hip & groin", thigh: "Thigh", knee: "Knee", "lower-leg": "Lower leg", ankle: "Ankle", foot: "Foot",
   shoulder: "Shoulder", arm: "Arm", elbow: "Elbow", "wrist-hand": "Wrist & hand",
   cervical: "Cervical spine", thoracic: "Thoracic spine", lumbar: "Lumbar spine",
-  pelvis: "Pelvis", "chest-abdomen": "Chest & abdomen", "head-face": "Head & face", general: "General & systemic"
+  pelvis: "Pelvis", "chest-abdomen": "Chest & abdomen", "head-face": "Head & face", general: "General & systemic",
+  brain: "Stroke & brain", headache: "Headache & migraine", vestibular: "Vestibular", "spinal-cord": "Spinal cord", "nerve-muscle": "Nerve & muscle",
+  heart: "Heart", vessels: "Blood vessels", lungs: "Lungs", "critical-care": "Intensive care", surgery: "Surgery", medical: "Medical wards"
 };
 export const BODY_AREA_LABELS = {
-  "lower-limb": "Lower limb", "upper-limb": "Upper limb", spine: "Spine", trunk: "Trunk & pelvis", head: "Head & face", general: "General"
+  "lower-limb": "Lower limb", "upper-limb": "Upper limb", spine: "Spine", trunk: "Trunk & pelvis", head: "Head & face", general: "General",
+  "nervous-system": "Nervous system", "heart-lungs": "Heart & lungs", "hospital-care": "Hospital care"
+};
+
+/* ---- categories (index entries carry `categories`; the first is the main one) ---- */
+export const CATEGORIES = ["musculoskeletal", "neurological", "cardiorespiratory", "hospital"];
+export const CATEGORY_LABELS = {
+  musculoskeletal: "Musculoskeletal", neurological: "Neurological", cardiorespiratory: "Cardiovascular & respiratory", hospital: "Hospital & acute care"
+};
+/** For tight places: tabs on a phone, card eyebrows. */
+export const CATEGORY_SHORT = { musculoskeletal: "Musculoskeletal", neurological: "Neurological", cardiorespiratory: "Heart & lungs", hospital: "Hospital" };
+export const CATEGORY_DESCRIPTIONS = {
+  musculoskeletal: "Muscle, tendon, ligament, bone and joint injuries, by body region.",
+  neurological: "Stroke, headache, dizziness, spinal cord and nerve conditions.",
+  cardiorespiratory: "Heart, circulation and lung conditions, from ward to community.",
+  hospital: "Conditions physiotherapists see in intensive care, after surgery and on the wards."
+};
+export const CATEGORY_ICONS = { musculoskeletal: "bone", neurological: "brain", cardiorespiratory: "heart", hospital: "hospital" };
+/** Quick links inside a category: [library location (region or body area), label]. */
+export const CATEGORY_GROUPS = {
+  musculoskeletal: ["lower-limb", "upper-limb", "spine", "trunk", "head", "general"].map((a) => [a, BODY_AREA_LABELS[a]]),
+  neurological: BODY_AREAS["nervous-system"].map((r) => [r, REGION_LABELS[r]]),
+  cardiorespiratory: BODY_AREAS["heart-lungs"].map((r) => [r, REGION_LABELS[r]]),
+  hospital: BODY_AREAS["hospital-care"].map((r) => [r, REGION_LABELS[r]])
+};
+const AREA_CATEGORY = { "nervous-system": "neurological", "heart-lungs": "cardiorespiratory", "hospital-care": "hospital" };
+/** Categories of an index entry or full record (never empty). */
+export const categoriesOf = (e) => {
+  const c = (Array.isArray(e?.categories) ? e.categories : []).filter((k) => CATEGORIES.includes(k));
+  return c.length ? c : [AREA_CATEGORY[e?.bodyArea || bodyAreaOf(e?.region)] || "musculoskeletal"];
+};
+export const mainCategoryOf = (e) => categoriesOf(e)[0];
+
+/** Medical groups worth offering next to a musculoskeletal region ("Chest" → heart, lungs). */
+export const RELATED_GROUPS = {
+  "head-face": ["brain", "headache", "vestibular"], head: ["brain", "headache", "vestibular"],
+  cervical: ["headache", "vestibular", "spinal-cord"], thoracic: ["spinal-cord", "lungs"], lumbar: ["spinal-cord", "nerve-muscle"], spine: ["spinal-cord", "nerve-muscle"],
+  "chest-abdomen": ["heart", "lungs", "surgery"], trunk: ["heart", "lungs", "surgery"],
+  thigh: ["vessels", "nerve-muscle"], "lower-leg": ["vessels", "nerve-muscle"], foot: ["vessels", "nerve-muscle", "medical"],
+  general: ["nerve-muscle", "critical-care", "medical"]
 };
 export const TISSUE_LABELS = {
   ligament: "Ligament", tendon: "Tendon", muscle: "Muscle", bone: "Bone", cartilage: "Articular cartilage", meniscus: "Meniscus",
   labrum: "Labrum", "joint-capsule": "Joint capsule", nerve: "Nerve", bursa: "Bursa", disc: "Intervertebral disc", fascia: "Fascia",
   "fat-pad": "Fat pad", physis: "Growth plate (physis)", vascular: "Vascular", brain: "Brain", vestibular: "Vestibular system",
+  "spinal-cord": "Spinal cord", heart: "Heart", lung: "Lung", airway: "Airway", skin: "Skin", lymphatic: "Lymphatic system", kidney: "Kidney", immune: "Immune system",
   multiple: "Multiple tissues"
 };
 export const EVIDENCE_LABELS = {
@@ -315,7 +366,9 @@ export const URGENCY_TONE = { routine: "ok", urgent: "warn", emergency: "danger"
 export const ONSET_LABELS = { acute: "Acute", gradual: "Gradual", "acute-or-gradual": "Acute or gradual" };
 export const MECHANISM_LABELS = {
   contact: "Contact", "non-contact": "Non-contact", overuse: "Overuse", fall: "Fall", collision: "Collision",
-  degenerative: "Degenerative", insidious: "Insidious onset", traction: "Traction", compression: "Compression"
+  degenerative: "Degenerative", insidious: "Insidious onset", traction: "Traction", compression: "Compression",
+  vascular: "Vascular", infective: "Infective", autoimmune: "Autoimmune", neurodegenerative: "Neurodegenerative", genetic: "Genetic or congenital",
+  metabolic: "Metabolic", surgical: "After surgery", immobility: "Immobility", neoplastic: "Cancer or tumour", functional: "Functional", environmental: "Environmental"
 };
 export const REF_TYPE_LABELS = {
   "clinical-practice-guideline": "Clinical practice guideline", "consensus-statement": "Consensus statement",
