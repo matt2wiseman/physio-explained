@@ -437,7 +437,7 @@ export default {
           { t: 1.2, pose: "walk-heel-strike", root: { x: 0 } },
           { t: 2.0, pose: "trip", root: { x: 8 }, ease: "in" },
           { t: 3.0, pose: "foosh", root: { x: 16 }, ease: "in" },
-          { t: 5.0, pose: "foosh", root: { x: 18 } }
+          { t: 5.0, pose: "kneel-cradle", root: { x: -6 } }
         ],
         forces: [
           { t: [2.8, 4.0], at: "handR", dir: "up", label: "Ground reaction force through the arm", size: "m" }

@@ -163,9 +163,15 @@ export const PRESETS = {
   "foosh": { r: { rot: 52 }, x: { gripR: 0, gripL: 0 },
     lat: { trunk: 8, neck: -26, hipR: 14, kneeR: 16, ankleR: -10, toeR: 34, hipL: 30, kneeL: 30, ankleL: -12, shoulderR: 108, elbowR: 4, wristR: 72, shoulderL: 96, elbowL: 18, wristL: 50 },
     ant: { shoulderR: 40, elbowR: 0, wristR: 0, shoulderL: 44, elbowL: 10, hipR: 6, hipL: 8, ankleR: 0, ankleL: 0 } },
-  "fall-sideways": { rl: { yaw: 90, roll: 62 }, ra: { roll: 62 },
-    lat: { hipR: 10, kneeR: 15, ankleR: 0, hipL: 20, kneeL: 25, ankleL: 0, shoulderR: 20, elbowR: 30, shoulderL: 30, elbowL: 30 },
-    ant: { trunk: 12, neck: -14, hipR: 6, hipL: 22, kneeL: -6, ankleR: 0, ankleL: 0, shoulderR: 38, elbowR: 20, shoulderL: 110, elbowL: 25 } },
+  // landed on the right side: the topple itself comes from interpolating the roll out of the previous pose
+  "fall-sideways": { rl: { yaw: 90, roll: 84 }, ra: { roll: 84 }, x: { gripR: 0.3, gripL: 0.3 },
+    lat: { trunk: 10, neck: 6, hipR: 26, kneeR: 44, ankleR: -14, hipL: 44, kneeL: 62, ankleL: -14, shoulderR: 82, elbowR: 62, shoulderL: 58, elbowL: 58 },
+    ant: { trunk: 3, neck: 10, hipR: 0, hipL: -6, kneeR: 0, kneeL: 0, ankleR: 0, ankleL: 0, shoulderR: 4, elbowR: 4, shoulderL: 2, elbowL: 0 } },
+  "kneel-cradle": { x: { gripR: 0.2, gripL: 0.6 }, // sitting back on the heels, holding the injured arm
+    lat: { trunk: 20, neck: 18, hipR: 40, kneeR: 128, ankleR: -45, hipL: 40, kneeL: 128, ankleL: -45, shoulderR: 10, elbowR: 92, shoulderL: 26, elbowL: 86 },
+    ant: { hipR: 6, hipL: 6, kneeR: 0, kneeL: 0, ankleR: 0, ankleL: 0, shoulderR: 8, elbowR: 76, shoulderL: 8, elbowL: 80 } },
+  "long-sit": { lat: { trunk: 6, pelvis: 0, neck: 4, hipR: 84, kneeR: 8, ankleR: -10, hipL: 84, kneeL: 8, ankleL: -10, shoulderR: 24, elbowR: 52, shoulderL: 24, elbowL: 52 },
+    ant: { hipR: 4, hipL: 4, kneeR: 0, kneeL: 0, ankleR: 0, ankleL: 0, shoulderR: 10, shoulderL: 10 } },
   "fall-backward": { r: { rot: -34 }, x: { gripR: 0, gripL: 0 },
     lat: { trunk: 16, neck: 18, hipR: 64, kneeR: 52, ankleR: 8, hipL: 60, kneeL: 48, ankleL: 8, shoulderR: -30, elbowR: 10, wristR: 60, shoulderL: -30, elbowL: 10, wristL: 60 },
     ant: { shoulderR: 30, shoulderL: 30, hipR: 10, hipL: 10, ankleR: 0, ankleL: 0 } },

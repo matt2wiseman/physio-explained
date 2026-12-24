@@ -474,12 +474,13 @@ export default {
         type: "moi", label: "Provocation", duration: 7, view: "lateral", environment: "plain",
         actors: [{ id: "patient", kit: "athlete" }],
         keyframes: [
-          { t: 0, pose: "sit", root: { x: 0 } },
-          { t: 1.5, pose: "sit", root: { x: 0 } },
-          { t: 3.0, pose: "lie-supine", joints: { neck: -20 }, root: { x: 0 }, ease: "inOut" },
-          { t: 4.6, pose: "lie-supine", joints: { neck: -20 }, root: { x: 0 } },
-          { t: 6.0, pose: "sit", root: { x: 0 }, ease: "inOut" }
+          { t: 0, pose: "long-sit", root: { x: 0, lift: 53 } },
+          { t: 1.5, pose: "long-sit", root: { x: 0, lift: 53 } },
+          { t: 3.0, pose: "lie-supine", joints: { neck: -20 }, root: { x: 0, lift: 53 }, ease: "inOut" },
+          { t: 4.6, pose: "lie-supine", joints: { neck: -20 }, root: { x: 0, lift: 53 } },
+          { t: 6.0, pose: "long-sit", root: { x: 0, lift: 53 }, ease: "inOut" }
         ],
+        props: [{ id: "plinth", type: "bench", h: 56, keyframes: [{ t: 0, x: 8, y: 0 }] }],
         forces: [
           { t: [3.0, 4.6], at: "head", dir: "backward", label: "Head back and turned (Dix-Hallpike)", size: "m" }
         ],

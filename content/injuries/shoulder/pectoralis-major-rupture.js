@@ -427,13 +427,13 @@ export default {
         type: "moi", label: "Mechanism", duration: 6, view: "lateral", environment: "gym",
         actors: [{ id: "athlete", kit: "athlete" }],
         keyframes: [
-          { t: 0, pose: "lie-supine", joints: { shoulderR: 90, elbowR: 5 }, root: { x: 0 } },
-          { t: 1.6, pose: "lie-supine", joints: { shoulderR: 60, elbowR: 70 }, root: { x: 0 } },
-          { t: 3.0, pose: "lie-supine", joints: { shoulderR: 20, elbowR: 110 }, root: { x: 0 }, ease: "in" },
-          { t: 3.8, pose: "lie-supine", joints: { shoulderR: -10, elbowR: 125 }, root: { x: 0 }, ease: "in" },
-          { t: 5.2, pose: "lie-supine", joints: { shoulderR: -10, elbowR: 125 }, root: { x: 0 } }
+          { t: 0, pose: "lie-supine", joints: { hipR: -6, hipL: -6, kneeR: 86, kneeL: 86, ankleR: 8, ankleL: 8, shoulderR: 88, elbowR: 6, shoulderL: 88, elbowL: 6 }, root: { x: 0 } },
+          { t: 1.6, pose: "lie-supine", joints: { hipR: -6, hipL: -6, kneeR: 86, kneeL: 86, ankleR: 8, ankleL: 8, shoulderR: 60, elbowR: 64, shoulderL: 60, elbowL: 64 }, root: { x: 0 } },
+          { t: 3.0, pose: "lie-supine", joints: { hipR: -6, hipL: -6, kneeR: 86, kneeL: 86, ankleR: 8, ankleL: 8, shoulderR: 10, elbowR: 104, shoulderL: 10, elbowL: 104 }, root: { x: 0 }, ease: "in" },
+          { t: 3.8, pose: "lie-supine", joints: { hipR: -6, hipL: -6, kneeR: 86, kneeL: 86, ankleR: 8, ankleL: 8, shoulderR: -14, elbowR: 112, shoulderL: -14, elbowL: 112 }, root: { x: 0 }, ease: "in" },
+          { t: 5.2, pose: "lie-supine", joints: { hipR: -6, hipL: -6, kneeR: 86, kneeL: 86, ankleR: 8, ankleL: 8, shoulderR: -14, elbowR: 112, shoulderL: -14, elbowL: 112 }, root: { x: 0 } }
         ],
-        props: [{ id: "bench", type: "bench" }, { id: "bar", type: "barbell", attach: "handR" }],
+        props: [{ id: "bench", type: "bench", keyframes: [{ t: 0, x: -46, y: 0 }] }, { id: "bar", type: "barbell", attach: "handR" }],
         forces: [
           { t: [2.6, 4.2], at: "shoulderR", dir: "backward", label: "Heavy load on the lengthened pectoral", size: "m" }
         ],

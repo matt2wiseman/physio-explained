@@ -364,7 +364,7 @@ export default {
         keyframes: [
           { t: 0, actor: "worker", pose: "stand" },
           { t: 1.0, actor: "worker", pose: "lift-stoop" },
-          { t: 2.0, actor: "worker", pose: "stand" },
+          { t: 2.0, actor: "worker", pose: "carry" },
           { t: 3.0, actor: "worker", pose: "lift-stoop" },
           { t: 4.0, actor: "worker", pose: "lift-stoop", joints: { trunk: 58, pelvis: 56 }, ease: "in" },
           { t: 5.4, actor: "worker", pose: "lift-stoop", joints: { trunk: 58, pelvis: 56 } }

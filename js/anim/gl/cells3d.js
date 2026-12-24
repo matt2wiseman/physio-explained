@@ -174,7 +174,7 @@ export function drawCells(L, cam, w, h, env = {}) {
   const { gl } = getGL(), g = geo(), t = env.time || 0, key = V.norm([-0.48, 0.72, 0.62]), lm = lightMatrix(key, [0, 0, -0.6], 10.5), pinch = env.pinch || [0, 0, 1, 0];
   const U = { uVP: cam.vp, uEye: cam.eye, uKey: key, uFog: env.fog || [0.030, 0.022, 0.030], uFogA: env.fogA ?? 9, uRimC: env.rim || [0.35, 0.55, 0.75], uTime: t, uPinch: pinch, uPR: env.pinchR || 99, uShadow: 0, uLightM: lm, uShadowOn: 1 };
   const hi = [], lo = [], hiA = []; for (let i = 0; i < L.t.length; i += TF) { const a = L.t, len = Math.hypot(a[i] - a[i + 4], a[i + 1] - a[i + 5], a[i + 2] - a[i + 6]), r = a[i + 3], q = a[i + 23] < 0.985 ? hiA : r > 0.085 || len > 5 || a[i + 13] > 2 ? hi : lo; for (let k = 0; k < TF; k++) q.push(a[i + k]); }
-  const big = [], small = [], soft = []; for (const c of L.c) { if (c[14] < 0.985) soft.push(c); else ([3, 4, 9, 12].includes(c[12]) || c[3] < 0.12 ? small : big).push(c); } soft.sort((a, b) => a[2] - b[2]);
+  const big = [], small = [], soft = []; for (const c of L.c) { if (c[14] < 0.985) soft.push(c); else ([3, 4, 9, 12].includes(c[12]) || c[3] < 0.12 || (c[3] < 0.34 && [0, 6, 8].includes(c[12])) ? small : big).push(c); } soft.sort((a, b) => a[2] - b[2]);
   const up = (m, data) => { const d = data instanceof Float32Array ? data : new Float32Array(data); gl.bindBuffer(gl.ARRAY_BUFFER, m.buf); gl.bufferData(gl.ARRAY_BUFFER, d, gl.DYNAMIC_DRAW); return d.length; };
   const inst = (m, data, F) => { if (!data.length) return; const n = up(m, data) / F; gl.bindVertexArray(m.vao); gl.drawElementsInstanced(gl.TRIANGLES, m.count, m.itype, 0, n); };
   const bigF = big.flat(), smallF = small.flat();

@@ -429,7 +429,7 @@ export default {
           { t: 0, pose: "stand", root: { x: 0 } },
           { t: 1.0, pose: "overhead-reach", joints: { shoulderR: 100 }, root: { x: 0 } },
           { t: 2.2, pose: "slip", joints: { shoulderR: 130 }, root: { x: 5 }, ease: "in" },
-          { t: 3.4, pose: "fall-sideways", joints: { shoulderR: 120 }, root: { x: 12 } },
+          { t: 3.4, pose: "fall-sideways", joints: { shoulderR: 40 }, root: { x: 12 } },
           { t: 5.2, pose: "fall-sideways", root: { x: 14 } }
         ],
         forces: [

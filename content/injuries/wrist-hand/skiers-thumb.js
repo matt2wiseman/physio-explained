@@ -344,9 +344,9 @@ export default {
         keyframes: [
           { t: 0, pose: "ski-crouch", root: { x: -70 } },
           { t: 1.3, pose: "ski-crouch", joints: { shoulderR: 25 }, root: { x: -30 } },
-          { t: 2.3, pose: "fall-sideways", joints: { shoulderR: 80, elbowR: 15, trunk: 15 }, root: { x: 5 }, ease: "in" },
-          { t: 3.4, pose: "fall-sideways", joints: { shoulderR: 80, elbowR: 15 }, root: { x: 12 } },
-          { t: 5.2, pose: "fall-sideways", joints: { shoulderR: 80, elbowR: 15 }, root: { x: 14 } }
+          { t: 2.3, pose: "fall-sideways", joints: { shoulderR: 4, elbowR: 0 }, root: { x: 5 }, ease: "in" },
+          { t: 3.4, pose: "fall-sideways", joints: { shoulderR: 4, elbowR: 0 }, root: { x: 12 } },
+          { t: 5.2, pose: "fall-sideways", joints: { shoulderR: 4, elbowR: 0 }, root: { x: 14 } }
         ],
         forces: [
           { t: [2.2, 3.6], at: "handR", dir: "lateral", label: "Pole handle forces the thumb into abduction", size: "m" }

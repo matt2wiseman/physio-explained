@@ -379,7 +379,7 @@ export default {
           { t: 1.1, pose: "trip", root: { x: -25 } },
           { t: 2.3, pose: "foosh", joints: { wristR: 70 }, root: { x: -10 }, ease: "in" },
           { t: 3.1, pose: "foosh", joints: { wristR: 80 }, root: { x: -8 } },
-          { t: 5.5, pose: "foosh", joints: { wristR: 80 }, root: { x: -8 } }
+          { t: 5.5, pose: "kneel-cradle", root: { x: -32 } }
         ],
         forces: [
           { t: [2.4, 4.0], at: "wristR", dir: "up", label: "Ground force through the outstretched hand", size: "l" }

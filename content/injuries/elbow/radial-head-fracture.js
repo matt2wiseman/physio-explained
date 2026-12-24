@@ -382,7 +382,7 @@ export default {
           { t: 3.0, pose: "foosh", root: { x: 0 }, ease: "in" },
           { t: 3.6, pose: "foosh", joints: { elbowR: 10 } },
           { t: 4.4, pose: "foosh", joints: { elbowR: 35 }, ease: "out" },
-          { t: 5.5, pose: "foosh", joints: { elbowR: 45 } }
+          { t: 5.5, pose: "kneel-cradle", root: { x: -24 } }
         ],
         forces: [
           { t: [3.0, 4.2], at: "handR", dir: "up", label: "Ground force through the hand" },

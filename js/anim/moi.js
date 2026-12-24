@@ -16,6 +16,23 @@ import { drawProp, drawEnvironment, placeProp, ENV_IDS, PROP_IDS, SUPPORT_PROPS 
 const cache = new WeakMap();
 const sigOf = (ph) => JSON.stringify([camera3D(), ph.view, ph.actors, ph.keyframes, ph.props, ph.environment]);
 
+/** Falls onto the hands: tip the body until hands and feet are both on the ground (the lean differs with every arm position). */
+function settle(kfs, view, a) {
+  if (view === "anterior") return kfs;
+  for (const k of kfs) {
+    if (k.pose.name !== "foosh") continue;
+    const gap = (rot) => {
+      const b = buildBody({ ...k.pose, root: { ...k.pose.root, rot } }, view, { kit: a.kit, facing: a.facing }); let arm = Infinity, rest = Infinity;
+      for (const o of b.pieces) for (const q of o.s) { const y = q.w[1] - q.r; if (/^arm/.test(o.unit || o.u || "")) arm = Math.min(arm, y); else rest = Math.min(rest, y); }
+      return arm - rest;
+    };
+    let lo = 40, hi = 100; if (!(gap(lo) > 0 && gap(hi) < 0)) continue;
+    for (let i = 0; i < 12; i++) { const m = (lo + hi) / 2; if (gap(m) > 0) lo = m; else hi = m; }
+    k.pose.root = { ...k.pose.root, rot: lo };
+  }
+  return kfs;
+}
+
 function prepare(phase, warn) {
   const sig = sigOf(phase);
   const c = cache.get(phase);
@@ -27,7 +44,7 @@ function prepare(phase, warn) {
   const actors = actorsIn.map((a, i) => {
     const id = a.id || (i ? "actor" + i : "athlete");
     const mine = kfs.filter((k) => (k.actor || firstId) === id).slice().sort((p, q) => (p.t || 0) - (q.t || 0));
-    return { id, kit: a.kit || (i ? "opponent" : "athlete"), facing: a.facing === "left" ? "left" : "right", kfs: resolveKeyframes(mine.length ? mine : [{ t: 0, pose: "stand" }], view, warn) };
+    return { id, kit: a.kit || (i ? "opponent" : "athlete"), facing: a.facing === "left" ? "left" : "right", kfs: settle(resolveKeyframes(mine.length ? mine : [{ t: 0, pose: "stand" }], view, warn), view, a) };
   });
   if (phase.environment && !ENV_IDS.includes(phase.environment)) warn(`[moi] unknown environment "${phase.environment}"`);
   for (const p of phase.props || []) if (!PROP_IDS.includes(p.type)) warn(`[moi] unknown prop type "${p.type}"`);
@@ -115,6 +132,15 @@ function textEl(g, x, y, str, fs, anchor, style) {
   return t;
 }
 
+/** Nobody holds perfectly still: breathing, a little sway, and moving hands at a keyboard. */
+function alive(p, t, view) {
+  const k = view === "anterior" ? "ant" : "lat", q = { ...p, [k]: { ...p[k] } }, o = q[k], add = (j, v) => { if (typeof o[j] === "number") o[j] += v; };
+  const br = Math.sin(t * 2.6), sw = Math.sin(t * 1.1 + 0.6);
+  add("trunk", 0.7 * br + 0.5 * sw); add("neck", -0.6 * br + 1.1 * sw); add("shoulderR", 1.0 * br); add("shoulderL", 1.0 * br - 0.4 * sw); add("elbowR", 1.2 * sw); add("elbowL", -1.0 * sw);
+  if (p.hints?.desk) { add("wristR", 4 * Math.sin(t * 9)); add("wristL", 4 * Math.sin(t * 8.3 + 1)); }
+  return q;
+}
+
 export function renderMoiFrame(g, phase, t, ctx = {}) {
   const warn = typeof ctx.warn === "function" ? ctx.warn : (m) => console.warn(m);
   while (g.firstChild) g.removeChild(g.firstChild);
@@ -136,7 +162,7 @@ export function renderMoiFrame(g, phase, t, ctx = {}) {
   if (!g3) try { drawEnvironment(envG, phase.environment || "plain", { view, ref: P.ref, frames: P.refFrames }); } catch (e) { warn("[moi] environment: " + e.message); }
 
   // bodies
-  const bodies = P.actors.map((a) => buildBody(poseAt(a.kfs, t, view), view, { kit: a.kit, facing: a.facing }));
+  const bodies = P.actors.map((a, i) => buildBody(rm ? poseAt(a.kfs, t, view) : alive(poseAt(a.kfs, t, view), t + i * 1.7, view), view, { kit: a.kit, facing: a.facing }));
   const byId = {}; P.actors.forEach((a, i) => { byId[a.id] = i; });
   // impact shake (first actor)
   let shake = 0;
@@ -170,7 +196,7 @@ export function renderMoiFrame(g, phase, t, ctx = {}) {
         if (t >= kf[kf.length - 1].t) { a = b = kf[kf.length - 1]; }
         else for (let i = 1; i < kf.length; i++) if (t <= kf[i].t) { a = kf[i - 1]; b = kf[i]; u = (EASE[b.ease] || EASE.inOut)(clamp((t - a.t) / Math.max(1e-6, b.t - a.t))); break; }
         const pa = posOf(a), pb = posOf(b);
-        pl = { type: pr.type, x: lerp(pa[0], pb[0], u), y: lerp(pa[1], pb[1], u), ang: lerp(Number(a.rot) || 0, Number(b.rot) || 0, u), free: true, front: true, spin: lerp(a.t, b.t, u) };
+        pl = { type: pr.type, x: lerp(pa[0], pb[0], u), y: lerp(pa[1], pb[1], u), ang: lerp(Number(a.rot) || 0, Number(b.rot) || 0, u), free: true, front: true, w: pr.w ?? (pr.type === "kerb" ? 48 : 122), h: pr.h ?? (pr.type === "kerb" ? 3 : 44), facing: 1, spin: lerp(a.t, b.t, u) };
       } else if (pr.attach) {
         pl = placeProp(pr.type, body, body.pose.hints || {}, { view, frames: frames[ai], attach: pr.attach });
       } else {
@@ -246,7 +272,8 @@ export function renderMoiFrame(g, phase, t, ctx = {}) {
     if (!str) return;
     const w = String(str).length * fs * 0.56, h = fs * 1.2;
     const bx = anchor === "end" ? x - w : anchor === "middle" ? x - w / 2 : x;
-    const yy = place(bx, y - h / 2, w, h) + h / 2;
+    if (ctx.viewRect) { const v = ctx.viewRect, m = 10 / k; x += Math.max(0, v.x0 + m - bx) - Math.max(0, bx + w - (v.x1 - m)); y = clamp(y, v.y0 + 46 / k, v.y1 - 14 / k); }
+    const yy = place(anchor === "end" ? x - w : anchor === "middle" ? x - w / 2 : x, y - h / 2, w, h) + h / 2;
     textEl(labG, x, yy, String(str), fs, anchor, color);
   };
   for (const f of ctx.realtime ? [] : phase.forces || []) {

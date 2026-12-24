@@ -375,13 +375,13 @@ export default {
         keyframes: [
           { t: 0, pose: "stand", root: { x: 0 } },
           { t: 0.8, pose: "grip-tool", root: { x: 0 } },
-          { t: 1.5, pose: "grip-tool", joints: { elbowR: 105, wristR: 30 }, ease: "in" },
-          { t: 2.2, pose: "grip-tool", ease: "out" },
-          { t: 3.0, pose: "grip-tool", joints: { elbowR: 105, wristR: 30 }, ease: "in" },
-          { t: 3.8, pose: "grip-tool", ease: "out" },
-          { t: 4.6, pose: "grip-tool", joints: { elbowR: 105, wristR: 30 }, ease: "in" },
-          { t: 5.4, pose: "grip-tool", ease: "out" },
-          { t: 6.2, pose: "grip-tool", joints: { elbowR: 105, wristR: 30 }, ease: "in" }
+          { t: 1.5, pose: "grip-tool", joints: { elbowR: 118, shoulderR: 86, wristR: 42 }, ease: "inOut" },
+          { t: 2.2, pose: "grip-tool", joints: { elbowR: 42, shoulderR: 64, wristR: 6 }, ease: "in" },
+          { t: 3.0, pose: "grip-tool", joints: { elbowR: 118, shoulderR: 86, wristR: 42 }, ease: "inOut" },
+          { t: 3.8, pose: "grip-tool", joints: { elbowR: 42, shoulderR: 64, wristR: 6 }, ease: "in" },
+          { t: 4.6, pose: "grip-tool", joints: { elbowR: 118, shoulderR: 86, wristR: 42 }, ease: "inOut" },
+          { t: 5.4, pose: "grip-tool", joints: { elbowR: 42, shoulderR: 64, wristR: 6 }, ease: "in" },
+          { t: 6.2, pose: "grip-tool", joints: { elbowR: 118, shoulderR: 86, wristR: 42 }, ease: "inOut" }
         ],
         props: [{ id: "hammer", type: "hammer", attach: "handR" }],
         forces: [

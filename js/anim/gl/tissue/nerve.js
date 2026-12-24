@@ -10,7 +10,7 @@ const nerve = {
     const dusk = (c) => L3(c, [0.42, 0.34, 0.44], 0.45 * s.isch), my = dusk([0.80, 0.66, 0.36]), axc = [0.86, 0.50, 0.24];
     for (let i = 0; i < 13; i++) for (const e of [-1, 1]) { const y = e * (2.95 + (i % 3) * 0.26), z = 0.3 - Math.floor(i / 3) * 0.75; L.tube([-13, y, z], [13, y, z], 0.17, { k: T.collagen, col: [0.60, 0.44, 0.38], amp: 0.07, waves: 11, ph: i, seed: i, capA: 0, capB: 0 }); }
     L.mark("peri", [4.9, 2.95, 0.5]); L.mark("epi", [-5.4, -3.3, 0.5]);
-    const n = s.comp > 0.01 ? 15 : 0; for (let i = 0; i < n; i++) for (const e of [-1, 1]) { const X = LX - 1.25 + (i % 5) * 0.62, y = e * (lerp(7.5, 4.55, s.comp) + Math.floor(i / 5) * 0.55); L.tube([X, y, -4], [X, y, 1.5 + 0.3 * h2(i)], 0.42, { k: T.muscle, x: 0.001, col: [0.62, 0.42, 0.33], seed: i + 30 }); } L.mark("press", [LX, 3.95, 1.8]);
+    if (s.comp > 0.01) for (const e of [-1, 1]) { const y = e * lerp(8.6, 5.55, s.comp); for (let i = 0; i < 3; i++) L.cell(C.clot, [LX + (i - 1) * 0.85, y + e * 0.25 * Math.abs(i - 1), 0.1 - 0.25 * (i % 2)], 1.42, { d: [0, 0, 1], asp: 1.5, col: [0.56, 0.36, 0.30], nuc: 0, seed: 0.21 + i * 0.3 }); for (let i = 0; i < 16; i++) { const a = (i / 15 - 0.5) * 2.2, yy = y - e * 1.36 * Math.cos(a), X = LX + Math.sin(a) * 1.55; L.tube([X, yy + 0.02, -2.2], [X + 0.1, yy + e * 0.28, 1.5], 0.10, { k: T.collagen, col: [0.68, 0.50, 0.42], bend: [0, -e * 0.12, 0], seed: i }); } } L.mark("press", [LX, 3.95, 1.8]);
     const isL = s.wall, gx = lerp(LX + 0.2, 7.2, s.regen);
     AX.forEach((a) => {
       const cutOn = s.cut * (a.i !== 1 && a.i !== 6 ? 1 : 1), h = 0.15 + 0.42 * cutOn, y = a.y, z = a.z, end = LX - h;

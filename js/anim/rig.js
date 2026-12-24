@@ -692,6 +692,10 @@ let figSeq = 0;
  * Auto-fits the viewBox around the figure and its props. `background: false` omits the dark lightbox panel.
  */
 export function renderFigure(opts = {}) {
+  const was = CAM.on; CAM.on = false;   // exercise cards are flat drawings: never inherit the player's 3-D camera
+  try { return figureSvg(opts); } finally { CAM.on = was; }
+}
+function figureSvg(opts) {
   const { pose = "stand", joints = {}, props = [], width = 160, height = 120, kit = "athlete", background = true } = opts;
   let view = opts.view === "anterior" ? "anterior" : "lateral";
   const name = PRESETS[pose] ? pose : "stand";

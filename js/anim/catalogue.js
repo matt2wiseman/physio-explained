@@ -73,7 +73,7 @@ export const POSE_PRESETS = {
   "swing-golf-top": "Golf swing top of backswing", "swing-golf-impact": "Golf swing impact", "punch": "Straight punch with right fist", "reach-catch": "Fingers extended reaching to catch/block a ball",
   "climb-crimp": "Climbing: hanging from a small hold with crimped fingers", "grip-tool": "Forceful gripping/hammering with right hand", "typing": "Seated at keyboard, wrists slightly extended",
   // — falls & collisions —
-  "foosh": "Falling forward onto right outstretched hand, wrist extended", "fall-sideways": "Falling sideways onto right shoulder/hip", "fall-backward": "Falling backward onto buttocks/coccyx",
+  "foosh": "Falling forward onto right outstretched hand, wrist extended", "fall-sideways": "Falling sideways onto right shoulder/hip", "fall-backward": "Falling backward onto buttocks/coccyx", "kneel-cradle": "Kneeling back on the heels, cradling the right forearm", "long-sit": "Sitting with both legs straight out in front (e.g. on a plinth)",
   "slip": "Right foot slipping forward, centre of mass falling back", "trip": "Tripping forward, arms reaching", "tackle-low": "Being tackled at the legs (pair with opponent actor)", "tackle-high": "Collision at upper body/head height",
   "ski-crouch": "Skiing crouch", "ski-fall-back": "Skiing 'phantom foot' fall: hips below knees, weight back, knee flexed & internally rotated",
   "ballet-releve": "Dance relevé/en pointe: maximal plantarflexion",

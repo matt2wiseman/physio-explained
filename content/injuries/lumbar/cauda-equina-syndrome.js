@@ -354,10 +354,10 @@ export default {
         keyframes: [
           { t: 0, actor: "worker", pose: "stand" },
           { t: 1.0, actor: "worker", pose: "lift-stoop" },
-          { t: 2.2, actor: "worker", pose: "stand" },
+          { t: 2.2, actor: "worker", pose: "carry" },
           { t: 3.2, actor: "worker", pose: "lift-stoop", joints: { trunk: 58, pelvis: 56 }, ease: "in" },
-          { t: 4.4, actor: "worker", pose: "stand", joints: { trunk: 14, pelvis: 4 } },
-          { t: 5.6, actor: "worker", pose: "stand", joints: { trunk: 14, pelvis: 4 } }
+          { t: 4.4, actor: "worker", pose: "stand", joints: { trunk: 26, pelvis: 0, hipR: 4, hipL: 4, shoulderL: -14, elbowL: 40 } },
+          { t: 5.6, actor: "worker", pose: "stand", joints: { trunk: 26, pelvis: 0, hipR: 4, hipL: 4, shoulderL: -14, elbowL: 40 } }
         ],
         props: [{ id: "box", type: "box", attach: "handR" }],
         forces: [

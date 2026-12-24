@@ -332,11 +332,11 @@ export default {
         type: "moi", label: "Repeated load", duration: 6, view: "lateral", environment: "gym",
         actors: [{ id: "rower", kit: "athlete" }],
         keyframes: [
-          { t: 0, pose: "ex-row" },
-          { t: 1.4, pose: "ex-row", joints: { wristR: 30 } },
-          { t: 2.8, pose: "ex-row", joints: { wristR: 5 } },
-          { t: 4.2, pose: "ex-row", joints: { wristR: 35 } },
-          { t: 5.4, pose: "ex-row", joints: { wristR: 40 } }
+          { t: 0, pose: "ex-row", joints: { shoulderR: 62, elbowR: 8, shoulderL: 62, elbowL: 8 } },
+          { t: 1.4, pose: "ex-row", joints: { shoulderR: -30, elbowR: 92, shoulderL: -30, elbowL: 92, wristR: 35 } },
+          { t: 2.8, pose: "ex-row", joints: { shoulderR: 62, elbowR: 8, shoulderL: 62, elbowL: 8, wristR: 5 } },
+          { t: 4.2, pose: "ex-row", joints: { shoulderR: -30, elbowR: 92, shoulderL: -30, elbowL: 92, wristR: 40 } },
+          { t: 5.4, pose: "ex-row", joints: { shoulderR: 62, elbowR: 8, shoulderL: 62, elbowL: 8, wristR: 5 } }
         ],
         props: [{ id: "band", type: "resistance-band", attach: "handR" }],
         forces: [

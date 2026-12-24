@@ -26,12 +26,12 @@ const STEPS = [
   { id: "rehab", title: "Staged rehab", text: "Criteria-based stages with goals, precautions, exercises with dosage and the tests that let a patient progress.", inside: ["Goals and precautions", "Exercises with dosage", "Progression criteria"] }
 ];
 
-// Typical durations (seconds) from docs/ANIMATION_DSL.md, used only for the film-strip captions.
+// Typical durations at reading pace (js/anim/timeline.js), used only for the film-strip captions.
 const PHASES = [
-  { kind: "moi", label: "Mechanism", note: "4–7 s" },
-  { kind: "zoom", label: "Zoom", note: "1–2 s" },
-  { kind: "closeup", label: "Close-up", note: "6–10 s" },
-  { kind: "micro", label: "Cellular", note: "6–10 s" }
+  { kind: "moi", label: "Mechanism", note: "about 30 s" },
+  { kind: "zoom", label: "Zoom", note: "4 s" },
+  { kind: "closeup", label: "Close-up", note: "30–40 s" },
+  { kind: "micro", label: "Cellular", note: "20–35 s" }
 ];
 
 // Mini healing timeline (days, log scale). Mirrors a subset of the Healing science page.

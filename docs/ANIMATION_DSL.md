@@ -47,7 +47,7 @@ Every phase may have `captions: [{ t, text }]` — each caption shows from its `
   props: [                          // optional
     { id: "ball", type: "ball-basketball", attach: "handR" },                  // follows a body target
     { id: "ball2", type: "ball-soccer", keyframes: [{ t: 0, x: 60, y: 10 }, { t: 1, x: 20, y: 0 }] },  // world cm, y = height above ground
-    { id: "kerb", type: "kerb" }                                               // support props (chair, bench, box, plyo-box, step, kerb, car-seat, stairs) are placed relative to the body: NO x/y keyframes (validator error); use `attach` or the pose's support hint
+    { id: "kerb", type: "kerb" }                                               // support props (chair, bench, box, plyo-box, step, kerb, car-seat, stairs) are placed relative to the body: NO x/y keyframes (validator error); use `attach` or the pose's support hint. Exception: `bench` and `kerb` may have ONE fixed keyframe to stand still in the room (`h: 56` on a bench draws a treatment plinth)
   ],
   forces: [                         // arrows drawn on the body
     { t: [1.4, 2.6], at: "kneeR", dir: "medial", label: "Valgus load" },        // dir ∈ FORCE_DIRS, or angle: degrees (0 = screen right, 90 = up)
@@ -198,6 +198,14 @@ js/anim/
   micro/<tissue>.js   A7, A9 — one module per MICRO_TISSUES id
 ```
 
+### 3-D renderers (`js/anim/gl/`, WebGL 2, no libraries)
+- `core.js` GL context, programs, shadows · `body.js` skinned people (`assets/3d/body-*.bin`) · `moi3d.js` mechanism scenes, props, rooms
+- `closeup3d.js` anatomical close-ups from `assets/3d/scene-<id>.bin` (built by `tools/assets3d/`; licences in `assets/3d/LICENCE.md`)
+- `cells3d.js` ray-cast tissue renderer (tubes, cells, bone/cartilage/growth-plate blocks) · `micro3d.js` stage blending, labels, camera · `tissue/*.js` one scene per micro tissue: `{ rest, ends, build(s, x, L), labels, cam, env, hud }`
+- The SVG renderers below stay as the fallback (no WebGL 2, or `?anim3d=0`). A frame renderer opts in by returning `paint3d(w, h, cam)`; its SVG then carries only labels and force arrows.
+- Playback is paced to reading speed (`timeline.js` `paceForReading`): authored durations set the rhythm, captions set the minimum time on screen.
+- Falls: `fall-sideways` and `foosh` are the LANDED positions; the topple comes from interpolation. `foosh` is tipped automatically until hands and feet both touch the ground. Do not add `lift`/`grounded: false` to a fall.
+
 ### Public API (consumed by the injury page)
 ```js
 import { mountAnimation, renderStoryboard } from "./anim/index.js";
@@ -224,7 +232,7 @@ Stage is 16:9 (`viewBox 0 0 800 450` for the composited view); the player scales
 
 ## 3. Visual style rules
 - Calm, clinical, legible at 360 px wide. No gore. Blood = dark red tint, not splatter.
-- Figure: smooth capsule-limbed mannequin (not a stick figure, not a realistic human), near limbs brighter than far limbs, clear joint centres, subtle shading. Kit colours from `--fig-*`.
+- Figure (SVG fallback only; the 3-D figures are realistic people): smooth capsule-limbed mannequin, near limbs brighter than far limbs, clear joint centres, subtle shading. Kit colours from `--fig-*`.
 - Close-ups: atlas-style anatomical illustration — flat fills with a soft inner gradient and a darker edge stroke; fibre texture on ligaments/tendons/muscles (thin parallel lines along the axis); bones with a cortical rim and faint trabecular texture. Use `--anat-*` tokens only.
 - Injury effects use `--fx-*` tokens. The injured structure must be unmistakable at the key moment (highlight + label).
 - Labels: 13–15 px equivalent, sentence case, leader lines, never overlapping the structure they name; avoid more than 4 labels visible at once.

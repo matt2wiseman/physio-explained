@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Smoke test for the built site. Serves the repository root, opens every route in a headless browser at a phone width
 // and fails on: a failed network request (other than Google Fonts), an uncaught page error, an empty page, or horizontal
-// overflow. Usage: node tests/smoke.mjs [--width 360]
+// overflow. Usage: node tests/smoke.mjs [--width 360] [--part 1/4]
 import { createRequire } from "node:module";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
@@ -14,6 +14,7 @@ const { chromium } = require("playwright");
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i >= 0 ? process.argv[i + 1] : d; };
 const WIDTH = +arg("--width", 360);
+const [PART, PARTS] = arg("--part", "1/1").split("/").map(Number);   // --part 2/4 runs every fourth route, so parts can run side by side
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml" };
 
 const server = createServer(async (req, res) => {
@@ -27,7 +28,7 @@ const base = `http://localhost:${server.address().port}/index.html`;
 const index = JSON.parse(readFileSync(join(ROOT, "data/index.json"), "utf8"));
 const ids = (index.injuries || index).map((i) => i.id);
 const routes = ["home", "library", "library.knee", "bodymap", "compare", "healing", "glossary", "about", "saved", "search.knee",
-  ...ids.map((i) => `injury.${i}`)];
+  ...ids.map((i) => `injury.${i}`)].filter((_, i) => i % PARTS === PART - 1);
 
 const browser = await chromium.launch();
 const page = await (await browser.newContext({ viewport: { width: WIDTH, height: 800 } })).newPage();

@@ -339,8 +339,8 @@ export default {
           { t: 0, actor: "opponent", pose: "run-contact", root: { x: 160 } },
           { t: 1.4, actor: "opponent", pose: "sprint-drive", root: { x: 70 } },
           { t: 2.4, actor: "opponent", pose: "tackle-low", root: { x: 30 }, ease: "in" },
-          { t: 4.0, actor: "opponent", pose: "tackle-low", root: { x: 10 } },
-          { t: 5.0, actor: "opponent", pose: "lie-prone", root: { x: 10 } }
+          { t: 4.0, actor: "opponent", pose: "tackle-low", root: { x: 44 } },
+          { t: 5.0, actor: "opponent", pose: "kneel", joints: { trunk: 14 }, root: { x: 62 } }
         ],
         props: [{ id: "ball", type: "ball-rugby", attach: "handL" }],
         forces: [

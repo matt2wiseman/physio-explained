@@ -331,13 +331,13 @@ export default {
           { t: 0, actor: "opponent", pose: "run-contact", root: { x: -150 } },
           { t: 1.6, actor: "opponent", pose: "lunge", joints: { trunk: -10 }, root: { x: -80, roll: -10 } },
           { t: 2.4, actor: "opponent", pose: "lunge", joints: { trunk: -25 }, root: { x: -42, roll: -40 }, ease: "in" },
-          { t: 4.0, actor: "opponent", pose: "lunge", joints: { trunk: -20 }, root: { x: -30, roll: -45 } },
-          { t: 5.0, actor: "opponent", pose: "fall-sideways", root: { x: -25, roll: -60 } }
+          { t: 4.0, actor: "opponent", pose: "kneel", joints: { trunk: 6 }, root: { x: -62 } },
+          { t: 5.0, actor: "opponent", pose: "kneel", joints: { trunk: 4 }, root: { x: -66 } }
         ],
         props: [{ id: "ball", type: "ball-soccer", keyframes: [{ t: 0, x: 40, y: 0 }, { t: 2.4, x: 70, y: 0 }, { t: 5, x: 130, y: 0 }] }],
         forces: [
           { t: [2.2, 3.8], at: "kneeR", dir: "medial", label: "Valgus blow to the lateral knee", size: "l" },
-          { t: [2.3, 3.6], at: "footR", dir: "down", label: "Foot planted" }
+          { t: [2.3, 3.6], at: "footR", dir: "up", label: "Foot planted" }
         ],
         highlights: [{ t: [2.4, 6], at: "kneeR" }],
         impacts: [{ t: 2.5, at: "kneeR" }],

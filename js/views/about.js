@@ -45,10 +45,10 @@ const READING = [
 ];
 
 const PHASE_TEXT = [
-  { kind: "moi", name: "Mechanism", time: "4–7 s", text: "A whole-body figure performs the movement that causes the injury, with force arrows and slow motion at the critical instant." },
-  { kind: "zoom", name: "Zoom", time: "1–2 s", text: "The camera pushes in on the injured region and cross-fades into the close-up." },
-  { kind: "closeup", name: "Close-up", time: "6–10 s", text: "An anatomical illustration names the structures and shows what fails: stretch, tear, fracture, herniation, compression or bleeding." },
-  { kind: "micro", name: "Cellular", time: "6–10 s", text: "A microscopic view of how the tissue fails and then heals: inflammation, proliferation and remodelling, or the tissue's own process." }
+  { kind: "moi", name: "Mechanism", time: "about 30 s", text: "A whole-body figure performs the movement that causes the injury, with force arrows and slow motion at the critical instant." },
+  { kind: "zoom", name: "Zoom", time: "4 s", text: "The camera pushes in on the injured region and cross-fades into the close-up." },
+  { kind: "closeup", name: "Close-up", time: "30–40 s", text: "An anatomical illustration names the structures and shows what fails: stretch, tear, fracture, herniation, compression or bleeding." },
+  { kind: "micro", name: "Cellular", time: "20–35 s", text: "A microscopic view of how the tissue fails and then heals: inflammation, proliferation and remodelling, or the tissue's own process." }
 ];
 
 /* ------------------------------------------------------------------ helpers */
@@ -169,7 +169,7 @@ export async function render(main, params, ctx) {
     : null;
   filmStripEl = film;
   const animations = section("animations", "How the animations work",
-    h("div", { class: "prose" }, h("p", null, "Each injury has an explainer of roughly 15 to 35 seconds. It moves through four phases, from the whole body down to the cell, and every phase has one-sentence captions.")),
+    h("div", { class: "prose" }, h("p", null, "Each injury has an explainer of roughly one and a half minutes, paced so that each caption can be read. It moves through four phases, from the whole body down to the cell, and every phase has one-sentence captions.")),
     filmStripEl,
     h("ol", { class: "ab-phases" }, PHASE_TEXT.map((p) => h("li", null, h("h3", null, p.name, h("span", { class: "ab-phases__t mono" }, p.time)), h("p", null, p.text)))),
     h("div", { class: "prose ab-after" },
@@ -199,8 +199,13 @@ export async function render(main, params, ctx) {
         h("p", { class: "ab-src__k" }, "Type"),
         h("p", null, "Archivo, Public Sans and IBM Plex Mono, served by Google Fonts under the SIL Open Font License.")),
       h("div", null,
+        h("p", { class: "ab-src__k" }, "3-D anatomy"),
+        h("p", null, "The anatomical close-ups are adapted from ", h("a", { href: "https://www.z-anatomy.com/", target: "_blank", rel: "noopener noreferrer" }, "Z-Anatomy"),
+          " (Gauthier Kervyn, Marcin Zielinski and contributors), itself derived from BodyParts3D, © The Database Center for Life Science, Japan (Kousaku Okubo and colleagues). Meshes were selected, simplified, recoloured and re-posed for this site, and the adapted models are shared under ",
+          h("a", { href: "https://creativecommons.org/licenses/by-sa/4.0/", target: "_blank", rel: "noopener noreferrer" }, "CC BY-SA 4.0"), ". Human figures are based on MakeHuman models, released under CC0.")),
+      h("div", null,
         h("p", { class: "ab-src__k" }, "Code"),
-        h("p", null, "Plain HTML, CSS and JavaScript with no frameworks. Animations are drawn as SVG from data. The page carries no advertising or analytics scripts."))));
+        h("p", null, "Plain HTML, CSS and JavaScript with no frameworks. Animations are drawn in your browser from data, in 3-D where WebGL 2 is available and as flat drawings where it is not. The page carries no advertising or analytics scripts."))));
 
   /* TOC */
   const toc = h("nav", { class: "ab-toc", "aria-label": "On this page" },
