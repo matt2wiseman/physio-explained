@@ -102,16 +102,16 @@ export default {
     summary: "Recovery ranges from weeks to many months. The phases below are typical clinical ranges; symptoms, blood tests, imaging and rhythm decide progression.",
     healing: [
       { phase: "Acute inflammation", startDay: 0, endDay: 14, description: "Medical treatment, rest from exercise, monitoring" },
-      { phase: "Settling", startDay: 14, endDay: 90, description: "Daily activity within symptoms; markers and imaging followed" },
-      { phase: "Reassessment and graded return", startDay: 90, endDay: 180, description: "Testing, then progressive training" },
+      { phase: "Settling", startDay: 14, endDay: 30, description: "Daily activity within symptoms; markers and imaging followed; no training until remission and at least 1 month [r3,r10]" },
+      { phase: "Reassessment and graded return", startDay: 30, endDay: 180, description: "Testing once in remission, then progressive training; often much later than the 1-month minimum" },
       { phase: "Surveillance", startDay: 180, endDay: 365, description: "Watch for recurrence or late dysfunction" }
     ],
     milestones: [
       { label: "Gentle daily walking once stable", day: 14, note: "If the treating team agrees (clinical convention)" },
-      { label: "Review before training", day: 90, note: "3–6 months is a common convention for myocarditis; newer guidance individualises" },
-      { label: "Follow-up review", day: 180, note: "Clinical convention" }
+      { label: "Earliest review before training", day: 30, note: "At least 1 month and clinical remission; 3–6 months is older advice some still use for athletes; the cardiologist decides [r3,r6,r10]" },
+      { label: "Follow-up review", day: 180, note: "For myocarditis, follow-up cardiac MRI within 6 months [r3]" }
     ],
-    returnToSport: "Only after symptoms have gone and tests have been reviewed. Older advice commonly set 3–6 months for myocarditis (clinical convention); timing for pericarditis is often shorter. Follow the current cardiology guideline and specialist [r3,r6]."
+    returnToSport: "Exercise is restricted until clinical remission, and for at least 1 month, in athletes and non-athletes; return is then guided by clinical and imaging remission, not a fixed timeframe (ESC 2025) [r3,r10]. The older advice of 3–6 months off sport after myocarditis [r6] is still used for some athletes. The cardiologist decides which applies."
   },
 
   clinicalPresentation: {
@@ -148,7 +148,7 @@ export default {
     specialTests: [
       { name: "Positional pain history", purpose: "Suggest pericardial irritation", procedure: "Compare symptoms lying flat and sitting leaning forward. A clue only, not a test to rule disease in or out.", positive: "Worse lying, eased leaning forward.", refs: [] },
       { name: "Auscultation", purpose: "Listen for a pericardial rub (trained examiners)", procedure: "Listen at the left sternal edge with the person leaning forward.", positive: "Scratching rub; its absence does not exclude pericarditis.", refs: [] },
-      { name: "Exercise test with ECG (medical)", purpose: "Check rhythm and capacity before return to sport", procedure: "Graded test after symptoms and markers have settled.", positive: "Arrhythmia, ECG change, blood pressure fall or symptoms.", refs: ["r6"] }
+      { name: "Exercise test with ECG (medical)", purpose: "Check rhythm and capacity before return to sport", procedure: "Graded test only after symptoms and markers have settled; not during active myocarditis or pericarditis.", positive: "Arrhythmia, ECG change, blood pressure fall or symptoms.", refs: ["r6"] }
     ],
     clinicalRules: [],
     outcomeMeasures: [
@@ -176,7 +176,8 @@ export default {
   ],
   redFlags: [
     "Fainting, sustained palpitations, breathlessness at rest or chest pain with sweating: call an ambulance.",
-    "Low blood pressure, fast pulse and distended neck veins: possible tamponade, emergency.",
+    "Low blood pressure, fast pulse and distended neck veins, often with worsening breathlessness, faintness or inability to lie flat: possible tamponade, emergency: activate the rapid response team or call an ambulance.",
+    "New breathlessness, weakness, drooping eyelids or chest symptoms in someone on immune checkpoint inhibitor treatment: emergency medical review for possible myocarditis (clinical convention).",
     "Chest pain or new breathlessness after a recent virus or vaccine: stop exercise and arrange same-day medical assessment.",
     "Return of pain or fever during graded return: stop and refer back."
   ],
@@ -191,7 +192,7 @@ export default {
       { name: "Immunosuppression for specific myocarditis types", description: "Used for eosinophilic, giant cell or autoimmune disease; based on limited evidence [r1].", evidence: "limited", recommendation: "consider", refs: ["r1"] }
     ],
     physio: [
-      { name: "Stop strenuous exercise during active inflammation", description: "Advised by cardiology and sports cardiology guidance [r3,r6]. Keep essential daily movement unless told otherwise.", evidence: "expert-opinion", recommendation: "recommended", refs: ["r3", "r6"] },
+      { name: "Stop strenuous exercise during active inflammation", description: "Restrict exercise until clinical remission and for at least 1 month, in athletes and non-athletes (ESC 2025) [r3,r10]; older 3–6 month advice may still be applied to athletes [r6], as the cardiologist decides. Keep essential daily movement unless told otherwise.", evidence: "expert-opinion", recommendation: "recommended", refs: ["r3", "r6"] },
       { name: "Hospital mobility after severe disease", description: "Bed exercise, sitting and short walks as stability allows, to limit weakness.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Graded exercise rehabilitation after recovery", description: "Rehabilitation guidelines note likely benefit in other heart conditions but with weak evidence [r9].", evidence: "very-limited", recommendation: "consider", refs: ["r9"] },
       { name: "Return-to-sport testing and shared decision", description: "Symptoms, markers, heart function and rhythm reviewed before vigorous training [r4,r6].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r4", "r6"] },
@@ -223,7 +224,7 @@ export default {
       },
       {
         name: "Settling",
-        timeframe: "Until medical review",
+        timeframe: "Until remission and medical review (at least 1 month)",
         goals: ["Comfortable daily activity", "Maintain mood and routine"],
         precautions: ["Effort no more than light (rating 9–11 on the 6–20 scale)", "Stop for any chest symptom"],
         exercises: [
@@ -294,7 +295,7 @@ export default {
       "Fever or return of pericarditic pain during progression: pause and refer"
     ],
     precautions: [
-      "No strenuous exercise during active myocarditis or pericarditis",
+      "No strenuous exercise or exercise testing during active myocarditis or pericarditis [r3]",
       "Infection control while the viral illness is active",
       "Emergency equipment and defibrillator access during early rehabilitation"
     ]
@@ -309,7 +310,8 @@ export default {
     { id: "r6", citation: "Pelliccia A, Sharma S, Gati S, et al. 2020 ESC Guidelines on sports cardiology and exercise in patients with cardiovascular disease. Eur Heart J. 2021;42(1):17-96.", pmid: "32860412", doi: "10.1093/eurheartj/ehaa605", type: "clinical-practice-guideline", year: 2021 },
     { id: "r7", citation: "Imazio M, Brucato A, Cemin R, et al. A randomized trial of colchicine for acute pericarditis. N Engl J Med. 2013;369(16):1522-8.", pmid: "23992557", doi: "10.1056/NEJMoa1208536", type: "rct", year: 2013 },
     { id: "r8", citation: "Imazio M, Belli R, Brucato A, et al. Efficacy and safety of colchicine for treatment of multiple recurrences of pericarditis (CORP-2): a multicentre, double-blind, placebo-controlled, randomised trial. Lancet. 2014;383(9936):2232-7.", pmid: "24694983", doi: "10.1016/S0140-6736(13)62709-9", type: "rct", year: 2014 },
-    { id: "r9", citation: "Rauch B, Salzwedel A, Bjarnason-Wehrens B, et al. Cardiac Rehabilitation in German Speaking Countries of Europe-Evidence-Based Guidelines from Germany, Austria and Switzerland LLKardReha-DACH-Part 1. J Clin Med. 2021;10(10):2192.", pmid: "34069561", doi: "10.3390/jcm10102192", type: "clinical-practice-guideline", year: 2021 }
+    { id: "r9", citation: "Rauch B, Salzwedel A, Bjarnason-Wehrens B, et al. Cardiac Rehabilitation in German Speaking Countries of Europe-Evidence-Based Guidelines from Germany, Austria and Switzerland LLKardReha-DACH-Part 1. J Clin Med. 2021;10(10):2192.", pmid: "34069561", doi: "10.3390/jcm10102192", type: "clinical-practice-guideline", year: 2021 },
+    { id: "r10", citation: "Hayat A, Tuiskunen Bäck A. New European Society of Cardiology guidelines covering the spectrum of myocarditis and pericardial disease [in Swedish]. Lakartidningen. 2026;123.", pmid: "42026924", type: "narrative-review", year: 2026 }
   ],
 
   animation: {

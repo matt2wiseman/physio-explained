@@ -178,7 +178,8 @@ export default {
   ],
   redFlags: [
     "Collapse or no normal breathing: call an ambulance, start CPR and use a defibrillator.",
-    "Fainting during exercise, or a defibrillator shock: stop all activity and get same-day or emergency cardiology review.",
+    "Fainting during or just after exercise, even if fully recovered: stop all activity and call an ambulance; no further exercise until a cardiologist has reassessed.",
+    "Defibrillator shock: stop all activity. Call an ambulance if there is more than one shock or the person is unwell; after a single shock with full recovery, contact the device clinic or cardiologist the same day (clinical convention; follow the person's device plan).",
     "New or worsening chest pain, palpitations or breathlessness at rest: urgent medical review.",
     "A young person with exertional fainting or a family history of sudden death who has not been assessed: refer before further training."
   ],
@@ -195,8 +196,8 @@ export default {
     physio: [
       { name: "Moderate-intensity exercise training", description: "In 136 adults, 16 weeks raised peak oxygen uptake slightly more than usual activity (difference 1.27 mL/kg/min) with no sustained ventricular arrhythmia or shocks [r3].", evidence: "moderate", recommendation: "recommended", refs: ["r3"] },
       { name: "Supervised high-intensity program in selected people", description: "In 80 randomised patients, 12 weeks improved fitness and mood with no difference in arrhythmia events, but gains largely faded by 6 months [r4]. Too small to prove safety.", evidence: "limited", recommendation: "consider", refs: ["r4"] },
-      { name: "Shared decision about vigorous or competitive sport", description: "Among 1660 people followed in mostly expert centres, vigorous exercise was not associated with more death or life-threatening events (4.7% versus 4.6%) [r5]. This was observational.", evidence: "limited", recommendation: "consider", refs: ["r5", "r10"] },
-      { name: "Blanket advice to avoid all exercise", description: "Not supported: it costs fitness and health, and supervised moderate training was tolerated [r3].", evidence: "moderate", recommendation: "not-recommended", refs: ["r3"] },
+      { name: "Shared decision about vigorous or competitive sport", description: "Among 1660 people followed in mostly expert centres, vigorous exercise was not associated with more death or life-threatening events (4.7% versus 4.6%) [r5]. This was observational, in people aged 8–60 without conditions that precluded exercise, so it does not apply to everyone.", evidence: "limited", recommendation: "consider", refs: ["r5", "r10"] },
+      { name: "Blanket advice to avoid all exercise", description: "Not supported: it costs fitness and health, and moderate training was tolerated in a randomised trial [r3].", evidence: "moderate", recommendation: "not-recommended", refs: ["r3"] },
       { name: "Maximal lifts with breath-holding, sudden all-out sprints or training while unwell or dehydrated", description: "May worsen obstruction or provoke symptoms; avoid unless the cardiologist has advised otherwise.", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
     ],
     education: [
@@ -276,15 +277,18 @@ export default {
       "Cardiology clearance, agreed intensity limit and latest risk assessment",
       "New fainting, chest pain, palpitations or breathlessness since last session",
       "Resting heart rate, rhythm and blood pressure; illness, hydration and medicines taken",
-      "Device present, shock threshold and any arm restrictions"
+      "Device present, shock threshold and any arm restrictions",
+      "On a cardiac myosin inhibitor (which can lower systolic function): new breathlessness, fatigue or oedema, and whether echocardiogram monitoring is up to date; report before exercising"
     ],
     stopCriteria: [
       "Fainting, near-fainting, chest pain, palpitations or a device shock: stop and get emergency help (clinical convention; follow local policy)",
       "Blood pressure falls or fails to rise with exercise (clinical convention; follow local policy)",
-      "Breathlessness out of proportion, pallor or confusion"
+      "Breathlessness out of proportion, pallor or confusion",
+      "Light-headed after effort: do not leave the person standing still; sit or lie them down, legs raised if tolerated, and monitor (clinical convention)"
     ],
     precautions: [
       "Avoid Valsalva, maximal lifts, abrupt stops and hot, dehydrated sessions",
+      "Chest pain in obstructive HCM: do not give glyceryl trinitrate (GTN) from a standard chest pain protocol unless it has been prescribed for this person, because vasodilation can worsen obstruction; call for help (clinical convention; follow local policy)",
       "Defibrillator and CPR-trained staff available",
       "After a septal operation or implant follow sternal or device precautions"
     ]

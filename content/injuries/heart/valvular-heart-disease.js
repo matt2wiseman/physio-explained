@@ -156,7 +156,7 @@ export default {
     specialTests: [
       { name: "Essential Frailty Toolset", purpose: "Frailty before aortic valve replacement", procedure: "Four items: chair rise (leg weakness), cognition, haemoglobin and albumin.", positive: "Higher frailty scores predicted death and worsening disability at 1 year in 1020 older adults [r5].", refs: ["r5"] },
       { name: "Six-minute walk test", purpose: "Functional capacity and change over time", procedure: "Monitored walk on a marked course, only when the team agrees the lesion allows it.", positive: "No cut-off used here; stop for symptoms and track distance.", refs: [] },
-      { name: "Supervised exercise test (medical)", purpose: "Unmask symptoms in apparently symptom-free severe disease", procedure: "Physician-supervised graded test with ECG and blood pressure; guidelines differ on its use in aortic stenosis [r8].", positive: "Symptoms, blood pressure fall or arrhythmia.", refs: ["r8"] }
+      { name: "Supervised exercise test (medical)", purpose: "Unmask symptoms in apparently symptom-free severe disease", procedure: "Physician-supervised graded test with ECG and blood pressure. Contraindicated in symptomatic severe aortic stenosis [r12]; guidelines differ on its use when there are no symptoms [r8].", positive: "Symptoms, blood pressure fall or arrhythmia.", refs: ["r8", "r12"] }
     ],
     clinicalRules: [],
     outcomeMeasures: [
@@ -181,8 +181,9 @@ export default {
     { name: "COPD or anaemia", id: "copd", distinguishing: "Breathlessness with spirometry or blood findings and a normal valve study." }
   ],
   redFlags: [
-    "Fainting, chest pain at rest or breathlessness at rest: stop and call an ambulance or rapid response team.",
-    "New exertional symptoms in known severe disease: same-day medical contact before any further exercise.",
+    "Fainting (including during or just after exertion, even if fully recovered) in someone with significant valve disease, chest pain at rest or breathlessness at rest: stop and call an ambulance or rapid response team.",
+    "Other new exertional symptoms (breathlessness, chest tightness, light-headedness) in known severe disease: same-day medical contact before any further exercise.",
+    "After valve surgery, new breathlessness, faintness, fast pulse or falling blood pressure, even weeks later and especially on anticoagulants: possible tamponade, emergency [r13].",
     "Fever, rigors or unexplained malaise with a prosthetic or diseased valve: urgent review for endocarditis [r6].",
     "Sudden neurological deficit: activate the stroke pathway.",
     "Expanding groin swelling, bleeding or a cold leg after a catheter procedure: urgent review."
@@ -221,7 +222,7 @@ export default {
         name: "Before intervention or during surveillance",
         timeframe: "While waiting or being monitored",
         goals: ["Keep function and independence", "Teach warning symptoms"],
-        precautions: ["Cardiology agreement for severe lesions", "Stop for chest pain, faintness or unusual breathlessness", "No breath-holding"],
+        precautions: ["Cardiology agreement for severe lesions", "Symptomatic severe aortic stenosis: no exercise training or exercise testing until treated or cleared; only the daily activity cardiology advises (clinical convention)", "Stop for chest pain, faintness or unusual breathlessness", "No breath-holding"],
         exercises: [
           { name: "Gentle walking", dosage: "5–20 minutes, most days, rating 9–12 on the 6–20 scale" },
           { name: "Sit to stand", dosage: "1–2 × 5–10, daily", figure: { pose: "ex-sit-to-stand", view: "lateral", props: ["chair"] } },
@@ -273,7 +274,7 @@ export default {
 
   returnToSport: {
     criteria: ["Specialist assessment of the valve, ventricle and rhythm [r7]", "No symptoms, blood pressure fall or significant arrhythmia on testing", "Wound or access site healed", "Bleeding risk discussed for anyone on anticoagulants"],
-    tests: ["Exercise test", "Six-minute walk test"]
+    tests: ["Medically supervised exercise test (not in symptomatic severe aortic stenosis)", "Six-minute walk test"]
   },
 
   prognosis: "Valve disease is associated with higher mortality in the general population [r4]. The outlook varies with the valve, severity, ventricular function and timing of treatment. Replacement valves can deteriorate, clot or become infected, so follow-up is lifelong. Exercise-based rehabilitation after TAVI is associated with better function and quality of life [r10], though the certainty of this evidence is limited.",
@@ -304,7 +305,8 @@ export default {
       "Bleeding or expanding swelling at an access site: apply pressure and call for urgent help"
     ],
     precautions: [
-      "No vigorous or maximal exercise in symptomatic severe stenosis",
+      "Symptomatic severe aortic stenosis: no exercise testing [r12], and no exercise training or vigorous or maximal effort until treated or cleared by cardiology (clinical convention)",
+      "Dilated aorta (which can accompany a bicuspid valve): follow the cardiology limit on heavy lifting, straining and contact sport [r7]",
       "Avoid breath-holding and sudden stops; cool down gradually",
       "Falls care with anticoagulants; sternal or access-site precautions after procedures"
     ]
@@ -321,7 +323,9 @@ export default {
     { id: "r8", citation: "Grbac AJ, Lee MGY, Chye D, et al. Management of asymptomatic severe aortic stenosis: A critical review of guidelines and clinical outcomes. Am Heart J. 2025;288:28-40.", pmid: "40246047", doi: "10.1016/j.ahj.2025.04.012", type: "meta-analysis", year: 2025 },
     { id: "r9", citation: "Lin S, Wang H, Zhu Y, et al. Efficacy and safety of exercise rehabilitation across the valve intervention pathway: A systematic review and meta-analysis. Front Cardiovasc Med. 2026;13:2004830.", pmid: "43022571", doi: "10.3389/fcvm.2026.2004830", type: "meta-analysis", year: 2026 },
     { id: "r10", citation: "Hosseinpour A, Azami P, Hosseinpour H, et al. Efficacy of exercise training-based cardiac rehabilitation programmes after transcatheter aortic valve implantation: A systematic review and meta-analysis. Int J Cardiol Cardiovasc Risk Prev. 2024;20:200238.", pmid: "38322761", doi: "10.1016/j.ijcrp.2024.200238", type: "meta-analysis", year: 2024 },
-    { id: "r11", citation: "Abraham LN, Sibilitz KL, Berg SK, et al. Exercise-based cardiac rehabilitation for adults after heart valve surgery. Cochrane Database Syst Rev. 2021;5(5):CD010876.", pmid: "33962483", doi: "10.1002/14651858.CD010876.pub3", type: "systematic-review", year: 2021 }
+    { id: "r11", citation: "Abraham LN, Sibilitz KL, Berg SK, et al. Exercise-based cardiac rehabilitation for adults after heart valve surgery. Cochrane Database Syst Rev. 2021;5(5):CD010876.", pmid: "33962483", doi: "10.1002/14651858.CD010876.pub3", type: "systematic-review", year: 2021 },
+    { id: "r12", citation: "Magne J, Lancellotti P, Piérard LA. Exercise testing in asymptomatic severe aortic stenosis. JACC Cardiovasc Imaging. 2014;7(2):188-99.", pmid: "24524744", doi: "10.1016/j.jcmg.2013.08.011", type: "narrative-review", year: 2014 },
+    { id: "r13", citation: "Leiva EH, Carreño M, Bucheli FR, et al. Factors associated with delayed cardiac tamponade after cardiac surgery. Ann Card Anaesth. 2018;21(2):158-166.", pmid: "29652277", doi: "10.4103/aca.ACA_147_17", type: "case-control", year: 2018 }
   ],
 
   animation: {

@@ -36,3 +36,5 @@ The 37 other unwritten musculoskeletal pages are NOT part of this request.
 - Written: N2 (audit running)
 - Written: C2 (audit running)
 - Audited: N2, C9 (36 pages). C2 audit edits did not reach disk (3 of 4 pages): sent back. Orchestrator now greps every claimed fix.
+- Written: N8 (audit running). Still queued: resume N4 N5; then N10-N12 C3 C4 C11 C12 H1-H7
+- Audited: C2 (40 pages). Engine E4, E6 done.
