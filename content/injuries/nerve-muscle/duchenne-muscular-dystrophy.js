@@ -15,11 +15,11 @@ export default {
     { label: "Incidence", value: "About 19.8 per 100,000 live male births, with very high variation between studies [r1]" },
     { label: "Exercise rule", value: "Avoid eccentric and high-resistance exercise; use submaximal aerobic activity with rest [r2]" },
     { label: "Heart and lungs", value: "Both fail over time; monitor even when there are no symptoms [r3]" },
-    { label: "Steroids", value: "Improve strength and function; never stop them suddenly (adrenal crisis) [r2,r4]" },
+    { label: "Steroids", value: "Improve strength and function; never stop them suddenly (adrenal crisis); this includes vamorolone [r2,r4,r20]" },
     { label: "Anaesthesia", value: "Succinylcholine is contraindicated; volatile agents are generally avoided [r5,r6]" },
     { label: "Fracture warning", value: "Breathlessness or confusion after a fracture or fall may be fat embolism: emergency [r7,r8]" }
   ],
-  overview: "Duchenne muscular dystrophy (DMD) is caused by variants in the *DMD* gene that stop production of dystrophin, a protein that protects the muscle fibre membrane. Muscles without it are damaged more easily, so weakness progresses and cardiomyopathy develops, leading eventually to assisted ventilation and premature death [r9].\n\nIt usually comes to attention in early childhood with clumsiness, difficulty with stairs, toe walking or Gowers' sign (pushing off the thighs to stand up) [r2]. Care is lifelong and multidisciplinary. Physiotherapy aims to keep function and participation for as long as possible while **not overloading fragile muscle**, and to protect joints, spine, breathing and skin [r2,r3].\n\nThere is no cure. Corticosteroids are part of standard care [r4], and genetic therapies are emerging, with mixed trial results and country-specific approval [r10].",
+  overview: "Duchenne muscular dystrophy (DMD) is caused by variants in the *DMD* gene that stop production of dystrophin, a protein that protects the muscle fibre membrane. Muscles without it are damaged more easily, so weakness progresses and cardiomyopathy develops, leading eventually to assisted ventilation and premature death [r9].\n\nIt usually comes to attention in early childhood with clumsiness, difficulty with stairs, toe walking or Gowers' sign (pushing off the thighs to stand up) [r2]. Care is lifelong and multidisciplinary. Physiotherapy aims to keep function and participation for as long as possible while **not overloading fragile muscle**, and to protect joints, spine, breathing and skin [r2,r3].\n\nThere is no cure. Corticosteroids are part of standard care [r4], and genetic therapies are emerging, with mixed trial results, serious safety risks and country-specific approval [r10,r18,r19].",
 
   epidemiology: {
     text: "A systematic review and meta-analysis estimated a pooled prevalence of 7.1 per 100,000 males and a birth prevalence of 19.8 per 100,000 live male births, with very high heterogeneity and no high-quality studies [r1]. Inheritance is X-linked, so boys are affected; female carriers are at risk of skeletal muscle disease and cardiomyopathy, and in one study cited by the care considerations 47% of carriers had at least one positive finding on cardiac MRI [r3].",
@@ -135,10 +135,11 @@ export default {
       { name: "Gowers' sign", purpose: "Proximal hip and thigh weakness", procedure: "Ask the child to stand up from sitting on the floor.", positive: "Rolls prone and 'walks' the hands up the legs.", refs: ["r2"] },
       { name: "Timed rise from floor", purpose: "Monitor ambulant function and predict decline", procedure: "Time from supine to standing, as fast as safely able.", positive: "After age 7, more than 30 s was associated with greater decline over 12 months.", refs: ["r2"] },
       { name: "Peak cough flow", purpose: "Cough effectiveness", procedure: "Cough into a peak flow meter via mouthpiece or mask after a full breath.", positive: "Below 270 L/min is an indication for assisted coughing.", refs: ["r3"] },
-      { name: "Seated forced vital capacity (FVC)", purpose: "Respiratory decline and thresholds", procedure: "Spirometry seated; record absolute and % predicted.", positive: "60% predicted or less: lung volume recruitment; less than 50%: assisted cough and night ventilation.", refs: ["r3"] }
+      { name: "Seated forced vital capacity (FVC)", purpose: "Respiratory decline and thresholds", procedure: "Spirometry seated; record absolute and % predicted.", positive: "60% predicted or less: lung volume recruitment; less than 50% predicted: assisted cough and night ventilation.", refs: ["r3"] }
     ],
     clinicalRules: [
       { name: "Respiratory thresholds", description: "Lung volume recruitment at FVC 60% predicted or less; assisted coughing at FVC below 50%, peak cough flow below 270 L/min or maximal expiratory pressure below 60 cm H2O [r3]." },
+      { name: "Night ventilation triggers", description: "Start non-invasive ventilation at night when FVC is below 50% predicted or maximal inspiratory pressure is below 60 cm H2O; also if awake CO2 is above 45 mm Hg or baseline SpO2 is below 95% on room air [r3]." },
       { name: "Surveillance", description: "Non-walkers: FVC, maximal pressures, peak cough flow and SpO2 at least every 6 months [r3]." }
     ],
     outcomeMeasures: [
@@ -166,7 +167,8 @@ export default {
 
   redFlags: [
     "After a fall or fracture (even minor or unnoticed): breathlessness, confusion, drowsiness, rash or fast heart rate. Suspect fat embolism syndrome and call an ambulance [r7,r8,r13]",
-    "On steroids with vomiting, illness, trauma, collapse, unusual lethargy or a missed dose: adrenal crisis. Give the prescribed emergency hydrocortisone per the plan and call an ambulance [r2,r11]",
+    "On steroids (including vamorolone, or recently reduced or stopped) with vomiting, illness, trauma, collapse, unusual lethargy or a missed dose: possible adrenal crisis. Give the prescribed emergency hydrocortisone per the plan and call an ambulance [r2,r11,r20]",
+    "Weeks to months after gene therapy: new or worse weakness, difficulty swallowing or breathing, chest pain, jaundice or feeling very unwell may mean immune myositis, myocarditis or liver injury; stop and arrange emergency assessment by the treating team [r18,r19]",
     "SpO2 below 95% on room air, weak cough with secretions, or rising sleepiness or headache: urgent respiratory review. **Do not give oxygen alone**, which can mask or worsen CO2 retention [r3]",
     "Chest pain, palpitations, fainting, new swelling or breathlessness lying flat: possible heart failure or arrhythmia, emergency assessment [r3]",
     "Dark (cola-coloured) urine, severe muscle pain or swelling after activity or anaesthesia: possible rhabdomyolysis, emergency assessment (clinical convention)",
@@ -176,13 +178,13 @@ export default {
   management: {
     principles: "Coordinated care across neuromuscular, respiratory, cardiac, endocrine, bone, orthopaedic and allied health teams, with anticipation rather than rescue [r2,r3]. Physiotherapy balances activity against damage: keep moving at submaximal effort, stretch daily, position well, support breathing and plan equipment early. Carry an emergency information card covering steroids, heart, breathing and anaesthetic risks [r11].",
     medical: [
-      { name: "Glucocorticoids", description: "Prednisone, prednisolone or deflazacort improve strength and function; adverse effects include weight gain, behaviour change and fragile bone. Never stop abruptly: adrenal crisis. Families need an emergency hydrocortisone plan [r2,r4].", evidence: "moderate", recommendation: "recommended", refs: ["r2", "r4", "r12"] },
+      { name: "Glucocorticoids", description: "Prednisone, prednisolone or deflazacort improve strength and function; adverse effects include weight gain, behaviour change and fragile bone. Never stop abruptly: adrenal crisis. Families need an emergency hydrocortisone plan [r2,r4]. Vamorolone, approved in some regions, also suppresses the adrenal glands and needs the same sick-day planning [r20].", evidence: "moderate", recommendation: "recommended", refs: ["r2", "r4", "r12", "r20"] },
       { name: "Cardiac medicines", description: "ACE inhibitors or angiotensin receptor blockers, commonly from about 10 years, and other heart failure therapy guided by the cardiologist. Watch for dizziness and low blood pressure on standing [r3].", evidence: "moderate", recommendation: "recommended", refs: ["r3"] },
       { name: "Respiratory support", description: "Lung volume recruitment, assisted coughing, then non-invasive ventilation at night and later by day; tracheostomy for specific indications [r3,r14].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r3", "r14"] },
       { name: "Bone health and fractures", description: "Vitamin D and calcium review, spine imaging, intravenous bisphosphonate after vertebral or long-bone fracture, and rapid orthopaedic management to keep standing or walking [r3].", evidence: "limited", recommendation: "recommended", refs: ["r3"] },
       { name: "Scoliosis and contracture surgery", description: "Spinal fusion for progressive scoliosis, with preoperative respiratory and cardiac work-up [r3].", evidence: "expert-opinion", recommendation: "consider", refs: ["r3"] },
       { name: "Anaesthetic precautions", description: "Succinylcholine is contraindicated; volatile anaesthetics are generally avoided (some debate) because of rhabdomyolysis and hyperkalaemia. Tell every anaesthetist and dentist [r5,r6].", evidence: "limited", recommendation: "recommended", refs: ["r5", "r6"] },
-      { name: "Gene-targeted therapies", description: "For example AAV micro-dystrophin gene therapy. In a phase 3 trial the primary motor outcome was not significantly different from placebo at 52 weeks, although some secondary measures favoured treatment. Availability and safety conditions vary [r10].", evidence: "conflicting", recommendation: "consider", refs: ["r10"] }
+      { name: "Gene-targeted therapies", description: "For example AAV micro-dystrophin gene therapy. In a phase 3 trial the primary motor outcome was not significantly different from placebo at 52 weeks, although some secondary measures favoured treatment [r10]. Reported harms of delandistrogene include liver injury, immune myositis, myocarditis and low platelets [r18]. Two non-ambulant teenagers died of acute liver failure after it [r19]. Availability and who may receive it differ by country and have changed with these safety findings; check current regulator advice.", evidence: "conflicting", recommendation: "consider", refs: ["r10", "r18", "r19"] }
     ],
     physio: [
       { name: "Submaximal aerobic activity", description: "Swimming and cycling, with assistance as needed, stopping before exhaustion and resting well. A small RCT of assisted arm and leg cycling over 24 weeks kept motor function stable while controls declined, with no serious adverse events [r2,r15].", evidence: "limited", recommendation: "recommended", refs: ["r2", "r15", "r16"] },
@@ -221,7 +223,7 @@ export default {
         name: "Walking: preserve and protect",
         timeframe: "Diagnosis to late walking",
         goals: ["Keep walking, play and school participation", "Maintain range at ankles, knees and hips", "Teach the family safe activity and fatigue pacing"],
-        precautions: ["No eccentric or high-resistance work, no trampolining or downhill running [r2]", "Cardiac clearance before new activity programmes [r3]"],
+        precautions: ["No eccentric or high-resistance work [r2]; avoid trampolining and downhill running (clinical convention)", "Cardiac review before new activity programmes (clinical convention)"],
         exercises: [
           { name: "Assisted or easy cycling", dosage: "10–20 minutes, 3–5 days a week at comfortable effort (clinical convention)", cues: "Stop before tired", figure: { pose: "ex-static-cycle", view: "lateral" } },
           { name: "Swimming or water play", dosage: "1–3 sessions a week, supervised (clinical convention)", cues: "Warm water, easy pace, check breathing" },
@@ -278,6 +280,7 @@ export default {
       "Read the latest cardiac (ECG and echo or MRI) and lung function results, and know the ejection fraction and FVC [r3]",
       "Check SpO2, breathing effort, cough and secretions; below 95% on room air needs action [r3]",
       "Confirm steroid use, last dose, illness or vomiting, and that an emergency hydrocortisone plan exists [r2]",
+      "Ask about recent gene therapy; before exercise, confirm activity limits and that liver, heart, muscle enzyme and platelet monitoring is up to date with the treating team [r18]",
       "Ask about falls, fractures, new back or limb pain, and swelling; do not move a painful limb until assessed [r3]",
       "Check ventilator, cough-assist settings, spare equipment and swallowing status"
     ],
@@ -285,14 +288,14 @@ export default {
       "SpO2 below 95% or falling, increased work of breathing, or drowsiness: stop exercise, use assisted cough and ventilation, escalate [r3]",
       "Chest pain, palpitations, dizziness, fainting or unusual breathlessness: stop and call emergency services (clinical convention; follow local policy)",
       "Muscle pain, cramps or new weakness that persists, or dark urine: stop and seek same-day medical review (clinical convention; follow local policy)",
-      "Sudden breathlessness, confusion or agitation after any trauma: suspect fat embolism, call an ambulance [r7,r13]"
+      "Sudden breathlessness, confusion or agitation after trauma, a fall, surgery or manual handling, or with no known injury: suspect fat embolism among other emergencies and call an ambulance [r7,r8,r13]"
     ],
     precautions: [
       "No eccentric or high-resistance exercise [r2]",
       "Do not give supplemental oxygen alone for low SpO2 [r3]",
       "Cough assist: check for pneumothorax, barotrauma or haemodynamic instability first (clinical convention; follow local policy)",
-      "Gentle manual handling and hoisting because of bone fragility and scoliosis [r3]",
-      "Flag anaesthetic risk: no succinylcholine; volatile agents generally avoided [r5,r6]"
+      "Gentle manual handling and hoisting because of bone fragility and scoliosis; no forced stretching, especially under sedation or anaesthesia [r3,r8]",
+      "Flag anaesthetic risk: no suxamethonium (succinylcholine); volatile agents generally avoided; cardiac and respiratory review before any surgery or sedation [r3,r5,r6]"
     ]
   },
 
@@ -313,7 +316,10 @@ export default {
     { id: "r14", citation: "Racca F, Finder JD, Mercuri E, et al. Current standards and future directions of Duchenne muscular dystrophy respiratory care: the PPMD Italy meeting report. Pediatr Pulmonol. 2025;60(5):e71113.", pmid: "40396417", doi: "10.1002/ppul.71113", type: "consensus-statement", year: 2025 },
     { id: "r15", citation: "Jansen M, van Alfen N, Geurts ACH, et al. Assisted bicycle training delays functional deterioration in boys with Duchenne muscular dystrophy: the randomized controlled trial \"no use is disuse\". Neurorehabil Neural Repair. 2013;27(9):816-27.", pmid: "23884013", doi: "10.1177/1545968313496326", type: "rct", year: 2013 },
     { id: "r16", citation: "Hammer S, Toussaint M, Vollsæter M, et al. Exercise training in Duchenne muscular dystrophy: a systematic review and meta-analysis. J Rehabil Med. 2022;54:jrm00250.", pmid: "35642324", doi: "10.2340/jrm.v53.985", type: "meta-analysis", year: 2022 },
-    { id: "r17", citation: "Leone E, Pandyan A, Rogers A, et al. Effectiveness of conservative non-pharmacological interventions in people with muscular dystrophies: a systematic review and meta-analysis. J Neurol Neurosurg Psychiatry. 2024;95(5):442-453.", pmid: "38124127", doi: "10.1136/jnnp-2023-331988", type: "meta-analysis", year: 2024 }
+    { id: "r17", citation: "Leone E, Pandyan A, Rogers A, et al. Effectiveness of conservative non-pharmacological interventions in people with muscular dystrophies: a systematic review and meta-analysis. J Neurol Neurosurg Psychiatry. 2024;95(5):442-453.", pmid: "38124127", doi: "10.1136/jnnp-2023-331988", type: "meta-analysis", year: 2024 },
+    { id: "r18", citation: "Oskoui M, Caller TA, Parsons JA, et al. Delandistrogene moxeparvovec gene therapy in individuals with Duchenne muscular dystrophy: evidence in focus: report of the AAN Guidelines Subcommittee. Neurology. 2025;104(11):e213604.", pmid: "40367405", doi: "10.1212/WNL.0000000000213604", type: "systematic-review", year: 2025 },
+    { id: "r19", citation: "Shieh PB, Proud C, Diamond T, et al. Learnings from patient mortality after delandistrogene moxeparvovec administration: a report of two cases and expert committee considerations for future mitigation and management. Hum Gene Ther. 2026;37(5-6):262-279.", pmid: "41681118", doi: "10.1177/10430342261423168", type: "consensus-statement", year: 2026 },
+    { id: "r20", citation: "Sbrocchi AM, Kinnett K, Lautatzis ME, et al. Adrenal suppression in Duchenne muscular dystrophy: management strategies incorporating novel steroid vamorolone. J Endocr Soc. 2026;10(2):bvaf181.", pmid: "41509125", doi: "10.1210/jendso/bvaf181", type: "narrative-review", year: 2026 }
   ],
 
   animation: {

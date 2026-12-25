@@ -167,13 +167,13 @@ export default {
   ],
 
   management: {
-    principles: "Care is delivered by a coordinated multidisciplinary team, with anticipatory planning for breathing, nutrition, communication, mobility and end of life [r2]. Assess cognition and capacity when treatment decisions are made [r2]. Intensity of activity is set by fatigue and next-day recovery.",
+    principles: "Care is delivered by a coordinated multidisciplinary team, with anticipatory planning for breathing, nutrition, communication, mobility and end of life [r2]. Raise advance care planning early, especially if speech or cognition is likely to worsen, and revisit it when breathing changes or when gastrostomy or ventilation is being considered [r2]. Assess cognition and capacity when treatment decisions are made [r2]. Intensity of activity is set by fatigue and next-day recovery.",
     medical: [
       { name: "Riluzole", description: "The European guideline advises offering it to all people with ALS from diagnosis, lifelong [r2]. Its effect on survival is modest, a few months [r1]. Ask about dizziness and fatigue.", evidence: "moderate", recommendation: "recommended", refs: ["r1", "r2"] },
-      { name: "Non-invasive ventilation", description: "Offer to all with symptoms, signs or tests showing respiratory insufficiency, including with bulbar weakness where possible [r2]. In a trial it improved quality of life and, without severe bulbar dysfunction, gave a median survival benefit of 205 days [r3].", evidence: "limited", recommendation: "recommended", refs: ["r2", "r3"] },
-      { name: "Gastrostomy and nutrition support", description: "Explain the benefits of early placement and the risks of leaving it late [r2].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r2"] },
+      { name: "Non-invasive ventilation", description: "Offer to all with symptoms, signs or tests showing respiratory insufficiency, including with bulbar weakness where possible [r2]. In a trial it improved quality of life and, without severe bulbar dysfunction, gave a median survival benefit of 205 days; with poor bulbar function it helped some symptoms but showed no survival benefit [r3].", evidence: "limited", recommendation: "recommended", refs: ["r2", "r3"] },
+      { name: "Gastrostomy and nutrition support", description: "Discuss early and repeatedly, weighing swallowing, weight loss, breathing and choking risk. Explain the benefits of early placement and the risks of leaving it late; if there is respiratory insufficiency, start non-invasive ventilation first and place the tube on it. Refer without delay once chosen [r2].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r2"] },
       { name: "Medicines for cramps, spasticity, saliva and breathlessness", description: "Options for cramps and spasticity, and opioids or benzodiazepines for breathlessness when ventilation is not working or not wanted [r2]. Watch for sedation and weakness.", evidence: "limited", recommendation: "consider", refs: ["r2"] },
-      { name: "Tofersen for SOD1 disease", description: "For the SOD1 genetic form only: lowered biomarkers but did not improve clinical end points at 28 weeks; open-label follow-up suggested a possible benefit of earlier start [r4]. Regulatory status varies.", evidence: "conflicting", recommendation: "consider", refs: ["r4"] }
+      { name: "Tofersen for SOD1 disease", description: "For people with a pathogenic SOD1 variant only; the European guideline advises offering it first line [r2]. In its trial it lowered biomarkers but did not improve clinical end points at 28 weeks; open-label follow-up suggested a possible benefit of an earlier start [r4]. Given by lumbar puncture; availability and funding vary.", evidence: "limited", recommendation: "recommended", refs: ["r2", "r4"] }
     ],
     physio: [
       { name: "Range of motion, stretching and positioning programme", description: "Consider a programme to keep joint range, prevent contractures, reduce stiffness and discomfort and support function, involving willing carers [r2].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r2"] },
@@ -266,7 +266,8 @@ export default {
       "Cramps, lasting fatigue or new weakness after a session: reduce the dose (clinical convention)."
     ],
     precautions: [
-      "Do not give uncontrolled oxygen for hypoventilation without medical advice: it can worsen carbon dioxide retention (clinical convention).",
+      "Oxygen alone does not treat weak breathing muscles and can worsen carbon dioxide retention; ventilation support is needed. For neuromuscular disease a target SpO2 of 88–92% is advised until blood gases are available; follow the prescribed target and the care plan [r13].",
+      "A normal SpO2 does not exclude hypoventilation or a weak cough (clinical convention).",
       "Check before mechanical insufflation-exsufflation for untreated pneumothorax, recent chest, upper airway or abdominal surgery, haemoptysis or haemodynamic instability (clinical convention; follow local policy).",
       "Bulbar weakness can make mechanical cough assist close the upper airway or cause distress; adjust settings with a specialist [r12].",
       "Lying flat may be unsafe with diaphragm weakness; keep the head raised (clinical convention).",
@@ -286,7 +287,8 @@ export default {
     { id: "r9", citation: "Plowman EK, Gray LT, Chapin J, et al. Respiratory strength training in amyotrophic lateral sclerosis: a double-blind, randomized, multicenter, sham-controlled trial. Neurology. 2023;100(15):e1634-e1642.", pmid: "36805435", doi: "10.1212/WNL.0000000000206830", type: "rct", year: 2023 },
     { id: "r10", citation: "Mendes Araújo L, Chianca T, Persaud C, et al. Respiratory strength training for patients with amyotrophic lateral sclerosis: a meta-analysis of randomized controlled trials. Respir Med. 2026;251:108560.", pmid: "41354105", doi: "10.1016/j.rmed.2025.108560", type: "meta-analysis", year: 2026 },
     { id: "r11", citation: "Silva IS, Pedrosa R, Azevedo IG, et al. Respiratory muscle training in children and adults with neuromuscular disease. Cochrane Database Syst Rev. 2019;9(9):CD011711.", pmid: "31487757", doi: "10.1002/14651858.CD011711.pub2", type: "systematic-review", year: 2019 },
-    { id: "r12", citation: "Andersen T, Fondenes O, Røksund OD, et al. From bedside to bench - in vivo and in vitro evaluation of mechanically assisted cough treatment in a patient with bulbar amyotrophic lateral sclerosis. Respir Med Case Rep. 2022;37:101649.", pmid: "35480384", doi: "10.1016/j.rmcr.2022.101649", type: "other", year: 2022 }
+    { id: "r12", citation: "Andersen T, Fondenes O, Røksund OD, et al. From bedside to bench - in vivo and in vitro evaluation of mechanically assisted cough treatment in a patient with bulbar amyotrophic lateral sclerosis. Respir Med Case Rep. 2022;37:101649.", pmid: "35480384", doi: "10.1016/j.rmcr.2022.101649", type: "other", year: 2022 },
+    { id: "r13", citation: "O'Driscoll BR, Howard LS, Earis J, et al. British Thoracic Society Guideline for oxygen use in adults in healthcare and emergency settings. BMJ Open Respir Res. 2017;4(1):e000170.", pmid: "28883921", doi: "10.1136/bmjresp-2016-000170", type: "clinical-practice-guideline", year: 2017 }
   ],
 
   animation: {

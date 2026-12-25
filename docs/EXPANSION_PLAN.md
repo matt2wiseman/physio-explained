@@ -69,3 +69,5 @@ The 37 other unwritten musculoskeletal pages are NOT part of this request.
 - E1 done (all 7 scenes): all builders finished. Written: N11 (audit running). QA1 (heart, lungs, vessels animations) running; QA2 (brain, headache, vestibular, spinal-cord, nerve-muscle) and QA3 (critical-care, surgery, medical) to follow
 - Audited: C3 (80 pages)
 - Audited: H5 (84 pages). QA2 running
+- Written: H4 (audit running)
+- Audited: N10 (88 pages). QA3 (hospital animations) started

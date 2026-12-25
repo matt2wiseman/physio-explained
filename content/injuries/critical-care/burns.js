@@ -80,7 +80,7 @@ export default {
       { system: "Cardiovascular and fluid", effect: "Shock from fluid loss in large burns" },
       { system: "Respiratory", effect: "Inhalation injury, pneumonia and restriction" },
       { system: "Metabolic and endocrine", effect: "Raised catecholamines, glucocorticoids and glucagon with hypermetabolism [r12]" },
-      { system: "Thermoregulation", effect: "Grafted skin sweats less; large burns raise heat risk during exercise in hot conditions [r9]" },
+      { system: "Thermoregulation", effect: "Grafted burns impair heat loss [r10]; large burns raise heat risk during exercise in hot conditions [r9]" },
       { system: "Immune", effect: "High infection and sepsis risk" },
       { system: "Psychological", effect: "Pain, anxiety, body image change and post-traumatic stress" }
     ]
@@ -161,7 +161,7 @@ export default {
 
   redFlags: [
     "Stridor, hoarseness, drooling or rising breathing effort: airway emergency, call for help immediately [r2].",
-    "Headache, confusion or collapse after a fire: possible carbon monoxide or cyanide poisoning, even with normal pulse oximetry; emergency care [r2].",
+    "Headache, confusion or collapse after a fire: possible carbon monoxide or cyanide poisoning [r2]; emergency care, and do not be reassured by a normal pulse oximeter reading (clinical convention).",
     "Cold, pale or numb limb, or severe increasing pain: urgent surgical review.",
     "Fever, spreading redness, odour or graft breakdown: same-day burn team review.",
     "Chest pain, palpitations or dark urine after electrical injury: urgent medical review."
@@ -172,7 +172,7 @@ export default {
     medical: [
       { name: "Specialist resuscitation and wound care", description: "Fluids, dressings, excision and grafting, infection control and nutrition, following burn guidelines [r1].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r1"] },
       { name: "Inhalation injury care", description: "Oxygen for carbon monoxide, hydroxocobalamin for cyanide, bronchoscopy, suctioning and nebulised agents; no consensus on diagnosis or grading [r2].", evidence: "limited", recommendation: "consider", refs: ["r2"] },
-      { name: "Nutrition and metabolic treatment", description: "Early adequate nutrition and, in selected large burns, anabolic or beta-blocking agents. Beta-blockade lowers exercise heart rate [r12].", evidence: "limited", recommendation: "recommended", refs: ["r12"] },
+      { name: "Nutrition and metabolic treatment", description: "Early adequate nutrition and, in selected large burns, anabolic or beta-blocking agents. Beta-blockade also lowers exercise heart rate (general pharmacology).", evidence: "limited", recommendation: "recommended", refs: ["r12"] },
       { name: "Surgical contracture release", description: "For contractures limiting function; the evidence comparing techniques was too weak for firm conclusions [r11].", evidence: "very-limited", recommendation: "consider", refs: ["r11"] }
     ],
     physio: [
@@ -269,7 +269,7 @@ export default {
       "Immobilise new grafts as ordered; avoid shear, friction and pressure",
       "Never load or stretch across an exposed tendon or joint until the surgeon approves; keep it moist and covered",
       "Position against contracture; watch pressure areas and nerves with splints",
-      "Keep the room warm in large burns; grafted skin loses heat and sweating control, so plan cooling in hot conditions [r9,r10]",
+      "Keep the room warm in large burns; grafting impairs temperature control, so plan cooling in hot conditions [r9,r10]",
       "Strict hand hygiene and barrier precautions"
     ]
   },

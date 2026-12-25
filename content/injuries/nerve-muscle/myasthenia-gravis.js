@@ -18,7 +18,7 @@ export default {
     { label: "Emergency", value: "Myasthenic crisis (breathing or swallowing failure), in about 15–20% at some time" },
     { label: "Care", value: "Symptom medicine, immunotherapy, thymectomy in selected people, and paced exercise" }
   ],
-  overview: "In myasthenia gravis (MG), antibodies attack proteins on the muscle side of the nerve–muscle junction, most often the acetylcholine receptor [r1]. Signals fail more as a muscle keeps working, so weakness fluctuates and fatigues. It may stay in the eyes or become generalised, affecting speech, swallowing, limbs and breathing [r2].\n\nMost people can reach good control with treatment [r1]. The physiotherapist helps with safe activity, breathing assessment and support, function and pacing, and watches for signs of worsening. Some medicines and infections can make MG worse, so check them [r2,r3].",
+  overview: "In myasthenia gravis (MG), antibodies attack proteins on the muscle side of the nerve–muscle junction, most often the acetylcholine receptor [r1]. Signals fail more as a muscle keeps working, so weakness fluctuates and fatigues. It may stay in the eyes or become generalised, affecting speech, swallowing, limbs and breathing [r2].\n\nTreatment aims for remission or only mild symptoms with near-normal function [r1]. The physiotherapist helps with safe activity, breathing assessment and support, function and pacing, and watches for signs of worsening. Some medicines and infections can make MG worse, so check them [r2,r3].",
 
   epidemiology: {
     text: "A meta-analysis estimated worldwide prevalence at about 12.4 per 100,000 [r4]. Onset in women peaks in the third decade, while men have two peaks, in the third and sixth decades [r2]. About 85% of people with generalised MG have acetylcholine receptor antibodies, and some of the rest have muscle-specific kinase (MuSK) antibodies [r2].",
@@ -40,7 +40,7 @@ export default {
     variants: [
       { name: "Ocular MG", description: "Ptosis and double vision only; may generalise [r3]." },
       { name: "Generalised AChR-antibody MG", description: "Eyes, bulbar, limb and sometimes respiratory weakness [r2]." },
-      { name: "MuSK-antibody MG", description: "Often bulbar and neck weakness; pyridostigmine may help less or worsen [r2]." },
+      { name: "MuSK-antibody MG", description: "Often bulbar and neck weakness (clinical convention), with a higher risk of crisis [r5]; pyridostigmine may help less or worsen [r2]." },
       { name: "Thymoma-associated MG", description: "Linked to a thymic tumour; thymus assessment is needed [r1]." },
       { name: "Immune checkpoint inhibitor MG", description: "Often severe with a high rate of respiratory crises; may overlap with myositis and myocarditis [r3]." }
     ]
@@ -135,7 +135,7 @@ export default {
       { name: "Single breath count and vital capacity", purpose: "Monitor breathing", procedure: "Count aloud on one breath; measure vital capacity with a good lip seal or mask.", positive: "A falling trend needs urgent medical review (clinical convention).", refs: [] }
     ],
     clinicalRules: [
-      { name: "Respiratory escalation", description: "Vital capacity below about 15–20 mL/kg, or inspiratory and expiratory pressures falling, are commonly used prompts for urgent critical care review (clinical convention; follow local policy). Do not wait for low oxygen saturation." }
+      { name: "Respiratory escalation", description: "Vital capacity below about 15–20 mL/kg, a fall of about 30% from baseline, or falling inspiratory and expiratory pressures are commonly used prompts for urgent critical care review. The 20 mL/kg, 30 cmH2O, 40 cmH2O and 30% figures come from a study of Guillain–Barré syndrome [r12]; using them in MG is a clinical convention, so follow local policy. MG fluctuates, so one normal reading does not exclude crisis. Do not wait for low oxygen saturation." }
     ],
     outcomeMeasures: [
       { name: "MG Activities of Daily Living (MG-ADL)", use: "Patient-reported function." },
@@ -174,7 +174,7 @@ export default {
       { name: "Plasma exchange or intravenous immunoglobulin", description: "Fast-acting treatments for exacerbations and crisis [r1]; a recent review prefers plasma exchange in crisis [r5].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r1", "r5"] },
       { name: "Biological therapies", description: "Rituximab (especially MuSK disease) and complement inhibitors for selected severe or refractory disease [r3].", evidence: "limited", recommendation: "consider", refs: ["r3"] },
       { name: "Non-invasive ventilation in crisis", description: "Bilevel pressure can avoid intubation if tried before significant carbon dioxide retention; hypercapnia predicted failure in two retrospective studies [r6,r7].", evidence: "limited", recommendation: "consider", refs: ["r6", "r7"] },
-      { name: "Medicine review", description: "Avoid if possible or monitor closely: fluoroquinolone, macrolide and aminoglycoside antibiotics, class Ia antiarrhythmics and quinine, magnesium (especially intravenous), neuromuscular blockers and some anaesthetics, botulinum toxin; use care with beta-blockers, statins, lithium, antipsychotics and sedatives [r2]. Penicillamine and checkpoint inhibitors can cause or worsen MG [r2]. Never stop a needed medicine without the prescriber.", evidence: "limited", recommendation: "recommended", refs: ["r2", "r3"] }
+      { name: "Medicine review", description: "Avoid if possible or monitor closely: fluoroquinolone, macrolide and aminoglycoside antibiotics, class Ia antiarrhythmics and quinine, magnesium (especially intravenous), neuromuscular blockers and some anaesthetics, botulinum toxin; use care with beta-blockers, calcium channel blockers, statins, lithium, antipsychotics, chloroquine or hydroxychloroquine, gabapentin and sedatives such as benzodiazepines [r2]. Penicillamine and checkpoint inhibitors can cause or worsen MG [r2]. Never stop a needed medicine without the prescriber.", evidence: "limited", recommendation: "recommended", refs: ["r2", "r3"] }
     ],
     physio: [
       { name: "Moderate aerobic and walking exercise when stable", description: "A 40-person trial of 30-minute walking improved quality of life and walking distance without adverse events [r8]. A 45-person rowing trial was well tolerated but did not improve quality of life [r9].", evidence: "limited", recommendation: "recommended", refs: ["r8", "r9"] },
@@ -239,10 +239,10 @@ export default {
     criteria: ["Stable symptoms on treatment", "No bulbar or breathing weakness", "Recovers by next day", "Medical clearance for swimming or solo water sports"],
     tests: ["MG-ADL", "Six-minute walk", "Vital capacity"]
   },
-  prognosis: "Most people can be brought to good control with near-normal function [r1]. Crisis occurs in about 15–20%, most weaning from ventilation within a month, with mortality under 5% in US cohorts [r5].",
+  prognosis: "Treatment aims for remission or only mild symptoms with near-normal function [r1], and many people regain good control, including after a crisis [r5]. Crisis occurs in about 15–20%, most weaning from ventilation within a month, with mortality under 5% in US cohorts [r5].",
   prevention: ["Early treatment of infection", "Medicine checks before prescribing [r2]", "Vaccination planning with the neurology team", "Stable pre-operative status before elective surgery [r3]"],
   clinicalPearls: [
-    "Oxygen saturation falls late; follow vital capacity and clinical signs.",
+    "Oxygen saturation falls late; follow vital capacity and clinical signs (clinical convention).",
     "Bulbar weakness can collapse the airway even when limbs look strong [r5].",
     "Time sessions to the person's medicine peak and retest during the session.",
     "Ptosis returning mid-session is a cue to rest.",
@@ -253,7 +253,7 @@ export default {
   safety: {
     beforeTreatment: [
       "Current symptoms compared with usual: breathing, swallowing, speech, head control.",
-      "Vital capacity and respiratory rate if generalised or recently worse.",
+      "Vital capacity and respiratory rate if generalised or recently worse; compare with baseline and earlier readings. A normal SpO2 is not reassurance, as it can fall late (clinical convention).",
       "Recent infection, new medicines or missed doses.",
       "Timing of pyridostigmine, previous crisis, and thymectomy wound if recent."
     ],
@@ -264,7 +264,10 @@ export default {
       "Chest pain, palpitations or dizziness: stop and seek medical review."
     ],
     precautions: [
-      "Myasthenic crisis is respiratory insufficiency needing invasive or non-invasive ventilation [r5]; escalate early.",
+      "Myasthenic crisis is respiratory insufficiency needing invasive or non-invasive ventilation [r5]; escalate early. Most episodes build up rather than start suddenly, so act on the trend [r5].",
+      "Oxygen alone does not support weak breathing muscles and can hide deterioration (clinical convention).",
+      "After thymectomy, follow the surgeon's wound or sternal precautions; pain and chest mechanics can limit breathing [r3].",
+      "After intravenous immunoglobulin or plasma exchange, check for headache, calf swelling, chest pain and line sites (clinical convention).",
       "Infections are the commonest trigger [r5]; postpone exercise when unwell.",
       "Check new antibiotics, magnesium and other medicines with the prescriber [r2].",
       "Avoid exhaustive or repeated maximal effort and overheating (clinical convention).",
@@ -283,7 +286,8 @@ export default {
     { id: "r8", citation: "Misra UK, Kalita J, Singh VK, et al. Rest or 30-min walk as exercise intervention (RESTOREX) in myasthenia gravis: a randomized controlled trial. Eur Neurol. 2021;84(3):168-174.", pmid: "33839731", doi: "10.1159/000513668", type: "rct", year: 2021 },
     { id: "r9", citation: "Birnbaum S, Porcher R, Portero P, et al. Home-based exercise in autoimmune myasthenia gravis: a randomized controlled trial. Neuromuscul Disord. 2021;31(8):726-735.", pmid: "34304969", doi: "10.1016/j.nmd.2021.05.002", type: "rct", year: 2021 },
     { id: "r10", citation: "Chang CL, Fang TP, Tsai HM, et al. Inspiratory muscle training and aerobic exercise for respiratory muscle strength in myasthenia gravis post-hospitalization- a randomized controlled trial. BMC Pulm Med. 2025;25(1):266.", pmid: "40426137", doi: "10.1186/s12890-025-03733-7", type: "rct", year: 2025 },
-    { id: "r11", citation: "Silva IS, Pedrosa R, Azevedo IG, et al. Respiratory muscle training in children and adults with neuromuscular disease. Cochrane Database Syst Rev. 2019;9(9):CD011711.", pmid: "31487757", doi: "10.1002/14651858.CD011711.pub2", type: "systematic-review", year: 2019 }
+    { id: "r11", citation: "Silva IS, Pedrosa R, Azevedo IG, et al. Respiratory muscle training in children and adults with neuromuscular disease. Cochrane Database Syst Rev. 2019;9(9):CD011711.", pmid: "31487757", doi: "10.1002/14651858.CD011711.pub2", type: "systematic-review", year: 2019 },
+    { id: "r12", citation: "Lawn ND, Fletcher DD, Henderson RD, et al. Anticipating mechanical ventilation in Guillain-Barré syndrome. Arch Neurol. 2001;58(6):893-898.", pmid: "11405803", doi: "10.1001/archneur.58.6.893", type: "cohort", year: 2001 }
   ],
 
   animation: {

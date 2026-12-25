@@ -68,7 +68,7 @@ export default {
   },
 
   pathophysiology: {
-    tissueDamage: "Removing tissue leaves a space that fills with serous fluid (seroma). Removing nodes and dividing lymph channels reduces the arm's drainage capacity; lymphoedema develops when the remaining pathways cannot cope, sometimes years later. Protein-rich fluid causes inflammation and later fibrosis and fat deposition.\n\nAxillary web syndrome (cording) is one or more tight, palpable bands from the armpit down the arm, thought to involve disrupted lymphatic and venous vessels; it limits abduction and often eases with time and movement [r5].",
+    tissueDamage: "Removing tissue leaves a space that fills with serous fluid (seroma). Removing nodes and dividing lymph channels reduces the arm's drainage capacity; lymphoedema develops when the remaining pathways cannot cope, sometimes years later. Protein-rich fluid causes inflammation and later fibrosis and fat deposition.\n\nAxillary web syndrome (cording) is one or more tight, palpable bands from the armpit down the arm that limit abduction. Disrupted lymphatic and venous channels are a proposed cause. Management ranges from reassurance that it will resolve to active physical therapy [r5].",
     structures: [
       { name: "Lymphatic system", effect: "Reduced transport capacity; risk of arm, breast or chest oedema" },
       { name: "Wound and flap", effect: "Haematoma, seroma, infection or skin necrosis" },
@@ -140,7 +140,7 @@ export default {
     functional: ["Dressing, hair care, reaching a shelf", "Walking or step capacity and fatigue"],
     specialTests: [
       { name: "Arm circumference or volume measurement", purpose: "Detect and monitor lymphoedema", procedure: "Measure both arms at marked levels, or by perometry, at baseline before surgery and at follow-up.", positive: "An increase relative to baseline and the other arm; thresholds differ between services (clinical convention).", refs: [] },
-      { name: "Abduction inspection for cording", purpose: "Identify axillary web syndrome", procedure: "Abduct the shoulder with elbow extended and look and feel along the axilla and medial arm.", positive: "A tight, visible or palpable band that limits movement [r5].", refs: ["r5"] }
+      { name: "Abduction inspection for cording", purpose: "Identify axillary web syndrome", procedure: "Abduct the shoulder with elbow extended and look and feel along the axilla and medial arm.", positive: "A tight, visible or palpable band that limits movement (clinical convention).", refs: [] }
     ],
     clinicalRules: [],
     outcomeMeasures: [
