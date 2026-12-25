@@ -9,9 +9,19 @@ from scene_engine import *
 A = Atlas(sys.argv[1]); CAT = json.load(open(sys.argv[2])); OUT = sys.argv[3]; ONLY = sys.argv[4:]
 B = {}
 _get = A.get
+def outward(V, F, k=24):
+    """Turn each connected tube so that its faces point away from the local centre line (some atlas vessels are inside-out)."""
+    e = np.concatenate([F[:, [0, 1]], F[:, [1, 2]]]); n, l = sparse.csgraph.connected_components(sparse.coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), (len(V),) * 2)); F = F.copy(); fl = l[F[:, 0]]
+    for j in np.unique(fl):
+        i = np.nonzero(fl == j)[0]; f = F[i]; P = V[l == j]; c = V[f].mean(1); nn = np.cross(V[f[:, 1]] - V[f[:, 0]], V[f[:, 2]] - V[f[:, 0]]); m = P[cKDTree(P).query(c, k=min(k, len(P)))[1]].mean(1)
+        if (nn * (c - m)).sum() < 0: F[i] = f[:, ::-1]
+    return F
+_band = band
+def band(*a, **k): V, F = _band(*a, **k); return V, outward(V, F)
 def get(name):
     """Atlas.get, but mirrored left-side meshes that were stored inside-out are turned the right way."""
     V, F, k = _get(name); base = name.partition("@")[0]
+    if base[0] in "CN" and "ventric" not in base and "atrium" not in base: return V, outward(V, F), k
     if base.endswith("_l"):
         vol = lambda V, F: (lambda W: np.einsum("ij,ij->i", W[F[:, 0]], np.cross(W[F[:, 1]], W[F[:, 2]])).sum())(V - V.mean(0))
         try: R = _get(name.replace("_l", "_r") if name.count("_l") == 1 else base[:-2] + "_r" + name[len(base):])
@@ -245,13 +255,13 @@ def axilla_lymph(s):
 # ---------------------------------------------------------------- leg
 @scene
 def leg_vessels(s):
-    s.add("femur", "S:femur", target=.4, maxf=8000); s.add("tibia", "S:tibia", target=.35, maxf=6000); s.add("fibula", "S:fibula", target=.3, maxf=4000)
+    s.add("femur", "S:femur", target=.4, maxf=8000, ghost=.5); s.add("tibia", "S:tibia", target=.35, maxf=6000, ghost=.5); s.add("fibula", "S:fibula", target=.3, maxf=4000)
     s.add("footBones", [n for n in names("S", "talus", "calcaneus", "navicular", "cuneiform", "cuboid", "metatarsal", "of_foot") if n.endswith("_r")], target=.25, maxf=14000)
     ve = lambda i, n, k, a, b, t=.1, m=5000, **q: s.add(i, n if isinstance(n, tuple) else ["C:" + x for x in n], kind=k, axis=(a, b), target=.25, maxf=m, thick=t, **q)
-    ve("femoralArtery", ["femoral_artery", "deep_femoral_artery"], "artery", v(-4.8, 90, 9), v(-6, 56, 4), .12); ve("poplitealArtery", ["popliteal_artery"], "artery", v(-6, 57, 4), v(-9, 37, 0), .12); ve("tibialArteries", ["anterior_tibial_artery", "posterior_tibial_artery", "fibular_artery", "dorsalis_pedis_artery", "medial_plantar_artery", "lateral_plantar_artery"], "artery", v(-9, 38, 0), v(-7, 3, 2), .1, 9000)
-    ve("femoralVein", ["femoral_vein", "deep_femoral_vein"], "vein", v(-6, 56, 4), v(-4.5, 88, 9), .12); ve("poplitealVein", ["popliteal_vein"], "vein", v(-9, 40, 0), v(-7, 57, 4), .12); ve("greatSaphenousVein", ["great_saphenous_vein", "dorsal_venous_arch_of_foot"], "vein", v(-4, 6, 3), v(-5, 85, 10), .12, 9000)
-    cv = geom("C:anterior_tibial_veins", "C:posterior_tibial_veins", "C:fibular_veins"); sol = A.get("M:soleus_muscle")[0]; mid = lambda y: sol[np.abs(sol[:, 1] - y) < 1.5].mean(0); sin = [band([mid(y - 5) + v(x, 0, .3), mid(y) + v(x * 1.2, 0, .1), mid(y + 5) + v(x * .5, 0, .5), v(-8.6, 38.5, -.4)], .75, .6, flare=0) for x, y in ((-1.4, 27), (.2, 29), (1.6, 26))]; V, F = join(cv, *sin); s.add("calfVeins", (V, F), kind="vein", axis=(v(-7, 5, 0), v(-8.6, 39, 0)), target=.25, maxf=12000, thick=.06)
-    s.add("calfMuscles", ["M:lateral_head_of_gastrocnemius", "M:medial_head_of_gastrocnemius", "M:soleus_muscle"], kind=None, axis=(v(-9, 46, -1), v(-8, 6, -2)), target=.4, maxf=10000, ghost=.42)
+    ve("femoralArtery", ["femoral_artery", "deep_femoral_artery"], "artery", v(-4.8, 90, 9), v(-6, 56, 4), .22); ve("poplitealArtery", ["popliteal_artery"], "artery", v(-6, 57, 4), v(-9, 37, 0), .2); ve("tibialArteries", ["anterior_tibial_artery", "posterior_tibial_artery", "fibular_artery", "dorsalis_pedis_artery", "medial_plantar_artery", "lateral_plantar_artery"], "artery", v(-9, 38, 0), v(-7, 3, 2), .18, 9000)
+    ve("femoralVein", ["femoral_vein", "deep_femoral_vein"], "vein", v(-6, 56, 4), v(-4.5, 88, 9), .22); ve("poplitealVein", ["popliteal_vein"], "vein", v(-9, 40, 0), v(-7, 57, 4), .2); ve("greatSaphenousVein", ["great_saphenous_vein", "dorsal_venous_arch_of_foot"], "vein", v(-4, 6, 3), v(-5, 85, 10), .2, 9000)
+    cv = geom("C:anterior_tibial_veins", "C:posterior_tibial_veins", "C:fibular_veins"); sol = A.get("M:soleus_muscle")[0]; mid = lambda y: sol[np.abs(sol[:, 1] - y) < 1.5].mean(0); sin = [band([mid(y - 5) + v(x, 0, .3), mid(y) + v(x * 1.2, 0, .1), mid(y + 5) + v(x * .5, 0, .5), v(-8.6, 38.5, -.4)], .75, .6, flare=0) for x, y in ((-1.4, 27), (.2, 29), (1.6, 26))]; V, F = join(cv, *sin); s.add("calfVeins", (V, F), kind="vein", axis=(v(-7, 5, 0), v(-8.6, 39, 0)), target=.25, maxf=12000, thick=.12)
+    s.add("calfMuscles", ["M:lateral_head_of_gastrocnemius", "M:medial_head_of_gastrocnemius", "M:soleus_muscle"], kind=None, axis=(v(-9, 46, -1), v(-8, 6, -2)), target=.4, maxf=10000, ghost=.3)
     N = cc("L:superomedial_superficial_inguinal_nodes", "L:superolateral_superficial_inguinal_nodes", "L:inferior_superficial_inguinal_nodes", "L:proximal_deep_inguinal_node", "L:intermediate_deep_inguinal_node"); K = []
     for c in N:
         if all(np.linalg.norm(c - q) > 1.3 for q in K): K.append(c)

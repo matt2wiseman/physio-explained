@@ -18,7 +18,7 @@ export default {
     { label: "Do not rely on", value: "Incentive spirometry: no clear evidence of benefit" },
     { label: "Deterioration", value: "Rising oxygen need or respiratory rate needs urgent medical review" }
   ],
-  overview: "Postoperative pulmonary complications (PPCs) are a group of lung problems after surgery, including respiratory infection, respiratory failure, atelectasis, pleural effusion, pneumothorax and aspiration. Perioperative research uses standard European definitions for these events [r1], but studies still define PPCs in different ways, which changes reported rates.\n\nPhysiotherapists screen risk, teach before surgery, get people moving, treat retained secretions and low lung volume, and recognise when someone needs more than physiotherapy.",
+  overview: "Postoperative pulmonary complications (PPCs) are a group of lung problems after surgery, including respiratory infection, respiratory failure, atelectasis, pleural effusion, pneumothorax, bronchospasm and aspiration. Perioperative research uses standard European definitions for these events [r1], but studies still define PPCs in different ways, which changes reported rates.\n\nPhysiotherapists screen risk, teach before surgery, get people moving, treat retained secretions and low lung volume, and recognise when someone needs more than physiotherapy.",
 
   epidemiology: {
     text: "In a population-based cohort of 2,464 surgical patients, 5% had at least one PPC, and 30-day mortality was 19.5% with a PPC against 0.5% without [r2]. Rates are higher after abdominal surgery: 11.7% across 255 trials [r3].",
@@ -142,7 +142,7 @@ export default {
         name: "Melbourne Group Scale",
         purpose: "Identify a likely PPC with bedside and routine test criteria",
         procedure: "Review temperature, white cell count or antibiotics, imaging, sputum, cultures, saturation, medical diagnosis and unit stay each day.",
-        positive: "A set number of criteria met on the same day (commonly four or more of eight; clinical convention).",
+        positive: "Four or more of the eight criteria met on the same postoperative day [r6].",
         refs: ["r6"]
       }
     ],
@@ -174,6 +174,7 @@ export default {
   redFlags: [
     "Saturation below the ordered target, rising oxygen need, very fast breathing or exhaustion: activate the rapid response team.",
     "New drowsiness or confusion, cyanosis or silent chest: urgent medical help.",
+    "New or worsening leg weakness or numbness, or severe back pain, with or after an epidural: do not stand; emergency anaesthetic review (clinical convention).",
     "Sudden breathlessness with chest pain, haemoptysis, collapse or calf swelling: possible embolism; stop activity and call for help.",
     "Fever with hypotension or a new fast heart rate: possible sepsis; escalate at once."
   ],
@@ -191,9 +192,9 @@ export default {
       { name: "Preoperative inspiratory muscle training", description: "Threshold training over days to weeks before cardiac or major abdominal surgery reduced atelectasis (RR 0.53) and pneumonia (RR 0.45), with blinding and publication bias concerns.", evidence: "moderate", recommendation: "consider", refs: ["r9"] },
       { name: "Early mobilisation", description: "Three abdominal surgery trials showed fewer PPCs (moderate certainty), though the dose is unclear.", evidence: "moderate", recommendation: "recommended", refs: ["r3"] },
       { name: "Deep breathing, huffing and supported cough", description: "For atelectasis and retained secretions; pooled breathing exercise trials showed benefit with low certainty.", evidence: "limited", recommendation: "consider", refs: ["r3"] },
-      { name: "Education and nursing bundle", description: "A before-after programme of education, breathing, oral care, getting out of bed and head-up positioning was followed by less pneumonia (2.6% to 1.6%).", evidence: "limited", recommendation: "consider", refs: ["r11"] },
+      { name: "Education and nursing bundle", description: "A before-after programme of education, incentive spirometry, coughing and deep breathing, oral care, getting out of bed and head-up positioning was followed by less pneumonia (2.6% to 1.6%).", evidence: "limited", recommendation: "consider", refs: ["r11"] },
       { name: "Incentive spirometry alone", description: "No statistically significant benefit over no treatment or other physiotherapy, with low-quality evidence.", evidence: "limited", recommendation: "not-recommended", refs: ["r10"] },
-      { name: "Routine CPAP for everyone", description: "Pooled trials showed no clear reduction in PPCs with CPAP. Keep positive pressure devices for selected people with a clear problem, after checking contraindications.", evidence: "limited", recommendation: "not-recommended", refs: ["r3"] }
+      { name: "Routine CPAP for everyone", description: "A trial of 4,793 people aged 50 or over after elective open major abdominal surgery found prophylactic CPAP did not reduce pneumonia, reintubation or death at 30 days (8.1% vs 8.2%) [r13]; pooled trials agree [r3]. Keep positive pressure for treating a clear problem, after checking contraindications and with surgical agreement after upper gastrointestinal surgery.", evidence: "moderate", recommendation: "not-recommended", refs: ["r13", "r3"] }
     ],
     education: [
       "Breathe deeply and cough as soon as you wake, even if it is sore.",
@@ -204,7 +205,7 @@ export default {
   },
 
   rehab: {
-    overview: "Screen and teach before surgery, then progress each day on observations, work of breathing and mobility. The aim is prevention; treatment intensity rises for a chest that is deteriorating, with early escalation.",
+    overview: "Screen and teach before surgery, then progress each day on observations, work of breathing and mobility. The aim is prevention; treatment intensity rises for a chest that is deteriorating, with early escalation. Dosages are clinical conventions.",
     stages: [
       {
         name: "Preoperative preparation",
@@ -290,12 +291,16 @@ export default {
     ],
     stopCriteria: [
       "Saturation below the ordered target despite oxygen, or a rising respiratory rate and exhaustion: stop and call the rapid response team (clinical convention; follow local policy)",
+      "In people at risk of carbon dioxide retention, use the prescribed lower saturation target (often 88–92%) and escalate new drowsiness (clinical convention; follow local policy)",
       "New hypotension, chest pain, new irregular or very fast pulse, or a fall in consciousness (clinical convention; follow local policy)",
       "Fresh blood in sputum, sudden pleuritic pain or one-sided breath sounds",
       "Dizziness or faintness on sitting or standing: return to lying or sitting and recheck"
     ],
     precautions: [
       "Do not use positive pressure (CPAP, IPPB, mask PEP) with an undrained pneumothorax, significant haemodynamic instability or recent oesophageal or gastric surgery without surgical approval (clinical convention; follow local policy)",
+      "Also get medical clearance before positive pressure with reduced consciousness or an unprotected airway, vomiting, ileus or bowel obstruction, or recent facial, skull base or upper airway surgery (clinical convention)",
+      "No nasal or pharyngeal suction after oesophageal, gastric or upper airway surgery without surgical approval; take care with anticoagulation and low platelets (clinical convention)",
+      "No percussion or vibration over fresh wounds or unstable ribs (clinical convention)",
       "Avoid head-down postural drainage after recent abdominal or chest surgery, with raised intracranial pressure or reflux risk (clinical convention)",
       "Keep chest drains below the chest and do not clamp them",
       "Check leg power and blood pressure before standing with an epidural",
@@ -315,7 +320,8 @@ export default {
     { id: "r9", citation: "Katsura M, Kuriyama A, Takeshima T, et al. Preoperative inspiratory muscle training for postoperative pulmonary complications in adults undergoing cardiac and major abdominal surgery. Cochrane Database Syst Rev. 2015;2015(10):CD010356.", pmid: "26436600", doi: "10.1002/14651858.CD010356.pub2", type: "systematic-review", year: 2015 },
     { id: "r10", citation: "do Nascimento Junior P, Módolo NS, Andrade S, et al. Incentive spirometry for prevention of postoperative pulmonary complications in upper abdominal surgery. Cochrane Database Syst Rev. 2014;2014(2):CD006058.", pmid: "24510642", doi: "10.1002/14651858.CD006058.pub3", type: "systematic-review", year: 2014 },
     { id: "r11", citation: "Cassidy MR, Rosenkranz P, McCabe K, et al. I COUGH: reducing postoperative pulmonary complications with a multidisciplinary patient care program. JAMA Surg. 2013;148(8):740-745.", pmid: "23740240", doi: "10.1001/jamasurg.2013.358", type: "cohort", year: 2013 },
-    { id: "r12", citation: "Jaber S, Lescot T, Futier E, et al. Effect of Noninvasive Ventilation on Tracheal Reintubation Among Patients With Hypoxemic Respiratory Failure Following Abdominal Surgery: A Randomized Clinical Trial. JAMA. 2016;315(13):1345-1353.", pmid: "26975890", doi: "10.1001/jama.2016.2706", type: "rct", year: 2016 }
+    { id: "r12", citation: "Jaber S, Lescot T, Futier E, et al. Effect of Noninvasive Ventilation on Tracheal Reintubation Among Patients With Hypoxemic Respiratory Failure Following Abdominal Surgery: A Randomized Clinical Trial. JAMA. 2016;315(13):1345-1353.", pmid: "26975890", doi: "10.1001/jama.2016.2706", type: "rct", year: 2016 },
+    { id: "r13", citation: "PRISM trial group. Postoperative continuous positive airway pressure to prevent pneumonia, re-intubation, and death after major abdominal surgery (PRISM): a multicentre, open-label, randomised, phase 3 trial. Lancet Respir Med. 2021;9(11):1221-1230.", pmid: "34153272", doi: "10.1016/S2213-2600(21)00089-8", type: "rct", year: 2021 }
   ],
 
   animation: {

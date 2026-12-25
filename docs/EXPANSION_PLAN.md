@@ -60,3 +60,6 @@ The 37 other unwritten musculoskeletal pages are NOT part of this request.
 - delirium 12 s: walking frame overlaps bed side and legs before standing
 - cerebral-palsy: white matter injury hardly visible beside the ventricles; "Early white matter injury" label should sit on it
 - heart-failure: "Congested lung veins" / "Pressure backs up" anchors point at right side
+- Audited: H3 (72 pages). H6 started
+- Written: C3 (audit running); C4 started
+- Written: N10 (audit running); N12 started

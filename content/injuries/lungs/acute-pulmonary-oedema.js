@@ -310,9 +310,10 @@ export default {
           { t: 3, do: "label", target: "pulmonaryVeins", text: "Pressure backs up" },
           { t: 4.6, do: "oedema", target: "rightLowerLobe", amount: 0.8, dur: 2 },
           { t: 4.6, do: "oedema", target: "leftLowerLobe", amount: 0.8, dur: 2 },
-          { t: 6.2, do: "label", target: "rightLowerLobe", text: "Fluid-filled bases" },
+          { t: 6.2, do: "label", target: "rightLowerLobe", at: "rightBase", text: "Fluid-filled bases" },
           { t: 7.6, do: "oedema", target: "rightMiddleLobe", amount: 0.5, dur: 1.6 },
-          { t: 7.8, do: "oedema", target: "leftUpperLobe", amount: 0.4, dur: 1.6 },
+          { t: 7.6, do: "oedema", target: "leftUpperLobe", amount: 0.5, dur: 1.6 },
+          { t: 7.6, do: "oedema", target: "rightUpperLobe", amount: 0.5, dur: 1.6 },
           { t: 9, do: "label", target: "diaphragm", text: "Works harder" }
         ],
         captions: [

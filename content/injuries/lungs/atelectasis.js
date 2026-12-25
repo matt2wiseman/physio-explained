@@ -312,11 +312,11 @@ export default {
         actions: [
           { t: 0, do: "breathe", target: "leftLowerLobe" },
           { t: 0.5, do: "label", target: "bronchialTree", text: "Airways" },
-          { t: 2, do: "plug", target: "bronchialTree", amount: 0.5, dur: 1.2 },
-          { t: 2.4, do: "label", target: "bronchialTree", text: "Mucus plug" },
-          { t: 3.6, do: "collapse", target: "rightLowerLobe", amount: 0.7, dur: 2.2 },
+          { t: 2, do: "plug", target: "bronchialTree", at: "rightLowerBronchus", amount: 0.8, dur: 1.2 },
+          { t: 2.4, do: "label", target: "bronchialTree", at: "rightLowerBronchus", text: "Mucus plug" },
+          { t: 3.6, do: "collapse", target: "rightLowerLobe", amount: 0.8, dur: 2.2 },
           { t: 5.8, do: "label", target: "rightLowerLobe", text: "Collapsed lobe" },
-          { t: 7.6, do: "clear", target: "bronchialTree", dur: 1.4 },
+          { t: 7.6, do: "clear", target: "bronchialTree", at: "rightLowerBronchus", dur: 1.4 },
           { t: 8.6, do: "recover", target: "rightLowerLobe", dur: 2 }
         ],
         captions: [

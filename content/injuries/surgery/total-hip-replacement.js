@@ -13,18 +13,19 @@ export default {
   summary: "The worn hip joint is replaced with a cup, liner, head and stem. Physiotherapy gets the person walking early and safely, manages surgical precautions and rebuilds strength.",
   keyFacts: [
     { label: "Longevity", value: "Registry data: about 58% of hip replacements still in place at 25 years" },
-    { label: "Posterior approach", value: "Current evidence does not support routine movement precautions to prevent dislocation" },
+    { label: "Posterior approach", value: "Trials in mainly first-time replacements do not support routine precautions; surgeon’s orders still govern" },
     { label: "First stand", value: "About 30% had orthostatic intolerance 4 hours after surgery in one study" },
     { label: "Return to sport", value: "Low and moderate impact sport often resumes by 7–12 months" },
     { label: "Red flags", value: "Calf swelling, breathlessness, fever or wound discharge, sudden pain with a shortened leg" }
   ],
-  overview: "A total hip replacement swaps the arthritic femoral head and socket for a prosthesis. It is a highly successful operation for pain and function, with very good long-term results [r1].\n\nPhysiotherapists prepare people before surgery, mobilise them on the day of surgery or the next, decide with the surgeon what movement limits apply, and progress strength and walking at home. Always follow the operation note: the surgical approach, fixation and any problems during surgery change the plan.",
+  overview: "A total hip replacement swaps the arthritic femoral head and socket for a prosthesis. It is a highly successful operation for pain and function, with very good long-term results [r1].\n\nPhysiotherapists prepare people before surgery, mobilise them on the day of surgery or the next, follow the surgeon’s orders on movement limits, and progress strength and walking at home. Always follow the operation note: the surgical approach, fixation and any problems during surgery change the plan.",
 
   epidemiology: {
     text: "Hip replacement is common and mostly done for osteoarthritis in older adults. A review of national registry data found that 57.9% of hip replacements were still in place at 25 years, compared with 77.6% in case series, which are more likely to be biased [r2]. Infection affects a small minority of joint replacements but matters greatly [r3].",
     riskFactors: {
       intrinsic: [
         "Obesity, diabetes, smoking and immunosuppression raise infection and wound risk (commonly reported; clinical convention)",
+        "Previous lumbar spinal fusion raises dislocation risk (relative risk about 2) [r15]",
         "Cognitive impairment, neuromuscular disease or a previous dislocation raise dislocation risk (clinical convention)",
         "Frailty and low strength before surgery slow recovery (modifiable)"
       ],
@@ -105,7 +106,7 @@ export default {
       { label: "Walking without aids", day: 42, note: "Often about 4–6 weeks; varies (clinical convention)" },
       { label: "Return to low-impact sport", day: 180, note: "Mean about 6 months in one review [r12]" }
     ],
-    returnToSport: "Most people can return to preoperative low and moderate impact sports between 7 and 12 months, with 82% of those who played resuming sport at a mean of 6 months; discuss risks of high-impact sport [r12]. Driving is often allowed after several weeks: follow surgeon and local licensing rules."
+    returnToSport: "Most people can return to preoperative low and moderate impact sports between 7 and 12 months, with 82% of those who played resuming sport at a mean of 6 months; discuss risks of high-impact sport [r12]. Driving is often allowed after several weeks (clinical convention): follow surgeon and local licensing rules."
   },
 
   clinicalPresentation: {
@@ -168,19 +169,22 @@ export default {
     "Sudden severe groin or hip pain, clunk, leg shortened or rotated, or cannot bear weight: do not move the person; call an ambulance or the medical team.",
     "Fever, spreading redness, wound discharge, wound edges opening or rising pain: contact the surgical team the same day; do not start new antibiotics first without advice.",
     "Swollen painful calf, sudden breathlessness, chest pain or haemoptysis: emergency assessment for VTE.",
-    "New foot drop, numbness or a cold pale foot: urgent surgical review."
+    "New foot drop, numbness or a cold pale foot: tell the surgical team immediately, not at the next round; do not mobilise until reviewed. A nerve or vessel may be compressed.",
+    "New thigh or groin pain on weight bearing, or sudden loss of the ability to weight bear, even without a fall: stop weight bearing and arrange same-day surgical review and X-ray for periprosthetic fracture (clinical convention).",
+    "Fever with low blood pressure, fast pulse or new confusion: possible sepsis; emergency escalation (clinical convention).",
+    "New or worsening leg weakness or numbness, severe back pain, or bladder or bowel change after a spinal or epidural: emergency anaesthetic review for spinal haematoma or abscess (clinical convention)."
   ],
 
   management: {
     principles: "Aim for early safe walking, simple clear advice and progressive strength. Base any movement limits on the surgeon's findings and current evidence, and do not add restrictions out of habit.",
     medical: [
-      { name: "Venous thromboembolism prophylaxis", description: "Drug, dose and duration set by the surgeon. In an Australian trial of hip and knee replacement, symptomatic VTE (mostly below-knee DVT) was 3.45% with aspirin and 1.82% with enoxaparin [r9].", evidence: "moderate", recommendation: "recommended", refs: ["r9"] },
+      { name: "Venous thromboembolism prophylaxis", description: "Drug, dose and duration set by the surgeon. In an Australian trial of hip and knee replacement, symptomatic VTE (mostly below-knee DVT) was 3.45% with aspirin and 1.82% with enoxaparin over 90 days [r9]. Guidelines and surgeons differ: follow the prescription.", evidence: "moderate", recommendation: "recommended", refs: ["r9"] },
       { name: "Enhanced recovery pathway", description: "Multimodal analgesia, fluids and early mobilising; reduces length of stay, with little effect on complications.", evidence: "moderate", recommendation: "recommended", refs: ["r11"] },
       { name: "Infection management", description: "Prompt surgical assessment; treatment may include washout, implant exchange and antibiotics [r3].", evidence: "moderate", recommendation: "recommended", refs: ["r3"] }
     ],
     physio: [
       { name: "Early mobilisation and gait training", description: "Same or next day, weight bearing as the surgeon allows, with a frame or crutches and progression to a stick. Part of enhanced recovery [r11].", evidence: "moderate", recommendation: "recommended", refs: ["r11"] },
-      { name: "Routine posterior hip precautions", description: "Meta-analyses and a 1,133-person randomised trial found no clear reduction in dislocation [r4,r5,r6]. Use individually when the surgeon asks, or for high-risk hips.", evidence: "limited", recommendation: "not-recommended", refs: ["r4", "r5", "r6"] },
+      { name: "Routine posterior hip precautions", description: "In mainly primary (first-time) posterior replacements, meta-analyses and a 1,133-person randomised trial with capsular repair found no clear reduction in dislocation [r4,r5,r6]. This does not show that precautions are unnecessary after revision or fracture surgery, with spinal fusion [r15], cognitive impairment, neuromuscular disease or previous dislocation. Surgeon’s orders govern: never drop an ordered precaution without their agreement.", evidence: "limited", recommendation: "not-recommended", refs: ["r4", "r5", "r6"] },
       { name: "Falls prevention", description: "Falls caused the largest share (24%) of dislocations recorded in one review, so train balance, gait aid use and home safety.", evidence: "expert-opinion", recommendation: "recommended", refs: ["r4"] },
       { name: "Home or supervised exercise after discharge", description: "Progressive strength and walking. Trials found exercise programmes added no benefit on self-reported function over usual care [r8], so tailor supervision to need.", evidence: "moderate", recommendation: "consider", refs: ["r8"] },
       { name: "Preoperative exercise", description: "Trials for hip replacement are few and contradictory [r13], and one review found very low certainty of benefit [r8]. Education and fitness are still reasonable.", evidence: "very-limited", recommendation: "consider", refs: ["r8", "r13"] },
@@ -213,7 +217,7 @@ export default {
         name: "Hospital",
         timeframe: "Days 0–3",
         goals: ["First stand and walk safely", "Independent transfers", "Ready for home"],
-        precautions: ["Check blood pressure, symptoms, leg power and sensation before standing", "Follow weight-bearing and approach orders", "Support the leg over the bed edge as needed"],
+        precautions: ["Check blood pressure, symptoms, leg power and sensation before standing", "Follow weight-bearing and approach orders", "First stand with help and a frame (clinical convention)", "Support the leg over the bed edge as needed"],
         exercises: [
           { name: "Ankle pumps", dosage: "10 each waking hour", figure: { pose: "ex-bed-ankle-pump", view: "lateral", props: ["hospital-bed"] } },
           { name: "Quadriceps set", dosage: "10 × 5 s, several times a day", figure: { pose: "ex-quad-set", view: "lateral" } },
@@ -227,7 +231,7 @@ export default {
         name: "Early home recovery",
         timeframe: "Weeks 1–6",
         goals: ["Walk further with less aid", "Restore comfortable range", "Self-manage swelling and pain"],
-        precautions: ["Stop for sharp pain, clunking or wound change", "Surgeon-specific movement limits"],
+        precautions: ["Stop for sharp pain, clunking or wound change", "Surgeon-specific movement limits", "After a lateral approach or trochanteric osteotomy, confirm when active or resisted abduction may start (clinical convention)"],
         exercises: [
           { name: "Walking", dosage: "Build to 20–30 minutes daily" },
           { name: "Standing hip abduction and extension", dosage: "2–3 × 10, daily", figure: { pose: "ex-hip-abduction-standing", view: "lateral" } },
@@ -278,15 +282,17 @@ export default {
     stopCriteria: [
       "Dizziness, pallor, nausea, sweating or blurred vision on standing: sit or lie and recheck observations [r10]",
       "Marked blood pressure fall, chest pain, new irregular pulse or breathlessness: stop and call the nurse or rapid response team (clinical convention; follow local policy)",
-      "Sudden severe hip pain, deformity or inability to bear weight: do not move; call the team",
+      "Sudden severe hip pain, clunk, deformity or inability to bear weight: do not move or try to relocate the hip; call the team and keep nil by mouth until assessed (clinical convention)",
+      "New calf or thigh pain or swelling: stop, do not massage or exercise the limb, and get it assessed before mobilising further (clinical convention)",
       "Knee buckling, or numb or weak leg from a block: do not walk until reassessed",
       "Heavy wound bleeding or discharge, or wound edges opening: cover and call the team"
     ],
     precautions: [
-      "After a posterior approach, the classic limits are no hip flexion past 90°, no crossing midline and no internal rotation [r6]; apply only if ordered or high risk",
+      "The surgeon’s written orders govern. Where none are recorded, or for a high-risk hip (revision, fracture, spinal fusion, cognitive impairment, previous dislocation), ask before the first session",
+      "After a posterior approach, the classic limits are no hip flexion past 90°, no adduction past midline and no internal rotation [r6]",
       "Lateral approach: protect abductor repair; anterior approach: avoid forced extension with external rotation (clinical convention)",
       "Obey weight-bearing orders, especially after revision, fracture or intraoperative crack",
-      "Femoral blocks can weaken the quadriceps and raise fall risk; adductor canal blocks spare more strength, but check before walking (clinical convention)",
+      "Femoral and fascia iliaca blocks can weaken the quadriceps and raise fall risk; check leg power before every first walk (clinical convention)",
       "Wound and infection control; no massage or heat over the fresh wound"
     ]
   },
@@ -305,7 +311,8 @@ export default {
     { id: "r11", citation: "Morrell AT, Layon DR, Scott MJ, et al. Enhanced Recovery After Primary Total Hip and Knee Arthroplasty: A Systematic Review. J Bone Joint Surg Am. 2021;103(20):1938-1947.", pmid: "34166275", doi: "10.2106/JBJS.20.02169", type: "systematic-review", year: 2021 },
     { id: "r12", citation: "Sowers CB, Carrero AC, Cyrus JW, et al. Return to Sports After Total Hip Arthroplasty: An Umbrella Review for Consensus Guidelines. Am J Sports Med. 2023;51(1):271-278.", pmid: "34668788", doi: "10.1177/03635465211045698", type: "systematic-review", year: 2023 },
     { id: "r13", citation: "Adebero T, Omana H, Somerville L, et al. Effectiveness of prehabilitation on outcomes following total knee and hip arthroplasty for osteoarthritis: a systematic review and meta-analysis of randomized controlled trials. Disabil Rehabil. 2024;46(24):5771-5790.", pmid: "38349251", doi: "10.1080/09638288.2024.2313128", type: "meta-analysis", year: 2024 },
-    { id: "r14", citation: "Qu H, Zhen Q, Li H, et al. Effects of Balance and Proprioceptive Training on Rehabilitation After Total Knee and Total Hip Replacement: A Systematic Review and Meta-Analysis. J Aging Phys Act. 2026;34(1):82-90.", pmid: "40957586", doi: "10.1123/japa.2024-0390", type: "meta-analysis", year: 2026 }
+    { id: "r14", citation: "Qu H, Zhen Q, Li H, et al. Effects of Balance and Proprioceptive Training on Rehabilitation After Total Knee and Total Hip Replacement: A Systematic Review and Meta-Analysis. J Aging Phys Act. 2026;34(1):82-90.", pmid: "40957586", doi: "10.1123/japa.2024-0390", type: "meta-analysis", year: 2026 },
+    { id: "r15", citation: "An VVG, Phan K, Sivakumar BS, et al. Prior Lumbar Spinal Fusion is Associated With an Increased Risk of Dislocation and Revision in Total Hip Arthroplasty: A Meta-Analysis. J Arthroplasty. 2018;33(1):297-300.", pmid: "28974376", doi: "10.1016/j.arth.2017.08.040", type: "meta-analysis", year: 2018 }
   ],
 
   animation: {

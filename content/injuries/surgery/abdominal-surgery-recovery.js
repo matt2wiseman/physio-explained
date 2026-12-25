@@ -106,7 +106,7 @@ export default {
     milestones: [
       { label: "Out of bed", day: 0, note: "Day of surgery or next morning when stable (clinical convention)" },
       { label: "Walking the ward", day: 2, note: "Clinical convention" },
-      { label: "Heavier lifting often discussed", day: 42, note: "Most surveyed surgeons advised 6 weeks after open surgery [r11]" }
+      { label: "Heavier lifting often discussed", day: 42, note: "53% of surveyed surgeons advised 6 weeks after open surgery [r11]" }
     ],
     returnToSport: "Walking starts in hospital. Desk work often resumes within weeks; heavy manual work and vigorous sport usually wait until at least 6 weeks after open surgery and the surgeon agrees. Surgeon advice varies widely [r11]."
   },
@@ -202,8 +202,11 @@ export default {
   ],
 
   redFlags: [
-    "Wound edges parting, sudden gush of pink fluid or bowel visible: lie the person down, cover with a saline-moistened sterile dressing, do not push anything back, and call the surgical team or rapid response urgently.",
-    "New severe or rising abdominal pain, fever, fast heart rate, low blood pressure or confusion: possible leak, bleeding or sepsis. Stop and escalate.",
+    "Wound edges parting, sudden gush of pink fluid or bowel visible: lie the person down with knees bent, cover with a saline-moistened sterile dressing, do not push anything back, keep nil by mouth, stay with them and call the surgical team or rapid response urgently (clinical convention).",
+    "New severe or rising abdominal pain, fever, fast or newly irregular heart rate, low blood pressure or confusion: possible leak, bleeding or sepsis. Stop and escalate.",
+    "Vomiting, increasing distension, or bile-like, cloudy or faecal drain fluid: possible ileus, obstruction or leak; stop, sit the person up or turn them on their side and tell the surgical team (clinical convention).",
+    "Dusky, purple or black stoma: urgent surgical review (clinical convention).",
+    "New or worsening leg weakness or numbness, severe back pain, or bladder or bowel change with or after an epidural: emergency anaesthetic review for spinal haematoma or abscess (clinical convention).",
     "Sudden breathlessness, chest pain, haemoptysis, collapse, or a swollen calf: possible VTE. Activate the rapid response team or call an ambulance.",
     "Fresh blood in drains or dressings, black stools or vomiting blood: urgent surgical review."
   ],
@@ -216,12 +219,13 @@ export default {
       { name: "Extended low molecular weight heparin", description: "Continuing injections after discharge (the review studied 14 days or more) reduced VTE without more bleeding in trials [r9]; a recent cohort found very low event rates and uncertain benefit [r10].", evidence: "conflicting", recommendation: "consider", refs: ["r9", "r10"] }
     ],
     physio: [
-      { name: "Preoperative education and breathing exercise training", description: "A 30-minute session within 6 weeks before elective open upper abdominal surgery, teaching why to walk early and to breathe deeply as soon as awake, halved PPCs (number needed to treat 7) [r4]. Pooled patient data from two trials found 47% lower odds [r5].", evidence: "strong", recommendation: "recommended", refs: ["r4", "r5"] },
+      { name: "Preoperative education and breathing exercise training", description: "A 30-minute session within 6 weeks before elective open upper abdominal surgery, teaching why to walk early and to breathe deeply as soon as awake, halved PPCs (number needed to treat 7); both groups also had standardised early walking [r4]. Pooled patient data from two trials found 47% lower odds [r5].", evidence: "strong", recommendation: "recommended", refs: ["r4", "r5"] },
       { name: "Early mobilisation", description: "Walk within about 24 hours when safe. Three trials showed fewer PPCs [r3], but reviews of elective and emergency surgery rate the wider evidence as poor or very low certainty [r12,r13].", evidence: "moderate", recommendation: "recommended", refs: ["r3", "r12", "r13"] },
       { name: "Breathing exercises after surgery", description: "Deep breaths, holds and supported huff or cough, especially for higher-risk people. Pooled trials favour breathing exercises, with low certainty [r3].", evidence: "limited", recommendation: "consider", refs: ["r3"] },
       { name: "Multimodal prehabilitation", description: "Aerobic, strength and breathing training with nutrition and psychological support over weeks before surgery. Reduces overall complications modestly, with very varied programmes [r14,r15].", evidence: "moderate", recommendation: "consider", refs: ["r14", "r15"] },
       { name: "Incentive spirometry as an add-on", description: "A pooled estimate did not clearly show fewer PPCs [r3]. Do not use it in place of walking or breathing training.", evidence: "limited", recommendation: "not-recommended", refs: ["r3"] },
-      { name: "Routine blanket lifting bans", description: "Restrictions vary widely and are rarely evidence based [r11]. Follow the surgeon's limits, then progress by comfort and wound checks.", evidence: "expert-opinion", recommendation: "consider", refs: [] }
+      { name: "Individualised lifting and activity advice", description: "Blanket restrictions vary widely and have little evidence behind them [r11]. Follow the surgeon's limits, then progress by comfort and wound checks.", evidence: "expert-opinion", recommendation: "consider", refs: ["r11"] },
+      { name: "Intensive physiotherapy after emergency laparotomy", description: "Twice-daily coached breathing and 30 minutes of daily supervised exercise was feasible and safe in a 50-person pilot; whether it prevents complications is not yet established [r16].", evidence: "very-limited", recommendation: "consider", refs: ["r16"] }
     ],
     education: [
       "Start your deep breaths as soon as you wake, and keep doing them.",
@@ -233,7 +237,7 @@ export default {
   },
 
   rehab: {
-    overview: "Progress on criteria: stable observations, controlled pain, safe transfers and a healing wound. Intensity is guided by breathlessness and exertion ratings (clinical convention).",
+    overview: "Progress on criteria: stable observations, controlled pain, safe transfers and a healing wound. Intensity is guided by breathlessness and exertion ratings. Dosages are clinical conventions.",
     stages: [
       {
         name: "Before surgery",
@@ -270,7 +274,7 @@ export default {
         exercises: [
           { name: "Walking", dosage: "Build towards 30 minutes a day, able to talk" },
           { name: "Sit-to-stand", dosage: "2–3 × 8–12, daily", figure: { pose: "ex-sit-to-stand", view: "lateral", props: ["chair"] } },
-          { name: "Gentle abdominal setting with breathing", dosage: "10 slow repetitions, 2 times a day, no breath-holding", figure: { pose: "ex-dead-bug", view: "lateral", props: ["mat"] } },
+          { name: "Gentle abdominal setting with breathing", dosage: "10 slow repetitions, 2 times a day, no breath-holding", figure: { pose: "ex-deep-breathing", view: "lateral", props: ["chair"] } },
           { name: "Step-ups", dosage: "2 × 8 each leg", figure: { pose: "ex-step-up", view: "lateral", props: ["box"] } }
         ],
         progressionCriteria: ["Wound healed without infection", "Walks 20–30 minutes", "Pain settles within a day of activity"]
@@ -322,14 +326,16 @@ export default {
       "Dizziness, pallor, sweating, nausea or blurred vision on sitting or standing: sit or lie the person down and recheck observations [r6,r7]",
       "Marked blood pressure fall, new irregular or fast pulse, chest pain or falling saturation: stop and call the nurse or rapid response team (clinical convention; follow local policy)",
       "Wound separation, new bleeding or a sudden change in drain output: stop, cover the wound and call the surgical team",
-      "New leg weakness or numbness with an epidural: do not stand; contact the anaesthetic or pain team urgently (clinical convention; follow local policy)",
-      "Sudden breathlessness, chest pain or collapse: activate the emergency response"
+      "New leg weakness or numbness, or severe back pain, with or after an epidural: do not stand; contact the anaesthetic or pain team urgently (clinical convention; follow local policy)",
+      "Unusual sleepiness, slow breathing or falling saturation with epidural or other opioids: stop and escalate (clinical convention; follow local policy)",
+      "Sudden breathlessness, chest pain or collapse: activate the emergency response",
+      "New calf or thigh pain or swelling: do not massage or exercise the limb until assessed (clinical convention)"
     ],
     precautions: [
       "Support the wound for coughing and log roll for getting up; avoid straining and breath-holding",
       "Do not stand someone with motor block; use two staff and a frame for the first stand with an epidural (clinical convention)",
       "Keep drains and catheter bag below the body and lines untangled; check whether suction drains may be disconnected to walk",
-      "Do not apply positive pressure or vigorous manoeuvres after oesophageal or gastric surgery, or with an undrained pneumothorax, without surgical agreement (clinical convention; follow local policy)",
+      "Do not apply positive pressure, nasal or pharyngeal suction or vigorous manoeuvres after oesophageal, gastric or other upper gastrointestinal joins, or with an undrained pneumothorax, without surgical agreement (clinical convention; follow local policy)",
       "Check epidural catheter removal timing against anticoagulant doses with the nursing team (clinical convention; follow local policy)",
       "Hand hygiene, contact precautions and stoma care"
     ]
@@ -350,7 +356,8 @@ export default {
     { id: "r12", citation: "Castelino T, Fiore JF, Niculiseanu P, et al. The effect of early mobilization protocols on postoperative outcomes following abdominal and thoracic surgery: A systematic review. Surgery. 2016;159(4):991-1003.", pmid: "26804821", doi: "10.1016/j.surg.2015.11.029", type: "systematic-review", year: 2016 },
     { id: "r13", citation: "Torfadóttir MS, Degett TH, Olsen IH, et al. The Effect of Early Mobilization as Part of Enhanced Recovery After Surgery on Postoperative Outcomes After Emergency Abdominal Surgery: A Systematic Review and Meta-Analysis. World J Surg. 2026;50(5):1228-1237.", pmid: "41903160", doi: "10.1002/wjs.70334", type: "meta-analysis", year: 2026 },
     { id: "r14", citation: "Jain SR, Kandarpa VL, Yaow CYL, et al. The Role and Effect of Multimodal Prehabilitation Before Major Abdominal Surgery: A Systemic Review and Meta-Analysis. World J Surg. 2023;47(1):86-102.", pmid: "36184673", doi: "10.1007/s00268-022-06761-0", type: "meta-analysis", year: 2023 },
-    { id: "r15", citation: "Skořepa P, Ford KL, Alsuwaylihi A, et al. The impact of prehabilitation on outcomes in frail and high-risk patients undergoing major abdominal surgery: A systematic review and meta-analysis. Clin Nutr. 2024;43(3):629-648.", pmid: "38306891", doi: "10.1016/j.clnu.2024.01.020", type: "meta-analysis", year: 2024 }
+    { id: "r15", citation: "Skořepa P, Ford KL, Alsuwaylihi A, et al. The impact of prehabilitation on outcomes in frail and high-risk patients undergoing major abdominal surgery: A systematic review and meta-analysis. Clin Nutr. 2024;43(3):629-648.", pmid: "38306891", doi: "10.1016/j.clnu.2024.01.020", type: "meta-analysis", year: 2024 },
+    { id: "r16", citation: "Boden I, Sullivan K, Hackett C, et al. Intensive physical therapy after emergency laparotomy: Pilot phase of the Incidence of Complications following Emergency Abdominal surgery Get Exercising randomized controlled trial. J Trauma Acute Care Surg. 2022;92(6):1020-1030.", pmid: "35609291", doi: "10.1097/TA.0000000000003542", type: "rct", year: 2022 }
   ],
 
   animation: {

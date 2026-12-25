@@ -162,24 +162,28 @@ export default {
     "Swollen painful calf, sudden breathlessness, chest pain or haemoptysis: emergency assessment for VTE.",
     "Fever, spreading redness, wound discharge, wound edges opening or rising pain: contact the surgical team the same day.",
     "Sudden inability to lift the straight leg, a fall with deformity or inability to weight bear: urgent surgical review.",
-    "New foot drop, a cold pale foot, or severe tense calf pain out of proportion: emergency (possible nerve, vessel or compartment problem)."
+    "New foot drop, a cold pale foot, or severe tense calf pain out of proportion: emergency (possible nerve, vessel or compartment problem). Tell the surgeon immediately; they may ask for tight dressings to be loosened and the knee to be flexed (clinical convention).",
+    "New severe pain or inability to weight bear, even without a fall: stop weight bearing and arrange same-day surgical review and X-ray for periprosthetic fracture (clinical convention).",
+    "Fever with low blood pressure, fast pulse or new confusion: possible sepsis; emergency escalation (clinical convention).",
+    "New or worsening leg weakness or numbness, severe back pain, or bladder or bowel change after a spinal or epidural: emergency anaesthetic review for spinal haematoma or abscess (clinical convention).",
+    "Flexion stalled or falling, for example well under 90° at about 6 weeks: contact the surgeon promptly, as timing matters for manipulation (clinical convention) [r10]."
   ],
 
   management: {
     principles: "Start early, restore extension and flexion, wake up and then strongly load the quadriceps, and pace by swelling and pain. Keep expectations honest.",
     medical: [
-      { name: "Venous thromboembolism prophylaxis", description: "Drug and duration set by the surgeon. In an Australian trial of hip and knee replacement, symptomatic VTE was 3.45% with aspirin and 1.82% with enoxaparin [r4].", evidence: "moderate", recommendation: "recommended", refs: ["r4"] },
+      { name: "Venous thromboembolism prophylaxis", description: "Drug and duration set by the surgeon. In an Australian trial of hip and knee replacement, symptomatic VTE (mostly below-knee DVT) was 3.45% with aspirin and 1.82% with enoxaparin over 90 days [r4]. Guidelines and surgeons differ: follow the prescription.", evidence: "moderate", recommendation: "recommended", refs: ["r4"] },
       { name: "Multimodal analgesia and regional block", description: "Adductor canal blocks preserve more quadriceps strength than femoral nerve blocks in trials [r8].", evidence: "moderate", recommendation: "recommended", refs: ["r8"] },
       { name: "Enhanced recovery pathway", description: "Reduces length of stay with little effect on complications.", evidence: "moderate", recommendation: "recommended", refs: ["r9"] },
-      { name: "Manipulation under anaesthetic", description: "Surgeon option for persistent stiffness; early manipulation gave greater gains in flexion than late in mostly observational data.", evidence: "limited", recommendation: "consider", refs: ["r10"] }
+      { name: "Manipulation under anaesthetic", description: "Surgeon option for persistent stiffness; in mostly observational data, early manipulation (often within 3 months) gave larger flexion gains and fewer complications than late, with similar final flexion.", evidence: "limited", recommendation: "consider", refs: ["r10"] }
     ],
     physio: [
       { name: "Early mobility and gait training", description: "Start within 24 hours and before discharge; walking aid, stairs and transfers.", evidence: "limited", recommendation: "recommended", refs: ["r2"] },
       { name: "High-intensity progressive strengthening", description: "Guideline advises starting in the first 7 days, progressed to response.", evidence: "moderate", recommendation: "recommended", refs: ["r2"] },
-      { name: "Neuromuscular electrical stimulation", description: "Adds to quadriceps strength after surgery, although clinical importance is uncertain [r11,r2].", evidence: "moderate", recommendation: "recommended", refs: ["r11", "r2"] },
+      { name: "Neuromuscular electrical stimulation", description: "Adds to quadriceps strength after surgery, although clinical importance is uncertain [r11,r2]. Not with a pacemaker or defibrillator without clearance, over an unhealed wound, or on a limb with suspected DVT (clinical convention).", evidence: "moderate", recommendation: "recommended", refs: ["r11", "r2"] },
       { name: "Balance, gait and movement symmetry training", description: "Guideline includes motor function training; a meta-analysis found balance training not superior to conventional training overall [r12].", evidence: "moderate", recommendation: "recommended", refs: ["r2", "r12"] },
-      { name: "Cryotherapy", description: "Small early reductions in pain and better range; ice packs did as well as cold-flow devices.", evidence: "moderate", recommendation: "recommended", refs: ["r13", "r2"] },
-      { name: "Continuous passive motion", description: "No clinically important effect on flexion, pain or function; not for uncomplicated replacement.", evidence: "strong", recommendation: "not-recommended", refs: ["r14", "r2"] },
+      { name: "Cryotherapy", description: "Small early reductions in pain and better range; ice packs did as well as cold-flow devices. Protect and check the skin, especially while a block or spinal leaves sensation reduced, and take care with vascular disease (clinical convention).", evidence: "moderate", recommendation: "recommended", refs: ["r13", "r2"] },
+      { name: "Continuous passive motion", description: "No clinically important effect on flexion, pain or function; not for uncomplicated replacement.", evidence: "moderate", recommendation: "not-recommended", refs: ["r14", "r2"] },
       { name: "Preoperative exercise", description: "Guideline advises it; a later review found benefits but high risk of bias in most trials.", evidence: "limited", recommendation: "consider", refs: ["r2", "r15"] },
       { name: "Home program versus inpatient rehabilitation", description: "After uncomplicated surgery, 10 days of inpatient rehabilitation added no mobility benefit over a monitored home program.", evidence: "moderate", recommendation: "recommended", refs: ["r16"] }
     ],
@@ -210,7 +214,7 @@ export default {
         name: "Hospital",
         timeframe: "Days 0–3",
         goals: ["First stand and walk safely", "Activate the quadriceps", "Begin range of movement"],
-        precautions: ["Check blood pressure, symptoms, leg power and sensation before standing", "Do not walk with a buckling knee from a block; use knee support if advised"],
+        precautions: ["Check blood pressure, symptoms, leg power and sensation before standing", "Do not walk with a buckling knee from a block; use knee support if advised", "First stand with help and a frame (clinical convention)", "If the extensor mechanism or a ligament was repaired, do straight leg raise, extension loading and flexion only as ordered"],
         exercises: [
           { name: "Ankle pumps", dosage: "10 each waking hour", figure: { pose: "ex-bed-ankle-pump", view: "lateral", props: ["hospital-bed"] } },
           { name: "Quadriceps set", dosage: "10 × 5 s, hourly while awake", figure: { pose: "ex-quad-set", view: "lateral" } },
@@ -260,7 +264,7 @@ export default {
     "Loss of extension is easy to miss and hard to regain; check it every session",
     "A quadriceps that will not switch on needs activation work and load, not just walking",
     "Flexion that stalls or falls needs early surgical discussion, not months of forcing",
-    "Do not put a pillow under the knee to hold it bent for long periods once swelling allows"
+    "Do not leave a pillow under the knee as a habit: it risks losing extension (clinical convention)"
   ],
   related: ["total-hip-replacement", "deep-vein-thrombosis", "pulmonary-embolism", "complex-regional-pain-syndrome", "common-peroneal-nerve-injury", "patellar-tendon-rupture"],
 
@@ -277,12 +281,14 @@ export default {
       "Marked blood pressure fall, chest pain, new irregular pulse or breathlessness: stop and escalate (clinical convention; follow local policy)",
       "Knee buckling or numb, weak leg from a block",
       "Wound edges opening or heavy bleeding",
-      "Sudden pop, deformity or loss of straight leg raise"
+      "Sudden pop, deformity or loss of straight leg raise",
+      "New calf pain or swelling: do not massage or exercise the limb until assessed (clinical convention)",
+      "New foot drop or altered sensation: stop and tell the surgeon immediately"
     ],
     precautions: [
       "Follow surgeon weight-bearing and range orders",
-      "If advised, resting in 30–90° flexion early can reduce blood loss and swelling [r2]; also restore full extension",
-      "Watch for wound tension with forced flexion",
+      "Resting with the knee in some flexion (30–90°) in the first 7 days may reduce blood loss and swelling [r2]. Use it only if local or surgeon practice allows, alternate with full-extension resting and check heel skin (clinical convention)",
+      "Do not force passive flexion; stop for sudden pain or wound tension or opening (clinical convention)",
       "Fall precautions while sensation or quadriceps power is reduced"
     ]
   },
