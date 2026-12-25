@@ -21,7 +21,7 @@ for (const id of ids) {
   const c = catalogue.find((x) => x.id === id);
   const f = c && join(ROOT, "content/injuries", c.region, id + ".js");
   if (f && existsSync(f)) {
-    try { const inj = (await import(pathToFileURL(f).href + "?t=" + Date.now())).default; writeFileSync(join(ROOT, "data/injuries", id + ".json"), JSON.stringify(inj)); }
+    try { const inj = (await import(pathToFileURL(f).href + "?t=" + Date.now())).default; const out = join(ROOT, "data/injuries", id + ".json"), was = existsSync(out) ? JSON.parse(readFileSync(out, "utf8")) : {}; writeFileSync(out, JSON.stringify({ ...inj, bodyArea: was.bodyArea, categories: was.categories })); /* keeps the two fields only the full build adds */ }
     catch (e) { console.error(`${id}: could not import content file: ${e.message}`); }
   }
 }
