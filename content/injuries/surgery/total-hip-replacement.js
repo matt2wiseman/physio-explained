@@ -322,8 +322,8 @@ export default {
         type: "moi", label: "Before and after", duration: 7, view: "lateral", environment: "hospital-ward",
         actors: [{ id: "person", kit: "patient-older" }],
         keyframes: [
-          { t: 0, pose: "stick-walk", root: { x: -60 } },
-          { t: 2.0, pose: "stick-walk", root: { x: -20 } },
+          { t: 0, pose: "walk-heel-strike", root: { x: -60 } },
+          { t: 2.0, pose: "walk-push-off", root: { x: -20 } },
           { t: 4.0, pose: "stand", root: { x: 0 } },
           { t: 5.0, pose: "frame-walk-r", root: { x: 10 } },
           { t: 6.5, pose: "frame-walk-l", root: { x: 40 } }
@@ -341,21 +341,25 @@ export default {
         type: "closeup", label: "The new joint", duration: 10, scene: "hip-replacement",
         actions: [
           { t: 0, do: "degenerate", target: "acetabularCartilage" },
-          { t: 0.4, do: "label", target: "acetabularCartilage", text: "Worn cartilage" },
+          { t: 0.2, do: "bruise", target: "femoralHead", at: "jointCentre" },
+          { t: 0.4, do: "label", target: "acetabularCartilage", at: "jointCentre", text: "Worn joint surfaces" },
           { t: 2.0, do: "hide", target: "femoralHead" },
           { t: 2.0, do: "fade", target: "acetabularCartilage", to: 0 },
+          { t: 2.2, do: "label", target: "femur", at: "neckCut", text: "Head removed" },
           { t: 3.0, do: "show", target: "cup" },
           { t: 3.0, do: "insert", target: "cup" },
+          { t: 3.4, do: "label", target: "cup", text: "Cup in the pelvis" },
           { t: 3.8, do: "show", target: "liner" },
           { t: 3.8, do: "insert", target: "liner" },
+          { t: 4.4, do: "fade", target: "femur", to: 0.35, dur: 0.8 },
           { t: 4.6, do: "show", target: "stem" },
           { t: 4.6, do: "insert", target: "stem" },
+          { t: 5.0, do: "label", target: "stem", text: "Stem in the femur" },
           { t: 5.4, do: "show", target: "headImplant" },
           { t: 5.4, do: "insert", target: "headImplant" },
-          { t: 6.6, do: "label", target: "stem", text: "Stem in the femur" },
-          { t: 7.0, do: "label", target: "cup", text: "Cup in the pelvis" },
+          { t: 6.2, do: "label", target: "headImplant", text: "New ball" },
           { t: 8.2, do: "highlight", target: "gluteusMedius" },
-          { t: 8.4, do: "label", target: "gluteusMedius", text: "Strengthen abductors" }
+          { t: 8.4, do: "label", target: "gluteusMedius", at: "greaterTrochanter", text: "Strengthen abductors" }
         ],
         captions: [
           { t: 0, text: "Osteoarthritis has worn the joint surfaces." },

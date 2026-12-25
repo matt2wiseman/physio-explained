@@ -340,16 +340,18 @@ export default {
         actors: [{ id: "person", kit: "older-adult" }],
         keyframes: [
           { t: 0, actor: "person", pose: "sit", root: { x: 0 } },
-          { t: 1.6, actor: "person", pose: "sit-to-stand", root: { x: 0 } },
-          { t: 3.0, actor: "person", pose: "stand", root: { x: 0 } },
-          { t: 4.0, actor: "person", pose: "dizzy-sway", root: { x: -4 } },
-          { t: 5.3, actor: "person", pose: "fall-backward", root: { x: -18 }, ease: "in" },
-          { t: 7, actor: "person", pose: "fall-backward", root: { x: -18 } }
+          { t: 1.4, actor: "person", pose: "sit-to-stand", root: { x: 0 } },
+          { t: 2.2, actor: "person", pose: "stand", root: { x: 0 } },
+          { t: 3.0, actor: "person", pose: "walk-heel-strike", root: { x: 35 } },
+          { t: 3.7, actor: "person", pose: "walk-push-off", root: { x: 65 } },
+          { t: 4.5, actor: "person", pose: "dizzy-sway", root: { x: 85 } },
+          { t: 5.5, actor: "person", pose: "fall-backward", root: { x: 85 }, ease: "in" },
+          { t: 7, actor: "person", pose: "fall-backward", root: { x: 85 } }
         ],
         props: [{ id: "chair", type: "chair" }],
-        highlights: [{ t: [1.0, 3.0], at: "thighR" }, { t: [3.6, 5.3], at: "head" }],
-        impacts: [{ t: 5.3, at: "pelvis" }],
-        slowmo: [{ t: [4.2, 5.3], rate: 0.4 }],
+        highlights: [{ t: [0.8, 2.4], at: "thighR" }, { t: [3.6, 5.5], at: "head" }],
+        impacts: [{ t: 5.5, at: "pelvis" }],
+        slowmo: [{ t: [4.4, 5.5], rate: 0.4 }],
         captions: [
           { t: 0, text: "An older person with low reserve rises from a chair." },
           { t: 1.6, text: "Weak thighs make standing up slow and effortful." },
@@ -361,6 +363,7 @@ export default {
       {
         type: "closeup", label: "Weak thigh", duration: 8, scene: "thigh-anterior",
         actions: [
+          { t: 0, do: "fade", target: "rfCentralTendon", to: 0, dur: 0.1 },
           { t: 0, do: "highlight", target: "vastusLateralis" },
           { t: 0.4, do: "label", target: "vastusLateralis", text: "Quadriceps" },
           { t: 2.0, do: "atrophy", target: "vastusLateralis", amount: 0.8, dur: 2 },

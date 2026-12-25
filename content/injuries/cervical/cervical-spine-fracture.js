@@ -60,7 +60,7 @@ export default {
   },
 
   pathophysiology: {
-    tissueDamage: "Bone fails in compression, tension, shear or rotation. Stability depends on what else is torn: a compression fracture with intact ligaments may be stable, while failure of the posterior tension band or translation between vertebrae is unstable [r4].\n\nSecondary injury matters: ongoing movement, swelling, low blood pressure and low oxygen can worsen cord damage. Vertebral or carotid artery injury can cause stroke; cervical spine fracture was one of the strongest predictors of blunt cerebrovascular injury in a universal-screening study [r5].",
+    tissueDamage: "Bone fails in compression, tension, shear or rotation. Stability depends on what else is torn: as a general principle, a compression fracture with intact ligaments may be stable, while failure of the posterior tension band or translation between vertebrae is usually unstable. These morphology patterns form the basis of the AOSpine classification [r4].\n\nSecondary injury matters: ongoing movement, swelling, low blood pressure and low oxygen can worsen cord damage. Vertebral or carotid artery injury can cause stroke; cervical spine fracture was one of the strongest predictors of blunt cerebrovascular injury in a universal-screening study [r5].",
     structures: [
       { name: "Vertebrae", effect: "Fracture, comminution or facet disruption" },
       { name: "Discs and ligaments", effect: "Rupture producing instability" },
@@ -134,11 +134,13 @@ export default {
     neuro: ["Dermatomes, reflexes, plantar response", "Neurological level with the ISNCSCI if cord injury is suspected", "Cranial nerve screen if head or artery injury is possible"],
     functional: ["Log roll and bed mobility", "Sitting balance, transfers and gait with the orthosis", "Self-care, eating and drinking"],
     specialTests: [
-      { name: "Canadian C-spine rule", purpose: "Decide whether an alert, stable trauma patient needs imaging", procedure: "Criteria as in the published rule (standard description, not restated in the cited abstract): high-risk factors such as age 65 or over, dangerous mechanism or limb paraesthesiae mandate imaging; otherwise low-risk factors allow testing whether the person can rotate the neck 45 degrees each way.", positive: "Any high-risk factor, no low-risk factor, or inability to rotate: image.", sensitivity: "99.4% (one cohort); 90–100% across studies", specificity: "45.1% (one cohort); 1–77% across studies", refs: ["r1", "r2"] },
-      { name: "NEXUS low-risk criteria", purpose: "Alternative clearance rule", procedure: "No imaging only if no midline tenderness, no focal neurology, normal alertness, no intoxication and no painful distracting injury.", positive: "Any criterion present: image.", sensitivity: "90.7% (one cohort); 83–100% across studies", specificity: "36.8% (one cohort); 2–46% across studies", refs: ["r1", "r2"] }
+      { name: "Canadian C-spine rule", purpose: "Decide whether an alert, stable trauma patient needs imaging", procedure: "For adults with blunt head or neck trauma, GCS 15 and stable vital signs, applied by a clinician trained and authorised to do so. 1: age 65 or over, dangerous mechanism or limb paraesthesiae mandates imaging. 2: range is tested only if a low-risk factor is present (simple rear-end collision, sitting in the emergency department, walking at any time since injury, delayed onset of neck pain, or no midline tenderness). 3: the person actively rotates 45 degrees left and right [r8].", positive: "Any high-risk factor, no low-risk factor, or inability to rotate: image.", sensitivity: "99.4% (one cohort); 90–100% across studies", specificity: "45.1% (one cohort); 1–77% across studies", refs: ["r8", "r1", "r2"] },
+      { name: "NEXUS low-risk criteria", purpose: "Alternative clearance rule", procedure: "No imaging only if all five apply: no midline cervical tenderness, no focal neurological deficit, normal alertness, no intoxication and no painful distracting injury [r9].", positive: "Any criterion present: image.", sensitivity: "90.7% (one cohort); 83–100% across studies", specificity: "36.8% (one cohort); 2–46% across studies", refs: ["r9", "r1", "r2"] }
     ],
     clinicalRules: [
       { name: "Canadian C-spine rule", description: "Applies to alert, stable trauma patients. It does not apply if the person is not alert, is unstable or has known vertebral disease (rule conditions by convention); such patients are imaged and managed by protocol [r1]." },
+      { name: "Who clears the spine", description: "A medical officer or other clinician authorised by local policy, using the rule, imaging and neurology, and documenting the result. A physiotherapist does not assume clearance from a normal film report or from the person feeling well (clinical convention; follow local policy)." },
+      { name: "Stiff (ankylosed) spine", description: "Ankylosing spondylitis or DISH: treat new neck pain after even minor trauma as an unstable fracture until CT excludes it. Plain films can miss these fractures and neurology can worsen despite a rigid collar [r10]." },
       { name: "Vascular screening", description: "Cervical spine fracture is a strong predictor of blunt cerebrovascular injury, so CT angiography is often added; screening criteria miss some cases [r5]." }
     ],
     outcomeMeasures: [
@@ -174,11 +176,11 @@ export default {
   management: {
     principles: "Restrict motion until cleared; then immobilise or operate according to stability, neurology and fitness. Coordinated trauma, spine, nursing, speech pathology, occupational therapy and physiotherapy care. In older people, weigh union against the harms of rigid immobilisation and surgery.",
     medical: [
-      { name: "Spinal motion restriction", description: "Out-of-hospital and emergency handling per a joint trauma, emergency and ambulance position statement and local protocol.", evidence: "expert-opinion", recommendation: "recommended", refs: ["r8"] },
+      { name: "Spinal motion restriction", description: "Out-of-hospital and emergency handling per a joint trauma, emergency and ambulance position statement and local protocol. With an ankylosed or kyphotic spine, support the neck in the person's usual alignment rather than forcing it flat or straight (clinical convention).", evidence: "expert-opinion", recommendation: "recommended", refs: ["r11"] },
       { name: "Rigid or semi-rigid collar", description: "For stable or selected fractures. Prolonged hard collar wear causes pressure ulcers (pooled prevalence 7%), dysphagia and raised intracranial pressure, on low-quality evidence.", evidence: "limited", recommendation: "consider", refs: ["r6"] },
       { name: "Soft collar for selected older odontoid fractures", description: "A small retrospective group had union similar to hard collar; not proven.", evidence: "very-limited", recommendation: "consider", refs: ["r3"] },
-      { name: "Halo-vest orthosis", description: "For selected unstable upper cervical fractures. Complications are common in older people (55% in one series of 75, including pulmonary problems); a smaller later series reported lower morbidity.", evidence: "conflicting", recommendation: "consider", refs: ["r9", "r10"] },
-      { name: "Surgery for type II odontoid fracture in older adults", description: "Higher fusion than non-operative care but more complications; lower mortality in observational pooling may reflect selection. A second meta-analysis found fewer serious complications without surgery.", evidence: "conflicting", recommendation: "consider", refs: ["r7", "r11", "r12"] },
+      { name: "Halo-vest orthosis", description: "For selected unstable upper cervical fractures. Complications are common in older people (55% in one series of 75, including pulmonary problems); a smaller later series reported lower morbidity.", evidence: "conflicting", recommendation: "consider", refs: ["r12", "r13"] },
+      { name: "Surgery for type II odontoid fracture in older adults", description: "Higher fusion than non-operative care but more complications; lower mortality in observational pooling may reflect selection. A second meta-analysis found fewer serious complications, and lower mortality at 3 years, without surgery. After anterior screw fixation, pneumonia and failed swallowing needing gastrostomy were common in patients over 75 in a small series.", evidence: "conflicting", recommendation: "consider", refs: ["r7", "r14", "r15"] },
       { name: "Surgical stabilisation and decompression", description: "For unstable injuries or neurological compromise.", evidence: "expert-opinion", recommendation: "recommended", refs: [] }
     ],
     physio: [
@@ -279,14 +281,17 @@ export default {
       "New or worse limb weakness, numbness or bladder or bowel change: stop, keep the neck still and call the medical emergency team (clinical convention; follow local policy)",
       "Dizziness with double vision, slurred speech, ataxia or facial droop: stop and call a stroke or emergency team (clinical convention; follow local policy) [r5]",
       "Breathing difficulty, desaturation, or marked fall in blood pressure or slow pulse: stop and escalate (clinical convention; follow local policy)",
+      "Chest pain, sudden breathlessness or a hot, swollen calf: possible venous thromboembolism; stop and get urgent medical review (clinical convention)",
+      "Cord injury at T6 or above with pounding headache, flushing, sweating or a rise in blood pressure: possible autonomic dysreflexia; sit the person up, loosen clothing, look for a trigger such as a blocked catheter and call for emergency help (clinical convention; follow local policy)",
       "Loose or displaced halo pin, collar slipping or broken: keep still and call the spinal team (clinical convention; follow local policy)",
       "Severe increase in neck pain or a new click or sense of movement: stop and request imaging review"
     ],
     precautions: [
       "No neck movement, resisted testing, traction or manipulation until cleared (clinical convention; follow local policy)",
       "Never use a halo frame as a handle for moving or rolling (clinical convention)",
+      "Halo vest: know how to open the front for chest compressions, and expect altered balance and a restricted view when walking (clinical convention; follow local policy)",
       "Collar hygiene and pad changes need a trained second person holding the head (clinical convention; follow local policy)",
-      "Head injury: collars can raise intracranial pressure, so check the plan [r13]"
+      "Head injury: collars can raise intracranial pressure, so check the plan [r16]"
     ]
   },
 
@@ -298,12 +303,15 @@ export default {
     { id: "r5", citation: "Leichtle SW, Banerjee D, Schrader R, et al. Blunt cerebrovascular injury: the case for universal screening. J Trauma Acute Care Surg. 2020;89(5):880-886.", pmid: "32520898", doi: "10.1097/TA.0000000000002824", type: "cohort", year: 2020 },
     { id: "r6", citation: "Brannigan JFM, Dohle E, Critchley GR, et al. Adverse events relating to prolonged hard collar immobilisation: a systematic review and meta-analysis. Global Spine J. 2022;12(8):1968-1978.", pmid: "35333123", doi: "10.1177/21925682221087194", type: "systematic-review", year: 2022 },
     { id: "r7", citation: "Avila MJ, Farber SH, Rabah NM, et al. Nonoperative versus operative management of type II odontoid fracture in older adults: a systematic review and meta-analysis. J Neurosurg Spine. 2024;40(1):45-53.", pmid: "37877937", doi: "10.3171/2023.6.SPINE22920", type: "meta-analysis", year: 2024 },
-    { id: "r8", citation: "Fischer PE, Perina DG, Delbridge TR, et al. Spinal motion restriction in the trauma patient - a joint position statement. Prehosp Emerg Care. 2018;22(6):659-661.", pmid: "30091939", doi: "10.1080/10903127.2018.1481476", type: "consensus-statement", year: 2018 },
-    { id: "r9", citation: "Taitsman LA, Altman DT, Hecht AC, et al. Complications of cervical halo-vest orthoses in elderly patients. Orthopedics. 2008;31(5):446.", pmid: "19292320", doi: "10.3928/01477447-20080501-35", type: "cohort", year: 2008 },
-    { id: "r10", citation: "Yang PT, Goheer HE, Cady-McCrea CI, et al. Clinical outcomes of elderly patients treated with halo vest immobilization. J Craniovertebr Junction Spine. 2025;16(1):96-100.", pmid: "40292163", doi: "10.4103/jcvjs.jcvjs_201_24", type: "cohort", year: 2025 },
-    { id: "r11", citation: "Awad G, Boutros M, Mjahed GA, et al. Operative versus nonoperative management of type II odontoid fractures in the elderly: a systematic review and meta-analysis of comparative studies. Clin Neurol Neurosurg. 2025;258:109165.", pmid: "40975023", doi: "10.1016/j.clineuro.2025.109165", type: "meta-analysis", year: 2025 },
-    { id: "r12", citation: "Vasudevan K, Grossberg JA, Spader HS, et al. Age increases the risk of immediate postoperative dysphagia and pneumonia after odontoid screw fixation. Clin Neurol Neurosurg. 2014;126:185-9.", pmid: "25278016", doi: "10.1016/j.clineuro.2014.09.006", type: "cohort", year: 2014 },
-    { id: "r13", citation: "Núñez-Patiño RA, Rubiano AM, Godoy DA. Impact of cervical collars on intracranial pressure values in traumatic brain injury: a systematic review and meta-analysis of prospective studies. Neurocrit Care. 2020;32(2):469-477.", pmid: "31190321", doi: "10.1007/s12028-019-00760-1", type: "meta-analysis", year: 2020 }
+    { id: "r8", citation: "Stiell IG, Wells GA, Vandemheen KL, et al. The Canadian C-spine rule for radiography in alert and stable trauma patients. JAMA. 2001;286(15):1841-8.", pmid: "11597285", doi: "10.1001/jama.286.15.1841", type: "cohort", year: 2001 },
+    { id: "r9", citation: "Hoffman JR, Mower WR, Wolfson AB, et al. Validity of a set of clinical criteria to rule out injury to the cervical spine in patients with blunt trauma. N Engl J Med. 2000;343(2):94-9.", pmid: "10891516", doi: "10.1056/NEJM200007133430203", type: "cohort", year: 2000 },
+    { id: "r10", citation: "Gilard V, Curey S, Derrey S, et al. Cervical spine fractures in patients with ankylosing spondylitis: importance of early management. Neurochirurgie. 2014;60(5):239-43.", pmid: "25245919", doi: "10.1016/j.neuchi.2014.06.008", type: "cohort", year: 2014 },
+    { id: "r11", citation: "Fischer PE, Perina DG, Delbridge TR, et al. Spinal motion restriction in the trauma patient - a joint position statement. Prehosp Emerg Care. 2018;22(6):659-661.", pmid: "30091939", doi: "10.1080/10903127.2018.1481476", type: "consensus-statement", year: 2018 },
+    { id: "r12", citation: "Taitsman LA, Altman DT, Hecht AC, et al. Complications of cervical halo-vest orthoses in elderly patients. Orthopedics. 2008;31(5):446.", pmid: "19292320", doi: "10.3928/01477447-20080501-35", type: "cohort", year: 2008 },
+    { id: "r13", citation: "Yang PT, Goheer HE, Cady-McCrea CI, et al. Clinical outcomes of elderly patients treated with halo vest immobilization. J Craniovertebr Junction Spine. 2025;16(1):96-100.", pmid: "40292163", doi: "10.4103/jcvjs.jcvjs_201_24", type: "cohort", year: 2025 },
+    { id: "r14", citation: "Awad G, Boutros M, Mjahed GA, et al. Operative versus nonoperative management of type II odontoid fractures in the elderly: a systematic review and meta-analysis of comparative studies. Clin Neurol Neurosurg. 2025;258:109165.", pmid: "40975023", doi: "10.1016/j.clineuro.2025.109165", type: "meta-analysis", year: 2025 },
+    { id: "r15", citation: "Vasudevan K, Grossberg JA, Spader HS, et al. Age increases the risk of immediate postoperative dysphagia and pneumonia after odontoid screw fixation. Clin Neurol Neurosurg. 2014;126:185-9.", pmid: "25278016", doi: "10.1016/j.clineuro.2014.09.006", type: "cohort", year: 2014 },
+    { id: "r16", citation: "Núñez-Patiño RA, Rubiano AM, Godoy DA. Impact of cervical collars on intracranial pressure values in traumatic brain injury: a systematic review and meta-analysis of prospective studies. Neurocrit Care. 2020;32(2):469-477.", pmid: "31190321", doi: "10.1007/s12028-019-00760-1", type: "meta-analysis", year: 2020 }
   ],
 
   animation: {

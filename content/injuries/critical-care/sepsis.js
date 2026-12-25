@@ -318,11 +318,13 @@ export default {
       {
         type: "closeup", label: "Source", duration: 8, scene: "lungs-anterior",
         actions: [
+          { t: 0, do: "fade", target: "diaphragm", to: 0.25 },
           { t: 0, do: "highlight", target: "rightLowerLobe" },
           { t: 0.4, do: "label", target: "rightLowerLobe", text: "Infected lobe" },
           { t: 1.5, do: "consolidate", target: "rightLowerLobe", amount: 0.8, dur: 2 },
+          { t: 3.8, do: "unhighlight", target: "rightLowerLobe" },
           { t: 4, do: "highlight", target: "pulmonaryArteries" },
-          { t: 4.2, do: "label", target: "pulmonaryArteries", text: "Blood supply" },
+          { t: 4.2, do: "label", target: "pulmonaryArteries", at: "leftPulmonaryArtery", text: "Bloodstream" },
           { t: 5.5, do: "inflame", target: "leftLowerLobe", amount: 0.4, dur: 1.5 }
         ],
         captions: [

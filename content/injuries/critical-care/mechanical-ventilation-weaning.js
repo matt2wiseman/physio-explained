@@ -330,11 +330,12 @@ export default {
           { t: 0.5, do: "breathe", target: "leftUpperLobe" },
           { t: 2.2, do: "unhighlight", target: "trachea" },
           { t: 2.4, do: "highlight", target: "diaphragm" },
-          { t: 2.5, do: "label", target: "diaphragm", text: "Diaphragm may waste" },
+          { t: 2.5, do: "label", target: "diaphragm", at: "rightDome", text: "Diaphragm may waste" },
           { t: 4, do: "atrophy", target: "diaphragm", amount: 0.5, dur: 2 },
+          { t: 5.8, do: "fade", target: "diaphragm", to: 0.35 },
           { t: 6, do: "highlight", target: "rightLowerLobe" },
-          { t: 6.2, do: "inflame", target: "rightLowerLobe", amount: 0.5 },
-          { t: 6.3, do: "label", target: "rightLowerLobe", text: "Secretions collect" }
+          { t: 6.2, do: "plug", target: "bronchialTree", at: "rightLowerBronchus" },
+          { t: 6.3, do: "label", target: "bronchialTree", at: "rightLowerBronchus", text: "Secretions collect" }
         ],
         captions: [
           { t: 0, text: "The ventilator pushes gas down the airway under pressure." },

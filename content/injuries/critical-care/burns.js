@@ -301,11 +301,13 @@ export default {
         type: "moi", label: "Onset", duration: 6, view: "lateral", environment: "home",
         actors: [{ id: "patient", kit: "athlete" }],
         keyframes: [
-          { t: 0, pose: "stand" },
-          { t: 1.8, pose: "overhead-reach", joints: { shoulderR: 90, elbowR: 30 } },
-          { t: 3.2, pose: "stand", joints: { shoulderR: 40, elbowR: 100 } },
-          { t: 5.8, pose: "stand", joints: { shoulderR: 40, elbowR: 100 } }
+          { t: 0, pose: "sit" },
+          { t: 1.8, pose: "ex-task-reach" },
+          { t: 2.3, pose: "ex-task-reach" },
+          { t: 3.0, pose: "sit", joints: { shoulderR: 20, elbowR: 110 } },
+          { t: 5.8, pose: "sit", joints: { shoulderR: 20, elbowR: 110 } }
         ],
+        props: [{ id: "chair", type: "chair" }, { id: "table", type: "table" }, { id: "cup", type: "cup" }],
         impacts: [{ t: 2.2, at: "forearmR" }],
         highlights: [{ t: [2.2, 6], at: "forearmR" }],
         captions: [
@@ -318,13 +320,16 @@ export default {
       {
         type: "closeup", label: "Skin layers", duration: 10, scene: "skin-layers",
         actions: [
-          { t: 0, do: "label", target: "epidermis", text: "Epidermis" },
-          { t: 0.4, do: "label", target: "dermis", text: "Dermis" },
+          { t: 0, do: "camera", at: "dermisMid", zoom: 1.35, dur: 1 },
+          { t: 0, do: "label", target: "epidermis", at: "surfaceEdge", text: "Epidermis" },
+          { t: 0.4, do: "label", target: "dermis", at: "dermisMid", text: "Dermis" },
           { t: 1.6, do: "burn", target: "epidermis", amount: 0.8, at: "surfaceCentre" },
           { t: 2.4, do: "burn", target: "dermis", amount: 0.7 },
-          { t: 2.8, do: "swell", target: "fat", amount: 0.5 },
+          { t: 3.2, do: "label", target: "dermis", at: "surfaceCentre", text: "Deep burn" },
           { t: 5, do: "graft", target: "dermis", at: "surfaceCentre" },
-          { t: 7.4, do: "heal", target: "epidermis" }
+          { t: 5.4, do: "label", target: "dermis", at: "surfaceCentre", text: "Skin graft" },
+          { t: 7.4, do: "heal", target: "epidermis" },
+          { t: 7.8, do: "label", target: "dermis", at: "surfaceCentre", text: "New skin and scar" }
         ],
         captions: [
           { t: 0, text: "Skin keeps water in and germs out." },

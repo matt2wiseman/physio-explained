@@ -336,6 +336,7 @@ export default {
       {
         type: "closeup", label: "Muscle loss", duration: 8, scene: "thigh-anterior",
         actions: [
+          { t: 0, do: "fade", target: "rfCentralTendon", to: 0, dur: 0.1 },
           { t: 0, do: "highlight", target: "vastusLateralis" },
           { t: 0.3, do: "label", target: "vastusLateralis", text: "Quadriceps" },
           { t: 2.0, do: "atrophy", target: "vastusLateralis", amount: 0.8, dur: 3 },

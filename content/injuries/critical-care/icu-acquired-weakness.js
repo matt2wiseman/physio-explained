@@ -330,13 +330,14 @@ export default {
       {
         type: "closeup", label: "Wasting muscle", duration: 9, scene: "thigh-anterior",
         actions: [
+          { t: 0, do: "fade", target: "rfCentralTendon", to: 0, dur: 0.1 },
           { t: 0, do: "highlight", target: "rectusFemoris" },
           { t: 0.4, do: "label", target: "rectusFemoris", text: "Rectus femoris" },
-          { t: 1.8, do: "atrophy", target: "rectusFemoris", amount: 0.6, dur: 2 },
-          { t: 2.4, do: "atrophy", target: "vastusLateralis", amount: 0.5, dur: 2 },
-          { t: 2.4, do: "atrophy", target: "vastusMedialis", amount: 0.5, dur: 2 },
+          { t: 1.8, do: "atrophy", target: "rectusFemoris", amount: 0.85, dur: 2 },
+          { t: 2.4, do: "atrophy", target: "vastusLateralis", amount: 0.8, dur: 2 },
+          { t: 2.4, do: "atrophy", target: "vastusMedialis", amount: 0.8, dur: 2 },
           { t: 4.6, do: "label", target: "vastusLateralis", text: "Quadriceps wastes" },
-          { t: 5.6, do: "irritate", target: "femoralNerve" },
+          { t: 5.6, do: "irritate", target: "femoralNerve", at: 0.4 },
           { t: 5.8, do: "label", target: "femoralNerve", text: "Nerve may fail too" }
         ],
         captions: [

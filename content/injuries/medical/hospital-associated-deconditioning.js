@@ -323,6 +323,7 @@ export default {
       {
         type: "closeup", label: "Unloaded muscle", duration: 8, scene: "thigh-anterior",
         actions: [
+          { t: 0, do: "fade", target: "rfCentralTendon", to: 0, dur: 0.1 },
           { t: 0, do: "highlight", target: "rectusFemoris" },
           { t: 0.3, do: "label", target: "rectusFemoris", text: "Antigravity muscle" },
           { t: 2.0, do: "atrophy", target: "rectusFemoris", amount: 0.8, dur: 2.5 },

@@ -298,7 +298,7 @@ export default {
     phases: [
       {
         type: "moi", label: "Onset", duration: 6, view: "anterior", environment: "road",
-        actors: [{ id: "patient", kit: "patient" }],
+        actors: [{ id: "patient", kit: "athlete" }],
         keyframes: [
           { t: 0, pose: "stand" },
           { t: 1.8, pose: "stand" },
@@ -317,13 +317,19 @@ export default {
       {
         type: "closeup", label: "Broken femur", duration: 9, scene: "thigh-anterior",
         actions: [
-          { t: 0, do: "highlight", target: "femur" },
-          { t: 1.2, do: "fracture", target: "femur", pattern: "comminuted", at: "femurShaftMid", displaced: true },
-          { t: 1.2, do: "impact", at: "femurShaftMid" },
+          { t: 0, do: "fade", target: "rectusFemoris", to: 0.4, dur: 0.6 },
+          { t: 0, do: "fade", target: "vastusLateralis", to: 0.4, dur: 0.6 },
+          { t: 0, do: "fade", target: "vastusMedialis", to: 0.4, dur: 0.6 },
+          { t: 0, do: "fade", target: "vastusIntermedius", to: 0.4, dur: 0.6 },
+          { t: 0, do: "fade", target: "rfCentralTendon", to: 0, dur: 0.1 },
+          { t: 0.2, do: "highlight", target: "femur" },
+          { t: 1.2, do: "fracture", target: "femur", pattern: "comminuted", displaced: true },
+          { t: 1.6, do: "label", target: "femur", text: "Broken shaft" },
+          { t: 1.6, do: "unhighlight", target: "femur" },
           { t: 2.8, do: "haematoma", target: "vastusIntermedius", at: 0.5 },
           { t: 4.2, do: "swell", target: "vastusLateralis", amount: 0.6 },
           { t: 4.2, do: "swell", target: "rectusFemoris", amount: 0.5 },
-          { t: 5.8, do: "label", target: "vastusLateralis", text: "Swelling and bleeding" }
+          { t: 4.6, do: "label", target: "vastusLateralis", at: "anterolateralThigh", text: "Swelling and bleeding" }
         ],
         captions: [
           { t: 0, text: "The femur carries body weight from hip to knee." },

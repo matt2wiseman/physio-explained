@@ -18,7 +18,7 @@ export default {
     { label: "Vertebroplasty", value: "No clinically important benefit over sham in Cochrane review" },
     { label: "Priority", value: "Osteoporosis treatment and falls prevention to stop the next fracture" }
   ],
-  overview: "An osteoporotic vertebral compression fracture is a fragility fracture: the vertebral body collapses under loads a healthy bone would tolerate. Some cause severe acute pain; others are found by chance as height loss or increasing kyphosis. It is not a benign sign of ageing. A vertebral fracture in a person aged 65 or over should trigger secondary fracture prevention, including osteoporosis medicines and falls management [r1].\n\nPhysiotherapy helps with pain, safe movement, balance, back extensor strength and confidence. Before treating, make sure the fracture is not caused by cancer, infection or another disease, and that there is no neurological compromise.",
+  overview: "An osteoporotic vertebral compression fracture is a fragility fracture: the vertebral body collapses under loads a healthy bone would tolerate. Some cause severe acute pain; others are found by chance as height loss or increasing kyphosis. It is not a benign sign of ageing. A vertebral fracture in a person aged 65 or over should trigger secondary fracture prevention, including osteoporosis medicines and falls management, yet this treatment is often missed [r1].\n\nPhysiotherapy helps with pain, safe movement, balance, back extensor strength and confidence. Before treating, make sure the fracture is not caused by cancer, infection or another disease, and that there is no neurological compromise.",
 
   epidemiology: {
     text: "Vertebral fractures are among the most common osteoporotic fractures and are often missed because symptoms are mistaken for ordinary back pain (general clinical knowledge). Fracture likelihood among people with low back pain rises with older age, long-term corticosteroid use, significant trauma and contusion or abrasion [r2,r3]. Risk of a further fracture is highest in the early period after one [r1].",
@@ -131,7 +131,7 @@ export default {
     neuro: ["Lower-limb dermatomes, myotomes and reflexes", "Plantar response; ask about saddle sensation"],
     functional: ["Bed mobility with log roll", "Timed Up and Go", "Walking speed and tandem stance", "Lifting and reaching technique"],
     specialTests: [
-      { name: "Spinal percussion or palpation tenderness", purpose: "Localise a painful vertebra", procedure: "Gentle percussion or pressure over spinous processes with the person prone or sitting supported.", positive: "Sharp localised pain. A review found pain and tenderness raised the likelihood of fracture in low back pain (LR+ 6.7) [r4].", lrPositive: "6.7", refs: ["r4"] },
+      { name: "Spinal percussion or palpation tenderness", purpose: "Localise a painful vertebra", procedure: "Gentle pressure or light percussion over spinous processes with the person side-lying or sitting supported; no thrust or forceful springing.", positive: "Sharp localised pain. A review reported that 'pain and tenderness' raised the likelihood of fracture in low back pain (LR+ 6.7); this was not a standardised percussion test [r4]. A negative test does not exclude fracture.", lrPositive: "6.7", refs: ["r4"] },
       { name: "Height and kyphosis check", purpose: "Track deformity and possible new fracture", procedure: "Measure standing height and occiput-to-wall distance.", positive: "New height loss or a gap from occiput to wall; refer for imaging (clinical convention).", refs: [] }
     ],
     clinicalRules: [
@@ -152,7 +152,7 @@ export default {
 
   differentials: [
     { name: "Spinal metastasis or myeloma", id: "metastatic-spinal-cord-compression", distinguishing: "Cancer history, night or unremitting pain, weight loss, anaemia or neurological change; history of cancer raises likelihood [r5]" },
-    { name: "Vertebral osteomyelitis or discitis", distinguishing: "Fever, raised inflammatory markers or immunosuppression; injecting drug use, indwelling lines or infection elsewhere raise likelihood [r5]" },
+    { name: "Vertebral osteomyelitis or discitis", distinguishing: "Fever, raised inflammatory markers or immunosuppression; injecting drug use, indwelling lines or infection elsewhere raise the likelihood of spinal epidural abscess [r5]" },
     { name: "Acute low back pain", id: "acute-low-back-pain", distinguishing: "No vertebral collapse on imaging; diagnosis only after excluding fracture in older people" },
     { name: "Aortic aneurysm or dissection", id: "aortic-aneurysm-dissection", distinguishing: "Tearing or pulsatile pain, haemodynamic change: an emergency" },
     { name: "Rib fracture", id: "rib-fracture", distinguishing: "Lateral or anterior chest wall point tenderness" },
@@ -172,23 +172,25 @@ export default {
     medical: [
       { name: "Analgesia", description: "Regular paracetamol, cautious short-term use of other analgesics; watch opioid sedation, constipation and falls risk in older people.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Osteoporosis pharmacotherapy", description: "Oral bisphosphonates first line; zoledronic acid or denosumab, or anabolic agents for selected high-risk people; adequate calcium and vitamin D.", evidence: "strong", recommendation: "recommended", refs: ["r1"] },
-      { name: "Bracing", description: "Not needed routinely. A trial of 60 people with one-level fracture found no brace was not inferior to soft or rigid braces for disability.", evidence: "limited", recommendation: "consider", refs: ["r7"] },
-      { name: "Vertebroplasty", description: "A Cochrane review found no clinically important benefit over sham for pain, disability or quality of life and reported serious adverse events. A later meta-analysis against non-surgical care (not sham) found more pain relief; unblinded comparisons tend to overstate benefit.", evidence: "strong", recommendation: "not-recommended", refs: ["r8", "r9"] },
-      { name: "Kyphoplasty and surgery", description: "Considered for selected cases with persisting severe pain or instability; neurological compromise needs urgent spinal surgical review.", evidence: "expert-opinion", recommendation: "consider", refs: [] }
+      { name: "Keeping denosumab on schedule", description: "Ask whether the person takes denosumab and when the last injection was. Stopping it causes rapid bone loss and, in some people, multiple vertebral fractures; a delayed or missed dose needs prompt prescriber review, and another antiresorptive is advised when it is stopped.", evidence: "expert-opinion", recommendation: "recommended", refs: ["r7"] },
+      { name: "Bracing", description: "Not needed routinely. A trial of 60 people with one-level fracture found no brace was not inferior to soft or rigid braces for disability.", evidence: "limited", recommendation: "consider", refs: ["r8"] },
+      { name: "Vertebroplasty", description: "A Cochrane review of sham-controlled trials found no clinically important benefit for pain, disability or quality of life at one month. Serious adverse events (including cord compression and infection) have been reported, although whether the procedure raises their rate is uncertain. A later meta-analysis against non-surgical care (not sham) found more pain relief; unblinded comparisons tend to overstate benefit.", evidence: "strong", recommendation: "not-recommended", refs: ["r9", "r10"] },
+      { name: "Kyphoplasty and surgery", description: "Kyphoplasty is considered for selected people with persisting severe pain. An open-label trial against non-surgical care (no sham) found better quality of life at one month, so placebo effects cannot be separated. Instability or neurological compromise needs urgent spinal surgical review.", evidence: "limited", recommendation: "consider", refs: ["r11"] }
     ],
     physio: [
-      { name: "Multicomponent exercise (resistance, balance)", description: "Strong expert recommendation for older adults with vertebral fracture, although the recommendations are conditional and trial evidence is weak.", evidence: "limited", recommendation: "recommended", refs: ["r10", "r11"] },
-      { name: "Back extensor endurance and posture training", description: "Daily extensor endurance and balance training is advised by consensus. A small non-randomised 1984 study reported fewer further wedge and compression fractures with extension than with flexion exercises.", evidence: "very-limited", recommendation: "recommended", refs: ["r6", "r12"] },
+      { name: "Multicomponent exercise (resistance, balance)", description: "Strong expert recommendation for older adults with vertebral fracture, although the recommendations are conditional and trial evidence is weak.", evidence: "limited", recommendation: "recommended", refs: ["r12", "r13"] },
+      { name: "Back extensor endurance and posture training", description: "Daily extensor endurance and balance training is advised by consensus. A small non-randomised 1984 study reported fewer further wedge and compression fractures with extension than with flexion exercises.", evidence: "very-limited", recommendation: "recommended", refs: ["r6", "r14"] },
       { name: "Spine-sparing technique (hip hinge, log roll)", description: "Teach for bed, dressing, lifting and hobbies.", evidence: "expert-opinion", recommendation: "recommended", refs: ["r6"] },
-      { name: "Loaded or repeated spinal flexion (sit-ups, toe touches, heavy lifting with a rounded back)", description: "Avoid, especially after fracture; flexion exercise was linked with more further fractures in an early non-randomised study.", evidence: "very-limited", recommendation: "not-recommended", refs: ["r12"] },
+      { name: "Loaded, repeated or end-range spinal flexion (sit-ups, toe touches, heavy lifting with a rounded back)", description: "Avoid, especially after fracture; flexion exercise was linked with more further fractures in an early non-randomised study.", evidence: "very-limited", recommendation: "not-recommended", refs: ["r6", "r14"] },
       { name: "Spinal manipulation and high-velocity thrust", description: "Contraindicated with osteoporotic fracture (clinical convention).", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] },
-      { name: "Expecting exercise to prevent refracture or cure pain", description: "A Cochrane review found probably a small Timed Up and Go gain (not clinically important) and too little evidence on fractures, falls or harms.", evidence: "limited", recommendation: "consider", refs: ["r11"] }
+      { name: "Expecting exercise to prevent refracture or cure pain", description: "A Cochrane review found probably a small Timed Up and Go gain (not clinically important) and too little evidence on fractures, falls or harms.", evidence: "limited", recommendation: "consider", refs: ["r13"] }
     ],
     education: [
       "A fracture from a minor event usually means weak bone that can be treated: ask about bone medicine.",
       "Keep moving within comfort. Long bed rest weakens muscle and bone.",
       "Bend from the hips and knees and keep loads close; avoid rounding the back under load.",
-      "Report new leg weakness, numbness, bladder or bowel changes or severe new pain straight away."
+      "Report new leg weakness, numbness, bladder or bowel changes or severe new pain straight away.",
+      "If you have denosumab injections, do not stop or delay them without talking to your doctor [r7]."
     ]
   },
 
@@ -226,9 +228,9 @@ export default {
         name: "Progressive strength and power for bone and falls",
         timeframe: "3 months onwards",
         goals: ["Progressive resistance training", "Challenging balance", "Long-term habit"],
-        precautions: ["Individualise load after multiple fractures or marked kyphosis; supervise early loading [r6]"],
+        precautions: ["After vertebral fracture, moderate intensity is preferred to vigorous; take particular care with pain, multiple fractures or marked kyphosis [r6]", "Supervise early loading (clinical convention)"],
         exercises: [
-          { name: "Supported squat", dosage: "3 × 8–12, 2–3 days a week, moderate-to-hard effort", figure: { pose: "ex-squat", view: "lateral" } },
+          { name: "Supported squat", dosage: "3 × 8–12, 2–3 days a week, moderate effort", figure: { pose: "ex-squat", view: "lateral" } },
           { name: "Step-up", dosage: "2–3 × 8 each side, 2–3 days a week", figure: { pose: "ex-step-up", view: "lateral", props: ["step"] } },
           { name: "Loaded carry, hips hinged to lift", dosage: "3–4 × 20 m, light to moderate", figure: { pose: "ex-farmer-carry", view: "lateral", props: ["dumbbell"] } },
           { name: "Tandem walking", dosage: "3 × 10 steps, daily", figure: { pose: "ex-tandem-walk", view: "lateral" } }
@@ -266,7 +268,7 @@ export default {
       "Chest pain, breathlessness, calf swelling or dizziness: stop and escalate (clinical convention; follow local policy)"
     ],
     precautions: [
-      "No loaded spinal flexion, sit-ups or twisting with load [r12]",
+      "No loaded or end-range spinal flexion, sit-ups or twisting with load [r6,r14]",
       "No spinal manipulation or forceful mobilisation at or near the fracture (clinical convention)",
       "Brace users: check skin and breathing; wean as pain allows (clinical convention)"
     ]
@@ -279,12 +281,14 @@ export default {
     { id: "r4", citation: "Henschke N, Maher CG, Refshauge KM. A systematic review identifies five \"red flags\" to screen for vertebral fracture in patients with low back pain. J Clin Epidemiol. 2008;61(2):110-118.", pmid: "18177783", doi: "10.1016/j.jclinepi.2007.04.013", type: "systematic-review", year: 2008 },
     { id: "r5", citation: "Galliker G, Scherer DE, Trippolini MA, et al. Low back pain in the emergency department: prevalence of serious spinal pathologies and diagnostic accuracy of red flags. Am J Med. 2020;133(1):60-72.e14.", pmid: "31278933", doi: "10.1016/j.amjmed.2019.06.005", type: "systematic-review", year: 2020 },
     { id: "r6", citation: "Giangregorio LM, McGill S, Wark JD, et al. Too Fit To Fracture: outcomes of a Delphi consensus process on physical activity and exercise recommendations for adults with osteoporosis with or without vertebral fractures. Osteoporos Int. 2015;26(3):891-910.", pmid: "25510579", doi: "10.1007/s00198-014-2881-4", type: "consensus-statement", year: 2015 },
-    { id: "r7", citation: "Kim HJ, Yi JM, Cho HG, et al. Comparative study of the treatment outcomes of osteoporotic compression fractures without neurologic injury using a rigid brace, a soft brace, and no brace: a prospective randomized controlled non-inferiority trial. J Bone Joint Surg Am. 2014;96(23):1959-66.", pmid: "25471910", doi: "10.2106/JBJS.N.00187", type: "rct", year: 2014 },
-    { id: "r8", citation: "Buchbinder R, Johnston RV, Rischin KJ, et al. Percutaneous vertebroplasty for osteoporotic vertebral compression fracture. Cochrane Database Syst Rev. 2018;11(11):CD006349.", pmid: "30399208", doi: "10.1002/14651858.CD006349.pub4", type: "systematic-review", year: 2018 },
-    { id: "r9", citation: "Wang T, Zhou J, Wang Y. Percutaneous vertebroplasty versus non-surgical controls for osteoporotic vertebral compression fractures: a systematic review and meta-analysis of pain, fracture, and safety outcomes. Ther Clin Risk Manag. 2026;22:646677.", pmid: "43034775", doi: "10.2147/TCRM.S646677", type: "meta-analysis", year: 2026 },
-    { id: "r10", citation: "Giangregorio LM, Papaioannou A, Macintyre NJ, et al. Too Fit To Fracture: exercise recommendations for individuals with osteoporosis or osteoporotic vertebral fracture. Osteoporos Int. 2014;25(3):821-35.", pmid: "24281053", doi: "10.1007/s00198-013-2523-2", type: "consensus-statement", year: 2014 },
-    { id: "r11", citation: "Gibbs JC, MacIntyre NJ, Ponzano M, et al. Exercise for improving outcomes after osteoporotic vertebral fracture. Cochrane Database Syst Rev. 2019;7(7):CD008618.", pmid: "31273764", doi: "10.1002/14651858.CD008618.pub3", type: "systematic-review", year: 2019 },
-    { id: "r12", citation: "Sinaki M, Mikkelsen BA. Postmenopausal spinal osteoporosis: flexion versus extension exercises. Arch Phys Med Rehabil. 1984;65(10):593-6.", pmid: "6487063", type: "cohort", year: 1984 }
+    { id: "r7", citation: "Tsourdi E, Zillikens MC, Meier C, et al. Fracture risk and management of discontinuation of denosumab therapy: a systematic review and position statement by ECTS. J Clin Endocrinol Metab. 2020.", pmid: "33103722", doi: "10.1210/clinem/dgaa756", type: "consensus-statement", year: 2020 },
+    { id: "r8", citation: "Kim HJ, Yi JM, Cho HG, et al. Comparative study of the treatment outcomes of osteoporotic compression fractures without neurologic injury using a rigid brace, a soft brace, and no brace: a prospective randomized controlled non-inferiority trial. J Bone Joint Surg Am. 2014;96(23):1959-66.", pmid: "25471910", doi: "10.2106/JBJS.N.00187", type: "rct", year: 2014 },
+    { id: "r9", citation: "Buchbinder R, Johnston RV, Rischin KJ, et al. Percutaneous vertebroplasty for osteoporotic vertebral compression fracture. Cochrane Database Syst Rev. 2018;11(11):CD006349.", pmid: "30399208", doi: "10.1002/14651858.CD006349.pub4", type: "systematic-review", year: 2018 },
+    { id: "r10", citation: "Wang T, Zhou J, Wang Y. Percutaneous vertebroplasty versus non-surgical controls for osteoporotic vertebral compression fractures: a systematic review and meta-analysis of pain, fracture, and safety outcomes. Ther Clin Risk Manag. 2026;22:646677.", pmid: "43034775", doi: "10.2147/TCRM.S646677", type: "meta-analysis", year: 2026 },
+    { id: "r11", citation: "Wardlaw D, Cummings SR, Van Meirhaeghe J, et al. Efficacy and safety of balloon kyphoplasty compared with non-surgical care for vertebral compression fracture (FREE): a randomised controlled trial. Lancet. 2009;373(9668):1016-24.", pmid: "19246088", doi: "10.1016/S0140-6736(09)60010-6", type: "rct", year: 2009 },
+    { id: "r12", citation: "Giangregorio LM, Papaioannou A, Macintyre NJ, et al. Too Fit To Fracture: exercise recommendations for individuals with osteoporosis or osteoporotic vertebral fracture. Osteoporos Int. 2014;25(3):821-35.", pmid: "24281053", doi: "10.1007/s00198-013-2523-2", type: "consensus-statement", year: 2014 },
+    { id: "r13", citation: "Gibbs JC, MacIntyre NJ, Ponzano M, et al. Exercise for improving outcomes after osteoporotic vertebral fracture. Cochrane Database Syst Rev. 2019;7(7):CD008618.", pmid: "31273764", doi: "10.1002/14651858.CD008618.pub3", type: "systematic-review", year: 2019 },
+    { id: "r14", citation: "Sinaki M, Mikkelsen BA. Postmenopausal spinal osteoporosis: flexion versus extension exercises. Arch Phys Med Rehabil. 1984;65(10):593-6.", pmid: "6487063", type: "cohort", year: 1984 }
   ],
 
   animation: {

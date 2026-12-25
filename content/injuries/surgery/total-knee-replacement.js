@@ -319,8 +319,8 @@ export default {
         type: "moi", label: "Before and after", duration: 7, view: "lateral", environment: "hospital-ward",
         actors: [{ id: "person", kit: "patient-older" }],
         keyframes: [
-          { t: 0, pose: "stick-walk", root: { x: -60 } },
-          { t: 2.0, pose: "stick-walk", root: { x: -20 } },
+          { t: 0, pose: "walk-heel-strike", root: { x: -60 } },
+          { t: 2.0, pose: "walk-push-off", root: { x: -20 } },
           { t: 4.0, pose: "stand", root: { x: 0 } },
           { t: 5.0, pose: "frame-walk-r", root: { x: 10 } },
           { t: 6.5, pose: "frame-walk-l", root: { x: 40 } }
@@ -337,19 +337,21 @@ export default {
       {
         type: "closeup", label: "The new knee", duration: 10, scene: "knee-replacement",
         actions: [
-          { t: 0, do: "highlight", target: "femoralCartilage" },
-          { t: 0.2, do: "label", target: "femoralCartilage", text: "Worn medial side" },
+          { t: 0, do: "lesion", target: "femoralCartilage", at: "medialCompartment", depth: "full" },
+          { t: 0.2, do: "label", target: "femoralCartilage", at: "medialCompartment", text: "Worn medial side" },
           { t: 2.0, do: "hide", target: "femoralCartilage" },
+          { t: 2.2, do: "label", target: "femoralCartilage", at: "femoralCut", text: "Worn surface cut away" },
           { t: 3.0, do: "show", target: "femoralComponent" },
           { t: 3.0, do: "insert", target: "femoralComponent" },
+          { t: 3.6, do: "label", target: "femoralComponent", text: "Metal femoral part" },
           { t: 4.0, do: "show", target: "tibialTray" },
           { t: 4.0, do: "insert", target: "tibialTray" },
+          { t: 4.6, do: "label", target: "tibialTray", text: "Metal tibial tray" },
           { t: 5.0, do: "show", target: "polyethyleneInsert" },
           { t: 5.0, do: "insert", target: "polyethyleneInsert" },
-          { t: 6.2, do: "label", target: "femoralComponent", text: "Metal femoral part" },
-          { t: 6.8, do: "label", target: "polyethyleneInsert", text: "Plastic insert" },
+          { t: 5.8, do: "label", target: "polyethyleneInsert", text: "Plastic insert" },
           { t: 8.2, do: "highlight", target: "quadriceps" },
-          { t: 8.4, do: "label", target: "quadriceps", text: "Wake the quads" }
+          { t: 8.4, do: "label", target: "quadriceps", at: "suprapatellar", text: "Retrain the quadriceps" }
         ],
         captions: [
           { t: 0, text: "Arthritis has worn the joint, often most on the inner side." },

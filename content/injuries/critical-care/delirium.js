@@ -280,7 +280,7 @@ export default {
           { t: 4.4, pose: "bed-edge" },
           { t: 6.8, pose: "bed-edge" }
         ],
-        props: [{ id: "bed", type: "hospital-bed" }, { id: "drip", type: "drip-stand" }, { id: "frame", type: "walking-frame" }],
+        props: [{ id: "bed", type: "hospital-bed" }, { id: "drip", type: "drip-stand" }],
         highlights: [{ t: [0.5, 4], at: "head" }],
         captions: [
           { t: 0, text: "Days into a hospital stay, attention suddenly changes." },
@@ -292,13 +292,16 @@ export default {
       {
         type: "closeup", label: "Brain networks", duration: 8, scene: "brain-deep",
         actions: [
-          { t: 0, do: "highlight", target: "thalamus" },
-          { t: 0.4, do: "label", target: "thalamus", text: "Relay centre" },
-          { t: 2, do: "pulse", target: "thalamus" },
-          { t: 3, do: "highlight", target: "cortex" },
-          { t: 3.2, do: "label", target: "cortex", text: "Attention networks" },
-          { t: 5, do: "highlight", target: "hippocampus" },
-          { t: 5.2, do: "label", target: "hippocampus", text: "New memories" }
+          { t: 0, do: "fade", target: "internalCapsule", to: 0.25 },
+          { t: 0, do: "camera", at: "ventricleCentre", zoom: 1.25, dur: 1 },
+          { t: 0.2, do: "activate", target: "thalamus", at: "leftThalamus" },
+          { t: 0.4, do: "label", target: "thalamus", at: "leftThalamus", text: "Relay centre" },
+          { t: 1.2, do: "activate", target: "cortex", at: "watershedLeft" },
+          { t: 1.4, do: "label", target: "cortex", at: "watershedLeft", text: "Attention networks" },
+          { t: 3, do: "recover", target: "cortex", dur: 1.2 },
+          { t: 3.2, do: "label", target: "cortex", at: "watershedLeft", text: "Signals fall out of step" },
+          { t: 5, do: "activate", target: "hippocampus", at: "hippocampusRight" },
+          { t: 5.2, do: "label", target: "hippocampus", at: "hippocampusRight", text: "New memories" }
         ],
         captions: [
           { t: 0, text: "Deep relays pass information to the outer brain." },

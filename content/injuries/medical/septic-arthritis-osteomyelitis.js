@@ -16,7 +16,7 @@ export default {
     { label: "Fever", value: "Absent in many: fever had a sensitivity of 57% in septic arthritis [r2]" },
     { label: "Key test", value: "Joint aspiration for cells, Gram stain and culture, ideally before antibiotics (clinical convention) [r1,r2]" },
     { label: "Imaging", value: "MRI is the usual test for suspected vertebral osteomyelitis (clinical convention); normal early radiographs do not exclude infection" },
-    { label: "Antibiotics", value: "In adults with complex bone or joint infection, oral follow-on was non-inferior to intravenous for the first 6 weeks [r3]" }
+    { label: "Antibiotics", value: "In selected adults with complex bone or joint infection, oral antibiotics were non-inferior to intravenous for the first 6 weeks, chosen by infection specialists [r3]" }
   ],
   overview: "**Septic arthritis** is infection inside a joint. **Osteomyelitis** is infection of bone, which may arise from nearby tissue (after trauma, surgery or a prosthesis), from poor blood supply (often a diabetic foot) or from the bloodstream [r4]. Vertebral osteomyelitis often involves the disc (discitis).\n\nBoth can destroy tissue quickly. A hot swollen joint is an emergency [r1]. Physiotherapists are often early contacts, so recognising infection and stopping treatment matters as much as later rehabilitation.\n\nLater, rehabilitation restores range, strength and walking within orthopaedic restrictions, while watching for relapse.",
   epidemiology: {
@@ -92,13 +92,13 @@ export default {
     milestones: [
       { label: "Diagnostic sample taken", day: 0 },
       { label: "Out of bed with restrictions agreed", day: 3, note: "Clinical convention" },
-      { label: "Treatment review", day: 42, note: "First 6 weeks of antibiotics in the OVIVA trial" },
+      { label: "Treatment review", day: 42, note: "OVIVA compared IV and oral routes for the first 6 weeks; many people took antibiotics longer" },
       { label: "Outcome check", day: 365, note: "OVIVA assessed failure at 1 year" }
     ],
     returnToSport: "Return to work and sport is individual, often months, after infection is judged controlled and the team clears loading (clinical convention)."
   },
   clinicalPresentation: {
-    symptoms: ["Joint pain (sensitivity 85% in septic arthritis) and swelling (78%) [r2]", "Fever may be absent (57%); sweats and rigors less often [r2]", "Back or neck pain and fever are the commonest presenting symptoms of vertebral infection [r5]", "Persistent wound discharge or new pain around a prosthesis"],
+    symptoms: ["Joint pain (sensitivity 85% in septic arthritis) and swelling (78%) [r2]", "Fever is often absent: it was present in only 57% in septic arthritis, and sweats or rigors were less common still [r2]", "Back or neck pain and fever are the commonest presenting symptoms of vertebral infection [r5]", "Persistent wound discharge or new pain around a prosthesis"],
     signs: ["Hot, swollen, red joint held still; pain on any movement", "Refusal to bear weight (especially children)", "Spinal tenderness and guarded movement", "Ulcer that probes to bone in a diabetic foot", "Sinus tract"]
   },
   assessment: {
@@ -127,7 +127,7 @@ export default {
     ],
     imaging: [
       { modality: "Blood tests", indication: "All suspected cases", findings: "White cells, CRP, ESR, blood cultures; normal values do not exclude infection" },
-      { modality: "Radiograph", indication: "Baseline; chronic disease", findings: "Often normal early; later destruction [r5]" },
+      { modality: "Radiograph", indication: "Baseline; chronic disease", findings: "May be normal early (clinical convention); changes appear as bone or joint is damaged" },
       { modality: "MRI", indication: "Suspected osteomyelitis, spinal infection", findings: "Marrow oedema, abscess, disc involvement" },
       { modality: "Ultrasound", indication: "Effusion, guided aspiration", findings: "Fluid" }
     ]
@@ -141,18 +141,19 @@ export default {
     { name: "Bone tumour", distinguishing: "Progressive night pain, imaging and biopsy." }
   ],
   redFlags: [
-    "Hot, swollen, painful joint: same-day emergency department referral; no loading, exercise or injection before infection is excluded [r1].",
+    "Hot, swollen, painful joint: same-day emergency department referral; no loading, exercise or injection before infection is excluded [r1]. The joint should be aspirated before antibiotics if this can be done safely, so do not arrange antibiotics first; sepsis or instability means antibiotics are not delayed (a medical decision; clinical convention).",
+    "A normal temperature, white cell count or CRP does not exclude bone or joint infection, especially in older or immunosuppressed people (clinical convention).",
     "Fever, rigors, confusion, low blood pressure or mottling: possible sepsis. Call an ambulance or activate the rapid response team.",
     "Back or neck pain with fever or new weakness, numbness, saddle change or bladder change: emergency (possible epidural abscess or cord compression) [r5].",
     "Pain, wound leak, redness or sinus around a joint replacement: urgent orthopaedic review.",
-    "Child with limp or refusal to bear weight: same-day medical review."
+    "Child who limps, stops walking or will not use a limb, or a baby who will not move one, even without fever: same-day emergency assessment (clinical convention)."
   ],
   management: {
     principles: "Diagnose fast, sample before antibiotics where the person is stable, control the source, then rehabilitate. Loading limits come from the orthopaedic or spinal team, based on stability of bone, joint and implant.",
     medical: [
       { name: "Aspiration, cultures and antibiotics", description: "Guided by organism; length set by site and response [r1,r9].", evidence: "moderate", recommendation: "recommended", refs: ["r1", "r9"] },
       { name: "Drainage, washout or debridement", description: "For septic joints, abscess, dead bone or instability [r1,r4].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r1", "r4"] },
-      { name: "Early switch to oral antibiotics in adults", description: "Non-inferior at 1 year in a trial of 1054 adults (failure 14.6% IV vs 13.2% oral), with fewer catheter complications [r3].", evidence: "strong", recommendation: "consider", refs: ["r3"] },
+      { name: "Early switch to oral antibiotics in adults", description: "Non-inferior at 1 year in a UK trial of 1054 adults (failure 14.6% IV vs 13.2% oral), with fewer catheter complications. Oral drugs started within about a week of surgery or of starting antibiotics. Most native septic arthritis was not studied (only joints needing excision arthroplasty), and oral treatment does not suit every person or organism [r3].", evidence: "strong", recommendation: "consider", refs: ["r3"] },
       { name: "Prosthetic joint infection pathway", description: "Specialist diagnosis using a three-level definition [r10]; surgical options include debridement or revision.", evidence: "expert-opinion", recommendation: "recommended", refs: ["r10"] },
       { name: "Paediatric guideline care", description: "Children need age-specific diagnosis and antibiotics [r7,r8].", evidence: "moderate", recommendation: "recommended", refs: ["r7", "r8"] }
     ],
@@ -165,7 +166,7 @@ export default {
     ],
     education: [
       "A hot swollen joint needs same-day care.",
-      "Finish the antibiotic plan and report side effects such as rash or diarrhoea.",
+      "Take the antibiotics for as long as prescribed, and report side effects such as rash, diarrhoea or tendon pain.",
       "Report returning pain, swelling, leak or fever promptly.",
       "Protect lines and wounds; keep moving within your limits."
     ]
@@ -228,7 +229,7 @@ export default {
     criteria: ["Infection considered controlled by the treating team", "No swelling or fever after loading", "Imaging or surgical clearance where there was bone or spine damage"],
     tests: ["Strength comparison with the other side", "Task-specific functional test"]
   },
-  prognosis: "Septic arthritis carries high morbidity and mortality, so speed matters [r1]. In a review of vertebral osteomyelitis (older studies) attributable mortality was 6%, and relapse and neurological deficit were each described in 32% [r5]. Outcomes in complex infections are tracked at least to 1 year [r3].",
+  prognosis: "Septic arthritis carries high morbidity and mortality, so speed matters [r1]. In a review of vertebral osteomyelitis (older studies) attributable mortality was 6%, and relapse and neurological deficit were each described in 32% [r5]. Relapse can be late: a 1-year antibiotic trial could not rule out later treatment failure [r3].",
   prevention: ["Good diabetic foot care and early ulcer treatment", "Treat skin and other infections promptly", "Aseptic technique for joint injections and lines; injection only after infection is excluded"],
   clinicalPearls: [
     "No fever does not rule it out [r2].",
@@ -255,7 +256,7 @@ export default {
       "No exercise, loading, manipulation or injection of a possibly infected joint before exclusion [r1].",
       "Follow local contact and standard infection control.",
       "Protect intravenous lines; no heavy upper-limb work on a PICC arm without local guidance.",
-      "Watch for antibiotic side effects, including diarrhoea and tendon pain with some classes."
+      "Watch for antibiotic side effects. Fluoroquinolones (often used orally [r3]) can cause tendinopathy and tendon rupture: stop loading a painful tendon and tell the prescriber the same day (clinical convention). New diarrhoea may be *Clostridioides difficile* infection: report it and use contact precautions."
     ]
   },
   references: [

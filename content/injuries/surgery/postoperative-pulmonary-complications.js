@@ -349,7 +349,7 @@ export default {
         type: "closeup", label: "Inside the chest", duration: 10, scene: "lungs-anterior",
         actions: [
           { t: 0, do: "highlight", target: "diaphragm" },
-          { t: 0.4, do: "label", target: "diaphragm", text: "Moves less" },
+          { t: 0.4, do: "label", target: "diaphragm", at: "rightDome", text: "Moves less" },
           { t: 2.0, do: "collapse", target: "rightLowerLobe", amount: 0.6 },
           { t: 2.0, do: "collapse", target: "leftLowerLobe", amount: 0.5 },
           { t: 2.4, do: "label", target: "rightLowerLobe", text: "Atelectasis" },
@@ -358,9 +358,10 @@ export default {
           { t: 6.0, do: "consolidate", target: "rightLowerLobe", amount: 0.7 },
           { t: 6.2, do: "label", target: "rightLowerLobe", text: "Infection" },
           { t: 8.0, do: "clear", target: "bronchialTree" },
+          { t: 8.2, do: "label", target: "bronchialTree", at: "rightLowerBronchus", text: "Mucus cleared" },
           { t: 8.3, do: "reset", target: "rightLowerLobe" },
           { t: 8.3, do: "reset", target: "leftLowerLobe" },
-          { t: 8.5, do: "label", target: "leftLowerLobe", text: "Re-expanded" }
+          { t: 8.5, do: "label", target: "rightLowerLobe", text: "Re-expanded" }
         ],
         captions: [
           { t: 0, text: "Anaesthesia and pain reduce the pull of the diaphragm." },
