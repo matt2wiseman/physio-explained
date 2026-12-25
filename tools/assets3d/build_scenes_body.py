@@ -221,7 +221,7 @@ def cc(*n):
     return out
 @scene
 def axilla_lymph(s):
-    top = lambda q: q[:, 1] > 110; s.add("ribs", ribs(0, 9, sides=("_r",)), target=.3, maxf=15000, axis=(v(0, 140, 0), v(-12, 112, 5))); s.add("clavicle", "S:clavicle", target=.2, maxf=4000); s.add("humerus", "S:humerus", target=.25, maxf=5000); s.add("scapula", "S:scapula", target=.25, maxf=7000)
+    top = lambda q: q[:, 1] > 110; s.add("ribs", ribs(0, 9, sides=("_r",)) + ["S:manubrium_of_sternum", "S:body_of_sternum"], target=.3, maxf=15000, axis=(v(0, 140, 0), v(-12, 112, 5))); s.add("clavicle", "S:clavicle", target=.2, maxf=4000); s.add("humerus", "S:humerus", target=.25, maxf=5000); s.add("scapula", "S:scapula", target=.25, maxf=7000)
     pm = [f"M:{x}_of_pectoralis_major_muscle_r" for x in ("clavicular_head", "sternocostal_head", "abdominal_part")]; s.add("pectoralisMajor", pm, kind="muscle", axis=(v(-1, 131, 13), v(-16.5, 135, 5)), target=.3, maxf=8000, ghost=.32); s.add("pectoralisMinor", "M:pectoralis_minor_muscle", kind="muscle", target=.25, maxf=5000)
     s.add("serratusAnterior", "M:serratus_anterior_muscle", kind="muscle", target=.3, maxf=8000, axis=(v(-13, 126, 8), v(-9, 130, -5))); s.add("latissimusDorsi", cut(geom("M:latissimus_dorsi_muscle_r"), (Su, (0, 108, 0)), (v(-1, 0, 0), (-6, 0, 0))), kind="muscle", axis=(v(-8, 110, -5), v(-16, 134, 3)), target=.35, maxf=6000, ghost=.7)
     s.add("axillaryArtery", ["C:axillary_artery", "C:brachial_artery", "C:right_subclavian_artery"], kind="artery", axis=(v(-3, 141, 5), v(-22, 110, 4)), keep=top, target=.15, maxf=5000, thick=.06); s.add("axillaryVein", ["C:axillary_vein", "C:basilic_vein", "C:right_subclavian_vein"], kind="vein", axis=(v(-3, 141, 6), v(-22, 110, 4)), keep=top, target=.15, maxf=6000, thick=.05)
@@ -229,7 +229,7 @@ def axilla_lymph(s):
     # breast: soft dome on pectoralis major with an axillary tail (procedural; no breast tissue in the atlas)
     G = Grid((-20, 117, 3), (-1, 140, 22), .3); C = v(-9.3, 126.4, 12.3); d = np.stack(np.broadcast_arrays(G.X, G.Y, G.Z), -1) - C; e = lambda q, R: 1 - np.linalg.norm(q / np.array(R), axis=-1); up = np.maximum(d[..., 1:2], 0) * v(0, .12, 0); f = e(d + up * 0 + v(0, 0, 1) * np.maximum(d[..., 1:2], 0) * .32, (6.4, 7.0, 6.6)) * 5
     tl = v(-14.2, 131.6, 9.8); f2 = e(d - (tl - C), (2.6, 3.4, 2.6)) * 2.4; f = np.logaddexp(f * 2.2, f2 * 2.2) / 2.2; pv = np.concatenate([geom(*pm)[0], s.V("ribs"), s.V("serratusAnterior")]); pv = pv[(pv[:, 0] < 1) & (pv[:, 1] > 115)]; T = cKDTree(pv[:, :2]); dd, ii = T.query(np.stack([a.ravel() for a in np.broadcast_arrays(G.X[:, :, 0], G.Y[:, :, 0])], 1), k=25); sf = np.sort(pv[ii, 2], 1)[:, -4:].mean(1).reshape(G.n[:2]); sf = ndi.gaussian_filter(sf, 3); f = np.minimum(f, G.Z - sf[:, :, None] - .15)
-    s.add("breast", body(G, ndi.gaussian_filter(f, 1.2), it=10), kind="gland", target=.3, maxf=9000, ghost=.5); bv = s.V("breast"); nip = bv[np.argmax(bv[:, 2])]
+    s.add("breast", body(G, ndi.gaussian_filter(f, 1.2), it=10), kind="gland", target=.3, maxf=9000, ghost=.62); bv = s.V("breast"); nip = bv[np.argmax(bv[:, 2])]
     N = cc("L:central_axillary_nodes", "L:anterior_axillary_nodes", "L:lateral_axillary_nodes", "L:interpectoral_nodes", "L:brachial_nodes", "L:infraclavicular_nodes") + [v(-13.4, 131.8, 6.3), v(-14.2, 133.2, 5.6), v(-13.9, 130.0, 6.0), v(-12.8, 134.9, 6.2), v(-14.7, 134.6, 5.4), v(-11.9, 137.2, 6.2)]
     K = []
     for c in N:
@@ -241,6 +241,25 @@ def axilla_lymph(s):
     G2 = Grid((-32, 106, -9), (-9, 146, 14), .35); f = skin_solid(G2, lambda V, F: cut((V, F), (Su, (0, 104, 0))), no=tuple(x for x in LIMB if x not in ("arm", "elbow"))); f = np.minimum(f, np.minimum((-15.2 - G2.X) + (G2.Y - 128) * .12, 143 - G2.Y)); s.add("armSoftTissue", body(G2, f, it=8, keep=.3), kind="skin", axis=(v(-17, 138, 3), v(-24, 108, 4)), target=.4, maxf=8000, ghost=.3)
     pick = lambda x, y, i: (lambda q: q[np.argmax(q[:, 2] - 3 * np.hypot(q[:, 0] - x, q[:, 1] - y))])(s.V(i)); H = s.V("humerus")
     s.write(OUT, (-.22, .04, 1), v(-12.4, 128.6, 6), 54, dict(tumourSite=nip + v(-3.2, 3.0, -2.6), nodeCluster=near(cl), axilla=v(-14.6, 131.2, 5.6), mastectomyScar=pick(-9.5, 126.5, "pectoralisMajor"), cordingSite=v(-17.2, 126.4, 5.6), upperArm=v(-20.4, 122, 5.5), shoulderJoint=H[H[:, 1] > H[:, 1].max() - 3.5].mean(0), portSite=v(-8.2, 136.6, 11)), budget=80000)
+
+# ---------------------------------------------------------------- leg
+@scene
+def leg_vessels(s):
+    s.add("femur", "S:femur", target=.4, maxf=8000); s.add("tibia", "S:tibia", target=.35, maxf=6000); s.add("fibula", "S:fibula", target=.3, maxf=4000)
+    s.add("footBones", [n for n in names("S", "talus", "calcaneus", "navicular", "cuneiform", "cuboid", "metatarsal", "of_foot") if n.endswith("_r")], target=.25, maxf=14000)
+    ve = lambda i, n, k, a, b, t=.1, m=5000, **q: s.add(i, n if isinstance(n, tuple) else ["C:" + x for x in n], kind=k, axis=(a, b), target=.25, maxf=m, thick=t, **q)
+    ve("femoralArtery", ["femoral_artery", "deep_femoral_artery"], "artery", v(-4.8, 90, 9), v(-6, 56, 4), .12); ve("poplitealArtery", ["popliteal_artery"], "artery", v(-6, 57, 4), v(-9, 37, 0), .12); ve("tibialArteries", ["anterior_tibial_artery", "posterior_tibial_artery", "fibular_artery", "dorsalis_pedis_artery", "medial_plantar_artery", "lateral_plantar_artery"], "artery", v(-9, 38, 0), v(-7, 3, 2), .1, 9000)
+    ve("femoralVein", ["femoral_vein", "deep_femoral_vein"], "vein", v(-6, 56, 4), v(-4.5, 88, 9), .12); ve("poplitealVein", ["popliteal_vein"], "vein", v(-9, 40, 0), v(-7, 57, 4), .12); ve("greatSaphenousVein", ["great_saphenous_vein", "dorsal_venous_arch_of_foot"], "vein", v(-4, 6, 3), v(-5, 85, 10), .12, 9000)
+    cv = geom("C:anterior_tibial_veins", "C:posterior_tibial_veins", "C:fibular_veins"); sol = A.get("M:soleus_muscle")[0]; mid = lambda y: sol[np.abs(sol[:, 1] - y) < 1.5].mean(0); sin = [band([mid(y - 5) + v(x, 0, .3), mid(y) + v(x * 1.2, 0, .1), mid(y + 5) + v(x * .5, 0, .5), v(-8.6, 38.5, -.4)], .75, .6, flare=0) for x, y in ((-1.4, 27), (.2, 29), (1.6, 26))]; V, F = join(cv, *sin); s.add("calfVeins", (V, F), kind="vein", axis=(v(-7, 5, 0), v(-8.6, 39, 0)), target=.25, maxf=12000, thick=.06)
+    s.add("calfMuscles", ["M:lateral_head_of_gastrocnemius", "M:medial_head_of_gastrocnemius", "M:soleus_muscle"], kind=None, axis=(v(-9, 46, -1), v(-8, 6, -2)), target=.4, maxf=10000, ghost=.42)
+    N = cc("L:superomedial_superficial_inguinal_nodes", "L:superolateral_superficial_inguinal_nodes", "L:inferior_superficial_inguinal_nodes", "L:proximal_deep_inguinal_node", "L:intermediate_deep_inguinal_node"); K = []
+    for c in N:
+        if all(np.linalg.norm(c - q) > 1.3 for q in K): K.append(c)
+    s.add("inguinalNodes", nodes(K, .75), kind="gland", target=.15, maxf=8000); g = A.get("C:great_saphenous_vein")[0]; gp = lambda y: g[np.argsort(np.abs(g[:, 1] - y))[:8]].mean(0); ys = [7, 16, 26, 36, 46, 56, 66, 75]; low = sorted(K, key=lambda c: c[1])
+    pth = [[gp(y) + v(dx * (1 + .25 * np.sin(y * .5 + dx)), 0, .35 + .1 * np.cos(y + dx)) for y in ys] + [low[i % len(low)]] for i, dx in enumerate((-1.5, -.7, .7, 1.4))]; s.add("lymphatics", tubes(pth, .13), kind="gland", axis=(gp(7), low[-1]), target=.25, maxf=9000)
+    keep = lambda V, F: cut((V, F), (In, (0, 97, 0)), (v(-1, 0, 0), (-.4, 0, 0))); G = Grid((-19, -1.5, -13), (-.4, 95, 22), .45); f = skin_solid(G, keep, no=("hand", "elbow", "wrist", "forearm", "palm", "auric", "helix", "urogen"), r=.45); f = np.minimum(f, 92 - G.Y); s.add("skin", body(G, f, it=8, keep=.3), kind="skin", axis=(v(-8, 92, 3), v(-8, 0, 3)), target=.6, maxf=10000, ghost=.2)
+    near = lambda i, y: (lambda q: q[np.argsort(np.abs(q[:, 1] - y))[:12]].mean(0))(s.A.get(i)[0]); ft = s.V("footBones"); T = s.V("tibia"); mm = T[T[:, 1] < 12]; mm = mm[np.argmax(mm[:, 0])]
+    s.write(OUT, (.22, .04, 1), v(-7.6, 45.5, 3), 172, dict(superficialFemoral=near("C:femoral_artery", 62), popliteal=near("C:popliteal_artery", 47), calfVeinSinus=mid(28) + v(0, 0, .2), femoralVeinMid=near("C:femoral_vein", 72), saphenofemoral=near("C:great_saphenous_vein", 85), medialMalleolus=mm + v(.4, 4, 0), toes=s.ext("footBones", An, n=40), heel=s.ext("footBones", Po, n=20), groin=near("C:femoral_artery", 86), midCalf=mid(30)), budget=80000)
 
 for n, f in B.items():
     if ONLY and n not in ONLY: continue

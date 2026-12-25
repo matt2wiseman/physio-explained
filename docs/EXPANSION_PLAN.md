@@ -53,3 +53,10 @@ The 37 other unwritten musculoskeletal pages are NOT part of this request.
 - Audited: C10 (64 pages). C11 started
 - Audited: N5 (68 pages)
 - 2026-12-25 00:40 UTC: fourth limit stop. Resumed E1 E3, writers H1 H3 H4 H5 N10 N11 C3 C11. Then: N12 C4 C12 H2 H6 H7, and audits of each
+- Written: H1 H3 (audits running); H2 started
+### Visual fixes to do in the final animation pass
+- total-knee-replacement 31 s: "Worn medial side" points at bare cut bone; show the worn surface first, then the cuts
+- frailty-falls 21 s: the falling person passes through the chair; move the chair clear or start further forward
+- delirium 12 s: walking frame overlaps bed side and legs before standing
+- cerebral-palsy: white matter injury hardly visible beside the ventricles; "Early white matter injury" label should sit on it
+- heart-failure: "Congested lung veins" / "Pressure backs up" anchors point at right side

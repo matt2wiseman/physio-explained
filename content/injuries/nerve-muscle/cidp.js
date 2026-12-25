@@ -168,11 +168,11 @@ export default {
       { name: "Plasma exchange", description: "Strongly recommended if immunoglobulin and corticosteroids are ineffective [r1].", evidence: "moderate", recommendation: "recommended", refs: ["r1"] },
       { name: "Subcutaneous immunoglobulin for maintenance", description: "In a trial of 172 people, relapse or withdrawal over 24 weeks was 39% and 33% on two doses versus 63% on placebo [r10].", evidence: "strong", recommendation: "recommended", refs: ["r1", "r10"] },
       { name: "Efgartigimod", description: "Among responders to open-label treatment, relapse occurred in 28% versus 54% on placebo in a phase 2 withdrawal trial [r4]. Availability and funding vary by country.", evidence: "moderate", recommendation: "consider", refs: ["r4", "r7"] },
-      { name: "Periodic review of the need for ongoing IVIg", description: "A review notes that a proportion of people show no objective worsening after stopping, so periodic, measured trials of dose reduction are discussed [r11].", evidence: "limited", recommendation: "consider", refs: ["r11"] },
+      { name: "Periodic review of the need for ongoing IVIg", description: "A review notes that a proportion of people show no objective worsening after stopping, so periodic, measured trials of dose reduction are discussed [r3].", evidence: "limited", recommendation: "consider", refs: ["r3"] },
       { name: "Neuropathic pain medicines", description: "A good practice point, with multidisciplinary management [r1]. Watch for dizziness and sedation.", evidence: "expert-opinion", recommendation: "consider", refs: ["r1"] }
     ],
     physio: [
-      { name: "Aerobic and resistance training", description: "In 18 people on subcutaneous immunoglobulin, 12 weeks each of aerobic cycling and resistance training, three times weekly, increased peak oxygen uptake by 11% and knee and elbow strength by 14%; there was no randomised control group [r12]. A systematic review of small studies of GBS and CIDP found improved fatigue and function [r13].", evidence: "limited", recommendation: "recommended", refs: ["r12", "r13"] },
+      { name: "Aerobic and resistance training", description: "In 18 people on subcutaneous immunoglobulin, 12 weeks each of aerobic cycling and resistance training, three times weekly, increased peak oxygen uptake by 11% and knee and elbow strength by 14%; there was no randomised control group [r11]. A systematic review of small studies of GBS and CIDP found improved fatigue and function [r12].", evidence: "limited", recommendation: "recommended", refs: ["r11", "r12"] },
       { name: "Cycle training for severe fatigue", description: "A 12-week programme with 16 people with GBS and 4 with CIDP seemed well tolerated and fatigue fell 20% [r9].", evidence: "very-limited", recommendation: "consider", refs: ["r9"] },
       { name: "Balance, gait and task-specific practice", description: "Target sensory ataxia and foot drop with progressive balance and walking practice (clinical convention).", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Orthoses, aids and foot care", description: "Ankle-foot orthosis for foot drop, stick or frame where needed, hand aids, and daily foot checks for sensory loss.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
@@ -188,7 +188,7 @@ export default {
   },
 
   rehab: {
-    overview: "Work with the treatment cycle. Start below the person's current capacity, progress when there is no next-day loss of strength or unusual fatigue, and step back during relapse. Doses are clinical conventions; the trial used 12-week blocks three times weekly [r12].",
+    overview: "Work with the treatment cycle. Start below the person's current capacity, progress when there is no next-day loss of strength or unusual fatigue, and step back during relapse. Doses are clinical conventions; the trial used 12-week blocks three times weekly [r11].",
     stages: [
       {
         name: "Active disease or relapse",

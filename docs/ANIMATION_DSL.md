@@ -167,6 +167,38 @@ Every phase may have `captions: [{ t, text }]` — each caption shows from its `
 | `camera` | scene | `at` (anchor) **or** `target`, `zoom` 1–3, `dur` | in-scene zoom/pan; `{ do: "camera", zoom: 1 }` resets |
 | `pain` | scene | `at` | pain marker (pulsing jagged burst) — use for symptom location |
 
+**Medical actions (organ, brain, vessel, airway, valve, skin, implant scenes; drawn by `js/anim/gl/closeup3d.js`)**
+
+Shared fields: `at` (anchor, or 0–1 along a vessel, airway or nerve; leave out for the whole structure), `amount` 0–1 (default 0.7, how severe or how large), `dur` (s, defaults below), `radius` (cm, overrides the size). A hidden (ghost 0) structure appears when it is acted on. `reset` removes an effect; `recover` eases it away (`amount` default 0.9 = how completely). An action that does not suit a structure falls back to a highlight or is ignored; it never throws.
+
+| Applies to | Action (default `dur`) | Extra fields | Visual |
+|---|---|---|---|
+| vessel | `narrow` (1.4) | | yellow plaque seen through a clear wall |
+| | `clot` (1.4) | | dark thrombus; the vessel beyond it goes pale. `occlude` in the organ and brain scenes draws this too |
+| | `embolise` (1.8) | `to` anchor (else the far end) | clot travels from `at` along the centre line, across joined vessels, then lodges |
+| | `dilate` (1.4) | `type`: `"fusiform"` \| `"saccular"` | aneurysm; small arteries in brain scenes default to a berry sac |
+| | `rupture` (1.6) | | split wall and spreading blood; a small brain artery shows its berry sac from the start of the phase |
+| | `dissect` (1.6), `spasm` (0.6), `stent` (1.4) | | false-lumen band; beaded narrowing; mesh that opens a `narrow` at the same `at` |
+| | `flow` (continuous) | | moving blood cells, slowed or stopped by a narrowing or clot |
+| organ | `infarct` (1.8), `fibrose` (1.6), `consolidate` (1.6), `oedema` (1.4) | | dusky patch that stops moving; scar (honeycomb in lung); solid lobe; froth in lung |
+| | `collapse` (1.6) | | lung shrinks to the hilum, carrying its vessels and airways |
+| | `atrophy`, `dilate`, `hypertrophy` (1.6), `bleed`, `lesion`, `resect` (1.4) | | smaller; larger; thicker; blood; tumour; lifted out and faded (`resect` also works on bone) |
+| | `beat`, `breathe`, `fibrillate` (continuous) | | one shared rhythm for the scene: atria before ventricles, valves in step; ribs and diaphragm follow the lungs |
+| brain | `infarct`, `bleed`, `oedema`, `atrophy` | | pale core with a pink penumbra; haematoma pushing its surroundings; swelling; wider sulci and ventricles |
+| | `lesion` | `type`: `"tumour"` \| `"plaque"` | plaque is the default for cord white matter and `periventricular…` anchors; at `cerebellopontineAngle` it is a smooth tan schwannoma |
+| | `wave` (3), `activate` (0.8) | | spreading ring; warm glow |
+| nerve | `demyelinate` (1.2), `degenerate`, `fire` (continuous), `lesion` | `lesion` needs `type: "tumour"` outside brain-base | sheath lost in segments; grey thinning beyond `at`; pulses, blocked at a damaged point |
+| airway | `constrict` (1.2), `widen` (1), `collapse` (1.6) | | wall narrows, opens or falls in; on `pharynx` the tongue and soft palate fall back too |
+| | `plug` (1.1), `clear` (1.8), `aspirate` (1.8) | | mucus; mucus moving up and out; food or fluid moving down to `at` |
+| valve | `stenose` (1.4), `leak` (0.5), `vegetate` (1.3), `replace` (1.2) | | thick stiff leaflets; backward jet (timed with `beat`); infected clumps; prosthetic ring |
+| skin | `burn` (1.2), `ulcerate` (1.6) | | `amount` sets the depth: red → blistered → charred; crater from skin to bone |
+| | `incise` (1.2), `graft` (1), `heal` (2) | `incise`: `to` anchor | cut line; meshed graft; closes to a scar |
+| implant | `insert` (1.4) | `dir` | slides in along its axis. Hidden before its `insert`; leads and drains thread in |
+| | `loosen` (0.6) | | rocks slightly in ghosted bone, with a dark line at its edge |
+| space | `air` (1.4) | | dark translucent gas. `effuse` and `bleed` in a pleural space fill from the bottom with a level; `bleed` in `subarachnoidSpace` pools around the circle of Willis |
+
+A `pain` marker whose anchor would float in empty space is moved on to the nearest visible structure.
+
 **Direction keywords in close-ups**: `"superior" | "inferior" | "medial" | "lateral" | "anterior" | "posterior" | "proximal" | "distal" | "up" | "down" | "left" | "right"` or a number (degrees, 0 = screen right, 90 = up). Each scene declares how anatomical directions map to the screen; out-of-plane directions are drawn with the ⊙ (toward viewer) / ⊗ (away) convention.
 
 **State model**: actions are cumulative. The renderer computes, for time *t*, the state of each structure by applying (in order) every action whose `t ≤` current time, tweening over `dur`. Scrubbing backwards must work.
