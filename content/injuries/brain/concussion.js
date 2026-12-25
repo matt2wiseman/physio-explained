@@ -538,17 +538,17 @@ export default {
         type: "closeup", label: "Inside the head", duration: 10, scene: "head-brain",
         actions: [
           { t: 0, do: "highlight", target: "brain" },
-          { t: 0.3, do: "label", target: "brain", text: "Brain floats in cerebrospinal fluid" },
+          { t: 0.3, do: "label", target: "csf", at: "occiputImpact", text: "Brain floats in cerebrospinal fluid" },
           { t: 1.2, do: "arrow", at: "foreheadImpact", dir: "posterior", label: "Blow to the forehead", size: "l" },
           { t: 1.2, do: "impact", at: "foreheadImpact" },
           { t: 1.4, do: "accelerate", target: "brain", dir: "posterior" },
-          { t: 2.0, do: "label", target: "csf", text: "Brain lags then strikes the skull" },
-          { t: 3.4, do: "label", target: "brain", text: "Coup and contrecoup" },
+          { t: 2.0, do: "label", target: "csf", at: "foreheadImpact", text: "Coup: brain lags, then strikes the skull" },
+          { t: 3.4, do: "label", target: "csf", at: "occiputImpact", text: "Contrecoup: rebound to the opposite side" },
           { t: 4.2, do: "shear", target: "corpusCallosum" },
           { t: 4.2, do: "shear", target: "brainstem" },
           { t: 4.6, do: "label", target: "corpusCallosum", text: "Rotation strains white matter" },
           { t: 6.2, do: "pulse", target: "brain" },
-          { t: 6.4, do: "label", target: "brain", text: "No bleeding or fracture: CT is normal" },
+          { t: 6.4, do: "label", target: "csf", at: "foreheadImpact", text: "No bleeding or fracture: CT is normal" },
           { t: 8.0, do: "camera", at: "corpusCallosumMid", zoom: 1.5, dur: 1.0 }
         ],
         captions: [

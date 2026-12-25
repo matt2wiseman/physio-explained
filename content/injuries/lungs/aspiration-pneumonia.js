@@ -306,7 +306,7 @@ export default {
           { t: 4.2, pose: "slump-right" },
           { t: 6.0, pose: "tripod-sit" }
         ],
-        props: [{ id: "chair", type: "chair" }, { id: "cup", type: "cup", attach: "handR" }],
+        props: [{ id: "chair", type: "chair" }],
         highlights: [{ t: [2.0, 3.6], at: "neck" }, { t: [4, 6.5], at: "chest" }],
         captions: [
           { t: 0, text: "A frail person with a weak side drinks while slumped in the chair." },
@@ -318,13 +318,15 @@ export default {
       {
         type: "closeup", label: "Down the airway", duration: 10, scene: "lungs-anterior",
         actions: [
-          { t: 0, do: "label", target: "trachea", text: "Windpipe" },
+          { t: 0, do: "fade", target: "diaphragm", to: 0.3 },
+          { t: 0, do: "fade", target: "rightMiddleLobe", to: 0.1 },
+          { t: 0, do: "label", target: "trachea", at: "carina", text: "Windpipe" },
           { t: 0.8, do: "aspirate", target: "trachea", amount: 0.6, dur: 1 },
           { t: 2.0, do: "aspirate", target: "bronchialTree", at: "rightLowerBronchus", amount: 0.8, dur: 1.2 },
-          { t: 2.4, do: "label", target: "rightLowerLobe", text: "Common landing site" },
+          { t: 2.4, do: "label", target: "rightLowerLobe", at: "rightCostophrenicAngle", text: "Common landing site" },
           { t: 4.0, do: "inflame", target: "rightLowerLobe", amount: 0.7, dur: 1.5 },
           { t: 5.6, do: "consolidate", target: "rightLowerLobe", amount: 0.8, dur: 2 },
-          { t: 6.0, do: "label", target: "rightLowerLobe", text: "Consolidation" },
+          { t: 6.0, do: "label", target: "rightLowerLobe", at: "rightBase", text: "Consolidation" },
           { t: 8.4, do: "camera", at: "rightBase", zoom: 1.5, dur: 1 }
         ],
         captions: [

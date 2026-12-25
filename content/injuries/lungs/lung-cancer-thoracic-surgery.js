@@ -329,15 +329,19 @@ export default {
       {
         type: "closeup", label: "Tumour and surgery", duration: 10, scene: "lungs-anterior",
         actions: [
-          { t: 0.2, do: "label", target: "rightUpperLobe", text: "Right upper lobe" },
-          { t: 1.2, do: "lesion", target: "rightUpperLobe", at: "peripheralNodule" },
-          { t: 2.0, do: "label", target: "rightUpperLobe", text: "Tumour" },
+          { t: 0.2, do: "label", target: "rightUpperLobe", at: "peripheralNodule", text: "Right upper lobe" },
+          { t: 1.2, do: "lesion", target: "rightUpperLobe", at: "peripheralNodule", amount: 0.5 },
+          { t: 2.0, do: "label", target: "rightUpperLobe", at: "peripheralNodule", text: "Tumour" },
           { t: 4.0, do: "resect", target: "rightUpperLobe" },
+          { t: 4.6, do: "label", target: "rightUpperLobe", at: "rightHilum", text: "Upper lobe removed" },
+          { t: 4.9, do: "hide", target: "rightUpperLobe" },
+          { t: 4.9, do: "lesion", target: "rightUpperLobe", at: "peripheralNodule", amount: 0.01, radius: 0.01, dur: 0.1 },
+          { t: 4.95, do: "hide", target: "rightUpperLobe" },
           { t: 5.4, do: "air", target: "rightPleuralSpace", amount: 0.5 },
-          { t: 5.6, do: "label", target: "rightPleuralSpace", text: "Air and fluid drain" },
-          { t: 7.5, do: "recover", target: "rightMiddleLobe" },
+          { t: 5.6, do: "label", target: "rightPleuralSpace", at: "rightApex", text: "Air and fluid drain" },
+          { t: 7.5, do: "dilate", target: "rightMiddleLobe", amount: 0.6, dur: 1.5 },
           { t: 7.5, do: "recover", target: "rightLowerLobe" },
-          { t: 7.6, do: "label", target: "rightLowerLobe", text: "Remaining lung expands" }
+          { t: 7.6, do: "label", target: "rightMiddleLobe", text: "Remaining lung expands" }
         ],
         captions: [
           { t: 0, text: "Each lobe has its own airway and blood supply." },

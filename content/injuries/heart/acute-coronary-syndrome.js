@@ -360,10 +360,10 @@ export default {
           { t: 3.2, do: "clot", target: "leftAnteriorDescending", at: 0.42, amount: 1, dur: 1 },
           { t: 3.6, do: "label", target: "leftAnteriorDescending", at: "proximalLAD", text: "Clot blocks flow" },
           { t: 4.2, do: "camera", at: "anteriorWall", zoom: 1.6, dur: 1 },
-          { t: 5.0, do: "label", target: "leftVentricle", at: "apex", text: "Muscle starved of blood" },
           { t: 4.4, do: "infarct", target: "leftVentricle", at: "anteriorWall", amount: 0.6, dur: 2 },
+          { t: 5.0, do: "label", target: "leftVentricle", at: "apex", text: "Muscle starved of blood" },
           { t: 7.2, do: "camera", at: "proximalLAD", zoom: 2.4, dur: 1 },
-          { t: 7.4, do: "recover", target: "leftAnteriorDescending", dur: 1 },
+          { t: 7.4, do: "reset", target: "leftAnteriorDescending", dur: 1 },
           { t: 7.6, do: "stent", target: "leftAnteriorDescending", at: 0.42 },
           { t: 7.8, do: "label", target: "leftAnteriorDescending", at: "proximalLAD", text: "Stent holds it open" }
         ],

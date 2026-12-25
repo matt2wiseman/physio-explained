@@ -383,6 +383,8 @@ a.inj-chip:hover { border-color: var(--accent); color: var(--accent); }
 .inj-phases, .inj-milestones { list-style: none; padding: 0; max-width: 900px; }
 .inj-phases { display: grid; gap: var(--sp-2); }
 .inj-phases__item { --ph: var(--phase-other); display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 0 var(--sp-4); padding: 6px 0 6px var(--sp-3); border-left: 4px solid var(--ph); }
+.inj-phases--plain .inj-phases__item, .inj-phases--plain .inj-milestones__item { grid-template-columns: minmax(0, 1fr); }
+.inj-phases--plain .inj-phases__desc { grid-column: 1; }
 .inj-phases__item.is-inflammatory { --ph: var(--phase-inflammatory); }
 .inj-phases__item.is-proliferative { --ph: var(--phase-proliferative); }
 .inj-phases__item.is-remodelling { --ph: var(--phase-remodelling); }

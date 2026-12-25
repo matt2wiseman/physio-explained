@@ -307,13 +307,14 @@ export default {
           { t: 0.4, do: "label", target: "heart", text: "Left heart struggles" },
           { t: 2, do: "highlight", target: "pulmonaryVeins" },
           { t: 2.4, do: "dilate", target: "pulmonaryVeins", amount: 0.7, dur: 1.6 },
-          { t: 3, do: "label", target: "pulmonaryVeins", text: "Pressure backs up" },
+          { t: 3, do: "label", target: "pulmonaryVeins", at: "leftHilum", text: "Pressure backs up" },
           { t: 4.6, do: "oedema", target: "rightLowerLobe", amount: 0.8, dur: 2 },
           { t: 4.6, do: "oedema", target: "leftLowerLobe", amount: 0.8, dur: 2 },
-          { t: 6.2, do: "label", target: "rightLowerLobe", at: "rightBase", text: "Fluid-filled bases" },
+          { t: 6.2, do: "label", target: "rightLowerLobe", at: "rightCostophrenicAngle", text: "Fluid-filled bases" },
           { t: 7.6, do: "oedema", target: "rightMiddleLobe", amount: 0.5, dur: 1.6 },
           { t: 7.6, do: "oedema", target: "leftUpperLobe", amount: 0.5, dur: 1.6 },
           { t: 7.6, do: "oedema", target: "rightUpperLobe", amount: 0.5, dur: 1.6 },
+          { t: 8.9, do: "unhighlight", target: "diaphragm", at: 0.05 },
           { t: 9, do: "label", target: "diaphragm", text: "Works harder" }
         ],
         captions: [

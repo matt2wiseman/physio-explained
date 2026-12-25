@@ -98,7 +98,8 @@ export default {
   },
 
   timeframes: {
-    summary: "Progression is continuous and varies greatly; median survival is about 2–4 years [r1]. The day ranges below are illustrative care phases, not predictions.",
+    noDays: true,
+    summary: "Progression is continuous and varies greatly; median survival is about 2–4 years [r1]. The stages below overlap and come at different times for everyone.",
     healing: [
       { phase: "Diagnosis and planning", startDay: 0, endDay: 180, description: "Baseline function and breathing, riluzole and team set-up." },
       { phase: "Maintaining independence", startDay: 90, endDay: 540, description: "Exercise within tolerance, aids, falls prevention." },
@@ -108,7 +109,7 @@ export default {
     milestones: [
       { label: "Baseline respiratory and function review", day: 14, note: "Clinical convention" },
       { label: "Regular multidisciplinary review", day: 90, note: "Every 2–3 months is a common clinical convention" },
-      { label: "Median survival range begins", day: 730, note: "About 2–4 years [r1]" }
+      { label: "Advance care planning revisited", day: 180, note: "Early and repeated, at the person's pace (clinical convention)" }
     ],
     returnToSport: "Recovery is not expected. Goals are participation, comfort and safety; review driving early and follow local licensing rules."
   },

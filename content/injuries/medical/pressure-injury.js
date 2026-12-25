@@ -340,7 +340,7 @@ export default {
           { t: 1.8, do: "occlude", target: "capillaries", dur: 1.5 },
           { t: 1.8, do: "label", target: "capillaries", text: "Vessels squashed" },
           { t: 3.8, do: "inflame", target: "muscle", dur: 2 },
-          { t: 3.8, do: "label", target: "muscle", at: "muscleBoneInterface", text: "Deep damage first" },
+          { t: 3.8, do: "label", target: "bone", at: "muscleBoneInterface", text: "Deep damage first" },
           { t: 6.2, do: "ulcerate", target: "epidermis", at: "surfaceCentre", amount: 0.8, dur: 2 },
           { t: 7.0, do: "label", target: "epidermis", at: "surfaceCentre", text: "Open wound" }
         ],

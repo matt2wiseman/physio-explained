@@ -357,16 +357,18 @@ export default {
         type: "closeup", label: "Plaques", duration: 9, scene: "brain-deep",
         actions: [
           { t: 0, do: "highlight", target: "whiteMatter" },
-          { t: 0.4, do: "label", target: "whiteMatter", text: "White matter wiring" },
+          { t: 0.2, do: "camera", at: "ventricleCentre", zoom: 1.3, dur: 1.2 },
+          { t: 0.4, do: "label", target: "whiteMatter", at: "periventricularLeft", text: "White matter wiring" },
           { t: 2.4, do: "label", target: "whiteMatter", at: "periventricularLeft", text: "Plaque beside ventricle" },
           { t: 2.5, do: "unhighlight", target: "whiteMatter" },
           { t: 2.6, do: "lesion", type: "plaque", target: "whiteMatter", at: "periventricularLeft", amount: 0.7, dur: 1.4 },
           { t: 3.2, do: "lesion", type: "plaque", target: "whiteMatter", at: "periventricularRight", amount: 0.45, dur: 1.4 },
           { t: 3.8, do: "lesion", type: "plaque", target: "pons", at: "ponsCentre", amount: 0.6, dur: 1.4 },
           { t: 4.6, do: "highlight", target: "internalCapsule" },
-          { t: 4.8, do: "label", target: "internalCapsule", text: "Movement signals slowed" },
+          { t: 4.8, do: "label", target: "internalCapsule", at: "leftInternalCapsule", text: "Movement signals slowed" },
           { t: 7.0, do: "highlight", target: "cerebellum" },
-          { t: 7.2, do: "label", target: "cerebellum", text: "Balance pathways" }
+          { t: 7.0, do: "highlight", target: "pons" },
+          { t: 7.2, do: "label", target: "pons", at: "ponsCentre", text: "Balance pathways" }
         ],
         captions: [
           { t: 0, text: "Myelinated fibres carry signals quickly through the white matter." },

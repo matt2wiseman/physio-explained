@@ -87,7 +87,8 @@ export default {
   grading: null,
 
   timeframes: {
-    summary: "Progressive over years, faster than typical Parkinson's disease; the bands below are phases of care, not healing times.",
+    noDays: true,
+    summary: "Progressive over years, faster than typical Parkinson's disease; the stages below are phases of care and differ for everyone.",
     healing: [
       { phase: "Early", startDay: 0, endDay: 730, description: "Diagnosis often delayed; falls and aid needs may appear early in PSP." },
       { phase: "Middle", startDay: 365, endDay: 1825, description: "Walking aid then wheelchair, swallow and speech changes." },
@@ -278,22 +279,24 @@ export default {
     title: "How atypical parkinsonism shows itself",
     phases: [
       {
-        type: "moi", label: "Onset", duration: 7, view: "lateral", environment: "home",
+        type: "moi", label: "Onset", duration: 8, view: "lateral", environment: "home",
         actors: [{ id: "athlete", kit: "patient-older" }],
         keyframes: [
           { t: 0, pose: "sit", root: { x: 0 } },
-          { t: 1.6, pose: "sit", root: { x: 0 } },
-          { t: 2.6, pose: "sit-to-stand", root: { x: 0 } },
-          { t: 3.4, pose: "stand", joints: { trunk: -8 }, root: { x: -6 } },
-          { t: 4.8, pose: "fall-backward", root: { x: -34 }, ease: "in" },
-          { t: 6.5, pose: "fall-backward", root: { x: -36 } }
+          { t: 1.4, pose: "sit", root: { x: 0 } },
+          { t: 2.3, pose: "sit-to-stand", root: { x: 0 } },
+          { t: 3.1, pose: "stand", root: { x: 8 } },
+          { t: 3.9, pose: "walk-heel-strike", root: { x: 45 } },
+          { t: 4.8, pose: "stand", joints: { trunk: -8 }, root: { x: 85 } },
+          { t: 6.2, pose: "fall-backward", root: { x: 75 }, ease: "in" },
+          { t: 7.6, pose: "fall-backward", root: { x: 75 } }
         ],
         props: [{ id: "chair", type: "chair" }],
-        forces: [{ t: [3.3, 4.8], at: "upperBack", dir: "backward", label: "Balance lost backwards" }],
+        forces: [{ t: [4.7, 6.2], at: "upperBack", dir: "backward", label: "Balance lost backwards" }],
         captions: [
           { t: 0, text: "A person with progressive supranuclear palsy is sitting in a chair." },
-          { t: 1.8, text: "They stand up suddenly, without waiting for help." },
-          { t: 3.4, text: "Postural reactions fail and they fall backwards." }
+          { t: 1.8, text: "They stand up suddenly and walk off, without waiting for help." },
+          { t: 4.8, text: "Postural reactions fail and they fall backwards." }
         ]
       },
       { type: "zoom", label: "Zoom in", duration: 1.5, to: "head", captions: [{ t: 0, text: "Damage is more widespread than in typical Parkinson's disease." }] },
@@ -301,14 +304,16 @@ export default {
         type: "closeup", label: "Deep brain", duration: 10, scene: "brain-deep",
         actions: [
           { t: 0, do: "highlight", target: "midbrain" },
+          { t: 0.2, do: "camera", at: "midbrainCentre", zoom: 1.5, dur: 1.2 },
           { t: 0.4, do: "atrophy", target: "midbrain", amount: 0.7, dur: 1.2 },
-          { t: 0.6, do: "label", target: "midbrain", text: "PSP: midbrain" },
+          { t: 0.6, do: "label", target: "midbrain", at: "midbrainCentre", text: "PSP: midbrain" },
           { t: 3.0, do: "atrophy", target: "putamen", amount: 0.6, dur: 1 },
           { t: 3.2, do: "atrophy", target: "cerebellum", amount: 0.5, dur: 1 },
           { t: 3.4, do: "label", target: "cerebellum", text: "MSA: cerebellum and pons" },
           { t: 3.4, do: "atrophy", target: "pons", amount: 0.5, dur: 1 },
+          { t: 5.6, do: "camera", zoom: 1, dur: 1 },
           { t: 6.0, do: "atrophy", target: "cortex", amount: 0.4, dur: 1 },
-          { t: 6.2, do: "label", target: "cortex", text: "CBD: cortex" }
+          { t: 6.2, do: "label", target: "cortex", at: "watershedLeft", text: "CBD: cortex" }
         ],
         captions: [
           { t: 0, text: "In PSP the midbrain shrinks, affecting eye movements and balance." },
@@ -319,7 +324,7 @@ export default {
       {
         type: "micro", label: "Protein build-up", duration: 9, tissue: "neurodegeneration",
         stages: [
-          { t: 0, stage: "healthy" }, { t: 1.5, stage: "protein-build-up" }, { t: 3.2, stage: "tangles" },
+          { t: 0, stage: "healthy" }, { t: 1.5, stage: "tangles" },
           { t: 4.8, stage: "synapse-loss" }, { t: 6.2, stage: "neurone-loss" }, { t: 7.6, stage: "network-failure" }
         ],
         captions: [

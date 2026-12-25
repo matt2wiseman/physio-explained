@@ -205,7 +205,7 @@ export default {
         name: "Build to targets",
         timeframe: "Weeks 2–12",
         goals: ["150–300 minutes moderate aerobic activity a week", "Resistance training 2–3 days"],
-        precautions: ["No more than 2 days in a row without aerobic activity [r3]", "Low-impact modes with neuropathy"],
+        precautions: ["No more than 2 days in a row without aerobic activity [r3]", "Low-impact modes with neuropathy", "Severe or unstable retinopathy or diabetic kidney disease: no breath-holding or heavy lifting [r3]"],
         exercises: [
           { name: "Brisk walking or cycling", dosage: "3–7 days a week, RPE 11–12 on the 6–20 scale, building to 150–300 min/week [r3]", figure: { pose: "ex-static-cycle", view: "lateral", props: ["static-cycle"] } },
           { name: "Squat or leg press", dosage: "1–3 sets of 10–15, 50–69% 1RM, 2–3 non-consecutive days [r3]", figure: { pose: "ex-squat", view: "lateral" } },
@@ -219,7 +219,7 @@ export default {
         name: "Progress intensity and maintain",
         timeframe: "Month 3 onwards",
         goals: ["Add vigorous or interval work if screened", "Self-managed, enjoyable routine"],
-        precautions: ["Medical clearance before activity more vigorous than brisk walking if symptomatic, long-standing, older or with complications [r3]"],
+        precautions: ["Medical clearance before activity more vigorous than brisk walking if symptomatic, long-standing, older or with complications [r3]", "No heavy or near-maximal lifting or vigorous intervals with unstable or severe retinopathy, or diabetic kidney disease or high blood pressure that rises sharply with effort [r3]"],
         exercises: [
           { name: "Intervals on bike or treadmill", dosage: "Vigorous bouts at RPE 14–17, 75–150 min/week or a mix with moderate [r3]", figure: { pose: "ex-treadmill-walk", view: "lateral", props: ["treadmill"] } },
           { name: "Heavier resistance training", dosage: "70–85% 1RM, 2–3 days a week [r3]", figure: { pose: "ex-rdl", view: "lateral", props: ["barbell"] } },
@@ -255,11 +255,12 @@ export default {
       "Check glucose in at-risk people; a common local starting floor is about 5 mmol/L, with carbohydrate first if lower (clinical convention; follow local policy).",
       "If glucose is above 13.9 mmol/L with moderate or high ketones, do not exercise; above 16.7 mmol/L without them, use caution and hydrate [r3].",
       "On an SGLT2 inhibitor, ketoacidosis can occur with near-normal glucose [r3]: if unwell, fasting or post-operative, ask for a ketone check before exercise (clinical convention; follow local policy).",
-      "Screen eyes, feet, kidneys, heart symptoms and autonomic signs."
+      "Screen eyes, feet, kidneys, heart symptoms and autonomic signs; inspect the feet before and after weight-bearing exercise if sensation or pulses are reduced.",
+      "Check resting blood pressure and heart rate; do not exercise above about 200 systolic or 110 diastolic (clinical convention; follow local policy)."
     ],
     stopCriteria: [
       "Sweating, tremor, hunger, odd behaviour or glucose below 4 mmol/L: stop, give about 15 g fast-acting carbohydrate if safe to swallow, recheck in about 15 minutes and repeat if needed (clinical convention; follow local policy). Severe episode: glucagon if trained and available, call an ambulance.",
-      "Chest pain, faintness, unusual breathlessness or palpitations: stop and escalate (clinical convention).",
+      "Chest pain, faintness, unusual breathlessness or palpitations: stop and escalate. Ischaemia may be silent, so treat unexplained sudden fatigue, sweating or nausea as possible cardiac symptoms once glucose is checked (clinical convention).",
       "Visual disturbance or new floaters: stop and arrange urgent eye review.",
       "Vomiting, abdominal pain, drowsiness or deep breathing: emergency assessment for ketoacidosis."
     ],
@@ -310,12 +311,12 @@ export default {
         actions: [
           { t: 0, do: "highlight", target: "liver" },
           { t: 0.3, do: "label", target: "liver", at: "lungBaseRight", text: "Releases too much glucose" },
-          { t: 2.8, do: "unhighlight", target: "liver" },
           { t: 2.6, do: "fade", target: "stomach", to: 0.12 },
           { t: 2.6, do: "fade", target: "largeBowel", to: 0.12 },
           { t: 2.6, do: "fade", target: "smallBowel", to: 0.12 },
           { t: 2.6, do: "fade", target: "liver", to: 0.35 },
           { t: 2.6, do: "camera", at: "pancreasMid", zoom: 1.4, dur: 1 },
+          { t: 2.8, do: "unhighlight", target: "liver" },
           { t: 2.8, do: "highlight", target: "pancreas" },
           { t: 3.0, do: "label", target: "pancreas", at: "pancreasMid", text: "Beta cells struggle" },
           { t: 4.5, do: "atrophy", target: "pancreas", amount: 0.3, dur: 2 },

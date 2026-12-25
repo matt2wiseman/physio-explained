@@ -279,11 +279,12 @@ export default {
       { type: "closeup", label: "Deep bleed", duration: 9, scene: "brain-deep",
         actions: [
           { t: 0, do: "highlight", target: "lenticulostriateArteries" },
+          { t: 0.3, do: "camera", at: "leftPutamen", zoom: 1.5, dur: 1.2 },
           { t: 2, do: "rupture", target: "lenticulostriateArteries" },
           { t: 2.6, do: "bleed", target: "putamen", at: "leftPutamen", amount: 0.8 },
-          { t: 3.2, do: "label", target: "putamen", text: "Clot in the putamen" },
+          { t: 3.2, do: "label", target: "putamen", at: "leftPutamen", text: "Clot in the putamen" },
           { t: 4.5, do: "highlight", target: "internalCapsule" },
-          { t: 4.7, do: "label", target: "internalCapsule", text: "Movement fibres squeezed" },
+          { t: 4.7, do: "label", target: "internalCapsule", at: "periventricularLeft", text: "Movement fibres squeezed" },
           { t: 6.5, do: "oedema", target: "whiteMatter", at: "leftPutamen", amount: 0.5 }
         ],
         captions: [

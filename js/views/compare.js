@@ -365,7 +365,7 @@ const ROWS = [
     render: (i) => {
       const ph = arr(i.timeframes?.healing).filter((p) => p && Number.isFinite(+p.startDay) && Number.isFinite(+p.endDay));
       return h("div", null, paras(i.timeframes?.summary),
-        ph.length ? h("ul", { class: "cmp-phases", role: "list" }, ph.map((p) => h("li", null, h("span", { class: "cmp-phase__n" }, p.phase), h("span", { class: "mono cmp-phase__t" }, `${fmtDay(+p.startDay)}–${fmtDay(+p.endDay)}`)))) : null);
+        ph.length ? h("ul", { class: "cmp-phases", role: "list" }, ph.map((p) => h("li", null, h("span", { class: "cmp-phase__n" }, p.phase), i.timeframes.noDays ? null : h("span", { class: "mono cmp-phase__t" }, `${fmtDay(+p.startDay)}–${fmtDay(+p.endDay)}`)))) : null);
     }
   },
   { key: "rts", label: "Return to sport or activity", render: (i) => paras(i.timeframes?.returnToSport) },

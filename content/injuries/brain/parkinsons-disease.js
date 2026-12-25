@@ -337,12 +337,13 @@ export default {
         type: "closeup", label: "Deep brain", duration: 9, scene: "brain-deep",
         actions: [
           { t: 0, do: "highlight", target: "substantiaNigra" },
-          { t: 0.4, do: "label", target: "substantiaNigra", text: "Makes dopamine" },
-          { t: 2.2, do: "arrow", at: "striatumLeft", dir: "up", label: "Dopamine supply" },
+          { t: 0.2, do: "camera", at: "midbrainCentre", zoom: 1.7, dur: 1.2 },
+          { t: 0.4, do: "label", target: "substantiaNigra", at: "nigraLeft", text: "Makes dopamine" },
+          { t: 2.2, do: "arrow", at: "striatumLeft", dir: 55, label: "Dopamine supply" },
           { t: 3.6, do: "atrophy", target: "substantiaNigra", amount: 0.8, dur: 1.5 },
-          { t: 4.0, do: "label", target: "substantiaNigra", text: "Neurones are lost" },
+          { t: 4.0, do: "label", target: "substantiaNigra", at: "nigraLeft", text: "Neurones are lost" },
           { t: 5.6, do: "highlight", target: "putamen" },
-          { t: 5.8, do: "label", target: "putamen", text: "Short of dopamine" },
+          { t: 5.8, do: "label", target: "putamen", at: "leftPutamen", text: "Short of dopamine" },
           { t: 7.2, do: "highlight", target: "caudate" }
         ],
         captions: [
@@ -364,7 +365,7 @@ export default {
           { t: 3.2, text: "The neurones fail and are lost." },
           { t: 5.0, text: "Less dopamine reaches the target cells." },
           { t: 6.6, text: "Levodopa is converted to dopamine and eases symptoms; it does not stop the disease." },
-          { t: 8.2, text: "Exercise improves movement and quality of life; brain-level change is less certain." }
+          { t: 8.2, text: "Exercise improves movement and quality of life; new connections are shown mainly in animal studies." }
         ]
       }
     ]

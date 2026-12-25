@@ -293,14 +293,21 @@ export default {
       {
         type: "closeup", label: "Small airways", duration: 9, scene: "lungs-anterior",
         actions: [
-          { t: 0.2, do: "label", target: "bronchialTree", text: "Bronchial tree" },
+          { t: 0, do: "hide", target: "heart" },
+          { t: 0, do: "fade", target: "pulmonaryArteries", to: 0.1 },
+          { t: 0, do: "fade", target: "pulmonaryVeins", to: 0.1 },
+          { t: 0, do: "camera", at: "carina", zoom: 1.7, dur: 1 },
+          { t: 0.2, do: "label", target: "bronchialTree", at: "rightLowerBronchus", text: "Bronchial tree" },
           { t: 1.0, do: "inflame", target: "bronchialTree" },
-          { t: 3.0, do: "plug", target: "bronchialTree" },
-          { t: 3.2, do: "label", target: "bronchialTree", text: "Swelling and mucus" },
+          { t: 3.0, do: "plug", target: "bronchialTree", at: "rightLowerBronchus", amount: 0.8 },
+          { t: 3.2, do: "label", target: "bronchialTree", at: "rightLowerBronchus", text: "Swelling and mucus" },
+          { t: 4.8, do: "camera", zoom: 1, dur: 1 },
           { t: 5.0, do: "collapse", target: "rightUpperLobe", amount: 0.3 },
-          { t: 5.2, do: "label", target: "rightUpperLobe", text: "Patchy collapse" },
+          { t: 5.2, do: "label", target: "rightUpperLobe", at: "peripheralNodule", text: "Patchy collapse" },
           { t: 7.2, do: "reset", target: "bronchialTree" },
-          { t: 7.2, do: "recover", target: "rightUpperLobe" }
+          { t: 7.2, do: "recover", target: "rightUpperLobe" },
+          { t: 7.4, do: "label", target: "bronchialTree", at: "rightLowerBronchus", text: "Lining heals" },
+          { t: 7.4, do: "label", target: "rightUpperLobe", at: "peripheralNodule", text: "Air returns" }
         ],
         captions: [
           { t: 0, text: "Infant airways are tiny, so a little swelling matters a lot." },

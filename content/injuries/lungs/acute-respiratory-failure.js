@@ -272,10 +272,11 @@ export default {
         actions: [
           { t: 0, do: "label", target: "diaphragm", text: "Diaphragm" },
           { t: 0.5, do: "contract", target: "diaphragm" },
+          { t: 0.5, do: "unhighlight", target: "diaphragm", at: 0.05 },
           { t: 2, do: "consolidate", target: "rightLowerLobe", amount: 0.9 },
-          { t: 2.2, do: "label", target: "rightLowerLobe", text: "Filled lung" },
+          { t: 2.2, do: "label", target: "rightLowerLobe", at: "rightCostophrenicAngle", text: "Filled lung" },
           { t: 4.5, do: "oedema", target: "leftLowerLobe", amount: 0.6 },
-          { t: 4.7, do: "label", target: "leftLowerLobe", text: "Fluid" },
+          { t: 4.7, do: "label", target: "leftLowerLobe", at: "leftCostophrenicAngle", text: "Fluid" },
           { t: 6.5, do: "highlight", target: "diaphragm" }
         ],
         captions: [

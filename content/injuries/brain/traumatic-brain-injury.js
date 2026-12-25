@@ -321,12 +321,14 @@ export default {
           { t: 1, do: "arrow", at: "occiputImpact", dir: "anterior", label: "Impact", size: "l" },
           { t: 1, do: "impact", at: "occiputImpact" },
           { t: 1.2, do: "accelerate", target: "brain", dir: "anterior" },
-          { t: 2.4, do: "label", target: "brain", text: "Brain strikes the skull" },
-          { t: 3.8, do: "bruise", target: "brain", at: "frontalPole" },
+          { t: 2.4, do: "label", target: "csf", at: "occiputImpact", text: "Brain strikes the skull" },
+          { t: 3.8, do: "bleed", target: "brain", at: "foreheadImpact", amount: 0.2, radius: 0.7 },
+          { t: 3.9, do: "label", target: "brain", at: "foreheadImpact", text: "Frontal bruise" },
           { t: 5, do: "shear", target: "corpusCallosum" },
           { t: 5, do: "shear", target: "brainstem" },
           { t: 5.4, do: "label", target: "corpusCallosum", text: "Axons stretched" },
           { t: 7.2, do: "oedema", target: "brain", amount: 0.6 },
+          { t: 7.5, do: "pulse", target: "brain", at: 0.4 },
           { t: 7.6, do: "label", target: "brain", text: "Swelling raises pressure" }
         ],
         captions: [

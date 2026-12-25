@@ -311,13 +311,15 @@ export default {
         type: "closeup", label: "Lobe closes", duration: 11, scene: "lungs-anterior",
         actions: [
           { t: 0, do: "breathe", target: "leftLowerLobe" },
-          { t: 0.5, do: "label", target: "bronchialTree", text: "Airways" },
+          { t: 0.5, do: "label", target: "bronchialTree", at: "rightLowerBronchus", text: "Airways" },
           { t: 2, do: "plug", target: "bronchialTree", at: "rightLowerBronchus", amount: 0.8, dur: 1.2 },
           { t: 2.4, do: "label", target: "bronchialTree", at: "rightLowerBronchus", text: "Mucus plug" },
           { t: 3.6, do: "collapse", target: "rightLowerLobe", amount: 0.8, dur: 2.2 },
           { t: 5.8, do: "label", target: "rightLowerLobe", text: "Collapsed lobe" },
           { t: 7.6, do: "clear", target: "bronchialTree", at: "rightLowerBronchus", dur: 1.4 },
-          { t: 8.6, do: "recover", target: "rightLowerLobe", dur: 2 }
+          { t: 7.8, do: "label", target: "bronchialTree", at: "rightLowerBronchus", text: "Airway cleared" },
+          { t: 8.6, do: "recover", target: "rightLowerLobe", dur: 2 },
+          { t: 9.2, do: "label", target: "rightLowerLobe", text: "Air returns" }
         ],
         captions: [
           { t: 0, text: "Healthy lung fills with each breath." },

@@ -339,14 +339,15 @@ export default {
       {
         type: "closeup", label: "In the lungs", duration: 9, scene: "lungs-anterior",
         actions: [
-          { t: 0, do: "highlight", target: "leftLowerLobe" },
-          { t: 0, do: "highlight", target: "rightLowerLobe" },
-          { t: 1.5, do: "fibrose", target: "leftLowerLobe", amount: 0.7, dur: 2 },
-          { t: 1.5, do: "fibrose", target: "rightLowerLobe", amount: 0.7, dur: 2 },
-          { t: 3.5, do: "label", target: "rightLowerLobe", text: "Scarred, stiff lung" },
-          { t: 5.5, do: "fibrose", target: "leftUpperLobe", amount: 0.3, dur: 1.5 },
-          { t: 5.5, do: "fibrose", target: "rightUpperLobe", amount: 0.3, dur: 1.5 },
-          { t: 6.5, do: "label", target: "diaphragm", text: "Muscles work against stiffness" }
+          { t: 0, do: "fade", target: "diaphragm", to: 0.2 },
+          { t: 0, do: "fade", target: "rightMiddleLobe", to: 0.1 },
+          { t: 0, do: "fade", target: "pulmonaryArteries", to: 0.1 },
+          { t: 0, do: "fade", target: "pulmonaryVeins", to: 0.1 },
+          { t: 0.3, do: "label", target: "rightLowerLobe", at: "rightBase", text: "Lung base" },
+          { t: 1.5, do: "fibrose", target: "leftLowerLobe", amount: 0.5, dur: 2 },
+          { t: 1.5, do: "fibrose", target: "rightLowerLobe", amount: 0.5, dur: 2 },
+          { t: 3.3, do: "label", target: "rightLowerLobe", at: "rightBase", text: "Scarred, stiff lung" },
+          { t: 6, do: "label", target: "leftLowerLobe", at: "leftBase", text: "Each breath takes more work" }
         ],
         captions: [
           { t: 0, text: "In pulmonary fibrosis, scarring often starts at the lung bases." },

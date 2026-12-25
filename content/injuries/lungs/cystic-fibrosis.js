@@ -313,11 +313,11 @@ export default {
         type: "moi", label: "Onset", duration: 6, view: "lateral", environment: "home",
         actors: [{ id: "p", kit: "child" }],
         keyframes: [
-          { t: 0, actor: "p", pose: "run-contact", root: { x: -90 } },
-          { t: 1, actor: "p", pose: "run-toe-off", root: { x: -50 } },
-          { t: 2.2, actor: "p", pose: "stand", root: { x: -30 } },
-          { t: 3.4, actor: "p", pose: "cough", root: { x: -30 } },
-          { t: 6, actor: "p", pose: "cough", root: { x: -30 } }
+          { t: 0, actor: "p", pose: "walk-heel-strike", root: { x: 40 } },
+          { t: 1, actor: "p", pose: "walk-push-off", root: { x: 40 } },
+          { t: 2.2, actor: "p", pose: "tripod-stand", root: { x: 25 } },
+          { t: 3.8, actor: "p", pose: "cough", root: { x: 0 } },
+          { t: 6, actor: "p", pose: "cough", root: { x: 0 } }
         ],
         props: [{ id: "c", type: "chair" }],
         highlights: [{ t: [3, 6], at: "chest" }],
@@ -330,13 +330,17 @@ export default {
       {
         type: "closeup", label: "In the lungs", duration: 9, scene: "lungs-anterior",
         actions: [
-          { t: 0, do: "highlight", target: "bronchialTree" },
-          { t: 1, do: "plug", target: "bronchialTree", amount: 0.6 },
+          { t: 0, do: "hide", target: "heart" },
+          { t: 0, do: "fade", target: "pulmonaryArteries", to: 0.1 },
+          { t: 0, do: "fade", target: "pulmonaryVeins", to: 0.1 },
+          { t: 0, do: "camera", at: "carina", zoom: 1.7, dur: 1 },
+          { t: 0.8, do: "plug", target: "bronchialTree", at: "rightLowerBronchus", amount: 0.9 },
+          { t: 1, do: "label", target: "bronchialTree", at: "rightLowerBronchus", text: "Thick mucus" },
           { t: 2.5, do: "inflame", target: "bronchialTree", amount: 0.6 },
-          { t: 4, do: "widen", target: "bronchialTree", amount: 0.4 },
-          { t: 4.3, do: "label", target: "bronchialTree", text: "Plugged, inflamed airways" },
-          { t: 6.5, do: "clear", target: "bronchialTree" },
-          { t: 6.8, do: "label", target: "diaphragm", text: "Breathing and huffing help clear" }
+          { t: 2.8, do: "label", target: "bronchialTree", at: "rightLowerBronchus", text: "Plugged, inflamed airways" },
+          { t: 4, do: "widen", target: "bronchialTree", amount: 0.6 },
+          { t: 6.5, do: "clear", target: "bronchialTree", at: "rightLowerBronchus" },
+          { t: 6.8, do: "label", target: "bronchialTree", at: "rightLowerBronchus", text: "Breathing and huffing help clear" }
         ],
         captions: [
           { t: 0, text: "Too little water on the airway surface leaves mucus thick." },

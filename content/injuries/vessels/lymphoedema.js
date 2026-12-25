@@ -339,15 +339,17 @@ export default {
       {
         type: "closeup", label: "Armpit nodes", duration: 9, scene: "axilla-lymph",
         actions: [
+          { t: 0, do: "camera", at: "nodeCluster", zoom: 2.2, dur: 1 },
           { t: 0, do: "highlight", target: "lymphVessels" },
           { t: 0, do: "flow", target: "lymphVessels" },
-          { t: 0.3, do: "label", target: "lymphVessels", text: "Lymph vessels" },
+          { t: 0.3, do: "arrow", at: "nodeCluster", dir: "left", hold: 1.6, label: "Lymph nodes and vessels" },
           { t: 2, do: "highlight", target: "axillaryNodes" },
-          { t: 2, do: "label", target: "axillaryNodes", text: "Nodes treated" },
+          { t: 2.5, do: "arrow", at: "nodeCluster", dir: "left", hold: 2.2, label: "Nodes treated" },
           { t: 3, do: "resect", target: "axillaryNodes", amount: 0.7 },
           { t: 4.5, do: "occlude", target: "lymphVessels", at: 0.7 },
+          { t: 5, do: "camera", zoom: 1, dur: 1 },
           { t: 5.5, do: "swell", target: "armSoftTissue", amount: 0.7 },
-          { t: 5.5, do: "label", target: "armSoftTissue", text: "Fluid builds up" }
+          { t: 5.5, do: "label", target: "armSoftTissue", at: "upperArm", text: "Fluid builds up" }
         ],
         captions: [
           { t: 0, text: "Lymph vessels carry fluid and protein from the arm towards the neck." },

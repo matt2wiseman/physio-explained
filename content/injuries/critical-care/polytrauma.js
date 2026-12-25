@@ -324,7 +324,7 @@ export default {
           { t: 0, do: "fade", target: "rfCentralTendon", to: 0, dur: 0.1 },
           { t: 0.2, do: "highlight", target: "femur" },
           { t: 0.4, do: "camera", at: "anterolateralThigh", zoom: 1.25, dur: 1 },
-          { t: 1.2, do: "fracture", target: "femur", pattern: "comminuted", displaced: true },
+          { t: 1.2, do: "fracture", target: "femur", pattern: "comminuted", at: "femurShaftMid", displaced: true },
           { t: 1.6, do: "label", target: "femur", text: "Broken shaft" },
           { t: 1.6, do: "unhighlight", target: "femur" },
           { t: 2.8, do: "haematoma", target: "vastusLateralis", at: 0.6 },

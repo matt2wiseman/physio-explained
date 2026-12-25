@@ -275,9 +275,9 @@ export default {
     phases: [
       {
         type: "moi", label: "Onset", duration: 6, view: "lateral", environment: "office",
-        actors: [{ id: "p", kit: "worker" }],
+        actors: [{ id: "p", kit: "older-adult" }],
         keyframes: [
-          { t: 0, actor: "p", pose: "sit-desk" },
+          { t: 0, actor: "p", pose: "sit" },
           { t: 2, actor: "p", pose: "sit" },
           { t: 3.5, actor: "p", pose: "sit-chest-clutch" },
           { t: 6, actor: "p", pose: "sit-chest-clutch" }
@@ -297,12 +297,15 @@ export default {
           { t: 0.5, do: "contract", target: "intercostals", amount: 0.6 },
           { t: 1, do: "breathe", target: "rightUpperLobe" },
           { t: 1, do: "breathe", target: "leftUpperLobe" },
-          { t: 1.5, do: "label", target: "intercostals", text: "Upper chest working hard" },
+          { t: 1.5, do: "label", target: "intercostals", at: "rightApex", text: "Upper chest working hard" },
           { t: 4, do: "unhighlight", target: "intercostals" },
           { t: 4.2, do: "highlight", target: "diaphragm" },
+          { t: 4.4, do: "fade", target: "intercostals", to: 0.15 },
+          { t: 4.4, do: "unhighlight", target: "diaphragm", at: 0.05 },
           { t: 4.5, do: "label", target: "diaphragm", text: "Diaphragm under-used" },
-          { t: 7, do: "reset", target: "intercostals" },
           { t: 7.2, do: "contract", target: "diaphragm", amount: 0.6, dur: 1.5 },
+          { t: 7.2, do: "unhighlight", target: "diaphragm", at: 0.05 },
+          { t: 7.2, do: "label", target: "diaphragm", text: "Diaphragm leads again" },
           { t: 7.2, do: "breathe", target: "rightLowerLobe" },
           { t: 7.2, do: "breathe", target: "leftLowerLobe" }
         ],

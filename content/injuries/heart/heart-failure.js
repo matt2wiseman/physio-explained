@@ -351,6 +351,7 @@ export default {
           { t: 0.2, do: "beat", target: "leftVentricleWall" },
           { t: 0.3, do: "unhighlight", target: "leftVentricleWall", at: 0.95 },
           { t: 0.3, do: "unhighlight", target: "leftAtrium", at: 0.05 },
+          { t: 0.3, do: "unhighlight", target: "rightVentricleWall", at: 0.9 },
           { t: 0.5, do: "label", target: "leftVentricleWall", text: "Left ventricle" },
           { t: 2.0, do: "dilate", target: "leftVentricleWall", amount: 0.8, dur: 2 },
           { t: 2.1, do: "unhighlight", target: "leftVentricleWall", at: 0.95 },
@@ -360,7 +361,6 @@ export default {
           { t: 5.4, do: "dilate", target: "pulmonaryVeins", amount: 0.8, dur: 1.5 },
           { t: 5.6, do: "label", target: "pulmonaryVeins", at: "leftAtrialAppendage", text: "Congested lung veins" },
           { t: 7.2, do: "camera", zoom: 1, dur: 1 },
-          { t: 0.3, do: "unhighlight", target: "rightVentricleWall", at: 0.9 },
           { t: 7.4, do: "highlight", target: "rightVentricleWall" },
           { t: 7.6, do: "label", target: "rightVentricleWall", text: "Right ventricle" }
         ],

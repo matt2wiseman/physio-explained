@@ -335,11 +335,12 @@ export default {
         actions: [
           { t: 0, do: "breathe", target: "leftLowerLobe" },
           { t: 0.8, do: "inflame", target: "bronchialTree", amount: 0.6 },
-          { t: 1.0, do: "label", target: "bronchialTree", text: "Inflamed airways" },
+          { t: 1.0, do: "label", target: "bronchialTree", at: "rightLowerBronchus", text: "Inflamed airways" },
           { t: 3.0, do: "oedema", target: "rightLowerLobe", amount: 0.7, dur: 1.5 },
           { t: 3.6, do: "oedema", target: "leftLowerLobe", amount: 0.7, dur: 1.5 },
-          { t: 4.2, do: "label", target: "rightLowerLobe", text: "Viral pneumonia" },
+          { t: 4.2, do: "label", target: "rightLowerLobe", at: "rightCostophrenicAngle", text: "Viral pneumonia" },
           { t: 6.2, do: "oedema", target: "rightUpperLobe", amount: 0.4, dur: 1.2 },
+          { t: 6.7, do: "unhighlight", target: "diaphragm", at: 0.05 },
           { t: 6.8, do: "label", target: "diaphragm", text: "Works harder" },
           { t: 8.4, do: "highlight", target: "heart" },
           { t: 8.6, do: "label", target: "heart", text: "Can be affected" }

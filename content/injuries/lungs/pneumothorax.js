@@ -316,7 +316,7 @@ export default {
       {
         type: "closeup", label: "Air in the pleura", duration: 11, scene: "lungs-anterior",
         actions: [
-          { t: 0, do: "label", target: "rightPleuralSpace", text: "Pleural space" },
+          { t: 0, do: "label", target: "rightPleuralSpace", at: "rightApex", text: "Pleural space" },
           { t: 1.5, do: "impact", at: "rightApex" },
           { t: 2, do: "air", target: "rightPleuralSpace", amount: 0.6, dur: 2 },
           { t: 2.4, do: "collapse", target: "rightUpperLobe", amount: 0.5, dur: 2 },
@@ -326,6 +326,7 @@ export default {
           { t: 6.4, do: "air", target: "rightPleuralSpace", amount: 1, dur: 1.4 },
           { t: 6.8, do: "move", target: "heart", dir: "right", amount: 0.5, dur: 1.4 },
           { t: 6.8, do: "label", target: "heart", text: "Pushed aside" },
+          { t: 8.3, do: "unhighlight", target: "diaphragm", at: 0.05 },
           { t: 8.4, do: "label", target: "diaphragm", text: "Flattened" }
         ],
         captions: [

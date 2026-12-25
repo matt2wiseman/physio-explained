@@ -329,9 +329,10 @@ export default {
           { t: 4.2, actor: "athlete", pose: "fall-backward", root: { x: -10 } },
           { t: 6, actor: "athlete", pose: "fall-backward", root: { x: -10 } },
           { t: 0, actor: "opponent", pose: "run-contact", root: { x: 130 } },
-          { t: 1.6, actor: "opponent", pose: "run-midstance", root: { x: 90 } },
-          { t: 2.8, actor: "opponent", pose: "tackle-low", root: { x: 60 } },
-          { t: 6, actor: "opponent", pose: "tackle-low", root: { x: 60 } }
+          { t: 1.8, actor: "opponent", pose: "kick-backswing", root: { x: 95 } },
+          { t: 2.8, actor: "opponent", pose: "kick-contact", root: { x: 80 } },
+          { t: 4.2, actor: "opponent", pose: "stand", root: { x: 135 } },
+          { t: 6, actor: "opponent", pose: "stand", root: { x: 135 } }
         ],
         forces: [{ t: [2.4, 3.6], at: "shinR", dir: "backward", label: "Direct blow" }],
         impacts: [{ t: 2.8, at: "shinR" }],
@@ -347,8 +348,9 @@ export default {
       {
         type: "closeup", label: "Inside the leg", duration: 11, scene: "lower-leg-anterior",
         actions: [
+          { t: 0, do: "camera", at: "midShaftTibia", zoom: 1.35, dur: 1 },
           { t: 0, do: "label", target: "tibia", text: "Tibia" },
-          { t: 1, do: "arrow", at: "midShaftTibia", dir: "medial", label: "Blow" },
+          { t: 1, do: "arrow", at: "midShaftTibia", dir: "medial", label: "Blow", hold: 2.4 },
           { t: 2, do: "fracture", target: "tibia", pattern: "transverse", at: "midShaftTibia", displaced: true },
           { t: 2, do: "impact", at: "midShaftTibia" },
           { t: 2.4, do: "fracture", target: "fibula", pattern: "oblique", at: "midShaftFibula", displaced: false },

@@ -298,7 +298,7 @@ export default {
           { t: 0.4, do: "label", target: "thalamus", at: "leftThalamus", text: "Relay centre" },
           { t: 1.2, do: "activate", target: "cortex", at: "watershedLeft" },
           { t: 1.4, do: "label", target: "cortex", at: "watershedLeft", text: "Attention networks" },
-          { t: 3, do: "recover", target: "cortex", dur: 1.2 },
+          { t: 3, do: "reset", target: "cortex", dur: 1.2 },
           { t: 3.2, do: "label", target: "cortex", at: "watershedLeft", text: "Signals fall out of step" },
           { t: 5, do: "activate", target: "hippocampus", at: "hippocampusRight" },
           { t: 5.2, do: "label", target: "hippocampus", at: "hippocampusRight", text: "New memories" }

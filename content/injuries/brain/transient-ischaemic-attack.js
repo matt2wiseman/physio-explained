@@ -263,6 +263,7 @@ export default {
           { t: 2.4, do: "label", target: "middleCerebralArtery", text: "Small clot lodges briefly" },
           { t: 3, do: "highlight", target: "motorCortex" },
           { t: 5.5, do: "reset", target: "middleCerebralArtery" },
+          { t: 5.6, do: "label", target: "middleCerebralArtery", text: "Flow returns" },
           { t: 6, do: "unhighlight", target: "motorCortex" },
           { t: 6.5, do: "highlight", target: "internalCarotidArtery" },
           { t: 6.6, do: "label", target: "internalCarotidArtery", text: "Source still present" }
@@ -275,7 +276,7 @@ export default {
         ] },
       { type: "micro", label: "Cells recover", duration: 8, tissue: "brain-ischaemia",
         stages: [
-          { t: 0, stage: "healthy" }, { t: 2, stage: "occlusion" }, { t: 3.8, stage: "energy-failure" }, { t: 5.8, stage: "reperfusion" }
+          { t: 0, stage: "healthy" }, { t: 2, stage: "occlusion" }, { t: 3.8, stage: "energy-failure" }, { t: 5.8, stage: "healthy" }
         ],
         captions: [
           { t: 0, text: "Neurones depend on a steady blood supply." },

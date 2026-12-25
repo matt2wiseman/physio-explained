@@ -77,18 +77,19 @@ export default {
   grading: {
     system: "Australia-modified Karnofsky Performance Status (AKPS)",
     grades: [
-      { grade: "100–70", description: "Normal activity down to needing occasional help" },
-      { grade: "60–40", description: "Needs increasing help; in bed more than half the time at the lower end" },
+      { grade: "100–70", description: "Normal activity down to caring for self but unable to carry on normal activity or work" },
+      { grade: "60–40", description: "Needs occasional to considerable help; in bed more than half the time at 40" },
       { grade: "30–10", description: "Almost or totally bedfast, down to barely rousable", prognosis: "AKPS was most predictive of survival at the lower range [r3]" }
     ]
   },
   timeframes: {
-    summary: "No healing timeline. The phases are a palliative care course; duration varies from days to years, so plan by condition and goals.",
+    noDays: true,
+    summary: "No healing timeline, and nothing here predicts how long anyone will live. The phases can come in any order, last days to years, or be skipped.",
     healing: [
-      { phase: "Stable or living well", startDay: 0, endDay: 180, description: "Goals focused on function and participation." },
-      { phase: "Changing", startDay: 180, endDay: 270, description: "Falls in function; review aids and care." },
-      { phase: "Deteriorating", startDay: 270, endDay: 330, description: "Comfort and safety increasingly matter." },
-      { phase: "Dying", startDay: 330, endDay: 340, description: "Comfort, positioning, family support." }
+      { phase: "Stable or living well", startDay: 0, endDay: 365, description: "Goals focused on function and participation." },
+      { phase: "Changing", startDay: 0, endDay: 365, description: "Falls in function; review aids and care." },
+      { phase: "Deteriorating", startDay: 0, endDay: 365, description: "Comfort and safety increasingly matter." },
+      { phase: "Dying", startDay: 0, endDay: 365, description: "Comfort, positioning, family support." }
     ],
     milestones: [
       { label: "Goals of care discussed", day: 0 },
@@ -104,7 +105,8 @@ export default {
   assessment: {
     subjective: [
       "What matters most to you now? What do you want to be able to do?",
-      "What does the person understand, and who should be involved? Advance care plan and resuscitation decisions",
+      "What does the person understand, and who should be involved? Advance care plan, any advance care directive (names and law differ between states), substitute decision-maker and resuscitation decisions",
+      "Culture, language, spirituality: who speaks for the family, what matters about place of care and dying, and whether an interpreter or an Aboriginal or Torres Strait Islander health worker or liaison officer is wanted [r11]",
       "Symptom burden: pain, breathlessness, fatigue, sleep, mood",
       "Falls, transfers, equipment, home layout and who helps"
     ],
@@ -118,7 +120,7 @@ export default {
       { name: "AKPS rating", purpose: "Describe function and track change", procedure: "Rate on the 0–100 scale in steps of 10 from observed function and care needs.", positive: "A falling score signals changing needs.", refs: ["r3"] },
       { name: "Breathlessness numerical rating", purpose: "Track symptom and response", procedure: "Ask for 0–10 rating at rest and after activity; ask what helps.", positive: "Higher or rising scores need review.", refs: [] }
     ],
-    clinicalRules: [{ name: "Spinal cord compression warning", description: "New or worsening back pain with leg weakness, numbness or bladder change in cancer is an emergency; keep still and escalate unless the advance care plan says otherwise (clinical convention; follow local policy)." }],
+    clinicalRules: [{ name: "Spinal cord compression warning", description: "New or worsening back or neck pain, new weakness, numbness or bladder or bowel change in cancer is an emergency: do not wait for all of them. Lie the person flat, do not walk them, and get a doctor at once; comfort-focused goals still need this discussion, because treatment can protect function and ease pain (clinical convention; follow local policy)." }],
     outcomeMeasures: [
       { name: "AKPS", use: "Function [r3]" },
       { name: "Symptom numerical ratings", use: "Pain, breathlessness, fatigue" },
@@ -138,18 +140,20 @@ export default {
     { name: "Cirrhosis", id: "cirrhosis-chronic-liver-disease", distinguishing: "Encephalopathy and ascites." }
   ],
   redFlags: [
-    "Suspected spinal cord compression or unstable fracture: stop moving, escalate immediately, guided by the person's goals.",
+    "Suspected spinal cord compression: emergency the same hour. Back or neck pain (often worse lying down, coughing or at night) may come before weakness. Stop, lie flat with spinal precautions and escalate; treatment choices follow the person's goals (clinical convention).",
+    "New bone pain, especially on weight-bearing, sudden pain or deformity: possible pathological fracture. Do not weight-bear or move the limb further; get medical review (clinical convention).",
+    "Restlessness or agitation near death (terminal agitation): call the nurse or doctor to look for pain, a full bladder, constipation, breathlessness, delirium or medicine effects. Keep the room calm, stop therapy, and never restrain (clinical convention).",
     "Sudden severe breathlessness, chest pain, major bleeding or seizure: call the team or emergency services according to the advance care plan.",
     "New delirium or marked drowsiness after medicine changes: urgent review for reversible causes, including opioid toxicity.",
-    "Very slow breathing, pinpoint pupils or hard to rouse on opioids: urgent medical help (follow local opioid emergency policy).",
+    "Very slow breathing, pinpoint pupils or hard to rouse on opioids: urgent medical help (follow local opioid emergency policy). In the last days, changed breathing and drowsiness are often part of dying; a nurse or doctor makes that judgement.",
     "Carer unable to cope or unsafe handling: escalate for support."
   ],
   management: {
-    principles: "Start from the person's goals and use plain, respectful language: ask before assuming, say 'dying' gently when the person is ready, and involve families with consent. Weigh each intervention's benefit against its burden and stop what no longer helps. Early palliative care can sit alongside disease treatment [r2].",
+    principles: "Start from the person's goals and use plain, respectful language: ask before assuming, say 'dying' gently when the person is ready, and involve families with consent. Check capacity and consent each time; if the person cannot decide, follow their advance care directive and substitute decision-maker (local law applies). Offer culturally safe care: Indigenous peoples, including Aboriginal and Torres Strait Islander people, often want to be cared for at or close to home, with family involved and cultural practices respected, but ask and do not assume [r11]. Children need specialist paediatric palliative care. Weigh each intervention's benefit against its burden and stop what no longer helps. Early palliative care can sit alongside disease treatment [r2]. This work is hard: use debriefing, supervision and staff support.",
     medical: [
       { name: "Early integrated palliative care", description: "In 151 people with metastatic lung cancer it improved quality of life (FACT-L 98.0 vs 91.5) and was associated with longer median survival (11.6 vs 8.9 months) [r2].", evidence: "moderate", recommendation: "recommended", refs: ["r2"] },
-      { name: "Opioids for refractory breathlessness", description: "Low-quality evidence of some benefit orally or parenterally; no evidence for nebulised. Nausea, constipation and drowsiness are common [r7]. Prescriber-led, with monitoring for sedation, falls and breathing depression.", evidence: "limited", recommendation: "consider", refs: ["r7"] },
-      { name: "Palliative oxygen for people who are not significantly hypoxaemic", description: "No added benefit over room air by nasal cannula in 239 people; assess each person and prefer less burdensome options [r4].", evidence: "moderate", recommendation: "not-recommended", refs: ["r4"] },
+      { name: "Opioids for refractory breathlessness", description: "A review found low-quality evidence of some benefit orally or parenterally and none for nebulised; nausea, constipation and drowsiness are more common [r7]. A later Australian trial in COPD found regular low-dose extended-release morphine did not reduce worst breathlessness at 1 week [r12]. Prescriber decision only, with monitoring for sedation, falls and breathing depression.", evidence: "conflicting", recommendation: "consider", refs: ["r7", "r12"] },
+      { name: "Palliative oxygen for people who are not significantly hypoxaemic", description: "No added benefit over room air by nasal cannula in 239 people with PaO₂ above 7.3 kPa; assess each person and prefer less burdensome options [r4]. Oxygen for significant hypoxaemia is prescribed by medical staff.", evidence: "moderate", recommendation: "not-recommended", refs: ["r4"] },
       { name: "Antimuscarinic medicines for death rattle", description: "A trial of prophylactic hyoscine butylbromide reduced rattle (13% vs 27%) [r8]; an earlier review found no intervention better than placebo for treating established rattle [r6].", evidence: "conflicting", recommendation: "consider", refs: ["r6", "r8"] }
     ],
     physio: [
@@ -163,9 +167,10 @@ export default {
     ],
     education: [
       "You decide what matters; plans can change.",
+      "Tell us about your culture, beliefs and who you want involved, including where you would like to be cared for.",
       "Breathlessness is frightening but can often be eased: fan, position, slow out-breath.",
       "Rest is not failure.",
-      "Carers: ask to be shown how to move and help safely, and ask for breaks.",
+      "Carers: ask to be shown how to move and help safely, and ask for breaks. Support for grief is available before and after a death.",
       "Noisy breathing near death is often more distressing to listeners than to the person; ask us to explain."
     ]
   },
@@ -230,6 +235,7 @@ export default {
   prevention: ["Early palliative referral to prevent avoidable crises [r2]", "Pressure injury and falls prevention", "Advance care planning while the person can take part"],
   clinicalPearls: [
     "Ask about goals before examining.",
+    "Ask about culture and family roles early; involve Aboriginal and Torres Strait Islander health workers or liaison officers when the person wishes [r11].",
     "Fan and position first; check oxygen saturation in context.",
     "A short visit at the right time beats a full session.",
     "Watch the carer: exhaustion predicts crisis.",
@@ -238,7 +244,7 @@ export default {
   related: ["cancer-related-fatigue", "heart-failure", "cirrhosis-chronic-liver-disease", "chronic-kidney-disease"],
   safety: {
     beforeTreatment: [
-      "Check goals of care, advance care plan, resuscitation status and consent, including what the person wants today.",
+      "Check goals of care, advance care plan or directive, resuscitation status, substitute decision-maker and consent, including what the person wants today. A decision against CPR does not by itself stop other care.",
       "Check pain and breathlessness relief timing, sedation and delirium, especially after opioid changes (clinical convention; follow local policy).",
       "Ask about bone metastases, fracture, spinal instability, DVT, platelets and anticoagulants before loading or manual techniques.",
       "Check lines, drains, syringe drivers, pressure areas and infection precautions."
@@ -266,7 +272,9 @@ export default {
     { id: "r7", citation: "Barnes H, McDonald J, Smallwood N, et al. Opioids for the palliation of refractory breathlessness in adults with advanced disease and terminal illness. Cochrane Database Syst Rev. 2016;3(3):CD011008.", pmid: "27030166", doi: "10.1002/14651858.CD011008.pub2", type: "systematic-review", year: 2016 },
     { id: "r8", citation: "van Esch HJ, van Zuylen L, Geijteman ECT, et al. Effect of Prophylactic Subcutaneous Scopolamine Butylbromide on Death Rattle in Patients at the End of Life: The SILENCE Randomized Clinical Trial. JAMA. 2021;326(13):1268-1276.", pmid: "34609452", doi: "10.1001/jama.2021.14785", type: "rct", year: 2021 },
     { id: "r9", citation: "Barnes-Harris M, Allgar V, Booth S, et al. Battery operated fan and chronic breathlessness: does it help? BMJ Support Palliat Care. 2019;9(4):478-481.", pmid: "31068332", doi: "10.1136/bmjspcare-2018-001749", type: "other", year: 2019 },
-    { id: "r10", citation: "Chen YJ, Li XX, Ma HK, et al. Exercise Training for Improving Patient-Reported Outcomes in Patients With Advanced-Stage Cancer: A Systematic Review and Meta-Analysis. J Pain Symptom Manage. 2020;59(3):734-749.e10.", pmid: "31546002", doi: "10.1016/j.jpainsymman.2019.09.010", type: "meta-analysis", year: 2020 }
+    { id: "r10", citation: "Chen YJ, Li XX, Ma HK, et al. Exercise Training for Improving Patient-Reported Outcomes in Patients With Advanced-Stage Cancer: A Systematic Review and Meta-Analysis. J Pain Symptom Manage. 2020;59(3):734-749.e10.", pmid: "31546002", doi: "10.1016/j.jpainsymman.2019.09.010", type: "meta-analysis", year: 2020 },
+    { id: "r11", citation: "Shahid S, Taylor EV, Cheetham S, et al. Key features of palliative care service delivery to Indigenous peoples in Australia, New Zealand, Canada and the United States: a comprehensive review. BMC Palliat Care. 2018;17(1):72.", pmid: "29739457", doi: "10.1186/s12904-018-0325-1", type: "narrative-review", year: 2018 },
+    { id: "r12", citation: "Ekström M, Ferreira D, Chang S, et al. Effect of Regular, Low-Dose, Extended-release Morphine on Chronic Breathlessness in Chronic Obstructive Pulmonary Disease: The BEAMS Randomized Clinical Trial. JAMA. 2022;328(20):2022-2032.", pmid: "36413230", doi: "10.1001/jama.2022.20206", type: "rct", year: 2022 }
   ],
   animation: {
     title: "Easing breathlessness at home",
@@ -294,10 +302,10 @@ export default {
         type: "closeup", label: "Breathing", duration: 8, scene: "lungs-anterior",
         actions: [
           { t: 0, do: "breathe", target: "rightLowerLobe" },
-          { t: 0.5, do: "label", target: "diaphragm", text: "Diaphragm" },
-          { t: 2.5, do: "label", target: "bronchialTree", text: "Airways" },
-          { t: 4.5, do: "plug", target: "bronchialTree", amount: 0.5 },
-          { t: 5, do: "label", target: "bronchialTree", text: "Secretions a weak cough cannot clear" }
+          { t: 0.5, do: "label", target: "diaphragm", at: "leftBase", text: "Diaphragm" },
+          { t: 2.5, do: "label", target: "bronchialTree", at: "rightLowerBronchus", text: "Airways" },
+          { t: 4.5, do: "plug", target: "bronchialTree", at: "rightLowerBronchus", amount: 0.5 },
+          { t: 5, do: "label", target: "bronchialTree", at: "rightLowerBronchus", text: "Secretions a weak cough cannot clear" }
         ],
         captions: [
           { t: 0, text: "Breathing muscles move air in and out." },

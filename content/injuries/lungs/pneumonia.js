@@ -338,14 +338,16 @@ export default {
         type: "closeup", label: "Inside the lungs", duration: 10, scene: "lungs-anterior",
         actions: [
           { t: 0, do: "breathe", target: "leftLowerLobe" },
-          { t: 0.5, do: "label", target: "bronchialTree", text: "Airways" },
+          { t: 0, do: "fade", target: "diaphragm", to: 0.3 },
+          { t: 0, do: "fade", target: "rightMiddleLobe", to: 0.1 },
+          { t: 0.5, do: "label", target: "bronchialTree", at: "leftLowerBronchus", text: "Airways" },
           { t: 1.8, do: "highlight", target: "rightLowerLobe" },
           { t: 2.2, do: "inflame", target: "rightLowerLobe", amount: 0.7, dur: 1.5 },
           { t: 3.8, do: "consolidate", target: "rightLowerLobe", amount: 0.8, dur: 2 },
-          { t: 4.2, do: "label", target: "rightLowerLobe", text: "Consolidation" },
-          { t: 6.6, do: "plug", target: "bronchialTree", amount: 0.4 },
-          { t: 7.0, do: "label", target: "diaphragm", text: "Works harder" },
-          { t: 8.4, do: "camera", at: "rightBase", zoom: 1.5, dur: 1 }
+          { t: 4.2, do: "label", target: "rightLowerLobe", at: "rightBase", text: "Consolidation" },
+          { t: 6.6, do: "plug", target: "bronchialTree", at: "rightLowerBronchus", amount: 0.7 },
+          { t: 6.8, do: "label", target: "bronchialTree", at: "rightLowerBronchus", text: "Secretions" },
+          { t: 8.4, do: "camera", at: "rightBase", zoom: 1.3, dur: 1 }
         ],
         captions: [
           { t: 0, text: "Healthy lobes fill with air on each breath." },

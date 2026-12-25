@@ -365,10 +365,17 @@ export default {
         type: "closeup", label: "Venous pooling", duration: 9, scene: "leg-vessels",
         actions: [
           { t: 0, do: "camera", at: "midCalf", zoom: 2.5, dur: 1 },
+          { t: 0, do: "fade", target: "calfMuscles", to: 0.1 },
+          { t: 0, do: "fade", target: "tibia", to: 0.25 },
+          { t: 0, do: "fade", target: "fibula", to: 0.25 },
+          { t: 0, do: "fade", target: "tibialArteries", to: 0.15 },
           { t: 0, do: "label", target: "calfVeins", at: "calfVeinSinus", text: "Deep calf veins" },
           { t: 1.5, do: "dilate", target: "calfVeins", amount: 1, dur: 2 },
           { t: 2, do: "dilate", target: "poplitealVein", amount: 1, dur: 2 },
           { t: 3.5, do: "label", target: "calfVeins", at: "calfVeinSinus", text: "Pooled blood" },
+          { t: 3.5, do: "highlight", target: "calfVeins" },
+          { t: 5.7, do: "fade", target: "calfMuscles", to: 1 },
+          { t: 5.7, do: "unhighlight", target: "calfVeins" },
           { t: 6, do: "contract", target: "calfMuscles", amount: 0.9 },
           { t: 6.2, do: "label", target: "calfMuscles", text: "Squeeze it back" }
         ],

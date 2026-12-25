@@ -296,7 +296,7 @@ export default {
           { t: 3.0, pose: "parkinson-shuffle-l", root: { x: -34 } },
           { t: 4.2, pose: "freeze", root: { x: -32 } },
           { t: 5.6, pose: "parkinson-shuffle-r", root: { x: -26 } },
-          { t: 6.8, pose: "dizzy-sway", root: { x: -24 } }
+          { t: 6.8, pose: "parkinson-shuffle-l", root: { x: -22 } }
         ],
         highlights: [{ t: [4.2, 7], at: "head" }],
         captions: [
@@ -309,12 +309,13 @@ export default {
         type: "closeup", label: "Ventricles", duration: 9, scene: "brain-deep",
         actions: [
           { t: 0, do: "highlight", target: "lateralVentricles" },
-          { t: 0.4, do: "label", target: "lateralVentricles", text: "Fluid-filled ventricles" },
+          { t: 0.2, do: "camera", at: "ventricleCentre", zoom: 1.4, dur: 1.2 },
+          { t: 0.4, do: "label", target: "lateralVentricles", at: "ventricleCentre", text: "Fluid-filled ventricles" },
           { t: 2.4, do: "pressure", target: "lateralVentricles", amount: 0.8, dur: 1.8 },
           { t: 4.6, do: "highlight", target: "whiteMatter" },
-          { t: 4.8, do: "label", target: "whiteMatter", text: "Stretched pathways" },
+          { t: 4.8, do: "label", target: "whiteMatter", at: "periventricularRight", text: "Stretched pathways" },
           { t: 6.8, do: "highlight", target: "internalCapsule" },
-          { t: 7.0, do: "label", target: "internalCapsule", text: "Leg control fibres" }
+          { t: 7.0, do: "label", target: "internalCapsule", at: "periventricularLeft", text: "Leg control fibres" }
         ],
         captions: [
           { t: 0, text: "Cerebrospinal fluid normally flows through and out of these spaces." },

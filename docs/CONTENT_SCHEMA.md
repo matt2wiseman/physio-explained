@@ -60,6 +60,7 @@ Audience: practising and student physiotherapists. Tone: precise, clinical, plai
 
   timeframes: {
     summary: string,          // 1–2 sentences
+    noDays?: boolean,   // true on end-of-life and rapidly progressive pages: stages and milestones are listed without day numbers or a chart
     healing: { phase: string, startDay: number, endDay: number, description: string }[],   // ≥ 3 phases, numbers in DAYS (overlap allowed). Drives the timeline chart.
     milestones: { label: string, day: number, note?: string }[],   // ≥ 3 (e.g. "Walking without aids" 14, "Running" 90, "Return to sport" 270)
     returnToSport: string     // range with context, e.g. "9–12 months after reconstruction; criteria-based, not time-based"

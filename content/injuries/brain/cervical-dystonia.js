@@ -273,17 +273,15 @@ export default {
         type: "moi", label: "Onset", duration: 7, view: "anterior", environment: "office",
         actors: [{ id: "athlete", kit: "patient" }],
         keyframes: [
-          { t: 0, pose: "sit", root: { x: 0 } },
-          { t: 1.4, pose: "sit", joints: { neck: 12 }, root: { x: 0 } },
-          { t: 3.2, pose: "sit", joints: { neck: 32, shoulderR: 10 }, root: { x: 0 } },
-          { t: 4.6, pose: "sit", joints: { neck: 30, shoulderR: 40, elbowR: 130 }, root: { x: 0 } },
-          { t: 5.4, pose: "sit", joints: { neck: 6, shoulderR: 40, elbowR: 130 }, root: { x: 0 } },
-          { t: 6.6, pose: "sit", joints: { neck: 8, shoulderR: 40, elbowR: 130 }, root: { x: 0 } }
+          { t: 0, pose: "stand", root: { x: 0 } },
+          { t: 1.4, pose: "stand", joints: { neck: 12 }, root: { x: 0 } },
+          { t: 3.2, pose: "stand", joints: { neck: 32, shoulderR: 14 }, root: { x: 0 } },
+          { t: 4.6, pose: "dizzy-sway", joints: { neck: 20, trunk: 0, shoulderL: 10, elbowL: 8, hipR: 4, hipL: 4 }, root: { x: 0, roll: 0 } },
+          { t: 5.6, pose: "dizzy-sway", joints: { neck: 4, trunk: 0, shoulderL: 10, elbowL: 8, hipR: 4, hipL: 4 }, root: { x: 0, roll: 0 } }
         ],
-        props: [{ id: "chair", type: "chair" }],
         highlights: [{ t: [1.4, 4.6], at: "neck" }],
         captions: [
-          { t: 0, text: "While sitting, the head starts to drift off centre." },
+          { t: 0, text: "While standing still, the head starts to drift off centre." },
           { t: 1.8, text: "Neck muscles contract involuntarily and hold the head tilted and turned." },
           { t: 4.6, text: "A light touch near the face can ease it for a while: a sensory trick." }
         ]
@@ -296,6 +294,7 @@ export default {
           { t: 0.4, do: "label", target: "sternocleidomastoid", text: "Sternocleidomastoid" },
           { t: 1.8, do: "spasm", target: "sternocleidomastoid" },
           { t: 3.0, do: "highlight", target: "upperTrapezius" },
+          { t: 3.1, do: "pulse", target: "upperTrapezius", at: 0.8 },
           { t: 3.2, do: "label", target: "upperTrapezius", text: "Upper trapezius" },
           { t: 3.8, do: "spasm", target: "upperTrapezius" },
           { t: 6.0, do: "inflame", target: "upperTrapezius", amount: 0.3 },

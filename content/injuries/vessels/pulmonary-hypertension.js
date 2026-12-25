@@ -343,7 +343,7 @@ export default {
           { t: 0, do: "camera", at: "saddle", zoom: 1.8, dur: 1 },
           { t: 0, do: "label", target: "pulmonaryArteries", at: "rightHilum", text: "Lung arteries" },
           { t: 1.8, do: "spasm", target: "pulmonaryArteries", at: "rightHilum", amount: 1, dur: 2 },
-          { t: 2.2, do: "label", target: "pulmonaryArteries", at: "rightHilum", text: "Narrowed branches" },
+          { t: 2.2, do: "label", target: "pulmonaryArteries", at: "rightHilum", text: "Branches narrow or block" },
           { t: 4, do: "pulse", target: "pulmonaryArteries" }
         ],
         captions: [

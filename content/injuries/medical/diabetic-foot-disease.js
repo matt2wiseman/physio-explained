@@ -15,7 +15,7 @@ export default {
     { label: "How common", value: "About 18.6 million people worldwide have a diabetes-related foot ulcer each year" },
     { label: "Recurrence", value: "About 42% at 1 year and 65% at 5 years after healing" },
     { label: "Key test", value: "10 g (5.07) monofilament for loss of protective sensation, plus pulses and toe pressures" },
-    { label: "Key treatment", value: "Offloading: a non-removable knee-high device first for plantar forefoot and midfoot ulcers" },
+    { label: "Key treatment", value: "Offloading: a non-removable knee-high device first for plantar forefoot and midfoot ulcers, unless contraindicated" },
     { label: "Red flag", value: "Hot, red, swollen foot, spreading redness, fever or a black toe: same-day review" }
   ],
   overview: "Diabetes-related foot disease covers foot ulcers, infection, gangrene and Charcot neuro-osteoarthropathy (Charcot foot) in people with diabetes. About 18.6 million people worldwide have a foot ulcer each year, and ulcers come before 80% of leg amputations in people with diabetes [r1].\n\nThree things combine: loss of protective sensation, foot deformity with high pressure, and often peripheral artery disease (PAD) [r1]. Injury goes unnoticed, the person keeps walking on it, and healing is slow.\n\nCare is multidisciplinary (podiatry, medical, vascular, infectious diseases, orthotics, nursing, physiotherapy). The physiotherapist screens feet, protects the foot while keeping the rest of the person active, and teaches safe mobility with offloading [r2,r3].",
@@ -136,14 +136,14 @@ export default {
     functional: ["Sit-to-stand and transfers with restricted weight-bearing", "Walking with the device and aid, including stairs", "Falls risk and ability to inspect the soles (mirror or helper)"],
     specialTests: [
       { name: "Monofilament (5.07/10 g)", purpose: "Loss of protective sensation", procedure: "With eyes closed, press until the filament bends at at least three plantar sites; avoid callus and ulcer.", positive: "Site not felt", lrPositive: "Likelihood ratio for later ulceration 11–16", refs: ["r1"] },
-      { name: "Probe-to-bone", purpose: "Osteomyelitis under an ulcer", procedure: "Performed by a trained wound clinician with a sterile blunt probe.", positive: "Hard, gritty bone felt", lrPositive: "About 11", refs: ["r1"] },
+      { name: "Probe-to-bone", purpose: "Osteomyelitis under an ulcer", procedure: "Performed by a trained wound clinician with a sterile blunt probe.", positive: "Hard, gritty bone felt", lrPositive: "About 14 when positive with plain radiograph changes and high pretest probability", refs: ["r1"] },
       { name: "Toe-brachial index", purpose: "PAD when arteries are calcified", procedure: "Toe and arm systolic pressures at rest.", positive: "Below 0.70 is consistent with PAD", refs: ["r1"] },
       { name: "Ankle-brachial index", purpose: "PAD screen", procedure: "Doppler ankle and arm pressures.", positive: "Below 0.90; a high or normal value can be falsely reassuring in diabetes", refs: ["r1"] },
       { name: "Temperature comparison", purpose: "Charcot activity or pre-ulcer inflammation", procedure: "Infrared thermometer at matching sites after shoes are off for a few minutes (clinical convention).", positive: "More than 2°C difference", refs: ["r1", "r5"] }
     ],
     clinicalRules: [
-      { name: "Hot swollen foot rule", description: "A hot, red, swollen foot in neuropathy is Charcot foot or infection (also consider DVT, gout, fracture) until excluded: stop weight-bearing and refer the same day [r5]." },
-      { name: "Urgent vascular referral", description: "Ankle pressure under 50 mm Hg, ABI under 0.5, toe pressure under 30 mm Hg or TcPO2 under 25 mm Hg with an ulcer [r1]." }
+      { name: "Hot swollen foot rule", description: "A hot, red, swollen foot in neuropathy is Charcot foot or infection (also consider DVT, gout, fracture) until excluded: stop weight-bearing, immobilise and offload in a knee-high device while tests are done, and refer the same day. A normal X-ray does not exclude early Charcot foot [r5,r9]." },
+      { name: "Urgent vascular referral", description: "With a foot ulcer, urgent vascular imaging and possible revascularisation if ankle pressure is under 50 mm Hg, ABI under 0.5, toe pressure under 30 mm Hg or TcPO2 under 25 mm Hg; also urgent if PAD comes with foot infection (IWGDF 2019 wording, adopted in Australia) [r13]." }
     ],
     outcomeMeasures: [
       { name: "Ulcer area and depth (photographed)", use: "Healing progress" },
@@ -170,7 +170,7 @@ export default {
   redFlags: [
     "Fever, rigors, confusion, low blood pressure or fast heart rate with a foot wound: possible sepsis; call an ambulance or rapid response now.",
     "Spreading redness, pus, foul odour, crepitus, bullae or necrosis: same-day emergency medical and surgical review.",
-    "Hot swollen foot: stop weight-bearing and refer the same day for Charcot foot or infection.",
+    "Hot swollen foot: stop weight-bearing, immobilise and refer the same day for Charcot foot or infection [r5,r9].",
     "Cold, pale, painful or newly blue or black foot or toe: emergency vascular review.",
     "New ulcer in a person on dialysis, with PAD or previous amputation: urgent foot-team referral."
   ],
@@ -185,7 +185,7 @@ export default {
       { name: "Adjuncts (e.g. negative pressure, hyperbaric or topical oxygen)", description: "Selected wounds only; hyperbaric results are conflicting [r1].", evidence: "conflicting", recommendation: "consider", refs: ["r1"] }
     ],
     physio: [
-      { name: "Non-removable knee-high offloading", description: "First choice for neuropathic plantar forefoot or midfoot ulcers (cast or walker made non-removable), fitted by the foot team; physio teaches gait, stairs and falls safety [r7,r8].", evidence: "strong", recommendation: "recommended", refs: ["r7", "r8"] },
+      { name: "Non-removable knee-high offloading", description: "First choice for neuropathic plantar forefoot or midfoot ulcers (cast or walker made non-removable), fitted by the foot team; physio teaches gait, stairs and falls safety [r7,r8]. Not for moderate or severe infection or ischaemia, mild infection with mild ischaemia, or high falls risk; a large deformity may not fit a prefabricated walker [r8].", evidence: "strong", recommendation: "recommended", refs: ["r7", "r8"] },
       { name: "Removable devices or footwear with felted foam", description: "Second and third choices when non-removable is contraindicated or not tolerated [r7]. Stress wearing it for every step, including at night and indoors.", evidence: "moderate", recommendation: "consider", refs: ["r7", "r8"] },
       { name: "Charcot offloading and immobilisation", description: "Knee-high cast, reduced weight-bearing with crutches, frame or wheelchair as directed [r5].", evidence: "limited", recommendation: "recommended", refs: ["r5"] },
       { name: "Foot–ankle exercise for people at risk without an ulcer", description: "8–12 weeks of foot and ankle mobility and strength. It likely improves joint range and neuropathy symptoms, but has not been shown to prevent ulcers [r10]; the IWGDF suggests considering it at low to moderate risk [r3].", evidence: "limited", recommendation: "consider", refs: ["r10", "r3"] },
@@ -285,6 +285,8 @@ export default {
     ],
     precautions: [
       "Hot swollen foot: no weight-bearing until Charcot foot and infection have been excluded.",
+      "Non-removable offloading is unsuitable with moderate or severe infection or ischaemia, or high falls risk; tell the foot team if these appear [r8].",
+      "Severe ischaemia, rest pain or gangrene: no walking programme or leg exercise load until vascular review (clinical convention).",
       "Wound care infection control: clean equipment, no shared footwear, cover wounds.",
       "Heat, ice and electrotherapy are contraindicated over insensate or ischaemic skin (clinical convention).",
       "Compression needs an arterial assessment first in anyone with possible PAD (clinical convention).",
@@ -305,7 +307,8 @@ export default {
     { id: "r9", citation: "Wukich DK, Schaper NC, Gooday C, et al. Guidelines on the diagnosis and treatment of active Charcot neuro-osteoarthropathy in persons with diabetes mellitus (IWGDF 2023). Diabetes Metab Res Rev. 2024;40(3):e3646.", pmid: "37218537", doi: "10.1002/dmrr.3646", type: "clinical-practice-guideline", year: 2024 },
     { id: "r10", citation: "van Netten JJ, Sacco ICN, Lavery L, et al. Clinical and biomechanical effectiveness of foot-ankle exercise programs and weight-bearing activity in people with diabetes and neuropathy: A systematic review and meta-analysis. Diabetes Metab Res Rev. 2024;40(3):e3649.", pmid: "37132203", doi: "10.1002/dmrr.3649", type: "systematic-review", year: 2024 },
     { id: "r11", citation: "Lemaster JW, Mueller MJ, Reiber GE, et al. Effect of weight-bearing activity on foot ulcer incidence in people with diabetic peripheral neuropathy: feet first randomized controlled trial. Phys Ther. 2008;88(11):1385-98.", pmid: "18801859", doi: "10.2522/ptj.20080019", type: "rct", year: 2008 },
-    { id: "r12", citation: "Kanaley JA, Colberg SR, Corcoran MH, et al. Exercise/Physical Activity in Individuals with Type 2 Diabetes: A Consensus Statement from the American College of Sports Medicine. Med Sci Sports Exerc. 2022;54(2):353-368.", pmid: "35029593", doi: "10.1249/MSS.0000000000002800", type: "consensus-statement", year: 2022 }
+    { id: "r12", citation: "Kanaley JA, Colberg SR, Corcoran MH, et al. Exercise/Physical Activity in Individuals with Type 2 Diabetes: A Consensus Statement from the American College of Sports Medicine. Med Sci Sports Exerc. 2022;54(2):353-368.", pmid: "35029593", doi: "10.1249/MSS.0000000000002800", type: "consensus-statement", year: 2022 },
+    { id: "r13", citation: "Chuter V, Quigley F, Tosenovsky P, et al. Australian guideline on diagnosis and management of peripheral artery disease: part of the 2021 Australian evidence-based guidelines for diabetes-related foot disease. J Foot Ankle Res. 2022;15(1):51.", pmid: "35787293", doi: "10.1186/s13047-022-00550-7", type: "clinical-practice-guideline", year: 2022 }
   ],
 
   animation: {
@@ -338,8 +341,8 @@ export default {
           { t: 2.2, do: "fade", target: "nerveEndings", to: 0.35, dur: 1 },
           { t: 2.6, do: "arrow", at: "surfaceCentre", dir: "down", label: "Repeated pressure" },
           { t: 3.8, do: "ulcerate", target: "dermis", at: "surfaceCentre", amount: 0.6, dur: 2 },
-          { t: 4.0, do: "label", target: "nerveEndings", at: "dermisMid", text: "Skin breaks down" },
           { t: 3.8, do: "unhighlight", target: "nerveEndings" },
+          { t: 4.0, do: "label", target: "nerveEndings", at: "dermisMid", text: "Skin breaks down" },
           { t: 6.0, do: "label", target: "epidermis", at: "surfaceCentre", text: "Ulcer" },
           { t: 7.2, do: "inflame", target: "fat", amount: 0.7 },
           { t: 7.2, do: "label", target: "nerveEndings", at: "fatMid", text: "Infection spreads deeper" }

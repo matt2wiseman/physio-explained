@@ -84,3 +84,6 @@ The 37 other unwritten musculoskeletal pages are NOT part of this request.
 - Audited: H2 (108 pages). All 124 written; H7 audit running
 - Audited: C4 (112 pages)
 - Audited: C12 (116 pages)
+- Audited: H7 (120 pages)
+- Audited: H6. ALL 124 new pages evidence-checked. Left: QA1-3 animation checks, full smoke, scan-render, performance, docs, final push to both branches
+- QA3 done (32 hospital pages). E8 builder: vertebral wedge, comminuted femur, skin layers, tracheostomy tube, bed pivot, anchors

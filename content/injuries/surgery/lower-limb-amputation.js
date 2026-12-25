@@ -336,10 +336,11 @@ export default {
         type: "moi", label: "Early days", duration: 7, view: "lateral", environment: "hospital-ward",
         actors: [{ id: "patient", kit: "patient-older" }],
         keyframes: [
+          { t: 0, pose: "frame-walk-r" }, // never seen: it parks the frame past the foot of the bed until it is needed
           { t: 0, pose: "bed-semi" },
           { t: 2.4, pose: "bed-semi" },
           { t: 4.2, pose: "bed-edge" },
-          { t: 6.2, pose: "amputee-stand" }
+          { t: 6.2, pose: "amputee-stand", joints: { shoulderR: 25, shoulderL: 25, elbowR: 35, elbowL: 35 } }
         ],
         props: [{ id: "bed", type: "hospital-bed" }, { id: "frame", type: "walking-frame" }],
         highlights: [{ t: [0.5, 7], at: "shinR" }],
@@ -360,21 +361,20 @@ export default {
           { t: 2.6, do: "hide", target: "distalLeg", dur: 1 },
           { t: 2.6, do: "reset", target: "poplitealArtery", dur: 1 },
           { t: 3.0, do: "camera", at: "nerveEnd", zoom: 1.35, dur: 1 },
-          { t: 3.0, do: "label", target: "tibia", at: "boneCut", text: "Bone end" },
-          { t: 3.6, do: "label", target: "posteriorFlap", text: "Muscle flap covers bone" },
+          { t: 3.4, do: "label", target: "poplitealArtery", at: "distalEnd", text: "Muscle flap covers bone" },
           { t: 4.7, do: "fade", target: "skin", to: 0.6, dur: 0.1 },
           { t: 4.8, do: "swell", target: "skin", amount: 0.6 },
-          { t: 4.8, do: "label", target: "skin", at: "sutureLine", text: "Swelling and healing wound" },
+          { t: 4.8, do: "label", target: "poplitealArtery", at: "sutureLine", text: "Swelling and healing wound" },
           { t: 6.0, do: "fade", target: "skin", to: 0.25 },
           { t: 6.2, do: "irritate", target: "tibialNerve" },
           { t: 6.2, do: "pain", at: "nerveEnd", hold: 1.4 },
           { t: 6.2, do: "label", target: "tibialNerve", at: "nerveEnd", text: "Cut nerve end" },
           { t: 7.8, do: "spasm", target: "hamstrings" },
-          { t: 7.8, do: "label", target: "hamstrings", at: "popliteal", text: "Knee flexion tightness" },
+          { t: 7.8, do: "label", target: "tibialNerve", at: "popliteal", text: "Knee flexion tightness" },
           { t: 9.2, do: "reset", target: "skin" },
           { t: 9.2, do: "camera", zoom: 1, dur: 0.8 },
           { t: 9.4, do: "show", target: "prosthesis", dur: 1 },
-          { t: 9.6, do: "label", target: "prosthesis", text: "Prosthesis, if suitable" }
+          { t: 9.6, do: "label", target: "poplitealArtery", at: "distalEnd", text: "Prosthesis, if suitable" }
         ],
         captions: [
           { t: 0, text: "Blocked arteries, often with diabetes, can leave tissue unable to survive." },

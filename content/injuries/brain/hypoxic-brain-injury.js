@@ -295,14 +295,18 @@ export default {
       { type: "closeup", label: "Vulnerable areas", duration: 10, scene: "brain-deep",
         actions: [
           { t: 0, do: "highlight", target: "middleCerebralArteries" },
+          { t: 0.2, do: "camera", at: "midbrainCentre", zoom: 1.35, dur: 1.2 },
           { t: 0.4, do: "label", target: "middleCerebralArteries", text: "Flow stops" },
-          { t: 2, do: "infarct", target: "hippocampus", amount: 0.7 },
-          { t: 2.4, do: "label", target: "hippocampus", text: "Memory centre" },
-          { t: 3.8, do: "infarct", target: "putamen", amount: 0.5 },
-          { t: 4.2, do: "label", target: "putamen", text: "Movement control" },
+          { t: 2, do: "infarct", target: "hippocampus", at: "hippocampusLeft", amount: 0.7, radius: 0.9 },
+          { t: 2, do: "infarct", target: "hippocampus", at: "hippocampusRight", amount: 0.7, radius: 0.9 },
+          { t: 2.4, do: "label", target: "hippocampus", at: "hippocampusLeft", text: "Memory centre" },
+          { t: 3.8, do: "infarct", target: "putamen", at: "leftPutamen", amount: 0.5, radius: 0.9 },
+          { t: 3.8, do: "infarct", target: "putamen", at: "striatumRight", amount: 0.5, radius: 0.9 },
+          { t: 4.2, do: "label", target: "putamen", at: "leftPutamen", text: "Movement control" },
+          { t: 5.2, do: "camera", zoom: 1, dur: 1 },
           { t: 5.6, do: "infarct", target: "cortex", at: "watershedLeft", amount: 0.5 },
           { t: 5.6, do: "infarct", target: "cortex", at: "watershedRight", amount: 0.5 },
-          { t: 6, do: "label", target: "cortex", text: "Border zones" },
+          { t: 6, do: "label", target: "cortex", at: "watershedLeft", text: "Border zones" },
           { t: 8, do: "oedema", target: "whiteMatter", amount: 0.5 }
         ],
         captions: [

@@ -289,15 +289,17 @@ export default {
       {
         type: "closeup", label: "The larynx", duration: 10, scene: "upper-airway",
         actions: [
-          { t: 0, do: "highlight", target: "larynx" },
-          { t: 0.5, do: "label", target: "larynx", text: "Larynx: the airway's valve" },
-          { t: 3, do: "highlight", target: "epiglottis" },
-          { t: 3.2, do: "label", target: "epiglottis", text: "Tissues above the folds fold in" },
+          { t: 0, do: "camera", at: "glottis", zoom: 2.4, dur: 1 },
+          { t: 0.5, do: "label", target: "vocalFolds", at: "glottis", text: "Larynx: the airway's valve" },
+          { t: 3, do: "rotate", target: "epiglottis", deg: 25, dur: 1 },
+          { t: 3.2, do: "label", target: "epiglottis", at: "laryngealInlet", text: "Tissues above the folds fold in" },
           { t: 5, do: "highlight", target: "vocalFolds" },
-          { t: 5.2, do: "spasm", target: "vocalFolds", dur: 2 },
-          { t: 5.4, do: "label", target: "vocalFolds", text: "Vocal folds close on inspiration" },
+          { t: 5.2, do: "swell", target: "vocalFolds", amount: 0.9, dur: 1 },
+          { t: 5.4, do: "label", target: "vocalFolds", at: "glottis", text: "Vocal folds close on inspiration" },
           { t: 8, do: "reset", target: "vocalFolds" },
-          { t: 8, do: "unhighlight", target: "epiglottis" }
+          { t: 8, do: "reset", target: "epiglottis" },
+          { t: 8.2, do: "label", target: "vocalFolds", at: "glottis", text: "Vocal folds" },
+          { t: 8.2, do: "label", target: "epiglottis", at: "laryngealInlet", text: "Airway opens again" }
         ],
         captions: [
           { t: 0, text: "On a normal breath in, the larynx opens wide." },

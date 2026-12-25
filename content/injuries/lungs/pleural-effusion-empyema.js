@@ -337,6 +337,7 @@ export default {
           { t: 2.8, do: "effuse", target: "rightPleuralSpace", amount: 0.7, dur: 2 },
           { t: 4.4, do: "collapse", target: "rightLowerLobe", amount: 0.55, dur: 1.6 },
           { t: 5.6, do: "label", target: "rightLowerLobe", text: "Compressed lung" },
+          { t: 6.5, do: "unhighlight", target: "diaphragm", at: 0.05 },
           { t: 6.6, do: "label", target: "diaphragm", text: "Loaded diaphragm" },
           { t: 8, do: "camera", at: "rightCostophrenicAngle", zoom: 1.5, dur: 1 }
         ],

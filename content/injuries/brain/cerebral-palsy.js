@@ -329,12 +329,13 @@ export default {
         type: "closeup", label: "Inside the brain", duration: 10, scene: "brain-deep",
         actions: [
           { t: 0, do: "highlight", target: "internalCapsule" },
-          { t: 0.4, do: "label", target: "internalCapsule", text: "Motor pathway" },
-          { t: 2.2, do: "lesion", target: "whiteMatter", at: "periventricularLeft" },
-          { t: 2.2, do: "lesion", target: "whiteMatter", at: "periventricularRight" },
-          { t: 2.6, do: "label", target: "whiteMatter", text: "Early white matter injury" },
+          { t: 0.3, do: "camera", at: "ventricleCentre", zoom: 1.8, dur: 1.2 },
+          { t: 0.4, do: "label", target: "internalCapsule", at: "leftInternalCapsule", text: "Motor pathway" },
+          { t: 2.2, do: "infarct", target: "whiteMatter", at: "periventricularLeft", amount: 1, radius: 1 },
+          { t: 2.2, do: "infarct", target: "whiteMatter", at: "periventricularRight", amount: 1, radius: 1 },
+          { t: 2.6, do: "label", target: "whiteMatter", at: "periventricularRight", text: "Early white matter injury" },
           { t: 6, do: "pulse", target: "lateralVentricles" },
-          { t: 6.2, do: "label", target: "lateralVentricles", text: "Ventricles" }
+          { t: 6.2, do: "label", target: "lateralVentricles", at: "ventricleCentre", text: "Ventricles" }
         ],
         captions: [
           { t: 0, text: "Motor fibres pass close to the fluid-filled ventricles." },

@@ -53,7 +53,7 @@ const WORDS = {
   },
   med: {
     thing: "condition", cause: "Cause", tests: "Tests", testsLong: "Tests and measures", imaging: "Investigations", when: "When it is used",
-    steps: "How it develops, step by step", variants: "Types and other causes", back: "Return to activity", backCrit: "Return criteria", phases: "Phases of recovery",
+    steps: "How it develops, step by step", variants: "Types and other causes", back: "Return to activity", backCrit: "Return criteria", phases: "Phases over time",
     neuro: "Neurological examination", functional: "Function and mobility", times: "Course", medical: "Medical & surgical",
     damage: ["Tissue", "What goes wrong", "What fails, and why"], structures: ["Organ & region", "Structures affected", "Where the effects are"],
     muscles: "How muscles and movement change", systems: "Effects on the whole person",
@@ -61,8 +61,9 @@ const WORDS = {
     fallback: "How it develops, step by step:", full: "Read how it develops"
   }
 };
+WORDS.care = { ...WORDS.med, back: "Goals and participation", backCrit: "Goals" };   // end-of-life and rapidly progressive pages (timeframes.noDays)
 let W = WORDS.msk; // wording for the page being shown; set by render()
-const isMed = () => W === WORDS.med;
+const isMed = () => W !== WORDS.msk;
 
 // Sub-anchors shown in the desktop table of contents for the busiest sections.
 const SUBNAV = {
@@ -700,22 +701,23 @@ function secGrading(inj, T) {
 function secTimeframes(inj, T, widgets) {
   const tf = inj.timeframes || {};
   const out = [prose(T.block(tf.summary))];
-  const w = tryWidget(widgets.healingTimeline, inj, { medical: isMed() });
+  const noDays = !!tf.noDays;   // progressive or end-of-life pages: stages without day numbers, which would read as a prognosis
+  const w = noDays ? null : tryWidget(widgets.healingTimeline, inj, { medical: isMed() });
   if (w) out.push(el("div", { class: "inj-widget inj-widget--timeline" }, w));
   else {
     const heal = arr(tf.healing);
     if (heal.length) {
-      out.push(h3(W.phases));
-      out.push(el("ol", { class: "inj-phases" }, heal.map((p) => el("li", { class: `inj-phases__item is-${phaseKind(p.phase)}` },
-        el("span", { class: "inj-phases__time" }, fmtRange(p.startDay, p.endDay)),
+      out.push(h3(noDays ? "Stages of care" : W.phases));
+      out.push(el(noDays ? "ul" : "ol", { class: noDays ? "inj-phases inj-phases--plain" : "inj-phases" }, heal.map((p) => el("li", { class: `inj-phases__item is-${phaseKind(p.phase)}` },
+        noDays ? null : el("span", { class: "inj-phases__time" }, fmtRange(p.startDay, p.endDay)),
         el("span", { class: "inj-phases__name" }, str(p.phase)),
         el("span", { class: "inj-phases__desc" }, T.inline(p.description))))));
     }
     const ms = arr(tf.milestones).slice().sort((a, b) => Number(a.day) - Number(b.day));
     if (ms.length) {
-      out.push(h3("Milestones"));
-      out.push(el("ol", { class: "inj-milestones" }, ms.map((m) => el("li", { class: "inj-milestones__item" },
-        el("span", { class: "inj-milestones__day" }, fmtDayLong(m.day)),
+      out.push(h3(noDays ? "Along the way" : "Milestones"));
+      out.push(el(noDays ? "ul" : "ol", { class: noDays ? "inj-milestones inj-phases--plain" : "inj-milestones" }, ms.map((m) => el("li", { class: "inj-milestones__item" },
+        noDays ? null : el("span", { class: "inj-milestones__day" }, fmtDayLong(m.day)),
         el("span", { class: "inj-milestones__body" },
           el("span", { class: "inj-milestones__label" }, str(m.label)),
           has(m.note) ? el("span", { class: "inj-milestones__note" }, T.inline(m.note)) : null)))));
@@ -728,7 +730,7 @@ function rtsLine(inj, T, text, withLink = true) {
   return el("div", { class: "inj-rts-line" },
     el("span", { class: "inj-rts-line__label" }, W.back),
     el("p", { class: "inj-rts-line__text" }, T.inline(text),
-      withLink && has(inj.returnToSport?.criteria) ? [" ", el("a", { href: `#injury.${inj.id}.return-to-sport`, class: "inj-rts-line__link" }, isMed() ? "See the criteria" : "RTS criteria")] : null));
+      withLink && has(inj.returnToSport?.criteria) ? [" ", el("a", { href: `#injury.${inj.id}.return-to-sport`, class: "inj-rts-line__link" }, W === WORDS.care ? "See the goals" : isMed() ? "See the criteria" : "RTS criteria")] : null));
 }
 
 function secPresentation(inj, T) {
@@ -1286,7 +1288,7 @@ export async function render(main, params = [], ctx = {}) {
   const injuryCard = pickFn(cardMod, "injuryCard");
   const indexMap = Array.isArray(index) ? new Map(index.map((e) => [e.id, e])) : null;
   const cat = injury.categories?.[0] || indexMap?.get(id)?.categories?.[0] || "musculoskeletal";
-  W = cat === "musculoskeletal" ? WORDS.msk : WORDS.med;
+  W = cat === "musculoskeletal" ? WORDS.msk : injury.timeframes?.noDays ? WORDS.care : WORDS.med;
   const T = makeText(ctx, dom, injury);
   const inj = injury;
 
@@ -1313,7 +1315,7 @@ export async function render(main, params = [], ctx = {}) {
     related: has(arr(inj.related).filter((r) => r !== inj.id)),
     references: has(inj.references)
   };
-  const present = SECTIONS.filter(([sid]) => content[sid]).map((x) => (isMed() && MED[x[0]] ? [x[0], ...MED[x[0]]] : x));
+  const present = SECTIONS.filter(([sid]) => content[sid]).map((x) => (W === WORDS.care && x[0] === "return-to-sport" ? [x[0], W.back, W.back] : isMed() && MED[x[0]] ? [x[0], ...MED[x[0]]] : x));
   present.sub = new Set([
     has(a.specialTests) && "assessment-tests", has(a.imaging) && "assessment-imaging",
     has(inj.management?.medical) && "management-medical", has(inj.management?.physio) && "management-physio"

@@ -336,7 +336,7 @@ export default {
           { t: 4.6, do: "label", target: "axillaryNodes", at: "nodeCluster", text: "Drainage interrupted" },
           { t: 6.4, do: "pain", at: "cordingSite", hold: 1.8 },
           { t: 6.4, do: "label", target: "lymphVessels", at: "cordingSite", text: "Cording can tighten" },
-          { t: 8.3, do: "fade", target: "armSoftTissue", to: 0.5, dur: 0.1 },
+          { t: 8.3, do: "fade", target: "armSoftTissue", to: 0.7, dur: 0.1 },
           { t: 8.4, do: "swell", target: "armSoftTissue", amount: 0.7 },
           { t: 8.6, do: "label", target: "armSoftTissue", at: "upperArm", text: "Lymphoedema" }
         ],

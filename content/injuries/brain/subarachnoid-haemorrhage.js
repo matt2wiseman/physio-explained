@@ -260,12 +260,14 @@ export default {
       { type: "closeup", label: "Aneurysm bursts", duration: 10, scene: "brain-base",
         actions: [
           { t: 0, do: "highlight", target: "anteriorCerebrals" },
+          { t: 0.2, do: "camera", at: "anteriorCommunicating", zoom: 1.7, dur: 1.2 },
           { t: 0.4, do: "label", target: "anteriorCerebrals", at: "anteriorCommunicating", text: "Weak pouch in the wall" },
           { t: 2.2, do: "rupture", target: "anteriorCerebrals", at: "anteriorCommunicating" },
           { t: 3, do: "bleed", target: "subarachnoidSpace", at: "anteriorCommunicating", amount: 0.8 },
-          { t: 3.8, do: "label", target: "subarachnoidSpace", text: "Blood around the brain" },
+          { t: 3.8, do: "label", target: "subarachnoidSpace", at: "basilarTip", text: "Blood around the brain" },
+          { t: 6.6, do: "fade", target: "cerebrum", to: 0.3 },
           { t: 6.8, do: "spasm", target: "middleCerebrals" },
-          { t: 7.2, do: "label", target: "middleCerebrals", text: "Vessels can narrow" }
+          { t: 7.2, do: "label", target: "middleCerebrals", at: "mcaBifurcation", text: "Vessels can narrow" }
         ],
         captions: [
           { t: 0, text: "An aneurysm is a thin-walled pouch at an artery branch." },
@@ -273,7 +275,7 @@ export default {
           { t: 4.5, text: "Pressure inside the skull rises." },
           { t: 6.8, text: "Days later, arteries may narrow and starve areas of brain." }
         ] },
-      { type: "micro", label: "Brain cells", duration: 9, tissue: "brain-ischaemia",
+      { type: "micro", label: "Brain cells", duration: 9, tissue: "brain-ischaemia", variant: "haemorrhage",
         stages: [
           { t: 0, stage: "healthy" }, { t: 2, stage: "haemorrhage" }, { t: 4, stage: "energy-failure" }, { t: 5.8, stage: "inflammation" }, { t: 7.4, stage: "plasticity" }
         ],

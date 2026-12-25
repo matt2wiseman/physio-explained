@@ -328,13 +328,15 @@ export default {
         type: "closeup", label: "Memory areas", duration: 9, scene: "brain-deep",
         actions: [
           { t: 0, do: "highlight", target: "hippocampus" },
-          { t: 0.4, do: "label", target: "hippocampus", text: "Forms new memories" },
-          { t: 2.4, do: "atrophy", target: "hippocampus", amount: 0.7, dur: 1.5 },
-          { t: 2.8, do: "label", target: "hippocampus", text: "Shrinks early" },
-          { t: 4.8, do: "highlight", target: "cortex" },
-          { t: 5.0, do: "label", target: "cortex", text: "Damage spreads" },
+          { t: 0.2, do: "camera", at: "midbrainCentre", zoom: 1.6, dur: 1.2 },
+          { t: 0.4, do: "label", target: "hippocampus", at: "hippocampusLeft", text: "Forms new memories" },
+          { t: 2.4, do: "atrophy", target: "hippocampus", amount: 0.9, dur: 1.5 },
+          { t: 2.8, do: "label", target: "hippocampus", at: "hippocampusLeft", text: "Shrinks early" },
+          { t: 4.6, do: "camera", zoom: 1, dur: 1 },
+          { t: 4.8, do: "atrophy", target: "cortex", amount: 0.7, dur: 2 },
+          { t: 5.0, do: "label", target: "cortex", at: "watershedLeft", text: "Damage spreads" },
           { t: 6.8, do: "highlight", target: "lateralVentricles" },
-          { t: 7.0, do: "label", target: "lateralVentricles", text: "Ventricles enlarge" }
+          { t: 7.0, do: "label", target: "lateralVentricles", at: "ventricleCentre", text: "Ventricles enlarge" }
         ],
         captions: [
           { t: 0, text: "The hippocampus helps store new memories." },

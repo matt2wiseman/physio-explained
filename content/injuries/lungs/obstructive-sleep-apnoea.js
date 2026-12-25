@@ -326,15 +326,14 @@ export default {
       {
         type: "closeup", label: "Upper airway", duration: 9, scene: "upper-airway",
         actions: [
-          { t: 0, do: "highlight", target: "pharynx" },
-          { t: 0.3, do: "label", target: "pharynx", text: "Airway" },
-          { t: 2, do: "move", target: "tongue", dir: "backward", amount: 0.6 },
-          { t: 2, do: "label", target: "tongue", text: "Tongue falls back" },
-          { t: 2.5, do: "highlight", target: "softPalate" },
-          { t: 3.5, do: "collapse", target: "pharynx", at: "retropalatal", amount: 0.9 },
-          { t: 3.8, do: "label", target: "softPalate", text: "Airway closes" },
+          { t: 0, do: "camera", at: "retropalatal", zoom: 1.7, dur: 1 },
+          { t: 0.3, do: "label", target: "pharynx", at: "tongueBase", text: "Airway" },
+          { t: 2, do: "label", target: "tongue", text: "Tongue relaxes back" },
+          { t: 2, do: "label", target: "softPalate", text: "Soft palate" },
+          { t: 2.6, do: "collapse", target: "pharynx", at: "retropalatal", amount: 0.9, dur: 1.6 },
+          { t: 3.8, do: "label", target: "pharynx", at: "retropalatal", text: "Airway closes" },
           { t: 7, do: "reset", target: "pharynx" },
-          { t: 7, do: "reset", target: "tongue" }
+          { t: 7.3, do: "label", target: "pharynx", at: "tongueBase", text: "Airway opens" }
         ],
         captions: [
           { t: 0, text: "Awake, throat muscles hold the airway open." },

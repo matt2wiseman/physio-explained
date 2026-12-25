@@ -343,7 +343,7 @@ export default {
         type: "micro", label: "Bone repair", duration: 8, tissue: "bone-fracture",
         stages: [
           { t: 0, stage: "fracture" }, { t: 1.6, stage: "haematoma" }, { t: 3, stage: "inflammation" },
-          { t: 4.4, stage: "soft-callus" }, { t: 5.8, stage: "hard-callus" }, { t: 6.8, stage: "remodelling" }
+          { t: 4.4, stage: "soft-callus" }, { t: 6, stage: "hard-callus" }
         ],
         captions: [
           { t: 0, text: "Thin trabeculae are crushed together." },

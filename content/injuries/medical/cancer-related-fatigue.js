@@ -159,7 +159,9 @@ export default {
   ],
   redFlags: [
     "Temperature 38 °C or higher, rigors or feeling suddenly unwell on chemotherapy (threshold is a clinical convention): possible febrile neutropenia. Emergency; antibiotics are recommended within 1 hour of triage [r8].",
-    "New back pain (worse lying down or at night), leg weakness, numbness or bladder or bowel change: possible spinal cord compression. Emergency.",
+    "New back pain (worse lying down or at night), leg weakness, numbness or bladder or bowel change: possible spinal cord compression. Emergency: stop exercise, keep movement to a minimum and get same-day medical assessment (clinical convention).",
+    "On or after immunotherapy (checkpoint inhibitors): new chest pain, breathlessness, palpitations, fainting, marked muscle weakness or drooping eyelids may be immune-related heart inflammation [r5], or lung or muscle inflammation (clinical convention). Emergency.",
+    "Hot, red, painful swollen limb with lymphoedema, or fever: possible cellulitis. Same-day medical review.",
     "Sudden bone pain, deformity or inability to weight-bear: possible pathological fracture. Do not load; urgent review.",
     "Calf or arm swelling, chest pain, sudden breathlessness or coughing blood: possible clot. Emergency.",
     "Chest pain, fainting, new breathlessness, ankle swelling or palpitations: possible cardiac toxicity. Urgent medical review.",
@@ -259,7 +261,7 @@ export default {
       "Confirm diagnosis, treatments, metastatic sites and any medical restrictions; consult the medical team before structured exercise with bone metastases [r6].",
       "Temperature and observations; do not exercise with fever or suspected infection, and follow the febrile neutropenia pathway [r8].",
       "Neutrophils: if low, use a clean, uncrowded setting and no pool (clinical convention; follow local policy).",
-      "Platelets: trials in blood cancer used lower entry limits of about 10–30 × 10⁹/L; severe thrombocytopenia needs the doctor's agreement before exercise [r12]. A common local rule is no resistance work below 20 × 10⁹/L and light loads only from 20–50 (clinical convention).",
+      "Platelets: trials in blood cancer used lower entry limits of about 10–30 × 10⁹/L; severe thrombocytopenia needs the doctor's agreement before exercise [r12]. Some trials paused exercise below 50 × 10⁹/L [r12]. A common local rule is essential daily activity only below 10, no resistance work below 20 × 10⁹/L and light loads only from 20–50 (clinical convention).",
       "Haemoglobin: reduce intensity if symptomatic; hold exercise and seek advice below the local limit, often about 80 g/L (clinical convention).",
       "Screen for cardiotoxic treatment and cardiac symptoms [r5], clot symptoms, neuropathy, lines and lymphoedema."
     ],
@@ -319,11 +321,12 @@ export default {
       {
         type: "closeup", label: "Thigh wasting", duration: 8, scene: "thigh-anterior",
         actions: [
+          { t: 0, do: "fade", target: "rfCentralTendon", to: 0, dur: 0.1 },
           { t: 0, do: "highlight", target: "rectusFemoris" },
           { t: 0.4, do: "label", target: "rectusFemoris", text: "Helps you stand" },
-          { t: 3, do: "atrophy", target: "rectusFemoris", amount: 0.6, dur: 2.5 },
-          { t: 3, do: "atrophy", target: "vastusLateralis", amount: 0.6, dur: 2.5 },
-          { t: 3, do: "atrophy", target: "vastusMedialis", amount: 0.6, dur: 2.5 },
+          { t: 3, do: "atrophy", target: "rectusFemoris", amount: 0.8, dur: 2.5 },
+          { t: 3, do: "atrophy", target: "vastusLateralis", amount: 0.8, dur: 2.5 },
+          { t: 3, do: "atrophy", target: "vastusMedialis", amount: 0.8, dur: 2.5 },
           { t: 5.5, do: "label", target: "vastusLateralis", text: "Less muscle" }
         ],
         captions: [

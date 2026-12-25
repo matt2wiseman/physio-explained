@@ -302,11 +302,11 @@ export default {
         type: "moi", label: "Daily life", duration: 6.5, view: "lateral", environment: "home",
         actors: [{ id: "athlete", kit: "patient" }],
         keyframes: [
-          { t: 0, pose: "run-midstance" },
-          { t: 1.8, pose: "tripod-stand" },
-          { t: 3.2, pose: "dizzy-sway" },
-          { t: 4.6, pose: "sit-head-hold" },
-          { t: 6.0, pose: "slump-right" }
+          { t: 0, pose: "walk-push-off", root: { x: 40 } },
+          { t: 1.8, pose: "tripod-stand", root: { x: 40 } },
+          { t: 3.2, pose: "dizzy-sway", root: { x: 30 } },
+          { t: 4.6, pose: "sit-head-hold", root: { x: 0 } },
+          { t: 6.0, pose: "sit-head-hold", root: { x: 0 } }
         ],
         props: [{ id: "chair", type: "chair" }],
         highlights: [{ t: [1.6, 4.0], at: "chest" }, { t: [4.4, 6.5], at: "head" }],
@@ -323,11 +323,12 @@ export default {
           { t: 0, do: "breathe", target: "leftLowerLobe" },
           { t: 0.2, do: "breathe", target: "rightLowerLobe" },
           { t: 1.5, do: "highlight", target: "diaphragm" },
+          { t: 1.6, do: "unhighlight", target: "diaphragm", at: 0.05 },
           { t: 1.7, do: "label", target: "diaphragm", text: "Breathing pattern may change" },
           { t: 4.0, do: "highlight", target: "heart" },
           { t: 4.2, do: "beat", target: "heart" },
           { t: 4.4, do: "label", target: "heart", text: "Racing on standing" },
-          { t: 6.5, do: "label", target: "trachea", text: "Tests may look normal" }
+          { t: 6.5, do: "label", target: "rightUpperLobe", at: "peripheralNodule", text: "Lung tests may look normal" }
         ],
         captions: [
           { t: 0, text: "The lungs often look and test normally after a mild illness." },

@@ -518,7 +518,7 @@ export default {
         type: "closeup", label: "Inside the head", duration: 10, scene: "head-brain",
         actions: [
           { t: 0, do: "highlight", target: "brain" },
-          { t: 0.3, do: "label", target: "brain", text: "No lesion on CT or MRI" },
+          { t: 0.3, do: "label", target: "brain", at: "foreheadImpact", text: "No lesion on CT or MRI" },
           { t: 1.4, do: "shear", target: "corpusCallosum" },
           { t: 1.6, do: "label", target: "corpusCallosum", text: "Original white-matter strain" },
           { t: 3.4, do: "unhighlight", target: "brain" },

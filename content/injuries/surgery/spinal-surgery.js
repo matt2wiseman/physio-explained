@@ -334,8 +334,8 @@ export default {
           { t: 0, do: "highlight", target: "disc" },
           { t: 0.2, do: "camera", at: "posterolateralRight", zoom: 1.5, dur: 1 },
           { t: 0.3, do: "label", target: "disc", text: "Disc" },
-          { t: 0.8, do: "unhighlight", target: "disc" },
           { t: 0.6, do: "herniate", target: "disc", grade: "extrusion", dir: "posterolateral-right" },
+          { t: 0.8, do: "unhighlight", target: "disc" },
           { t: 1.2, do: "compress", target: "nerveRootRight", at: 0.25 },
           { t: 1.8, do: "irritate", target: "nerveRootRight", at: 0.25 },
           { t: 1.8, do: "label", target: "nerveRootRight", text: "Compressed L5 root" },
@@ -346,9 +346,7 @@ export default {
           { t: 6.2, do: "camera", at: "central", zoom: 1.5, dur: 0.8 },
           { t: 6.6, do: "bleed", target: "thecalSac" },
           { t: 7.2, do: "compress", target: "caudaEquina", at: 0.5 },
-          { t: 7.2, do: "label", target: "caudaEquina", text: "Haematoma: emergency" },
-          { t: 9.6, do: "reset", target: "thecalSac" },
-          { t: 9.6, do: "reset", target: "caudaEquina" }
+          { t: 7.2, do: "label", target: "caudaEquina", text: "Haematoma: emergency" }
         ],
         captions: [
           { t: 0, text: "A disc fragment pushes back and presses on the nerve root." },

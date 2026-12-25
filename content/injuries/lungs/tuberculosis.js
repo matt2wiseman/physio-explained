@@ -301,11 +301,11 @@ export default {
         actors: [{ id: "p", kit: "patient" }],
         props: [{ id: "c", type: "chair" }],
         keyframes: [
-          { t: 0, actor: "p", pose: "walk-heel-strike", root: { x: -90 } },
-          { t: 1.5, actor: "p", pose: "stand", root: { x: -50 } },
-          { t: 2.5, actor: "p", pose: "cough", root: { x: -50 } },
-          { t: 4.2, actor: "p", pose: "sit", root: { x: -40 } },
-          { t: 6, actor: "p", pose: "sit", root: { x: -40 } }
+          { t: 0, actor: "p", pose: "sit", root: { x: 0 } },
+          { t: 1.2, actor: "p", pose: "sit", root: { x: 0 } },
+          { t: 2.5, actor: "p", pose: "cough", root: { x: 0 } },
+          { t: 4.2, actor: "p", pose: "cough", root: { x: 0 } },
+          { t: 6, actor: "p", pose: "tripod-sit", root: { x: 0 } }
         ],
         highlights: [{ t: [2, 6], at: "chest" }],
         captions: [
@@ -317,10 +317,13 @@ export default {
       {
         type: "closeup", label: "In the lungs", duration: 9, scene: "lungs-anterior",
         actions: [
-          { t: 0, do: "highlight", target: "rightUpperLobe" },
-          { t: 1, do: "consolidate", target: "rightUpperLobe", amount: 0.6, dur: 2 },
-          { t: 2, do: "label", target: "rightUpperLobe", text: "Infected upper lobe" },
-          { t: 5.5, do: "fibrose", target: "rightUpperLobe", amount: 0.6, dur: 2 }
+          { t: 0, do: "camera", at: "rightApex", zoom: 1.6, dur: 1 },
+          { t: 0.3, do: "label", target: "rightUpperLobe", at: "peripheralNodule", text: "Right upper lobe" },
+          { t: 1, do: "consolidate", target: "rightUpperLobe", at: "peripheralNodule", amount: 0.8, dur: 2 },
+          { t: 2, do: "label", target: "rightUpperLobe", at: "peripheralNodule", text: "Infected upper lobe" },
+          { t: 5.5, do: "recover", target: "rightUpperLobe", dur: 1.5 },
+          { t: 5.7, do: "fibrose", target: "rightUpperLobe", amount: 0.3, dur: 2 },
+          { t: 6, do: "label", target: "rightUpperLobe", at: "peripheralNodule", text: "Scarring" }
         ],
         captions: [
           { t: 0, text: "Adult disease often involves the upper lobes." },

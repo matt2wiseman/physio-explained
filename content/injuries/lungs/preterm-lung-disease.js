@@ -310,10 +310,11 @@ export default {
           { t: 0.7, do: "label", target: "rightLowerLobe", text: "Collapse" },
           { t: 3.0, do: "recover", target: "rightLowerLobe" },
           { t: 3.0, do: "recover", target: "leftLowerLobe" },
-          { t: 3.2, do: "label", target: "bronchialTree", text: "Surfactant and CPAP" },
+          { t: 3.2, do: "label", target: "rightLowerLobe", text: "Lung stays open" },
+          { t: 3.2, do: "label", target: "bronchialTree", at: "rightLowerBronchus", text: "Surfactant and CPAP" },
           { t: 5.8, do: "fibrose", target: "rightUpperLobe" },
           { t: 5.8, do: "fibrose", target: "leftUpperLobe" },
-          { t: 6.0, do: "label", target: "rightUpperLobe", text: "BPD change" }
+          { t: 6.0, do: "label", target: "rightUpperLobe", at: "peripheralNodule", text: "BPD change" }
         ],
         captions: [
           { t: 0, text: "Without enough surfactant, air sacs collapse on breathing out." },

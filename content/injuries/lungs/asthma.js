@@ -321,13 +321,17 @@ export default {
       {
         type: "closeup", label: "In the airways", duration: 9, scene: "lungs-anterior",
         actions: [
-          { t: 0, do: "highlight", target: "bronchialTree" },
-          { t: 1.2, do: "constrict", target: "bronchialTree", amount: 0.75, dur: 1.2 },
-          { t: 2.6, do: "inflame", target: "bronchialTree", amount: 0.6 },
-          { t: 3.8, do: "plug", target: "bronchialTree", amount: 0.5 },
-          { t: 4.2, do: "label", target: "bronchialTree", text: "Narrowed, swollen, mucus-filled" },
+          { t: 0, do: "hide", target: "heart" },
+          { t: 0, do: "fade", target: "pulmonaryArteries", to: 0.1 },
+          { t: 0, do: "fade", target: "pulmonaryVeins", to: 0.1 },
+          { t: 0, do: "camera", at: "carina", zoom: 1.7, dur: 1 },
+          { t: 0.3, do: "label", target: "bronchialTree", at: "rightLowerBronchus", text: "Open airways" },
+          { t: 1.2, do: "constrict", target: "bronchialTree", amount: 0.9, dur: 1.4 },
+          { t: 1.6, do: "label", target: "bronchialTree", at: "rightLowerBronchus", text: "Narrowed, swollen" },
+          { t: 3.8, do: "plug", target: "bronchialTree", at: "rightLowerBronchus", amount: 0.8 },
+          { t: 4.2, do: "label", target: "bronchialTree", at: "rightLowerBronchus", text: "Narrowed, swollen, mucus-filled" },
           { t: 6.3, do: "reset", target: "bronchialTree", dur: 1.5 },
-          { t: 6.5, do: "widen", target: "bronchialTree", amount: 0.3 }
+          { t: 6.6, do: "label", target: "bronchialTree", at: "rightLowerBronchus", text: "Airways open again" }
         ],
         captions: [
           { t: 0, text: "Airway muscle tightens and the lining swells." },

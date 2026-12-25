@@ -161,7 +161,8 @@ export default {
     "Chest pain, collapse, new irregular pulse or sudden severe weakness (possible high potassium or cardiac event): call the rapid response team or an ambulance.",
     "Breathlessness at rest or lying flat, or pink frothy sputum (fluid overload): emergency.",
     "Bleeding from a fistula or catheter: apply firm direct pressure and call an ambulance.",
-    "Lost fistula thrill, or a cold, painful hand: same-day renal or vascular review.",
+    "Lost fistula thrill, a cold, painful or numb hand, or a swelling over the fistula with thin, shiny or broken skin: same-day renal or vascular review.",
+    "Dialysis catheter pulled out or damaged: apply firm pressure to the site and call an ambulance.",
     "Fever, rigors or a red, discharging catheter or exit site, or cloudy peritoneal fluid: urgent renal review for infection."
   ],
 
@@ -175,7 +176,7 @@ export default {
     ],
     physio: [
       { name: "Combined aerobic and strength training (not on dialysis)", description: "Improves physical function; guideline recommended [r4]. Regular exercise improved fitness, walking capacity, blood pressure and quality of life in a Cochrane review of 45 studies [r5].", evidence: "moderate", recommendation: "recommended", refs: ["r4", "r5"] },
-      { name: "Intradialytic exercise for fitness", description: "Cycling with or without resistance work. A meta-analysis found better dialysis adequacy, peak oxygen uptake, depression and physical quality of life, with no difference in adverse events [r6].", evidence: "moderate", recommendation: "recommended", refs: ["r6", "r4"] },
+      { name: "Intradialytic exercise for fitness", description: "Cycling with or without resistance work, mostly studied after at least 3 months on haemodialysis [r6]. A meta-analysis found better dialysis adequacy, peak oxygen uptake, depression and physical quality of life, with no difference in adverse events [r6].", evidence: "moderate", recommendation: "recommended", refs: ["r6", "r4"] },
       { name: "Intradialytic cycling as a sole fix for quality of life", description: "The PEDAL trial (335 baseline, 243 at 6 months) found no significant gain in physical quality of life; adherence was very poor [r7]. Set realistic goals and add strength work and home activity.", evidence: "conflicting", recommendation: "consider", refs: ["r7"] },
       { name: "Home walking programme on dialysis", description: "In the EXCITE trial, walking distance gained at 6 months (+36 m vs control) was maintained at 18 months [r8].", evidence: "moderate", recommendation: "recommended", refs: ["r8"] },
       { name: "Kidney transplant recipients", description: "Aerobic and resistance training at least 3 times a week if no contraindications; avoid trauma to the graft [r4].", evidence: "limited", recommendation: "recommended", refs: ["r4"] },
@@ -186,6 +187,7 @@ export default {
       "Protect your fistula arm from pressure and tight clothing, but keep using it as advised.",
       "Tell staff about chest pain, palpitations, sudden weakness or breathlessness.",
       "Cycling during dialysis helps, but also move on non-dialysis days.",
+      "Newly started on dialysis does not mean bed rest: ask your renal team which everyday activity and exercise to start with.",
       "Do not exercise if you have a fever or feel unwell."
     ]
   },
@@ -207,9 +209,9 @@ export default {
       },
       {
         name: "Dialysis unit programme",
-        timeframe: "Weeks 0–12 (or ongoing)",
+        timeframe: "Usually from 3 months on haemodialysis: 12-week build, then ongoing",
         goals: ["At least 30 minutes of activity each session", "Build confidence and adherence"],
-        precautions: ["Guideline lists less than 3 months on haemodialysis as a time to avoid it; check local policy [r4]", "Guideline suggests avoiding the first 30 minutes of treatment [r4]", "Keep the needled arm still"],
+        precautions: ["The UK Kidney Association guidance for exercise during dialysis says to avoid it 'less than 3 months after initiation of haemodialysis'; follow this for on-dialysis sessions unless the renal team advises otherwise [r4]", "It is not advice to stay inactive: in the first 3 months keep stable people walking and doing gentle strength work away from the session, as agreed with the renal team (clinical judgement)", "Guideline suggests avoiding the first 30 minutes of treatment [r4]", "Keep the needled arm still"],
         exercises: [
           { name: "Recumbent cycle during dialysis", dosage: "Build to 30 min at RPE 12–14, each session (three times a week) [r4]", figure: { pose: "ex-static-cycle", view: "lateral", props: ["static-cycle"] } },
           { name: "Ankle-weight knee extension", dosage: "2–3 × 10, moderate effort", figure: { pose: "ex-knee-extension", view: "lateral", props: ["chair"] } },
@@ -255,8 +257,9 @@ export default {
   safety: {
     beforeTreatment: [
       "Check observations on the non-access arm, how the person feels and the last dialysis record [r4].",
-      "Review potassium, haemoglobin and glucose; hold exercise and ask the renal team if potassium is above the local limit, often about 6.0 mmol/L, or a session was missed (clinical convention; follow local policy).",
-      "Check fluid status against dry weight and breathlessness lying flat (clinical convention).",
+      "Review potassium, haemoglobin and glucose; hold exercise and ask the renal team if potassium is above the local limit, often about 6.0 mmol/L, or below the normal range, or a session was missed (clinical convention; follow local policy). A potassium of 6.5 mmol/L or more, or a raised level with weakness, palpitations or ECG change, needs urgent medical action (clinical convention).",
+      "Haemodialysis less than 3 months: do not start exercise during dialysis sessions without renal team agreement [r4]; gentle activity away from sessions is planned individually (clinical judgement).",
+      "Check fluid status against dry weight and breathlessness lying flat, and ask about the fluid allowance before offering drinks (clinical convention).",
       "Identify fistula, graft, catheter or peritoneal catheter and any recent access surgery.",
       "Confirm no fever, infection, recent (within 2 weeks) heart attack, undiagnosed chest pain or unstable heart disease [r4].",
       "If on insulin or sulfonylureas, check glucose; dialysis can lower it (clinical convention)."
@@ -271,6 +274,7 @@ export default {
       "Resting BP above 200 systolic or 110 diastolic, unstable ischaemia, uncompensated heart failure, uncontrolled arrhythmia or severe aortic stenosis: do not exercise [r4].",
       "Fistula arm: no BP cuff, venepuncture, tourniquet or sustained pressure (clinical convention).",
       "Catheter or PD exit site: avoid traction and immersion; infection control (clinical convention).",
+      "Renal bone disease or long-term steroids: avoid sudden maximal or high-impact loads, progress gradually, prevent falls; new bone or tendon pain needs review (clinical convention).",
       "Peritoneal dialysis: avoid heavy straining with a full abdomen if leak or hernia (clinical convention).",
       "Transplant: avoid contact sport and blows to the graft; take care with infection while immunosuppressed [r4]."
     ]

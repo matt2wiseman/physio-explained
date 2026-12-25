@@ -335,7 +335,7 @@ export default {
       {
         type: "closeup", label: "Flooded lungs", duration: 10, scene: "lungs-anterior",
         actions: [
-          { t: 0.2, do: "label", target: "bronchialTree", text: "Airways to the alveoli" },
+          { t: 0.2, do: "label", target: "bronchialTree", at: "rightLowerBronchus", text: "Airways to the alveoli" },
           { t: 1.0, do: "inflame", target: "rightLowerLobe" },
           { t: 1.0, do: "inflame", target: "leftLowerLobe" },
           { t: 2.4, do: "oedema", target: "rightLowerLobe" },
@@ -345,9 +345,10 @@ export default {
           { t: 4.2, do: "collapse", target: "rightLowerLobe", amount: 0.4 },
           { t: 4.2, do: "collapse", target: "leftLowerLobe", amount: 0.4 },
           { t: 4.3, do: "label", target: "rightLowerLobe", text: "Fluid and collapse" },
-          { t: 7.0, do: "label", target: "rightUpperLobe", text: "Smaller open lung" },
+          { t: 7.0, do: "label", target: "rightUpperLobe", at: "peripheralNodule", text: "Smaller open lung" },
           { t: 8.2, do: "recover", target: "rightLowerLobe" },
-          { t: 8.2, do: "recover", target: "leftLowerLobe" }
+          { t: 8.2, do: "recover", target: "leftLowerLobe" },
+          { t: 8.6, do: "label", target: "rightLowerLobe", text: "Air spaces reopen" }
         ],
         captions: [
           { t: 0, text: "Healthy lungs exchange gas across a very thin barrier." },

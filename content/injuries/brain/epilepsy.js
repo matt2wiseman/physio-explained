@@ -286,7 +286,7 @@ export default {
     title: "From focal onset to a generalised seizure",
     phases: [
       {
-        type: "moi", label: "Seizure", duration: 7, view: "lateral", environment: "rehab-gym",
+        type: "moi", label: "Seizure", duration: 7, view: "lateral", environment: "home",
         actors: [{ id: "athlete", kit: "patient" }],
         keyframes: [
           { t: 0, actor: "athlete", pose: "stand", root: { x: 0 } },
@@ -295,7 +295,7 @@ export default {
           { t: 4.2, actor: "athlete", pose: "collapse", root: { x: 0 } },
           { t: 4.7, actor: "athlete", pose: "collapse", joints: { elbowR: 60, kneeR: 40, shoulderR: 30 }, root: { x: 0 } },
           { t: 5.2, actor: "athlete", pose: "collapse", root: { x: 0 } },
-          { t: 6.4, actor: "athlete", pose: "lie-side", root: { x: 0 } }
+          { t: 6.4, actor: "athlete", pose: "lie-side", joints: { hipL: 60, kneeL: 85 }, root: { x: 0, yaw: 90, roll: 90, lift: -10 } }
         ],
         highlights: [{ t: [1.6, 4], at: "head" }],
         captions: [

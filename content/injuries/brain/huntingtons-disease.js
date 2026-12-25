@@ -302,8 +302,8 @@ export default {
           { t: 2.1, pose: "ataxic-walk-l", joints: { neck: -10, shoulderL: -30, trunk: 14 }, root: { x: -8 } },
           { t: 3.1, pose: "ataxic-walk-r", joints: { neck: 6, shoulderR: -25, trunk: -8, wristR: 40 }, root: { x: 0 } },
           { t: 4.2, pose: "ataxic-walk-l", joints: { shoulderL: 55, elbowL: 40, trunk: 16 }, root: { x: 10 } },
-          { t: 5.4, pose: "dizzy-sway", joints: { neck: -8 }, root: { x: 14 } },
-          { t: 6.6, pose: "ataxic-walk-r", joints: { trunk: 6 }, root: { x: 20 } }
+          { t: 5.4, pose: "ataxic-walk-r", joints: { neck: -8, trunk: -6, shoulderR: -20 }, root: { x: 14 } },
+          { t: 6.6, pose: "ataxic-walk-l", joints: { neck: 10, trunk: 6 }, root: { x: 20 } }
         ],
         highlights: [{ t: [1, 6], at: "handR" }],
         captions: [
@@ -318,14 +318,17 @@ export default {
         actions: [
           { t: 0, do: "highlight", target: "caudate" },
           { t: 0, do: "highlight", target: "putamen" },
+          { t: 0.2, do: "camera", at: "ventricleCentre", zoom: 1.8, dur: 1.2 },
+          { t: 0.4, do: "pulse", target: "caudate", at: "periventricularRight" },
           { t: 0.5, do: "label", target: "caudate", text: "Caudate" },
-          { t: 0.8, do: "label", target: "putamen", text: "Putamen" },
+          { t: 0.8, do: "label", target: "putamen", at: "leftPutamen", text: "Putamen" },
           { t: 2.5, do: "atrophy", target: "caudate", amount: 0.8, dur: 2 },
           { t: 2.8, do: "atrophy", target: "putamen", amount: 0.6, dur: 2 },
-          { t: 5.0, do: "label", target: "lateralVentricles", text: "Ventricles widen" },
-          { t: 5.0, do: "swell", target: "lateralVentricles", amount: 0.6 },
-          { t: 6.8, do: "atrophy", target: "cortex", amount: 0.4, dur: 1.2 },
-          { t: 7.0, do: "label", target: "cortex", text: "Cortex thins" }
+          { t: 5.0, do: "label", target: "lateralVentricles", at: "ventricleCentre", text: "Ventricles widen" },
+          { t: 5.0, do: "pressure", target: "lateralVentricles", amount: 0.15 },
+          { t: 6.6, do: "camera", zoom: 1, dur: 1 },
+          { t: 6.8, do: "atrophy", target: "cortex", amount: 0.6, dur: 1.2 },
+          { t: 7.0, do: "label", target: "cortex", at: "watershedRight", text: "Cortex thins" }
         ],
         captions: [
           { t: 0, text: "The caudate and putamen help select and restrain movement." },
@@ -337,7 +340,7 @@ export default {
       {
         type: "micro", label: "Cell changes", duration: 9, tissue: "neurodegeneration",
         stages: [
-          { t: 0, stage: "healthy" }, { t: 1.6, stage: "protein-build-up" }, { t: 3.6, stage: "synapse-loss" },
+          { t: 0, stage: "healthy" }, { t: 1.6, stage: "tangles" }, { t: 3.6, stage: "synapse-loss" },
           { t: 5.2, stage: "neurone-loss" }, { t: 6.8, stage: "network-failure" }, { t: 8.0, stage: "reserve" }
         ],
         captions: [

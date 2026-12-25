@@ -96,7 +96,8 @@ export default {
   },
 
   timeframes: {
-    summary: "Phases follow treatment, not tissue healing. Day ranges are illustrative and many people cycle between them.",
+    noDays: true,
+    summary: "Phases follow treatment, not tissue healing. Many people move back and forth between them.",
     healing: [
       { phase: "Diagnosis and surgery", startDay: 0, endDay: 14, description: "Imaging, steroids, seizure control, resection or biopsy" },
       { phase: "Post-operative recovery", startDay: 1, endDay: 42, description: "Early mobility and rehabilitation" },
@@ -105,8 +106,8 @@ export default {
     ],
     milestones: [
       { label: "Mobilise after surgery", day: 1, note: "When medically cleared (clinical convention)" },
-      { label: "Start radiotherapy", day: 35, note: "Illustrative timing" },
-      { label: "Follow-up review", day: 90, note: "Repeat function, fitness and fatigue measures" }
+      { label: "Start radiotherapy, if planned", day: 35, note: "Often some weeks after surgery; the team sets the date (typical)" },
+      { label: "Regular follow-up reviews", day: 90, note: "Repeat function, fitness and fatigue measures" }
     ],
     returnToSport: "Activity can continue through treatment as symptoms and blood counts allow. Driving and contact or water sports depend on seizure status, vision and local licensing rules."
   },
@@ -297,14 +298,15 @@ export default {
       { type: "closeup", label: "Mass and swelling", duration: 10, scene: "brain-deep",
         actions: [
           { t: 0, do: "highlight", target: "whiteMatter" },
+          { t: 0.2, do: "camera", at: "ventricleCentre", zoom: 1.35, dur: 1.2 },
           { t: 1.2, do: "lesion", target: "whiteMatter", at: "leftHemisphere", amount: 0.7 },
-          { t: 1.8, do: "label", target: "whiteMatter", text: "Tumour growing" },
+          { t: 1.8, do: "label", target: "whiteMatter", at: "leftHemisphere", text: "Tumour growing" },
           { t: 3.8, do: "oedema", target: "whiteMatter", at: "leftHemisphere", amount: 0.8 },
-          { t: 4.2, do: "label", target: "whiteMatter", text: "Surrounding swelling" },
-          { t: 5.8, do: "compress", target: "internalCapsule" },
-          { t: 6.2, do: "label", target: "internalCapsule", text: "Movement pathway squeezed" },
+          { t: 4.2, do: "label", target: "whiteMatter", at: "leftHemisphere", text: "Surrounding swelling" },
+          { t: 5.8, do: "compress", target: "internalCapsule", at: "leftInternalCapsule" },
+          { t: 6.2, do: "label", target: "internalCapsule", at: "leftInternalCapsule", text: "Movement fibres pressed" },
           { t: 8, do: "highlight", target: "lateralVentricles" },
-          { t: 8, do: "label", target: "lateralVentricles", text: "Fluid spaces can be pushed" }
+          { t: 8, do: "label", target: "lateralVentricles", at: "ventricleCentre", text: "Fluid spaces can be pushed" }
         ],
         captions: [
           { t: 0, text: "White matter carries signals between the brain and body." },

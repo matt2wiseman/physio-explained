@@ -276,7 +276,7 @@ export default {
     phases: [
       {
         type: "moi", label: "Onset", duration: 6, view: "lateral", environment: "home",
-        actors: [{ id: "athlete", kit: "patient-older" }],
+        actors: [{ id: "athlete", kit: "older-adult" }],
         keyframes: [
           { t: 0, pose: "walk-heel-strike", root: { x: -30 } },
           { t: 1.8, pose: "stand", joints: { kneeR: 25, hipR: 15 } },
@@ -296,10 +296,13 @@ export default {
         type: "closeup", label: "Infected joint", duration: 8, scene: "knee-sagittal",
         actions: [
           { t: 0, do: "highlight", target: "jointSpace" },
+          { t: 0.2, do: "camera", at: "trochlea", zoom: 1.4, dur: 1 },
           { t: 1, do: "inflame", target: "capsule", amount: 0.8 },
           { t: 2, do: "effuse", target: "jointSpace", amount: 0.9 },
-          { t: 2.4, do: "swell", target: "suprapatellarPouch", amount: 0.8 },
-          { t: 2.8, do: "label", target: "jointSpace", text: "Infected fluid" },
+          { t: 2.2, do: "effuse", target: "suprapatellarPouch", amount: 1 },
+          { t: 2.4, do: "move", target: "patella", dir: "anterior", amount: 0.15 },
+          { t: 2.6, do: "label", target: "jointSpace", at: "superiorPolePatella", text: "Infected fluid" },
+          { t: 2.8, do: "pressure", target: "jointSpace", amount: 0.8 },
           { t: 4.8, do: "inflame", target: "femoralCartilage", amount: 0.8 },
           { t: 5.1, do: "label", target: "femoralCartilage", text: "Cartilage at risk" }
         ],

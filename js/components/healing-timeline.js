@@ -149,7 +149,7 @@ function buildModel(injury, medical = false) {
   const nice = TICKS.map((t) => t[0]).filter((d) => d >= maxD * 1.0001).sort((a, b) => a - b)[0];
   const domain = nice ?? Math.ceil(maxD / 365.25) * 365.25;
   const words = medical
-    ? { back: "Return to activity", window: "Return-to-activity window", chart: "Recovery timeline chart", phases: "Phases of recovery" }
+    ? { back: "Return to activity", window: "Return-to-activity window", chart: "Timeline chart", phases: "Phases over time" }
     : { back: "Return to sport", window: "Return-to-sport window", chart: "Healing timeline chart", phases: "Healing phases" };
   return { words, medical, phases, milestones, rts, domain, rtsText: String(tf.returnToSport ?? "") };
 }

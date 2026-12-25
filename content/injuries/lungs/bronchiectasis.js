@@ -339,11 +339,11 @@ export default {
         type: "moi", label: "Onset", duration: 6, view: "lateral", environment: "home",
         actors: [{ id: "p", kit: "patient-older" }],
         keyframes: [
-          { t: 0, actor: "p", pose: "walk-heel-strike", root: { x: -80 } },
-          { t: 1.5, actor: "p", pose: "stand", root: { x: -40 } },
-          { t: 2.8, actor: "p", pose: "cough", root: { x: -30 } },
-          { t: 4, actor: "p", pose: "cough", root: { x: -30 } },
-          { t: 6, actor: "p", pose: "sit", root: { x: -30 } }
+          { t: 0, actor: "p", pose: "sit", root: { x: 0 } },
+          { t: 1.5, actor: "p", pose: "sit", root: { x: 0 } },
+          { t: 2.8, actor: "p", pose: "cough", root: { x: 0 } },
+          { t: 4, actor: "p", pose: "cough", root: { x: 0 } },
+          { t: 6, actor: "p", pose: "tripod-sit", root: { x: 0 } }
         ],
         props: [{ id: "c", type: "chair" }],
         highlights: [{ t: [2.5, 6], at: "chest" }],
@@ -356,13 +356,17 @@ export default {
       {
         type: "closeup", label: "In the lungs", duration: 9, scene: "lungs-anterior",
         actions: [
-          { t: 0, do: "highlight", target: "bronchialTree" },
-          { t: 1, do: "widen", target: "bronchialTree", amount: 0.6 },
-          { t: 2.5, do: "plug", target: "bronchialTree", amount: 0.6 },
+          { t: 0, do: "hide", target: "heart" },
+          { t: 0, do: "fade", target: "pulmonaryArteries", to: 0.1 },
+          { t: 0, do: "fade", target: "pulmonaryVeins", to: 0.1 },
+          { t: 0, do: "camera", at: "carina", zoom: 1.7, dur: 1 },
+          { t: 0.3, do: "label", target: "bronchialTree", at: "rightLowerBronchus", text: "Airways" },
+          { t: 1.2, do: "widen", target: "bronchialTree", amount: 0.8 },
+          { t: 2.5, do: "plug", target: "bronchialTree", at: "rightLowerBronchus", amount: 0.9 },
+          { t: 2.8, do: "label", target: "bronchialTree", at: "rightLowerBronchus", text: "Wide airways holding mucus" },
           { t: 4, do: "inflame", target: "bronchialTree", amount: 0.6 },
-          { t: 4.2, do: "label", target: "bronchialTree", text: "Wide airways holding mucus" },
-          { t: 6.5, do: "clear", target: "bronchialTree" },
-          { t: 6.8, do: "label", target: "diaphragm", text: "Huffing moves mucus up" }
+          { t: 6.5, do: "clear", target: "bronchialTree", at: "rightLowerBronchus" },
+          { t: 6.8, do: "label", target: "bronchialTree", at: "rightLowerBronchus", text: "Clearance moves mucus up" }
         ],
         captions: [
           { t: 0, text: "Some airways become permanently wider than they should be." },

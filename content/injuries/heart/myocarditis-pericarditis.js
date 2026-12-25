@@ -342,14 +342,14 @@ export default {
         actions: [
           { t: 0, do: "hide", target: "sternum" },
           { t: 0, do: "beat", target: "leftVentricle" },
-          { t: 0.2, do: "show", target: "pericardium" },
+          { t: 0.2, do: "effuse", target: "pericardium", amount: 0.1, dur: 0.6 },
           { t: 0.5, do: "label", target: "pericardium", text: "Pericardium" },
           { t: 1.8, do: "inflame", target: "pericardium", amount: 1, dur: 1.5 },
           { t: 2.0, do: "label", target: "pericardium", text: "Inflamed sac" },
           { t: 4.0, do: "effuse", target: "pericardium", amount: 0.6, dur: 1.5 },
           { t: 4.2, do: "label", target: "pericardium", text: "Fluid collects" },
-          { t: 6.0, do: "inflame", target: "leftVentricle", amount: 0.8, dur: 1.5 },
           { t: 5.8, do: "camera", at: "anteriorWall", zoom: 1.4, dur: 1 },
+          { t: 6.0, do: "inflame", target: "leftVentricle", amount: 0.8, dur: 1.5 },
           { t: 6.2, do: "label", target: "leftVentricle", at: "apex", text: "Inflamed muscle" },
           { t: 8.2, do: "fibrillate", target: "leftVentricle" }
         ],

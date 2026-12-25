@@ -171,3 +171,18 @@ Append one line per request: `- [from <agent> → owner <agent/QC>] <what you ne
 - [E5 → content] After that: intracerebral haemorrhage pages should use `variant: "haemorrhage"`, cervical-dystonia `variant: "botulinum"` (without it the nerve is drawn as lost in fibre-atrophy, which is wrong for botulinum toxin), myasthenia gravis `variant: "antibody"`.
 - [E5 → content] `exercise-plasticity` (dopamine-synapse) draws new axon branches and spines. That is mainly animal evidence; captions should say so.
 - H5: 3-D scene "thigh-anterior" rejects catalogue anchor "midThighAnterior" (render-anim error); used a structure target instead.
+
+- [H7 audit] `js/components/healing-timeline.js` / injury view: for `end-of-life-care`, hide the day-based timeline chart (or allow `timeframes.healing: []`). Day ranges can read as a prognosis; the page now uses equal placeholder bars (0–365) with a note in the summary.
+  DONE: `timeframes.noDays` (end-of-life-care, motor-neurone-disease).
+- [H6 audit] animation owner: `type-2-diabetes` closeup actions[3] (t 2.6 after 2.8) and `diabetic-foot-disease` closeup actions[7] (t 3.8 after 4.0) are not sorted by t, so `build.mjs --check` fails. Not edited by the evidence audit (animation blocks belong to another agent).
+
+## QA3 (hospital, surgery, medical and fracture animations) → animation engine owners
+- Anchors in `js/anim/catalogue.js` that pass validation but do not exist in the 3-D scene (the engine warns and falls back): thigh-anterior `asis, aiis, midThighAnterior, femurShaftMid, quadricepsTendonInsertion, superiorPolePatella`; lower-leg-anterior `fibularHead, distalFibula, midShaftFibula`; knee-sagittal `patellarTendonMid, anteriorHornMeniscus, posteriorHornMeniscus`; lumbar-sagittal `parsL4, l3BodyAnterior, l4SuperiorEndplate, spinousProcessL4, sacralPromontory`; lumbar-axial `foraminalLeft/Right, parsLeft/Right`; cervical-sagittal `dens, cervicothoracicJunction, cordC5C6, anteriorC5C6`; thorax-ribs `rib7Angle, rib7Anterior, costochondralJunctions, costovertebralJunction, sternalBorder`.
+- osteoporotic-vertebral-fracture: `fracture` on a vertebral body only draws a crack. A wedge collapse (loss of anterior height) and a thoracic sagittal scene are needed.
+- thigh-anterior: `rfCentralTendon` pokes out as a grey rod when `rectusFemoris` atrophies; it should shrink with the muscle. Pages currently fade it out.
+- `fracture` pattern `comminuted` on the femur draws a simple line (polytrauma).
+- skin-section: `swell`/`inflame` on one layer pulls it apart from its neighbours (burns, diabetic-foot-disease, pressure-injury).
+- abdomen-anterior: the midline incision is drawn only as a short central segment (abdominal-surgery-recovery).
+- Walking frame: it is parked past the bed only when the actor has a `frame-walk-*` keyframe. `amputee-stand` should also count and should grip the frame. lower-limb-amputation works around this with a duplicate t:0 `frame-walk-r` keyframe that is never shown; please keep the first-of-duplicates behaviour or fix the parking rule.
+- Side-lying to `bed-edge` interpolation floats above the bed (spinal-surgery). The tracheostomy tube is not drawn on the person in the first phase.
+- total-hip/knee-replacement: implant parts fly in across neighbouring bone.
