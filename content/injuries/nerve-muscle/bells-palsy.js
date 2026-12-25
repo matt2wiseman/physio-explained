@@ -39,8 +39,8 @@ export default {
       "Most nerves recover; some fibres regrow along the wrong paths, causing synkinesis [r1]"
     ],
     variants: [
-      { name: "Incomplete palsy", description: "Some movement remains; 30% of palsies at first examination in one large series [r1]." },
-      { name: "Complete palsy", description: "No voluntary movement; 70% at first examination in that series [r1]." }
+      { name: "Incomplete palsy", description: "Some movement remains; 30% at first examination in one Copenhagen hospital series, a proportion that may not apply in primary care [r1]." },
+      { name: "Complete palsy", description: "No voluntary movement; 70% at first examination in that series. Do not use this proportion to counsel an individual [r1]." }
     ]
   },
 
@@ -153,10 +153,15 @@ export default {
   ],
   redFlags: [
     "Face, arm or speech change that is sudden: call an ambulance (possible stroke)",
+    "Forehead spared (only the lower face is weak): treat as stroke until proven otherwise and call an ambulance; forehead weakness does not by itself rule out stroke",
     "Any other cranial nerve, limb or balance sign, or both sides weak: urgent medical assessment [r2]",
     "Vesicles in the ear or mouth, hearing loss or vertigo: same-day medical review",
     "Red, painful eye or blurred vision: same-day eye review [r2]",
-    "Gradual progression, recurrence, parotid mass, cancer history or head trauma: urgent investigation",
+    "Weakness still progressing after about 3 days, twitching before the weakness, only one branch affected, recurrence, parotid mass, or head and neck cancer or skin cancer history: urgent investigation for tumour (clinical convention)",
+    "Head trauma, ear discharge or swelling and pain behind the ear: urgent medical assessment",
+    "Tick exposure in a Lyme disease area, expanding rash, joint pain or both sides affected: medical testing for Lyme disease or another systemic cause",
+    "A child with facial weakness: prompt medical assessment to exclude ear infection, Lyme disease, leukaemia and high blood pressure (clinical convention)",
+    "Pregnancy: same-day medical review, including a blood pressure check for pre-eclampsia (clinical convention)",
     "No recovery or incomplete recovery at 3 months: facial nerve specialist [r2]"
   ],
 
@@ -172,7 +177,7 @@ export default {
     physio: [
       { name: "Education and eye-care reinforcement", description: "Explain the likely course, check eye protection, and warning signs.", evidence: "expert-opinion", recommendation: "recommended", refs: ["r2"] },
       { name: "Tailored facial exercises and neuromuscular retraining", description: "Low-quality evidence of benefit, mainly for moderate and chronic weakness and for reducing sequelae in acute cases. The guideline made no recommendation for physical therapy.", evidence: "limited", recommendation: "consider", refs: ["r4", "r2", "r8"] },
-      { name: "Electrical stimulation", description: "Sources disagree: a 2026 meta-analysis of acute add-on treatment reported fewer incomplete recoveries (moderate certainty, risk of bias, short follow-up); a Cochrane review found no benefit and one trial with worse early function. Screen contraindications and keep away from the eye.", evidence: "conflicting", recommendation: "consider", refs: ["r9", "r4"] },
+      { name: "Electrical stimulation", description: "Sources disagree: a 2026 meta-analysis of acute add-on treatment reported fewer incomplete recoveries (moderate certainty, risk of bias, short follow-up); a 2011 Cochrane review found no clear benefit, and one low-quality trial found worse function at 3 months. Screen contraindications and keep away from the eye.", evidence: "conflicting", recommendation: "consider", refs: ["r9", "r4"] },
       { name: "Low-level laser", description: "Improved scores versus control in a meta-analysis of small trials.", evidence: "limited", recommendation: "consider", refs: ["r10"] },
       { name: "Acupuncture", description: "Guideline made no recommendation; Cochrane trials were short and at high risk of bias.", evidence: "very-limited", recommendation: "consider", refs: ["r2", "r4"] },
       { name: "Forceful, maximal mass facial exercise (e.g. gum chewing)", description: "Avoid: may reinforce overactivity and mass movement (clinical convention).", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
@@ -193,7 +198,7 @@ export default {
         goals: ["Eye safe", "Safe eating and drinking", "Understanding and reassurance"],
         precautions: ["No forceful exercise", "Urgent review for eye symptoms or new signs"],
         exercises: [
-          { name: "Eye care routine", dosage: "Drops as prescribed through the day; closure support at night", cues: "Lift the lid down gently with the back of a finger.", figure: { pose: "sit", view: "lateral", props: ["chair"] } },
+          { name: "Eye care routine", dosage: "Drops as prescribed through the day; closure support at night", cues: "Close the upper lid gently with the back of a clean finger; do not rub the eye.", figure: { pose: "sit", view: "lateral", props: ["chair"] } },
           { name: "Gentle facial self-massage", dosage: "2–3 min, 2 times a day", cues: "Light strokes, upward and outward.", figure: { pose: "sit", view: "lateral", props: ["chair"] } },
           { name: "Lip seal for drinking", dosage: "With each drink", cues: "Support the weak corner; sip from the stronger side.", figure: { pose: "sit-desk", view: "lateral", props: ["chair", "desk", "cup"] } }
         ],
@@ -255,6 +260,7 @@ export default {
     ],
     precautions: [
       "Do not apply electrodes or laser near the eye",
+      "Do not pad or patch an eye that is not fully closed; tape the lid only as taught (clinical convention)",
       "Avoid heat on areas with altered sensation",
       "Check blood glucose plan in people with diabetes taking steroids",
       "Watch food and fluid pooling; refer for swallowing assessment if coughing on intake"

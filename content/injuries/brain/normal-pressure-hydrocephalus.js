@@ -127,7 +127,7 @@ export default {
         name: "CSF tap test with timed walking",
         purpose: "Help predict response to a shunt",
         procedure: "Time the same walking tests before, then a few hours and about 24 hours after removal of CSF by lumbar puncture; guidelines mention 30–50 mL and repeat checks over up to a week [r2]. Use the same aid, footwear and instructions.",
-        positive: "A clear improvement supports shunt referral. A pooled analysis found sensitivity about 64% and specificity 55%, so neither a positive nor a negative result should be used alone [r7,r2].",
+        positive: "A clear improvement supports shunt referral. A pooled analysis found sensitivity about 64% and specificity 55% (low to very low certainty), so neither a positive nor a negative result should be used alone [r7,r2].",
         refs: ["r2", "r7"]
       },
       {
@@ -160,19 +160,20 @@ export default {
   ],
   redFlags: [
     "After a shunt, increasing drowsiness, confusion, severe headache, vomiting, seizure or new weakness: call an ambulance.",
-    "Fever, redness or swelling along the shunt, neck stiffness or abdominal pain: urgent medical review for infection.",
+    "Fever, redness, swelling or wound leak along the shunt, neck stiffness or abdominal pain or swelling: same-day medical review for infection or abdominal complications; call an ambulance if drowsy or very unwell.",
+    "With a lumbar drain or lumbar shunt: new back or leg pain, leg weakness, numbness, loss of bladder or bowel control, or fever with neck stiffness: emergency medical review.",
     "Headache worse on standing and eased lying flat: possible over-drainage; same-day neurosurgical advice.",
-    "Return of gait, thinking or bladder symptoms after initial improvement: possible blockage; prompt neurosurgical review.",
+    "Return of gait, thinking or bladder symptoms after initial improvement: possible blockage, over-drainage with a subdural collection, or infection; prompt neurosurgical review (same day if rapid).",
     "Fall or head knock, particularly on anticoagulants: urgent assessment for subdural haematoma.",
     "Sudden speech, face, arm or leg change: stroke until proven otherwise."
   ],
 
   management: {
-    principles: "Refer suspected cases to a neurologist or neurosurgeon. Selection for surgery balances likely benefit with serious risks and other illness [r4,r9]. Physiotherapy provides objective before-and-after measures, falls prevention and rehabilitation; exercise does not drain CSF or replace a shunt.",
+    principles: "Refer suspected cases to a neurologist or neurosurgeon. Selection for surgery balances likely benefit with serious risks and other illness [r4,r9]. Refer promptly: in a single-centre study, people whose shunt surgery was delayed by 6–24 months had higher mortality than those treated within 3 months [r11]. Physiotherapy provides objective before-and-after measures, falls prevention and rehabilitation; exercise does not drain CSF or replace a shunt.",
     medical: [
       { name: "Ventriculoperitoneal or lumboperitoneal shunt", description: "In a double-blind placebo-controlled trial of 99 people who responded to CSF drainage, an open shunt improved gait speed by 0.21 m/s more than a placebo setting at 3 months, with no clear difference in cognition or bladder scores [r3].", evidence: "moderate", recommendation: "recommended", refs: ["r3"] },
       { name: "Weighing shunt risks", description: "A 2015 guideline estimated serious adverse events at 11% [r4]. In the trial, subdural bleeding (12% v 2%) and positional headache (59% v 28%) were more common with an open shunt, and falls more common with placebo [r3].", evidence: "moderate", recommendation: "recommended", refs: ["r4", "r3"] },
-      { name: "Adjustable valve settings and follow-up", description: "Settings can be changed for over- or under-drainage; adjustable valves have been favoured on retrospective evidence [r9].", evidence: "limited", recommendation: "consider", refs: ["r9"] }
+      { name: "Adjustable valve settings and follow-up", description: "Settings can be changed for over- or under-drainage; adjustable valves have been favoured on retrospective evidence [r9]. Over-drainage complications are more common with lumboperitoneal than ventriculoperitoneal shunts [r2].", evidence: "limited", recommendation: "consider", refs: ["r9", "r2"] }
     ],
     physio: [
       { name: "Standardised gait and balance assessment", description: "Repeat identical tests around CSF drainage and surgery [r2].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r2"] },
@@ -184,7 +185,7 @@ export default {
     education: [
       "A shunt is more likely to help walking than memory or bladder control.",
       "Know the warning signs of over-drainage, blockage and infection.",
-      "Keep the shunt card and tell clinicians about it; some programmable valves are affected by magnets, so check after MRI (clinical convention; follow device advice).",
+      "Keep the shunt card and tell clinicians about it. Some programmable valves can be reset by magnets: ask which valve you have, keep magnets (including some consumer electronics and therapy devices) away from it, and arrange a setting check after MRI if the device advice requires it (clinical convention; follow manufacturer advice).",
       "Keep walking and exercising to hold on to gains."
     ]
   },
@@ -250,6 +251,7 @@ export default {
     beforeTreatment: [
       "Check the neurosurgical orders: activity level, head elevation and, with a lumbar drain, whether it must be clamped before moving.",
       "Check conscious state, headache, observations, temperature and wound against baseline.",
+      "After a tap test, ask about headache (especially when upright) before repeating walking tests.",
       "Check anticoagulant or antiplatelet medicines, falls since the last session and continence needs.",
       "Confirm consent; involve a substitute decision maker if capacity is impaired."
     ],
@@ -261,6 +263,8 @@ export default {
     ],
     precautions: [
       "Do not press, massage or place hard equipment over the valve or tubing; care with the neck and abdomen during exercise.",
+      "Do not apply magnets, magnetic stimulation, diathermy or electrotherapy near the valve or tubing unless the device instructions and neurosurgeon allow it (clinical convention).",
+      "With a lumbar drain, do not change the height of the drain or bed, or unclamp it, unless the order says so (clinical convention; follow local policy).",
       "Avoid heavy lifting, straining and head-down positions until cleared (clinical convention).",
       "High falls risk: use a gait belt and close supervision for turns and stepping."
     ]
@@ -276,7 +280,8 @@ export default {
     { id: "r7", citation: "Aliyar A, Dash D, Fasano A, et al. Accuracy of CSF tap test and lumbar infusion test in predicting shunt response in idiopathic normal pressure hydrocephalus: a systematic review and meta-analysis. Front Neurol. 2026;17:1908328.", pmid: "42947937", doi: "10.3389/fneur.2026.1908328", type: "meta-analysis", year: 2026 },
     { id: "r8", citation: "Nikaido Y, Urakami H, Okada Y, et al. Rehabilitation effects in idiopathic normal pressure hydrocephalus: a randomized controlled trial. J Neurol. 2023;270(1):357-368.", pmid: "36071284", doi: "10.1007/s00415-022-11362-x", type: "rct", year: 2023 },
     { id: "r9", citation: "Bergsneider M, Black PM, Klinge P, Marmarou A, Relkin N. Surgical management of idiopathic normal-pressure hydrocephalus. Neurosurgery. 2005;57(3 Suppl):S29-39.", pmid: "16160427", doi: "10.1227/01.neu.0000168186.45363.4d", type: "clinical-practice-guideline", year: 2005 },
-    { id: "r10", citation: "Rydja J, Kollén L, Hellström P, et al. Physical exercise and goal attainment after shunt surgery in idiopathic normal pressure hydrocephalus: a randomised clinical trial. Fluids Barriers CNS. 2021;18(1):51.", pmid: "34809666", doi: "10.1186/s12987-021-00287-8", type: "rct", year: 2021 }
+    { id: "r10", citation: "Rydja J, Kollén L, Hellström P, et al. Physical exercise and goal attainment after shunt surgery in idiopathic normal pressure hydrocephalus: a randomised clinical trial. Fluids Barriers CNS. 2021;18(1):51.", pmid: "34809666", doi: "10.1186/s12987-021-00287-8", type: "rct", year: 2021 },
+    { id: "r11", citation: "Andrén K, Wikkelsø C, Hellström P, et al. Early shunt surgery improves survival in idiopathic normal pressure hydrocephalus. Eur J Neurol. 2021;28(4):1153-1159.", pmid: "33316127", doi: "10.1111/ene.14671", type: "case-control", year: 2021 }
   ],
 
   animation: {

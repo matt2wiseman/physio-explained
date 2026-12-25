@@ -17,7 +17,7 @@ export default {
     { label: "Typical recovery", value: "Depends on cause. Degenerative ataxias progress, but training can improve function for months [r3]" },
     { label: "Falls", value: "84.1% of people with common spinocerebellar ataxias reported a fall over 12 months [r4]" }
   ],
-  overview: "Ataxia means lack of coordination. Cerebellar ataxia typically causes unsteadiness, clumsiness and slurred speech, with abnormal eye movements, intention tremor and dysmetria [r1]. It is a sign with many causes: more than 100 disorders can lead to ataxia [r1].\n\nSudden ataxia is a medical emergency until stroke has been excluded. Ataxia that evolves over weeks or months needs urgent investigation, because it can signal a paraneoplastic or prion disease or multiple system atrophy [r1]. Some causes are treatable, so an accurate diagnosis matters. For progressive ataxias, physiotherapy aims to keep people moving safely, delay loss of function and reduce falls.",
+  overview: "Ataxia means lack of coordination. Cerebellar ataxia typically causes unsteadiness, clumsiness and slurred speech, with abnormal eye movements, intention tremor and dysmetria [r1]. It is a sign with many causes: more than 100 disorders can lead to ataxia [r1].\n\nSudden ataxia is a medical emergency until stroke has been excluded. Balance and eye symptoms can be the only signs of stroke: in one series 14.1% of ischaemic strokes had no face, arm or speech symptoms [r12]. Ataxia that evolves over weeks or months needs urgent investigation, because it can signal a paraneoplastic or prion disease or multiple system atrophy [r1]. Some causes are treatable, so an accurate diagnosis matters. For progressive ataxias, physiotherapy aims to keep people moving safely, delay loss of function and reduce falls.",
 
   epidemiology: {
     text: "Good epidemiological data are lacking. A UK guideline cites estimates of at least 10,000 adults and 500 children living with progressive ataxia in the UK, with Friedreich ataxia the most common inherited form [r1]. Acquired cerebellar ataxia also follows stroke, multiple sclerosis, tumours, immune disease, alcohol and some medicines.",
@@ -162,7 +162,11 @@ export default {
     { name: "Normal pressure hydrocephalus", id: "normal-pressure-hydrocephalus", distinguishing: "Magnetic short-stepped gait with cognitive and bladder change, enlarged ventricles." }
   ],
   redFlags: [
-    "Sudden ataxia, severe headache, vertigo with vomiting, double vision or reduced consciousness: call an ambulance.",
+    "Sudden unsteadiness, inability to stand or walk, severe headache, vertigo with vomiting, double vision, new slurred speech or reduced consciousness: call an ambulance, even if face, arm and speech tests are normal [r12].",
+    "Ataxia with confusion or abnormal eye movements in someone who drinks heavily or is malnourished (possible Wernicke encephalopathy): emergency care for thiamine.",
+    "New ataxia with drowsiness, nystagmus or confusion on antiseizure medicines, lithium or sedatives (possible toxicity): same-day medical review.",
+    "Rapidly spreading weakness, loss of reflexes, or breathing or swallowing difficulty with ataxia (possible Guillain-Barré variant): call an ambulance.",
+    "Noisy high-pitched breathing (stridor), especially in suspected multiple system atrophy: urgent medical review; call an ambulance if breathing is hard.",
     "Ataxia progressing over weeks to months: urgent neurology referral [r1].",
     "Ataxia in a child: urgent paediatric assessment [r1].",
     "New chest pain, palpitations, fainting or breathlessness, particularly with Friedreich ataxia: stop and seek urgent medical review.",
@@ -171,15 +175,16 @@ export default {
   ],
 
   management: {
-    principles: "Look for and treat reversible causes first, then manage symptoms with a multidisciplinary team and long-term follow-up [r1]. Most progressive ataxias have no disease-modifying treatment [r1]. Physiotherapy should train balance and coordination at a challenging but safe level, continue it at home, and add equipment and environment changes early.",
+    principles: "Look for and treat reversible causes first, then manage symptoms with a multidisciplinary team and long-term follow-up [r1]. Most progressive ataxias have no disease-modifying treatment [r1]; omaveloxolone for Friedreich ataxia is a newer exception [r13]. Physiotherapy should train balance and coordination at a challenging but safe level, continue it at home, and add equipment and environment changes early.",
     medical: [
       { name: "Treat identifiable causes", description: "For example gluten-free diet for gluten ataxia, vitamin E or B12 replacement for deficiency, and specialist treatments for rare metabolic ataxias [r1].", evidence: "limited", recommendation: "recommended", refs: ["r1"] },
       { name: "Immunotherapy for immune-mediated ataxia", description: "Specialist-led, started early; removing the antigen (for example tumour surgery) is part of treatment [r5].", evidence: "limited", recommendation: "consider", refs: ["r5"] },
+      { name: "Omaveloxolone (Friedreich ataxia only)", description: "A small improvement in neurological scores compared with placebo over 48 weeks in people aged 16–40; raised liver enzymes, headache, nausea and fatigue were more common [r13]. Availability differs between countries.", evidence: "moderate", recommendation: "consider", refs: ["r13"] },
       { name: "Symptom medicines", description: "Spasticity, tremor, bladder, pain and eye symptoms are treated as needed; many cause drowsiness, dizziness or low blood pressure [r1].", evidence: "expert-opinion", recommendation: "consider", refs: ["r1"] }
     ],
     physio: [
       { name: "Intensive coordination and balance training", description: "Four weeks of intensive training improved ataxia scores and goals in 16 people with progressive ataxia, more clearly without sensory (afferent) involvement [r7]; gains in daily life persisted at one year with home training [r8].", evidence: "limited", recommendation: "recommended", refs: ["r7", "r8"] },
-      { name: "Multi-aspect physiotherapy (strength, coordination, gait, daily tasks)", description: "A meta-analysis of randomised trials found physiotherapy reduced SARA scores by 1.41 points (95% CI 0.66–2.16), with low-certainty evidence [r10].", evidence: "limited", recommendation: "recommended", refs: ["r10"] },
+      { name: "Multi-aspect physiotherapy (strength, coordination, gait, daily tasks)", description: "A meta-analysis of randomised trials found physiotherapy reduced SARA scores by 1.41 points (95% CI 0.66–2.16), with low to very low certainty of evidence [r10].", evidence: "limited", recommendation: "recommended", refs: ["r10"] },
       { name: "Intensive inpatient rehabilitation", description: "In 42 people with pure cerebellar degeneration, four weeks of intensive therapy improved ataxia, gait speed and daily activities; gains faded towards baseline by 24 weeks in many [r3].", evidence: "moderate", recommendation: "consider", refs: ["r3"] },
       { name: "Aerobic training", description: "Aerobic exercise subgroups also reduced SARA scores, from few trials [r10].", evidence: "limited", recommendation: "consider", refs: ["r10"] },
       { name: "Video-game based coordination training", description: "Eight weeks improved ataxia and balance in 10 children with spinocerebellar ataxia [r11].", evidence: "very-limited", recommendation: "consider", refs: ["r11"] },
@@ -273,6 +278,7 @@ export default {
       "Confirm the cause has been assessed; new sudden or rapidly worsening ataxia needs medical review first [r1].",
       "Check cardiac status and any exercise limits, especially in Friedreich ataxia [r1].",
       "Check falls since last visit, head strikes, swallow advice, seizures, glucose if diabetic, and sedating or blood pressure lowering medicines.",
+      "Check lying and standing blood pressure where there is dizziness, fainting or suspected multiple system atrophy (clinical convention).",
       "Set up the space: rail or plinth within reach, gait belt or harness, clear floor."
     ],
     stopCriteria: [
@@ -300,7 +306,9 @@ export default {
     { id: "r8", citation: "Ilg W, Brötz D, Burkard S, et al. Long-term effects of coordinative training in degenerative cerebellar disease. Mov Disord. 2010;25(13):2239-2246.", pmid: "20737551", doi: "10.1002/mds.23222", type: "cohort", year: 2010 },
     { id: "r9", citation: "Winser S, Chan HK, Chen WK, et al. Effects of therapeutic exercise on disease severity, balance, and functional Independence among individuals with cerebellar ataxia: a systematic review with meta-analysis. Physiother Theory Pract. 2023;39(7):1355-1375.", pmid: "35212247", doi: "10.1080/09593985.2022.2037115", type: "meta-analysis", year: 2023 },
     { id: "r10", citation: "Matsugi A, Bando K, Kondo Y, et al. Effects of physiotherapy on degenerative cerebellar ataxia: a systematic review and meta-analysis. Front Neurol. 2024;15:1491142.", pmid: "39866519", doi: "10.3389/fneur.2024.1491142", type: "meta-analysis", year: 2024 },
-    { id: "r11", citation: "Ilg W, Schatton C, Schicks J, et al. Video game-based coordinative training improves ataxia in children with degenerative ataxia. Neurology. 2012;79(20):2056-2060.", pmid: "23115212", doi: "10.1212/WNL.0b013e3182749e67", type: "cohort", year: 2012 }
+    { id: "r11", citation: "Ilg W, Schatton C, Schicks J, et al. Video game-based coordinative training improves ataxia in children with degenerative ataxia. Neurology. 2012;79(20):2056-2060.", pmid: "23115212", doi: "10.1212/WNL.0b013e3182749e67", type: "cohort", year: 2012 },
+    { id: "r12", citation: "Aroor S, Singh R, Goldstein LB. BE-FAST (Balance, Eyes, Face, Arm, Speech, Time): reducing the proportion of strokes missed using the FAST mnemonic. Stroke. 2017;48(2):479-481.", pmid: "28082668", doi: "10.1161/STROKEAHA.116.015169", type: "cross-sectional", year: 2017 },
+    { id: "r13", citation: "Lynch DR, Chin MP, Delatycki MB, et al. Safety and efficacy of omaveloxolone in Friedreich ataxia (MOXIe study). Ann Neurol. 2021;89(2):212-225.", pmid: "33068037", doi: "10.1002/ana.25934", type: "rct", year: 2021 }
   ],
 
   animation: {

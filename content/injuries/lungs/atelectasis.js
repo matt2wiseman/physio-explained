@@ -15,7 +15,7 @@ export default {
     { label: "Anaesthesia", value: "Atelectasis appears in about 90% of anaesthetised patients [r1]" },
     { label: "Key test", value: "Clinical signs with imaging; auscultation alone misses much [r2]" },
     { label: "Imaging", value: "Chest X-ray; lung ultrasound is more sensitive in ventilated adults [r2]" },
-    { label: "Prevention", value: "One preoperative physiotherapy session halved pulmonary complications after major upper abdominal surgery [r3]" },
+    { label: "Prevention", value: "One preoperative physiotherapy session halved pulmonary complications after elective major open upper abdominal surgery [r3]" },
     { label: "Physio priority", value: "Sit up, get up, breathe deeply; clear secretions only when they are the problem" }
   ],
   overview: "Atelectasis means a region of lung with little or no air. It ranges from thin strips at the bases to collapse of a whole lobe. It is very common during and after general anaesthesia, mostly at the lung bases, and can persist for several days [r1].\n\nThe mechanism matters for treatment. A blocked airway (for example by a mucus plug) lets gas be absorbed beyond it; loss of muscle tone and lying flat reduce resting lung volume; pressure from outside (fluid, air, a large abdomen) squashes lung; and surfactant may be lost. Physiotherapy helps most where low lung volume or secretions are the cause. It cannot fix compression from a large effusion or pneumothorax.",
@@ -105,8 +105,8 @@ export default {
     milestones: [
       { label: "Sitting out of bed", day: 1, note: "When safe" },
       { label: "Walking", day: 1, note: "Early mobility is recommended after surgery [r5]" },
-      { label: "Off supplemental oxygen", day: 3, note: "Varies widely" },
-      { label: "Usual activity", day: 30, note: "Depends on the operation or illness" }
+      { label: "Off supplemental oxygen", day: 3, note: "Varies widely (clinical convention)" },
+      { label: "Usual activity", day: 30, note: "Depends on the operation or illness (clinical convention)" }
     ],
     returnToSport: "Return to exercise follows recovery from the underlying surgery or illness, once oxygen levels and breathlessness are normal with activity (clinical convention)."
   },
@@ -158,7 +158,8 @@ export default {
   ],
 
   redFlags: [
-    "Sudden large fall in SpO2, especially in an intubated person: check tube position and plugging, call for urgent medical help.",
+    "Sudden large fall in SpO2, especially in an intubated or tracheostomy patient: call for urgent medical help; check tube position, blockage and connections and consider pneumothorax before any hyperinflation. Give high-flow oxygen if life-threatening hypoxaemia is suspected [r7].",
+    "Stridor, choking or suspected inhaled foreign body: airway emergency; do not use positive pressure or chest techniques to shift it (clinical convention; follow local choking protocol).",
     "Lobar collapse that does not resolve, or recurs, without surgery: needs investigation for obstruction such as tumour or foreign body.",
     "Sudden breathlessness with chest pain, low blood pressure or calf swelling: possible embolism or cardiac event; call the rapid response team.",
     "Rising temperature, purulent sputum and rising markers: possible pneumonia or sepsis; medical review."
@@ -169,13 +170,14 @@ export default {
     medical: [
       { name: "Analgesia", description: "Good pain control lets the person breathe deeply and move; analgesic techniques reduced postoperative complications in a large meta-analysis [r6].", evidence: "moderate", recommendation: "recommended", refs: ["r6"] },
       { name: "Lower inspired oxygen and protective ventilation during anaesthesia", description: "Both reduced postoperative pulmonary complications [r6]; high oxygen speeds absorption collapse [r1]. Ward oxygen is titrated to target [r7].", evidence: "strong", recommendation: "recommended", refs: ["r6", "r1", "r7"] },
-      { name: "Postoperative CPAP", description: "Very low-quality evidence suggests less atelectasis, pneumonia and reintubation after major abdominal surgery [r8]. Contraindicated with an undrained pneumothorax (clinical convention).", evidence: "very-limited", recommendation: "consider", refs: ["r8"] },
+      { name: "Postoperative CPAP", description: "Very low-quality evidence suggests less atelectasis, pneumonia and reintubation after major abdominal surgery [r8]. A later meta-analysis found no evidence that postoperative bilevel positive pressure reduced pulmonary complications (moderate certainty) [r6]. Contraindicated with an undrained pneumothorax (clinical convention).", evidence: "very-limited", recommendation: "consider", refs: ["r8", "r6"] },
       { name: "Bronchoscopy", description: "For lobar collapse from obstruction not responding to other measures (clinical convention).", evidence: "expert-opinion", recommendation: "consider", refs: [] }
     ],
     physio: [
       { name: "Preoperative education and breathing exercise training", description: "A single 30-minute session before elective major open upper abdominal surgery halved pulmonary complications (number needed to treat 7) [r3].", evidence: "moderate", recommendation: "recommended", refs: ["r3"] },
       { name: "Early mobility and upright positioning", description: "Recommended after surgery [r5]; upright posture raises resting lung volume. The meta-analysis found early mobilisation beneficial at subtype level but with insufficient cumulative evidence [r6].", evidence: "limited", recommendation: "recommended", refs: ["r5", "r6"] },
       { name: "Physiotherapy packages", description: "Perioperative physiotherapy overall reduced pulmonary complications (RR 0.55, moderate certainty) [r6].", evidence: "moderate", recommendation: "recommended", refs: ["r6"] },
+      { name: "Routine hands-on chest physiotherapy for everyone after surgery, or for small basal changes in a mobile person", description: "Airway clearance is not recommended for routine postoperative care [r5]. In the preoperative education trial, everyone walked early and no extra respiratory physiotherapy was given after surgery [r3]. Sit up, mobilise and reassess before adding techniques (clinical convention).", evidence: "limited", recommendation: "not-recommended", refs: ["r5", "r3"] },
       { name: "Routine incentive spirometry after surgery", description: "Not recommended routinely [r5]. A Cochrane review of upper abdominal surgery found low-quality evidence of no benefit [r9]; a meta-analysis mainly relevant to lung resection reported fewer complications, with mixed study designs [r10].", evidence: "conflicting", recommendation: "not-recommended", refs: ["r5", "r9", "r10"] },
       { name: "Airway clearance for retained secretions", description: "Not recommended routinely after surgery, or when cough clears secretions [r5]. Use when plugging is causing the collapse (clinical convention).", evidence: "limited", recommendation: "consider", refs: ["r5"] },
       { name: "Manual or ventilator hyperinflation in intubated patients", description: "A narrative review favours manual hyperinflation with suction [r11]. Needs training and medical agreement; not with undrained pneumothorax or haemodynamic instability (clinical convention).", evidence: "very-limited", recommendation: "consider", refs: ["r11"] },
@@ -260,7 +262,9 @@ export default {
       "Dizziness, fainting, or wound or drain concern: return to safety and tell the nurse"
     ],
     precautions: [
-      "No positive pressure or hyperinflation with an undrained pneumothorax; recent lung, oesophageal or upper airway surgery needs surgical agreement (clinical convention)",
+      "No positive pressure or hyperinflation (including CPAP, NIV, IPPB, PEP and cough assist) with an undrained pneumothorax; recent lung, oesophageal, gastric or upper airway surgery needs surgical agreement (clinical convention)",
+      "Before positive pressure also check for low blood pressure, lung bullae, haemoptysis, facial or base-of-skull injury, vomiting and reduced consciousness, and get a medical decision (clinical convention)",
+      "Suction only when needed; avoid the nasal route with base-of-skull injury and take care with stridor, bleeding risk or recent upper airway or oesophageal surgery (clinical convention)",
       "Avoid head-down positions with raised intracranial pressure, reflux, aspiration risk or cardiac instability",
       "Avoid manual techniques over fractures, wounds or drains, and use caution with low platelets",
       "Follow infection control; coughing and positive pressure may generate aerosols"

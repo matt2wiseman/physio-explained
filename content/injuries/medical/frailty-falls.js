@@ -359,7 +359,7 @@ export default {
           { t: 2.0, do: "atrophy", target: "vastusMedialis", amount: 0.8, dur: 2 },
           { t: 2.0, do: "atrophy", target: "rectusFemoris", amount: 0.8, dur: 2 },
           { t: 4.5, do: "label", target: "rectusFemoris", text: "Less bulk and power" },
-          { t: 6.0, do: "camera", at: "midThighAnterior", zoom: 1.4, dur: 1 }
+          { t: 6.0, do: "camera", target: "vastusLateralis", zoom: 1.4, dur: 1 }
         ],
         captions: [
           { t: 0, text: "The quadriceps lift you from a chair and control each step." },

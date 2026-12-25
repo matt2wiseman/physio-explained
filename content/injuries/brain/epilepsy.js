@@ -151,11 +151,12 @@ export default {
   ],
   redFlags: [
     "Convulsive seizure lasting 5 minutes or more, or repeated seizures without recovery between: call an ambulance [r3]",
-    "First ever seizure: call an ambulance or arrange same-day medical assessment (clinical convention)",
-    "Breathing difficulty or cyanosis that does not resolve, seizure in water, serious injury or head strike, pregnancy or diabetes: call an ambulance (clinical convention)",
-    "Not returning to usual self, new weakness, severe headache or fever with neck stiffness: emergency assessment",
+    "First ever seizure, or first seizure in someone not known to have epilepsy: call an ambulance, even if it stops quickly (first aid convention)",
+    "Breathing difficulty or cyanosis that does not resolve, seizure in water, serious injury or head strike, pregnancy or diabetes: call an ambulance, even if recovery seems complete (first aid convention)",
+    "No response or not returning to usual self within about 5 minutes of the seizure ending, a seizure unlike or much longer than usual, new weakness, severe headache or fever with neck stiffness: call an ambulance (first aid convention)",
     "Collapse during exertion: treat as possible cardiac arrest; check breathing and start CPR if absent or abnormal",
-    "Increasing tonic-clonic seizures, especially at night: prompt neurology review because of SUDEP risk [r6]"
+    "Continuing or increasing tonic-clonic seizures, including in sleep: prompt neurology review because of SUDEP risk [r6]",
+    "Thoughts of self-harm or a marked change in mood or behaviour (can occur with epilepsy and some antiseizure medicines): same-day medical help, or call an ambulance if in immediate danger"
   ],
 
   management: {
@@ -177,8 +178,9 @@ export default {
       "Know your own seizure plan and share it with the people you exercise with",
       "Exercise is generally good for people with epilepsy [r4]",
       "Take medicines as prescribed and protect your sleep",
-      "Never swim or bathe alone; follow local licensing rules before driving",
-      "Freedom from tonic-clonic seizures lowers the risk of SUDEP, so tell your doctor about them [r6]"
+      "Never swim alone; choose a shower over a bath",
+      "Do not drive after a seizure until your doctor confirms you meet the local licensing standard (in Australia, Austroads Assessing Fitness to Drive); this includes a first seizure",
+      "Being free of seizures, especially tonic-clonic seizures, is strongly linked with a lower risk of SUDEP, so report every one [r6]"
     ]
   },
 
@@ -248,8 +250,12 @@ export default {
     ],
     stopCriteria: [
       "Warning signs or aura: stop, move the person down to a safe position",
-      "Seizure: protect the head, clear hazards, do not restrain, put nothing in the mouth, time it; turn onto the side when jerking stops (first aid convention)",
-      "Call an ambulance at 5 minutes, for repeated seizures [r3], first seizure, injury, breathing problems, water, pregnancy, or slow recovery (clinical convention; follow local policy)",
+      "Seizure: protect the head, clear hazards, do not restrain, put nothing in the mouth, time it; turn onto the side when jerking stops, or straight away if there is vomit, fluid or food in the mouth (first aid convention)",
+      "After the jerking stops, check breathing: if absent or not normal, call an ambulance and start CPR",
+      "Focal seizure with altered awareness: do not restrain; guide away from hazards, time it and stay until fully recovered (first aid convention)",
+      "In a wheelchair: apply brakes, leave the lap belt or harness on and support the head; move out only if breathing is obstructed or the person is unsafe in the chair (first aid convention)",
+      "In water: support the head with the face out of the water, get the person out as soon as it can be done safely, call an ambulance (first aid convention)",
+      "Call an ambulance at 5 minutes or for repeated seizures without recovery [r3]; also for a first seizure, injury, breathing problems, water, pregnancy, diabetes, slow recovery, or after rescue medicine unless the written plan says otherwise (first aid convention; follow local policy)",
       "Do not resume exercise that day after a tonic-clonic seizure (clinical convention)",
       "Chest pain, palpitations or collapse without typical seizure features: emergency assessment"
     ],
@@ -257,7 +263,9 @@ export default {
       "No unsupervised swimming, hydrotherapy, climbing or work at height unless cleared; hydrotherapy needs a rescue plan and local approval",
       "Guard treadmills and avoid heavy overhead free weights without spotting",
       "Padded, clear treatment area; plinth low with someone nearby",
-      "Sport restrictions follow individual risk assessment and local law [r4]"
+      "Sport restrictions follow individual risk assessment and local law [r4]",
+      "Electrical stimulation: do not apply over the head or neck; check with the treating neurologist before using it elsewhere (clinical convention)",
+      "Implanted vagus nerve or brain stimulator: no diathermy, including shortwave and microwave; check the manufacturer's instructions before ultrasound or electrical stimulation"
     ]
   },
 

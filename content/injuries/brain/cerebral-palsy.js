@@ -12,7 +12,7 @@ export default {
   urgency: "routine",
   summary: "A lifelong disorder of movement and posture from a non-progressive disturbance of the developing brain. Goal-directed practice, fitness and strength training, and hip surveillance are central.",
   keyFacts: [
-    { label: "Incidence", value: "About 1.6 per 1000 live births in high-income countries; higher in low- and middle-income regions [r1]" },
+    { label: "Birth prevalence", value: "About 1.6 per 1000 live births in high-income countries; higher in low- and middle-income regions [r1]" },
     { label: "Function", value: "In high-income countries about 2 in 3 will walk, 3 in 4 will talk and 1 in 2 have normal intelligence [r2]" },
     { label: "Key test", value: "GMFCS levels I to V describe everyday gross motor function [r3]" },
     { label: "Imaging", value: "Brain MRI supports early diagnosis; hip X-ray surveillance follows guidelines [r2,r4]" },
@@ -134,9 +134,9 @@ export default {
     specialTests: [
       { name: "GMFCS classification", purpose: "Describe usual gross motor function and guide surveillance", procedure: "Choose the level that matches usual performance at home, school and in the community, using the age band.", positive: "Level I to V. Interrater kappa was 0.55 under 2 years and 0.75 from 2 to 12 years.", refs: ["r3"] },
       { name: "Early detection battery", purpose: "Identify infants at high risk", procedure: "Before 5 months corrected age: term-age MRI, Prechtl General Movements Assessment and Hammersmith Infant Neurological Examination, with history.", positive: "Congruent abnormal findings. Sensitivities of 86–89% (MRI), 98% (General Movements) and 90% (Hammersmith) were reported.", refs: ["r2"] },
-      { name: "Hip surveillance radiograph", purpose: "Detect displacement before symptoms", procedure: "Standardised anteroposterior pelvis X-ray at guideline intervals set by GMFCS level and other risk factors; migration percentage is measured.", positive: "Increasing migration: refer to paediatric orthopaedics.", refs: ["r4", "r12"] }
+      { name: "Hip surveillance radiograph", purpose: "Detect displacement before symptoms", procedure: "Standardised anteroposterior pelvis X-ray at guideline intervals set by GMFCS level and other risk factors; migration percentage is measured.", positive: "A migration percentage of 30% or more, a rising percentage or hip pain usually prompts referral to paediatric orthopaedics; confirm thresholds and intervals in the current Australian guideline.", refs: ["r4", "r12"] }
     ],
-    clinicalRules: [{ name: "Australian Hip Surveillance Guidelines", description: "GMFCS is the best indicator of displacement risk; surveillance continues into adulthood for adolescents with identified risk factors [r4]." }],
+    clinicalRules: [{ name: "Australian Hip Surveillance Guidelines", description: "Every child with CP, including those who walk, should be in a hip surveillance programme from diagnosis. GMFCS is the best indicator of displacement risk; surveillance continues into adulthood for adolescents with identified risk factors [r4]." }],
     outcomeMeasures: [
       { name: "Gross Motor Function Measure (GMFM)", use: "Change in gross motor skills [r11]" },
       { name: "Canadian Occupational Performance Measure or Goal Attainment Scaling", use: "Progress on chosen goals" },
@@ -160,7 +160,9 @@ export default {
   redFlags: [
     "Loss of previously acquired skills or new neurological signs: urgent medical review",
     "Seizure lasting 5 minutes or more, repeated seizures or breathing difficulty: call an ambulance (clinical convention; follow the person's seizure plan)",
-    "Baclofen pump problem with rapidly rising tone, itch, fever, agitation or confusion: withdrawal is an emergency (clinical convention)",
+    "Baclofen pump withdrawal (rapidly rising tone or spasms, itch, fever, agitation, confusion, hallucinations or seizures) can be fatal: call an ambulance and contact the pump team (clinical convention)",
+    "Baclofen overdose, especially after a pump refill or dose change (unusual drowsiness, floppiness, slow or shallow breathing, hard to wake): call an ambulance; support breathing (clinical convention)",
+    "Shunt in place with headache, vomiting, unusual drowsiness or behaviour change: possible shunt blockage, emergency review (clinical convention)",
     "Fever, breathlessness or wet breathing after meals: possible aspiration pneumonia, urgent review",
     "New hip pain, swelling or refusal to weight bear: exclude fracture or hip displacement",
     "New neck pain, hand weakness or bladder change in an adult, especially with dyskinetic CP: exclude cervical myelopathy",
@@ -171,7 +173,7 @@ export default {
     principles: "Set goals chosen by the child or adult, practise the whole task in the real setting, support the family and work as a team, taking account of age, ability and preferences [r5]. Treat impairments when they limit a goal or threaten health. Keep hip, pain, fitness and participation surveillance going across the lifespan.",
     medical: [
       { name: "Botulinum toxin A", description: "Targets focal spasticity; often paired with occupational therapy or casting. Effect is temporary.", evidence: "moderate", recommendation: "consider", refs: ["r8"] },
-      { name: "Intrathecal or oral anti-spasticity medicine", description: "Intrathecal baclofen or diazepam; watch for drowsiness, low trunk tone and falls.", evidence: "moderate", recommendation: "consider", refs: ["r8"] },
+      { name: "Intrathecal or oral anti-spasticity medicine", description: "Intrathecal baclofen or diazepam; watch for drowsiness, low trunk tone and falls. Do not let oral baclofen stop suddenly. With a pump, know the refill date, the pump team contact and the signs of withdrawal and overdose [r14].", evidence: "moderate", recommendation: "consider", refs: ["r8", "r14"] },
       { name: "Selective dorsal rhizotomy and orthopaedic surgery", description: "For selected children; need intensive rehabilitation afterwards with surgeon-set precautions.", evidence: "moderate", recommendation: "consider", refs: ["r8"] },
       { name: "Hip surveillance and scoliosis care", description: "Radiographic surveillance and timely orthopaedic treatment.", evidence: "moderate", recommendation: "recommended", refs: ["r8", "r4", "r12"] },
       { name: "Epilepsy, bone health, nutrition and swallowing care", description: "Anti-seizure medicines, bisphosphonates in selected cases, dietetics and speech pathology.", evidence: "moderate", recommendation: "recommended", refs: ["r8"] }
@@ -271,16 +273,18 @@ export default {
       "Communication method, consent and how this person shows pain"
     ],
     stopCriteria: [
-      "Seizure: make safe, time it, follow the seizure plan; call an ambulance at 5 minutes or if it differs from usual (clinical convention)",
+      "Seizure: make safe, do not restrain, put nothing in the mouth, time it, follow the seizure plan; in a wheelchair leave the harness on and support the head (first aid convention)",
+      "Call an ambulance for a first seizure, 5 minutes or more, repeated seizures, a seizure unlike usual, injury, breathing difficulty, a seizure in water or in pregnancy, or slow recovery (first aid convention; follow local policy)",
       "New or unexplained pain, swelling, deformity or refusal to bear weight: stop and seek medical review",
       "Cyanosis, choking, marked breathlessness or coughing after feeds: stop, position safely and call for help",
       "Chest pain, faintness or unusual exhaustion during aerobic exercise (clinical convention)",
-      "Sudden large change in tone, fever or confusion in someone with a baclofen pump: emergency services"
+      "Sudden large change in tone, fever, confusion or unusual drowsiness in someone with a baclofen pump: call an ambulance (clinical convention)"
     ],
     precautions: [
       "Never force range, particularly in non-ambulant people with fragile bone or displaced hips",
       "Use safe manual handling and hoists; do not lift by the arms",
       "Follow surgeon-specific precautions after orthopaedic surgery or rhizotomy",
+      "Baclofen pump: avoid direct pressure from straps or slings over the pump and no diathermy or deep heat over it; follow the manufacturer's instructions (clinical convention)",
       "One-to-one supervision in water for people with epilepsy (clinical convention; follow local policy)"
     ]
   },
@@ -298,7 +302,8 @@ export default {
     { id: "r10", citation: "Verschuren O, Peterson MD, Balemans AC, et al. Exercise and physical activity recommendations for people with cerebral palsy. Dev Med Child Neurol. 2016;58(8):798-808.", pmid: "26853808", doi: "10.1111/dmcn.13053", type: "narrative-review", year: 2016 },
     { id: "r11", citation: "Rosenbaum PL, Walter SD, Hanna SE, et al. Prognosis for gross motor function in cerebral palsy: creation of motor development curves. JAMA. 2002;288(11):1357-63.", pmid: "12234229", doi: "10.1001/jama.288.11.1357", type: "cohort", year: 2002 },
     { id: "r12", citation: "Gibson N, Wynter M, Thomason P, et al. Australian hip surveillance guidelines at 10 years: New evidence and implementation. J Pediatr Rehabil Med. 2022;15(1):31-37.", pmid: "35311729", doi: "10.3233/PRM-220017", type: "narrative-review", year: 2022 },
-    { id: "r13", citation: "Harvey LA, Katalinic OM, Herbert RD, et al. Stretch for the treatment and prevention of contracture: an abridged republication of a Cochrane Systematic Review. J Physiother. 2017;63(2):67-75.", pmid: "28433236", doi: "10.1016/j.jphys.2017.02.014", type: "systematic-review", year: 2017 }
+    { id: "r13", citation: "Harvey LA, Katalinic OM, Herbert RD, et al. Stretch for the treatment and prevention of contracture: an abridged republication of a Cochrane Systematic Review. J Physiother. 2017;63(2):67-75.", pmid: "28433236", doi: "10.1016/j.jphys.2017.02.014", type: "systematic-review", year: 2017 },
+    { id: "r14", citation: "Winter G, Beni-Adani L, Ben-Pazi H. Intrathecal Baclofen Therapy-Practical Approach: Clinical Benefits and Complication Management. J Child Neurol. 2018;33(11):734-741.", pmid: "30009656", doi: "10.1177/0883073818785074", type: "narrative-review", year: 2018 }
   ],
 
   animation: {

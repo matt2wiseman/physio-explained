@@ -2,7 +2,7 @@ export default {
   id: "functional-neurological-disorder",
   name: "Functional neurological disorder",
   shortName: "FND",
-  aka: ["FND", "functional motor disorder", "functional weakness", "conversion disorder", "functional movement disorder", "psychogenic movement disorder (outdated)", "functional gait disorder", "functional seizures"],
+  aka: ["FND", "functional motor disorder", "functional weakness", "conversion disorder", "functional movement disorder", "psychogenic movement disorder (outdated)", "functional gait disorder", "functional seizures", "dissociative seizures"],
   region: "brain",
   tissues: ["brain"],
   onset: "acute-or-gradual",
@@ -49,7 +49,7 @@ export default {
     variants: [
       { name: "Functional weakness or paralysis", description: "Often one-sided; strength on direct testing does not match strength in automatic tasks." },
       { name: "Functional movement disorder", description: "Tremor, jerks, dystonia or gait disturbance that changes with attention and distraction [r3]." },
-      { name: "Functional seizures", description: "Episodes resembling epileptic seizures without epileptic activity; diagnosed by a specialist, often with video-EEG [r1]." },
+      { name: "Functional (dissociative) seizures", description: "Involuntary episodes resembling epileptic seizures without epileptic activity; diagnosed by a specialist, often with video-EEG [r1]." },
       { name: "Functional dizziness and cognitive symptoms", description: "Persistent postural-perceptual dizziness and functional cognitive disorder [r1]." }
     ]
   },
@@ -158,7 +158,7 @@ export default {
       { name: "Hoover's sign", purpose: "Positive sign of functional leg weakness", procedure: "Test hip extension of the weak leg, then feel it again while the person flexes the other hip against resistance.", positive: "Extension that was weak on direct testing becomes strong during contralateral flexion [r3]. It can be falsely positive with pain or some cortical lesions, so interpret with the whole picture.", refs: ["r3", "r2"] },
       { name: "Hip abductor sign", purpose: "Positive sign of functional leg weakness", procedure: "Test abduction of the weak hip, then again during resisted abduction of the other hip.", positive: "Strength returns with contralateral abduction [r3].", refs: ["r3"] },
       { name: "Tremor entrainment and distraction", purpose: "Identify functional tremor", procedure: "Ask the person to tap thumb to finger with the other hand at changing speeds.", positive: "The tremor stops, pauses or takes up the tapping rhythm [r3].", refs: ["r3"] },
-      { name: "Cluster of positive signs", purpose: "Support a specialist diagnosis", procedure: "Neurologist-led examination of several motor, sensory and gait signs. As a group, validated signs had sensitivity 8–100% and specificity 92–100% in low-quality studies.", positive: "Several consistent positive signs. In a small pilot (20 patients, 20 controls), 4 or more of 14 gave 95% sensitivity and 100% specificity [r11].", refs: ["r2", "r11"] }
+      { name: "Cluster of positive signs", purpose: "Support a specialist diagnosis", procedure: "Neurologist-led examination of several motor, sensory and gait signs. Individually, the 14 validated signs had sensitivity of 8–100% and specificity of 92–100% in low-quality studies.", positive: "Several consistent positive signs. In a small pilot (20 patients, 20 controls), 4 or more of 14 gave 95% sensitivity and 100% specificity [r11].", refs: ["r2", "r11"] }
     ],
     clinicalRules: [],
     outcomeMeasures: [
@@ -187,9 +187,9 @@ export default {
     "Sudden new weakness, facial droop, speech or vision loss: call an ambulance, even in someone known to have FND",
     "Thunderclap or worst-ever headache, fever with neck stiffness, or reduced consciousness: emergency care",
     "New bladder or bowel dysfunction, saddle anaesthesia or a sensory level: same-day emergency assessment",
-    "Upgoing plantar, lost or pathologically brisk reflexes, true muscle wasting or progressive decline: refer back to the neurologist promptly [r9]",
-    "Suicidal thoughts or self-harm: do not leave an at-risk person alone; use the local emergency mental health pathway [r3]",
-    "A first seizure-like episode, injury during an episode, breathing difficulty or a convulsion lasting 5 minutes or more: call an ambulance (clinical convention; follow local policy)"
+    "Upgoing plantar, lost or pathologically brisk reflexes, true muscle wasting or progressive decline: refer back to the neurologist promptly",
+    "Suicidal thoughts or self-harm: do not leave an at-risk person alone; use the local emergency mental health pathway, or call an ambulance if in immediate danger",
+    "A first seizure-like episode, one unlike the usual pattern, injury, breathing difficulty, seizure in water or in pregnancy, or a convulsion lasting 5 minutes or more without a medical plan saying otherwise: call an ambulance (clinical convention; follow local policy). If unsure whether it is epileptic, use epilepsy first aid"
   ],
 
   management: {
@@ -308,8 +308,9 @@ export default {
       "New focal neurological sign, or symptoms unlike the person's usual pattern: stop and get urgent medical review, or call an ambulance if sudden",
       "Chest pain, syncope or unusual breathlessness: stop and escalate (clinical convention; follow local policy)",
       "Injury from a fall or episode: stop and assess",
-      "Expressed suicidal intent: stay with the person and activate the local risk pathway [r3]",
-      "A seizure-like episode: make the area safe, do not restrain, time it; call an ambulance if it is a first event, differs from usual, causes injury or breathing difficulty, or lasts 5 minutes or more (clinical convention; follow local policy)"
+      "Expressed suicidal intent: stay with the person and activate the local risk pathway (clinical convention)",
+      "A seizure-like episode: make the area safe, do not restrain, put nothing in the mouth, time it; call an ambulance if it is a first event, differs from usual, causes injury or breathing difficulty, happens in water or pregnancy, or lasts 5 minutes or more unless a written medical plan confirms a typical functional seizure (clinical convention; follow local policy)",
+      "Do not give rescue epilepsy medicine for a confirmed functional seizure; where epilepsy coexists or the type is unclear, follow the epilepsy plan (clinical convention)"
     ],
     precautions: [
       "Falls may often be controlled and low risk, but do not assume so; risk is higher with a history of self-harm [r3]",

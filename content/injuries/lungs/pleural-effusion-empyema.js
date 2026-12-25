@@ -23,8 +23,8 @@ export default {
   epidemiology: {
     text: "In France, hospital admissions for pleural empyema rose from 7.15 per 100,000 inhabitants in 2013 to 7.75 in 2017; the mean age was 62 years, 72% were men and overall mortality was 17% [r7]. Mortality was higher in those with cancer or recent lung resection [r7]. After pleural infection, people used more health care and died more often over 5 years than matched controls, in a single-centre cohort [r8].",
     riskFactors: {
-      intrinsic: ["Older age [r7]", "Cancer [r7]", "Other major illness and high comorbidity burden [r7]", "Heart, liver or kidney failure (transudative effusions)"],
-      extrinsic: ["Pneumonia, especially if treatment is late or inadequate [r3]", "Recent lung resection [r7]", "Alcohol misuse (modifiable) [r7]", "Chest trauma or thoracic, cardiac or upper abdominal surgery"]
+      intrinsic: ["Older age", "Cancer", "Other major illness (older age, comorbidity and cancer also predict death from empyema [r7])", "Heart, liver or kidney failure (transudative effusions)"],
+      extrinsic: ["Pneumonia, especially if treatment is late or inadequate [r3]", "Recent lung resection [r7]", "Alcohol misuse (modifiable; also predicts death from empyema [r7])", "Chest trauma or thoracic, cardiac or upper abdominal surgery"]
     }
   },
 
@@ -34,7 +34,7 @@ export default {
       "A cause such as pneumonia, heart failure or cancer disturbs pleural fluid balance.",
       "Fluid collects in the lowest part of the pleural space.",
       "The fluid compresses the lung base and raises the work of breathing.",
-      "In pneumonia, inflamed leaky membranes first produce a thin, sterile exudate [r3].",
+      "In pneumonia, inflamed leaky membranes first produce thin, free-flowing fluid [r3].",
       "If bacteria invade, fibrin forms and the fluid can split into pockets (fibrinopurulent stage) [r6,r3].",
       "Untreated, a thick fibrous peel can trap the lung (organising stage) [r6].",
       "Drainage and treatment of the cause allow the lung to re-expand."
@@ -74,7 +74,7 @@ export default {
       { name: "Limb and trunk muscles", effect: "Lose strength with infection, poor appetite and bed rest." }
     ],
     cellular: [
-      { phase: "Exudative", timing: "Early, first days of pleural inflammation", description: "Capillaries leak; free-flowing, usually sterile fluid collects [r3]." },
+      { phase: "Exudative", timing: "Early, first days of pleural inflammation", description: "Capillaries leak; free-flowing fluid collects [r3]." },
       { phase: "Fibrinopurulent", timing: "Days, if not controlled", description: "Bacteria and neutrophils accumulate; fibrin forms septa [r6,r3]." },
       { phase: "Organising", timing: "Weeks", description: "Fibroblasts form a fibrous pleural peel that limits expansion [r6]." },
       { phase: "Resolution", timing: "Weeks to months", description: "Infection clears, fluid is reabsorbed and residual thickening may remodel." }
@@ -149,7 +149,7 @@ export default {
     ],
     imaging: [
       { modality: "Chest X-ray", indication: "First test in most people.", findings: "Blunted costophrenic angle, meniscus or a white lower zone; less sensitive than ultrasound in ventilated patients [r2]." },
-      { modality: "Thoracic ultrasound", indication: "Confirms fluid and guides needle or drain placement; guidance on pleural procedures is in the British Thoracic Society guideline [r10].", findings: "Echo-free or septated, loculated fluid [r3]." },
+      { modality: "Thoracic ultrasound", indication: "Confirms fluid and guides needle or drain placement. For pleural disease management see the British Thoracic Society guideline [r10] and local protocol.", findings: "Echo-free or septated, loculated fluid [r3]." },
       { modality: "CT chest", indication: "Unclear cause, suspected cancer, loculation or before surgery.", findings: "Pleural thickening, split-pleura appearance, underlying lung disease." },
       { modality: "Pleural fluid analysis", indication: "Diagnostic aspiration by the medical team.", findings: "pH, glucose, protein, LDH, microbiology and cytology [r5,r3]." }
     ]
@@ -165,7 +165,10 @@ export default {
   ],
 
   redFlags: [
-    "Sudden or severe breathlessness, tracheal shift, low blood pressure or collapse: possible tension or massive collection; call a medical emergency.",
+    "Sudden or severe breathlessness, tracheal shift, low blood pressure or collapse: possible tension pneumothorax or massive collection; call a medical emergency.",
+    "Possible sepsis (fast breathing or heart rate, low blood pressure, new confusion, mottled or clammy skin, little urine, high or low temperature): stop, and escalate at once through the local sepsis pathway.",
+    "Persistent cough, chest tightness, breathlessness, frothy sputum or desaturation during or soon after fluid drainage: possible re-expansion pulmonary oedema, rare but with a high reported death rate [r5,r11]; call for urgent medical help.",
+    "Coughing up large amounts of pleural-like fluid or a new large air leak with empyema or after lung surgery: possible bronchopleural fistula; no positive pressure, sit up or lie on the affected side and call for help (clinical convention).",
     "Frank blood draining rapidly, or a sudden large rise in bloody output: possible haemorrhage; call for urgent medical help.",
     "Persisting fever, rising inflammatory markers or new confusion despite treatment: possible undrained infection or sepsis; urgent medical review.",
     "Drain fallen out or disconnected: cover the site or reconnect per local protocol, stay with the person and call for help.",
@@ -175,19 +178,19 @@ export default {
   management: {
     principles: "Find and treat the cause, drain when the fluid is infected or causing symptoms, and prevent the harm of immobility. The medical team decides on aspiration, drains and medicines. Physiotherapy supports lung re-expansion, secretion clearance where needed, shoulder movement and early, graded activity.",
     medical: [
-      { name: "Diagnostic aspiration under image guidance", description: "Identifies transudate, exudate and infection [r5,r10]. Pneumothorax occurred after 6% of thoracenteses in a systematic review, so watch for new breathlessness or pain afterwards [r5].", evidence: "moderate", recommendation: "recommended", refs: ["r5", "r10"] },
-      { name: "Antibiotics and tube drainage for pleural infection", description: "A complicated parapneumonic effusion or empyema is not cured by antibiotics alone and needs drainage or surgery [r3].", evidence: "moderate", recommendation: "recommended", refs: ["r3", "r10"] },
-      { name: "Intrapleural t-PA plus DNase", description: "In a trial of 210 adults with pleural infection the combination improved drainage, with fewer surgical referrals (4% v 16% with placebo) and shorter stay; either drug alone did not help [r11]. A small trial found saline lavage alone gave longer drainage than enzyme therapy [r12]. Bleeding risk needs medical review.", evidence: "moderate", recommendation: "consider", refs: ["r11", "r12"] },
-      { name: "Intrapleural streptokinase", description: "A trial of 454 patients found no reduction in death, surgery or length of stay [r13].", evidence: "moderate", recommendation: "not-recommended", refs: ["r13"] },
+      { name: "Diagnostic aspiration under image guidance", description: "Identifies transudate, exudate and infection [r5]. Pneumothorax occurred after 6% of thoracenteses in a systematic review, so watch for new breathlessness or pain afterwards [r5].", evidence: "moderate", recommendation: "recommended", refs: ["r5"] },
+      { name: "Antibiotics and tube drainage for pleural infection", description: "A complicated parapneumonic effusion or empyema is not cured by antibiotics alone and needs drainage or surgery [r3].", evidence: "moderate", recommendation: "recommended", refs: ["r3"] },
+      { name: "Intrapleural t-PA plus DNase", description: "In a trial of 210 adults with pleural infection the combination improved drainage, with fewer surgical referrals (4% v 16% with placebo) and shorter stay; either drug alone did not help [r12]. A small trial found saline lavage alone gave longer drainage than enzyme therapy [r13]. Bleeding risk needs medical review.", evidence: "moderate", recommendation: "consider", refs: ["r12", "r13"] },
+      { name: "Intrapleural streptokinase", description: "A trial of 454 patients found no reduction in death, surgery or length of stay [r14].", evidence: "moderate", recommendation: "not-recommended", refs: ["r14"] },
       { name: "Thoracic surgery", description: "Video-assisted thoracoscopy or decortication when drainage fails (clinical convention). Physiotherapy follows post-thoracic surgery precautions.", evidence: "limited", recommendation: "consider", refs: ["r3"] },
-      { name: "Indwelling pleural catheter for malignant effusion", description: "Allows drainage at home. In the Australasian AMPLE-2 trial, daily and symptom-guided drainage gave similar breathlessness scores; daily drainage led to more spontaneous pleurodesis [r9].", evidence: "moderate", recommendation: "consider", refs: ["r9", "r10"] }
+      { name: "Indwelling pleural catheter for malignant effusion", description: "Allows drainage at home. In the Australasian AMPLE-2 trial, daily and symptom-guided drainage gave similar breathlessness scores; daily drainage led to more spontaneous pleurodesis [r9].", evidence: "moderate", recommendation: "consider", refs: ["r9"] }
     ],
     physio: [
-      { name: "Early mobilisation and positioning", description: "Sit out and walk with the drain managed safely; upright positions ease breathing. In a drainage trial, mobilisation with incentive spirometry and airway clearance, without therapeutic positive pressure, did not by itself appear to shorten drainage compared with usual care [r14]; the case for mobilising rests on preventing deconditioning (clinical convention).", evidence: "limited", recommendation: "recommended", refs: ["r14"] },
-      { name: "Breathing exercises, incentive spirometry and mobility programme", description: "A single-centre trial of 104 inpatients added deep breathing, mobilisation and incentive spirometry to standard care and reported better spirometry and radiographs and a shorter stay (26.7 v 38.6 days) [r15]. Stays were long, so results may not transfer.", evidence: "limited", recommendation: "consider", refs: ["r15"] },
-      { name: "Positive airway pressure with a chest drain in place", description: "In 156 inpatients with a drained pleural collection, adding 15 cmH2O to incentive spirometry, airway clearance and mobilisation shortened drainage and stay and lowered pneumonia rates [r14]. Use only with medical agreement; an undrained pneumothorax is a contraindication (clinical convention).", evidence: "moderate", recommendation: "consider", refs: ["r14"] },
+      { name: "Early mobilisation and positioning", description: "Sit out and walk with the drain managed safely; upright positions ease breathing. In a drainage trial, mobilisation with incentive spirometry and airway clearance, without therapeutic positive pressure, did not by itself appear to shorten drainage compared with usual care [r15]; the case for mobilising rests on preventing deconditioning (clinical convention).", evidence: "limited", recommendation: "recommended", refs: ["r15"] },
+      { name: "Breathing exercises, incentive spirometry and mobility programme", description: "A single-centre trial of 104 inpatients added deep breathing, mobilisation and incentive spirometry to standard care and reported better spirometry and radiographs and a shorter stay (26.7 v 38.6 days) [r16]. Stays were long, so results may not transfer.", evidence: "limited", recommendation: "consider", refs: ["r16"] },
+      { name: "Positive airway pressure with a chest drain in place", description: "In 156 inpatients with a drained pleural collection, adding 15 cmH2O to incentive spirometry, airway clearance and mobilisation shortened drainage and stay and lowered pneumonia rates [r15]. This is one trial. Use only with medical agreement; an undrained pneumothorax is a contraindication, and an air leak or suspected bronchopleural fistula needs a specific medical decision (clinical convention).", evidence: "limited", recommendation: "consider", refs: ["r15"] },
       { name: "Airway clearance", description: "Only when there are retained secretions; support the drain site and painful chest during cough (clinical convention).", evidence: "expert-opinion", recommendation: "consider", refs: [] },
-      { name: "Activity support for malignant effusion", description: "People with malignant effusion and an indwelling catheter were mostly sedentary, and activity patterns correlated with quality of life [r16]. Set realistic, person-centred activity goals.", evidence: "very-limited", recommendation: "consider", refs: ["r16"] },
+      { name: "Activity support for malignant effusion", description: "People with malignant effusion and an indwelling catheter were mostly sedentary, and activity patterns correlated with quality of life [r17]. Set realistic, person-centred activity goals.", evidence: "very-limited", recommendation: "consider", refs: ["r17"] },
       { name: "Manual percussion or vibration to shift fluid", description: "These techniques target airway secretions, not pleural fluid; do not use them to treat an effusion, and avoid near drains (clinical convention).", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
     ],
     education: [
@@ -248,7 +251,7 @@ export default {
     tests: ["Six-minute walk test", "30-second sit-to-stand"]
   },
   prognosis: "Outcome depends mainly on the cause. Many effusions settle once the cause is treated. Empyema carries a real risk of death (17% mortality in French national hospital data, higher with cancer) [r7], and pleural infection is associated with greater health-care use and mortality over the following 5 years [r8]. Malignant effusion indicates advanced cancer, so goals centre on breathlessness, time at home and quality of life.",
-  prevention: ["Early treatment of pneumonia [r3]", "Vaccination according to national schedules", "Reducing harmful alcohol use [r7]", "Early mobility and lung expansion after surgery and during admission"],
+  prevention: ["Early treatment of pneumonia [r3]", "Vaccination according to national schedules", "Reducing harmful alcohol use", "Early mobility and lung expansion after surgery and during admission"],
   clinicalPearls: [
     "A patient with pneumonia whose fever will not settle may have an infected effusion: tell the team.",
     "Before moving, know whether the drain is on suction, swinging or bubbling; a change is information.",
@@ -260,20 +263,24 @@ export default {
 
   safety: {
     beforeTreatment: [
-      "Observations and trend, oxygen device and prescribed SpO2 target (usually 92–96%, or 88–92% with a risk of hypercapnia) [r17]",
+      "Observations and trend, oxygen device and prescribed SpO2 target (usually 92–96%, or 88–92% with a risk of hypercapnia) [r18]",
       "Latest imaging and plan: size of collection, any pneumothorax, weight-bearing and activity orders",
       "Chest drain or catheter: insertion site, connections, swing, bubbling, output volume and colour, suction order",
       "Platelet count, anticoagulation, recent intrapleural enzymes and pain control",
       "Cause of the effusion (heart, kidney, cancer with bone metastases, infection control needs)"
     ],
     stopCriteria: [
-      "New or sudden breathlessness, chest pain, or SpO2 below the prescribed target that does not recover with rest: stop and call the nurse or medical emergency team (clinical convention; follow local policy)",
+      "New or sudden breathlessness, persistent cough, chest pain, or SpO2 below the prescribed target that does not recover with rest: stop and call the nurse or medical emergency team (clinical convention; follow local policy)",
       "Sudden large or bloody drain output, or new continuous bubbling: stop, sit the person and call for help (clinical convention; follow local policy)",
       "Drain dislodged or disconnected: follow the local emergency protocol immediately",
-      "Dizziness, fainting, new arrhythmia or a marked fall in blood pressure: stop, lie the person down and call for help (clinical convention; follow local policy)"
+      "Dizziness, fainting, new arrhythmia or a marked fall in blood pressure: stop, make the person safe (recline if breathing allows) and call for help (clinical convention; follow local policy)",
+      "Signs of sepsis or new confusion: stop and escalate (clinical convention; follow local policy)"
     ],
     precautions: [
-      "Never lift the drain bottle above the chest; do not clamp a bubbling drain (clinical convention; follow local policy)",
+      "Never lift the drain bottle above the chest; do not clamp a drain, especially a bubbling one, and do not strip the tubing (clinical convention; follow local policy)",
+      "The medical team may clamp a drain to slow a large drainage: do not alter it, but if the person becomes breathless or has chest pain, open the clamp and call for help (clinical convention; follow local policy)",
+      "Drain out: cover the site. Tubing disconnected: reconnect to a sterile water-seal system. Then call for help and follow the local protocol (clinical convention)",
+      "Defer exercise while septic or haemodynamically unstable (clinical convention)",
       "Positive pressure is contraindicated with an undrained pneumothorax and needs medical agreement with any drain or air leak (clinical convention)",
       "No manual techniques over the drain site, recent wounds or suspected rib metastases",
       "Use infection precautions until tuberculosis or other transmissible causes are excluded"
@@ -291,13 +298,14 @@ export default {
     { id: "r8", citation: "Lehtomäki AI, Nevalainen RM, Toikkanen VJ, et al. Pleural infection: an indicator of morbidity and increased burden on health care. Interact Cardiovasc Thorac Surg. 2020;31(4):513-518.", pmid: "32901260", doi: "10.1093/icvts/ivaa147", type: "cohort", year: 2020 },
     { id: "r9", citation: "Muruganandan S, Azzopardi M, Fitzgerald DB, et al. Aggressive versus symptom-guided drainage of malignant pleural effusion via indwelling pleural catheters (AMPLE-2): an open-label randomised trial. Lancet Respir Med. 2018;6(9):671-680.", pmid: "30037711", doi: "10.1016/S2213-2600(18)30288-1", type: "rct", year: 2018 },
     { id: "r10", citation: "Roberts ME, Rahman NM, Maskell NA, et al. British Thoracic Society Guideline for pleural disease. Thorax. 2023;78(Suppl 3):s1-s42.", pmid: "37433578", doi: "10.1136/thorax-2022-219784", type: "clinical-practice-guideline", year: 2023 },
-    { id: "r11", citation: "Rahman NM, Maskell NA, West A, et al. Intrapleural use of tissue plasminogen activator and DNase in pleural infection. N Engl J Med. 2011;365(6):518-26.", pmid: "21830966", doi: "10.1056/NEJMoa1012740", type: "rct", year: 2011 },
-    { id: "r12", citation: "Porcel JM, Ferreiro L, Acosta C, et al. Saline lavage alone prolongs drainage compared with intrapleural enzyme therapy in pleural infection: the SCOPE randomised controlled trial. Eur Respir J. 2026;67(6).", pmid: "41713953", doi: "10.1183/13993003.01715-2025", type: "rct", year: 2026 },
-    { id: "r13", citation: "Maskell NA, Davies CW, Nunn AJ, et al. U.K. controlled trial of intrapleural streptokinase for pleural infection. N Engl J Med. 2005;352(9):865-74.", pmid: "15745977", doi: "10.1056/NEJMoa042473", type: "rct", year: 2005 },
-    { id: "r14", citation: "Dos Santos EDC, da Silva JS, de Assis Filho MTT, et al. Adding positive airway pressure to mobilisation and respiratory techniques hastens pleural drainage: a randomised trial. J Physiother. 2020;66(1):19-26.", pmid: "31843426", doi: "10.1016/j.jphys.2019.11.006", type: "rct", year: 2020 },
-    { id: "r15", citation: "Valenza-Demet G, Valenza MC, Cabrera-Martos I, et al. The effects of a physiotherapy programme on patients with a pleural effusion: a randomized controlled trial. Clin Rehabil. 2014;28(11):1087-95.", pmid: "24733648", doi: "10.1177/0269215514530579", type: "rct", year: 2014 },
-    { id: "r16", citation: "Peddle-McIntyre CJ, Muruganandan S, McVeigh J, et al. Device assessed activity behaviours in patients with indwelling pleural catheter: a sub-study of the Australasian Malignant PLeural Effusion (AMPLE)-2 randomized trial. Respirology. 2023;28(6):561-570.", pmid: "36642702", doi: "10.1111/resp.14451", type: "cohort", year: 2023 },
-    { id: "r17", citation: "Barnett A, Beasley R, Buchan C, et al. Thoracic Society of Australia and New Zealand position statement on acute oxygen use in adults: 'Swimming between the flags'. Respirology. 2022;27(4):262-276.", pmid: "35178831", doi: "10.1111/resp.14218", type: "consensus-statement", year: 2022 }
+    { id: "r11", citation: "Sunderland N, Maweni R, Akunuri S, et al. Re-expansion pulmonary oedema: a novel emergency therapeutic option. BMJ Case Rep. 2016;2016.", pmid: "27122103", doi: "10.1136/bcr-2016-215076", type: "other", year: 2016 },
+    { id: "r12", citation: "Rahman NM, Maskell NA, West A, et al. Intrapleural use of tissue plasminogen activator and DNase in pleural infection. N Engl J Med. 2011;365(6):518-26.", pmid: "21830966", doi: "10.1056/NEJMoa1012740", type: "rct", year: 2011 },
+    { id: "r13", citation: "Porcel JM, Ferreiro L, Acosta C, et al. Saline lavage alone prolongs drainage compared with intrapleural enzyme therapy in pleural infection: the SCOPE randomised controlled trial. Eur Respir J. 2026;67(6).", pmid: "41713953", doi: "10.1183/13993003.01715-2025", type: "rct", year: 2026 },
+    { id: "r14", citation: "Maskell NA, Davies CW, Nunn AJ, et al. U.K. controlled trial of intrapleural streptokinase for pleural infection. N Engl J Med. 2005;352(9):865-74.", pmid: "15745977", doi: "10.1056/NEJMoa042473", type: "rct", year: 2005 },
+    { id: "r15", citation: "Dos Santos EDC, da Silva JS, de Assis Filho MTT, et al. Adding positive airway pressure to mobilisation and respiratory techniques hastens pleural drainage: a randomised trial. J Physiother. 2020;66(1):19-26.", pmid: "31843426", doi: "10.1016/j.jphys.2019.11.006", type: "rct", year: 2020 },
+    { id: "r16", citation: "Valenza-Demet G, Valenza MC, Cabrera-Martos I, et al. The effects of a physiotherapy programme on patients with a pleural effusion: a randomized controlled trial. Clin Rehabil. 2014;28(11):1087-95.", pmid: "24733648", doi: "10.1177/0269215514530579", type: "rct", year: 2014 },
+    { id: "r17", citation: "Peddle-McIntyre CJ, Muruganandan S, McVeigh J, et al. Device assessed activity behaviours in patients with indwelling pleural catheter: a sub-study of the Australasian Malignant PLeural Effusion (AMPLE)-2 randomized trial. Respirology. 2023;28(6):561-570.", pmid: "36642702", doi: "10.1111/resp.14451", type: "cohort", year: 2023 },
+    { id: "r18", citation: "Barnett A, Beasley R, Buchan C, et al. Thoracic Society of Australia and New Zealand position statement on acute oxygen use in adults: 'Swimming between the flags'. Respirology. 2022;27(4):262-276.", pmid: "35178831", doi: "10.1111/resp.14218", type: "consensus-statement", year: 2022 }
   ],
 
   animation: {

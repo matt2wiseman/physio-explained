@@ -178,18 +178,22 @@ export default {
     "New or worsening neurological symptoms lasting more than 24 hours: check for infection, overheating and other causes, and refer to the MS team promptly as a possible relapse (clinical convention).",
     "Sudden weakness, facial droop or speech disturbance: call an ambulance; do not assume it is MS.",
     "Fever, urinary symptoms or feeling unwell, especially on immunosuppressive treatment: same-day medical review because infection can be serious.",
-    "Rapidly ascending weakness, new sensory level, or new retention or incontinence: emergency assessment of the spinal cord.",
+    "Rapidly ascending weakness, new sensory level, or new retention or incontinence: call an ambulance for emergency assessment of the spinal cord.",
     "New swallowing difficulty, coughing on food or breathing difficulty: urgent medical and speech pathology review.",
-    "Painful loss of vision: same-day medical review.",
+    "New loss or blurring of vision, with or without eye pain (possible optic neuritis or another cause): same-day medical review; sudden loss of vision: call an ambulance.",
+    "Gradually worsening thinking, behaviour, vision, speech or one-sided weakness over weeks in a person on natalizumab or other immunotherapy: urgent neurology review to exclude PML [r18].",
+    "Intrathecal baclofen pump with sudden rise in spasticity, itching, fever, agitation or confusion (possible withdrawal), or drowsiness and slow breathing (possible overdose): call an ambulance.",
+    "Hot, swollen or painful calf, sudden breathlessness or chest pain, especially with reduced mobility or recent high-dose steroids: emergency assessment for thrombosis.",
+    "New hip or groin pain on weight-bearing after steroid courses: medical review and imaging for avascular necrosis or fracture.",
     "Thoughts of self-harm or severe low mood: act the same day using local mental health crisis pathways."
   ],
 
   management: {
     principles: "Care is multidisciplinary and lifelong: disease-modifying therapy to reduce inflammatory activity, prompt relapse management, symptom treatment, wellness and comorbidity management [r4,r5]. Physiotherapy sets goals with the person, trains what is trainable, plans around fatigue and heat, and reviews regularly rather than waiting for a crisis. Structured multidisciplinary rehabilitation and exercise can improve function and quality of life, though certainty varies between interventions [r12].",
     medical: [
-      { name: "Disease-modifying therapy", description: "Injectable, oral or infusion immunotherapies chosen by the neurologist, balancing efficacy and side effects [r5]. For physiotherapy: infection risk, infusion reactions and injection-site soreness matter.", evidence: "strong", recommendation: "recommended", refs: ["r4", "r5"] },
-      { name: "High-dose corticosteroids for relapse", description: "A short course of methylprednisolone speeds recovery in the first weeks; long-term disability benefit is not established [r13]. Watch for mood change, insomnia, raised glucose and proximal weakness.", evidence: "moderate", recommendation: "consider", refs: ["r13"] },
-      { name: "Symptom medicines", description: "Antispasticity agents, bladder medicines, pain and fatigue treatments. Sedation, weakness or dizziness can affect balance; fampridine (dalfampridine) may improve walking speed in some people [r10].", evidence: "moderate", recommendation: "consider", refs: ["r10"] },
+      { name: "Disease-modifying therapy", description: "Injectable, oral or infusion immunotherapies chosen by the neurologist, balancing efficacy and side effects [r5]. For physiotherapy: infection risk, infusion reactions and injection-site soreness matter. Some agents can slow the heart, particularly around the first dose (e.g. fingolimod and related drugs), and natalizumab carries a risk of progressive multifocal leukoencephalopathy (PML), a serious brain infection [r18].", evidence: "strong", recommendation: "recommended", refs: ["r4", "r5", "r18"] },
+      { name: "High-dose corticosteroids for relapse", description: "A short course of methylprednisolone speeds recovery in the first weeks; long-term disability benefit is not established [r13]. Watch for mood change, insomnia, stomach upset, raised glucose and proximal weakness. Repeated courses can affect bone, including avascular necrosis of the hip.", evidence: "moderate", recommendation: "consider", refs: ["r13"] },
+      { name: "Symptom medicines", description: "Antispasticity agents, bladder medicines, pain and fatigue treatments. Sedation, weakness or dizziness can affect balance; fampridine (dalfampridine) may improve walking speed in some people [r10] but can cause seizures and is not used with a history of seizure or significant kidney impairment (check product information). Some people have an intrathecal baclofen pump; sudden interruption is an emergency.", evidence: "moderate", recommendation: "consider", refs: ["r10"] },
       { name: "Immunisation review", description: "Inactivated vaccines according to local schedules including yearly influenza; live vaccines are avoided on immunosuppressive therapy, and vaccination is delayed during a relapse [r14].", evidence: "moderate", recommendation: "recommended", refs: ["r14"] }
     ],
     physio: [
@@ -288,7 +292,7 @@ export default {
   safety: {
     beforeTreatment: [
       "Ask about new or worsening neurological symptoms, fever and urinary or chest symptoms since the last session.",
-      "Check current medicines: immunotherapy (infection risk, recent infusion), recent steroids (glucose, mood, sleep), antispasticity agents and sedation.",
+      "Check current medicines: immunotherapy (infection risk, recent infusion), recent steroids (glucose, mood, sleep), antispasticity agents and sedation. Ask about seizures, and after a new cardiac-slowing immunotherapy check resting heart rate and dizziness before exercise.",
       "Check falls, fatigue today, room temperature, continence plan, skin and any pump, catheter or line.",
       "In hospital: review observations, swallow status, mobility orders and pressure injury risk."
     ],
@@ -302,6 +306,7 @@ export default {
       "Manage heat: cool room, fan, fluids and rest; avoid hot pools.",
       "Test sensation before heat, cold or electrical stimulation; follow device contraindications (e.g. implanted stimulators, pregnancy, epilepsy).",
       "Avoid resistance or high-intensity progression during an acute relapse (clinical convention).",
+      "Autonomic involvement can blunt heart rate and blood pressure responses: monitor symptoms and perceived exertion, not heart rate alone (clinical convention).",
       "Protect osteoporotic bone and contractured joints during passive movement and standing.",
       "Infection control for people on immunosuppressive therapy: hand hygiene and avoid contact with infectious staff or patients."
     ]
@@ -324,7 +329,8 @@ export default {
     { id: "r14", citation: "Farez MF, Correale J, Armstrong MJ, et al. Practice guideline update summary: vaccine-preventable infections and immunization in multiple sclerosis. Neurology. 2019;93(13):584-594.", pmid: "31462584", doi: "10.1212/WNL.0000000000008157", type: "clinical-practice-guideline", year: 2019 },
     { id: "r15", citation: "Learmonth YC, Herring MP, Russell DI, et al. Safety of exercise training in multiple sclerosis: an updated systematic review and meta-analysis. Mult Scler. 2023;29(13):1604-1631.", pmid: "37880997", doi: "10.1177/13524585231204459", type: "meta-analysis", year: 2023 },
     { id: "r16", citation: "Adammek F, Gralla W, Kupjetz M, et al. Functional exercise training in persons with multiple sclerosis: a systematic review. J Neurol. 2025;272(9):590.", pmid: "40849402", doi: "10.1007/s00415-025-13311-w", type: "systematic-review", year: 2025 },
-    { id: "r17", citation: "Feinstein A, Amato MP, Brichetto G, et al. Cognitive rehabilitation and aerobic exercise for cognitive impairment in people with progressive multiple sclerosis (CogEx): a randomised, blinded, sham-controlled trial. Lancet Neurol. 2023;22(10):912-924.", pmid: "37739574", doi: "10.1016/S1474-4422(23)00280-6", type: "rct", year: 2023 }
+    { id: "r17", citation: "Feinstein A, Amato MP, Brichetto G, et al. Cognitive rehabilitation and aerobic exercise for cognitive impairment in people with progressive multiple sclerosis (CogEx): a randomised, blinded, sham-controlled trial. Lancet Neurol. 2023;22(10):912-924.", pmid: "37739574", doi: "10.1016/S1474-4422(23)00280-6", type: "rct", year: 2023 },
+    { id: "r18", citation: "Vargas DL, Tyor WR. Update on disease-modifying therapies for multiple sclerosis. J Investig Med. 2017;65(5):883-891.", pmid: "28130412", doi: "10.1136/jim-2016-000339", type: "narrative-review", year: 2017 }
   ],
 
   animation: {

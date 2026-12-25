@@ -186,19 +186,61 @@ def upper_airway(s):
     s.write(OUT, (-1, .02, 0), v(0, 148.6, 5.2), 35, dict(retropalatal=v(.1, 154.6, 6.5), tongueBase=v(.1, 151.6, 6.9), glottis=v(.1, 147.45, 7.1), laryngealInlet=v(.1, 149, 6.9), tracheostomySite=v(0, 144.3, tc(144.3)[2] + 1.0), upperOesophagus=(lambda q: q[np.abs(q[:, 1] - 145) < .7].mean(0) * v(0, 1, 1))(A.get("V:oesophagus")[0])))
 
 # ---------------------------------------------------------------- abdomen
+LIMB = ("arm", "hand", "elbow", "wrist", "digit", "foot", "leg_", "ankle", "knee", "palm", "auric", "helix")
+def skin_solid(G, keep, no=LIMB, r=.35):
+    """Seam-free solid inside the skin patches: rows are filled front to back, then smoothed."""
+    m = G.dist(skin(keep, no=no)) < r; m = np.logical_or.accumulate(m, 2) & np.logical_or.accumulate(m[:, :, ::-1], 2)[:, :, ::-1]; m = ndi.binary_opening(ndi.binary_closing(np.pad(m, 8, mode="edge"), iterations=3)[8:-8, 8:-8, 8:-8], iterations=2); return ndi.gaussian_filter(np.where(m, G.edt(~m), -G.edt(m)), 1.6) - r * .6
+def trunk_skin(a, b, h=.4):
+    G = Grid((a[0], a[1], -14), (b[0], b[1], 22), h); f = skin_solid(G, lambda V, F: cut((V, F), (Su, (0, a[1] - 2, 0)), (In, (0, b[1] + 2, 0)))); return body(G, f, it=8)
 @scene
 def abdomen_anterior(s):
     s.add("liver", ["V:liver"], kind="liver", target=.35, maxf=11000); s.add("stomach", "V:stomach", kind="bowel", target=.3, maxf=8000); s.add("spleen", "L:spleen", kind="liver", target=.3, maxf=4000); s.add("pancreas", "V:pancreas", kind="liver", target=.2, maxf=5000)
-    s.add("smallBowel", ["V:duodenum", "V:jejunum"], kind="bowel", target=.3, maxf=16000); s.add("largeBowel", ["V:ascending_colon", "V:transverse_colon", "V:descending_colon", "V:sigmoid_colon", "V:vermiform_appendix"], kind="bowel", target=.3, maxf=16000)
+    s.add("smallBowel", ["V:duodenum", "V:jejunum"], kind="bowel", target=.3, maxf=14000); s.add("largeBowel", ["V:ascending_colon", "V:transverse_colon", "V:descending_colon", "V:sigmoid_colon", "V:vermiform_appendix"], kind="bowel", target=.3, maxf=12000)
     for i, t in (("rightKidney", "_r"), ("leftKidney", "_l")): s.add(i, "V:fibrous_capsule_of_kidney" + t, kind="liver", target=.25, maxf=4000)
     s.add("bladder", "V:urinary_bladder", kind="bowel", target=.3, maxf=3000); s.add("abdominalAorta", ["C:abdominal_aorta", "C:left_renal_artery", "C:right_renal_artery"], kind="artery", axis=(v(0, 121, 4), v(1, 103, 9)), target=.2, maxf=5000); s.add("inferiorVenaCava", ["C:inferior_vena_cava_abdominal_part", "C:left_renal_vein", "C:right_renal_vein", *both("C:common_iliac_vein", "C:external_iliac_vein")], kind="vein", axis=(v(-1, 90, 7), v(-1, 117, 7)), target=.2, maxf=5000)
     s.add("iliacArteries", both("C:common_iliac_artery", "C:external_iliac_artery", "C:internal_iliac_artery"), kind="artery", axis=(v(.6, 103.3, 9), v(-5.5, 89, 6)), target=.2, maxf=5000); s.add("diaphragm", "M:diaphragm", kind="muscle", target=.4, maxf=7000, ghost=.22)
-    s.add("abdominalWall", both("M:rectus_abdominis_muscle", "M:external_abdominal_oblique_muscle"), kind="muscle", target=.4, maxf=16000, ghost=0.); s.add("skin", skin(lambda V, F: cut((V, F), (Su, (0, 79, 0)), (In, (0, 131, 0)), (v(1, 0, 0), (-17, 0, 0)), (v(-1, 0, 0), (17, 0, 0))), no=("arm", "hand", "elbow", "wrist", "digit", "foot", "leg", "ankle", "knee", "axill", "palm")), kind="skin", target=.5, maxf=10000, ghost=0.)
-    s.add("lungBases", ["V:" + n for n in LOBES.values()], kind="lung", target=.5, maxf=9000, ghost=.4, keep=lambda q: q[:, 1] < 128.5); s.add("ribs", ribs(5, 12), target=.35, maxf=12000, ghost=0.)
+    s.add("abdominalWall", both("M:rectus_abdominis_muscle", "M:external_abdominal_oblique_muscle") + ["M:linea_alba"], target=.4, maxf=16000, ghost=0.); s.add("skin", trunk_skin((-17, 82), (17, 131)), kind="skin", target=.5, maxf=10000, ghost=0.)
+    s.add("lungBases", cut(geom(*["V:" + n for n in LOBES.values()]), (In, (0, 128.5, 0))), kind="lung", target=.5, maxf=8000, ghost=.4); s.add("ribs", ribs(5, 12), target=.35, maxf=12000, ghost=0.)
     G = Grid((-15, 78, -6), (15, 128, 18), .4); m = np.max([G.solid((s.V(i), s.st[i]["F"])) for i in ("liver", "stomach", "spleen", "smallBowel", "largeBowel")], 0) > .5; m = ndi.binary_closing(np.pad(m, 8), iterations=7)[8:-8, 8:-8, 8:-8]
     s.add("peritonealSpace", body(G, ndi.gaussian_filter(np.where(m, G.edt(~m), -G.edt(m)), 1.2) + .5), kind="fluid", target=.5, maxf=7000, ghost=0.)
     D = s.V("diaphragm"); d = D[D[:, 0] < -4]; w = s.V("skin"); front = lambda x, y: (lambda q: q[np.argmax(q[:, 2])])(w[np.hypot(w[:, 0] - x, w[:, 1] - y) < 1.5]); lo = s.V("lungBases"); base = lambda t: (lambda q: q.mean(0))(lo[(lo[:, 0] * t > 5) & (lo[:, 1] < 124)])
-    s.write(OUT, (0, .03, 1), v(0, 105.2, 6), 84, dict(infrarenalAorta=v(.8, 106, 8.6), midlineUpper=front(0, 119), midlineLower=front(0, 90), liverCentre=s.c("liver"), rightKidneyCentre=s.c("rightKidney"), leftKidneyCentre=s.c("leftKidney"), pancreasMid=s.at("pancreas", .5), bowelCentre=s.c("smallBowel"), diaphragmRight=d[np.argmax(d[:, 1])], lungBaseLeft=base(1), lungBaseRight=base(-1)), budget=80000)
+    s.write(OUT, (0, .03, 1), v(0, 105.2, 6), 84, dict(infrarenalAorta=v(.8, 106, 8.6), midlineUpper=front(0, 119) * v(0, 1, 1), midlineLower=front(0, 90) * v(0, 1, 1), liverCentre=s.c("liver"), rightKidneyCentre=s.c("rightKidney"), leftKidneyCentre=s.c("leftKidney"), pancreasMid=s.at("pancreas", .5), bowelCentre=s.c("smallBowel"), diaphragmRight=d[np.argmax(d[:, 1])], lungBaseLeft=base(1), lungBaseRight=base(-1)), budget=80000)
+
+# ---------------------------------------------------------------- lymph
+def nodes(centres, r=.5, seed=2):
+    """Bean-shaped lymph nodes."""
+    rg = np.random.default_rng(seed); out = []
+    for c in centres: a = unit(rg.normal(size=3) + v(0, 2, 0)); b = unit(np.cross(a, rg.normal(size=3))); k = r * rg.uniform(.75, 1.25); V, F = blob(v(0, 0, 0), (1, 1, 1), sub=3); V = V * (1 - .28 * np.exp(-((V - v(1, 0, 0)) ** 2).sum(1) / .35))[:, None] * v(.62, 1, .6) * k; out.append((V @ np.array([np.cross(a, b), a, b]) + c, F))
+    return join(*out)
+def tubes(paths, r=.09): return join(*[band(p, 2 * r, 2 * r, flare=0, n=max(24, len(p) * 14), m=8) for p in paths])
+def cc(*n):
+    """Centres of the separate small bodies (nodes) in atlas structures."""
+    out = []
+    for i in n:
+        V, F, _ = A.get(i); e = np.concatenate([F[:, [0, 1]], F[:, [1, 2]]]); k, l = sparse.csgraph.connected_components(sparse.coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), (len(V),) * 2)); out += [V[l == j].mean(0) for j in range(k)]
+    return out
+@scene
+def axilla_lymph(s):
+    top = lambda q: q[:, 1] > 110; s.add("ribs", ribs(0, 9, sides=("_r",)), target=.3, maxf=15000, axis=(v(0, 140, 0), v(-12, 112, 5))); s.add("clavicle", "S:clavicle", target=.2, maxf=4000); s.add("humerus", "S:humerus", target=.25, maxf=5000); s.add("scapula", "S:scapula", target=.25, maxf=7000)
+    pm = [f"M:{x}_of_pectoralis_major_muscle_r" for x in ("clavicular_head", "sternocostal_head", "abdominal_part")]; s.add("pectoralisMajor", pm, kind="muscle", axis=(v(-1, 131, 13), v(-16.5, 135, 5)), target=.3, maxf=8000, ghost=.32); s.add("pectoralisMinor", "M:pectoralis_minor_muscle", kind="muscle", target=.25, maxf=5000)
+    s.add("serratusAnterior", "M:serratus_anterior_muscle", kind="muscle", target=.3, maxf=8000, axis=(v(-13, 126, 8), v(-9, 130, -5))); s.add("latissimusDorsi", cut(geom("M:latissimus_dorsi_muscle_r"), (Su, (0, 108, 0)), (v(-1, 0, 0), (-6, 0, 0))), kind="muscle", axis=(v(-8, 110, -5), v(-16, 134, 3)), target=.35, maxf=6000, ghost=.7)
+    s.add("axillaryArtery", ["C:axillary_artery", "C:brachial_artery", "C:right_subclavian_artery"], kind="artery", axis=(v(-3, 141, 5), v(-22, 110, 4)), keep=top, target=.15, maxf=5000, thick=.06); s.add("axillaryVein", ["C:axillary_vein", "C:basilic_vein", "C:right_subclavian_vein"], kind="vein", axis=(v(-3, 141, 6), v(-22, 110, 4)), keep=top, target=.15, maxf=6000, thick=.05)
+    s.add("longThoracicNerve", "N:long_thoracic_nerve", kind="nerve", axis=(v(-3, 147, 1), v(-14, 120, 3)), target=.1, maxf=4000, thick=.07); ic = [v(-11.6, 134.2, 4.6), v(-13.2, 132.6, 5.0), v(-15, 130.4, 4.6), v(-16.9, 126.5, 4.3), v(-18.6, 121.5, 4.2)]; tube(s, "intercostobrachialNerve", ic, .13, kind="nerve", target=.1)
+    # breast: soft dome on pectoralis major with an axillary tail (procedural; no breast tissue in the atlas)
+    G = Grid((-20, 117, 3), (-1, 140, 22), .3); C = v(-9.3, 126.4, 12.3); d = np.stack(np.broadcast_arrays(G.X, G.Y, G.Z), -1) - C; e = lambda q, R: 1 - np.linalg.norm(q / np.array(R), axis=-1); up = np.maximum(d[..., 1:2], 0) * v(0, .12, 0); f = e(d + up * 0 + v(0, 0, 1) * np.maximum(d[..., 1:2], 0) * .32, (6.4, 7.0, 6.6)) * 5
+    tl = v(-14.2, 131.6, 9.8); f2 = e(d - (tl - C), (2.6, 3.4, 2.6)) * 2.4; f = np.logaddexp(f * 2.2, f2 * 2.2) / 2.2; pv = np.concatenate([geom(*pm)[0], s.V("ribs"), s.V("serratusAnterior")]); pv = pv[(pv[:, 0] < 1) & (pv[:, 1] > 115)]; T = cKDTree(pv[:, :2]); dd, ii = T.query(np.stack([a.ravel() for a in np.broadcast_arrays(G.X[:, :, 0], G.Y[:, :, 0])], 1), k=25); sf = np.sort(pv[ii, 2], 1)[:, -4:].mean(1).reshape(G.n[:2]); sf = ndi.gaussian_filter(sf, 3); f = np.minimum(f, G.Z - sf[:, :, None] - .15)
+    s.add("breast", body(G, ndi.gaussian_filter(f, 1.2), it=10), kind="gland", target=.3, maxf=9000, ghost=.5); bv = s.V("breast"); nip = bv[np.argmax(bv[:, 2])]
+    N = cc("L:central_axillary_nodes", "L:anterior_axillary_nodes", "L:lateral_axillary_nodes", "L:interpectoral_nodes", "L:brachial_nodes", "L:infraclavicular_nodes") + [v(-13.4, 131.8, 6.3), v(-14.2, 133.2, 5.6), v(-13.9, 130.0, 6.0), v(-12.8, 134.9, 6.2), v(-14.7, 134.6, 5.4), v(-11.9, 137.2, 6.2)]
+    K = []
+    for c in N:
+        if all(np.linalg.norm(c - q) > 1.05 for q in K): K.append(c)
+    s.add("axillaryNodes", nodes(K, .56), kind="gland", target=.12, maxf=12000); cl = v(-13.6, 131.6, 6.4); ap = v(-9.4, 140, 5.9); near = lambda p: K[int(np.argmin([np.linalg.norm(q - p) for q in K]))]
+    pth = [[nip + v(*o), nip + v(*o) + (cl - nip) * .45 + v(-.6, 0, .9 + j * .15), near(cl + v(0, j * 1.1 - 1, 0))] for j, o in enumerate([(-1.5, .5, -1.6), (-1, 2, -1.8), (-2, -1, -1.9), (.5, 1.5, -1.6)])] + [[nip + v(1.5, 0, -1.8), nip + v(4, 2, -2.6), v(-2.2, 131, 14.2)]]
+    pth += [[near(cl), (near(cl) + ap) / 2 + v(-.6, .2, .5), near(ap)], [near(v(-13, 134, 6)), v(-11.6, 137, 6.4), near(ap)], [near(ap), v(-6.5, 141.3, 6.2), v(-3.2, 141.2, 6.4)]] + [[v(-23.2 + k * .5, 111, 4 + k * .5), v(-20.8 + k * .4, 118, 4.6 + k * .4), v(-17.8 + k * .3, 125.5, 4.9 + k * .3), near(v(-15, 131 + k, 4))] for k in range(4)]
+    s.add("lymphVessels", tubes(pth, .1), kind="gland", axis=(v(-22, 111, 4), v(-9, 140, 6)), target=.12, maxf=9000)
+    G2 = Grid((-32, 106, -9), (-9, 146, 14), .35); f = skin_solid(G2, lambda V, F: cut((V, F), (Su, (0, 104, 0))), no=tuple(x for x in LIMB if x not in ("arm", "elbow"))); f = np.minimum(f, np.minimum((-15.2 - G2.X) + (G2.Y - 128) * .12, 143 - G2.Y)); s.add("armSoftTissue", body(G2, f, it=8, keep=.3), kind="skin", axis=(v(-17, 138, 3), v(-24, 108, 4)), target=.4, maxf=8000, ghost=.3)
+    pick = lambda x, y, i: (lambda q: q[np.argmax(q[:, 2] - 3 * np.hypot(q[:, 0] - x, q[:, 1] - y))])(s.V(i)); H = s.V("humerus")
+    s.write(OUT, (-.22, .04, 1), v(-12.4, 128.6, 6), 54, dict(tumourSite=nip + v(-3.2, 3.0, -2.6), nodeCluster=near(cl), axilla=v(-14.6, 131.2, 5.6), mastectomyScar=pick(-9.5, 126.5, "pectoralisMajor"), cordingSite=v(-17.2, 126.4, 5.6), upperArm=v(-20.4, 122, 5.5), shoulderJoint=H[H[:, 1] > H[:, 1].max() - 3.5].mean(0), portSite=v(-8.2, 136.6, 11)), budget=80000)
 
 for n, f in B.items():
     if ONLY and n not in ONLY: continue

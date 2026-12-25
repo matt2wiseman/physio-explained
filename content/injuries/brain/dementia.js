@@ -167,19 +167,24 @@ export default {
   redFlags: [
     "Acute or fluctuating confusion, new drowsiness or agitation: possible delirium; same-day medical review.",
     "Sudden weakness, speech or vision change: call an ambulance.",
+    "New headache, confusion, visual change, dizziness, weakness or seizure in a person on an anti-amyloid antibody (possible ARIA, which can mimic stroke): call an ambulance if sudden or severe, otherwise same-day specialist review and MRI; make sure the treating team and emergency staff know about the drug [r13].",
+    "New rigidity, marked drowsiness, fever, falls or sudden loss of mobility after starting or increasing an antipsychotic, especially in Lewy body disease: urgent medical review; call an ambulance if unresponsive or very unwell [r12].",
+    "Fainting, or new dizziness with a slow pulse, in a person on a cholinesterase inhibitor: stop and get same-day medical review (call an ambulance if not recovering) [r11].",
     "Fall with head strike, especially on anticoagulants, or new headache or drowsiness: emergency assessment.",
     "Refusal or inability to bear weight, a shortened or rotated leg: suspect fracture, do not mobilise, get medical review.",
     "Coughing with food or drink, fever or breathlessness: possible aspiration; medical and speech pathology review.",
     "Signs of abuse or neglect: follow mandatory and safeguarding procedures.",
-    "Risk of harm to self or others, or going missing: escalate and use the local safety plan."
+    "Risk of harm to self or others: escalate and use the local safety plan.",
+    "A person who is missing: raise the alarm at once, following the local missing-person procedure and calling police."
   ],
 
   management: {
     principles: "Person-centred care that keeps function and choice as long as possible, with carers as partners [r1]. Use familiar tasks, one instruction at a time, demonstration and repetition, and build activity into routines. Seek consent in a way the person can understand, respect refusal and try again later, and use non-drug approaches first for behavioural symptoms [r1].",
     medical: [
       { name: "Diagnosis and review by memory, geriatric or neurology services", description: "Confirms the type, treats contributors and plans care [r1,r2].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r1", "r2"] },
-      { name: "Cholinesterase inhibitors and memantine", description: "Medicines considered for some dementia types. They do not cure the disease. For physiotherapy, watch for nausea, bradycardia, fainting and dizziness.", evidence: "expert-opinion", recommendation: "consider", refs: [] },
-      { name: "Antipsychotic and sedative medicines", description: "Used cautiously after non-drug approaches [r1]; they can cause falls, drowsiness and, in Lewy body disease, severe reactions.", evidence: "expert-opinion", recommendation: "consider", refs: ["r1"] }
+      { name: "Cholinesterase inhibitors and memantine", description: "Medicines considered for some dementia types. They do not cure the disease. For physiotherapy, watch for nausea, bradycardia, fainting and dizziness: in a population cohort of older adults with dementia, cholinesterase inhibitors were associated with more hospital visits for syncope (hazard ratio 1.76) and more hip fractures (1.18) [r11].", evidence: "expert-opinion", recommendation: "consider", refs: ["r11"] },
+      { name: "Anti-amyloid antibodies (e.g. lecanemab, donanemab) in early Alzheimer's disease", description: "Specialist-only, with MRI monitoring; availability and funding differ between countries. They can cause amyloid-related imaging abnormalities (ARIA: brain swelling or bleeding), usually without symptoms but occasionally serious or fatal; anticoagulation raises bleeding risk [r13].", evidence: "expert-opinion", recommendation: "consider", refs: ["r13"] },
+      { name: "Antipsychotic and sedative medicines", description: "Used cautiously after non-drug approaches [r1]; they can cause falls and drowsiness, carry regulatory warnings of higher stroke and death risk in dementia and, in Lewy body disease, can cause severe sensitivity reactions [r12].", evidence: "expert-opinion", recommendation: "consider", refs: ["r1", "r12"] }
     ],
     physio: [
       { name: "Exercise to maintain daily function", description: "A Cochrane review found exercise may improve activities of daily living, on very low-quality evidence; no clear effect on cognition, neuropsychiatric symptoms or depression [r3].", evidence: "very-limited", recommendation: "consider", refs: ["r3"] },
@@ -189,7 +194,7 @@ export default {
       { name: "Tailored multifactorial falls prevention in residential care", description: "Assessment of personal and environmental risks, medicines, aids and exercise, tailored and delivered with staff engagement, probably reduces falls [r9].", evidence: "moderate", recommendation: "recommended", refs: ["r9"] },
       { name: "Rehabilitation after hip fracture and other illness", description: "Do not exclude people because of dementia. Enhanced models may reduce delirium and length of stay (low certainty) [r6].", evidence: "limited", recommendation: "recommended", refs: ["r6"] },
       { name: "Carer training", description: "Teach safe transfers, cueing and activity support [r1].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r1"] },
-      { name: "Physical restraint to prevent falls", description: "Restraint adds harm (injury, delirium, deconditioning) and is avoided; use it only within law and local policy.", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
+      { name: "Physical restraint to prevent falls", description: "Physical or chemical restraint (including bed rails, tray tables or low chairs used to stop someone getting up) can add harm such as injury, delirium and deconditioning. Avoid it; any use must follow law and local policy.", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
     ],
     education: [
       "Staying active helps fitness and everyday function, even though it has not been shown to stop the dementia.",
@@ -265,7 +270,8 @@ export default {
       "Check today's cognition and alertness against baseline, delirium screen result and recent falls.",
       "Check observations, pain, medicines given (sedatives, antipsychotics, blood pressure medicines, anticoagulants) and weight-bearing orders.",
       "Check swallow and diet instructions before offering any drink, and continence needs.",
-      "Confirm consent or substitute decision maker, goals of care and behaviour support plan."
+      "Presume capacity: it is specific to each decision and can fluctuate. Where the person lacks it, confirm the substitute decision maker, and still seek the person's assent; check goals of care and the behaviour support plan (follow local law).",
+      "Check for cholinesterase inhibitors, antipsychotics or anti-amyloid treatment; take resting heart rate and ask about fainting [r11]."
     ],
     stopCriteria: [
       "New confusion, drowsiness, chest pain, breathlessness, fainting or focal signs: stop and call for medical help (clinical convention; follow local policy).",
@@ -274,6 +280,7 @@ export default {
       "A fall or suspected fracture: do not lift until assessed."
     ],
     precautions: [
+      "Walking about is not itself a reason to stop or restrain someone: look for unmet needs (toilet, pain, hunger, searching) and make walking safe.",
       "Do not rely on the person remembering hip, weight-bearing or line precautions; supervise and use environmental cues.",
       "Guard closely; new aids and treadmills need careful supervision or may be unsuitable.",
       "Avoid restraint; use low beds, sensors and supervision according to local policy.",
@@ -291,7 +298,10 @@ export default {
     { id: "r7", citation: "Warden V, Hurley AC, Volicer L. Development and psychometric evaluation of the Pain Assessment in Advanced Dementia (PAINAD) scale. J Am Med Dir Assoc. 2003;4(1):9-15.", pmid: "12807591", doi: "10.1097/01.JAM.0000043422.31640.F7", type: "diagnostic-accuracy", year: 2003 },
     { id: "r8", citation: "Feng F, Xu H, Sun Y, et al. Exercise for prevention of falls and fall-related injuries in neurodegenerative diseases and aging-related risk conditions: a meta-analysis. Front Endocrinol (Lausanne). 2023;14:1187325.", pmid: "37534209", doi: "10.3389/fendo.2023.1187325", type: "meta-analysis", year: 2023 },
     { id: "r9", citation: "Dyer SM, Kwok WS, Suen J, et al. Interventions for preventing falls in older people in care facilities. Cochrane Database Syst Rev. 2025;8(8):CD016064.", pmid: "40832852", doi: "10.1002/14651858.CD016064", type: "systematic-review", year: 2025 },
-    { id: "r10", citation: "Racey M, Markle-Reid M, Fitzpatrick-Lewis D, et al. Fall prevention in community-dwelling adults with mild to moderate cognitive impairment: a systematic review and meta-analysis. BMC Geriatr. 2021;21(1):689.", pmid: "34893027", doi: "10.1186/s12877-021-02641-9", type: "meta-analysis", year: 2021 }
+    { id: "r10", citation: "Racey M, Markle-Reid M, Fitzpatrick-Lewis D, et al. Fall prevention in community-dwelling adults with mild to moderate cognitive impairment: a systematic review and meta-analysis. BMC Geriatr. 2021;21(1):689.", pmid: "34893027", doi: "10.1186/s12877-021-02641-9", type: "meta-analysis", year: 2021 },
+    { id: "r11", citation: "Gill SS, Anderson GM, Fischer HD, et al. Syncope and its consequences in patients with dementia receiving cholinesterase inhibitors: a population-based cohort study. Arch Intern Med. 2009;169(9):867-873.", pmid: "19433698", doi: "10.1001/archinternmed.2009.43", type: "cohort", year: 2009 },
+    { id: "r12", citation: "Tousi B. Diagnosis and management of cognitive and behavioral changes in dementia with Lewy bodies. Curr Treat Options Neurol. 2017;19(11):42.", pmid: "28990131", doi: "10.1007/s11940-017-0478-x", type: "narrative-review", year: 2017 },
+    { id: "r13", citation: "Cummings J, Apostolova L, Rabinovici GD, et al. Lecanemab: appropriate use recommendations. J Prev Alzheimers Dis. 2023;10(3):362-377.", pmid: "37357276", doi: "10.14283/jpad.2023.30", type: "consensus-statement", year: 2023 }
   ],
 
   animation: {

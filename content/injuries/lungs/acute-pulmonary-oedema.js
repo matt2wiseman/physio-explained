@@ -18,12 +18,12 @@ export default {
     { label: "Physio role", value: "Not an airway clearance problem: position upright, call the team, rehabilitate later" },
     { label: "Recovery", value: "Older people hospitalised with heart failure gain physical function from progressive rehabilitation [r3]" }
   ],
-  overview: "Acute pulmonary oedema is the rapid build-up of fluid in the lung tissue and air spaces. The commonest form is **cardiogenic**: raised pressure in the left heart backs up into the lung capillaries. **Non-cardiogenic** oedema comes from leaky capillaries, as in acute respiratory distress syndrome, or from other causes such as sudden airway obstruction [r4].\n\nA physiotherapist may be the first person in the room when it starts, during exercise, after lying flat or during a fluid-loading illness. Recognising it and calling for help matters most. It should not be mistaken for a chest infection that needs percussion or suction.",
+  overview: "Acute pulmonary oedema is the rapid build-up of fluid in the lung tissue and air spaces. The commonest form is **cardiogenic**: raised pressure in the left heart backs up into the lung capillaries. **Non-cardiogenic** oedema comes from leaky capillaries, as in acute respiratory distress syndrome, or from other causes such as sudden airway obstruction.\n\nA physiotherapist may be the first person in the room when it starts, during exercise, after lying flat or during a fluid-loading illness. Recognising it and calling for help matters most. It should not be mistaken for a chest infection that needs percussion or suction.",
 
   epidemiology: {
-    text: "Acute pulmonary oedema is one of the usual ways acute heart failure presents [r5]. In a large UK trial of people with cardiogenic pulmonary oedema, mean age was about 78 years, 57% were women and about one in ten died within 7 days, showing how frail and sick this group often is [r6].",
+    text: "Acute pulmonary oedema is one of the ways acute heart failure presents. In a large UK trial of people with cardiogenic pulmonary oedema, mean age was about 78 years, 57% were women and about one in ten died within 7 days, showing how frail and sick this group often is [r6].",
     riskFactors: {
-      intrinsic: ["Previous heart failure (the strongest history clue) [r7]", "Coronary artery, valve or heart muscle disease", "Hypertension and diabetes (modifiable through control)", "Chronic kidney disease", "Atrial fibrillation [r7]"],
+      intrinsic: ["Previous heart failure (the strongest history clue) [r7]", "Coronary artery, valve or heart muscle disease", "Hypertension and diabetes (modifiable through control)", "Chronic kidney disease", "Atrial fibrillation (on ECG it also raises the likelihood that breathlessness is heart failure [r7])"],
       extrinsic: ["Missed medicines, dialysis or diuretics (modifiable)", "Large salt or fluid loads, including intravenous fluid", "Acute coronary event, arrhythmia or severe infection", "Anti-inflammatory drugs and some other medicines", "Airway obstruction, near-drowning or high altitude (non-cardiogenic)"]
     }
   },
@@ -43,7 +43,7 @@ export default {
       { name: "Cardiogenic, with high blood pressure", description: "Sudden onset with fluid shifting into the lungs; often called flash pulmonary oedema." },
       { name: "Cardiogenic, decompensated heart failure", description: "Builds over days with weight gain and ankle swelling." },
       { name: "Fluid overload and kidney failure", description: "Excess circulating volume, for example missed dialysis." },
-      { name: "Non-cardiogenic", description: "Capillary leak (see the ARDS page), airway obstruction, high altitude or neurological injury [r4]." }
+      { name: "Non-cardiogenic", description: "Capillary leak (see the ARDS page), airway obstruction, high altitude or neurological injury." }
     ]
   },
 
@@ -159,33 +159,34 @@ export default {
   ],
 
   redFlags: [
-    "Sudden severe breathlessness, orthopnoea or frothy sputum: stop, sit upright, call an ambulance or the medical emergency team.",
+    "Sudden severe breathlessness, orthopnoea or frothy sputum: stop, sit upright, call an ambulance or the medical emergency team and stay with the person.",
+    "While waiting: give high-flow oxygen (15 L/min non-rebreather mask) if life-threatening hypoxaemia is suspected, then titrate to target [r8]. If they become unresponsive and are not breathing normally, lay them flat and start CPR (clinical convention; follow local protocol).",
     "Chest pain, new irregular pulse, fainting or low blood pressure: possible heart attack, arrhythmia or shock; emergency call.",
     "Drowsiness, exhaustion, cyanosis or falling breathing effort despite distress: impending respiratory failure.",
     "Rapid weight gain, new orthopnoea or swelling in someone with heart failure: same-day medical review."
   ],
 
   management: {
-    principles: "This is a medical emergency managed by the medical and nursing team: upright position, oxygen for hypoxaemia, non-invasive pressure support, medicines to reduce fluid and heart load, and treatment of the cause [r5]. Physiotherapy returns to mobility and rehabilitation once the person is stable.",
+    principles: "This is a medical emergency managed by the medical and nursing team: upright position, oxygen for hypoxaemia, non-invasive pressure support, medicines to reduce fluid and heart load, and treatment of the cause. For current medical recommendations see the European Society of Cardiology heart failure guideline [r5] and local protocol. Physiotherapy returns to mobility and rehabilitation once the person is stable.",
     medical: [
-      { name: "Titrated oxygen", description: "Given for hypoxaemia to a prescribed target, not routinely [r8].", evidence: "moderate", recommendation: "recommended", refs: ["r8", "r5"] },
-      { name: "CPAP or bilevel non-invasive ventilation", description: "A Cochrane review found it probably reduces intubation and may reduce hospital mortality (low-quality evidence) [r2]. The large 3CPO trial found faster relief but no difference in 7-day mortality against oxygen [r6]. Contraindications include undrained pneumothorax; caution with low blood pressure, vomiting or reduced consciousness (clinical convention).", evidence: "moderate", recommendation: "recommended", refs: ["r2", "r6"] },
-      { name: "Diuretics, vasodilators and cause-specific treatment", description: "Chosen by the medical team [r5]. Physiotherapy implication: postural dizziness, urgency to void, electrolyte changes.", evidence: "expert-opinion", recommendation: "recommended", refs: ["r5"] },
+      { name: "Titrated oxygen", description: "Given for hypoxaemia to a prescribed target, not routinely [r8].", evidence: "moderate", recommendation: "recommended", refs: ["r8"] },
+      { name: "CPAP or bilevel non-invasive ventilation", description: "A Cochrane review found it probably reduces intubation and may reduce hospital mortality (low-quality evidence) [r2]. The large 3CPO trial found faster relief but no difference in 7-day mortality against oxygen [r6]. Contraindications include undrained pneumothorax; caution with low blood pressure, cardiogenic shock, vomiting, reduced consciousness or facial injury (clinical convention).", evidence: "moderate", recommendation: "recommended", refs: ["r2", "r6"] },
+      { name: "Diuretics, vasodilators and cause-specific treatment", description: "Chosen by the medical team. Physiotherapy implication: postural dizziness, urgency to void, electrolyte changes.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Intubation, inotropes or mechanical support", description: "For failure of non-invasive support or shock (clinical convention).", evidence: "expert-opinion", recommendation: "consider", refs: [] }
     ],
     physio: [
       { name: "Upright positioning and calling for help", description: "Sit up with legs down if blood pressure allows; stay with the person (clinical convention).", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Assisting with CPAP or NIV", description: "In services where physiotherapists set up positive pressure, on a medical order with monitoring [r2].", evidence: "moderate", recommendation: "consider", refs: ["r2"] },
-      { name: "Airway clearance, percussion or suction to remove oedema fluid", description: "Not helpful: the fluid comes from the circulation, and manoeuvres and lying flat can worsen distress. Suction only to protect the airway (clinical convention).", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] },
+      { name: "Airway clearance, percussion, vibration, postural drainage, manual hyperinflation, cough assist or suction to remove oedema fluid", description: "Not helpful and potentially harmful: the fluid comes from the circulation, and manoeuvres and lying flat can worsen distress. Suction only to protect the airway. Incentive spirometry, PEP or exercise are not a substitute for medical treatment or CPAP (clinical convention).", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] },
       { name: "Early progressive rehabilitation after stabilisation", description: "In older people hospitalised with heart failure, a strength, balance, mobility and endurance programme continued for 36 outpatient sessions improved physical function but did not significantly reduce rehospitalisation [r3].", evidence: "moderate", recommendation: "recommended", refs: ["r3"] },
-      { name: "Exercise training in stable heart failure", description: "In outpatients with reduced ejection fraction, reductions in death or hospitalisation were not significant in the primary analysis and modest after adjustment [r9]; safety outcomes were similar.", evidence: "moderate", recommendation: "recommended", refs: ["r9", "r5"] },
+      { name: "Exercise training in stable heart failure", description: "In outpatients with reduced ejection fraction, reductions in death or hospitalisation were not significant in the primary analysis and modest after adjustment; other adverse events were similar between groups [r9].", evidence: "moderate", recommendation: "recommended", refs: ["r9"] },
       { name: "Education in self-monitoring", description: "Daily weights, symptom action plan and pacing (clinical convention).", evidence: "expert-opinion", recommendation: "recommended", refs: [] }
     ],
     education: [
       "Sudden breathlessness is an emergency: sit up and call an ambulance.",
       "Weigh yourself each morning if advised and report rapid gain.",
       "Take heart medicines as prescribed and ask before using anti-inflammatory drugs.",
-      "Regular, paced activity is safe for most people with stable heart failure [r9]."
+      "Once stable and cleared, supervised exercise is generally safe; the main trial was in heart failure with reduced ejection fraction [r9]."
     ]
   },
 
@@ -234,7 +235,7 @@ export default {
 
   returnToSport: { criteria: ["Medical clearance for the underlying heart or kidney condition", "Stable weight and symptoms", "Normal heart rate and breathing recovery for the person"], tests: ["Six-minute walk test", "Short Physical Performance Battery"] },
   prognosis: "Outlook depends on the cause, age and other illness. In the 3CPO trial roughly one in ten people died within 7 days [r6]. Older people with acute decompensated heart failure are often frail, and many return to hospital [r3].",
-  prevention: ["Heart failure medicines and follow-up [r5]", "Blood pressure control", "Daily weight monitoring and action plan", "Careful intravenous fluid in people with heart or kidney disease"],
+  prevention: ["Heart failure medicines and follow-up", "Blood pressure control", "Daily weight monitoring and action plan", "Careful intravenous fluid in people with heart or kidney disease"],
   clinicalPearls: [
     "Breathless when lying flat is a warning, so do not tip the head down.",
     "New wheeze in an older person with heart disease may be oedema.",
@@ -257,7 +258,8 @@ export default {
       "New confusion, grey or clammy skin, or exhaustion: medical emergency"
     ],
     precautions: [
-      "Do not lay flat or tip head down",
+      "Do not lay flat or tip head down (except to start CPR in cardiac arrest)",
+      "Do not take off or adjust CPAP or NIV for mobility or exercise without agreement from the treating team (clinical convention)",
       "Positive pressure only on a medical order; contraindicated with undrained pneumothorax, caution with hypotension, vomiting or reduced consciousness (clinical convention)",
       "Do not exercise during acute decompensation, unstable angina or uncontrolled arrhythmia (clinical convention)",
       "Allow for beta-blockers blunting heart rate and diuretic-related dizziness"
