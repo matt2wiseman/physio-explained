@@ -81,12 +81,15 @@ Every phase may have `captions: [{ t, text }]` — each caption shows from its `
 
 **Clinical poses, kits and equipment (neurological and cardiorespiratory pages)**
 - Kits `patient` and `patient-older` wear hospital pyjamas and socks. Environments: `hospital-ward`, `icu`, `rehab-gym`.
+- Kit `infant`: a baby in a nappy, always lying on the back (use `bed-supine` for every keyframe; other poses are ignored). `hospital-bed` becomes a cot, `monitor` hangs above it and `ventilator` is drawn as nasal CPAP. The camera frames the cot. Do not use it for toddlers or older children.
+- `road` is a street in daylight.
+- Scene `heart-long-axis`: left heart cut lengthways (left atrium, two-leaflet mitral valve with cords, left ventricle, aortic valve, aorta). Use it for valve disease of the left heart; `leak` on `mitralValve` sends the jet into the left atrium.
 - Every pose in the catalogue works in both views, except `ex-*`, which are lateral only. In the `hemi-*`, `arm-drift` and `slump-right` poses the patient's RIGHT side is weak; `stick-walk` holds the stick in the left hand.
 - `hospital-bed`: never position it. It appears by itself with any `bed-*` pose, stays fixed in the room, and its backrest follows `bed-semi`. Put `bed-supine → bed-semi → bed-edge → stand → frame-walk-r` in one actor's keyframes and the person moves between mattress, edge and floor.
 - `chair` without `attach` is the seat itself: `stand → tripod-sit` steps back and sits. `sit-to-stand` starts from it.
 - `walking-frame`, `walking-stick`, `crutches`: list the prop with no `attach` or keyframes; it follows the hands. While the person is in bed a walking frame is parked past the foot end; it rolls to them as they stand up.
 - `tracheostomy`: tube, neck flange and ties on the front of the person's neck; follows the neck. Give the neck slight extension (`joints: { neck: -10 }`) so that the chin does not hide it.
-- `drip-stand`, `monitor`, `ventilator`, `oxygen-mask`, `pillow`, `table`, `cup`, `treadmill`, `static-cycle`, `parallel-bars`, `wheelchair`: no placement needed; they are set from the pose that uses them. The ventilator hose and oxygen tubing run to the face.
+- `drip-stand`, `monitor`, `ventilator`, `oxygen-mask`, `pillow`, `table`, `cup`, `treadmill`, `static-cycle`, `parallel-bars`, `wheelchair`: no placement needed; they are set from the pose that uses them. The ventilator hose and oxygen tubing run to the face. `cup` with `attach: "handL"` or `"handR"` is held in that hand.
 - `amputee-stand` hides the right leg below mid-shin. That limb loss then applies to the whole phase: other upright keyframes wear a prosthesis, sitting and lying ones show the residual limb.
 - Allow about 1.2 s or more between lying and `bed-edge`, and between `bed-edge` and `stand`.
 
@@ -186,6 +189,12 @@ Shared fields: `at` (anchor, or 0–1 along a vessel, airway or nerve; leave out
 | organ | `infarct` (1.8), `fibrose` (1.6), `consolidate` (1.6), `oedema` (1.4) | | dusky patch that stops moving; scar (honeycomb in lung); solid lobe; froth in lung, worst at the bases while the lobe stays translucent (treat both lungs alike) |
 | | `collapse` (1.6) | | lobe darkens and shrinks to the hilum, carrying its vessels and airways; a `label` on it follows |
 | | `atrophy`, `dilate`, `hypertrophy` (1.6), `bleed`, `lesion`, `resect` (1.4) | | smaller; larger; thicker; blood; tumour; lifted out and faded (`resect` also works on bone) |
+| | `cavitate` (1.8) | | lung lobe: thick-walled cavity open to the viewer; stays smaller and scarred after `recover` |
+| | `clot` (1.4) | `radius` | clot on the lining of a heart chamber |
+| | `defect` (1.4) | `radius` | `heart-chambers` `septum`: open channel with red cells crossing from the left to the right ventricle |
+| | | | `resect` on a lobe also takes its airways, vessels and any `lesion`; branches follow a lobe that shrinks (`fibrose`) or collapses |
+| bone | `split` (1.6) | | `heart-anterior` `dividedSternum`: halves part (`amount: 1`) and close again (`amount: 0`). Hide `sternum` and `show` `dividedSternum` first; `insert` `sternalWires` to close it |
+| vessel | `insert` (1.4) | | `heart-anterior` `bypassGraft`: grows from the aorta to the LAD beyond a narrowing at `0.42` |
 | | `beat`, `breathe`, `fibrillate` (continuous) | | one shared rhythm for the scene: atria before ventricles, valves in step; ribs and diaphragm follow the lungs |
 | brain | `infarct`, `bleed`, `oedema`, `atrophy` | | pale core with a pink penumbra; haematoma pushing its surroundings; swelling; wider sulci and ventricles |
 | | `lesion` | `type`: `"tumour"` \| `"plaque"` | plaque is the default for cord white matter and `periventricular…` anchors; at `cerebellopontineAngle` it is a smooth tan schwannoma |
@@ -232,6 +241,8 @@ Neuro and vessel variants (stages in *italics* exist only in the variants named:
 | `neurodegeneration` | `intracellular` | inclusions inside neurones, none between cells | Huntington's disease, cerebellar ataxia |
 | `neurodegeneration` | `glial` | tau in neurones and alpha-synuclein in oligodendrocytes | atypical parkinsonism |
 | `artery` | `dissection` | *`wall-tear`* → *`wall-haematoma`* → `thrombosis` → *`embolism`*; no LDL or plaque | cervical artery dissection (also fits an aortic dissection) |
+| `artery` | `aortic-dissection` | *`wall-tear`* → *`wall-haematoma`*; same picture as `dissection`, labels for the aorta (false and true channel) | aortic dissection |
+| `artery` | `pulmonary` | *`wall-thickening`* → *`narrowed`*; small lung artery among air sacs, muscle then lining thicken | pulmonary hypertension |
 
 `nerve` without a variant still means outside compression (two masses). Tissue `muscle-nociceptor` (`healthy`, `nociceptor-activation`, `sensitisation`, `recovery`) shows a muscle, its pain endings and the relay neurone: use it for "muscle input", not `trigeminovascular`. A variant may be a whole scene of its own: `variants` in `tissue/*.js`, chip names in `VARIANT_LABELS` (micro/index.js).
 

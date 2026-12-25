@@ -114,6 +114,7 @@ const KIND = {
 };
 /** Stage names that differ inside a variant (key: tissue:variant). */
 const VARIANT_LABELS = {
+  "artery:aortic-dissection": { healthy: "Healthy aortic wall", "wall-tear": "Tear in the wall", "wall-haematoma": "Blood splits the wall" },
   "artery:pulmonary": { healthy: "Small lung artery", "wall-thickening": "Wall thickens", narrowed: "Channel narrows" },
   "artery:dissection": { "wall-tear": "Tear in the wall", "wall-haematoma": "Blood in the wall", thrombosis: "Clot at the tear", embolism: "Clot travels" },
   "nerve:immune": { "axonal-injury": "Axon damage (some forms)", remyelination: "Slow repair" },

@@ -2,6 +2,7 @@
 import { T, C, V, P, clamp, lerp, seg, sm, L3, rnd, make, grow, shade, neutrophil, macrophage, fibroblast, vessel } from "./kit.js";
 import { nearest } from "./path.js";
 import dissection from "./dissection.js";
+import aortic from "./aortic-dissection.js";
 import pulmonary from "./pulmonary-artery.js";
 const X0 = -11, X1 = 11, PI = Math.PI, gau = (x, c, w) => Math.exp(-(((x - c) / w) ** 2)), ux = (u) => lerp(X0, X1, u);
 /** solid thrombus made of overlapping lobes [x, y, z, r], studded with red cells and wrapped in fibrin; amt 0–1 grows lobe after lobe */
@@ -20,7 +21,7 @@ export const elastica = (L, y, z, col, r = 0.035) => { for (let i = 0; i < 5; i+
 /* ---------------------------------------------------------------- artery */
 const CY = 0.62, ZC = 0.7, R = 1.78, MED = 0.80, ADV = 0.55, PX = 0.5, RX = -0.75;
 const artery = {
-  get variants() { return { ...dissection, ...pulmonary }; }, // pulmonary: small lung artery, thick wall; dissection: blood in the wall, no atheroma
+  get variants() { return { ...dissection, ...aortic, ...pulmonary }; }, // pulmonary: small lung artery, thick wall; dissection: blood in the wall, no atheroma
   rest: { inj: 0, ldl: 0, foam: 0, plq: 0, core: 0, cap: 0.5, rup: 0, thr: 0, flow: 1, stuck: 0, isch: 0, look: 0, infl: 0, plate: 0, red: 0, flush: 0 },
   ends: {
     healthy: {}, "endothelial-injury": { inj: 1, ldl: 0.7, infl: 0.5, plate: 0.6 }, "fatty-streak": { inj: 0.5, ldl: 1, foam: 0.6, plq: 0.30, core: 0.5, infl: 1, cap: 0.05 }, plaque: { ldl: 0.7, foam: 1, plq: 0.86, core: 1, cap: 0.55, infl: 0.7 },

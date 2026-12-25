@@ -887,10 +887,10 @@ export const MICRO_TISSUES = {
 /** Optional micro-phase `variant` values per tissue (passed to the tissue module).
  *  "intra-articular" (ligament/tendon inside a synovial joint, e.g. ACL/PCL): synovial fluid dilutes the clot,
  *  a synovial layer caps each stump, NO bridging scar forms and the stumps retract. */
-export const MICRO_VARIANTS = { artery: ["dissection", "pulmonary"], nerve: ["immune", "immune-chronic", "inherited", "root-contact"], neurodegeneration: ["intracellular", "glial"], ligament: ["intra-articular"], tendon: ["intra-articular"], fascia: ["generic"], "brain-ischaemia": ["haemorrhage"], "neuromuscular-junction": ["antibody", "botulinum"], "vestibular-hair-cell": ["nerve"] };
+export const MICRO_VARIANTS = { artery: ["dissection", "aortic-dissection", "pulmonary"], nerve: ["immune", "immune-chronic", "inherited", "root-contact"], neurodegeneration: ["intracellular", "glial"], ligament: ["intra-articular"], tendon: ["intra-articular"], fascia: ["generic"], "brain-ischaemia": ["haemorrhage"], "neuromuscular-junction": ["antibody", "botulinum"], "vestibular-hair-cell": ["nerve"] };
 
 /** Stages that exist only inside certain variants (the plain tissue has no picture for them). */
-export const MICRO_VARIANT_STAGES = { artery: { "wall-tear": ["dissection"], "wall-haematoma": ["dissection"], embolism: ["dissection"], "wall-thickening": ["pulmonary"], narrowed: ["pulmonary"] }, nerve: { "immune-attack": ["immune", "immune-chronic"], remyelination: ["immune", "immune-chronic"], "cross-firing": ["root-contact"] } };
+export const MICRO_VARIANT_STAGES = { artery: { "wall-tear": ["dissection", "aortic-dissection"], "wall-haematoma": ["dissection", "aortic-dissection"], embolism: ["dissection"], "wall-thickening": ["pulmonary"], narrowed: ["pulmonary"] }, nerve: { "immune-attack": ["immune", "immune-chronic"], remyelination: ["immune", "immune-chronic"], "cross-firing": ["root-contact"] } };
 
 /** Helper used by the validator and engine. */
 export function listStructureActions(type) {

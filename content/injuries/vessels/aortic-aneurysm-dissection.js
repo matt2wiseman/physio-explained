@@ -376,7 +376,7 @@ export default {
         ]
       },
       {
-        type: "micro", label: "Split artery wall", duration: 8, tissue: "artery", variant: "dissection",
+        type: "micro", label: "Split artery wall", duration: 8, tissue: "artery", variant: "aortic-dissection",
         stages: [{ t: 0, stage: "healthy" }, { t: 2.2, stage: "wall-tear" }, { t: 4.8, stage: "wall-haematoma" }],
         captions: [
           { t: 0, text: "The aortic wall has a lining, an elastic middle layer and a tough outer coat." },
