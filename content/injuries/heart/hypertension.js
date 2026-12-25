@@ -220,10 +220,10 @@ export default {
       { name: "Salt substitute (potassium-enriched)", description: "In rural Chinese adults with previous stroke or aged 60 or older with high blood pressure, a 75% sodium chloride and 25% potassium chloride substitute lowered stroke (rate ratio 0.86) and death (0.88) [r10]. Check with the doctor first if there is kidney disease or potassium-raising medicine (clinical convention).", evidence: "moderate", recommendation: "consider", refs: ["r10"] }
     ],
     physio: [
-      { name: "Aerobic exercise", description: "Walking, cycling, swimming or dancing at moderate intensity on most days, about 150 minutes a week (a common public health convention). Pooled resting fall 4.49/2.53 mmHg [r4]. With endurance training, falls were larger in people with hypertension than with normal pressure [r11].", evidence: "strong", recommendation: "recommended", refs: ["r4", "r11", "r13"] },
-      { name: "Dynamic resistance training", description: "Two or more days a week of moderate loads with steady breathing. Pooled resting fall 4.55/3.04 mmHg [r4]. An American Heart Association statement judges resistance training safe and effective in adults with and without cardiovascular disease [r14].", evidence: "moderate", recommendation: "recommended", refs: ["r4", "r14", "r11"] },
-      { name: "Isometric exercise (wall squat, handgrip, leg extension)", description: "Pooled resting fall 8.24/4.00 mmHg, the largest of the training types [r4], though an earlier analysis had only five isometric groups [r11]. A common protocol is 4 holds of 2 minutes with rests, 3 times a week (clinical convention from trial protocols). A small 4-week home pilot used wall squats guided by perceived exertion [r15]. Breathe throughout; pressure rises during each hold.", evidence: "moderate", recommendation: "recommended", refs: ["r4", "r11", "r15"] },
-      { name: "Exercise matched to blood pressure level", description: "A European consensus proposes choosing the leading training type according to the starting pressure, while noting research gaps [r13].", evidence: "limited", recommendation: "consider", refs: ["r13"] },
+      { name: "Aerobic exercise", description: "Walking, cycling, swimming or dancing at moderate intensity on most days, about 150 minutes a week (a common public health convention). Pooled resting fall 4.49/2.53 mmHg [r4]. With endurance training, falls were larger in people with hypertension than with normal pressure [r11].", evidence: "strong", recommendation: "recommended", refs: ["r4", "r11", "r15"] },
+      { name: "Dynamic resistance training", description: "Two or more days a week of moderate loads with steady breathing. Pooled resting fall 4.55/3.04 mmHg [r4]. An American Heart Association statement judges resistance training safe and effective in adults with and without cardiovascular disease [r16].", evidence: "moderate", recommendation: "recommended", refs: ["r4", "r16", "r11"] },
+      { name: "Isometric exercise (wall squat, handgrip, leg extension)", description: "Pooled resting fall 8.24/4.00 mmHg, the largest of the training types [r4], though an earlier analysis had only five isometric groups [r11]. A common protocol is 4 holds of 2 minutes with rests, 3 times a week (clinical convention from trial protocols). A small 4-week home pilot used wall squats guided by perceived exertion [r17]. Breathe throughout; pressure rises during each hold.", evidence: "moderate", recommendation: "recommended", refs: ["r4", "r11", "r17"] },
+      { name: "Exercise matched to blood pressure level", description: "A European consensus proposes choosing the leading training type according to the starting pressure, while noting research gaps [r15].", evidence: "limited", recommendation: "consider", refs: ["r15"] },
       { name: "Weight reduction support", description: "About 5.1 kg of weight loss lowered pressure by 4.44/3.57 mmHg in trials [r7]. Refer to a dietitian.", evidence: "strong", recommendation: "recommended", refs: ["r7"] },
       { name: "Diet and alcohol advice", description: "A diet rich in fruit, vegetables and low-fat dairy lowered pressure by 11.4/5.5 mmHg more than a control diet in the trial subgroup with hypertension over 8 weeks [r8]. Cutting alcohol lowers pressure in people drinking more than two drinks a day [r9].", evidence: "strong", recommendation: "recommended", refs: ["r8", "r9"] },
       { name: "Heavy maximal lifting with breath-holding while uncontrolled", description: "Avoid one-repetition maximum testing and maximal Valsalva efforts until pressure is controlled and a doctor has cleared it (clinical convention).", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] },
@@ -239,7 +239,7 @@ export default {
   },
 
   rehab: {
-    overview: "Progression depends on resting pressure, symptoms and tolerance, not on the calendar. Prescribe intensity with rating of perceived exertion (about 11–14 out of 20 for moderate work, clinical convention) and the talk test. Heart-rate targets mislead on beta-blockers unless the person was tested on the same dose; perceived exertion should be used alongside [r16].",
+    overview: "Progression depends on resting pressure, symptoms and tolerance, not on the calendar. Prescribe intensity with rating of perceived exertion (about 11–14 out of 20 for moderate work, clinical convention) and the talk test. Heart-rate targets mislead on beta-blockers unless the person was tested on the same dose; perceived exertion should be used alongside [r18].",
     stages: [
       {
         name: "Screen and start",
@@ -313,7 +313,7 @@ export default {
   ],
   clinicalPearls: [
     "Measure properly: wrong cuff size, unsupported arm, talking and a full bladder all distort readings (clinical convention).",
-    "A beta-blocker blunts heart rate, so use perceived exertion and the talk test [r16].",
+    "A beta-blocker blunts heart rate, so use perceived exertion and the talk test [r18].",
     "Isometric exercise is not automatically off limits: trials of it lowered resting pressure [r4]. Coach breathing and start submaximally.",
     "One high reading is not a diagnosis; one very high reading with symptoms is an emergency.",
     "Ask older people about dizziness on standing, because treatment can overshoot."
@@ -335,7 +335,7 @@ export default {
     ],
     precautions: [
       "Avoid maximal lifts, maximal isometric efforts and breath-holding while pressure is uncontrolled (clinical convention; follow local policy).",
-      "With beta-blockers, do not prescribe from age-predicted heart rate; use perceived exertion, or heart rate from a test on the same dose [r16].",
+      "With beta-blockers, do not prescribe from age-predicted heart rate; use perceived exertion, or heart rate from a test on the same dose [r18].",
       "Rise slowly from the floor and cool down gradually, especially with vasodilators or diuretics; keep fluids up unless the doctor has set a fluid limit (clinical convention).",
       "Defer vigorous exercise and heavy lifting with uncontrolled pressure, known aortic aneurysm or advanced retinopathy until a doctor sets limits (clinical convention; follow local policy)."
     ]
@@ -354,9 +354,9 @@ export default {
     { id: "r10", citation: "Neal B, Wu Y, Feng X, et al. Effect of salt substitution on cardiovascular events and death. N Engl J Med. 2021;385(12):1067-77.", pmid: "34459569", doi: "10.1056/NEJMoa2105675", type: "rct", year: 2021 },
     { id: "r11", citation: "Cornelissen VA, Smart NA. Exercise training for blood pressure: a systematic review and meta-analysis. J Am Heart Assoc. 2013;2(1):e004473.", pmid: "23525435", doi: "10.1161/JAHA.112.004473", type: "meta-analysis", year: 2013 },
     { id: "r12", citation: "van den Born BH, Lip GYH, Brguljan-Hitij J, et al. ESC Council on hypertension position document on the management of hypertensive emergencies. Eur Heart J Cardiovasc Pharmacother. 2019;5(1):37-46.", pmid: "30165588", doi: "10.1093/ehjcvp/pvy032", type: "consensus-statement", year: 2019 },
-    { id: "r13", citation: "Hanssen H, Boardman H, Deiseroth A, et al. Personalized exercise prescription in the prevention and treatment of arterial hypertension: a Consensus Document from the European Association of Preventive Cardiology (EAPC) and the ESC Council on Hypertension. Eur J Prev Cardiol. 2022;29(1):205-15.", pmid: "33758927", doi: "10.1093/eurjpc/zwaa141", type: "consensus-statement", year: 2022 },
-    { id: "r14", citation: "Paluch AE, Boyer WR, Franklin BA, et al. Resistance exercise training in individuals with and without cardiovascular disease: 2023 update: a scientific statement from the American Heart Association. Circulation. 2024;149(3):e217-e231.", pmid: "38059362", doi: "10.1161/CIR.0000000000001189", type: "consensus-statement", year: 2024 },
-    { id: "r15", citation: "Lea JWD, O'Driscoll JM, Wiles JD. The implementation of a home-based isometric wall squat intervention using ratings of perceived exertion to select and control exercise intensity: a pilot study in normotensive and pre-hypertensive adults. Eur J Appl Physiol. 2024;124(1):281-93.", pmid: "37458822", doi: "10.1007/s00421-023-05269-2", type: "rct", year: 2024 },
+    { id: "r15", citation: "Hanssen H, Boardman H, Deiseroth A, et al. Personalized exercise prescription in the prevention and treatment of arterial hypertension: a Consensus Document from the European Association of Preventive Cardiology (EAPC) and the ESC Council on Hypertension. Eur J Prev Cardiol. 2022;29(1):205-15.", pmid: "33758927", doi: "10.1093/eurjpc/zwaa141", type: "consensus-statement", year: 2022 },
+    { id: "r16", citation: "Paluch AE, Boyer WR, Franklin BA, et al. Resistance exercise training in individuals with and without cardiovascular disease: 2023 update: a scientific statement from the American Heart Association. Circulation. 2024;149(3):e217-e231.", pmid: "38059362", doi: "10.1161/CIR.0000000000001189", type: "consensus-statement", year: 2024 },
+    { id: "r17", citation: "Lea JWD, O'Driscoll JM, Wiles JD. The implementation of a home-based isometric wall squat intervention using ratings of perceived exertion to select and control exercise intensity: a pilot study in normotensive and pre-hypertensive adults. Eur J Appl Physiol. 2024;124(1):281-93.", pmid: "37458822", doi: "10.1007/s00421-023-05269-2", type: "rct", year: 2024 },
     { id: "r16", citation: "Samitz G. [Aerobic training guidelines in beta blocker therapy. An update]. Wien Med Wochenschr. 1991;141(18-19):399-405.", pmid: "1685605", type: "narrative-review", year: 1991 }
   ],
 

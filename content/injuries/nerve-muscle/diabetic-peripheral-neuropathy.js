@@ -58,7 +58,7 @@ export default {
   },
 
   pathophysiology: {
-    tissueDamage: "High glucose and disordered lipid metabolism, together with impaired microvascular supply, produce oxidative and inflammatory stress in neurones and Schwann cells, with progressive loss of nerve fibres, longest first [r1].\n\nLoss of axons is slow to reverse. Glucose control mainly prevents or delays damage: in type 1 diabetes intensive control markedly lowers the risk of neuropathy, while in type 2 diabetes the effect is smaller, and intensive control raises the risk of severe hypoglycaemia [r4].",
+    tissueDamage: "High glucose and disordered lipid metabolism, together with impaired microvascular supply, produce oxidative and inflammatory stress in neurones and Schwann cells, with progressive loss of nerve fibres, longest first [r1].\n\nLoss of axons is slow to reverse. Glucose control mainly prevents or delays damage: in type 1 diabetes intensive control markedly lowers the risk of neuropathy, while in type 2 diabetes the reduction in clinical neuropathy was smaller and not statistically significant. In both types, intensive control raises the risk of severe hypoglycaemia [r4].",
     structures: [
       { name: "Distal axons", effect: "Length-dependent degeneration with sensory loss [r1]." },
       { name: "Myelin and Schwann cells", effect: "Secondary dysfunction and slowed conduction." },
@@ -118,11 +118,12 @@ export default {
   assessment: {
     subjective: [
       "Diabetes type, duration, recent HbA1c, medicines (insulin or sulfonylureas raise hypoglycaemia risk).",
+      "SGLT2 inhibitors (ketoacidosis can occur without very high glucose [r3]) and beta-blockers (heart rate and hypoglycaemia warning signs are unreliable [r3]).",
       "Hypoglycaemia: frequency, awareness and usual treatment.",
       "Previous ulcer, amputation, Charcot foot, vascular or kidney disease, eye disease and recent eye treatment [r3].",
       "Chest symptoms, unexplained breathlessness, palpitations, faintness on standing.",
       "Falls, near falls, pain, sleep, footwear and who checks the feet.",
-      "B12 status, alcohol and other causes of neuropathy, especially if the pattern is atypical (clinical convention)."
+      "B12 status (long-term metformin can lower it; clinical convention), alcohol and other causes of neuropathy, especially if the pattern is atypical (clinical convention)."
     ],
     observation: ["Remove shoes and socks at the first visit and whenever load changes: ulcers, blisters, redness, callus, deformity, nail problems.", "Wear pattern and objects inside shoes.", "Gait, turning and reliance on vision."],
     palpation: ["Skin temperature side to side; a hot swollen foot needs urgent review for Charcot foot or infection.", "Dorsalis pedis and posterior tibial pulses and capillary refill."],
@@ -131,9 +132,9 @@ export default {
     neuro: ["Temperature or pinprick (small fibre) and 128 Hz tuning fork vibration (large fibre) [r1].", "10 g monofilament, ankle reflexes and joint position sense [r1].", "Lying and standing blood pressure and heart rate [r1]."],
     functional: ["Single-leg stance eyes open and closed.", "Timed Up and Go, 10 m walk and Berg Balance Scale.", "6-minute walk test once feet and heart are cleared."],
     specialTests: [
-      { name: "10 g monofilament", purpose: "Detect loss of protective sensation and screen for neuropathy", procedure: "Eyes closed; apply to plantar sites until the filament bends. Test the sites your foot protocol specifies, such as the hallux and first, third and fifth metatarsal heads [r1].", positive: "Sites not felt; a common research cut-off is five or more wrong of eight trials at the great toe [r9].", sensitivity: "0.53 pooled against nerve conduction studies (95% CI 0.32–0.74) [r10]", specificity: "0.88 (95% CI 0.78–0.94) [r10]", refs: ["r1", "r9", "r10"] },
-      { name: "128 Hz tuning fork (on–off method)", purpose: "Large-fibre sensation", procedure: "Apply to the bony dorsum of the great toe; the person reports when vibration starts and when it is stopped.", positive: "Five or more wrong of eight trials [r9].", lrPositive: "26.6 [r9]", lrNegative: "0.33 [r9]", refs: ["r9"] },
-      { name: "Superficial pain (pinprick)", purpose: "Small-fibre sensation", procedure: "Neurotip on the dorsum of the great toe, sharp versus dull, eyes closed.", positive: "Five or more wrong of eight trials [r9].", lrPositive: "9.2 [r9]", lrNegative: "0.50 [r9]", refs: ["r9"] },
+      { name: "10 g monofilament", purpose: "Detect loss of protective sensation and screen for neuropathy", procedure: "Eyes closed; apply to plantar sites until the filament bends. Test the sites your foot protocol specifies, such as the hallux and first, third and fifth metatarsal heads [r1].", positive: "Sites not felt. In one diabetes clinic study, five or more wrong of eight trials at the great toe was abnormal and one or none was normal; results in between are indeterminate [r9].", sensitivity: "0.53 pooled against nerve conduction studies (95% CI 0.32–0.74) [r10]", specificity: "0.88 (95% CI 0.78–0.94) [r10]", refs: ["r1", "r9", "r10"] },
+      { name: "128 Hz tuning fork (on–off method)", purpose: "Large-fibre sensation", procedure: "Apply to the bony dorsum of the great toe; the person reports when vibration starts and when it is stopped.", positive: "Five or more wrong of eight trials; the negative likelihood ratio applies to one or none wrong [r9].", lrPositive: "26.6 [r9]", lrNegative: "0.33 [r9]", refs: ["r9"] },
+      { name: "Superficial pain (pinprick)", purpose: "Small-fibre sensation", procedure: "Neurotip on the dorsum of the great toe, sharp versus dull, eyes closed.", positive: "Five or more wrong of eight trials; the negative likelihood ratio applies to one or none wrong [r9].", lrPositive: "9.2 [r9]", lrNegative: "0.50 [r9]", refs: ["r9"] },
       { name: "Lying and standing blood pressure", purpose: "Orthostatic hypotension from autonomic neuropathy", procedure: "Measure after rest lying down and again after standing.", positive: "Fall of more than 20 mmHg systolic or 10 mmHg diastolic without an adequate heart rate rise [r1].", refs: ["r1"] }
     ],
     clinicalRules: [
@@ -173,8 +174,8 @@ export default {
   management: {
     principles: "Look after the whole person: glucose and vascular risk, pain and sleep, feet, balance and fitness. Keep people moving, with protection matched to their foot risk, rather than advising rest because sensation is reduced [r13,r14].",
     medical: [
-      { name: "Glucose control", description: "Prevents neuropathy clearly in type 1 diabetes and to a smaller degree in type 2; severe hypoglycaemia increases with intensive targets, so targets are individual [r4].", evidence: "strong", recommendation: "recommended", refs: ["r4", "r1"] },
-      { name: "Medicines for painful neuropathy", description: "Tricyclics, serotonin–noradrenaline reuptake inhibitors, gabapentinoids or sodium channel blockers, with a switch of class if ineffective or poorly tolerated [r6]. Physio note: sedation and dizziness can raise falls risk [r1].", evidence: "moderate", recommendation: "recommended", refs: ["r6", "r1"] },
+      { name: "Glucose control", description: "Prevents neuropathy clearly in type 1 diabetes; in type 2 the effect on clinical neuropathy is smaller and uncertain. Severe hypoglycaemia increases with intensive targets, so targets are individual [r4].", evidence: "strong", recommendation: "recommended", refs: ["r4", "r1"] },
+      { name: "Medicines for painful neuropathy", description: "Tricyclics, serotonin–noradrenaline reuptake inhibitors, gabapentinoids or sodium channel blockers, with a switch of class if ineffective or poorly tolerated [r6]. Physio note: sedation and dizziness can raise falls risk [r1]; tricyclics can also worsen postural blood pressure fall and raise heart rate, and gabapentinoids with opioids or lung disease can depress breathing (clinical convention).", evidence: "moderate", recommendation: "recommended", refs: ["r6", "r1"] },
       { name: "Opioids for neuropathic pain", description: "The AAN guideline advises against them [r6].", evidence: "moderate", recommendation: "not-recommended", refs: ["r6"] },
       { name: "Integrated foot care and therapeutic footwear", description: "Screening, treatment of pre-ulcer lesions and fitted footwear for moderate to high risk feet [r13].", evidence: "moderate", recommendation: "recommended", refs: ["r13"] },
       { name: "Nerve decompression to prevent foot ulcers", description: "The IWGDF suggests not using it [r13].", evidence: "limited", recommendation: "not-recommended", refs: ["r13"] }
@@ -192,7 +193,7 @@ export default {
       "Check both feet every day; use a mirror or ask someone to help.",
       "Do not walk barefoot, and check inside shoes before putting them on [r13].",
       "Staying active is good for you; add steps gradually and look at your feet afterwards.",
-      "Know your signs of low glucose and carry fast-acting carbohydrate if you use insulin or sulfonylureas.",
+      "Know your signs of low glucose and carry fast-acting carbohydrate if you use insulin or sulfonylureas; lows can come on hours after exercise [r3].",
       "Numb feet can still be injured even when nothing hurts."
     ]
   },
@@ -234,7 +235,7 @@ export default {
         precautions: ["Low-impact options if foot risk is high; limit activities likely to cause foot trauma [r3]", "No swimming or aquatic exercise with an unhealed plantar ulcer [r3]"],
         exercises: [
           { name: "Aerobic exercise (cycle, walk or swim)", dosage: "Build toward 150–300 minutes a week of moderate activity, on 3–7 days with no more than 2 days off in a row, as able [r3]", figure: { pose: "ex-static-cycle", view: "lateral", props: ["static-cycle"] } },
-          { name: "Resistance programme", dosage: "2–3 non-consecutive days a week, 8–12 reps for major muscle groups", figure: { pose: "ex-row", view: "lateral", props: ["resistance-band"] } },
+          { name: "Resistance programme", dosage: "2–3 non-consecutive days a week, 1–3 sets of 10–15 reps for the major muscle groups, moderate to vigorous load [r3]", figure: { pose: "ex-row", view: "lateral", props: ["resistance-band"] } },
           { name: "Obstacle and dual-task walking", dosage: "10 minutes, 2 days a week", figure: { pose: "ex-step-over", view: "lateral" } }
         ],
         progressionCriteria: ["Maintains routine independently", "Knows when to stop and seek review"]
@@ -269,10 +270,11 @@ export default {
       "Glucose below 4 mmol/L or symptoms of hypoglycaemia: stop and treat (clinical convention; follow local policy). Insulin users starting below about 5 mmol/L should take carbohydrate first (clinical convention).",
       "Chest pain, unexplained breathlessness, sweating, nausea, faintness or new palpitations: stop and call for emergency help (clinical convention; follow local policy).",
       "Symptomatic fall in blood pressure on standing: sit or lie down and escalate if it persists (clinical convention).",
+      "On an SGLT2 inhibitor with nausea, vomiting, abdominal pain, unusual breathlessness or feeling unwell: do not exercise and get same-day medical review for ketoacidosis, even if glucose is not very high [r3] (action: clinical convention).",
       "New blister, redness or broken skin: stop loading that foot and arrange foot review (clinical convention)."
     ],
     precautions: [
-      "Unstable or untreated proliferative retinopathy or recent panretinal photocoagulation is a contraindication to exercise; with severe retinopathy avoid breath-holding and heavy lifting [r3].",
+      "Exercise is contraindicated with unstable or untreated proliferative retinopathy, recent panretinal photocoagulation or other recent surgical eye treatment; with severe retinopathy avoid breath-holding, heavy lifting and head-down or jarring activity [r3].",
       "Insensate feet: no heat or ice on the feet, and no barefoot exercise (clinical convention).",
       "Autonomic neuropathy: expect blunted heart rate, abnormal blood pressure responses, poor temperature control and more hypoglycaemia [r3].",
       "Guard balance exercises with a rail or bench."

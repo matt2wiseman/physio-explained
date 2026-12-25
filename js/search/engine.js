@@ -459,7 +459,8 @@ const SYNONYMS = [
 export const GLOSSARY_CATEGORIES = [
   ["anatomy", "Anatomy & tissue"], ["injury", "Injury & pathology"], ["healing", "Healing & biology"], ["nerve", "Nerve"],
   ["assessment", "Assessment & tests"], ["imaging", "Imaging & investigation"], ["rehab", "Rehabilitation & performance"],
-  ["pain", "Pain & psychosocial"], ["evidence", "Evidence & measurement"]
+  ["pain", "Pain & psychosocial"], ["evidence", "Evidence & measurement"], ["neuro", "Neurological"],
+  ["heart-lung", "Heart & lungs"], ["hospital", "Hospital & acute care"]
 ];
 export const CATEGORY_LABELS = Object.fromEntries(GLOSSARY_CATEGORIES);
 export const POPULAR = ["Stroke", "ACL", "COPD", "Migraine", "Tennis elbow", "Heart attack", "Vertigo", "Rotator cuff", "Ankle sprain", "Hip replacement", "Concussion", "Shin splints", "Plantar heel pain", "Frozen shoulder", "Low back pain"];

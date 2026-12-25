@@ -12,13 +12,13 @@ export default {
   urgency: "emergency",
   summary: "Skin and sometimes airway injury from heat, chemicals or electricity. Physiotherapy protects the lungs, positions and moves joints safely around grafts, and prevents contracture and deconditioning.",
   keyFacts: [
-    { label: "First aid", value: "Cool running water for about 20 minutes, remove jewellery, cover, keep warm and seek care (first aid convention)" },
+    { label: "First aid", value: "Cool running water for 20 minutes, within 3 hours of the burn [r13]; no ice or creams, remove jewellery and unstuck clothing, cover, keep the person warm (first aid convention)" },
     { label: "Contracture", value: "Scar contracture present in 38–54% at discharge in a systematic review [r1]" },
     { label: "Key check", value: "Inhalation injury, depth, percentage body surface area, graft orders and exposed tendon" },
     { label: "Early walking", value: "Ambulation on day 1 after leg autograft did not increase graft loss in a small trial [r2]" },
     { label: "Typical recovery", value: "Weeks for small partial-thickness burns; scar and function change for a year or more (clinical convention)" }
   ],
-  overview: "A major burn, burn to the face or airway, electrical or chemical burn, circumferential burn or burn in a young child is an emergency. Call an ambulance, stop the burning, cool with running water (not ice) and keep the person warm (first aid convention).\n\nBurns damage skin and, if large, affect the whole body through fluid shifts, inflammation and a long hypermetabolic state [r3]. Care is led by a specialist burn team, and international guidelines exist for burn care [r4].\n\nPhysiotherapy starts early: lung care if smoke was inhaled, positioning to counter scar shortening, movement within graft and tendon orders, and progressive exercise.",
+  overview: "A major burn, burn to the face or airway, electrical or chemical burn, circumferential burn or burn in a young child is an emergency. Call an ambulance (000 in Australia) and stop the burning, making electricity safe before touching the person. Cool with running water, not ice, and keep the rest of the person warm (first aid convention). In a cohort of 2495 children, 20 minutes of cool running water within 3 hours was linked with less skin grafting (odds ratio 0.6) [r13]. Brush off dry chemicals and irrigate chemical burns for much longer (first aid convention).\n\nBurns damage skin and, if large, affect the whole body through fluid shifts, inflammation and a long hypermetabolic state [r3]. Care is led by a specialist burn team, and international guidelines exist for burn care [r4].\n\nPhysiotherapy starts early: lung care if smoke was inhaled, positioning to counter scar shortening, movement within graft and tendon orders, and progressive exercise.",
 
   epidemiology: {
     text: "Burns are a common cause of injury in children, mostly scalds, and in adults at home and work (clinical convention). Contracture is frequent: a systematic review found 38–54% of people had scar contracture at discharge, with lower prevalence later; contractures were more likely with more severe burns, flame burns, children, females, the cervical spine and the upper limb [r1].",
@@ -133,7 +133,7 @@ export default {
     neuro: ["Sensation and motor function, especially after electrical injury, compression by dressings or positioning"],
     functional: ["Bed mobility, transfers, gait", "Hand function, dressing, feeding and washing", "6-minute walk once able"],
     specialTests: [
-      { name: "Inhalation injury screen (with medical team)", purpose: "Identify airway and lung risk", procedure: "Ask about enclosed-space fire and smoke; look for soot, singed hair, hoarseness and stridor; bronchoscopy is used by doctors.", positive: "Any suspicious sign: urgent airway assessment. Stridor is an emergency [r5].", refs: ["r5"] },
+      { name: "Inhalation injury screen (with medical team)", purpose: "Identify airway and lung risk", procedure: "Ask about enclosed-space fire and smoke; look for soot, singed hair, hoarseness and stridor; bronchoscopy is used by doctors.", positive: "Sooty sputum, stridor, wheeze, hoarseness, facial burns or singed nasal hair: urgent airway assessment. Swelling can close the upper airway within hours, and signs may be delayed, so repeat the check [r5].", refs: ["r5"] },
       { name: "Compartment and perfusion check", purpose: "Detect pressure in circumferential or electrical burns", procedure: "Assess pain, colour, capillary refill, pulses, sensation and power of the distal limb.", positive: "Falling perfusion or increasing pain: urgent surgical review; escharotomy or fasciotomy may be needed.", refs: [] },
       { name: "Scar assessment (Vancouver Scar Scale or POSAS)", purpose: "Track scar change", procedure: "Score pigment, vascularity, pliability and height, or use patient and observer scales.", positive: "Higher scores mean more problematic scar.", refs: ["r9"] }
     ],
@@ -160,10 +160,12 @@ export default {
   ],
 
   redFlags: [
-    "Stridor, hoarseness, drooling or rising breathing effort: airway emergency, call for help immediately [r5].",
+    "Stridor, hoarseness, drooling or rising breathing effort: airway emergency, call for help immediately; airway swelling can progress quickly [r5].",
+    "Burn right around the chest or neck with harder breathing, falling saturations or rising ventilator pressures: emergency surgical review for escharotomy (clinical convention).",
     "Headache, confusion or collapse after a fire: possible carbon monoxide or cyanide poisoning [r5]; emergency care, and do not be reassured by a normal pulse oximeter reading (clinical convention).",
-    "Cold, pale or numb limb, or severe increasing pain: urgent surgical review.",
+    "Circumferential or electrical burn with increasing pain, pain on passive stretch, tightness, numbness or weakness: emergency surgical review for compartment syndrome or escharotomy; loss of pulses is a late sign. Remove tight items and do not wait (clinical convention).",
     "Fever, spreading redness, odour or graft breakdown: same-day burn team review.",
+    "New confusion, low blood pressure, fast heart or breathing rate, or a temperature well above or below the person's usual: possible sepsis, call for emergency help (clinical convention).",
     "Chest pain, palpitations or dark urine after electrical injury: urgent medical review."
   ],
 
@@ -178,9 +180,9 @@ export default {
     physio: [
       { name: "Early mobilisation and walking after grafting", description: "In a trial of 31 people with leg autografts, walking from day 1 did not increase graft loss [r2]; an older trial found no graft difference between resuming dangling at day 6, 8 or 10 [r11]. Follow the surgeon's order.", evidence: "limited", recommendation: "consider", refs: ["r2", "r11"] },
       { name: "Exercise training (strength and aerobic)", description: "Limited evidence suggests benefit for body composition, fewer contracture releases and quality of life; safety reporting was poor [r12].", evidence: "limited", recommendation: "recommended", refs: ["r12"] },
-      { name: "Positioning, splinting and range of motion", description: "Hold joints opposite to the likely contracture, for example neck extension, axilla abduction and hand in the position of safe immobilisation; move regularly within orders.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
+      { name: "Positioning, splinting and range of motion", description: "Position against the pull of the burnt skin, within orders: neck neutral to slight extension, shoulder about 90° abduction, elbow extended, knee extended, ankle neutral, hips extended. For dorsal hand burns: wrist slightly extended, MCP joints flexed, IP joints straight, thumb abducted; palm burns need the fingers and palm extended. Check nerves and pressure areas, and move regularly (clinical convention).", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Pressure garments and silicone", description: "Widely used, but the certainty of evidence that pressure therapy prevents hypertrophic scar is very low; let preference and tolerance guide [r9].", evidence: "very-limited", recommendation: "consider", refs: ["r9"] },
-      { name: "Chest physiotherapy after inhalation injury", description: "Deep breathing, mobility, secretion clearance and suction within medical direction.", evidence: "expert-opinion", recommendation: "consider", refs: ["r5"] },
+      { name: "Chest physiotherapy after inhalation injury", description: "Humidified oxygen, early mobility, positioning, secretion clearance and suction when needed, within medical direction [r5]. Preoxygenate and keep passes short. Do not pass nasal or oral catheters or apply positive pressure through a burnt, swollen or freshly grafted face or airway without medical clearance (clinical convention).", evidence: "expert-opinion", recommendation: "consider", refs: ["r5"] },
       { name: "Forced stretching over fresh grafts or exposed tendons", description: "Do not. Shear can lift a graft and load can rupture a tendon.", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
     ],
     education: [
@@ -256,12 +258,14 @@ export default {
       "Airway and breathing: inhalation injury, oxygen, tracheal tube, new hoarseness or stridor",
       "Observations, temperature, fluid status, haemoglobin and electrolytes (large burns), analgesia given",
       "Perfusion and compartment status of burnt limbs; heart rhythm after electrical injury",
+      "Venous thromboembolism prophylaxis and signs of DVT or PE; other trauma or spinal precautions after falls, explosions or electrical injury",
+      "Smoke exposure: pulse oximetry can read normal with carbon monoxide, so ask for blood gas co-oximetry results (clinical convention)",
       "Infection status and isolation precautions"
     ],
     stopCriteria: [
       "Graft movement, new bleeding, tendon exposure or wound splitting: stop, cover and call the team",
       "SpO2 below the prescribed target or below 90%, stridor or marked breathing effort: emergency call (clinical convention; follow local policy)",
-      "Core temperature of 38.5 °C or more during exercise, which a laboratory study used as a marker of hyperthermia risk, or dizziness, confusion or flushing: stop and cool [r8]",
+      "Dizziness, headache, nausea, confusion or a rapidly rising temperature during exercise: stop and cool. A laboratory study counted core temperature above 38.5 °C or a rise over 1.5 °C as at risk of hyperthermia [r8]; this is a research marker, not a clinical stop value, so set limits by local policy",
       "New numbness, pallor, loss of pulses or severe disproportionate pain: urgent surgical review",
       "Chest pain, arrhythmia or faint (clinical convention; follow local policy)"
     ],
@@ -286,7 +290,8 @@ export default {
     { id: "r9", citation: "Harris IM, Lee KC, Deeks JJ, et al. Pressure-garment therapy for preventing hypertrophic scarring after burn injury. Cochrane Database Syst Rev. 2024;1(1):CD013530.", pmid: "38189494", doi: "10.1002/14651858.CD013530.pub2", type: "systematic-review", year: 2024 },
     { id: "r10", citation: "Stekelenburg CM, Marck RE, Tuinebreijer WE, et al. A systematic review on burn scar contracture treatment: searching for evidence. J Burn Care Res. 2015;36(3):e153-e161.", pmid: "25051521", doi: "10.1097/BCR.0000000000000106", type: "systematic-review", year: 2015 },
     { id: "r11", citation: "Schmitt MA, French L, Kalil ET. How soon is safe? Ambulation of the patient with burns after lower-extremity skin grafting. J Burn Care Rehabil. 1991;12(1):33-37.", pmid: "2022677", doi: "10.1097/00004630-199101000-00008", type: "rct", year: 1991 },
-    { id: "r12", citation: "Flores O, Tyack Z, Stockton K, et al. Exercise training for improving outcomes post-burns: a systematic review and meta-analysis. Clin Rehabil. 2018;32(6):734-746.", pmid: "29320878", doi: "10.1177/0269215517751586", type: "meta-analysis", year: 2018 }
+    { id: "r12", citation: "Flores O, Tyack Z, Stockton K, et al. Exercise training for improving outcomes post-burns: a systematic review and meta-analysis. Clin Rehabil. 2018;32(6):734-746.", pmid: "29320878", doi: "10.1177/0269215517751586", type: "meta-analysis", year: 2018 },
+    { id: "r13", citation: "Griffin BR, Frear CC, Babl F, et al. Cool running water first aid decreases skin grafting requirements in pediatric burns: a cohort study of two thousand four hundred ninety-five children. Ann Emerg Med. 2020;75(1):75-85.", pmid: "31474480", doi: "10.1016/j.annemergmed.2019.06.028", type: "cohort", year: 2020 }
   ],
 
   animation: {

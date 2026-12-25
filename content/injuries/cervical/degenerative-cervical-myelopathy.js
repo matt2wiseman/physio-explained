@@ -21,7 +21,7 @@ export default {
   overview: "Degenerative cervical myelopathy (DCM) is spinal cord dysfunction caused by degenerative change in the neck: disc bulging, osteophytes, thickened or ossified ligaments, often on a narrow canal and worsened by movement [r1]. It is described as the commonest cause of spinal cord impairment in adults [r1].\n\nOnset is often subtle and diagnosis is late: in one series of 42 operated patients the mean delay was 2.2 years [r2]. The most important physiotherapy task is recognising it and referring. Surgery is recommended for moderate and severe disease; for mild disease the choice is surgery or a supervised trial of structured rehabilitation with close watching [r3].",
 
   epidemiology: {
-    text: "Incidence and prevalence in North America have been estimated at a minimum of 41 and 605 per million [r1]. MRI compression without symptoms is common: a meta-analysis estimated asymptomatic cord compression in 24.2% of healthy people, more in older groups, and DCM in 2.3% [r4].",
+    text: "Incidence and prevalence in North America have been estimated at a minimum of 41 and 605 per million [r1]. MRI compression without symptoms is common: a meta-analysis estimated asymptomatic cord compression in 24.2% of healthy people, more in older groups. In a separate subgroup of healthy people, DCM was found in 2.3% [r4].",
     riskFactors: {
       intrinsic: ["Increasing age [r1,r4]", "Congenital canal stenosis, Down syndrome, Klippel–Feil syndrome [r1]", "Genetic factors linked to disc degeneration and ligament ossification [r1]"],
       extrinsic: ["Occupations carrying heavy loads on the head [r1]", "Smoking, which may worsen surgical outcome (modifiable) [r5]"]
@@ -81,7 +81,7 @@ export default {
       { system: "Nervous", effect: "Upper and lower motor neurone signs, sensory loss and sometimes neuropathic pain." },
       { system: "Musculoskeletal", effect: "Neck stiffness, deconditioning and falls." },
       { system: "Urogenital and bowel", effect: "Urgency, frequency, retention or constipation." },
-      { system: "Psychological", effect: "Anxiety and loss of independence, made worse by late diagnosis [r2]." }
+      { system: "Psychological", effect: "Anxiety and loss of independence, which late diagnosis may worsen." }
     ]
   },
 
@@ -130,7 +130,7 @@ export default {
     neuro: ["Reflexes including biceps, brachioradialis, triceps, knee and ankle, with clonus and plantar response.", "Hoffmann and Trömner signs [r8].", "Sensation, joint position and vibration.", "Tone."],
     functional: ["Romberg and tandem gait.", "10 m or 30 m timed walk.", "Grip-and-release count in 10 seconds and nine-hole peg test."],
     specialTests: [
-      { name: "Clustered findings (Cook)", purpose: "Rule myelopathy in or out", procedure: "Record gait deviation, Hoffmann test, inverted supinator sign, Babinski test and age over 45 years [r9].", positive: "Three of five supports the diagnosis; none positive makes it much less likely [r9].", lrPositive: "30.9 for three or more (95% CI 5.5–181.8) [r9]", lrNegative: "0.18 when fewer than one of five (95% CI 0.12–0.42) [r9]", refs: ["r9"] },
+      { name: "Clustered findings (Cook)", purpose: "Rule myelopathy in or out", procedure: "Record gait deviation, Hoffmann test, inverted supinator sign, Babinski test and age over 45 years [r9].", positive: "Three or more of five strongly supports the diagnosis; none positive makes it less likely but does not exclude it. Derived in a single study of people with cervical spine problems [r9].", lrPositive: "30.9 for three or more (95% CI 5.5–181.8) [r9]", lrNegative: "0.18 when none of the five is positive (95% CI 0.12–0.42) [r9]", refs: ["r9"] },
       { name: "Hoffmann and Trömner signs", purpose: "Upper motor neurone involvement in the arm", procedure: "Flick the distal phalanx of the middle finger downward (Hoffmann) or tap its pad upward (Trömner).", positive: "Thumb or index flexion. Trömner was among the most sensitive signs [r8].", refs: ["r8"] },
       { name: "Babinski, clonus and inverted supinator sign", purpose: "Support the diagnosis", procedure: "Standard plantar stroke, brisk ankle dorsiflexion and brachioradialis tap.", positive: "Extensor plantar, sustained clonus, or finger flexion on the supinator tap; these are among the more specific signs [r8].", refs: ["r8"] }
     ],
@@ -177,7 +177,7 @@ export default {
       { name: "Analgesia and neuropathic pain medicines", description: "For symptoms only; watch dizziness and sedation with balance impairment.", evidence: "expert-opinion", recommendation: "consider", refs: [] }
     ],
     physio: [
-      { name: "Screening, baseline measures and referral", description: "Neurological examination and prompt referral to a spinal surgeon.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
+      { name: "Screening, baseline measures and referral", description: "Neurological examination and prompt referral of everyone with suspected DCM, including mild disease, to a spinal surgeon. Rehabilitation does not replace that opinion (clinical convention).", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Supervised structured rehabilitation (mild DCM, agreed with the surgeon)", description: "Posture, gentle strength, balance and aerobic work with re-scoring. The content of effective programmes is not defined [r3].", evidence: "very-limited", recommendation: "consider", refs: ["r3"] },
       { name: "Post-operative rehabilitation", description: "Gait, balance, hand dexterity, strength and fitness within the surgeon's restrictions.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Cervical manipulation or thrust techniques", description: "Contraindicated: risk of acute cord injury (clinical convention).", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] },
@@ -187,7 +187,7 @@ export default {
     education: [
       "This affects the spinal cord, so changes in your hands, walking or bladder need prompt attention.",
       "Surgery mainly aims to stop things getting worse; some function often returns but not always fully [r3].",
-      "Avoid high-risk activities and neck manipulation.",
+      "Avoid neck manipulation and activities likely to jolt the neck, such as contact sport, diving and trampolining, until a surgeon advises (clinical convention).",
       "Know the warning signs that mean you should be seen the same day."
     ]
   },
@@ -261,6 +261,7 @@ export default {
       "New or worsening weakness, numbness, unsteadiness or bladder change: stop and arrange same-day surgical review (clinical convention).",
       "Electric shock sensations or limb symptoms with a neck position: return to neutral and stop (clinical convention).",
       "After anterior surgery, new difficulty breathing or swallowing or expanding neck swelling: call an emergency team at once (clinical convention; follow local policy).",
+      "Calf pain or swelling: withhold exercise and get same-day medical review; chest pain or sudden breathlessness: call an emergency team (clinical convention; follow local policy).",
       "After surgery, new shoulder abduction or elbow flexion weakness (possible C5 palsy [r3]): report the same day (clinical convention)."
     ],
     precautions: [

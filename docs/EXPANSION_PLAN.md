@@ -76,3 +76,5 @@ The 37 other unwritten musculoskeletal pages are NOT part of this request.
 - 2026-12-25 05:40 UTC: fifth limit stop. Resumed audits H2 C11 H4 N11, writers C4 C12 H6 H7 N12, QA1 QA2 QA3. Unwritten: tibia-fibula-shaft-fracture, cancer-related-fatigue, septic-arthritis-osteomyelitis, end-of-life-care
 - Audited: H4 (92 pages). Written: N12 (audit running)
 - Written: C4 (audit running); glossary terms being added
+- Audited: N11 (96 pages)
+- Audited: C11 (100 pages)

@@ -12,10 +12,10 @@ export default {
   urgency: "urgent",
   summary: "A tube through the neck into the windpipe. Physiotherapy helps clear secretions, humidify, mobilise and progress to speaking and removal, with strict airway emergency awareness.",
   keyFacts: [
-    { label: "Emergency", value: "Blocked or displaced tube: call for airway help at once and follow the tracheostomy emergency algorithm [r1]" },
+    { label: "Emergency", value: "Call airway help; oxygen to face and stoma; remove valve or cap and inner tube; suction; if it will not pass, deflate cuff; still not improving, remove the tube [r1]" },
     { label: "Know the airway", value: "A laryngectomy has no connection from mouth or nose to lungs; a tracheostomy usually does (anatomy)" },
-    { label: "Cuff rule", value: "Never fit a speaking valve or cap while the cuff is inflated (clinical convention)" },
-    { label: "Suction limits", value: "Adults: catheter under half the tube width, pressure under 200 mmHg, up to 15 seconds [r2]" },
+    { label: "Cuff rule", value: "Never fit a speaking valve or cap with an inflated cuff, a foam-filled cuff or a blocked upper airway: the person cannot breathe out (clinical convention)" },
+    { label: "Suction limits", value: "Adults: catheter under half the tube width, pressure under 200 mmHg, no longer than 15 seconds [r2]" },
     { label: "Timing", value: "Very early (within 4 days) tracheostomy did not reduce 30-day death compared with waiting beyond 10 days [r3]" }
   ],
   overview: "A tracheostomy is a surgically or percutaneously made opening into the trachea, held by a tube. It may bypass a blocked upper airway, support long ventilation, or help clear secretions.\n\nThe tube can block or move, which is a life-threatening emergency. Everyone caring for the person should know whether it is a tracheostomy or a laryngectomy, the tube type and size, cuff state and the emergency plan. National guidance gives a universal approach for first responders [r1].\n\nPhysiotherapy supports secretion clearance, lung volume, early movement, communication and the road to removing the tube, together with nursing, speech pathology, medical and respiratory colleagues. Team care is linked with shorter tube time [r4].",
@@ -97,13 +97,13 @@ export default {
   timeframes: {
     summary: "Time with a tube depends on the reason for it; many are temporary (typical ranges).",
     healing: [
-      { phase: "Fresh stoma", startDay: 0, endDay: 7, description: "Highest risk if tube dislodges; first change by an experienced clinician" },
-      { phase: "Maturing tract", startDay: 7, endDay: 21, description: "Routine changes become safer (clinical convention)" },
+      { phase: "Fresh stoma", startDay: 0, endDay: 10, description: "Highest risk if the tube comes out; reinsertion can be difficult, especially after percutaneous insertion [r13]" },
+      { phase: "Maturing tract", startDay: 10, endDay: 21, description: "Routine changes become safer (clinical convention)" },
       { phase: "Weaning and decannulation", startDay: 7, endDay: 90, description: "Varies widely with recovery" },
       { phase: "Stoma closure", startDay: 0, endDay: 14, description: "After removal, usually days to two weeks (typical)" }
     ],
     milestones: [
-      { label: "First tube change", day: 7, note: "Often around 7–10 days, per surgeon (clinical convention); initial change is addressed in consensus guidance [r7]" },
+      { label: "First tube change", day: 7, note: "Often around 7–10 days, set by the surgeon or intensivist and local policy (clinical convention); done by experienced staff [r7]" },
       { label: "Cuff deflation trials", day: 7, note: "When ventilation and secretions allow" },
       { label: "Decannulation", day: 30, note: "Highly variable" }
     ],
@@ -130,8 +130,8 @@ export default {
     neuro: ["Level of consciousness and ability to follow commands", "Swallow with speech pathology"],
     functional: ["Bed mobility, sitting and transfers with tube and circuit protected", "Walking tolerance", "Communication and self-care"],
     specialTests: [
-      { name: "Bedside safety check", purpose: "Confirm a safe airway before treating", procedure: "Check airway type, tube size, cuff, inner tube, spare tubes, suction, oxygen and emergency signage.", positive: "Any missing item: fix before treatment [r1].", refs: ["r1"] },
-      { name: "Suction catheter passage", purpose: "Check tube patency", procedure: "Pass an appropriately sized catheter through the tube.", positive: "Will not pass: possible blockage or displacement. Emergency [r1].", refs: ["r1"] },
+      { name: "Bedside safety check", purpose: "Confirm a safe airway before treating", procedure: "Check airway type, tube size, cuff, inner tube, emergency signage and the bedside kit: spare tubes (same size and one smaller), spare inner tube, tracheal dilators if local policy, suction with catheters of the right size, cuff syringe and manometer, stitch cutter and ties, oxygen with stoma and face masks, and bag-valve-mask (clinical convention).", positive: "Any missing item: fix before treatment.", refs: ["r1"] },
+      { name: "Suction catheter passage", purpose: "Check tube patency", procedure: "Remove any valve or cap and the inner tube, then pass a correctly sized catheter through the tube without force.", positive: "Will not pass: possible blockage or displacement. Emergency [r1]. A catheter that passes does not by itself prove the tube is in the trachea; check breathing and capnography (clinical convention).", refs: ["r1"] },
       { name: "Decannulation readiness", purpose: "Judge readiness to remove the tube", procedure: "Team review of consciousness, cough, secretions, swallow and airway; one trial used suction frequency with high-flow oxygen instead of a 24-hour capping trial [r8].", positive: "Readiness criteria met; monitor afterwards.", refs: ["r8"] }
     ],
     clinicalRules: [{ name: "Suction need", description: "Suction when breath sounds, visible secretions or a sawtooth ventilator trace show need [r2], not by fixed clock alone." }],
@@ -156,11 +156,15 @@ export default {
   ],
 
   redFlags: [
-    "Difficulty breathing, silent chest, cyanosis or catheter will not pass: call airway emergency help now and apply oxygen to face and stoma (only the stoma after laryngectomy) [r1].",
-    "Tube out or displaced, especially in the first week: call for help immediately; do not blindly push a tube back into a fresh stoma (clinical convention; follow local algorithm).",
-    "Bleeding from the tube or stoma, even a small amount that stops: urgent surgical review for possible vessel erosion.",
-    "Air under the skin, neck or chest swelling, or sudden pain: stop and get urgent review.",
-    "Speaking valve or cap on with distress: remove it at once and check cuff is fully deflated."
+    "Tracheostomy, breathing difficulty (follow the bedside algorithm [r1]): call airway emergency help; look, listen and feel at mouth and stoma (capnography if available); high-flow oxygen to BOTH face and stoma; remove any speaking valve or cap, then the inner tube; try a suction catheter; if it will not pass, deflate the cuff and reassess; if still not improving, remove the tracheostomy tube and give oxygen to face and stoma [r1].",
+    "Not breathing or no signs of life: call the resuscitation team and start CPR. Trained staff oxygenate by mouth and nose with the stoma covered, or through the stoma with a small mask or airway device [r1].",
+    "Laryngectomy: the neck stoma is the ONLY airway. Oxygen and breaths go to the neck (add face oxygen only while the airway type is uncertain); remove any stoma cover, button or inner tube, suction, deflate a cuff and remove a blocked tube. Do not pull out a voice prosthesis. Mouth or nose ventilation and oral intubation cannot work [r1].",
+    "Do not give forceful breaths through a tube that may be displaced: it can cause surgical emphysema and serious harm [r13].",
+    "Tube out or displaced, especially in the first 7–10 days: call for help immediately, assess breathing and give oxygen to face and stoma; do not blindly push a tube back into a fresh stoma (clinical convention; follow local algorithm).",
+    "Fresh bleeding from the tube or stoma, even a small amount that stops, or a tube that pulses: urgent surgical review. It may be a warning bleed from a tracheo-innominate artery fistula, which can happen weeks or months after insertion [r14].",
+    "Heavy bleeding: call the emergency, anaesthetic and surgical teams. Leave the tube in; trained staff over-inflate the cuff to press on the vessel while theatre is arranged [r14].",
+    "Air under the skin (crackling), neck or chest swelling, or sudden pain: stop, give no positive-pressure treatment and get urgent review for tube displacement or pneumothorax.",
+    "Speaking valve or cap on with distress: remove it at once, check the cuff and the upper airway, and escalate if breathing does not settle."
   ],
 
   management: {
@@ -168,15 +172,15 @@ export default {
     medical: [
       { name: "Emergency preparedness", description: "Bedhead sign and algorithm, spare tubes, suction and trained staff; national guidance covers tracheostomy and laryngectomy emergencies [r1].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r1"] },
       { name: "Multidisciplinary tracheostomy team", description: "Associated with shorter tracheostomy time and more speaking valve use; evidence quality low [r4,r9].", evidence: "limited", recommendation: "recommended", refs: ["r4", "r9"] },
-      { name: "Timing of tracheostomy", description: "Within 4 days did not reduce mortality or other key outcomes compared with after day 10 [r3].", evidence: "moderate", recommendation: "not-recommended", refs: ["r3"] },
+      { name: "Routine very early tracheostomy", description: "In ventilated adults expected to need at least 7 more days, tracheostomy within 4 days did not reduce mortality or other key outcomes compared with after day 10 [r3].", evidence: "moderate", recommendation: "not-recommended", refs: ["r3"] },
       { name: "Decannulation by suction need", description: "Using suction frequency with continuous high-flow oxygen shortened time to removal compared with 24-hour capping trials in conscious weaned ICU adults [r8].", evidence: "moderate", recommendation: "consider", refs: ["r8"] }
     ],
     physio: [
-      { name: "Suctioning when indicated", description: "Preoxygenate, avoid routine saline, use a catheter under half the tube width, pressure below 200 mmHg in adults, no longer than 15 seconds, and go deep only if shallow suction fails [r2].", evidence: "moderate", recommendation: "recommended", refs: ["r2"] },
+      { name: "Suctioning when indicated", description: "Preoxygenate, avoid routine saline, use a catheter under half the tube width in adults and children (under 70% in neonates), pressure below 200 mmHg in adults (below 120 mmHg in children and neonates), no longer than 15 seconds per pass, and go deep only if shallow suction fails [r2]. Shallow means about the length of the tube; on a fenestrated tube fit the non-fenestrated inner tube first (clinical convention).", evidence: "moderate", recommendation: "recommended", refs: ["r2"] },
       { name: "Humidification", description: "Heated humidifier or heat and moisture exchanger for every artificial airway; choose for the patient [r5].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r5"] },
       { name: "Early mobilisation", description: "Consensus found an endotracheal tube was not a contraindication to mobilising ventilated adults [r10]; applying this to a secured tracheostomy is clinical judgement. Screen cardiorespiratory stability and secure the airway and lines.", evidence: "expert-opinion", recommendation: "recommended", refs: ["r10"] },
-      { name: "Early cuff deflation and speaking valve", description: "A small trial restored voice about 11 days sooner with low adverse events [r11]; a review reported less aspiration with a valve [r12].", evidence: "limited", recommendation: "consider", refs: ["r11", "r12"] },
-      { name: "Airway clearance, cough assistance and lung recruitment", description: "Positioning, manual techniques, assisted cough and breath stacking as ordered; follow contraindications.", evidence: "expert-opinion", recommendation: "consider", refs: [] }
+      { name: "Early cuff deflation and speaking valve", description: "In 30 ventilated ICU adults, early cuff deflation with an in-line valve led by a speech pathologist restored voice about 11 days sooner with few adverse events [r11]; a review reported less aspiration with a valve [r12]. Needs team agreement, a patent upper airway and a fully deflated cuff; suction above the cuff and through the tube as it is deflated, and adjust the ventilator for the leak (clinical convention).", evidence: "limited", recommendation: "consider", refs: ["r11", "r12"] },
+      { name: "Airway clearance, cough assistance and lung recruitment", description: "Positioning, manual techniques, assisted cough, breath stacking and hyperinflation as ordered. No positive-pressure techniques with undrained pneumothorax, new surgical emphysema, airway bleeding or a possibly displaced tube (clinical convention).", evidence: "expert-opinion", recommendation: "consider", refs: [] }
     ],
     education: [
       "Know whether it is a tracheostomy or laryngectomy and tell every carer.",
@@ -204,7 +208,7 @@ export default {
       {
         name: "Early mobility", timeframe: "When stable",
         goals: ["Sit, stand and walk safely", "Protect airway and lines"],
-        precautions: ["One person guards tube and circuit", "Portable oxygen and suction with you"],
+        precautions: ["One person guards tube and circuit", "Portable oxygen, suction and emergency tracheostomy kit with you; check tube security and cuff pressure before and after"],
         exercises: [
           { name: "Edge-of-bed sitting", dosage: "5–15 minutes, once or twice daily", figure: { pose: "ex-edge-sit-balance" } },
           { name: "Sit-to-stand", dosage: "2–3 × 5", figure: { pose: "ex-sit-to-stand" } },
@@ -215,7 +219,7 @@ export default {
       {
         name: "Weaning and voice", timeframe: "Cuff deflation onwards",
         goals: ["Use the upper airway", "Restore voice and swallow safely", "Build breathing strength"],
-        precautions: ["Cuff fully deflated before any valve or cap", "Stop if distress, stridor or aspiration signs"],
+        precautions: ["Cuff fully deflated and upper airway patent before any valve or cap; never with a foam-filled cuff", "Stop if distress, stridor or aspiration signs"],
         exercises: [
           { name: "Speaking valve practice", dosage: "Minutes at first, lengthened as tolerated", figure: { pose: "sit" } },
           { name: "Inspiratory muscle training if ordered", dosage: "Common convention: 5 sets of 6 breaths daily at a tolerable load", figure: { pose: "ex-imt" } },
@@ -239,29 +243,31 @@ export default {
 
   returnToSport: { criteria: ["Airway stable and team cleared", "Fitness meets the task", "Knows emergency plan"], tests: ["6-minute walk test", "Cough peak flow"] },
   prognosis: "Depends on the reason for the tube. Many are removed once the person can protect the airway and clear secretions. Some need it long term, and a few develop airway narrowing or swallowing problems (clinical convention).",
-  prevention: ["Humidify", "Check cuff pressure regularly and keep it in the local range (commonly 20–30 cmH2O, convention)", "Secure the tube and support ventilator tubing", "Use a team plan and regular checks"],
-  clinicalPearls: ["A valve with an inflated cuff means the person cannot breathe out: check before you fit it.", "Silent aspiration is common, so a quiet swallow is not proof of safety [r6].", "Ask first: tracheostomy or laryngectomy?", "If the suction catheter will not pass, treat as an emergency, not as a secretion problem."],
+  prevention: ["Humidify", "Check cuff pressure with a manometer, not by feel, and keep it in the local range (commonly 20–30 cmH2O, convention); a leak needing ever more air needs medical review", "Secure the tube and support ventilator tubing", "Use a team plan and regular checks"],
+  clinicalPearls: ["A valve with an inflated cuff means the person cannot breathe out: check before you fit it.", "Silent aspiration is common, so a quiet swallow is not proof of safety [r6].", "Ask first: tracheostomy or laryngectomy? If unsure, give oxygen to both face and neck [r1].", "If the suction catheter will not pass, treat as an emergency, not as a secretion problem."],
   related: ["mechanical-ventilation-weaning", "acute-respiratory-failure", "icu-acquired-weakness", "post-intensive-care-syndrome", "aspiration-pneumonia"],
 
   safety: {
     beforeTreatment: [
       "Confirm tracheostomy versus laryngectomy and check the bedhead sign and emergency algorithm [r1]",
       "Tube type, size, cuff state and pressure, inner tube, insertion date and whether the first change has happened",
-      "Emergency kit at hand: spare tubes (same and smaller), suction, oxygen and help nearby (clinical convention)",
+      "Emergency kit at the bedside and on every transfer: spare tubes (same size and one smaller), spare inner tube, tracheal dilators if local policy, suction and catheters, cuff syringe and manometer, oxygen for face and stoma, bag-valve-mask, bedhead sign; know how to call airway help (clinical convention)",
+      "Tube position and ties secure; capnography for ventilated patients [r10]",
       "Observations, ventilator or oxygen settings, bleeding, recent tube problems",
       "Cuff and speaking valve orders, swallow and weaning plan, spinal or neck precautions"
     ],
     stopCriteria: [
-      "Catheter will not pass, stridor, silent chest or sudden distress: stop and call an airway emergency [r1]",
-      "Tube moved, bleeding or swelling around neck: stop and call for help",
+      "Catheter will not pass, stridor, silent chest, sudden voice through an inflated cuff, or sudden distress: stop, call an airway emergency and start the algorithm [r1]",
+      "Tube moved, fresh bleeding, or swelling or crackling around the neck: stop and call for help",
       "SpO2 below the prescribed target or below 90%, or rising heart or breathing rate that does not settle (clinical convention; follow local policy)",
-      "Distress with a speaking valve or cap: remove it and deflate the cuff",
+      "Distress with a speaking valve or cap: remove it at once, check the cuff is down and call for help if it does not settle",
       "During suction: bradycardia, significant desaturation or bleeding: withdraw and oxygenate (clinical convention)"
     ],
     precautions: [
-      "Never fit a valve or cap with an inflated cuff (clinical convention)",
+      "Never fit a valve or cap with an inflated or foam-filled cuff, upper airway obstruction or after laryngectomy (clinical convention)",
       "Suction only when indicated and within adult limits [r2]",
       "First tube change and replacing a fresh tube are for experienced staff [r7]",
+      "No positive-pressure treatment with surgical emphysema, undrained pneumothorax or airway bleeding (clinical convention)",
       "Laryngectomy stoma is the only airway: oxygen and ventilation go to the stoma",
       "Protect the tube and circuit during turning and mobilising"
     ]
@@ -279,7 +285,9 @@ export default {
     { id: "r9", citation: "Ninan A, Grubb LM, Brenner MJ, Pandian V. Effectiveness of interprofessional tracheostomy teams: a systematic review. J Clin Nurs. 2023;32(19-20):6967-6986.", pmid: "37395139", doi: "10.1111/jocn.16815", type: "systematic-review", year: 2023 },
     { id: "r10", citation: "Hodgson CL, Stiller K, Needham DM, et al. Expert consensus and recommendations on safety criteria for active mobilization of mechanically ventilated critically ill adults. Crit Care. 2014;18(6):658.", pmid: "25475522", doi: "10.1186/s13054-014-0658-y", type: "consensus-statement", year: 2014 },
     { id: "r11", citation: "Freeman-Sanderson AL, Togher L, Elkins MR, Phipps PR. Return of voice for ventilated tracheostomy patients in ICU: a randomized controlled trial of early-targeted intervention. Crit Care Med. 2016;44(6):1075-1081.", pmid: "26855430", doi: "10.1097/CCM.0000000000001610", type: "rct", year: 2016 },
-    { id: "r12", citation: "O'Connor LR, Morris NR, Paratz J. Physiological and clinical outcomes associated with use of one-way speaking valves on tracheostomised patients: a systematic review. Heart Lung. 2019;48(4):356-364.", pmid: "30573194", doi: "10.1016/j.hrtlng.2018.11.006", type: "meta-analysis", year: 2019 }
+    { id: "r12", citation: "O'Connor LR, Morris NR, Paratz J. Physiological and clinical outcomes associated with use of one-way speaking valves on tracheostomised patients: a systematic review. Heart Lung. 2019;48(4):356-364.", pmid: "30573194", doi: "10.1016/j.hrtlng.2018.11.006", type: "meta-analysis", year: 2019 },
+    { id: "r13", citation: "Graham JM, Fisher CM, Cameron TS, et al. Emergency tracheostomy management cognitive aid. Anaesth Intensive Care. 2021;49(3):227-231.", pmid: "33887975", doi: "10.1177/0310057X21989722", type: "other", year: 2021 },
+    { id: "r14", citation: "Joshi KD, Singh A, Singh DK, et al. Tracheo-innominate artery fistula: a systematic review of diagnostic and management strategies. Otolaryngol Head Neck Surg. 2025;173(4):824-839.", pmid: "40504067", doi: "10.1002/ohn.1333", type: "systematic-review", year: 2025 }
   ],
 
   animation: {

@@ -14,7 +14,7 @@ export default {
   keyFacts: [
     { label: "Main cause", value: "Respiratory syncytial virus (RSV) is the commonest cause of acute lower respiratory infection in young children [r1]" },
     { label: "Key test", value: "Clinical diagnosis from history and examination; routine tests are not usually needed (clinical convention)" },
-    { label: "Physiotherapy", value: "Conventional and forced expiratory chest physiotherapy give no benefit; forced techniques can harm [r2]" },
+    { label: "Physiotherapy", value: "Not used routinely [r6]: conventional and forced expiratory techniques give no benefit, and forced techniques can harm [r2]" },
     { label: "Prevention", value: "Infant nirsevimab and maternal RSV vaccination reduce RSV illness [r3,r4]" },
     { label: "Typical recovery", value: "Breathing improves over about a week; cough can last weeks (clinical convention)" }
   ],
@@ -23,8 +23,8 @@ export default {
   epidemiology: {
     text: "In 2019, infants aged 0–6 months accounted for an estimated 1.4 million RSV-associated acute lower respiratory infection admissions worldwide [r1].",
     riskFactors: {
-      intrinsic: ["Very young age, especially under about 3 months", "Preterm birth, chronic lung disease, significant congenital heart disease, immunodeficiency or neuromuscular disease (widely listed risk factors for severe illness)"],
-      extrinsic: ["Exposure to tobacco smoke (modifiable)", "Crowding, childcare attendance and older siblings during the season", "Lack of breastfeeding (modifiable where feasible)"]
+      intrinsic: ["Younger age: risk of severe illness rises the younger the infant [r6]", "Preterm birth, chronic lung disease, congenital heart disease, chronic neurological conditions, trisomy 21 or faltering growth [r6]; immunodeficiency (clinical convention)"],
+      extrinsic: ["Tobacco smoke exposure before or after birth (modifiable) [r6]", "Crowding, childcare attendance and older siblings during the season (clinical convention)", "Less breastfeeding (modifiable where feasible) [r6]", "Economic disadvantage; Aboriginal, Torres Strait Islander and Māori infants also have higher rates of severe outcomes, reflecting inequity rather than ethnicity itself [r6]"]
     }
   },
 
@@ -119,16 +119,16 @@ export default {
     neuro: ["Alertness, tone and responsiveness; new lethargy is a warning sign"],
     functional: ["Feeding without desaturation or distress", "Tolerance of handling and settling"],
     specialTests: [
-      { name: "Continuous or spot pulse oximetry", purpose: "Detect hypoxaemia", procedure: "Appropriate infant probe on foot or hand with a good trace, awake and asleep as ordered.", positive: "Persistent values below the local target; a 90% target was equivalent to 94% in admitted infants aged 6 weeks to 12 months [r10].", refs: ["r10"] }
+      { name: "Continuous or spot pulse oximetry", purpose: "Detect hypoxaemia", procedure: "Appropriate infant probe on foot or hand with a good trace, awake and asleep as ordered.", positive: "SpO2 persistently below 90% at 6 weeks or older, or below 92% under 6 weeks or with an underlying health condition [r6]. Continuous oximetry is not routine for non-hypoxaemic infants who are not at risk of apnoea [r6].", refs: ["r6"] }
     ],
     clinicalRules: [{ name: "Local bronchiolitis pathway", description: "Severity, admission and discharge criteria follow local or national guidance such as the Australasian guideline [r6]." }],
     outcomeMeasures: [
-      { name: "Clinical severity score (for example Wang score)", use: "Trend in breathing effort, rate and wheeze" },
+      { name: "Serial observations of breathing effort, rate, SpO2 and alertness", use: "Trend; formal severity scores are not routinely used to predict admission or length of stay [r6]" },
       { name: "Feeding volume and wet nappies", use: "Hydration and readiness for discharge" }
     ],
     imaging: [
-      { modality: "Chest radiograph", indication: "Not routine; atypical features or severe deterioration", findings: "Hyperinflation and patchy atelectasis" },
-      { modality: "Viral testing", indication: "Infection control or cohorting per local policy", findings: "RSV or other virus" }
+      { modality: "Chest radiograph", indication: "Not routine; unexpected deterioration or an atypical course [r6]", findings: "Hyperinflation and patchy atelectasis" },
+      { modality: "Viral testing", indication: "Not routine, including solely for cohorting [r6]", findings: "RSV or other virus" }
     ]
   },
 
@@ -142,28 +142,28 @@ export default {
   redFlags: [
     "Apnoea, cyanosis or floppiness: call for emergency help (ambulance or paediatric rapid response) immediately",
     "Grunting, severe recession, exhaustion or falling responsiveness: escalate urgently",
-    "Feeding well below usual (commonly under about half) or no wet nappy for many hours: medical review the same day (convention)",
-    "Oxygen saturation persistently below the local target: escalate",
-    "Age under about 3 months, prematurity or heart or lung disease: lower threshold for hospital review"
+    "Feeding under about half of usual, or wet nappies well down (under half of usual) [r6]: medical review the same day; no wet nappy for many hours is urgent (clinical convention)",
+    "SpO2 persistently below 90% (6 weeks or older) or below 92% (under 6 weeks or with an underlying condition) [r6]: escalate",
+    "Age under about 3 months, prematurity or heart, lung or neurological disease: lower threshold for hospital review [r6]"
   ],
 
   management: {
     principles: "Support breathing, oxygen and hydration while the virus runs its course, disturb the infant as little as practical, and give the family clear safety-net advice. Physiotherapy is not a routine treatment. Where a child has another reason for clearance, such as a neuromuscular disorder, decide individually with the paediatric team.",
     medical: [
-      { name: "Supportive care: oxygen, fluids and feeding support", description: "Small frequent feeds, nasogastric or intravenous fluids if needed, gentle nasal saline or superficial suction for a blocked nose.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
-      { name: "Oxygen saturation target of 90% or above", description: "As safe and effective as 94% or above in admitted infants aged 6 weeks to 12 months [r10]; local targets may differ.", evidence: "moderate", recommendation: "consider", refs: ["r10"] },
-      { name: "High-flow nasal cannula", description: "In infants needing oxygen outside ICU, escalation was less frequent (12% vs 23%), with no difference in length of stay [r11].", evidence: "moderate", recommendation: "consider", refs: ["r11"] },
+      { name: "Supportive care: oxygen, fluids and feeding support", description: "Small frequent feeds, and nasogastric or intravenous fluids if the infant cannot stay hydrated. Nasal suction and saline are not routine: superficial suction if upper airway secretions cause distress or feeding difficulty, a trial of saline at feeds if intake is reduced, and no routine deep suction [r6].", evidence: "limited", recommendation: "recommended", refs: ["r6"] },
+      { name: "Age-specific oxygen thresholds", description: "Consider oxygen when SpO2 is persistently below 90% at 6 weeks or older, or below 92% under 6 weeks or with an underlying health condition [r6]. A 90% target was equivalent to 94% in admitted infants aged 6 weeks to 12 months [r10]; do not apply 90% to younger or higher-risk infants.", evidence: "moderate", recommendation: "recommended", refs: ["r6", "r10"] },
+      { name: "High-flow nasal cannula", description: "In infants needing oxygen outside ICU, escalation was less frequent (12% vs 23%), with no difference in length of stay [r11]. The Australasian guideline does not advise it first line: consider after low-flow oxygen fails or in severe disease [r6].", evidence: "moderate", recommendation: "consider", refs: ["r11", "r6"] },
       { name: "CPAP", description: "Lowers respiratory rate; effect on need for mechanical ventilation is uncertain [r12].", evidence: "limited", recommendation: "consider", refs: ["r12"] },
-      { name: "Bronchodilators such as salbutamol", description: "Do not improve saturation, admission or length of stay and have adverse effects [r13].", evidence: "moderate", recommendation: "not-recommended", refs: ["r13"] },
-      { name: "Glucocorticoids", description: "No clinically relevant effect on admission or length of stay [r14].", evidence: "moderate", recommendation: "not-recommended", refs: ["r14"] },
-      { name: "Nebulised hypertonic saline", description: "May slightly shorten hospital stay; certainty is low to very low and practice varies [r8].", evidence: "limited", recommendation: "consider", refs: ["r8"] },
-      { name: "Antibiotics", description: "Not for viral illness without evidence of bacterial infection.", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
+      { name: "Bronchodilators such as salbutamol, and adrenaline", description: "Bronchodilators do not improve saturation, admission or length of stay and have adverse effects [r13]. The Australasian guideline advises against salbutamol and adrenaline [r6].", evidence: "strong", recommendation: "not-recommended", refs: ["r13", "r6"] },
+      { name: "Glucocorticoids", description: "No clinically relevant effect on admission or length of stay [r14]; the guideline advises against them, with specialist exceptions (SARS-CoV-2 co-infection, severe illness in ICU) [r6].", evidence: "moderate", recommendation: "not-recommended", refs: ["r14", "r6"] },
+      { name: "Nebulised hypertonic saline", description: "May slightly shorten hospital stay, with low-certainty evidence [r8]. The Australasian guideline advises against routine use outside a trial [r6]; practice differs between countries.", evidence: "limited", recommendation: "not-recommended", refs: ["r8", "r6"] },
+      { name: "Antibiotics", description: "Not routinely used for viral illness without evidence of bacterial infection [r6].", evidence: "moderate", recommendation: "not-recommended", refs: ["r6"] }
     ],
     physio: [
-      { name: "Conventional chest physiotherapy (percussion, vibration, postural drainage)", description: "No effect on severity, oxygen need or length of stay [r2].", evidence: "strong", recommendation: "not-recommended", refs: ["r2"] },
+      { name: "Conventional chest physiotherapy (percussion, vibration, postural drainage)", description: "No effect on severity, oxygen need or length of stay [r2]. The Australasian guideline advises against routine chest physiotherapy [r6].", evidence: "strong", recommendation: "not-recommended", refs: ["r2", "r6"] },
       { name: "Forced expiratory techniques with assisted cough", description: "No effect on recovery, with harms: more vomiting and transient respiratory instability during treatment [r2,r5].", evidence: "strong", recommendation: "not-recommended", refs: ["r2", "r5"] },
       { name: "Slow expiratory techniques", description: "May give mild to moderate improvement in severity score (low certainty), without shorter stay in most trials [r2]. Not routine; only under local protocol.", evidence: "limited", recommendation: "not-recommended", refs: ["r2"] },
-      { name: "Positioning, comfort and minimal handling", description: "Head-up or held upright when awake and monitored; cluster care to protect rest.", evidence: "expert-opinion", recommendation: "consider", refs: [] },
+      { name: "Positioning, comfort and minimal handling", description: "Held upright or head-up when awake and watched; cluster care to protect rest. For sleep, flat on the back on a firm, non-inclined surface [r15].", evidence: "expert-opinion", recommendation: "consider", refs: ["r15"] },
       { name: "Parent education and safety-netting", description: "Teach feeding, breathing warning signs, smoke avoidance and safe sleep.", evidence: "expert-opinion", recommendation: "recommended", refs: [] }
     ],
     education: [
@@ -171,7 +171,7 @@ export default {
       "Offer smaller feeds more often and watch wet nappies.",
       "Call emergency services if your baby pauses breathing, turns blue or grey, or is floppy.",
       "Keep your home and car smoke-free.",
-      "Always put your baby to sleep on their back, even when unwell."
+      "Always put your baby to sleep on their back on a firm, flat surface, even when unwell; do not prop them on pillows or an incline [r15]."
     ]
   },
 
@@ -186,7 +186,7 @@ export default {
         exercises: [
           { name: "Cluster care", dosage: "Group observations and care, then allow rest", cues: "Watch monitor and breathing throughout" },
           { name: "Supervised upright holding when awake", dosage: "As comfortable, with monitoring", cues: "Keep the airway straight; avoid chin on chest" },
-          { name: "Nasal clearing before feeds (nursing or parent, as trained)", dosage: "Saline and gentle superficial suction as needed", cues: "Avoid repeated deep suction" }
+          { name: "Nasal clearing before feeds (nursing or parent, as trained)", dosage: "Superficial suction or saline only if secretions cause distress or feeding difficulty [r6]", cues: "No routine deep suction [r6]" }
         ],
         progressionCriteria: ["Work of breathing easing", "Saturation at target without escalating support"]
       },
@@ -223,7 +223,7 @@ export default {
   },
 
   prognosis: "Most infants recover fully. A small proportion, especially the very young or those with other conditions, need breathing support. Some have recurrent wheeze later.",
-  prevention: ["Nirsevimab before the RSV season in eligible infants: 74.5% efficacy against medically attended RSV lower respiratory infection [r3]", "Maternal RSV prefusion F vaccination: 81.8% efficacy against severe illness in infants to 90 days [r4]", "Hand hygiene, keeping unwell contacts away, smoke-free homes and breastfeeding where possible"],
+  prevention: ["Nirsevimab before the RSV season in eligible infants: 74.5% efficacy against medically attended RSV lower respiratory infection in healthy late-preterm and term infants [r3]; eligibility follows national programmes [r6]", "Maternal RSV prefusion F vaccination: 81.8% efficacy against severe illness in infants to 90 days [r4]", "Hand hygiene, keeping unwell contacts away, smoke-free homes and breastfeeding where possible"],
   clinicalPearls: [
     "Watch and count from across the cot before you touch.",
     "The best chest physiotherapy in routine bronchiolitis is usually none [r2].",
@@ -242,15 +242,16 @@ export default {
       "Infection control precautions: contact and droplet precautions, hand hygiene, cohorting"
     ],
     stopCriteria: [
-      "Apnoea, bradycardia or colour change: stop, stimulate per basic life support training and call for emergency help",
+      "Apnoea, bradycardia or colour change: stop, respond as trained in paediatric basic life support and call for emergency help",
       "Desaturation below the local target that does not recover promptly (clinical convention; follow local policy)",
       "Increasing recession, grunting, exhaustion or marked distress",
       "Vomiting, coughing with choking or risk of aspiration"
     ],
     precautions: [
       "No routine percussion, vibration, postural drainage, forced expiration or provoked cough [r2,r5]",
-      "No head-down positioning",
-      "Supine for sleep; prone or side positioning only under continuous monitoring in hospital",
+      "No head-down positioning (clinical convention)",
+      "No routine deep nasal suction [r6]",
+      "Supine for sleep on a flat, firm surface [r15]; prone or side positioning only for a clinical reason under continuous monitoring in hospital (clinical convention)",
       "Extra caution in preterm infants: rib fragility and reflux",
       "Minimise handling of very unwell infants"
     ]
@@ -262,7 +263,7 @@ export default {
     { id: "r3", citation: "Hammitt LL, Dagan R, Yuan Y, et al. Nirsevimab for Prevention of RSV in Healthy Late-Preterm and Term Infants. N Engl J Med. 2022;386(9):837-846.", pmid: "35235726", doi: "10.1056/NEJMoa2110275", type: "rct", year: 2022 },
     { id: "r4", citation: "Kampmann B, Madhi SA, Munjal I, et al. Bivalent Prefusion F Vaccine in Pregnancy to Prevent RSV Illness in Infants. N Engl J Med. 2023;388(16):1451-1464.", pmid: "37018474", doi: "10.1056/NEJMoa2216480", type: "rct", year: 2023 },
     { id: "r5", citation: "Gajdos V, Katsahian S, Beydon N, et al. Effectiveness of chest physiotherapy in infants hospitalized with acute bronchiolitis: a multicenter, randomized, controlled trial. PLoS Med. 2010;7(9):e1000345.", pmid: "20927359", doi: "10.1371/journal.pmed.1000345", type: "rct", year: 2010 },
-    { id: "r6", citation: "O'Brien S, Borland ML, Cotterell E, et al. Australasian bronchiolitis guideline. J Paediatr Child Health. 2019;55(1):42-53.", pmid: "30009459", doi: "10.1111/jpc.14104", type: "clinical-practice-guideline", year: 2019 },
+    { id: "r6", citation: "Borland ML, Loveys K, Babl FE, et al. Australasian Bronchiolitis Guideline: 2025 Update. J Paediatr Child Health. 2025;61(8):1197-1215.", pmid: "40685806", doi: "10.1111/jpc.70144", type: "clinical-practice-guideline", year: 2025 },
     { id: "r7", citation: "Ralston SL, Lieberthal AS, Meissner HC, et al. Clinical practice guideline: the diagnosis, management, and prevention of bronchiolitis. Pediatrics. 2014;134(5):e1474-502.", pmid: "25349312", doi: "10.1542/peds.2014-2742", type: "clinical-practice-guideline", year: 2014 },
     { id: "r8", citation: "Zhang L, Mendoza-Sassi RA, Wainwright CE, et al. Nebulised hypertonic saline solution for acute bronchiolitis in infants. Cochrane Database Syst Rev. 2023;4(4):CD006458.", pmid: "37014057", doi: "10.1002/14651858.CD006458.pub5", type: "systematic-review", year: 2023 },
     { id: "r9", citation: "Combret Y, Prieur G, LE Roux P, et al. Non-invasive ventilation improves respiratory distress in children with acute viral bronchiolitis: a systematic review. Minerva Anestesiol. 2017;83(6):624-637.", pmid: "28192893", doi: "10.23736/S0375-9393.17.11708-6", type: "systematic-review", year: 2017 },
@@ -270,7 +271,8 @@ export default {
     { id: "r11", citation: "Franklin D, Babl FE, Schlapbach LJ, et al. A Randomized Trial of High-Flow Oxygen Therapy in Infants with Bronchiolitis. N Engl J Med. 2018;378(12):1121-1131.", pmid: "29562151", doi: "10.1056/NEJMoa1714855", type: "rct", year: 2018 },
     { id: "r12", citation: "Jat KR, Dsouza JM, Mathew JL. Continuous positive airway pressure (CPAP) for acute bronchiolitis in children. Cochrane Database Syst Rev. 2022;4(4):CD010473.", pmid: "35377462", doi: "10.1002/14651858.CD010473.pub4", type: "systematic-review", year: 2022 },
     { id: "r13", citation: "Gadomski AM, Scribani MB. Bronchodilators for bronchiolitis. Cochrane Database Syst Rev. 2014;2014(6):CD001266.", pmid: "24937099", doi: "10.1002/14651858.CD001266.pub4", type: "meta-analysis", year: 2014 },
-    { id: "r14", citation: "Fernandes RM, Bialy LM, Vandermeer B, et al. Glucocorticoids for acute viral bronchiolitis in infants and young children. Cochrane Database Syst Rev. 2013;2013(6):CD004878.", pmid: "23733383", doi: "10.1002/14651858.CD004878.pub4", type: "meta-analysis", year: 2013 }
+    { id: "r14", citation: "Fernandes RM, Bialy LM, Vandermeer B, et al. Glucocorticoids for acute viral bronchiolitis in infants and young children. Cochrane Database Syst Rev. 2013;2013(6):CD004878.", pmid: "23733383", doi: "10.1002/14651858.CD004878.pub4", type: "meta-analysis", year: 2013 },
+    { id: "r15", citation: "Moon RY, Carlin RF, Hand I, et al. Sleep-Related Infant Deaths: Updated 2022 Recommendations for Reducing Infant Deaths in the Sleep Environment. Pediatrics. 2022;150(1):e2022057990.", pmid: "35726558", doi: "10.1542/peds.2022-057990", type: "clinical-practice-guideline", year: 2022 }
   ],
   animation: {
     title: "How bronchiolitis narrows an infant's airways",

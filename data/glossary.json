@@ -1,5 +1,20 @@
 [
  {
+  "id": "active-cycle-of-breathing-techniques",
+  "term": "Active cycle of breathing techniques",
+  "aka": [
+   "ACBT"
+  ],
+  "definition": "A repeating sequence of relaxed breathing, deep breaths and huffing used to clear mucus.",
+  "category": "heart-lung",
+  "seeAlso": [
+   "bronchiectasis",
+   "cystic-fibrosis",
+   "copd",
+   "pneumonia"
+  ]
+ },
+ {
   "id": "acute-chronic-workload-ratio",
   "term": "Acute:chronic workload ratio",
   "aka": [
@@ -9,12 +24,76 @@
   "category": "rehab"
  },
  {
+  "id": "airway-clearance-techniques",
+  "term": "Airway clearance techniques",
+  "aka": [
+   "chest physiotherapy",
+   "ACT"
+  ],
+  "definition": "Breathing techniques, positions and devices that help move mucus out of the lungs.",
+  "category": "heart-lung",
+  "seeAlso": [
+   "bronchiectasis",
+   "cystic-fibrosis",
+   "copd"
+  ]
+ },
+ {
+  "id": "ais-grade",
+  "term": "AIS grade",
+  "aka": [
+   "ASIA Impairment Scale"
+  ],
+  "definition": "The American Spinal Injury Association Impairment Scale, which grades spinal cord injury from A (complete) to E (normal) using a standard examination of movement and sensation.",
+  "category": "neuro",
+  "seeAlso": [
+   "spinal-cord-injury"
+  ]
+ },
+ {
   "id": "allodynia",
   "term": "Allodynia",
   "definition": "Pain from a stimulus that does not normally provoke pain, such as light touch.",
   "category": "pain",
   "seeAlso": [
    "complex-regional-pain-syndrome"
+  ]
+ },
+ {
+  "id": "anastomosis",
+  "term": "Anastomosis",
+  "definition": "A surgical join between two tubes, such as two ends of bowel or two blood vessels.",
+  "category": "hospital",
+  "seeAlso": [
+   "abdominal-surgery-recovery",
+   "organ-transplant"
+  ]
+ },
+ {
+  "id": "angina",
+  "term": "Angina",
+  "aka": [
+   "angina pectoris"
+  ],
+  "definition": "Chest pain, pressure or discomfort caused by the heart muscle not getting enough oxygen.",
+  "category": "heart-lung",
+  "seeAlso": [
+   "stable-coronary-artery-disease",
+   "acute-coronary-syndrome"
+  ]
+ },
+ {
+  "id": "ankle-brachial-index",
+  "term": "Ankle-brachial index",
+  "aka": [
+   "ABI"
+  ],
+  "definition": "Ankle systolic blood pressure divided by arm systolic blood pressure, used to check for peripheral arterial disease and before applying compression.",
+  "category": "heart-lung",
+  "seeAlso": [
+   "peripheral-arterial-disease",
+   "diabetic-foot-disease",
+   "chronic-venous-insufficiency"
   ]
  },
  {
@@ -38,6 +117,33 @@
   "seeAlso": [
    "acl-rupture",
    "lateral-ankle-sprain"
+  ]
+ },
+ {
+  "id": "anticoagulation",
+  "term": "Anticoagulation",
+  "aka": [
+   "blood thinner",
+   "anticoagulant"
+  ],
+  "definition": "Medicine that reduces blood clotting, used to prevent or treat thrombosis. It raises the risk of bleeding.",
+  "category": "heart-lung",
+  "seeAlso": [
+   "deep-vein-thrombosis",
+   "pulmonary-embolism",
+   "atrial-fibrillation"
+  ]
+ },
+ {
+  "id": "aphasia",
+  "term": "Aphasia",
+  "aka": [
+   "dysphasia"
+  ],
+  "definition": "A language disorder after brain injury that affects speaking, understanding, reading or writing.",
+  "category": "neuro",
+  "seeAlso": [
+   "ischaemic-stroke"
   ]
  },
  {
@@ -71,6 +177,46 @@
   "seeAlso": [
    "anterior-shoulder-dislocation",
    "patellar-dislocation"
+  ]
+ },
+ {
+  "id": "apraxia",
+  "term": "Apraxia",
+  "aka": [
+   "dyspraxia"
+  ],
+  "definition": "Difficulty planning and carrying out learned movements that is not explained by weakness, sensory loss or poor understanding.",
+  "category": "neuro",
+  "seeAlso": [
+   "dementia",
+   "atypical-parkinsonism"
+  ]
+ },
+ {
+  "id": "arrhythmia",
+  "term": "Arrhythmia",
+  "aka": [
+   "dysrhythmia"
+  ],
+  "definition": "An abnormal heart rhythm: too fast, too slow or irregular.",
+  "category": "heart-lung",
+  "seeAlso": [
+   "atrial-fibrillation",
+   "pacemaker-icd",
+   "cardiac-arrest"
+  ]
+ },
+ {
+  "id": "arterial-blood-gas",
+  "term": "Arterial blood gas",
+  "aka": [
+   "ABG"
+  ],
+  "definition": "A blood test from an artery that measures oxygen, carbon dioxide and acid-base balance.",
+  "category": "heart-lung",
+  "seeAlso": [
+   "acute-respiratory-failure",
+   "copd"
   ]
  },
  {
@@ -110,6 +256,40 @@
   ]
  },
  {
+  "id": "ataxia",
+  "term": "Ataxia",
+  "definition": "Poorly coordinated, unsteady movement, often from a problem with the cerebellum or with position sense.",
+  "category": "neuro",
+  "seeAlso": [
+   "cerebellar-ataxia",
+   "multiple-sclerosis",
+   "ischaemic-stroke"
+  ]
+ },
+ {
+  "id": "atelectasis",
+  "term": "Atelectasis",
+  "aka": [
+   "lung collapse"
+  ],
+  "definition": "Collapse or incomplete inflation of part of the lung, common after surgery and with shallow breathing or blocked airways.",
+  "category": "heart-lung",
+  "seeAlso": [
+   "atelectasis",
+   "postoperative-pulmonary-complications"
+  ]
+ },
+ {
+  "id": "autonomic-dysreflexia",
+  "term": "Autonomic dysreflexia",
+  "definition": "A sudden, dangerous rise in blood pressure in people with a higher-level spinal cord injury, set off by something below the injury such as a full bladder. It is a medical emergency.",
+  "category": "neuro",
+  "seeAlso": [
+   "spinal-cord-injury",
+   "transverse-myelitis"
+  ]
+ },
+ {
   "id": "avulsion-fracture",
   "term": "Avulsion fracture",
   "definition": "A fracture in which a fragment of bone is pulled away at the attachment of a tendon or ligament. It is common at apophyses in adolescents.",
@@ -118,6 +298,18 @@
    "pelvic-apophyseal-avulsion",
    "proximal-hamstring-avulsion",
    "fifth-metatarsal-fracture"
+  ]
+ },
+ {
+  "id": "axillary-web-syndrome",
+  "term": "Axillary web syndrome",
+  "aka": [
+   "cording"
+  ],
+  "definition": "Tight, cord-like bands under the skin of the armpit or arm after lymph node surgery, which can limit shoulder movement.",
+  "category": "hospital",
+  "seeAlso": [
+   "breast-cancer-surgery"
   ]
  },
  {
@@ -196,6 +388,21 @@
   ]
  },
  {
+  "id": "borg-rating-of-perceived-exertion",
+  "term": "Borg rating of perceived exertion",
+  "aka": [
+   "RPE",
+   "Borg scale"
+  ],
+  "definition": "A scale on which a person rates how hard an activity feels, used to set and monitor exercise intensity.",
+  "category": "heart-lung",
+  "seeAlso": [
+   "copd",
+   "interstitial-lung-disease",
+   "valvular-heart-disease"
+  ]
+ },
+ {
   "id": "brachial-plexus",
   "term": "Brachial plexus",
   "definition": "The network of nerves formed from the C5–T1 nerve roots that supplies the upper limb.",
@@ -203,6 +410,29 @@
   "seeAlso": [
    "stinger-burner",
    "thoracic-outlet-syndrome"
+  ]
+ },
+ {
+  "id": "bradykinesia",
+  "term": "Bradykinesia",
+  "definition": "Slowness of movement, with movements that become smaller or fade with repetition.",
+  "category": "neuro",
+  "seeAlso": [
+   "parkinsons-disease"
+  ]
+ },
+ {
+  "id": "bulbar-weakness",
+  "term": "Bulbar weakness",
+  "aka": [
+   "bulbar symptoms"
+  ],
+  "definition": "Weakness of the muscles for speech and swallowing supplied from the lower brainstem.",
+  "category": "neuro",
+  "seeAlso": [
+   "motor-neurone-disease",
+   "myasthenia-gravis",
+   "guillain-barre-syndrome"
   ]
  },
  {
@@ -240,6 +470,19 @@
   ]
  },
  {
+  "id": "cam-icu",
+  "term": "CAM-ICU",
+  "aka": [
+   "Confusion Assessment Method for the ICU"
+  ],
+  "definition": "A brief bedside test for delirium in people in intensive care, including those who cannot speak.",
+  "category": "hospital",
+  "seeAlso": [
+   "delirium",
+   "cardiac-surgery"
+  ]
+ },
+ {
   "id": "cam-morphology",
   "term": "Cam morphology",
   "aka": [
@@ -250,6 +493,17 @@
   "seeAlso": [
    "fai-syndrome",
    "hip-labral-tear"
+  ]
+ },
+ {
+  "id": "cardiac-rehabilitation",
+  "term": "Cardiac rehabilitation",
+  "definition": "A supervised programme of exercise, education and risk-factor support for people with heart disease or after heart procedures.",
+  "category": "heart-lung",
+  "seeAlso": [
+   "acute-coronary-syndrome",
+   "cardiac-surgery",
+   "heart-failure"
   ]
  },
  {
@@ -278,6 +532,19 @@
   ]
  },
  {
+  "id": "charcot-foot",
+  "term": "Charcot foot",
+  "aka": [
+   "Charcot neuro-osteoarthropathy"
+  ],
+  "definition": "Damage to the bones and joints of a foot with nerve loss, often first showing as a warm, swollen, red foot. It needs urgent offloading and specialist care.",
+  "category": "hospital",
+  "seeAlso": [
+   "diabetic-foot-disease",
+   "diabetic-peripheral-neuropathy"
+  ]
+ },
+ {
   "id": "clinical-decision-rule",
   "term": "Clinical decision rule",
   "aka": [
@@ -298,6 +565,16 @@
   ],
   "definition": "A set of recommendations developed from a systematic review of the evidence to help practitioners and patients make decisions about care.",
   "category": "evidence"
+ },
+ {
+  "id": "clonus",
+  "term": "Clonus",
+  "definition": "Rhythmic, repeated muscle contractions set off by a quick stretch; a sign of upper motor neuron damage.",
+  "category": "neuro",
+  "seeAlso": [
+   "multiple-sclerosis",
+   "traumatic-brain-injury"
+  ]
  },
  {
   "id": "closed-kinetic-chain-exercise",
@@ -344,6 +621,33 @@
   "category": "imaging"
  },
  {
+  "id": "consolidation",
+  "term": "Consolidation",
+  "aka": [
+   "lung consolidation"
+  ],
+  "definition": "Air spaces in the lung filled with fluid, pus or cells instead of air, as seen on imaging or suggested by chest examination in pneumonia.",
+  "category": "heart-lung",
+  "seeAlso": [
+   "pneumonia",
+   "aspiration-pneumonia"
+  ]
+ },
+ {
+  "id": "constraint-induced-movement-therapy",
+  "term": "Constraint-induced movement therapy",
+  "aka": [
+   "CIMT"
+  ],
+  "definition": "Intensive practice with the more affected arm while use of the other arm is restricted.",
+  "category": "neuro",
+  "seeAlso": [
+   "ischaemic-stroke",
+   "cerebral-palsy",
+   "obstetric-brachial-plexus-palsy"
+  ]
+ },
+ {
   "id": "contusion",
   "term": "Contusion",
   "aka": [
@@ -357,12 +661,38 @@
   ]
  },
  {
+  "id": "cpap",
+  "term": "Continuous positive airway pressure",
+  "aka": [
+   "CPAP"
+  ],
+  "definition": "A constant pressure delivered through a mask to hold the airway and air spaces open while a person breathes for themselves.",
+  "category": "heart-lung",
+  "seeAlso": [
+   "obstructive-sleep-apnoea",
+   "acute-pulmonary-oedema"
+  ]
+ },
+ {
   "id": "criteria-based-progression",
   "term": "Criteria-based progression",
   "definition": "Advancing rehabilitation when defined functional, strength and symptom criteria are met, rather than after a fixed time.",
   "category": "rehab",
   "seeAlso": [
    "acl-rupture"
+  ]
+ },
+ {
+  "id": "cueing",
+  "term": "Cueing",
+  "aka": [
+   "external cues"
+  ],
+  "definition": "Using outside signals such as a beat, lines on the floor or spoken prompts to help start or keep up a movement.",
+  "category": "neuro",
+  "seeAlso": [
+   "parkinsons-disease",
+   "dementia"
   ]
  },
  {
@@ -376,6 +706,15 @@
   ]
  },
  {
+  "id": "deconditioning",
+  "term": "Deconditioning",
+  "definition": "Loss of fitness, strength and function from inactivity or bed rest.",
+  "category": "hospital",
+  "seeAlso": [
+   "hospital-associated-deconditioning"
+  ]
+ },
+ {
   "id": "delayed-onset-muscle-soreness",
   "term": "Delayed-onset muscle soreness",
   "aka": [
@@ -385,6 +724,30 @@
   "category": "injury",
   "seeAlso": [
    "delayed-onset-muscle-soreness"
+  ]
+ },
+ {
+  "id": "delirium",
+  "term": "Delirium",
+  "aka": [
+   "acute confusion"
+  ],
+  "definition": "A sudden, fluctuating disturbance of attention and thinking caused by illness, medicines or surgery. It needs prompt medical assessment.",
+  "category": "hospital",
+  "seeAlso": [
+   "delirium",
+   "sepsis"
+  ]
+ },
+ {
+  "id": "demyelination",
+  "term": "Demyelination",
+  "definition": "Damage to the myelin sheath around nerve fibres, which slows or blocks nerve signals.",
+  "category": "neuro",
+  "seeAlso": [
+   "multiple-sclerosis",
+   "guillain-barre-syndrome",
+   "cidp"
   ]
  },
  {
@@ -448,6 +811,59 @@
   ]
  },
  {
+  "id": "dysarthria",
+  "term": "Dysarthria",
+  "aka": [
+   "slurred speech"
+  ],
+  "definition": "Unclear or slurred speech caused by weakness or poor coordination of the speech muscles, with language itself unaffected.",
+  "category": "neuro",
+  "seeAlso": [
+   "ischaemic-stroke",
+   "cerebellar-ataxia",
+   "motor-neurone-disease"
+  ]
+ },
+ {
+  "id": "dysphagia",
+  "term": "Dysphagia",
+  "aka": [
+   "swallowing difficulty"
+  ],
+  "definition": "Difficulty swallowing food, fluid or saliva, which can lead to aspiration and chest infection.",
+  "category": "neuro",
+  "seeAlso": [
+   "ischaemic-stroke",
+   "parkinsons-disease",
+   "motor-neurone-disease",
+   "aspiration-pneumonia"
+  ]
+ },
+ {
+  "id": "dystonia",
+  "term": "Dystonia",
+  "definition": "Sustained or repeated involuntary muscle contractions that cause twisting movements or unusual postures.",
+  "category": "neuro",
+  "seeAlso": [
+   "cervical-dystonia",
+   "cerebral-palsy"
+  ]
+ },
+ {
+  "id": "early-mobilisation",
+  "term": "Early mobilisation",
+  "aka": [
+   "early mobility"
+  ],
+  "definition": "Starting movement such as sitting, standing and walking as soon as it is medically safe during an illness or after surgery.",
+  "category": "hospital",
+  "seeAlso": [
+   "icu-acquired-weakness",
+   "abdominal-surgery-recovery",
+   "hospital-associated-deconditioning"
+  ]
+ },
+ {
   "id": "eccentric-contraction",
   "term": "Eccentric contraction",
   "definition": "A muscle contraction in which the muscle lengthens while producing force, as when lowering a weight. Eccentric exercise features in the rehabilitation of tendinopathy and muscle strain.",
@@ -458,6 +874,18 @@
   ]
  },
  {
+  "id": "ecmo",
+  "term": "Extracorporeal membrane oxygenation",
+  "aka": [
+   "ECMO"
+  ],
+  "definition": "A machine that adds oxygen to blood outside the body and removes carbon dioxide, to support failing lungs or heart.",
+  "category": "hospital",
+  "seeAlso": [
+   "acute-respiratory-distress-syndrome"
+  ]
+ },
+ {
   "id": "effusion",
   "term": "Effusion",
   "aka": [
@@ -465,6 +893,20 @@
   ],
   "definition": "An abnormal amount of fluid within a joint. Synovial effusion typically develops more slowly than haemarthrosis, over many hours to a day or more.",
   "category": "injury"
+ },
+ {
+  "id": "ejection-fraction",
+  "term": "Ejection fraction",
+  "aka": [
+   "EF",
+   "LVEF"
+  ],
+  "definition": "The percentage of blood in a ventricle that is pumped out with each beat. It is often used to describe types of heart failure.",
+  "category": "heart-lung",
+  "seeAlso": [
+   "heart-failure",
+   "acute-coronary-syndrome"
+  ]
  },
  {
   "id": "end-feel",
@@ -517,12 +959,135 @@
   ]
  },
  {
+  "id": "fasciculation",
+  "term": "Fasciculation",
+  "aka": [
+   "muscle twitching"
+  ],
+  "definition": "A small, visible, involuntary twitch of part of a muscle. It is often harmless but, with weakness or wasting, needs medical assessment.",
+  "category": "neuro",
+  "seeAlso": [
+   "motor-neurone-disease",
+   "post-polio-syndrome",
+   "cidp"
+  ]
+ },
+ {
+  "id": "fatigability",
+  "term": "Fatigability",
+  "aka": [
+   "fatigable weakness"
+  ],
+  "definition": "Weakness or performance that worsens with repeated or sustained use and recovers, at least partly, with rest.",
+  "category": "neuro",
+  "seeAlso": [
+   "myasthenia-gravis",
+   "multiple-sclerosis",
+   "post-polio-syndrome"
+  ]
+ },
+ {
   "id": "fear-avoidance-model",
   "term": "Fear-avoidance model",
   "definition": "A model in which catastrophic thinking about pain leads to fear, avoidance of activity, and then disability and deconditioning that sustain pain.",
   "category": "pain",
   "seeAlso": [
    "acute-low-back-pain"
+  ]
+ },
+ {
+  "id": "fev1",
+  "term": "FEV1",
+  "aka": [
+   "forced expiratory volume in one second"
+  ],
+  "definition": "The volume of air blown out in the first second of a forced breath out from full lungs.",
+  "category": "heart-lung",
+  "seeAlso": [
+   "copd",
+   "asthma",
+   "cystic-fibrosis",
+   "bronchiectasis"
+  ]
+ },
+ {
+  "id": "fio2",
+  "term": "FiO2",
+  "aka": [
+   "fraction of inspired oxygen"
+  ],
+  "definition": "The proportion of oxygen in the air or gas a person is breathing in.",
+  "category": "heart-lung",
+  "seeAlso": [
+   "acute-respiratory-failure",
+   "acute-respiratory-distress-syndrome"
+  ]
+ },
+ {
+  "id": "forced-vital-capacity",
+  "term": "Forced vital capacity",
+  "aka": [
+   "FVC",
+   "vital capacity"
+  ],
+  "definition": "The total volume of air that can be forcefully blown out after a full breath in. It is used to monitor breathing muscle weakness and some lung diseases.",
+  "category": "heart-lung",
+  "seeAlso": [
+   "guillain-barre-syndrome",
+   "motor-neurone-disease",
+   "duchenne-muscular-dystrophy",
+   "interstitial-lung-disease"
+  ]
+ },
+ {
+  "id": "frailty",
+  "term": "Frailty",
+  "definition": "Reduced reserve across the body's systems, so that a minor illness or stress can cause a large loss of function.",
+  "category": "hospital",
+  "seeAlso": [
+   "frailty-falls",
+   "sarcopenia"
+  ]
+ },
+ {
+  "id": "freezing-of-gait",
+  "term": "Freezing of gait",
+  "aka": [
+   "freezing"
+  ],
+  "definition": "Brief episodes in which the feet feel stuck to the floor despite the intention to walk, often on turning or starting.",
+  "category": "neuro",
+  "seeAlso": [
+   "parkinsons-disease"
+  ]
+ },
+ {
+  "id": "gaze-stabilisation-exercise",
+  "term": "Gaze stabilisation exercise",
+  "aka": [
+   "gaze stability exercise",
+   "adaptation exercise"
+  ],
+  "definition": "A vestibular rehabilitation exercise in which the eyes stay fixed on a target while the head moves.",
+  "category": "neuro",
+  "seeAlso": [
+   "vestibular-neuritis",
+   "bilateral-vestibulopathy",
+   "persisting-post-concussion-symptoms"
+  ]
+ },
+ {
+  "id": "glasgow-coma-scale",
+  "term": "Glasgow Coma Scale",
+  "aka": [
+   "GCS"
+  ],
+  "definition": "A bedside score of eye, verbal and movement responses used to record level of consciousness.",
+  "category": "neuro",
+  "seeAlso": [
+   "traumatic-brain-injury",
+   "subarachnoid-haemorrhage",
+   "haemorrhagic-stroke"
   ]
  },
  {
@@ -542,6 +1107,20 @@
   "seeAlso": [
    "acute-low-back-pain",
    "acl-rupture"
+  ]
+ },
+ {
+  "id": "habituation",
+  "term": "Habituation",
+  "aka": [
+   "habituation exercise"
+  ],
+  "definition": "A reduced response after repeated exposure to the same stimulus. In vestibular rehabilitation, symptom-provoking movements are practised in a graded way.",
+  "category": "neuro",
+  "seeAlso": [
+   "persistent-postural-perceptual-dizziness",
+   "vestibular-neuritis",
+   "persisting-post-concussion-symptoms"
   ]
  },
  {
@@ -568,6 +1147,20 @@
   "seeAlso": [
    "quadriceps-contusion",
    "hamstring-strain"
+  ]
+ },
+ {
+  "id": "hemiparesis",
+  "term": "Hemiparesis",
+  "aka": [
+   "hemiplegia"
+  ],
+  "definition": "Weakness of one side of the body. Hemiplegia usually means paralysis of one side, although the two words are often used loosely.",
+  "category": "neuro",
+  "seeAlso": [
+   "ischaemic-stroke",
+   "haemorrhagic-stroke",
+   "cerebral-palsy"
   ]
  },
  {
@@ -604,12 +1197,68 @@
   ]
  },
  {
+  "id": "huff",
+  "term": "Huff",
+  "aka": [
+   "huffing",
+   "forced expiration technique"
+  ],
+  "definition": "A forced breath out through an open mouth and throat, used to move mucus with less effort than coughing.",
+  "category": "heart-lung",
+  "seeAlso": [
+   "bronchiectasis",
+   "cystic-fibrosis",
+   "atelectasis"
+  ]
+ },
+ {
   "id": "hyperalgesia",
   "term": "Hyperalgesia",
   "definition": "Increased pain from a stimulus that normally causes pain.",
   "category": "pain",
   "seeAlso": [
    "complex-regional-pain-syndrome"
+  ]
+ },
+ {
+  "id": "hypercapnia",
+  "term": "Hypercapnia",
+  "aka": [
+   "hypercarbia",
+   "CO2 retention"
+  ],
+  "definition": "A raised level of carbon dioxide in the blood, usually because breathing is not moving enough air.",
+  "category": "heart-lung",
+  "seeAlso": [
+   "acute-respiratory-failure",
+   "copd",
+   "motor-neurone-disease"
+  ]
+ },
+ {
+  "id": "hypoxaemia",
+  "term": "Hypoxaemia",
+  "aka": [
+   "low blood oxygen"
+  ],
+  "definition": "A lower than normal level of oxygen in arterial blood.",
+  "category": "heart-lung",
+  "seeAlso": [
+   "acute-respiratory-failure",
+   "acute-respiratory-distress-syndrome",
+   "pneumonia"
+  ]
+ },
+ {
+  "id": "ileus",
+  "term": "Ileus",
+  "aka": [
+   "postoperative ileus"
+  ],
+  "definition": "A temporary stop or slowing of bowel movement, without a physical blockage, often after abdominal surgery.",
+  "category": "hospital",
+  "seeAlso": [
+   "abdominal-surgery-recovery"
   ]
  },
  {
@@ -639,6 +1288,32 @@
   "term": "Inflammatory phase",
   "definition": "The first phase of soft-tissue healing, lasting the first days after injury. Bleeding is controlled, inflammatory cells arrive, and damaged tissue is cleared.",
   "category": "healing"
+ },
+ {
+  "id": "inspiratory-muscle-training",
+  "term": "Inspiratory muscle training",
+  "aka": [
+   "IMT"
+  ],
+  "definition": "Breathing in against a set resistance to strengthen the muscles used to inhale.",
+  "category": "heart-lung",
+  "seeAlso": [
+   "cardiac-surgery",
+   "mechanical-ventilation-weaning",
+   "spinal-cord-injury"
+  ]
+ },
+ {
+  "id": "intermittent-claudication",
+  "term": "Intermittent claudication",
+  "aka": [
+   "claudication"
+  ],
+  "definition": "Leg muscle pain brought on by walking and relieved by rest, caused by poor arterial blood supply.",
+  "category": "heart-lung",
+  "seeAlso": [
+   "peripheral-arterial-disease"
+  ]
  },
  {
   "id": "intervertebral-disc",
@@ -790,6 +1465,21 @@
   ]
  },
  {
+  "id": "mechanical-insufflation-exsufflation",
+  "term": "Mechanical insufflation-exsufflation",
+  "aka": [
+   "MI-E",
+   "cough assist"
+  ],
+  "definition": "A machine that pushes air into the lungs and then draws it out quickly to help a weak cough clear secretions.",
+  "category": "heart-lung",
+  "seeAlso": [
+   "motor-neurone-disease",
+   "spinal-muscular-atrophy",
+   "spinal-cord-injury"
+  ]
+ },
+ {
   "id": "mechanotransduction",
   "term": "Mechanotransduction",
   "definition": "The process by which cells convert mechanical forces into biochemical signals. It is how tendon, muscle and bone adapt to load.",
@@ -809,6 +1499,19 @@
   ]
  },
  {
+  "id": "metabolic-equivalent",
+  "term": "Metabolic equivalent",
+  "aka": [
+   "MET",
+   "METs"
+  ],
+  "definition": "A unit of exercise intensity expressed as a multiple of the energy used at rest.",
+  "category": "heart-lung",
+  "seeAlso": [
+   "aortic-aneurysm-dissection"
+  ]
+ },
+ {
   "id": "minimal-clinically-important-difference",
   "term": "Minimal clinically important difference",
   "aka": [
@@ -825,6 +1528,33 @@
   ],
   "definition": "The smallest change in a measurement that exceeds measurement error. A change smaller than this may reflect noise rather than true change.",
   "category": "evidence"
+ },
+ {
+  "id": "monofilament-test",
+  "term": "Monofilament test",
+  "aka": [
+   "10 g monofilament"
+  ],
+  "definition": "A test of protective sensation in which a fine nylon filament is pressed on the skin of the foot until it bends.",
+  "category": "hospital",
+  "seeAlso": [
+   "diabetic-foot-disease",
+   "diabetic-peripheral-neuropathy"
+  ]
+ },
+ {
+  "id": "mrc-sum-score",
+  "term": "MRC sum score",
+  "aka": [
+   "Medical Research Council sum score"
+  ],
+  "definition": "A total of manual muscle strength grades from set muscle groups in all four limbs, used to detect and follow generalised weakness.",
+  "category": "hospital",
+  "seeAlso": [
+   "icu-acquired-weakness",
+   "guillain-barre-syndrome",
+   "cidp"
+  ]
  },
  {
   "id": "muscle-atrophy",
@@ -962,6 +1692,19 @@
   ]
  },
  {
+  "id": "neuroplasticity",
+  "term": "Neuroplasticity",
+  "aka": [
+   "neural plasticity"
+  ],
+  "definition": "The ability of the nervous system to change its connections and function with practice, experience and after injury.",
+  "category": "neuro",
+  "seeAlso": [
+   "multiple-sclerosis",
+   "ischaemic-stroke"
+  ]
+ },
+ {
   "id": "neurotmesis",
   "term": "Neurotmesis",
   "definition": "Complete division of the nerve, including its connective tissue. Spontaneous recovery is not expected and surgical repair is usually required.",
@@ -977,12 +1720,38 @@
   "category": "pain"
  },
  {
+  "id": "non-invasive-ventilation",
+  "term": "Non-invasive ventilation",
+  "aka": [
+   "NIV",
+   "BiPAP"
+  ],
+  "definition": "Breathing support delivered through a mask without a tube in the airway, giving more pressure on the in-breath than on the out-breath.",
+  "category": "heart-lung",
+  "seeAlso": [
+   "acute-respiratory-failure",
+   "copd",
+   "motor-neurone-disease"
+  ]
+ },
+ {
   "id": "nordic-hamstring-exercise",
   "term": "Nordic hamstring exercise",
   "definition": "An eccentric exercise in which the athlete kneels with the ankles anchored and lowers the body forward under control using the hamstrings. It is used in strengthening and injury-prevention programs.",
   "category": "rehab",
   "seeAlso": [
    "hamstring-strain"
+  ]
+ },
+ {
+  "id": "nystagmus",
+  "term": "Nystagmus",
+  "definition": "Involuntary, repetitive eye movements. The pattern helps separate inner ear causes of dizziness from brain causes.",
+  "category": "neuro",
+  "seeAlso": [
+   "bppv",
+   "vestibular-neuritis",
+   "cerebellar-ataxia"
   ]
  },
  {
@@ -993,6 +1762,19 @@
   ],
   "definition": "Excess fluid accumulating in the tissue spaces, causing swelling.",
   "category": "injury"
+ },
+ {
+  "id": "offloading",
+  "term": "Offloading",
+  "aka": [
+   "pressure offloading"
+  ],
+  "definition": "Taking pressure off a wound or at-risk area, for example with a cast, boot, cushion or change of position, so it can heal.",
+  "category": "hospital",
+  "seeAlso": [
+   "diabetic-foot-disease",
+   "pressure-injury"
+  ]
  },
  {
   "id": "open-kinetic-chain-exercise",
@@ -1007,6 +1789,26 @@
   ]
  },
  {
+  "id": "orthopnoea",
+  "term": "Orthopnoea",
+  "definition": "Breathlessness when lying flat that eases on sitting up.",
+  "category": "heart-lung",
+  "seeAlso": [
+   "heart-failure",
+   "motor-neurone-disease"
+  ]
+ },
+ {
+  "id": "oscillopsia",
+  "term": "Oscillopsia",
+  "definition": "The sense that the visual world is jumping or moving, often during head movement or walking.",
+  "category": "neuro",
+  "seeAlso": [
+   "bilateral-vestibulopathy",
+   "vestibular-neuritis"
+  ]
+ },
+ {
   "id": "ottawa-ankle-rules",
   "term": "Ottawa ankle rules",
   "definition": "A clinical decision rule that identifies which patients with an acute ankle or midfoot injury need radiographs, based on bony tenderness at defined sites and inability to take four steps. It is designed to be highly sensitive, so a negative result can safely avoid imaging.",
@@ -1014,6 +1816,19 @@
   "seeAlso": [
    "ankle-fracture",
    "lateral-ankle-sprain"
+  ]
+ },
+ {
+  "id": "pacing",
+  "term": "Pacing",
+  "aka": [
+   "activity pacing"
+  ],
+  "definition": "Planning and spreading activity and rest to stay within current energy limits and avoid symptom flare-ups.",
+  "category": "hospital",
+  "seeAlso": [
+   "me-cfs",
+   "long-covid"
   ]
  },
  {
@@ -1034,6 +1849,33 @@
   ],
   "definition": "A questionnaire completed by the patient to report symptoms, function or quality of life. Examples include the KOOS, DASH and VISA-A.",
   "category": "evidence"
+ },
+ {
+  "id": "peak-cough-flow",
+  "term": "Peak cough flow",
+  "aka": [
+   "PCF"
+  ],
+  "definition": "The fastest airflow during a cough, used to judge whether a cough is strong enough to clear secretions.",
+  "category": "heart-lung",
+  "seeAlso": [
+   "motor-neurone-disease",
+   "spinal-cord-injury",
+   "duchenne-muscular-dystrophy"
+  ]
+ },
+ {
+  "id": "peep",
+  "term": "Positive end-expiratory pressure",
+  "aka": [
+   "PEEP"
+  ],
+  "definition": "Pressure kept in the airways at the end of each breath out on a ventilator, to stop air spaces collapsing.",
+  "category": "heart-lung",
+  "seeAlso": [
+   "acute-respiratory-distress-syndrome",
+   "mechanical-ventilation-weaning"
+  ]
  },
  {
   "id": "physis",
@@ -1080,6 +1922,20 @@
   ]
  },
  {
+  "id": "positive-expiratory-pressure",
+  "term": "Positive expiratory pressure",
+  "aka": [
+   "PEP"
+  ],
+  "definition": "Breathing out against a resistance through a device, to help hold airways open and move mucus.",
+  "category": "heart-lung",
+  "seeAlso": [
+   "bronchiectasis",
+   "cystic-fibrosis",
+   "atelectasis"
+  ]
+ },
+ {
   "id": "positive-likelihood-ratio",
   "term": "Positive likelihood ratio",
   "aka": [
@@ -1087,6 +1943,32 @@
   ],
   "definition": "How much more likely a positive result is in people with the condition than in those without it, calculated as sensitivity ÷ (1 − specificity). Higher values shift the probability of the condition up more.",
   "category": "evidence"
+ },
+ {
+  "id": "post-exertional-malaise",
+  "term": "Post-exertional malaise",
+  "aka": [
+   "PEM",
+   "post-exertional symptom exacerbation"
+  ],
+  "definition": "A worsening of symptoms and function after physical, mental or emotional effort, often delayed and slow to settle.",
+  "category": "hospital",
+  "seeAlso": [
+   "me-cfs",
+   "long-covid"
+  ]
+ },
+ {
+  "id": "post-traumatic-amnesia",
+  "term": "Post-traumatic amnesia",
+  "aka": [
+   "PTA"
+  ],
+  "definition": "The period after a brain injury when a person is confused and cannot reliably form new memories.",
+  "category": "neuro",
+  "seeAlso": [
+   "traumatic-brain-injury"
+  ]
  },
  {
   "id": "posterior-drawer-test",
@@ -1114,6 +1996,20 @@
   "category": "evidence"
  },
  {
+  "id": "prehabilitation",
+  "term": "Prehabilitation",
+  "aka": [
+   "prehab"
+  ],
+  "definition": "Exercise and preparation before surgery or treatment to improve fitness and support recovery.",
+  "category": "hospital",
+  "seeAlso": [
+   "abdominal-surgery-recovery",
+   "lung-cancer-thoracic-surgery",
+   "total-knee-replacement"
+  ]
+ },
+ {
   "id": "progressive-overload",
   "term": "Progressive overload",
   "definition": "The gradual increase of training or rehabilitation load over time so that tissue capacity keeps adapting.",
@@ -1127,6 +2023,18 @@
   ],
   "definition": "The second phase of healing, from days to a few weeks after injury, in which fibroblasts multiply, new capillaries form and disorganised type III collagen is laid down.",
   "category": "healing"
+ },
+ {
+  "id": "prone-positioning",
+  "term": "Prone positioning",
+  "aka": [
+   "proning"
+  ],
+  "definition": "Lying a person on their front, used in some people with severe lung injury to improve oxygenation.",
+  "category": "heart-lung",
+  "seeAlso": [
+   "acute-respiratory-distress-syndrome"
+  ]
  },
  {
   "id": "proprioception",
@@ -1144,6 +2052,17 @@
   "category": "rehab",
   "seeAlso": [
    "acl-rupture"
+  ]
+ },
+ {
+  "id": "pulmonary-rehabilitation",
+  "term": "Pulmonary rehabilitation",
+  "definition": "A programme of exercise training, education and self-management support for people with long-term lung disease.",
+  "category": "heart-lung",
+  "seeAlso": [
+   "copd",
+   "bronchiectasis",
+   "interstitial-lung-disease"
   ]
  },
  {
@@ -1251,6 +2170,19 @@
   ]
  },
  {
+  "id": "richmond-agitation-sedation-scale",
+  "term": "Richmond Agitation-Sedation Scale",
+  "aka": [
+   "RASS"
+  ],
+  "definition": "A bedside scale of how agitated or sedated a person is, used in intensive care to judge whether they can take part in assessment and therapy.",
+  "category": "hospital",
+  "seeAlso": [
+   "delirium",
+   "icu-acquired-weakness"
+  ]
+ },
+ {
   "id": "saddle-anaesthesia",
   "term": "Saddle anaesthesia",
   "aka": [
@@ -1276,6 +2208,16 @@
   ]
  },
  {
+  "id": "sarcopenia",
+  "term": "Sarcopenia",
+  "definition": "A muscle disorder of low strength with loss of muscle quantity or quality, more common with age and illness.",
+  "category": "hospital",
+  "seeAlso": [
+   "sarcopenia",
+   "frailty-falls"
+  ]
+ },
+ {
   "id": "seddon-classification",
   "term": "Seddon classification",
   "definition": "A three-grade system for peripheral nerve injury: neurapraxia, axonotmesis and neurotmesis. It is based on whether the axon and the supporting connective tissue are disrupted.",
@@ -1294,6 +2236,21 @@
   ]
  },
  {
+  "id": "six-minute-walk-test",
+  "term": "Six-minute walk test",
+  "aka": [
+   "6MWT"
+  ],
+  "definition": "A test of the distance a person can walk on a flat course in six minutes, used to measure exercise capacity and change over time.",
+  "category": "heart-lung",
+  "seeAlso": [
+   "copd",
+   "heart-failure",
+   "pulmonary-hypertension",
+   "interstitial-lung-disease"
+  ]
+ },
+ {
   "id": "slump-test",
   "term": "Slump test",
   "definition": "A seated neurodynamic test that combines trunk flexion, neck flexion and knee extension to load the neural tissues. Reproduction of symptoms that change with neck position suggests neural mechanosensitivity.",
@@ -1301,6 +2258,34 @@
   "seeAlso": [
    "lumbar-disc-herniation",
    "deep-gluteal-syndrome"
+  ]
+ },
+ {
+  "id": "spasticity",
+  "term": "Spasticity",
+  "definition": "Increased resistance to passive movement that rises with the speed of the stretch, caused by damage to the brain or spinal cord.",
+  "category": "neuro",
+  "seeAlso": [
+   "ischaemic-stroke",
+   "multiple-sclerosis",
+   "cerebral-palsy",
+   "spinal-cord-injury"
+  ]
+ },
+ {
+  "id": "spatial-neglect",
+  "term": "Spatial neglect",
+  "aka": [
+   "neglect",
+   "inattention",
+   "hemispatial neglect"
+  ],
+  "definition": "Reduced awareness of, or response to, things on one side of the body or space, usually opposite the side of a brain injury, that is not explained by loss of sensation or vision alone.",
+  "category": "neuro",
+  "seeAlso": [
+   "ischaemic-stroke",
+   "haemorrhagic-stroke",
+   "brain-tumour"
   ]
  },
  {
@@ -1316,6 +2301,41 @@
   "category": "evidence",
   "seeAlso": [
    "acl-rupture"
+  ]
+ },
+ {
+  "id": "spinal-shock",
+  "term": "Spinal shock",
+  "definition": "A temporary loss of reflexes, movement and sensation below a recent spinal cord injury. It is different from neurogenic shock, which is a circulation problem.",
+  "category": "neuro",
+  "seeAlso": [
+   "spinal-cord-injury",
+   "transverse-myelitis"
+  ]
+ },
+ {
+  "id": "spirometry",
+  "term": "Spirometry",
+  "definition": "A breathing test that measures how much air a person can blow out and how quickly.",
+  "category": "heart-lung",
+  "seeAlso": [
+   "copd",
+   "asthma"
+  ]
+ },
+ {
+  "id": "spo2",
+  "term": "SpO2",
+  "aka": [
+   "oxygen saturation",
+   "pulse oximetry"
+  ],
+  "definition": "The estimated percentage of haemoglobin carrying oxygen, measured with a pulse oximeter on a finger or ear.",
+  "category": "heart-lung",
+  "seeAlso": [
+   "acute-respiratory-failure",
+   "copd",
+   "pneumonia"
   ]
  },
  {
@@ -1336,6 +2356,19 @@
   "seeAlso": [
    "spondylolysis",
    "spondylolisthesis"
+  ]
+ },
+ {
+  "id": "spontaneous-breathing-trial",
+  "term": "Spontaneous breathing trial",
+  "aka": [
+   "SBT"
+  ],
+  "definition": "A test period in which a ventilated person breathes with little or no ventilator support, to judge readiness to come off the ventilator.",
+  "category": "heart-lung",
+  "seeAlso": [
+   "mechanical-ventilation-weaning",
+   "icu-acquired-weakness"
   ]
  },
  {
@@ -1365,6 +2398,18 @@
   "category": "assessment",
   "seeAlso": [
    "high-ankle-sprain"
+  ]
+ },
+ {
+  "id": "sternal-precautions",
+  "term": "Sternal precautions",
+  "aka": [
+   "keep your move in the tube"
+  ],
+  "definition": "Advice on arm use and lifting while the breastbone heals after it has been cut for surgery. Protocols vary, and many now let comfort guide activity.",
+  "category": "hospital",
+  "seeAlso": [
+   "cardiac-surgery"
   ]
  },
  {
@@ -1421,6 +2466,16 @@
   "category": "rehab"
  },
  {
+  "id": "stridor",
+  "term": "Stridor",
+  "definition": "A harsh, high-pitched breathing sound from narrowing of the upper airway. New stridor is an emergency.",
+  "category": "heart-lung",
+  "seeAlso": [
+   "inducible-laryngeal-obstruction",
+   "tracheostomy"
+  ]
+ },
+ {
   "id": "subluxation",
   "term": "Subluxation",
   "definition": "A partial or transient loss of contact between joint surfaces, after which the joint returns to its normal position.",
@@ -1449,6 +2504,19 @@
   ]
  },
  {
+  "id": "syncope",
+  "term": "Syncope",
+  "aka": [
+   "fainting"
+  ],
+  "definition": "A brief loss of consciousness from reduced blood flow to the brain, with spontaneous recovery.",
+  "category": "heart-lung",
+  "seeAlso": [
+   "orthostatic-hypotension",
+   "hypertrophic-cardiomyopathy"
+  ]
+ },
+ {
   "id": "syndesmosis",
   "term": "Syndesmosis",
   "definition": "A fibrous joint in which two bones are held together by ligaments. The distal tibiofibular syndesmosis stabilises the ankle mortise.",
@@ -1462,6 +2530,20 @@
   "term": "Systematic review",
   "definition": "A review that uses explicit, reproducible methods to find, appraise and summarise all relevant studies on a question.",
   "category": "evidence"
+ },
+ {
+  "id": "task-specific-training",
+  "term": "Task-specific training",
+  "aka": [
+   "task-specific practice"
+  ],
+  "definition": "Repeated practice of the actual activity a person wants to improve, such as standing up, reaching or walking.",
+  "category": "neuro",
+  "seeAlso": [
+   "ischaemic-stroke",
+   "haemorrhagic-stroke",
+   "cerebral-palsy"
+  ]
  },
  {
   "id": "tendinopathy",
@@ -1540,6 +2622,16 @@
   ]
  },
  {
+  "id": "tidal-volume",
+  "term": "Tidal volume",
+  "definition": "The volume of air moved in or out with one ordinary breath, or set for each breath on a ventilator.",
+  "category": "heart-lung",
+  "seeAlso": [
+   "acute-respiratory-distress-syndrome",
+   "mechanical-ventilation-weaning"
+  ]
+ },
+ {
   "id": "tinels-sign",
   "term": "Tinel's sign",
   "aka": [
@@ -1560,6 +2652,16 @@
   "category": "assessment",
   "seeAlso": [
    "gluteal-tendinopathy"
+  ]
+ },
+ {
+  "id": "troponin",
+  "term": "Troponin",
+  "definition": "A protein released into the blood when heart muscle is damaged, measured to help diagnose heart attack and other heart injury.",
+  "category": "heart-lung",
+  "seeAlso": [
+   "acute-coronary-syndrome",
+   "myocarditis-pericarditis"
   ]
  },
  {
@@ -1591,6 +2693,45 @@
   "category": "assessment",
   "seeAlso": [
    "posterolateral-corner-injury"
+  ]
+ },
+ {
+  "id": "vasopressor",
+  "term": "Vasopressor",
+  "aka": [
+   "vasoactive drug"
+  ],
+  "definition": "A medicine that narrows blood vessels to raise low blood pressure, usually given in intensive care.",
+  "category": "hospital",
+  "seeAlso": [
+   "sepsis",
+   "mechanical-ventilation-weaning"
+  ]
+ },
+ {
+  "id": "vertigo",
+  "term": "Vertigo",
+  "definition": "A false sense that you or your surroundings are moving, often spinning.",
+  "category": "neuro",
+  "seeAlso": [
+   "bppv",
+   "vestibular-neuritis",
+   "menieres-disease",
+   "vestibular-migraine"
+  ]
+ },
+ {
+  "id": "vestibulo-ocular-reflex",
+  "term": "Vestibulo-ocular reflex",
+  "aka": [
+   "VOR"
+  ],
+  "definition": "The reflex that moves the eyes opposite to head movement so that vision stays steady.",
+  "category": "neuro",
+  "seeAlso": [
+   "vestibular-neuritis",
+   "bilateral-vestibulopathy",
+   "concussion"
   ]
  },
  {

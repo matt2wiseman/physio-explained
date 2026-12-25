@@ -34,7 +34,7 @@ export default {
       "A vessel wall that may already be vulnerable is stressed or tears [r1].",
       "Blood tracks into the wall (intramural haematoma).",
       "The lumen narrows or a pouch forms.",
-      "Head or neck pain often appears first [r6].",
+      "Head or neck pain is common and can be the only early feature [r6].",
       "Clot forms and may travel to the brain or retina [r2].",
       "Transient ischaemic attack or stroke may follow [r4]."
     ],
@@ -56,7 +56,7 @@ export default {
   },
 
   pathophysiology: {
-    tissueDamage: "Wall haematoma narrows or blocks the artery and damaged lining promotes clot. Ischaemia is attributed mainly to clot travelling from the dissection [r2]. Some people have only local effects, such as pain, Horner's syndrome or cranial nerve palsy, while most have a stroke or transient ischaemic attack [r4].",
+    tissueDamage: "Wall haematoma narrows or blocks the artery and damaged lining promotes clot. Ischaemia is attributed mainly to clot travelling from the dissection [r2]. Some people have only local effects, such as pain, Horner's syndrome or cranial nerve palsy, while most have a stroke or transient ischaemic attack [r4]. Local features alone are still an emergency because ischaemia may follow (clinical convention).",
     structures: [
       { name: "Artery wall", effect: "Tear, intramural haematoma, stenosis or aneurysm." },
       { name: "Brain and retina", effect: "Embolic or low-flow ischaemia [r2]." },
@@ -80,13 +80,7 @@ export default {
     ]
   },
 
-  grading: {
-    system: "No validated severity grading; presentation is grouped by whether the brain or retina is affected",
-    grades: [
-      { grade: "Local features only", description: "Head or neck pain, Horner's syndrome or cranial nerve palsy [r4].", prognosis: "Still an emergency, because ischaemia may follow (clinical convention)." },
-      { grade: "With ischaemia", description: "Transient ischaemic attack or stroke, the commoner presentation [r4].", prognosis: "Depends on stroke severity and age [r6]." }
-    ]
-  },
+  grading: null,
 
   timeframes: {
     summary: "Outcome is often good [r4,r6] but depends on whether and how severely the brain is affected. Phases below are a care pathway (clinical convention).",
@@ -105,7 +99,7 @@ export default {
   },
 
   clinicalPresentation: {
-    symptoms: ["Sudden or unusual neck pain or headache, often one-sided [r2]", "Pulsatile tinnitus [r2,r6]", "Dizziness, imbalance, unsteady walking", "Double or lost vision, transient blindness in one eye", "Slurred speech, difficulty swallowing, hoarseness", "Face, arm or leg weakness or numbness", "Nausea or vomiting"],
+    symptoms: ["Unusual neck pain or headache, sudden or worsening, often one-sided [r2]", "Sudden thunderclap headache (think subarachnoid haemorrhage)", "Vertigo, confusion, drowsiness, collapse or facial numbness", "Pulsatile tinnitus [r2,r6]", "Dizziness, imbalance, unsteady walking", "Double or lost vision, transient blindness in one eye", "Slurred speech, difficulty swallowing, hoarseness", "Face, arm or leg weakness or numbness", "Nausea or vomiting"],
     signs: ["Horner's syndrome: drooping eyelid and small pupil [r2,r4]", "Cranial nerve palsy, such as tongue deviation [r4]", "Ataxia, nystagmus, limb weakness or speech disturbance", "Normal neck examination does not exclude dissection (clinical convention)"]
   },
 
@@ -137,7 +131,7 @@ export default {
     ],
     imaging: [
       { modality: "CT angiography or MR imaging with MR angiography", indication: "Suspected dissection", findings: "Wall haematoma, narrowing or aneurysm; no single test is a perfect gold standard [r2]." },
-      { modality: "Ultrasound", indication: "Supporting or follow-up test", findings: "A normal result does not exclude dissection [r2]." },
+      { modality: "Ultrasound", indication: "Supporting or follow-up test", findings: "Can show abnormal flow or wall haematoma; a normal result does not exclude dissection (clinical convention)." },
       { modality: "Brain MRI or CT", indication: "Neurological symptoms", findings: "Infarction or haemorrhage." }
     ]
   },
@@ -151,7 +145,7 @@ export default {
     { name: "Ischaemic stroke from other causes", id: "ischaemic-stroke", distinguishing: "Needs imaging to separate." }
   ],
   redFlags: [
-    "Any BE-FAST sign, even if it resolved: call an ambulance now [r7].",
+    "Any BE-FAST sign [r7], even if it has resolved: call an ambulance now (clinical convention).",
     "Sudden severe or unfamiliar headache or neck pain: emergency assessment.",
     "Horner's syndrome, double vision, swallowing or speech change with neck or head pain: call an ambulance.",
     "New symptoms during or after neck treatment or positioning: stop, do not move the neck further, call an ambulance.",
@@ -159,18 +153,18 @@ export default {
   ],
 
   management: {
-    principles: "Suspicion is an emergency. Stop treatment, keep the person still and comfortable, call emergency services and state that a stroke or artery dissection is suspected. Do not give aspirin yourself before haemorrhage is excluded (clinical convention).",
+    principles: "Suspicion is an emergency. Stop treatment, keep the person still and comfortable, call emergency services and state that a stroke or artery dissection is suspected. Note the time symptoms started or the person was last well, and give nothing to eat or drink because swallowing may be affected. Do not give aspirin yourself before haemorrhage is excluded (clinical convention).",
     medical: [
-      { name: "Intravenous thrombolysis and thrombectomy for ischaemic stroke", description: "Thrombolysis within 4.5 hours and thrombectomy for large vessel occlusion in eligible people with extracranial dissection [r3].", evidence: "limited", recommendation: "recommended", refs: ["r3"] },
+      { name: "Intravenous thrombolysis and thrombectomy for ischaemic stroke", description: "For ischaemic stroke with extracranial dissection, the European guideline recommends alteplase within 4.5 hours if standard criteria are met, and thrombectomy for anterior circulation large vessel occlusion [r3].", evidence: "limited", recommendation: "recommended", refs: ["r3"] },
       { name: "Antiplatelet or anticoagulant drugs", description: "Either may be used for extracranial dissection [r3]; a randomised trial of 250 people found no clear difference, with 2% recurrent stroke overall [r10].", evidence: "moderate", recommendation: "recommended", refs: ["r3", "r10"] },
-      { name: "Endovascular or surgical treatment", description: "Specialist decision in selected cases; data are insufficient for routine use after the acute phase [r3].", evidence: "very-limited", recommendation: "consider", refs: ["r3"] }
+      { name: "Endovascular or surgical treatment", description: "Specialist decision in selected cases; for residual stenosis or aneurysm after the acute phase the data are insufficient for a recommendation [r3].", evidence: "very-limited", recommendation: "consider", refs: ["r3"] }
     ],
     physio: [
       { name: "Screening, stopping and emergency referral", description: "Reason through history and examination before neck interventions [r9].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r9"] },
-      { name: "Cervical manipulation", description: "Contraindicated with suspected or recent dissection (clinical convention). Studies associate manipulation with vertebral artery dissection stroke in young people, although causation is unproven [r2]; a large case-control study found no excess risk over primary care visits and attributed the link to people seeking care for dissection pain [r11].", evidence: "very-limited", recommendation: "not-recommended", refs: ["r2", "r11"] },
+      { name: "Cervical manipulation", description: "Contraindicated with suspected or recent dissection (clinical convention). Most population studies reviewed found an association between manipulation and vertebral artery dissection stroke in young people; causation is unproven, although mechanical forces may contribute in some dissections [r2]. A large case-control study found no excess risk over primary care visits and concluded the link was likely due to people seeking care for dissection pain before the stroke [r11].", evidence: "very-limited", recommendation: "not-recommended", refs: ["r2", "r11"] },
       { name: "Neck mobilisation, traction, stretching, massage and positional testing", description: "Do not use while suspected, and not after diagnosis without specialist clearance (clinical convention).", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] },
       { name: "Stroke rehabilitation and graded activity after medical clearance", description: "Usual stroke rehabilitation for deficits; gradual fitness otherwise (clinical convention).", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
-      { name: "Informed consent before any cervical manipulation", description: "Inform people of the statistical association with dissection before manipulation [r2].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r2"] }
+      { name: "Informed consent before any cervical manipulation", description: "Inform people of the statistical association with dissection before manipulation [r2]. Consent does not replace screening: do not manipulate if vascular features are present (clinical convention).", evidence: "expert-opinion", recommendation: "recommended", refs: ["r2"] }
     ],
     education: [
       "A new, unusual headache or neck pain with any odd neurological sign needs emergency care.",
@@ -210,7 +204,7 @@ export default {
       {
         name: "Return to roles",
         timeframe: "From about 3–6 months",
-        goals: ["Work, driving and recreation per medical advice"],
+        goals: ["Work, driving (follow local licensing rules) and recreation per medical advice"],
         precautions: ["Specialist clearance for contact sport or heavy strength work"],
         exercises: [
           { name: "Brisk walking or cycling", dosage: "Build to 150 minutes weekly", figure: { pose: "walk-push-off", view: "lateral" } },
