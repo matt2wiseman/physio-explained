@@ -93,3 +93,4 @@ The 37 other unwritten musculoskeletal pages are NOT part of this request.
 - E8 done and viewed: vertebral wedge (thoracic-sagittal scene), comminuted shafts, skin, tracheostomy tube, log-roll, joint replacement order. Waiting: E9, E10
 - E10 done and viewed. Only E9 (heart/lung) still building; then rebuild data, smoke, scan-render, regression against old pages, push both branches, delete timer
 - E9 done and viewed. ALL builders finished. Final checks running: smoke, scan-render
+- 2026-12-25: ALL DONE. Smoke 269 routes 0 failures; 255 animations drawn, 0 errors; pushed to both branches; timer deleted. Not done: 37 unwritten older musculoskeletal pages, clinician review
