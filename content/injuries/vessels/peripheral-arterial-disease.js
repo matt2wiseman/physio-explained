@@ -295,7 +295,7 @@ export default {
     phases: [
       {
         type: "moi", label: "Walking", duration: 6, view: "lateral", environment: "road",
-        actors: [{ id: "athlete", kit: "patient-older" }],
+        actors: [{ id: "athlete", kit: "older-adult" }],
         keyframes: [
           { t: 0, pose: "walk-heel-strike", root: { x: -70 } },
           { t: 1.2, pose: "walk-push-off", root: { x: -40 } },
@@ -314,16 +314,16 @@ export default {
       {
         type: "closeup", label: "Leg arteries", duration: 9, scene: "leg-vessels",
         actions: [
-          { t: 0, do: "highlight", target: "femoralArtery" },
-          { t: 0.3, do: "label", target: "femoralArtery", text: "Femoral artery" },
-          { t: 2.2, do: "occlude", target: "femoralArtery", at: 0.75 },
-          { t: 2.2, do: "label", target: "femoralArtery", text: "Plaque narrows flow" },
-          { t: 4, do: "highlight", target: "tibialArteries" },
+          { t: 0, do: "camera", at: "superficialFemoral", zoom: 2.7, dur: 1 },
+          { t: 0.3, do: "label", target: "femoralArtery", at: "superficialFemoral", text: "Femoral artery" },
+          { t: 2.2, do: "narrow", target: "femoralArtery", at: "superficialFemoral", amount: 0.8 },
+          { t: 2.2, do: "label", target: "femoralArtery", at: "superficialFemoral", text: "Plaque narrows flow" },
+          { t: 4.6, do: "camera", at: "midCalf", zoom: 2.2, dur: 1 },
           { t: 5, do: "highlight", target: "calfMuscles" },
-          { t: 5, do: "pain", at: "midCalf" },
-          { t: 5, do: "label", target: "calfMuscles", text: "Short of oxygen" },
+          { t: 5, do: "label", target: "calfMuscles", at: "midCalf", text: "Short of oxygen" },
+          { t: 7, do: "camera", at: "medialMalleolus", zoom: 2.6, dur: 1 },
           { t: 7.2, do: "highlight", target: "footBones" },
-          { t: 7.2, do: "label", target: "footBones", text: "Watch the foot" }
+          { t: 7.4, do: "label", target: "footBones", at: "toes", text: "Watch the foot" }
         ],
         captions: [
           { t: 0, text: "Arteries carry oxygen-rich blood down the leg." },

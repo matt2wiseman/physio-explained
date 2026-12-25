@@ -16,11 +16,11 @@ export default {
     { label: "Key safety issue", value: "Moderate exercise acutely raises portal pressure in cirrhosis with portal hypertension, so variceal risk should be managed first [r6,r3]" },
     { label: "Key test", value: "Liver Frailty Index: grip strength, chair stands and balance [r9]" },
     { label: "Exercise", value: "Combined aerobic and resistance training is advised, tailored to frailty and stability [r3]" },
-    { label: "Protein", value: "Protein is not restricted: 1.2–1.5 g/kg/day is recommended for adults, including with encephalopathy [r3]" }
+    { label: "Protein", value: "Protein is not restricted: 1.2–1.5 g/kg ideal body weight per day is recommended for adults [r3], including with encephalopathy [r2]" }
   ],
   overview: "Cirrhosis is the late stage of many chronic liver diseases: scar tissue and regenerating nodules distort the liver. It may stay **compensated** (few or no symptoms) for years, or become **decompensated**, with ascites, variceal bleeding, hepatic encephalopathy or jaundice [r4,r5].\n\nLiver disease accounts for about two million deaths a year worldwide, around 4% of all deaths [r1].\n\nFor physiotherapists, the main problems are loss of muscle and function (sarcopenia and frailty), falls, bone loss, fatigue and breathlessness from ascites. Exercise belongs in care, with attention to portal hypertension, confusion and bleeding risk [r2,r3].",
   epidemiology: {
-    text: "Liver disease causes about two million deaths a year, roughly two-thirds of them in men; most are due to complications of cirrhosis and liver cancer [r1]. Malnutrition is reported in 20–50% of people with cirrhosis and worsens as liver failure progresses [r2]. About 30% of people with chronic liver disease have osteoporosis, depending on who is studied [r2].",
+    text: "Liver disease causes about two million deaths a year, roughly two-thirds of them in men; most are due to complications of cirrhosis and liver cancer [r1]. Malnutrition is reported in 20–50% of people with cirrhosis and worsens as liver failure progresses [r2]. Osteoporosis is common in chronic liver disease [r2].",
     riskFactors: {
       intrinsic: ["Obesity, type 2 diabetes and metabolic syndrome (partly modifiable)", "Autoimmune, cholestatic and genetic liver diseases", "Male sex (higher share of liver deaths) [r1]"],
       extrinsic: ["Harmful alcohol use (modifiable)", "Hepatitis B and C infection (preventable or treatable)", "Some medicines and toxins"]
@@ -59,7 +59,7 @@ export default {
       { name: "Liver", effect: "Scarring, nodules and falling synthetic function (low albumin, prolonged clotting times)" },
       { name: "Varices", effect: "Thin-walled veins that can bleed heavily" },
       { name: "Spleen", effect: "Enlargement and low platelet counts" },
-      { name: "Peritoneum", effect: "Ascites, which limits breathing, intake and mobility [r3]" },
+      { name: "Peritoneum", effect: "Ascites, which limits food intake and activity [r3], and breathing when tense" },
       { name: "Bone", effect: "Osteoporosis and fracture risk [r2]" }
     ],
     muscles: [
@@ -124,7 +124,7 @@ export default {
     neuro: ["Attention and orientation; West Haven grade recorded by the medical team", "Asterixis", "Sensation and balance (peripheral neuropathy with alcohol-related disease)"],
     functional: ["Liver Frailty Index: grip, five chair stands, three balance positions [r9]", "Six-minute walk test in stable patients", "Timed Up and Go for mobility and falls risk [r11]"],
     specialTests: [
-      { name: "Liver Frailty Index", purpose: "Cirrhosis-specific physical frailty", procedure: "Measure grip strength, time five chair stands and time three balance stances; enter into the published calculator.", positive: "Robust below 3.2, pre-frail 3.2–4.3, frail 4.4 or above [r3]", refs: ["r3", "r9"] },
+      { name: "Liver Frailty Index", purpose: "Cirrhosis-specific physical frailty", procedure: "Measure grip strength, time five chair stands and time three balance stances; enter into the published calculator.", positive: "Robust below 3.2; frail from about 4.5; pre-frail in between. Published cut-points differ slightly (4.4–4.5) [r3]", refs: ["r3", "r9"] },
       { name: "Asterixis check", purpose: "Bedside sign of overt encephalopathy", procedure: "Arms outstretched, wrists extended, fingers spread.", positive: "Brief flapping lapses. Report promptly; its absence does not exclude encephalopathy.", refs: [] },
       { name: "Lying and standing blood pressure", purpose: "Postural hypotension with diuretics, beta-blockers or bleeding", procedure: "Measure after lying, then on standing.", positive: "Symptomatic fall (local thresholds apply).", refs: [] }
     ],
@@ -152,24 +152,27 @@ export default {
   redFlags: [
     "Vomiting blood or coffee-ground material, black tarry stool, or sudden faintness: possible variceal or gut bleeding. Call an ambulance or activate the rapid response team; stop exercise [r5].",
     "New drowsiness, confusion or behaviour change: possible encephalopathy, infection, low glucose or head bleed. Same-day medical review; emergency if hard to rouse [r8].",
-    "Fever, abdominal pain or new tenderness with ascites: possible spontaneous bacterial peritonitis. Urgent medical review [r4].",
+    "Fever, abdominal pain or new tenderness with ascites: possible spontaneous bacterial peritonitis. Urgent medical review [r4]. It can have few or no symptoms, so new confusion or a general decline with ascites also needs same-day review (clinical convention).",
+    "Tremor, sweating, agitation, hallucinations or a seizure after alcohol is stopped or cut down: possible withdrawal, a medical emergency. Confusion with unsteadiness or abnormal eye movements may be Wernicke encephalopathy, which needs urgent thiamine (clinical convention). Never advise a dependent drinker to stop suddenly without medical support.",
+    "A painful, hard or discoloured hernia, or fluid leaking through the skin, with ascites: emergency review (clinical convention).",
     "Rapidly increasing abdomen, breathlessness at rest, much reduced urine or new jaundice: urgent medical review [r4].",
     "A fall with head strike or new back or hip pain: consider bleeding and fragility fracture."
   ],
   management: {
-    principles: "Treat the cause, prevent and manage decompensation, protect nutrition and muscle, and keep people moving. Make portal hypertension complications as stable as possible before starting an exercise programme [r3]. Decide goals with the person and family, without judgement about cause.",
+    principles: "Treat the cause, prevent and manage decompensation, protect nutrition and muscle, and keep people moving. Identify and manage portal hypertension complications as part of care [r3], and have them as stable as possible before progressing exercise (clinical convention). Decide goals with the person and family, without judgement about cause.",
     medical: [
       { name: "Treating the cause (antivirals, alcohol care, weight management)", description: "Can slow or partly reverse progression and lower decompensation risk.", evidence: "moderate", recommendation: "recommended", refs: ["r5"] },
       { name: "Non-selective beta-blockers and endoscopic band ligation", description: "Prevent variceal bleeding. Beta-blockers blunt heart rate, so prescribe effort by RPE, and can cause dizziness. In one trial propranolol prevented the exercise-related rise in portal pressure.", evidence: "moderate", recommendation: "recommended", refs: ["r5", "r7"] },
       { name: "Diuretics, salt advice and paracentesis for ascites", description: "Watch for dizziness, cramps and sodium disturbance. Large-volume drainage is followed by monitoring.", evidence: "moderate", recommendation: "recommended", refs: ["r4"] },
       { name: "Lactulose and rifaximin for encephalopathy", description: "Plan sessions around bowel frequency; report missed doses.", evidence: "moderate", recommendation: "recommended", refs: ["r8"] },
-      { name: "Nutrition: enough energy and protein, late-evening snack", description: "About 35 kcal/kg/day (adjusted in obesity) and 1.2–1.5 g/kg/day protein, with short fasting intervals; dietitian-led.", evidence: "moderate", recommendation: "recommended", refs: ["r2", "r3"] },
+      { name: "Nutrition: enough energy and protein, late-evening snack", description: "About 35 kcal/kg/day (adjusted in obesity) and 1.2–1.5 g/kg ideal body weight per day protein, with short fasting intervals; dietitian-led.", evidence: "moderate", recommendation: "recommended", refs: ["r2", "r3"] },
       { name: "Protein restriction for encephalopathy", description: "Considered harmful for routine care; it speeds muscle breakdown.", evidence: "moderate", recommendation: "not-recommended", refs: ["r2", "r3"] },
+      { name: "Pain medicines (prescriber and pharmacist)", description: "NSAIDs (including over-the-counter ibuprofen) are generally avoided: they can cause kidney injury, worsen ascites and add to bleeding risk. Paracetamol is usually preferred, at a maximum dose set by the liver team. Opioids and sedatives can trigger encephalopathy. Physios should not advise doses.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Liver transplant assessment", description: "For decompensation or suitable liver cancer; physical fitness and frailty inform care.", evidence: "moderate", recommendation: "consider", refs: ["r4", "r9"] }
     ],
     physio: [
-      { name: "Combined aerobic and resistance training", description: "Tailored to frailty and stability. Guidance suggests it is reasonable to aim for general targets of 150–300 minutes a week of moderate to vigorous activity plus strength work on 2 days, though data in cirrhosis are limited [r3]. Start far lower if frail.", evidence: "limited", recommendation: "recommended", refs: ["r3", "r11", "r14"] },
-      { name: "Exercise with protein (and branched-chain amino acid) support", description: "A network meta-analysis of 23 trials found the largest muscle mass gain with exercise plus protein and BCAA; supplements alone did not increase mass [r13].", evidence: "limited", recommendation: "consider", refs: ["r13"] },
+      { name: "Combined aerobic and resistance training", description: "Combine aerobic and resistance work, assess with standard tools and tailor to the findings [r3]. General adult targets (150–300 minutes a week of moderate activity and strength work on 2 days) can be a long-term aim, but have not been tested as such in cirrhosis (clinical convention). Start far lower if frail.", evidence: "limited", recommendation: "recommended", refs: ["r3", "r11", "r14"] },
+      { name: "Exercise with protein (and branched-chain amino acid) support", description: "A network meta-analysis of 23 trials found the largest muscle mass gain with exercise plus protein and BCAA; supplements alone did not increase mass [r13]. Guidelines differ on BCAA supplements: AASLD does not advise them beyond meeting protein targets [r3], while EASL advises them in decompensated cirrhosis [r2]. A dietitian decides.", evidence: "limited", recommendation: "consider", refs: ["r13"] },
       { name: "Expecting exercise to improve survival or peak fitness", description: "A Cochrane review (6 trials, 173 people with Child-Pugh A or B) found no clear effect on mortality, quality of life or peak oxygen uptake; evidence is weak rather than negative [r10].", evidence: "limited", recommendation: "consider", refs: ["r10"] },
       { name: "Supervised activity with diet for overweight people with compensated cirrhosis", description: "A 16-week uncontrolled pilot reduced weight and portal pressure with no decompensation [r12].", evidence: "limited", recommendation: "consider", refs: ["r12"] },
       { name: "Balance and falls prevention", description: "Exercise reduced Timed Up and Go time in a small trial [r11]; add balance work and aids as needed.", evidence: "limited", recommendation: "recommended", refs: ["r11"] },
@@ -204,7 +207,7 @@ export default {
         name: "Early rehabilitation",
         timeframe: "Weeks 1–6 after stabilising",
         goals: ["Walk most days", "Begin strength work", "Set up nutrition and snack routine"],
-        precautions: ["Variceal prophylaxis, ascites and encephalopathy addressed first [r3]", "Light loads, no Valsalva"],
+        precautions: ["Variceal prophylaxis, ascites and encephalopathy addressed first (clinical convention)", "Light loads, no Valsalva"],
         exercises: [
           { name: "Walking", dosage: "10–20 min, 3–5 days a week, RPE 3–4/10 (convention)", cues: "Able to talk in sentences" },
           { name: "Sit-to-stand", dosage: "2 × 8–10, 2–3 days a week", figure: { pose: "ex-sit-to-stand" } },
@@ -232,8 +235,8 @@ export default {
         goals: ["Keep muscle and independence", "Prepare for or recover from transplant where relevant"],
         precautions: ["Return to earlier stage after decompensation"],
         exercises: [
-          { name: "Community walking", dosage: "Work toward 150 min a week moderate activity if able [r3]" },
-          { name: "Strength circuit", dosage: "2 days a week [r3]", figure: { pose: "ex-squat" } },
+          { name: "Community walking", dosage: "Work toward 150 min a week moderate activity if able (general adult target)" },
+          { name: "Strength circuit", dosage: "2 days a week (general adult target)", figure: { pose: "ex-squat" } },
           { name: "Balance practice", dosage: "Most days", figure: { pose: "ex-weight-shift" } }
         ],
         progressionCriteria: ["Frailty measures stable or better at review", "Knows the warning signs and whom to call"]
@@ -259,7 +262,8 @@ export default {
       "Check variceal history, recent banding, beta-blocker use and any signs of bleeding (black stool, vomited blood, falling haemoglobin) (clinical convention; follow local policy).",
       "Check alertness and orientation; defer and escalate new confusion [r8] (clinical convention; follow local policy).",
       "Review platelets, INR, sodium, creatinine, glucose, blood pressure and temperature; there is no single safe laboratory cut-off for exercise, so agree limits with the team.",
-      "Confirm ascites, variceal prophylaxis and encephalopathy treatment are addressed before starting a programme [r3].",
+      "Confirm ascites, variceal prophylaxis and encephalopathy treatment are addressed before starting a programme (clinical convention).",
+      "Ask about current drinking and last drink: dependent drinkers can develop withdrawal in hospital (clinical convention).",
       "Ask about drains, lines and recent paracentesis, and postural dizziness."
     ],
     stopCriteria: [
@@ -270,6 +274,7 @@ export default {
     ],
     precautions: [
       "Avoid breath-holding, maximal lifts and high abdominal pressure with varices or ascites [r2].",
+      "Exercise raises ammonia production as well as portal pressure [r2]: watch for new muddled thinking during and after sessions.",
       "Use light to moderate intensity in portal hypertension; higher intensity raises portal pressure more [r6].",
       "Bruising and bleeding risk: take care with manual techniques, and no dry needling without medical clearance (clinical convention).",
       "Do not advise low-protein diets; refer to a dietitian [r2,r3].",
@@ -297,7 +302,7 @@ export default {
     phases: [
       {
         type: "moi", label: "Onset", duration: 6, view: "lateral", environment: "home",
-        actors: [{ id: "athlete", kit: "patient-older" }],
+        actors: [{ id: "athlete", kit: "older-adult" }],
         keyframes: [
           { t: 0, pose: "stand" },
           { t: 1.8, pose: "stand", joints: { trunk: 14, neck: 12 } },
@@ -320,11 +325,11 @@ export default {
           { t: 0.4, do: "label", target: "liver", text: "Liver" },
           { t: 1.6, do: "fibrose", target: "liver", amount: 0.8 },
           { t: 2.6, do: "label", target: "liver", text: "Scarred liver" },
+          { t: 3.8, do: "fade", target: "stomach", to: 0.2 },
           { t: 4.0, do: "hypertrophy", target: "spleen", amount: 0.6 },
           { t: 4.2, do: "label", target: "spleen", text: "Enlarged spleen" },
           { t: 5.8, do: "effuse", target: "peritonealSpace", amount: 0.8 },
-          { t: 6.2, do: "label", target: "peritonealSpace", text: "Ascites" },
-          { t: 7.4, do: "pulse", target: "diaphragm" }
+          { t: 6.2, do: "label", target: "peritonealSpace", at: "bowelCentre", text: "Ascites" }
         ],
         captions: [
           { t: 0, text: "Portal blood from the gut passes through the liver." },

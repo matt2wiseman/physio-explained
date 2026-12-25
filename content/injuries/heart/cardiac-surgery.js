@@ -368,18 +368,21 @@ export default {
       {
         type: "closeup", label: "The operation", duration: 10, scene: "heart-anterior",
         actions: [
-          { t: 0, do: "label", target: "sternum", text: "Sternum is divided" },
+          { t: 0, do: "label", target: "sternum", at: "sternumMid", text: "Sternum (breastbone)" },
           { t: 0.3, do: "highlight", target: "sternum" },
-          { t: 2.0, do: "fade", target: "sternum", to: 0.2 },
-          { t: 2.2, do: "narrow", target: "leftAnteriorDescending", at: "proximalLAD", amount: 0.8 },
-          { t: 2.6, do: "label", target: "leftAnteriorDescending", text: "Narrowed artery" },
-          { t: 4.4, do: "flow", target: "leftAnteriorDescending" },
-          { t: 4.6, do: "label", target: "leftAnteriorDescending", text: "Graft restores flow" },
+          { t: 1.6, do: "fade", target: "sternum", to: 0 },
+          { t: 2.0, do: "camera", at: "proximalLAD", zoom: 2.4, dur: 1 },
+          { t: 2.2, do: "narrow", target: "leftAnteriorDescending", at: 0.42, amount: 0.8 },
+          { t: 2.6, do: "label", target: "leftAnteriorDescending", at: "proximalLAD", text: "Narrowed artery" },
+          { t: 4.4, do: "arrow", at: "anteriorWall", dir: "down", label: "Graft joins beyond the narrowing" },
+          { t: 6.0, do: "camera", zoom: 1, dur: 1 },
           { t: 6.2, do: "fibrillate", target: "leftAtrium" },
-          { t: 6.4, do: "label", target: "leftAtrium", text: "Atrial fibrillation" },
+          { t: 6.2, do: "fibrillate", target: "rightAtrium" },
+          { t: 6.4, do: "label", target: "rightAtrium", text: "Atrial fibrillation" },
           { t: 8.2, do: "reset", target: "leftAtrium" },
+          { t: 8.2, do: "reset", target: "rightAtrium" },
           { t: 8.3, do: "fade", target: "sternum", to: 1 },
-          { t: 8.5, do: "label", target: "sternum", text: "Wired and healing" }
+          { t: 8.5, do: "label", target: "sternum", at: "sternumMid", text: "Wired and healing" }
         ],
         captions: [
           { t: 0, text: "The surgeon divides the sternum to reach the heart." },

@@ -290,12 +290,11 @@ export default {
     phases: [
       {
         type: "moi", label: "Onset", duration: 6, view: "lateral", environment: "office",
-        actors: [{ id: "person", kit: "worker" }],
+        actors: [{ id: "person", kit: "older-adult" }],
         keyframes: [
           { t: 0, actor: "person", pose: "sit-desk", root: { x: 0 } },
-          { t: 3.5, actor: "person", pose: "sit-desk", root: { x: 0 } },
-          { t: 4.8, actor: "person", pose: "sit-to-stand", root: { x: 0 } },
-          { t: 6, actor: "person", pose: "stand", root: { x: 0 } }
+          { t: 3, actor: "person", pose: "typing", root: { x: 0 } },
+          { t: 6, actor: "person", pose: "sit-desk", root: { x: 0 } }
         ],
         props: [{ id: "chair", type: "chair" }, { id: "desk", type: "desk" }],
         highlights: [{ t: [1.5, 4], at: "abdomen" }],
@@ -310,12 +309,19 @@ export default {
         type: "closeup", label: "Pancreas and liver", duration: 8, scene: "abdomen-anterior",
         actions: [
           { t: 0, do: "highlight", target: "liver" },
-          { t: 0.3, do: "label", target: "liver", text: "Releases too much glucose" },
+          { t: 0.3, do: "label", target: "liver", at: "lungBaseRight", text: "Releases too much glucose" },
           { t: 2.8, do: "unhighlight", target: "liver" },
+          { t: 2.6, do: "fade", target: "stomach", to: 0.12 },
+          { t: 2.6, do: "fade", target: "largeBowel", to: 0.12 },
+          { t: 2.6, do: "fade", target: "smallBowel", to: 0.12 },
+          { t: 2.6, do: "fade", target: "liver", to: 0.35 },
+          { t: 2.6, do: "camera", at: "pancreasMid", zoom: 1.4, dur: 1 },
           { t: 2.8, do: "highlight", target: "pancreas" },
-          { t: 3.0, do: "label", target: "pancreas", text: "Beta cells struggle" },
+          { t: 3.0, do: "label", target: "pancreas", at: "pancreasMid", text: "Beta cells struggle" },
           { t: 4.5, do: "atrophy", target: "pancreas", amount: 0.3, dur: 2 },
-          { t: 6.2, do: "label", target: "rightKidney", text: "Kidneys reabsorb glucose" }
+          { t: 6.0, do: "highlight", target: "rightKidney" },
+          { t: 6.0, do: "highlight", target: "leftKidney" },
+          { t: 6.2, do: "label", target: "rightKidney", at: "rightKidneyCentre", text: "Kidneys reabsorb glucose" }
         ],
         captions: [
           { t: 0, text: "The liver keeps releasing glucose although levels are already high." },

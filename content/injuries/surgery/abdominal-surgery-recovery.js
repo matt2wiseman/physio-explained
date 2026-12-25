@@ -387,17 +387,18 @@ export default {
         actions: [
           { t: 0, do: "show", target: "skin", dur: 0.1 },
           { t: 0.3, do: "incise", target: "skin", at: "midlineUpper", to: "midlineLower" },
-          { t: 0.8, do: "label", target: "skin", at: "midlineUpper", text: "Wound through the wall" },
-          { t: 1.2, do: "pain", at: "midlineUpper", hold: 1.6 },
+          { t: 0.8, do: "label", target: "skin", at: "infrarenalAorta", text: "Wound through the wall" },
+          { t: 1.4, do: "pain", at: "infrarenalAorta", hold: 1.2 },
           { t: 2.6, do: "fade", target: "skin", to: 0.12 },
           { t: 2.6, do: "highlight", target: "diaphragm" },
-          { t: 3.0, do: "label", target: "diaphragm", at: "diaphragmRight", text: "Pain limits the diaphragm" },
+          { t: 2.8, do: "label", target: "skin", at: "lungBaseLeft", text: "Pain limits the diaphragm" },
+          { t: 4.2, do: "camera", at: "midlineUpper", zoom: 1.06, dur: 0.8 },
           { t: 4.4, do: "collapse", target: "lungBases", amount: 0.6 },
-          { t: 4.8, do: "label", target: "lungBases", at: "lungBaseLeft", text: "Basal collapse" },
+          { t: 4.8, do: "label", target: "lungBases", at: "diaphragmRight", text: "Basal collapse" },
           { t: 6.4, do: "pulse", target: "smallBowel" },
           { t: 6.6, do: "label", target: "smallBowel", text: "Bowel slows (ileus)" },
           { t: 8.2, do: "reset", target: "lungBases" },
-          { t: 8.4, do: "label", target: "lungBases", at: "lungBaseLeft", text: "Re-expanded" }
+          { t: 8.4, do: "label", target: "lungBases", at: "diaphragmRight", text: "Re-expanded" }
         ],
         captions: [
           { t: 0, text: "Layers of the abdominal wall are cut and then closed." },

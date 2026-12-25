@@ -333,13 +333,16 @@ export default {
       {
         type: "closeup", label: "Deep damage", duration: 9, scene: "skin-layers",
         actions: [
+          { t: 0, do: "camera", at: "dermisMid", zoom: 1.2, dur: 1 },
           { t: 0, do: "highlight", target: "bone" },
-          { t: 0.3, do: "label", target: "bone", text: "Bone" },
+          { t: 0.3, do: "arrow", at: "surfaceCentre", dir: "down", label: "Pressure" },
+          { t: 0.3, do: "label", target: "bone", at: "bonyProminence", text: "Bone" },
           { t: 1.8, do: "occlude", target: "capillaries", dur: 1.5 },
           { t: 1.8, do: "label", target: "capillaries", text: "Vessels squashed" },
           { t: 3.8, do: "inflame", target: "muscle", dur: 2 },
-          { t: 3.8, do: "label", target: "muscle", text: "Deep damage first" },
-          { t: 6.2, do: "ulcerate", target: "epidermis", amount: 0.8, dur: 2 }
+          { t: 3.8, do: "label", target: "muscle", at: "muscleBoneInterface", text: "Deep damage first" },
+          { t: 6.2, do: "ulcerate", target: "epidermis", at: "surfaceCentre", amount: 0.8, dur: 2 },
+          { t: 7.0, do: "label", target: "epidermis", at: "surfaceCentre", text: "Open wound" }
         ],
         captions: [
           { t: 0, text: "Soft tissue is squeezed between bone and the mattress." },

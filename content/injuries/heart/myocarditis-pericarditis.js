@@ -323,10 +323,12 @@ export default {
         keyframes: [
           { t: 0, pose: "cough", root: { x: 0 } },
           { t: 2.0, pose: "sit-chest-clutch", root: { x: 0 } },
-          { t: 4.2, pose: "lie-supine", root: { x: 0 } },
-          { t: 5.8, pose: "tripod-sit", root: { x: 0 } }
+          { t: 2.8, pose: "sit-chest-clutch", root: { x: 0 } },
+          { t: 4.2, pose: "bed-supine", root: { x: 0 } },
+          { t: 5.0, pose: "bed-supine", root: { x: 0 } },
+          { t: 6.4, pose: "tripod-sit", root: { x: 0 } }
         ],
-        props: [{ id: "chair", type: "chair" }],
+        props: [{ id: "bed", type: "hospital-bed" }],
         highlights: [{ t: [2.0, 7], at: "chest" }],
         captions: [
           { t: 0, text: "It often follows a viral illness." },
@@ -338,14 +340,17 @@ export default {
       {
         type: "closeup", label: "Heart and sac", duration: 10, scene: "heart-anterior",
         actions: [
-          { t: 0, do: "fade", target: "sternum", to: 0.15 },
+          { t: 0, do: "hide", target: "sternum" },
+          { t: 0, do: "beat", target: "leftVentricle" },
+          { t: 0.2, do: "show", target: "pericardium" },
           { t: 0.5, do: "label", target: "pericardium", text: "Pericardium" },
-          { t: 1.8, do: "inflame", target: "pericardium", amount: 0.8, dur: 1.5 },
+          { t: 1.8, do: "inflame", target: "pericardium", amount: 1, dur: 1.5 },
           { t: 2.0, do: "label", target: "pericardium", text: "Inflamed sac" },
           { t: 4.0, do: "effuse", target: "pericardium", amount: 0.6, dur: 1.5 },
           { t: 4.2, do: "label", target: "pericardium", text: "Fluid collects" },
           { t: 6.0, do: "inflame", target: "leftVentricle", amount: 0.8, dur: 1.5 },
-          { t: 6.2, do: "label", target: "leftVentricle", text: "Inflamed muscle" },
+          { t: 5.8, do: "camera", at: "anteriorWall", zoom: 1.4, dur: 1 },
+          { t: 6.2, do: "label", target: "leftVentricle", at: "apex", text: "Inflamed muscle" },
           { t: 8.2, do: "fibrillate", target: "leftVentricle" }
         ],
         captions: [

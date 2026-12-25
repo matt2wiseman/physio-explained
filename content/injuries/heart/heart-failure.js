@@ -334,9 +334,8 @@ export default {
           { t: 0, pose: "walk-heel-strike", root: { x: -50 } },
           { t: 1.4, pose: "walk-push-off", root: { x: -20 } },
           { t: 2.8, pose: "tripod-stand", root: { x: 0 } },
-          { t: 4.4, pose: "tripod-sit", root: { x: 0 } }
+          { t: 4.4, pose: "tripod-stand", root: { x: 0 } }
         ],
-        props: [{ id: "chair", type: "chair" }],
         highlights: [{ t: [2.6, 6], at: "chest" }],
         captions: [
           { t: 0, text: "A short walk across the house now leaves this person worn out." },
@@ -350,13 +349,20 @@ export default {
         actions: [
           { t: 0, do: "hide", target: "pacingLead" },
           { t: 0.2, do: "beat", target: "leftVentricleWall" },
+          { t: 0.3, do: "unhighlight", target: "leftVentricleWall", at: 0.95 },
+          { t: 0.3, do: "unhighlight", target: "leftAtrium", at: 0.05 },
           { t: 0.5, do: "label", target: "leftVentricleWall", text: "Left ventricle" },
-          { t: 2.0, do: "dilate", target: "leftVentricleWall", amount: 0.5, dur: 2 },
+          { t: 2.0, do: "dilate", target: "leftVentricleWall", amount: 0.8, dur: 2 },
+          { t: 2.1, do: "unhighlight", target: "leftVentricleWall", at: 0.95 },
+          { t: 2.2, do: "label", target: "leftVentricleWall", text: "Stretched, weak left ventricle" },
+          { t: 4.2, do: "camera", at: "mitralValveCentre", zoom: 1.7, dur: 1 },
           { t: 4.4, do: "label", target: "leftAtrium", text: "Pressure backs up" },
-          { t: 4.6, do: "highlight", target: "leftAtrium" },
-          { t: 5.4, do: "swell", target: "pulmonaryVeins", amount: 0.7, dur: 1.5 },
-          { t: 5.6, do: "label", target: "pulmonaryVeins", text: "Congested lung veins" },
-          { t: 7.4, do: "highlight", target: "rightVentricleWall" }
+          { t: 5.4, do: "dilate", target: "pulmonaryVeins", amount: 0.8, dur: 1.5 },
+          { t: 5.6, do: "label", target: "pulmonaryVeins", at: "leftAtrialAppendage", text: "Congested lung veins" },
+          { t: 7.2, do: "camera", zoom: 1, dur: 1 },
+          { t: 0.3, do: "unhighlight", target: "rightVentricleWall", at: 0.9 },
+          { t: 7.4, do: "highlight", target: "rightVentricleWall" },
+          { t: 7.6, do: "label", target: "rightVentricleWall", text: "Right ventricle" }
         ],
         captions: [
           { t: 0, text: "The left ventricle fills, then pumps blood out to the body." },

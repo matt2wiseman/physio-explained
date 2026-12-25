@@ -337,7 +337,7 @@ export default {
           { t: 2.4, do: "atrophy", target: "vastusLateralis", amount: 0.8, dur: 2 },
           { t: 2.4, do: "atrophy", target: "vastusMedialis", amount: 0.8, dur: 2 },
           { t: 4.6, do: "label", target: "vastusLateralis", text: "Quadriceps wastes" },
-          { t: 5.6, do: "irritate", target: "femoralNerve", at: 0.4 },
+          { t: 5.6, do: "irritate", target: "femoralNerve", at: 0.75 },
           { t: 5.8, do: "label", target: "femoralNerve", text: "Nerve may fail too" }
         ],
         captions: [

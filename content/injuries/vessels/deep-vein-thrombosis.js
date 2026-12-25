@@ -334,15 +334,16 @@ export default {
       {
         type: "closeup", label: "Deep veins", duration: 9, scene: "leg-vessels",
         actions: [
-          { t: 0, do: "highlight", target: "calfVeins" },
-          { t: 0.3, do: "label", target: "calfVeins", text: "Deep calf veins" },
-          { t: 2, do: "occlude", target: "calfVeins", at: 0.5 },
-          { t: 2, do: "label", target: "calfVeins", text: "Clot forms" },
+          { t: 0, do: "camera", at: "midCalf", zoom: 2.7, dur: 1 },
+          { t: 0, do: "fade", target: "tibia", to: 0.3 },
+          { t: 0.3, do: "label", target: "calfVeins", at: "calfVeinSinus", text: "Deep calf veins" },
+          { t: 1.8, do: "clot", target: "calfVeins", at: "calfVeinSinus", amount: 1 },
+          { t: 2, do: "label", target: "calfVeins", at: "calfVeinSinus", text: "Clot forms" },
           { t: 3.5, do: "swell", target: "calfMuscles", amount: 0.6 },
-          { t: 3.5, do: "pain", at: "midCalf" },
-          { t: 5, do: "highlight", target: "poplitealVein" },
-          { t: 5.2, do: "occlude", target: "poplitealVein", at: 0.5 },
+          { t: 4.8, do: "camera", at: "popliteal", zoom: 2.4, dur: 1 },
+          { t: 5.2, do: "clot", target: "poplitealVein", amount: 1 },
           { t: 5.4, do: "label", target: "poplitealVein", text: "Clot extends" },
+          { t: 6.8, do: "camera", at: "femoralVeinMid", zoom: 1.6, dur: 1 },
           { t: 7, do: "highlight", target: "femoralVein" },
           { t: 7, do: "arrow", at: "femoralVeinMid", dir: "up", label: "Path to the lungs" }
         ],

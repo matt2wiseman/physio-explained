@@ -330,7 +330,7 @@ export default {
     phases: [
       {
         type: "moi", label: "Onset", duration: 6, view: "lateral", environment: "road",
-        actors: [{ id: "person", kit: "patient-older" }],
+        actors: [{ id: "person", kit: "older-adult" }],
         keyframes: [
           { t: 0, pose: "walk-heel-strike", root: { x: -80 } },
           { t: 1.2, pose: "walk-push-off", root: { x: -45 } },
@@ -350,11 +350,13 @@ export default {
         type: "closeup", label: "Supply and demand", duration: 10, scene: "heart-anterior",
         actions: [
           { t: 0, do: "beat", target: "leftVentricle" },
-          { t: 0.2, do: "hide", target: "sternum" },
+          { t: 0, do: "hide", target: "sternum" },
+          { t: 0.2, do: "camera", at: "proximalLAD", zoom: 2.4, dur: 1 },
           { t: 0.5, do: "label", target: "leftAnteriorDescending", text: "Left anterior descending artery" },
-          { t: 1.8, do: "narrow", target: "leftAnteriorDescending", at: "proximalLAD", amount: 0.6, dur: 1.5 },
-          { t: 3.6, do: "flow", target: "leftAnteriorDescending" },
-          { t: 4.2, do: "label", target: "leftVentricle", text: "Demand rises with effort" },
+          { t: 1.8, do: "narrow", target: "leftAnteriorDescending", at: 0.42, amount: 0.8, dur: 1.5 },
+          { t: 2.2, do: "label", target: "leftAnteriorDescending", at: "proximalLAD", text: "Plaque narrows the artery" },
+          { t: 4.0, do: "camera", at: "anteriorWall", zoom: 1.6, dur: 1 },
+          { t: 4.6, do: "label", target: "leftVentricle", at: "apex", text: "Demand rises with effort" },
           { t: 5.0, do: "highlight", target: "leftVentricle" },
           { t: 5.2, do: "pain", at: "anteriorWall" },
           { t: 8.0, do: "unhighlight", target: "leftVentricle" }

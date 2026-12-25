@@ -345,7 +345,7 @@ export default {
           { t: 0.4, do: "label", target: "acetabularCartilage", at: "jointCentre", text: "Worn joint surfaces" },
           { t: 2.0, do: "hide", target: "femoralHead" },
           { t: 2.0, do: "fade", target: "acetabularCartilage", to: 0 },
-          { t: 2.2, do: "label", target: "femur", at: "neckCut", text: "Head removed" },
+          { t: 2.2, do: "label", target: "acetabularCartilage", at: "neckCut", text: "Head removed" },
           { t: 3.0, do: "show", target: "cup" },
           { t: 3.0, do: "insert", target: "cup" },
           { t: 3.4, do: "label", target: "cup", text: "Cup in the pelvis" },

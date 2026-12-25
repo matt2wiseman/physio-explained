@@ -333,7 +333,7 @@ export default {
     phases: [
       {
         type: "moi", label: "Onset", duration: 6, view: "lateral", environment: "road",
-        actors: [{ id: "person", kit: "patient-older" }],
+        actors: [{ id: "person", kit: "older-adult" }],
         keyframes: [
           { t: 0, pose: "walk-heel-strike", root: { x: -60 } },
           { t: 1.4, pose: "walk-push-off", root: { x: -30 } },
@@ -353,16 +353,19 @@ export default {
         actions: [
           { t: 0, do: "hide", target: "pacingLead" },
           { t: 0.2, do: "beat", target: "leftVentricleWall" },
-          { t: 0.5, do: "label", target: "aorticValve", text: "Aortic valve" },
-          { t: 2.0, do: "stenose", target: "aorticValve", amount: 0.8, dur: 1.5 },
-          { t: 2.4, do: "label", target: "aorticValve", text: "Narrowed outlet" },
+          { t: 0.2, do: "camera", at: "aorticValveCentre", zoom: 2.2, dur: 1 },
+          { t: 0.5, do: "label", target: "aorticValve", at: "aorticValveCentre", text: "Aortic valve" },
+          { t: 2.0, do: "stenose", target: "aorticValve", amount: 1, dur: 1.5 },
+          { t: 2.4, do: "label", target: "aorticValve", at: "aorticValveCentre", text: "Narrowed outlet" },
+          { t: 3.6, do: "camera", at: "mitralValveCentre", zoom: 1.6, dur: 1 },
           { t: 3.8, do: "hypertrophy", target: "leftVentricleWall", amount: 0.6, dur: 1.5 },
+          { t: 3.9, do: "unhighlight", target: "leftVentricleWall", at: 0.95 },
           { t: 4.0, do: "label", target: "leftVentricleWall", text: "Thickened wall" },
           { t: 5.8, do: "leak", target: "mitralValve", amount: 0.7 },
           { t: 6.0, do: "label", target: "mitralValve", text: "Leaking mitral valve" },
-          { t: 6.6, do: "swell", target: "leftAtrium", amount: 0.6, dur: 1.2 },
+          { t: 8.0, do: "camera", at: "aorticValveCentre", zoom: 2.2, dur: 1 },
           { t: 8.2, do: "replace", target: "aorticValve" },
-          { t: 8.4, do: "label", target: "aorticValve", text: "Replacement valve" }
+          { t: 8.4, do: "label", target: "aorticValve", at: "aorticValveCentre", text: "Replacement valve" }
         ],
         captions: [
           { t: 0, text: "Healthy valves open wide and close tightly with every beat." },

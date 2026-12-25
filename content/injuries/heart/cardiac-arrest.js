@@ -337,7 +337,7 @@ export default {
     phases: [
       {
         type: "moi", label: "Collapse", duration: 6, view: "lateral", environment: "road",
-        actors: [{ id: "person", kit: "patient-older" }],
+        actors: [{ id: "person", kit: "older-adult" }],
         keyframes: [
           { t: 0, pose: "walk-heel-strike", root: { x: -50 } },
           { t: 1.5, pose: "chest-clutch", root: { x: -20 } },
@@ -354,10 +354,12 @@ export default {
       {
         type: "closeup", label: "The heart", duration: 10, scene: "heart-anterior",
         actions: [
-          { t: 0, do: "fade", target: "sternum", to: 0.15 },
+          { t: 0, do: "hide", target: "sternum" },
           { t: 0.2, do: "beat", target: "leftVentricle" },
-          { t: 1.8, do: "clot", target: "leftAnteriorDescending", at: "proximalLAD" },
-          { t: 2.0, do: "label", target: "leftAnteriorDescending", text: "Blocked coronary artery" },
+          { t: 0.8, do: "camera", at: "proximalLAD", zoom: 2.4, dur: 1 },
+          { t: 1.8, do: "clot", target: "leftAnteriorDescending", at: 0.42, amount: 1 },
+          { t: 2.0, do: "label", target: "leftAnteriorDescending", at: "proximalLAD", text: "Blocked coronary artery" },
+          { t: 3.6, do: "camera", zoom: 1, dur: 1 },
           { t: 3.8, do: "fibrillate", target: "leftVentricle" },
           { t: 4.0, do: "label", target: "leftVentricle", text: "Quivering, not pumping" },
           { t: 6.8, do: "impact", at: "apex" },

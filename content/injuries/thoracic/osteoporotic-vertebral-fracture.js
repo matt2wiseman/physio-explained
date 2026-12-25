@@ -171,7 +171,7 @@ export default {
     principles: "Treat pain enough to keep moving, keep bed rest short, teach spine-sparing movement and progressively train strength and balance. Every fracture should start a secondary fracture prevention plan [r1]. A spine-sparing approach rather than blanket lifting limits is advised by expert consensus, with particular care after painful, multiple or kyphotic fractures [r6].",
     medical: [
       { name: "Analgesia", description: "Regular paracetamol, cautious short-term use of other analgesics; watch opioid sedation, constipation and falls risk in older people.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
-      { name: "Osteoporosis pharmacotherapy", description: "Oral bisphosphonates first line; zoledronic acid or denosumab, or anabolic agents for selected high-risk people; adequate calcium and vitamin D.", evidence: "strong", recommendation: "recommended", refs: ["r1"] },
+      { name: "Osteoporosis pharmacotherapy", description: "Prescriber decision. A bisphosphonate (tablet or infusion) is the usual first choice [r1,r15]. A vertebral fracture within the last 2 years counts as very high risk in UK guidance: consider specialist referral, as some people, especially with several vertebral fractures, may need a bone-building (anabolic) medicine first [r15]. Adequate calcium and vitamin D.", evidence: "strong", recommendation: "recommended", refs: ["r1", "r15"] },
       { name: "Keeping denosumab on schedule", description: "Ask whether the person takes denosumab and when the last injection was. Stopping it causes rapid bone loss and, in some people, multiple vertebral fractures; a delayed or missed dose needs prompt prescriber review, and another antiresorptive is advised when it is stopped.", evidence: "expert-opinion", recommendation: "recommended", refs: ["r7"] },
       { name: "Bracing", description: "Not needed routinely. A trial of 60 people with one-level fracture found no brace was not inferior to soft or rigid braces for disability.", evidence: "limited", recommendation: "consider", refs: ["r8"] },
       { name: "Vertebroplasty", description: "A Cochrane review of sham-controlled trials found no clinically important benefit for pain, disability or quality of life at one month. Serious adverse events (including cord compression and infection) have been reported, although whether the procedure raises their rate is uncertain. A later meta-analysis against non-surgical care (not sham) found more pain relief; unblinded comparisons tend to overstate benefit.", evidence: "strong", recommendation: "not-recommended", refs: ["r9", "r10"] },
@@ -288,7 +288,8 @@ export default {
     { id: "r11", citation: "Wardlaw D, Cummings SR, Van Meirhaeghe J, et al. Efficacy and safety of balloon kyphoplasty compared with non-surgical care for vertebral compression fracture (FREE): a randomised controlled trial. Lancet. 2009;373(9668):1016-24.", pmid: "19246088", doi: "10.1016/S0140-6736(09)60010-6", type: "rct", year: 2009 },
     { id: "r12", citation: "Giangregorio LM, Papaioannou A, Macintyre NJ, et al. Too Fit To Fracture: exercise recommendations for individuals with osteoporosis or osteoporotic vertebral fracture. Osteoporos Int. 2014;25(3):821-35.", pmid: "24281053", doi: "10.1007/s00198-013-2523-2", type: "consensus-statement", year: 2014 },
     { id: "r13", citation: "Gibbs JC, MacIntyre NJ, Ponzano M, et al. Exercise for improving outcomes after osteoporotic vertebral fracture. Cochrane Database Syst Rev. 2019;7(7):CD008618.", pmid: "31273764", doi: "10.1002/14651858.CD008618.pub3", type: "systematic-review", year: 2019 },
-    { id: "r14", citation: "Sinaki M, Mikkelsen BA. Postmenopausal spinal osteoporosis: flexion versus extension exercises. Arch Phys Med Rehabil. 1984;65(10):593-6.", pmid: "6487063", type: "cohort", year: 1984 }
+    { id: "r14", citation: "Sinaki M, Mikkelsen BA. Postmenopausal spinal osteoporosis: flexion versus extension exercises. Arch Phys Med Rehabil. 1984;65(10):593-6.", pmid: "6487063", type: "cohort", year: 1984 },
+    { id: "r15", citation: "Gregson CL, Armstrong DJ, Avgerinou C, et al. The 2024 UK clinical guideline for the prevention and treatment of osteoporosis. Arch Osteoporos. 2025;20(1):119.", pmid: "40921943", doi: "10.1007/s11657-025-01588-3", type: "clinical-practice-guideline", year: 2025 }
   ],
 
   animation: {
@@ -306,7 +307,7 @@ export default {
         ],
         impacts: [{ t: 3.2, at: "upperBack" }],
         highlights: [{ t: [3.2, 6], at: "upperBack" }],
-        forces: [{ t: [2, 3.6], at: "upperBack", dir: "forward", label: "Bending load" }],
+        forces: [{ t: [2, 3.6], at: "upperBack", dir: "down", label: "Bending load" }],
         slowmo: [{ t: [2.6, 3.4], rate: 0.5 }],
         captions: [
           { t: 0, text: "An older person bends forward to lift something light." },
@@ -314,24 +315,27 @@ export default {
           { t: 4.6, text: "Pain follows, and the posture becomes more stooped." }
         ]
       },
-      { type: "zoom", label: "Zoom in", duration: 1.4, to: "upperBack", captions: [{ t: 0, text: "A side view of the vertebrae, shown here at a lower level." }] },
+      { type: "zoom", label: "Zoom in", duration: 1.4, to: "upperBack", captions: [{ t: 0, text: "One vertebra seen from the front and above, with the spinal cord behind it." }] },
       {
-        type: "closeup", label: "Vertebra", duration: 10, scene: "lumbar-sagittal",
+        type: "closeup", label: "Vertebra", duration: 10, scene: "spinal-cord",
         actions: [
-          { t: 0, do: "label", target: "vertebraL3", text: "Weakened vertebral body" },
-          { t: 1.5, do: "arrow", at: "l3BodyAnterior", dir: "down", label: "Flexion load" },
-          { t: 2.8, do: "fracture", target: "vertebraL3", pattern: "wedge", at: "l3BodyAnterior" },
-          { t: 2.8, do: "impact", at: "l3BodyAnterior" },
-          { t: 4, do: "bruise", target: "vertebraL3", at: "l3BodyAnterior" },
-          { t: 4.4, do: "label", target: "vertebraL3", text: "Front collapses; back wall often intact" },
-          { t: 5.5, do: "spasm", target: "erectorSpinae" },
-          { t: 6.6, do: "pain", at: "l3BodyAnterior" },
-          { t: 8, do: "highlight", target: "spinalCanal" }
+          { t: 0, do: "highlight", target: "vertebra" },
+          { t: 0.3, do: "label", target: "vertebra", at: "vertebralBody", text: "Weakened vertebral body" },
+          { t: 0.4, do: "camera", at: "injuryLevel", zoom: 1.2, dur: 1 },
+          { t: 1.5, do: "arrow", at: "vertebralBody", dir: "down", label: "Flexion load", hold: 2.4 },
+          { t: 2.6, do: "unhighlight", target: "vertebra" },
+          { t: 2.8, do: "fracture", target: "vertebra", pattern: "wedge", at: "vertebralBody" },
+          { t: 2.8, do: "impact", at: "vertebralBody" },
+          { t: 4, do: "bruise", target: "vertebra", at: "vertebralBody" },
+          { t: 4.4, do: "label", target: "vertebra", at: "vertebralBody", text: "Front collapses; back wall often intact" },
+          { t: 5.7, do: "pain", at: "vertebralBody", hold: 2 },
+          { t: 8, do: "pulse", target: "whiteMatter" },
+          { t: 8.1, do: "label", target: "whiteMatter", at: "cordCentre", text: "Spinal cord in the canal" }
         ],
         captions: [
           { t: 0, text: "Osteoporosis leaves little spare strength inside the vertebra." },
           { t: 2.8, text: "The front collapses into a wedge shape." },
-          { t: 5.5, text: "Back muscles guard and the area becomes very sore." },
+          { t: 5.5, text: "The area becomes very sore and the back muscles guard." },
           { t: 8, text: "New leg or bladder symptoms mean the canal may be involved: emergency." }
         ]
       },

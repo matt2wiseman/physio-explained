@@ -330,10 +330,9 @@ export default {
           { t: 0.5, do: "breathe", target: "leftUpperLobe" },
           { t: 2.2, do: "unhighlight", target: "trachea" },
           { t: 2.4, do: "highlight", target: "diaphragm" },
-          { t: 2.5, do: "label", target: "diaphragm", at: "rightDome", text: "Diaphragm may waste" },
+          { t: 2.5, do: "label", target: "diaphragm", at: "rightBase", text: "Diaphragm may waste" },
           { t: 4, do: "atrophy", target: "diaphragm", amount: 0.5, dur: 2 },
-          { t: 5.8, do: "fade", target: "diaphragm", to: 0.35 },
-          { t: 6, do: "highlight", target: "rightLowerLobe" },
+          { t: 5.6, do: "unhighlight", target: "diaphragm" },
           { t: 6.2, do: "plug", target: "bronchialTree", at: "rightLowerBronchus" },
           { t: 6.3, do: "label", target: "bronchialTree", at: "rightLowerBronchus", text: "Secretions collect" }
         ],

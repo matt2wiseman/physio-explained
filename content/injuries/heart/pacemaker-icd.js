@@ -350,14 +350,17 @@ export default {
         actions: [
           { t: 0, do: "hide", target: "pacingLead" },
           { t: 0.2, do: "beat", target: "leftVentricleWall" },
+          { t: 0.3, do: "camera", at: "rightVentricleCentre", zoom: 1.3, dur: 1 },
           { t: 1.5, do: "show", target: "pacingLead" },
           { t: 1.6, do: "insert", target: "pacingLead", dur: 1.5 },
           { t: 1.8, do: "label", target: "pacingLead", text: "Lead in the right ventricle" },
           { t: 4.2, do: "fibrillate", target: "leftVentricleWall" },
+          { t: 4.3, do: "unhighlight", target: "leftVentricleWall", at: 0.95 },
           { t: 4.4, do: "label", target: "leftVentricleWall", text: "Dangerous fast rhythm" },
           { t: 6.6, do: "impact", at: "rightVentricleCentre" },
           { t: 7.0, do: "reset", target: "leftVentricleWall" },
           { t: 7.1, do: "beat", target: "leftVentricleWall" },
+          { t: 7.2, do: "unhighlight", target: "leftVentricleWall", at: 0.95 },
           { t: 7.3, do: "label", target: "leftVentricleWall", text: "Rhythm restored" }
         ],
         captions: [

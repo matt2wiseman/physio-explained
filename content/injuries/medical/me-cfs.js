@@ -13,12 +13,12 @@ export default {
   summary: "A long-term, multi-system illness in which activity can trigger a delayed flare (post-exertional malaise). Care centres on pacing within limits; fixed, graded exercise is advised against by NICE (2021).",
   keyFacts: [
     { label: "Hallmark", value: "Post-exertional malaise (PEM): worsening symptoms and function after even small physical, cognitive or emotional effort [r4]" },
-    { label: "Exercise", value: "NICE (2021) advises against graded exercise therapy; this is disputed by some researchers [r1,r8]" },
-    { label: "Incidence", value: "Pooled prevalence about 0.68% (95% CI 0.48–0.97), higher in women; estimates vary widely with case definition [r3]" },
+    { label: "Exercise", value: "NICE (2021) advises against graded exercise therapy; this is disputed by some researchers [r1,r8]. Manage energy and avoid PEM" },
+    { label: "Prevalence", value: "Pooled prevalence about 0.68% (95% CI 0.48–0.97), higher in women; estimates vary widely with case definition [r3]" },
     { label: "Severity", value: "About a quarter of people are estimated to be homebound or bedbound (reported in a review) [r4]" },
     { label: "Key test", value: "No diagnostic biomarker; diagnosis is clinical, after other causes are excluded [r4]" }
   ],
-  overview: "ME/CFS causes profound fatigue, unrefreshing sleep, cognitive difficulty, orthostatic intolerance, pain and sensory sensitivity, with substantial loss of function [r4]. The hallmark is **post-exertional malaise (PEM)**: a worsening that follows effort the person previously tolerated [r4].\n\nSeverity ranges from people who work with adjustments to people who are bedbound and need total care [r4]. The cause is unknown and there is no confirmed cure.\n\nExercise advice is contested. NICE (2021) recommends against graded exercise therapy (GET) and supports energy management; some researchers argue the guideline misread the trial evidence [r1,r8], and others dispute that criticism [r9]. This page follows the cautious position and states the disagreement openly.",
+  overview: "ME/CFS causes profound fatigue, unrefreshing sleep, cognitive difficulty, orthostatic intolerance, pain and sensory sensitivity, with substantial loss of function [r4]. The hallmark is **post-exertional malaise (PEM)**: a worsening that follows effort the person previously tolerated [r4].\n\nSeverity ranges from people who work with adjustments to people who are bedbound and need total care [r4]. The cause is unknown and there is no confirmed cure.\n\nExercise advice is contested. NICE (2021) recommends against graded exercise therapy (GET) and supports energy management; some researchers argue the guideline misread the trial evidence [r8], while NICE authors and others dispute that criticism [r14,r9]. This page follows the cautious position and states the disagreement openly.",
   epidemiology: {
     text: "A meta-analysis of 45 articles found a prevalence of 0.68% (95% CI 0.48–0.97) in meta-analysis, with higher rates in women than men and large differences between case definitions and diagnostic methods [r3].",
     riskFactors: {
@@ -119,7 +119,7 @@ export default {
     neuro: ["Screen for focal neurological signs, which are not expected and need medical review"],
     functional: ["Activity and symptom diary", "Activities of daily living and mobility interview [r4]", "Brief standing observation with heart rate and blood pressure, stopping early if symptomatic"],
     specialTests: [
-      { name: "Active standing observation", purpose: "Orthostatic intolerance", procedure: "Record heart rate, blood pressure and symptoms lying, then standing; sit or lie at once if unwell.", positive: "Symptoms with heart rate rise or blood pressure fall; local thresholds apply.", refs: [] },
+      { name: "Active standing observation", purpose: "Orthostatic intolerance", procedure: "Record heart rate, blood pressure and symptoms lying, then standing; sit or lie at once if unwell. Standing can itself trigger PEM: do not do it in severe or very severe disease or without consent.", positive: "Symptoms with heart rate rise or blood pressure fall; local thresholds apply.", refs: [] },
       { name: "PEM history and diary", purpose: "Identify post-exertional malaise and triggers", procedure: "Record activity, rest and symptoms over one to two weeks.", positive: "Delayed, disproportionate worsening after activity [r4].", refs: ["r4"] }
     ],
     clinicalRules: [
@@ -148,11 +148,12 @@ export default {
   redFlags: [
     "Unexplained weight loss, fever, night sweats, lymph node enlargement or new focal weakness: medical review before accepting the diagnosis.",
     "Chest pain, syncope, breathlessness at rest or calf swelling: urgent assessment; call an ambulance if acute.",
-    "Unable to eat, drink or swallow safely, or pressure injury, in severe disease: urgent medical and dietetic review [r4].",
+    "Unable to eat, drink or swallow safely, or pressure injury, in severe disease: urgent medical and dietetic review; tube feeding may be needed [r4].",
+    "A new or changed symptom: do not assume it is ME/CFS; arrange medical review [r4].",
     "Suicidal thoughts: ask directly, stay with the person and get urgent help; risk can be raised [r4]."
   ],
   management: {
-    principles: "Believe the person, identify PEM, and plan activity inside current limits with shared decisions. Do not prescribe fixed incremental exercise [r1]. Say plainly that the evidence is disputed and that no treatment reliably cures ME/CFS. Treat coexisting problems (sleep, pain, orthostatic intolerance).",
+    principles: "Believe the person, identify PEM, and plan activity inside current limits with shared decisions. Do not prescribe fixed incremental exercise [r1,r9]. Start this advice as soon as ME/CFS is suspected; do not wait for a confirmed diagnosis [r4]. Say plainly that the evidence is disputed and that no treatment reliably cures ME/CFS. Treat coexisting problems (sleep, pain, orthostatic intolerance).",
     medical: [
       { name: "Diagnosis and exclusion of other conditions", description: "Full history, examination and basic tests.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Symptom management (sleep, pain, nausea)", description: "Start medicines at low doses because of sensitivity [r4]; no drug cures ME/CFS.", evidence: "very-limited", recommendation: "consider", refs: ["r4"] },
@@ -161,11 +162,12 @@ export default {
     ],
     physio: [
       { name: "Energy management (pacing)", description: "Plan activity and rest to stay within the energy envelope and avoid PEM. Supported by NICE, but trial evidence is mixed: a scoping review of 17 studies judged it insufficient to inform practice [r10].", evidence: "limited", recommendation: "recommended", refs: ["r1", "r10", "r4"] },
-      { name: "Graded exercise therapy as fixed incremental increases", description: "Not to be used under NICE 2021 [r1]. The controversy: a Cochrane review (8 trials, 1518 people, older case definitions) found exercise probably reduces fatigue at end of treatment, with uncertain harms [r5]; PACE reported moderate benefit [r6]; a protocol-based reanalysis found the gains did not significantly beat control [r7]; critics of NICE say graded therapy was symptom-dependent, not fixed [r8], which others dispute [r9].", evidence: "conflicting", recommendation: "not-recommended", refs: ["r1", "r5", "r6", "r7", "r8", "r9"] },
+      { name: "Graded exercise therapy as fixed incremental increases", description: "Not to be used under NICE 2021, including other programmes built on fixed incremental increases [r1,r9]. The controversy: a Cochrane review (8 trials, 1518 people, older case definitions) found exercise probably reduces fatigue at end of treatment, with uncertain harms (searches end in 2014 and a planned update was discontinued) [r5]; PACE reported moderate benefit [r6]; a protocol-based reanalysis found the gains did not significantly beat control after correcting for multiple comparisons [r7]; critics of NICE say graded therapy was symptom-dependent, not fixed [r8], which NICE authors and others dispute [r14,r9].", evidence: "conflicting", recommendation: "not-recommended", refs: ["r1", "r5", "r6", "r7", "r8", "r9", "r14"] },
       { name: "Gentle, individualised movement and flexibility", description: "Only if the person wants it and it does not trigger PEM; used to reduce effects of inactivity [r4].", evidence: "expert-opinion", recommendation: "consider", refs: [] },
       { name: "Positioning, pressure care, aids and transfers in severe disease", description: "Wheelchair, shower stool, bed aids, caregiver training; even passive movements can trigger PEM [r4].", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Orthostatic strategies", description: "Slow position changes, recline, counter-pressure moves, compression if medically suitable.", evidence: "expert-opinion", recommendation: "consider", refs: [] },
-      { name: "Maximal or two-day exercise testing for routine care", description: "Can provoke PEM; reserve for specialist or research use [r11].", evidence: "very-limited", recommendation: "not-recommended", refs: ["r11"] }
+      { name: "Maximal or two-day exercise testing for routine care", description: "Can provoke PEM; keep it to specialist or research settings.", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] },
+      { name: "Feeding, hydration and swallowing in severe disease (medical, dietitian, speech pathology)", description: "Oral intake is tried first, but tube feeding or intravenous fluids may be needed; difficulty eating should not be assumed to be an eating disorder or neglect [r4].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r4"] }
     ],
     education: [
       "PEM is real and delayed: plan for it, not through it.",
@@ -246,6 +248,7 @@ export default {
     beforeTreatment: [
       "Ask about PEM since the last contact and how today compares with usual; shorten or defer if flaring (clinical convention).",
       "Screen orthostatic symptoms and have a place to lie down; check heart rate and blood pressure when indicated (clinical convention; follow local policy).",
+      "In severe disease, ask the person or carer beforehand about light, noise, touch, smell and timing, and how they communicate; keep the room dim and quiet and the visit short [r4].",
       "Ask about sensory triggers, swallowing, pain and mood including suicidal thoughts [r4].",
       "Confirm other causes have been considered and red flags checked; check falls, pressure areas and DVT risk in immobile people."
     ],
@@ -255,9 +258,11 @@ export default {
       "Chest pain, syncope, new neurological signs or breathlessness at rest: stop and call an ambulance or rapid response team (clinical convention; follow local policy)."
     ],
     precautions: [
-      "Do not prescribe fixed incremental or push-through exercise [r1].",
+      "Do not prescribe fixed incremental or push-through exercise [r1,r9].",
+      "Do not insist on sitting or standing: some people can only be assessed and treated lying flat, and upright effort can trigger PEM [r4].",
+      "On hospital admission, ask staff for a low-sensory environment and as few tests and visitors as is safe [r4].",
       "Passive movements and touch can trigger PEM in severe disease; ask first [r4].",
-      "Do not test to maximum or repeat exercise testing for routine care [r11].",
+      "Do not test to maximum or repeat exercise testing for routine care (clinical convention).",
       "Take care with fluid or salt advice in heart, kidney or blood pressure disease (clinical convention)."
     ]
   },
@@ -274,7 +279,8 @@ export default {
     { id: "r10", citation: "Sanal-Hayes NEM, Mclaughlin M, Hayes LD, et al. A scoping review of 'Pacing' for management of Myalgic Encephalomyelitis/Chronic Fatigue Syndrome (ME/CFS): lessons learned for the long COVID pandemic. J Transl Med. 2023;21(1):720.", pmid: "37838675", doi: "10.1186/s12967-023-04587-5", type: "systematic-review", year: 2023 },
     { id: "r11", citation: "Lim EJ, Kang EB, Jang ES, et al. The Prospects of the Two-Day Cardiopulmonary Exercise Test (CPET) in ME/CFS Patients: A Meta-Analysis. J Clin Med. 2020;9(12):4040.", pmid: "33327624", doi: "10.3390/jcm9124040", type: "meta-analysis", year: 2020 },
     { id: "r12", citation: "van Campen CLMC, Verheugt FWA, Rowe PC, et al. Cerebral blood flow is reduced in ME/CFS during head-up tilt testing even in the absence of hypotension or tachycardia: A quantitative, controlled study using Doppler echography. Clin Neurophysiol Pract. 2020;5:50-58.", pmid: "32140630", doi: "10.1016/j.cnp.2020.01.003", type: "case-control", year: 2020 },
-    { id: "r13", citation: "van Campen CLMC, Rowe PC, Visser FC. Cerebral blood flow remains reduced after tilt testing in myalgic encephalomyelitis/chronic fatigue syndrome patients. Clin Neurophysiol Pract. 2021;6:245-255.", pmid: "34667909", doi: "10.1016/j.cnp.2021.09.001", type: "cohort", year: 2021 }
+    { id: "r13", citation: "van Campen CLMC, Rowe PC, Visser FC. Cerebral blood flow remains reduced after tilt testing in myalgic encephalomyelitis/chronic fatigue syndrome patients. Clin Neurophysiol Pract. 2021;6:245-255.", pmid: "34667909", doi: "10.1016/j.cnp.2021.09.001", type: "cohort", year: 2021 },
+    { id: "r14", citation: "Barry PW, Kelley K, Tan T, et al. NICE guideline on ME/CFS: robust advice based on a thorough review of the evidence. J Neurol Neurosurg Psychiatry. 2024;95(7):671-674.", pmid: "38418217", doi: "10.1136/jnnp-2023-332731", type: "narrative-review", year: 2024 }
   ],
   animation: {
     title: "Effort and the delayed crash",
@@ -308,11 +314,11 @@ export default {
           { t: 3, do: "highlight", target: "brainstem" },
           { t: 3.2, do: "label", target: "brainstem", text: "Autonomic control centres" },
           { t: 5.5, do: "pulse", target: "frontalLobe" },
-          { t: 5.7, do: "label", target: "frontalLobe", text: "Thinking and attention" }
+          { t: 5.7, do: "label", target: "frontalLobe", at: "frontalPole", text: "Thinking and attention" }
         ],
         captions: [
           { t: 0, text: "Upright posture asks the body to keep blood flowing to the brain." },
-          { t: 3, text: "Studies report a larger drop in brain blood flow on tilt in ME/CFS." },
+          { t: 3, text: "One research group reports a larger drop in brain blood flow on tilt in ME/CFS." },
           { t: 5.5, text: "This may relate to dizziness and brain fog, but the cause is not settled." }
         ]
       },

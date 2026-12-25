@@ -314,12 +314,18 @@ export default {
       {
         type: "closeup", label: "Failing kidneys", duration: 8, scene: "abdomen-anterior",
         actions: [
+          { t: 0, do: "fade", target: "stomach", to: 0.08 },
+          { t: 0, do: "fade", target: "largeBowel", to: 0.08 },
+          { t: 0, do: "fade", target: "smallBowel", to: 0.08 },
+          { t: 0, do: "fade", target: "liver", to: 0.12 },
+          { t: 0, do: "fade", target: "pancreas", to: 0.15 },
+          { t: 0, do: "camera", at: "infrarenalAorta", zoom: 1.4, dur: 1 },
           { t: 0, do: "highlight", target: "rightKidney" },
           { t: 0, do: "highlight", target: "leftKidney" },
-          { t: 0.4, do: "label", target: "rightKidney", text: "Filters blood" },
+          { t: 0.4, do: "label", target: "rightKidney", at: "rightKidneyCentre", text: "Filters blood" },
           { t: 3, do: "atrophy", target: "rightKidney", amount: 0.7, dur: 2.5 },
           { t: 3, do: "atrophy", target: "leftKidney", amount: 0.7, dur: 2.5 },
-          { t: 5.5, do: "label", target: "leftKidney", text: "Scarred and smaller" }
+          { t: 4.6, do: "label", target: "leftKidney", at: "leftKidneyCentre", text: "Scarred and smaller" }
         ],
         captions: [
           { t: 0, text: "Healthy kidneys balance fluid, potassium and acid and clear wastes." },

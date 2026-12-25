@@ -385,11 +385,15 @@ export default {
       {
         type: "closeup", label: "Heart under load", duration: 9, scene: "heart-chambers",
         actions: [
+          { t: 0, do: "hide", target: "pacingLead" },
+          { t: 0, do: "unhighlight", target: "leftVentricleWall", at: 0.95 },
           { t: 0, do: "label", target: "leftVentricleWall", text: "Left ventricle" },
           { t: 0.5, do: "beat", target: "leftVentricleWall" },
           { t: 2, do: "label", target: "aorta", text: "Aorta: higher pressure" },
           { t: 2, do: "pulse", target: "aorta" },
-          { t: 4.5, do: "hypertrophy", target: "leftVentricleWall", amount: 0.8, dur: 2.5 },
+          { t: 4.5, do: "hypertrophy", target: "leftVentricleWall", amount: 1, dur: 2.5 },
+          { t: 4.4, do: "camera", at: "leftVentricleCentre", zoom: 1.7, dur: 1 },
+          { t: 5.9, do: "unhighlight", target: "leftVentricleWall", at: 0.95 },
           { t: 6, do: "label", target: "leftVentricleWall", text: "Wall thickens" }
         ],
         captions: [

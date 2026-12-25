@@ -317,7 +317,7 @@ export default {
         ],
         impacts: [{ t: 2.8, at: "chest" }],
         highlights: [{ t: [2.8, 6], at: "chest" }],
-        forces: [{ t: [2.8, 4.2], at: "chest", dir: "medial", label: "Impact on ribs" }],
+        forces: [{ t: [2.8, 4.2], at: "chest", dir: "up", label: "Impact on ribs" }],
         slowmo: [{ t: [2.2, 3.2], rate: 0.4 }],
         captions: [
           { t: 0, text: "An older adult trips at home." },
@@ -329,16 +329,18 @@ export default {
       {
         type: "closeup", label: "Inside the chest", duration: 10, scene: "thorax-ribs",
         actions: [
+          { t: 0, do: "pulse", target: "rib7", at: 0.82, dur: 0.2 },
           { t: 0, do: "label", target: "rib7", text: "Rib 7" },
-          { t: 1, do: "arrow", at: "rib7Lateral", dir: "left", label: "Impact" },
-          { t: 2, do: "fracture", target: "rib7", pattern: "oblique", at: "rib7Lateral", displaced: true },
+          { t: 0.2, do: "camera", at: "rib7Lateral", zoom: 1.2, dur: 1 },
+          { t: 1, do: "arrow", at: "rib7Lateral", dir: "medial", label: "Impact", hold: 2 },
+          { t: 2, do: "fracture", target: "rib7", pattern: "oblique", at: "rib7Lateral" },
           { t: 2, do: "impact", at: "rib7Lateral" },
-          { t: 3, do: "pain", at: "rib7Lateral" },
+          { t: 3, do: "pain", at: "rib7Lateral", hold: 2.4 },
           { t: 4, do: "spasm", target: "intercostals" },
-          { t: 4.2, do: "label", target: "intercostals", text: "Guarding" },
+          { t: 4.2, do: "label", target: "intercostals", at: "rib7Lateral", text: "Guarding" },
+          { t: 5.8, do: "fade", target: "intercostals", to: 0.3 },
           { t: 6, do: "bleed", target: "pleura" },
-          { t: 6.2, do: "label", target: "pleura", text: "Possible blood or air" },
-          { t: 8.5, do: "reset", target: "rib7" }
+          { t: 6.2, do: "label", target: "intercostals", at: "rib7Lateral", text: "Possible blood or air" }
         ],
         captions: [
           { t: 0, text: "The ribs protect the lungs and move with every breath." },

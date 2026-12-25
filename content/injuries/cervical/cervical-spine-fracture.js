@@ -341,15 +341,16 @@ export default {
       {
         type: "closeup", label: "Upper neck", duration: 10, scene: "cervical-sagittal",
         actions: [
-          { t: 0, do: "label", target: "axis", text: "C2 (axis) and dens" },
-          { t: 1.5, do: "arrow", at: "dens", dir: "posterior", label: "Extension force" },
-          { t: 2.8, do: "fracture", target: "axis", pattern: "transverse", at: "dens", displaced: false },
-          { t: 2.8, do: "impact", at: "dens" },
-          { t: 4, do: "highlight", target: "spinalCord" },
+          { t: 0, do: "camera", at: "c1c2", zoom: 1.7, dur: 1 },
+          { t: 0, do: "fade", target: "atlas", to: 0.3 },
+          { t: 0.4, do: "label", target: "axis", at: "c1c2", text: "C2 (axis) and dens" },
+          { t: 1.5, do: "arrow", at: "c1c2", dir: "posterior", label: "Extension force", hold: 2 },
+          { t: 2.8, do: "fracture", target: "axis", pattern: "transverse", at: "c1c2", displaced: false },
+          { t: 2.8, do: "impact", at: "c1c2" },
+          { t: 4, do: "pulse", target: "spinalCord", at: 0.1 },
           { t: 4.2, do: "label", target: "spinalCord", text: "Spinal cord at risk" },
           { t: 6, do: "highlight", target: "vertebralArtery" },
           { t: 6.2, do: "label", target: "vertebralArtery", text: "Vertebral artery" },
-          { t: 8, do: "spasm", target: "semispinalis" },
           { t: 8, do: "pain", at: "c1c2" }
         ],
         captions: [

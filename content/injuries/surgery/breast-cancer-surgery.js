@@ -309,7 +309,7 @@ export default {
     phases: [
       {
         type: "moi", label: "Guarding", duration: 6, view: "lateral", environment: "home",
-        actors: [{ id: "patient", kit: "patient" }],
+        actors: [{ id: "patient", kit: "older-adult" }],
         keyframes: [
           { t: 0, pose: "stand" },
           { t: 2, pose: "stand", joints: { shoulderR: 40, elbowR: 30 } },
@@ -328,16 +328,17 @@ export default {
         type: "closeup", label: "Armpit nodes", duration: 11, scene: "axilla-lymph",
         actions: [
           { t: 0, do: "highlight", target: "axillaryNodes" },
-          { t: 0.4, do: "label", target: "axillaryNodes", text: "Armpit lymph nodes" },
+          { t: 0.4, do: "label", target: "axillaryNodes", at: "nodeCluster", text: "Armpit lymph nodes" },
           { t: 2.4, do: "fade", target: "breast", to: 0.2, dur: 1 },
-          { t: 2.6, do: "label", target: "breast", text: "Tumour or breast removed" },
+          { t: 2.6, do: "label", target: "breast", at: "tumourSite", text: "Tumour or breast removed" },
           { t: 4.2, do: "hide", target: "axillaryNodes", dur: 1 },
           { t: 4.2, do: "occlude", target: "lymphVessels", at: 0.6 },
-          { t: 4.6, do: "label", target: "lymphVessels", text: "Drainage interrupted" },
-          { t: 6.4, do: "pain", at: "cordingSite" },
-          { t: 6.4, do: "label", target: "lymphVessels", text: "Cording can tighten" },
+          { t: 4.6, do: "label", target: "axillaryNodes", at: "nodeCluster", text: "Drainage interrupted" },
+          { t: 6.4, do: "pain", at: "cordingSite", hold: 1.8 },
+          { t: 6.4, do: "label", target: "lymphVessels", at: "cordingSite", text: "Cording can tighten" },
+          { t: 8.3, do: "fade", target: "armSoftTissue", to: 0.5, dur: 0.1 },
           { t: 8.4, do: "swell", target: "armSoftTissue", amount: 0.7 },
-          { t: 8.6, do: "label", target: "armSoftTissue", text: "Lymphoedema" }
+          { t: 8.6, do: "label", target: "armSoftTissue", at: "upperArm", text: "Lymphoedema" }
         ],
         captions: [
           { t: 0, text: "Lymph from the breast and arm passes through nodes in the armpit." },

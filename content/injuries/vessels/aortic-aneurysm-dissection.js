@@ -336,14 +336,16 @@ export default {
       {
         type: "closeup", label: "Dissection", duration: 7, scene: "heart-anterior",
         actions: [
-          { t: 0, do: "highlight", target: "aorta" },
-          { t: 0.3, do: "label", target: "aorta", text: "Aorta" },
-          { t: 2, do: "tear", target: "aorta", grade: 1, at: 0.25 },
+          { t: 0, do: "hide", target: "sternum" },
+          { t: 0, do: "camera", at: "ascendingAorta", zoom: 1.6, dur: 1 },
+          { t: 0.3, do: "label", target: "aorta", at: "ascendingAorta", text: "Aorta" },
           { t: 2, do: "impact", at: "ascendingAorta" },
-          { t: 2.4, do: "label", target: "aorta", text: "Inner lining tears" },
-          { t: 4.2, do: "swell", target: "aorta", amount: 0.5 },
-          { t: 4.2, do: "arrow", at: "aorticArch", dir: "down", label: "Blood splits the wall" },
-          { t: 5.5, do: "highlight", target: "pericardium" }
+          { t: 2.2, do: "dissect", target: "aorta", at: "ascendingAorta", amount: 0.9, dur: 2.6 },
+          { t: 2.4, do: "label", target: "aorta", at: "ascendingAorta", text: "Inner lining tears" },
+          { t: 4.2, do: "label", target: "aorta", at: "ascendingAorta", text: "Blood splits the wall" },
+          { t: 5.2, do: "camera", zoom: 1, dur: 1 },
+          { t: 5.4, do: "bleed", target: "pericardium", dur: 1 },
+          { t: 5.6, do: "label", target: "pericardium", at: "apex", text: "Blood around the heart" }
         ],
         captions: [
           { t: 0, text: "The aorta carries all the blood pumped out to the body." },
@@ -355,13 +357,17 @@ export default {
       {
         type: "closeup", label: "Aneurysm", duration: 8, scene: "abdomen-anterior",
         actions: [
-          { t: 0, do: "highlight", target: "abdominalAorta" },
-          { t: 0.3, do: "label", target: "abdominalAorta", text: "Abdominal aorta" },
-          { t: 2, do: "swell", target: "abdominalAorta", amount: 0.8 },
-          { t: 2, do: "label", target: "abdominalAorta", text: "Aneurysm" },
-          { t: 5, do: "tear", target: "abdominalAorta", grade: 2, at: 0.6 },
-          { t: 5.2, do: "bleed", target: "peritonealSpace" },
-          { t: 5.2, do: "pain", at: "infrarenalAorta" }
+          { t: 0, do: "hide", target: "smallBowel" },
+          { t: 0, do: "hide", target: "largeBowel" },
+          { t: 0, do: "hide", target: "stomach" },
+          { t: 0, do: "hide", target: "pancreas" },
+          { t: 0, do: "hide", target: "liver" },
+          { t: 0, do: "camera", at: "infrarenalAorta", zoom: 1.8, dur: 1 },
+          { t: 0.3, do: "label", target: "abdominalAorta", at: "infrarenalAorta", text: "Abdominal aorta (bowel hidden)" },
+          { t: 2, do: "dilate", target: "abdominalAorta", at: "infrarenalAorta", type: "fusiform", amount: 1, dur: 2 },
+          { t: 2, do: "label", target: "abdominalAorta", at: "infrarenalAorta", text: "Aneurysm" },
+          { t: 5, do: "rupture", target: "abdominalAorta", at: "infrarenalAorta" },
+          { t: 5.2, do: "label", target: "abdominalAorta", at: "infrarenalAorta", text: "Rupture" }
         ],
         captions: [
           { t: 0, text: "An aneurysm is a different problem: the wall slowly widens." },

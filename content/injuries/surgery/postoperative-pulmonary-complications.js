@@ -349,7 +349,7 @@ export default {
         type: "closeup", label: "Inside the chest", duration: 10, scene: "lungs-anterior",
         actions: [
           { t: 0, do: "highlight", target: "diaphragm" },
-          { t: 0.4, do: "label", target: "diaphragm", at: "rightDome", text: "Moves less" },
+          { t: 0.4, do: "label", target: "diaphragm", at: "leftBase", text: "Moves less" },
           { t: 2.0, do: "collapse", target: "rightLowerLobe", amount: 0.6 },
           { t: 2.0, do: "collapse", target: "leftLowerLobe", amount: 0.5 },
           { t: 2.4, do: "label", target: "rightLowerLobe", text: "Atelectasis" },

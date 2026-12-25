@@ -296,7 +296,7 @@ export default {
       {
         type: "moi", label: "In ICU", duration: 6, view: "lateral", environment: "icu",
         actors: [{ id: "patient", kit: "patient" }],
-        props: [{ type: "hospital-bed" }],
+        props: [{ id: "bed", type: "hospital-bed" }, { id: "mon", type: "monitor" }],
         keyframes: [
           { t: 0, pose: "bed-semi" },
           { t: 3, pose: "bed-semi" },
@@ -315,9 +315,13 @@ export default {
         actions: [
           { t: 0, do: "label", target: "larynx", text: "Larynx" },
           { t: 0.4, do: "label", target: "trachea", text: "Trachea" },
+          { t: 1.4, do: "camera", at: "tracheostomySite", zoom: 1.4, dur: 1 },
           { t: 1.6, do: "insert", target: "tracheostomyTube" },
+          { t: 2.8, do: "label", target: "tracheostomyTube", at: "tracheostomySite", text: "Tracheostomy tube" },
           { t: 4.4, do: "plug", target: "trachea", amount: 0.8 },
-          { t: 7.4, do: "clear", target: "trachea" }
+          { t: 5.0, do: "label", target: "trachea", text: "Mucus blockage" },
+          { t: 7.4, do: "clear", target: "trachea" },
+          { t: 8.4, do: "label", target: "trachea", text: "Airway clear again" }
         ],
         captions: [
           { t: 0, text: "Normally air passes the mouth, throat and voice box." },

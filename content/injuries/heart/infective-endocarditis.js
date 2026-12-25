@@ -365,12 +365,14 @@ export default {
         actions: [
           { t: 0, do: "hide", target: "pacingLead" },
           { t: 0.2, do: "beat", target: "leftVentricleWall" },
+          { t: 0.2, do: "camera", at: "mitralValveCentre", zoom: 1.9, dur: 1 },
           { t: 0.5, do: "label", target: "mitralValve", text: "Mitral valve" },
           { t: 2.0, do: "vegetate", target: "mitralValve", amount: 0.8, dur: 2 },
           { t: 2.4, do: "label", target: "mitralValve", text: "Vegetation" },
           { t: 4.6, do: "leak", target: "mitralValve", amount: 0.7 },
           { t: 4.8, do: "label", target: "mitralValve", text: "Damaged, leaking valve" },
-          { t: 6.8, do: "embolise", target: "aorta", amount: 0.8, dur: 1.5 },
+          { t: 6.6, do: "camera", zoom: 1, dur: 1 },
+          { t: 6.8, do: "embolise", target: "aorta", at: 0.1, amount: 0.9, dur: 3 },
           { t: 7.0, do: "label", target: "aorta", text: "Fragment carried away" }
         ],
         captions: [

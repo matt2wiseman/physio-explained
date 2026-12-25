@@ -352,15 +352,20 @@ export default {
         type: "closeup", label: "Inside the chest", duration: 10, scene: "heart-anterior",
         actions: [
           { t: 0, do: "beat", target: "leftVentricle" },
-          { t: 0.2, do: "hide", target: "sternum" },
+          { t: 0, do: "hide", target: "sternum" },
+          { t: 0.2, do: "camera", at: "proximalLAD", zoom: 2.6, dur: 1 },
           { t: 0.5, do: "label", target: "leftAnteriorDescending", text: "Left anterior descending artery" },
-          { t: 1.8, do: "narrow", target: "leftAnteriorDescending", at: "proximalLAD", amount: 0.5, dur: 1.2 },
-          { t: 3.4, do: "clot", target: "leftAnteriorDescending", at: "proximalLAD", amount: 0.9 },
-          { t: 4.0, do: "occlude", target: "leftAnteriorDescending", at: "proximalLAD" },
-          { t: 4.2, do: "label", target: "leftVentricle", text: "Muscle starved of blood" },
+          { t: 1.8, do: "narrow", target: "leftAnteriorDescending", at: 0.42, amount: 0.8, dur: 1.2 },
+          { t: 2.0, do: "label", target: "leftAnteriorDescending", at: "proximalLAD", text: "Plaque" },
+          { t: 3.2, do: "clot", target: "leftAnteriorDescending", at: 0.42, amount: 1, dur: 1 },
+          { t: 3.6, do: "label", target: "leftAnteriorDescending", at: "proximalLAD", text: "Clot blocks flow" },
+          { t: 4.2, do: "camera", at: "anteriorWall", zoom: 1.6, dur: 1 },
+          { t: 5.0, do: "label", target: "leftVentricle", at: "apex", text: "Muscle starved of blood" },
           { t: 4.4, do: "infarct", target: "leftVentricle", at: "anteriorWall", amount: 0.6, dur: 2 },
-          { t: 4.6, do: "pain", at: "anteriorWall" },
-          { t: 7.4, do: "stent", target: "leftAnteriorDescending", at: "proximalLAD" }
+          { t: 7.2, do: "camera", at: "proximalLAD", zoom: 2.4, dur: 1 },
+          { t: 7.4, do: "recover", target: "leftAnteriorDescending", dur: 1 },
+          { t: 7.6, do: "stent", target: "leftAnteriorDescending", at: 0.42 },
+          { t: 7.8, do: "label", target: "leftAnteriorDescending", at: "proximalLAD", text: "Stent holds it open" }
         ],
         captions: [
           { t: 0, text: "The coronary arteries feed the beating heart muscle." },

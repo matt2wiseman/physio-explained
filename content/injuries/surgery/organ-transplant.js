@@ -328,14 +328,15 @@ export default {
         type: "closeup", label: "The new heart", duration: 10, scene: "heart-anterior",
         actions: [
           { t: 0, do: "highlight", target: "sternum" },
-          { t: 0.4, do: "label", target: "sternum", text: "Sternum: healing" },
+          { t: 0.4, do: "label", target: "sternum", at: "sternumMid", text: "Sternum: healing" },
           { t: 2.4, do: "unhighlight", target: "sternum" },
           { t: 2.6, do: "fade", target: "sternum", to: 0.15, dur: 0.8 },
           { t: 3, do: "beat", target: "leftVentricle" },
-          { t: 3, do: "label", target: "leftVentricle", text: "Donor heart" },
-          { t: 5, do: "label", target: "rightAtrium", text: "Nerves cut: slow rate response" },
+          { t: 2.8, do: "label", target: "sternum", at: "rightVentricleApex", text: "Donor heart" },
+          { t: 5, do: "label", target: "rightAtrium", at: "sinoatrialNode", text: "Nerves cut: slow rate response" },
           { t: 7.4, do: "inflame", target: "leftVentricle", amount: 0.6 },
-          { t: 7.4, do: "label", target: "leftVentricle", text: "Rejection can be silent" }
+          { t: 7.4, do: "inflame", target: "rightVentricle", amount: 0.6 },
+          { t: 7.4, do: "label", target: "sternum", at: "anteriorWall", text: "Rejection can be silent" }
         ],
         captions: [
           { t: 0, text: "The breastbone is divided to reach the heart and needs protection while it heals." },

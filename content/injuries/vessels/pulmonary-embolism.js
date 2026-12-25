@@ -330,16 +330,15 @@ export default {
       {
         type: "closeup", label: "Lung arteries", duration: 9, scene: "lungs-anterior",
         actions: [
-          { t: 0, do: "highlight", target: "pulmonaryArteries" },
-          { t: 0.3, do: "label", target: "pulmonaryArteries", text: "Pulmonary arteries" },
-          { t: 2, do: "arrow", at: "saddle", dir: "up", label: "Clot arrives from the leg" },
-          { t: 3.5, do: "occlude", target: "pulmonaryArteries", at: 0.4 },
-          { t: 3.5, do: "impact", at: "rightPulmonaryArtery" },
-          { t: 4.5, do: "fade", target: "rightLowerLobe", to: 0.35 },
-          { t: 4.5, do: "label", target: "rightLowerLobe", text: "Air but little blood" },
-          { t: 5.5, do: "pain", at: "rightBase" },
+          { t: 0, do: "breathe", target: "leftLowerLobe" },
+          { t: 0, do: "camera", at: "saddle", zoom: 1.9, dur: 1 },
+          { t: 0.3, do: "label", target: "pulmonaryArteries", at: "saddle", text: "Pulmonary arteries" },
+          { t: 2, do: "embolise", target: "pulmonaryArteries", at: "saddle", to: "rightPulmonaryArtery", amount: 0.9, dur: 1.8 },
+          { t: 2.2, do: "label", target: "pulmonaryArteries", at: "saddle", text: "Clot arrives from a vein" },
+          { t: 3.8, do: "label", target: "pulmonaryArteries", at: "rightPulmonaryArtery", text: "Clot lodges" },
+          { t: 4.3, do: "camera", zoom: 1, dur: 1 },
+          { t: 4.6, do: "label", target: "rightMiddleLobe", text: "Air but little blood" },
           { t: 7, do: "highlight", target: "heart" },
-          { t: 7, do: "swell", target: "heart", amount: 0.4 },
           { t: 7, do: "label", target: "heart", text: "Right heart strain" }
         ],
         captions: [

@@ -349,16 +349,19 @@ export default {
       {
         type: "closeup", label: "Leg veins", duration: 9, scene: "leg-vessels",
         actions: [
+          { t: 0, do: "camera", at: "midCalf", zoom: 2.4, dur: 1 },
           { t: 0, do: "highlight", target: "calfVeins" },
-          { t: 0.2, do: "label", target: "calfVeins", text: "Calf veins" },
-          { t: 2, do: "dilate", target: "greatSaphenousVein", amount: 0.7 },
-          { t: 2, do: "label", target: "greatSaphenousVein", text: "Leaking valves" },
-          { t: 2.5, do: "arrow", at: "calfVeinSinus", dir: "down", label: "Backflow" },
+          { t: 0.2, do: "label", target: "calfVeins", at: "calfVeinSinus", text: "Calf veins" },
+          { t: 1.9, do: "unhighlight", target: "calfVeins" },
+          { t: 2, do: "dilate", target: "calfVeins", amount: 0.8 },
+          { t: 2, do: "dilate", target: "greatSaphenousVein", amount: 0.9 },
+          { t: 2, do: "label", target: "calfVeins", at: "calfVeinSinus", text: "Leaking valves" },
+          { t: 2.5, do: "arrow", at: "popliteal", dir: "down", label: "Backflow" },
+          { t: 4.2, do: "camera", at: "medialMalleolus", zoom: 2.5, dur: 1 },
           { t: 4.5, do: "swell", target: "skin", amount: 0.6 },
-          { t: 4.5, do: "label", target: "skin", text: "Fluid leaks" },
-          { t: 6.5, do: "ulcerate", target: "skin", at: "medialMalleolus", amount: 0.7 },
-          { t: 6.5, do: "pain", at: "medialMalleolus" },
-          { t: 6.8, do: "label", target: "skin", text: "Venous ulcer" }
+          { t: 4.7, do: "label", target: "skin", at: "medialMalleolus", text: "Fluid leaks" },
+          { t: 6.4, do: "ulcerate", target: "skin", at: "medialMalleolus", amount: 0.8 },
+          { t: 6.8, do: "label", target: "skin", at: "medialMalleolus", text: "Venous ulcer" }
         ],
         captions: [
           { t: 0, text: "Calf muscles squeeze the veins and push blood towards the heart." },

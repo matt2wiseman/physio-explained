@@ -318,17 +318,18 @@ export default {
         type: "closeup", label: "Broken femur", duration: 9, scene: "thigh-anterior",
         actions: [
           { t: 0, do: "fade", target: "rectusFemoris", to: 0.4, dur: 0.6 },
-          { t: 0, do: "fade", target: "vastusLateralis", to: 0.4, dur: 0.6 },
-          { t: 0, do: "fade", target: "vastusMedialis", to: 0.4, dur: 0.6 },
+          { t: 0, do: "fade", target: "vastusLateralis", to: 0.5, dur: 0.6 },
+          { t: 0, do: "fade", target: "vastusMedialis", to: 0.5, dur: 0.6 },
           { t: 0, do: "fade", target: "vastusIntermedius", to: 0.4, dur: 0.6 },
           { t: 0, do: "fade", target: "rfCentralTendon", to: 0, dur: 0.1 },
           { t: 0.2, do: "highlight", target: "femur" },
+          { t: 0.4, do: "camera", at: "anterolateralThigh", zoom: 1.25, dur: 1 },
           { t: 1.2, do: "fracture", target: "femur", pattern: "comminuted", displaced: true },
           { t: 1.6, do: "label", target: "femur", text: "Broken shaft" },
           { t: 1.6, do: "unhighlight", target: "femur" },
-          { t: 2.8, do: "haematoma", target: "vastusIntermedius", at: 0.5 },
+          { t: 2.8, do: "haematoma", target: "vastusLateralis", at: 0.6 },
           { t: 4.2, do: "swell", target: "vastusLateralis", amount: 0.6 },
-          { t: 4.2, do: "swell", target: "rectusFemoris", amount: 0.5 },
+          { t: 4.2, do: "swell", target: "vastusMedialis", amount: 0.6 },
           { t: 4.6, do: "label", target: "vastusLateralis", at: "anterolateralThigh", text: "Swelling and bleeding" }
         ],
         captions: [

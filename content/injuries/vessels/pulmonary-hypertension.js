@@ -319,9 +319,9 @@ export default {
         type: "moi", label: "On exertion", duration: 7, view: "lateral", environment: "home",
         actors: [{ id: "person", kit: "patient" }],
         keyframes: [
-          { t: 0, actor: "person", pose: "walk-heel-strike", root: { x: -40 } },
-          { t: 1.5, actor: "person", pose: "walk-push-off", root: { x: -10 } },
-          { t: 3, actor: "person", pose: "chest-clutch", root: { x: 0 } },
+          { t: 0, actor: "person", pose: "walk-heel-strike", root: { x: 40 } },
+          { t: 1.5, actor: "person", pose: "walk-push-off", root: { x: 40 } },
+          { t: 3, actor: "person", pose: "chest-clutch", root: { x: 25 } },
           { t: 5, actor: "person", pose: "sit-chest-clutch", root: { x: 0 } },
           { t: 7, actor: "person", pose: "sit-chest-clutch", root: { x: 0 } }
         ],
@@ -337,8 +337,13 @@ export default {
       {
         type: "closeup", label: "Lung arteries", duration: 6, scene: "lungs-anterior",
         actions: [
-          { t: 0, do: "label", target: "pulmonaryArteries", text: "Lung arteries" },
-          { t: 1.5, do: "narrow", target: "pulmonaryArteries", amount: 0.7, dur: 2.5 },
+          { t: 0, do: "hide", target: "heart" },
+          { t: 0, do: "hide", target: "bronchialTree" },
+          { t: 0, do: "fade", target: "pulmonaryVeins", to: 0.05 },
+          { t: 0, do: "camera", at: "saddle", zoom: 1.8, dur: 1 },
+          { t: 0, do: "label", target: "pulmonaryArteries", at: "rightHilum", text: "Lung arteries" },
+          { t: 1.8, do: "spasm", target: "pulmonaryArteries", at: "rightHilum", amount: 1, dur: 2 },
+          { t: 2.2, do: "label", target: "pulmonaryArteries", at: "rightHilum", text: "Narrowed branches" },
           { t: 4, do: "pulse", target: "pulmonaryArteries" }
         ],
         captions: [
@@ -349,8 +354,12 @@ export default {
       {
         type: "closeup", label: "Right heart", duration: 7, scene: "heart-chambers",
         actions: [
+          { t: 0, do: "hide", target: "pacingLead" },
+          { t: 0, do: "beat", target: "leftVentricleWall" },
+          { t: 0, do: "camera", at: "rightVentricleCentre", zoom: 1.5, dur: 1 },
+          { t: 0, do: "unhighlight", target: "rightVentricleWall", at: 0.9 },
           { t: 0, do: "label", target: "rightVentricleWall", text: "Right ventricle" },
-          { t: 1.5, do: "hypertrophy", target: "rightVentricleWall", amount: 0.8, dur: 2 },
+          { t: 1.5, do: "hypertrophy", target: "rightVentricleWall", amount: 0.35, dur: 2 },
           { t: 4.5, do: "dilate", target: "rightVentricleWall", amount: 0.6, dur: 2 }
         ],
         captions: [

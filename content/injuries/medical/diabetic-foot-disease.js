@@ -332,15 +332,17 @@ export default {
       {
         type: "closeup", label: "Skin breakdown", duration: 9, scene: "skin-layers",
         actions: [
-          { t: 0, do: "label", target: "nerveEndings", text: "Warning signals are lost" },
+          { t: 0, do: "camera", at: "dermisMid", zoom: 1.25, dur: 1 },
+          { t: 0, do: "label", target: "nerveEndings", at: "fatMid", text: "Warning signals are lost" },
           { t: 0, do: "highlight", target: "nerveEndings" },
           { t: 2.2, do: "fade", target: "nerveEndings", to: 0.35, dur: 1 },
           { t: 2.6, do: "arrow", at: "surfaceCentre", dir: "down", label: "Repeated pressure" },
           { t: 3.8, do: "ulcerate", target: "dermis", at: "surfaceCentre", amount: 0.6, dur: 2 },
+          { t: 4.0, do: "label", target: "nerveEndings", at: "dermisMid", text: "Skin breaks down" },
           { t: 3.8, do: "unhighlight", target: "nerveEndings" },
-          { t: 6.2, do: "label", target: "dermis", text: "Ulcer" },
+          { t: 6.0, do: "label", target: "epidermis", at: "surfaceCentre", text: "Ulcer" },
           { t: 7.2, do: "inflame", target: "fat", amount: 0.7 },
-          { t: 7.2, do: "label", target: "fat", text: "Infection spreads deeper" }
+          { t: 7.2, do: "label", target: "nerveEndings", at: "fatMid", text: "Infection spreads deeper" }
         ],
         captions: [
           { t: 0, text: "Damaged nerve endings no longer warn of injury." },

@@ -89,16 +89,16 @@ export default {
   },
 
   grading: {
-    system: "Gustilo–Anderson classification of open fractures (standard descriptions)",
+    system: "Gustilo–Anderson classification of open fractures (graded by the surgical team at debridement)",
     grades: [
-      { grade: "I", description: "Clean wound under about 1 cm (convention)" },
-      { grade: "II", description: "Larger wound without extensive soft-tissue damage (convention)" },
-      { grade: "IIIA–C", description: "High energy: A adequate cover, B needs flap cover, C arterial injury needing repair (convention)", prognosis: "Highest infection and non-union risk in grade III" }
+      { grade: "I", description: "Clean wound under about 1 cm (usual description of the original system) [r5]" },
+      { grade: "II", description: "Larger wound without extensive soft-tissue damage (usual description of the original system) [r5]" },
+      { grade: "IIIA–C", description: "Severe or high-energy injury, whatever the wound size: A adequate soft-tissue cover; B extensive soft-tissue loss with periosteal stripping and bone exposure; C arterial injury needing repair [r6]", prognosis: "In a small 1976–1979 series, wound sepsis was 4% in IIIA, 52% in IIIB and 42% in IIIC [r6]" }
     ]
   },
 
   timeframes: {
-    summary: "Union commonly takes about 4–6 months, longer with open or comminuted fractures or smoking (clinical convention; smoking evidence [r2]). Function often lags: after nailing, patients had not returned to baseline on average at 1 year [r5].",
+    summary: "Union commonly takes about 4–6 months, longer with open or comminuted fractures or smoking (clinical convention; smoking evidence [r2]). Function often lags: after nailing, patients had not returned to baseline on average at 1 year [r7].",
     healing: [
       { phase: "Inflammation and swelling", startDay: 0, endDay: 14, description: "Highest risk of compartment syndrome early; protect the limb." },
       { phase: "Callus formation", startDay: 14, endDay: 90, description: "Progressive loading within orders." },
@@ -134,16 +134,16 @@ export default {
     neuro: ["Sensation: first web space (deep peroneal), dorsum (superficial peroneal), sole (tibial)", "Great toe and ankle movement, repeated and compared with earlier checks"],
     functional: ["Bed mobility and transfers", "Crutch or frame gait with the ordered weight-bearing status, stairs", "Later: gait speed, single-leg stance, sit-to-stand, hopping"],
     specialTests: [
-      { name: "Passive stretch test", purpose: "Screen for acute compartment syndrome", procedure: "Gently move toes and ankle to stretch the muscles of each compartment and watch pain.", positive: "Pain out of proportion on stretch. Clinical findings have low sensitivity (13–19%) so absence does not rule it out entirely when risk is high [r6].", sensitivity: "13–19% for clinical findings (limited data)", specificity: "97–98% (same review)", refs: ["r6"] },
-      { name: "Compartment pressure monitoring", purpose: "Objective diagnosis (medical procedure)", procedure: "Continuous intracompartmental pressure with the diastolic-minus-compartment (delta) pressure calculated.", positive: "Delta pressure under 30 mmHg was used as the fasciotomy threshold [r7].", sensitivity: "94% (estimated)", specificity: "98% (estimated)", refs: ["r7", "r8"] },
+      { name: "Passive stretch test", purpose: "Screen for acute compartment syndrome", procedure: "Gently move toes and ankle to stretch the muscles of each compartment and watch pain.", positive: "Pain out of proportion on stretch. Clinical findings have low sensitivity (13–19%) so absence does not rule it out entirely when risk is high [r8].", sensitivity: "13–19% for clinical findings (limited data)", specificity: "97–98% (same review)", refs: ["r8"] },
+      { name: "Compartment pressure monitoring", purpose: "Objective diagnosis (medical procedure)", procedure: "Continuous intracompartmental pressure with the diastolic-minus-compartment (delta) pressure calculated.", positive: "Delta pressure under 30 mmHg was used as the fasciotomy threshold [r9].", sensitivity: "94% (estimated)", specificity: "98% (estimated)", refs: ["r9", "r10"] },
       { name: "Neurovascular check", purpose: "Detect evolving injury", procedure: "Pulses, refill, sensation and movement, compared with baseline and the other leg.", positive: "Any new change; escalate immediately (clinical convention).", refs: [] }
     ],
     clinicalRules: [
-      { name: "Compartment syndrome is a clinical emergency", description: "Do not wait for loss of pulses, which is a late or absent sign (clinical convention). Continuous monitoring should be considered for those at risk [r8]." }
+      { name: "Compartment syndrome is a clinical emergency", description: "Do not wait for loss of pulses, which is a late or absent sign (clinical convention). Continuous monitoring should be considered for those at risk [r10]." }
     ],
     outcomeMeasures: [
       { name: "Lower Extremity Functional Scale", use: "Self-reported function" },
-      { name: "SF-36 or SMFA", use: "General and musculoskeletal function [r5]" },
+      { name: "SF-36 or SMFA", use: "General and musculoskeletal function [r7]" },
       { name: "Gait speed and Timed Up and Go", use: "Mobility" },
       { name: "Single-leg heel raise count", use: "Calf capacity" }
     ],
@@ -166,27 +166,28 @@ export default {
 
   redFlags: [
     "Pain out of proportion, rising analgesia need, pain on passive stretch or tense leg: possible compartment syndrome; call the surgical team immediately, loosen dressings or cast and keep the limb at heart level (clinical convention; follow local policy)",
-    "Open wound or bone visible: emergency care, sterile cover, antibiotics and orthoplastic surgery",
+    "Open wound or bone visible: emergency care, sterile cover, intravenous antibiotics as soon as possible (ideally within 1 hour of injury), tetanus cover and orthoplastic surgery [r11]",
     "Cold, pale or pulseless foot, or new numbness or weakness: emergency vascular and surgical review",
     "Sudden breathlessness, chest pain, confusion or petechiae: possible fat or pulmonary embolism; call an emergency team [r3]",
     "Calf pain and swelling: assess for deep vein thrombosis [r4]",
     "Fever, spreading redness or wound discharge: possible infection, especially after open fracture or pin sites",
-    "Persisting pain and no progress on imaging at months: review for delayed union or non-union"
+    "Persisting pain and no progress on imaging at months: review for delayed union or non-union",
+    "Young child with a shin fracture and a history that does not fit, or who is not yet walking: follow child-protection procedures (clinical convention)"
   ],
 
   management: {
     principles: "Assess the whole person first, then circulation, nerves and soft tissue. Treat compartment syndrome and open injury as emergencies. Choose fixation by fracture pattern and soft tissue. Mobilise early within orders, progress load as healing and symptoms allow, and support smoking cessation.",
     medical: [
-      { name: "Fasciotomy for acute compartment syndrome", description: "Emergency decompression; a delta pressure under 30 mmHg has been used as a threshold.", evidence: "moderate", recommendation: "recommended", refs: ["r7", "r8"] },
-      { name: "Orthoplastic care for open fractures", description: "Early antibiotics, debridement, stabilisation and soft-tissue cover. In one centre, deep infection in grade IIIB/C fractures was lower when care met the British BOAST 4 standard.", evidence: "limited", recommendation: "recommended", refs: ["r9"] },
-      { name: "Intramedullary nailing", description: "Common fixation for unstable shaft fractures. Reamed and unreamed nails gave similar function at 1 year in a large trial.", evidence: "moderate", recommendation: "recommended", refs: ["r5"] },
-      { name: "Choice of nail entry point", description: "Suprapatellar and infrapatellar approaches showed no clear overall superiority; anterior knee pain was 29% and 39% (not significance-tested).", evidence: "limited", recommendation: "consider", refs: ["r10"] },
+      { name: "Fasciotomy for acute compartment syndrome", description: "Emergency decompression; a delta pressure under 30 mmHg has been used as a threshold.", evidence: "moderate", recommendation: "recommended", refs: ["r9", "r10"] },
+      { name: "Orthoplastic care for open fractures", description: "Intravenous antibiotics as early as possible, debridement, stabilisation and soft-tissue cover. In a retrospective study of type III open tibial fractures, antibiotics given more than 66 minutes after injury and wound cover after more than 5 days were each linked with deep infection. In one centre, deep infection in grade IIIB/C fractures was lower when care met the British BOAST 4 standard.", evidence: "limited", recommendation: "recommended", refs: ["r11", "r12"] },
+      { name: "Intramedullary nailing", description: "Common fixation for unstable shaft fractures. Reamed and unreamed nails gave similar function at 1 year in a large trial.", evidence: "moderate", recommendation: "recommended", refs: ["r7"] },
+      { name: "Choice of nail entry point", description: "Suprapatellar and infrapatellar approaches showed no clear overall superiority; anterior knee pain was 29% and 39% (not significance-tested).", evidence: "limited", recommendation: "consider", refs: ["r13"] },
       { name: "Cast or functional brace", description: "For selected closed, stable, well-aligned fractures with close X-ray follow-up.", evidence: "expert-opinion", recommendation: "consider", refs: [] },
       { name: "Low molecular weight heparin during lower-limb immobilisation", description: "Reduced deep vein thrombosis in outpatients with casts or braces; decision weighs bleeding risk.", evidence: "moderate", recommendation: "consider", refs: ["r4"] },
       { name: "Smoking cessation support", description: "Smoking is linked with delayed union and non-union.", evidence: "limited", recommendation: "recommended", refs: ["r2"] }
     ],
     physio: [
-      { name: "Early weight bearing after nailing when the surgeon permits", description: "A meta-analysis found shorter union time and fewer complications with weight bearing before 6 weeks, but data were limited and high-risk patients were not studied.", evidence: "limited", recommendation: "consider", refs: ["r11"] },
+      { name: "Early weight bearing after nailing when the surgeon permits", description: "A meta-analysis found shorter union time and fewer complications with weight bearing before 6 weeks, but data were limited and high-risk patients were not studied.", evidence: "limited", recommendation: "consider", refs: ["r14"] },
       { name: "Transfers, gait training and stairs with aids", description: "Teach the ordered weight-bearing status with feedback, for example bathroom scales.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Early knee, ankle and toe movement", description: "Within surgical limits to reduce stiffness and aid circulation.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Progressive strength, gait and balance training", description: "Quadriceps, calf, hip and foot, then running and jumping after union.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
@@ -262,7 +263,7 @@ export default {
     criteria: ["Clinical and radiographic union", "Strength and hop symmetry about 90% (clinical convention)", "Full training completed", "Psychological readiness", "Surgeon clearance"],
     tests: ["Single and triple hop", "Single-leg heel raise count", "Sport-specific agility"]
   },
-  prognosis: "Most fractures unite, but recovery is long: in a large nailing trial, function remained below pre-injury levels at 1 year, and open fractures did worse than closed [r5]. Smoking is linked with slower healing [r2]. Anterior knee pain after nailing is common [r10].",
+  prognosis: "Most fractures unite, but recovery is long: in a large nailing trial, function remained below pre-injury levels at 1 year, and open fractures did worse than closed [r7]. Smoking is linked with slower healing [r2]. Anterior knee pain after nailing is common [r13].",
   prevention: ["Shin pads and enforcement of tackling rules", "Road and motorcycle safety and protective clothing", "Ski binding adjustment by a trained technician", "Falls prevention and bone health in older people"],
   clinicalPearls: [
     "Pain that rises after the fracture is splinted or fixed is compartment syndrome until proven otherwise.",
@@ -278,10 +279,11 @@ export default {
       "Neurovascular observations and compare with the previous record; pain score and analgesia use",
       "Compartments, wound or dressing, cast fit, external fixator pins",
       "VTE prophylaxis and calf signs; observations including SpO2, temperature and level of consciousness",
+      "Nerve block, epidural, patient-controlled analgesia or reduced consciousness: these can hide compartment syndrome, so check the compartment plan with the surgical team (clinical convention)",
       "Haemoglobin and blood pressure after surgery or other injuries"
     ],
     stopCriteria: [
-      "Pain out of proportion, on passive stretch, or new numbness or weakness: stop and call the surgical team urgently; do not elevate above the heart (clinical convention; follow local policy)",
+      "Pain out of proportion, on passive stretch, or new numbness or weakness: stop and call the surgical team urgently; keep the limb at heart level (do not elevate above it) and ask nursing or medical staff to release circumferential dressings or split the cast down to the skin without delay (clinical convention; follow local policy)",
       "Cold, pale or blue foot or lost pulse: stop and call an emergency team (clinical convention; follow local policy)",
       "Sudden breathlessness, falling SpO2, chest pain or confusion: stop, call the medical emergency team [r3]",
       "New calf swelling: stop loading and arrange assessment for DVT (clinical convention)",
@@ -299,13 +301,16 @@ export default {
     { id: "r2", citation: "Mahajan A, Kumar N, Gupta B. Delayed tibial shaft fracture healing associated with smoking: a systematic review and meta-analysis of observational studies conducted worldwide. Int J Environ Res Public Health. 2021;18(19):10228.", pmid: "34639529", doi: "10.3390/ijerph181910228", type: "meta-analysis", year: 2021 },
     { id: "r3", citation: "Richards RR. Fat embolism syndrome. Can J Surg. 1997;40(5):334-9.", pmid: "9336522", type: "narrative-review", year: 1997 },
     { id: "r4", citation: "Zee AA, van Lieshout K, van der Heide M, et al. Low molecular weight heparin for prevention of venous thromboembolism in patients with lower-limb immobilization. Cochrane Database Syst Rev. 2017;8(8):CD006681.", pmid: "28780771", doi: "10.1002/14651858.CD006681.pub4", type: "systematic-review", year: 2017 },
-    { id: "r5", citation: "Lin CA, Swiontkowski M, Bhandari M, et al. Reaming does not affect functional outcomes after open and closed tibial shaft fractures: the results of a randomized controlled trial. J Orthop Trauma. 2016;30(3):142-8.", pmid: "26618662", doi: "10.1097/BOT.0000000000000497", type: "rct", year: 2016 },
-    { id: "r6", citation: "Ulmer T. The clinical diagnosis of compartment syndrome of the lower leg: are clinical findings predictive of the disorder? J Orthop Trauma. 2002;16(8):572-7.", pmid: "12352566", doi: "10.1097/00005131-200209000-00006", type: "systematic-review", year: 2002 },
-    { id: "r7", citation: "McQueen MM, Court-Brown CM. Compartment monitoring in tibial fractures. The pressure threshold for decompression. J Bone Joint Surg Br. 1996;78(1):99-104.", pmid: "8898137", type: "cohort", year: 1996 },
-    { id: "r8", citation: "McQueen MM, Duckworth AD, Aitken SA, et al. The estimated sensitivity and specificity of compartment pressure monitoring for acute compartment syndrome. J Bone Joint Surg Am. 2013;95(8):673-7.", pmid: "23595064", doi: "10.2106/JBJS.K.01731", type: "diagnostic-accuracy", year: 2013 },
-    { id: "r9", citation: "D'Cunha EM, Penn-Barwell JG, McMaster J, et al. Orthoplastic treatment of open lower-limb fractures improves outcomes: a 12-year review. Plast Reconstr Surg. 2023;151(2):308e-314e.", pmid: "36696332", doi: "10.1097/PRS.0000000000009861", type: "cohort", year: 2023 },
-    { id: "r10", citation: "Bleeker NJ, Reininga IHF, van de Wall BJM, et al. Difference in pain, complication rates, and clinical outcomes after suprapatellar versus infrapatellar nailing for tibia fractures? A systematic review of 1447 patients. J Orthop Trauma. 2021;35(8):391-400.", pmid: "34267147", doi: "10.1097/BOT.0000000000002043", type: "systematic-review", year: 2021 },
-    { id: "r11", citation: "Bhanushali A, Kovoor JG, Stretton B, et al. Outcomes of early versus delayed weight-bearing with intramedullary nailing of tibial shaft fractures: a systematic review and meta-analysis. Eur J Trauma Emerg Surg. 2022;48(5):3521-3527.", pmid: "35238986", doi: "10.1007/s00068-022-01919-w", type: "meta-analysis", year: 2022 }
+    { id: "r5", citation: "Gustilo RB, Anderson JT. Prevention of infection in the treatment of one thousand and twenty-five open fractures of long bones: retrospective and prospective analyses. J Bone Joint Surg Am. 1976;58(4):453-8.", pmid: "773941", type: "cohort", year: 1976 },
+    { id: "r6", citation: "Gustilo RB, Mendoza RM, Williams DN. Problems in the management of type III (severe) open fractures: a new classification of type III open fractures. J Trauma. 1984;24(8):742-6.", pmid: "6471139", doi: "10.1097/00005373-198408000-00009", type: "cohort", year: 1984 },
+    { id: "r7", citation: "Lin CA, Swiontkowski M, Bhandari M, et al. Reaming does not affect functional outcomes after open and closed tibial shaft fractures: the results of a randomized controlled trial. J Orthop Trauma. 2016;30(3):142-8.", pmid: "26618662", doi: "10.1097/BOT.0000000000000497", type: "rct", year: 2016 },
+    { id: "r8", citation: "Ulmer T. The clinical diagnosis of compartment syndrome of the lower leg: are clinical findings predictive of the disorder? J Orthop Trauma. 2002;16(8):572-7.", pmid: "12352566", doi: "10.1097/00005131-200209000-00006", type: "systematic-review", year: 2002 },
+    { id: "r9", citation: "McQueen MM, Court-Brown CM. Compartment monitoring in tibial fractures. The pressure threshold for decompression. J Bone Joint Surg Br. 1996;78(1):99-104.", pmid: "8898137", type: "cohort", year: 1996 },
+    { id: "r10", citation: "McQueen MM, Duckworth AD, Aitken SA, et al. The estimated sensitivity and specificity of compartment pressure monitoring for acute compartment syndrome. J Bone Joint Surg Am. 2013;95(8):673-7.", pmid: "23595064", doi: "10.2106/JBJS.K.01731", type: "diagnostic-accuracy", year: 2013 },
+    { id: "r11", citation: "Lack WD, Karunakar MA, Angerame MR, et al. Type III open tibia fractures: immediate antibiotic prophylaxis minimizes infection. J Orthop Trauma. 2015;29(1):1-6.", pmid: "25526095", doi: "10.1097/BOT.0000000000000262", type: "cohort", year: 2015 },
+    { id: "r12", citation: "D'Cunha EM, Penn-Barwell JG, McMaster J, et al. Orthoplastic treatment of open lower-limb fractures improves outcomes: a 12-year review. Plast Reconstr Surg. 2023;151(2):308e-314e.", pmid: "36696332", doi: "10.1097/PRS.0000000000009861", type: "cohort", year: 2023 },
+    { id: "r13", citation: "Bleeker NJ, Reininga IHF, van de Wall BJM, et al. Difference in pain, complication rates, and clinical outcomes after suprapatellar versus infrapatellar nailing for tibia fractures? A systematic review of 1447 patients. J Orthop Trauma. 2021;35(8):391-400.", pmid: "34267147", doi: "10.1097/BOT.0000000000002043", type: "systematic-review", year: 2021 },
+    { id: "r14", citation: "Bhanushali A, Kovoor JG, Stretton B, et al. Outcomes of early versus delayed weight-bearing with intramedullary nailing of tibial shaft fractures: a systematic review and meta-analysis. Eur J Trauma Emerg Surg. 2022;48(5):3521-3527.", pmid: "35238986", doi: "10.1007/s00068-022-01919-w", type: "meta-analysis", year: 2022 }
   ],
 
   animation: {
