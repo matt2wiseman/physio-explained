@@ -85,6 +85,7 @@ Every phase may have `captions: [{ t, text }]` — each caption shows from its `
 - `hospital-bed`: never position it. It appears by itself with any `bed-*` pose, stays fixed in the room, and its backrest follows `bed-semi`. Put `bed-supine → bed-semi → bed-edge → stand → frame-walk-r` in one actor's keyframes and the person moves between mattress, edge and floor.
 - `chair` without `attach` is the seat itself: `stand → tripod-sit` steps back and sits. `sit-to-stand` starts from it.
 - `walking-frame`, `walking-stick`, `crutches`: list the prop with no `attach` or keyframes; it follows the hands. While the person is in bed a walking frame is parked past the foot end; it rolls to them as they stand up.
+- `tracheostomy`: tube, neck flange and ties on the front of the person's neck; follows the neck. Give the neck slight extension (`joints: { neck: -10 }`) so that the chin does not hide it.
 - `drip-stand`, `monitor`, `ventilator`, `oxygen-mask`, `pillow`, `table`, `cup`, `treadmill`, `static-cycle`, `parallel-bars`, `wheelchair`: no placement needed; they are set from the pose that uses them. The ventilator hose and oxygen tubing run to the face.
 - `amputee-stand` hides the right leg below mid-shin. That limb loss then applies to the whole phase: other upright keyframes wear a prosthesis, sitting and lying ones show the residual limb.
 - Allow about 1.2 s or more between lying and `bed-edge`, and between `bed-edge` and `stand`.
@@ -131,7 +132,8 @@ Every phase may have `captions: [{ t, text }]` — each caption shows from its `
 | `move` | any | `to` (anchor) **or** `dir` + `amount` 0–1 | translate (dislocation, subluxation, displacement, slip) |
 | `rotate` | any | `deg` | rotate about the structure centroid (fracture angulation, tilt) |
 | `reset` | any | — | return to resting state (relocation, reduction, healing) |
-| `fracture` | bone | `pattern` (FRACTURE_PATTERNS), `at` (anchor), `displaced` (bool) | fracture line(s) in pattern; displaced fragments separate |
+| `fracture` | bone | `pattern` (FRACTURE_PATTERNS), `at` (anchor), `displaced` (bool) | fracture line(s) in pattern; displaced fragments separate. `comminuted` on a long-bone shaft gives five pieces that separate when `displaced: true`, otherwise a crack network |
+| `fracture` with `pattern: "vertebral-wedge"` | only the bones in `WEDGE_BONES` (catalogue.js): `vertebraT8` in `thoracic-sagittal` | `amount` 0.1–0.6 (share of the front height lost) | the front of the body collapses, the endplate sinks, the back wall keeps its height and the spine above tilts forward. `reset` closes the crack but the lost height stays |
 | `bruise` | bone | `at` (anchor) | bone-marrow-oedema blush |
 | `stress` | bone | `at` (anchor) | stress reaction: periosteal glow → cortical line |
 | `stretch` | ligament, tendon, muscle, nerve, capsule | `amount` 0–1 | elongates & thins, fibres straighten |
@@ -192,8 +194,8 @@ Shared fields: `at` (anchor, or 0–1 along a vessel, airway or nerve; leave out
 | | `plug` (1.1), `clear` (1.8), `aspirate` (1.8) | | mucus; mucus moving up and out; food or fluid moving down to `at` |
 | valve | `stenose` (1.4), `leak` (0.5), `vegetate` (1.3), `replace` (1.2) | | thick stiff leaflets; backward jet (timed with `beat`); infected clumps; prosthetic ring |
 | skin | `burn` (1.2), `ulcerate` (1.6) | | `amount` sets the depth: red → blistered → charred; crater from skin to bone |
-| | `incise` (1.2), `graft` (1), `heal` (2) | `incise`: `to` anchor | cut line; meshed graft; closes to a scar |
-| implant | `insert` (1.4) | `dir` | slides in along its axis. Hidden before its `insert`; leads and drains thread in |
+| | `incise` (1.2), `graft` (1), `heal` (2) | `incise`: `to` anchor | cut line from `at` to `to` (on `abdomen-anterior` one continuous line, e.g. `midlineUpper` → `midlineLower`); meshed graft; closes to a scar. In `skin-layers`, `swell`/`inflame` on one layer lifts the layers above it as a block, so layers stay in contact |
+| implant | `insert` (1.4) | `dir` | slides in along its axis. Hidden before its `insert`; leads and drains thread in. In `hip-replacement` and `knee-replacement` the joint opens 0.8 s before the first `insert` (femur held to the side; knee bent) and closes in 1 s after the last one, so leave that time free |
 | | `loosen` (0.6) | | rocks slightly in ghosted bone, with a dark line at its edge |
 | space | `air` (1.4) | | dark translucent gas. `pressure` on `lateralVentricles` widens the ventricles (hydrocephalus). `effuse` and `bleed` in a pleural space fill from the bottom to a curved level; `bleed` in `subarachnoidSpace` pools around the circle of Willis |
 
@@ -242,7 +244,7 @@ js/anim/
 
 ### 3-D renderers (`js/anim/gl/`, WebGL 2, no libraries)
 - `core.js` GL context, programs, shadows · `body.js` skinned people (`assets/3d/body-*.bin`) · `moi3d.js` mechanism scenes, props, rooms
-- `closeup3d.js` anatomical close-ups from `assets/3d/scene-<id>.bin` (built by `tools/assets3d/`; licences in `assets/3d/LICENCE.md`)
+- `closeup3d.js` anatomical close-ups from `assets/3d/scene-<id>.bin` (built by `tools/assets3d/`; licences in `assets/3d/LICENCE.md`). `build_scenes_spine.py` bakes `thoracic-sagittal`. `add_anchors.py` writes extra catalogue anchors into baked files; run it again after `build_scenes.py`
 - `cells3d.js` ray-cast tissue renderer (tubes, cells, bone/cartilage/growth-plate blocks) · `micro3d.js` stage blending, labels, camera · `tissue/*.js` one scene per micro tissue: `{ rest, ends, build(s, x, L), labels, cam, env, hud }`
 - The SVG renderers below stay as the fallback (no WebGL 2, or `?anim3d=0`). A frame renderer opts in by returning `paint3d(w, h, cam)`; its SVG then carries only labels and force arrows.
 - Playback is paced to reading speed (`timeline.js` `paceForReading`): authored durations set the rhythm, captions set the minimum time on screen.

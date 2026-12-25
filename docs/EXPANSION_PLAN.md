@@ -90,3 +90,4 @@ The 37 other unwritten musculoskeletal pages are NOT part of this request.
 - QA1 done (44 pages). E9 builder: mitral jet, infant, cavity, lobectomy vessels, aortic wall split, pulmonary artery narrowing, sternotomy/graft. Smoke 269 routes 0 failures at 05:5x UTC 25 Dec (re-run at end)
 - QA2 done (53 pages): all animation page checks complete. E10 builder: nerve demyelination variants, dissection cell view, inclusions, poses. Then: final view, full smoke, scan-render, docs, push both branches
 - 2026-12-25 10:40 UTC: sixth limit stop. Resumed E8, E9, E10 (their part-done work committed)
+- E8 done and viewed: vertebral wedge (thoracic-sagittal scene), comminuted shafts, skin, tracheostomy tube, log-roll, joint replacement order. Waiting: E9, E10

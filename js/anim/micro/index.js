@@ -97,7 +97,7 @@ export const STAGE_LABELS = {
 const KIND = {
   injury: ["endothelial-injury", "plaque", "plaque-rupture", "thrombosis", "downstream-ischaemia", "stasis", "thrombus", "propagation", "embolism", "valve-failure", "microthrombi", "hypoperfusion", "obstruction",
     "failing", "arrhythmia", "surfactant-loss", "collapse", "wall-destruction", "embolic-dead-space", "bronchospasm", "mucus-plug", "ciliary-loss", "dilatation", "occlusion", "energy-failure", "excitotoxicity",
-    "infarct-core", "cross-firing", "conduction-block", "axon-loss", "neurone-loss", "dopamine-loss", "protein-clumping", "protein-build-up", "tangles", "synapse-loss", "network-failure", "spreading-depression", "sensitisation",
+    "infarct-core", "cross-firing", "nociceptor-activation", "conduction-block", "axon-loss", "neurone-loss", "dopamine-loss", "protein-clumping", "protein-build-up", "tangles", "synapse-loss", "network-failure", "spreading-depression", "sensitisation",
     "antibody-block", "reduced-transmission", "denervation", "fibre-atrophy", "hair-cell-loss", "asymmetry", "endolymph-pressure", "catabolism", "membrane-fragility", "atrophy", "fat-infiltration", "pressure", "burn",
     "arthritic", "loosening", "mutation", "invasion", "hyperfiltration", "scarring", "uraemia", "failed-constriction", "pooling", "schwann-overgrowth", "nerve-compression", "overload", "failure", "fracture", "tear", "impact", "microdamage", "eccentric-overstretch", "sarcomere-disruption",
     "microtears", "chondrocyte-death", "matrix-loss", "degeneration", "degenerative", "disrepair", "stress-fracture",
@@ -117,7 +117,9 @@ const VARIANT_LABELS = {
   "nerve:immune": { "axonal-injury": "Axon damage (some forms)", remyelination: "Slow repair" },
   "nerve:immune-chronic": { "axonal-injury": "Axon loss", remyelination: "Repair, often incomplete" },
   "nerve:inherited": { healthy: "Healthy nerve, for comparison", demyelination: "Faulty myelin", "axonal-injury": "Slow axon loss" },
-  "nerve:root-contact": { healthy: "Healthy nerve root", compression: "Vessel touches the root", "cross-firing": "Overexcitable fibres" }
+  "nerve:root-contact": { healthy: "Healthy nerve root", compression: "Vessel touches the root", "cross-firing": "Overexcitable fibres" },
+  "neurodegeneration:intracellular": { "protein-build-up": "Protein inside cells", tangles: "Protein inside neurones" },
+  "neurodegeneration:glial": { "protein-build-up": "Protein inside cells", tangles: "Protein inside cells" }
 };
 export function stageLabel(id, mod, key) {
   const own = VARIANT_LABELS[key]; if (own?.[id]) return own[id];
@@ -699,7 +701,7 @@ export function stageAt(phase, t) {
 /* ------------------------------------------------------------------ module loading */
 /** Medical tissues exist in 3-D only; without WebGL 2 one shared module draws a labelled card for all of them. */
 export const MEDICAL_TISSUES = ["artery", "vein", "microcirculation", "lymphatic", "myocardium", "alveolus", "airway-wall", "brain-ischaemia", "cns-myelin", "dopamine-synapse", "neurodegeneration",
-  "trigeminovascular", "neuromuscular-junction", "vestibular-hair-cell", "muscle-wasting", "skin", "bone-implant", "tumour", "kidney-filter", "autonomic-vessel", "cochlear-schwann"];
+  "trigeminovascular", "muscle-nociceptor", "neuromuscular-junction", "vestibular-hair-cell", "muscle-wasting", "skin", "bone-implant", "tumour", "kidney-filter", "autonomic-vessel", "cochlear-schwann"];
 const _mods = new Map(); // tissue → { mod, promise, failed }
 const _badTissue = new Set();
 export function preloadMicro(tissue) {

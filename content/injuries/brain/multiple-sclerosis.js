@@ -367,8 +367,7 @@ export default {
           { t: 4.6, do: "highlight", target: "internalCapsule" },
           { t: 4.8, do: "label", target: "internalCapsule", at: "leftInternalCapsule", text: "Movement signals slowed" },
           { t: 7.0, do: "highlight", target: "cerebellum" },
-          { t: 7.0, do: "highlight", target: "pons" },
-          { t: 7.2, do: "label", target: "pons", at: "ponsCentre", text: "Balance pathways" }
+          { t: 7.2, do: "label", target: "cerebellum", at: "cerebellumLeft", text: "Cerebellum: balance" }
         ],
         captions: [
           { t: 0, text: "Myelinated fibres carry signals quickly through the white matter." },

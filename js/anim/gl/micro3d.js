@@ -13,7 +13,7 @@ import * as collagen from "./tissue/collagen.js";
 const LOADERS = { muscle: "muscle", compartment: "muscle", "bone-fracture": "bone", "bone-stress": "bone", cartilage: "bone", physis: "bone", nerve: "nerve", brain: "nerve", capsule: "synovium", bursa: "synovium", meniscus: "collagen", disc: "disc", vestibular: "disc",
   artery: "vessels", vein: "vessels", myocardium: "myocardium", alveolus: "alveolus", "airway-wall": "airway",
   microcirculation: "capillaries", lymphatic: "capillaries", "autonomic-vessel": "capillaries", "kidney-filter": "kidney", "muscle-wasting": "wasting", skin: "skin", "bone-implant": "implant", tumour: "tumour",
-  "brain-ischaemia": "stroke", "cns-myelin": "myelin", "dopamine-synapse": "synapse", neurodegeneration: "degeneration", trigeminovascular: "meninges", "neuromuscular-junction": "nmj", "vestibular-hair-cell": "haircell", "cochlear-schwann": "haircell" };
+  "brain-ischaemia": "stroke", "cns-myelin": "myelin", "dopamine-synapse": "synapse", neurodegeneration: "degeneration", trigeminovascular: "meninges", "muscle-nociceptor": "myofascial", "neuromuscular-junction": "nmj", "vestibular-hair-cell": "haircell", "cochlear-schwann": "haircell" };
 const SCENES = { ...collagen.default }, pending = new Map();
 export function preload3D(t) {
   if (SCENES[t] || !LOADERS[t] || !getGL()) return Promise.resolve(SCENES[t] || null);

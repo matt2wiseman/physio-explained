@@ -276,8 +276,8 @@ export default {
           { t: 0, pose: "stand", root: { x: 0 } },
           { t: 1.4, pose: "stand", joints: { neck: 12 }, root: { x: 0 } },
           { t: 3.2, pose: "stand", joints: { neck: 32, shoulderR: 14 }, root: { x: 0 } },
-          { t: 4.6, pose: "dizzy-sway", joints: { neck: 20, trunk: 0, shoulderL: 10, elbowL: 8, hipR: 4, hipL: 4 }, root: { x: 0, roll: 0 } },
-          { t: 5.6, pose: "dizzy-sway", joints: { neck: 4, trunk: 0, shoulderL: 10, elbowL: 8, hipR: 4, hipL: 4 }, root: { x: 0, roll: 0 } }
+          { t: 4.6, pose: "hand-on-chin", joints: { neck: 20 }, root: { x: 0 } },
+          { t: 5.6, pose: "hand-on-chin", joints: { neck: 4 }, root: { x: 0 } }
         ],
         highlights: [{ t: [1.4, 4.6], at: "neck" }],
         captions: [

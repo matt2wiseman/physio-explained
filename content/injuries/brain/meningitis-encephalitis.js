@@ -289,8 +289,11 @@ export default {
       { type: "closeup", label: "Inflammation", duration: 10, scene: "brain-lateral",
         actions: [
           { t: 0, do: "highlight", target: "meninges" },
-          { t: 1.2, do: "inflame", target: "meninges", amount: 0.8 },
+          { t: 0.2, do: "fade", target: "meninges", to: 0.6, dur: 1 },
+          { t: 1.2, do: "inflame", target: "meninges", amount: 1 },
+          { t: 1.2, do: "unhighlight", target: "meninges" },
           { t: 1.8, do: "label", target: "meninges", at: "motorLeg", text: "Meningitis: inflamed membranes" },
+          { t: 4, do: "fade", target: "meninges", to: 0.2, dur: 0.8 },
           { t: 4.2, do: "inflame", target: "temporalLobe", amount: 0.7 },
           { t: 4.6, do: "label", target: "temporalLobe", text: "Encephalitis: brain tissue" },
           { t: 6.6, do: "oedema", target: "frontalLobe", amount: 0.5 },

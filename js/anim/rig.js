@@ -304,6 +304,8 @@ const HAND_TARGETS = {
   temple: (c, o) => ({ p: at(c.HB, 9.5 * c.HS, c.fh.u, 3 * c.HS, c.fh.a, 9 * c.HS, o), n: mul(o, -1), u: at([0, 0, 0], 0.75, c.fh.u, -0.75, c.fh.a, -0.1, o), pole: at([0, 0, 0], 1, o, -0.5, c.ft.u, 0.6, c.ft.a) }),
   forehead: (c, o) => ({ p: at(c.HB, 11.5 * c.HS, c.fh.u, 8.5 * c.HS, c.fh.a, 5 * c.HS, o), n: at([0, 0, 0], -0.8, c.fh.a, -0.45, o), u: at([0, 0, 0], 0.9, c.fh.u, -0.6, o), pole: at([0, 0, 0], 0.9, o, -0.6, c.ft.u, 0.3, c.ft.a) }),
   brow: (c, o) => ({ p: at(c.HB, 8.2 * c.HS, c.fh.u, 8.4 * c.HS, c.fh.a, 6 * c.HS, o), n: at([0, 0, 0], -0.8, c.fh.a, -0.5, o), u: at([0, 0, 0], 0.8, c.fh.u, -0.6, o), pole: at([0, 0, 0], 0.35, o, -1, c.ft.u) }),
+  cheek: (c, o) => ({ p: at(c.HB, -7.6 * c.HS, c.fh.u, 8.4 * c.HS, c.fh.a, 7.6 * c.HS, o), n: at([0, 0, 0], -0.75, c.fh.a, -0.8, o), u: at([0, 0, 0], 0.95, c.fh.u, -0.25, c.fh.a, 0.12, o), pole: at([0, 0, 0], 0.45, o, -1, c.ft.u, 0.35, c.ft.a) }),
+  chin: (c, o) => ({ p: at(c.HB, -11.5 * c.HS, c.fh.u, 11.6 * c.HS, c.fh.a, 4.6 * c.HS, o), n: mul(c.fh.a, -1), u: at([0, 0, 0], 0.8, c.fh.u, -0.62, o), pole: at([0, 0, 0], 0.5, o, -1, c.ft.u, 0.2, c.ft.a) }),
   mouth: (c, o) => ({ p: at(c.HB, -2.5 * c.HS, c.fh.u, 11.6 * c.HS, c.fh.a, 1.5 * c.HS, o), n: mul(c.fh.a, -1), u: at([0, 0, 0], -0.8, o, 0.5, c.fh.u), pole: at([0, 0, 0], 0.7, o, -0.9, c.ft.u) }),
   trainer: (c, o) => ({ p: at(c.HB, -6 * c.HS, c.fh.u, 18 * c.HS, c.fh.a, 1.5 * c.HS, o), n: mul(o, -1), u: at([0, 0, 0], 1, c.fh.u, 0.15, c.fh.a, -0.35, o), pole: at([0, 0, 0], 0.4, o, -1, c.ft.u) }),
   thighMid: (c, o, s) => { const q = legPoint(c, s, 26); return { p: at(q.p, 7.6 * c.S, q.f.a, 1 * c.S, o), n: mul(q.f.a, -1), u: at([0, 0, 0], 1, q.f.u, -0.3, o), pole: at([0, 0, 0], 0.7, o, -0.5, c.ft.a, -0.4, c.ft.u) }; },

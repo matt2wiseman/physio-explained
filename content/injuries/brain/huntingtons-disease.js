@@ -337,7 +337,7 @@ export default {
         ]
       },
       {
-        type: "micro", label: "Cell changes", duration: 9, tissue: "neurodegeneration",
+        type: "micro", label: "Cell changes", duration: 9, tissue: "neurodegeneration", variant: "intracellular",
         stages: [
           { t: 0, stage: "healthy" }, { t: 1.6, stage: "tangles" }, { t: 3.6, stage: "synapse-loss" },
           { t: 5.2, stage: "neurone-loss" }, { t: 6.8, stage: "network-failure" }, { t: 8.0, stage: "reserve" }

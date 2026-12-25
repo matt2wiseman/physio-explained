@@ -266,12 +266,13 @@ export default {
           { t: 5, text: "Signals travel in trigeminal and upper neck nerves." },
           { t: 7, text: "If headaches become frequent, central pain pathways can become sensitised." }
         ] },
-      { type: "micro", label: "Muscle input", duration: 8, tissue: "trigeminovascular",
-        stages: [{ t: 0, stage: "healthy" }, { t: 2.5, stage: "sensitisation" }, { t: 5.5, stage: "recovery" }],
+      { type: "micro", label: "Muscle input", duration: 8, tissue: "muscle-nociceptor",
+        stages: [{ t: 0, stage: "healthy" }, { t: 1.8, stage: "nociceptor-activation" }, { t: 3.8, stage: "sensitisation" }, { t: 5.8, stage: "recovery" }],
         captions: [
           { t: 0, text: "Healthy nerve endings signal only when something threatens the tissue." },
-          { t: 2.5, text: "With sensitisation, ordinary input is felt as pain." },
-          { t: 5.5, text: "Exercise, sleep, stress care and limited painkiller days aim to calm the system." }
+          { t: 1.8, text: "During a headache, endings in the muscles respond more readily. No damage is found." },
+          { t: 3.8, text: "With sensitisation, ordinary input is felt as pain." },
+          { t: 5.8, text: "Exercise, sleep, stress care and limited painkiller days aim to calm the system." }
         ] }
     ]
   },

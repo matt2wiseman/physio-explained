@@ -99,7 +99,7 @@ export const POSE_PRESETS = {
   "hemi-stand": "Standing with right-sided weakness: right arm flexed and adducted, weight on the left leg", "hemi-walk-swing": "Hemiparetic gait, right leg swinging round stiffly, right arm flexed", "hemi-walk-stance": "Hemiparetic gait, short stance on the right leg, left leg stepping",
   "arm-drift": "Both arms held out in front, right arm drifting down (stroke screen)", "slump-right": "Seated, slumping towards the weak right side", "collapse": "Collapsed on the floor on the back, limbs loose",
   "parkinson-stand": "Parkinsonian stoop: trunk, elbows and knees flexed", "parkinson-shuffle-r": "Parkinsonian shuffle, short right step, no arm swing", "parkinson-shuffle-l": "Parkinsonian shuffle, short left step, no arm swing", "freeze": "Freezing of gait: trunk tipping forward over stuck feet",
-  "ataxic-walk-r": "Wide-based unsteady walking, right step, arms out", "ataxic-walk-l": "Wide-based unsteady walking, left step, arms out", "dizzy-sway": "Standing unsteadily, one hand to the head, other reaching for support", "head-hold": "Standing or sitting-height hands pressed to both temples (headache)", "sit-head-hold": "Sitting, bent forward, head in hands",
+  "ataxic-walk-r": "Wide-based unsteady walking, right step, arms out", "ataxic-walk-l": "Wide-based unsteady walking, left step, arms out", "dizzy-sway": "Standing unsteadily, one hand to the head, other reaching for support", "head-hold": "Standing or sitting-height hands pressed to both temples (headache)", "hand-on-cheek-r": "Standing, right palm resting on the right cheek", "hand-on-cheek-l": "Standing, left palm resting on the left cheek", "hand-on-chin": "Standing, right fingertips touching the chin (sensory trick)", "sit-head-hold": "Sitting, bent forward, head in hands",
   "foot-drop-walk": "High-stepping gait, right foot hanging down", "crouch-gait": "Crouch gait: hips and knees flexed, on forefeet", "waddling-gait": "Waddling gait with lumbar lordosis", "gowers": "Rising from the floor by walking hands up the thighs",
   "chest-clutch": "Standing, fist held to the centre of the chest", "sit-chest-clutch": "Sitting, fist held to the centre of the chest", "tripod-sit": "Sitting leaning forward, forearms on thighs, breathless", "tripod-stand": "Standing leaning forward, hands on thighs or a support, breathless",
   "cough": "Sitting forward, coughing, hand to the mouth", "faint": "Standing, knees buckling, head dropping", "calf-hold": "Sitting, holding a painful right calf", "claudication-stop": "Stopped walking, leaning to rub the right calf",
@@ -129,7 +129,7 @@ export const FORCE_DIRS = ["up", "down", "forward", "backward", "medial", "later
 export const GENERIC_ACTIONS = ["highlight", "unhighlight", "pulse", "label", "fade", "show", "hide", "swell", "inflame", "move", "rotate", "reset"];
 export const SCENE_ACTIONS = ["arrow", "impact", "camera", "pain"]; // no target; use `at`
 export const STRUCTURE_TYPES = {
-  bone:      ["fracture", "bruise", "stress"],
+  bone:      ["fracture", "bruise", "stress", "cleft"],
   ligament:  ["stretch", "tear", "avulse", "degenerate", "thicken"],
   tendon:    ["stretch", "tear", "avulse", "degenerate", "thicken", "calcify"],
   muscle:    ["contract", "stretch", "strain", "haematoma", "ossify", "atrophy", "spasm"],
@@ -138,7 +138,7 @@ export const STRUCTURE_TYPES = {
   vessel:    ["compress", "tear", "occlude", "narrow", "clot", "embolise", "dilate", "rupture", "dissect", "spasm", "stent", "flow"],
   bursa:     ["compress"],
   disc:      ["herniate", "degenerate", "fissure", "compress"],
-  capsule:   ["tighten", "stretch", "tear"],
+  capsule:   ["tighten", "stretch", "tear", "sac"],
   fatpad:    ["impinge"],
   fascia:    ["tear", "thicken", "degenerate"],
   space:     ["bleed", "effuse", "pressure", "air"],
@@ -735,7 +735,7 @@ export const SCENES = {
       cortex: ["brain", "Cerebral cortex"], whiteMatter: ["brain", "White matter"], thalamus: ["brain", "Thalamus"], putamen: ["brain", "Putamen"], caudate: ["brain", "Caudate nucleus"], globusPallidus: ["brain", "Globus pallidus"], substantiaNigra: ["brain", "Substantia nigra"], internalCapsule: ["nerve", "Internal capsule (corticospinal tract)"], hippocampus: ["brain", "Hippocampus"], corpusCallosum: ["brain", "Corpus callosum"], lateralVentricles: ["space", "Lateral ventricles"], thirdVentricle: ["space", "Third ventricle"], midbrain: ["brain", "Midbrain"], pons: ["brain", "Pons"], cerebellum: ["brain", "Cerebellum"], lenticulostriateArteries: ["vessel", "Lenticulostriate arteries"], middleCerebralArteries: ["vessel", "Middle cerebral arteries"]
     },
     anchors: {
-      leftPutamen: "left putamen (typical bleed site)", leftInternalCapsule: "left internal capsule (lacunar stroke site)", leftThalamus: "left thalamus", nigraLeft: "left substantia nigra", nigraRight: "right substantia nigra", striatumLeft: "left striatum", striatumRight: "right striatum", hippocampusLeft: "left hippocampus", hippocampusRight: "right hippocampus", periventricularLeft: "white matter beside the left ventricle (MS plaque site)", periventricularRight: "white matter beside the right ventricle", ventricleCentre: "centre of the ventricles", watershedLeft: "left watershed cortex", watershedRight: "right watershed cortex", midbrainCentre: "midbrain", ponsCentre: "pons", leftHemisphere: "left hemisphere white matter (tumour site)"
+      leftPutamen: "left putamen (typical bleed site)", leftInternalCapsule: "left internal capsule (lacunar stroke site)", leftThalamus: "left thalamus", nigraLeft: "left substantia nigra", nigraRight: "right substantia nigra", striatumLeft: "left striatum", striatumRight: "right striatum", hippocampusLeft: "left hippocampus", hippocampusRight: "right hippocampus", periventricularLeft: "white matter beside the left ventricle (MS plaque site)", periventricularRight: "white matter beside the right ventricle", ventricleCentre: "centre of the ventricles", watershedLeft: "left watershed cortex", watershedRight: "right watershed cortex", midbrainCentre: "midbrain", ponsCentre: "pons", cerebellumLeft: "left cerebellar hemisphere", cerebellumRight: "right cerebellar hemisphere", caudateLeft: "left caudate", caudateRight: "right caudate", leftHemisphere: "left hemisphere white matter (tumour site)"
     }
   },
   "brain-base": {
@@ -872,6 +872,7 @@ export const MICRO_TISSUES = {
   "dopamine-synapse": { title: "Dopamine pathway in the striatum", stages: ["healthy", "protein-clumping", "neurone-loss", "dopamine-loss", "levodopa", "exercise-plasticity"] },
   "neurodegeneration": { title: "Neurones and protein build-up", stages: ["healthy", "protein-build-up", "tangles", "synapse-loss", "neurone-loss", "network-failure", "reserve"] },
   "trigeminovascular": { title: "Meninges and trigeminal nerve endings", stages: ["healthy", "spreading-depression", "cgrp-release", "vessel-dilatation", "sensitisation", "recovery"] },
+  "muscle-nociceptor": { title: "Pain nerve endings in muscle", stages: ["healthy", "nociceptor-activation", "sensitisation", "recovery"] },
   "neuromuscular-junction": { title: "Nerve–muscle junction", stages: ["healthy", "antibody-block", "reduced-transmission", "denervation", "fibre-atrophy", "reinnervation", "treatment"] },
   "vestibular-hair-cell": { title: "Vestibular hair cells", stages: ["healthy", "inflammation", "endolymph-pressure", "hair-cell-loss", "asymmetry", "compensation"] },
   "muscle-wasting": { title: "Muscle fibre size and quality", stages: ["healthy", "catabolism", "membrane-fragility", "necrosis", "atrophy", "fat-infiltration", "resistance-training", "regrowth"] },
@@ -886,7 +887,7 @@ export const MICRO_TISSUES = {
 /** Optional micro-phase `variant` values per tissue (passed to the tissue module).
  *  "intra-articular" (ligament/tendon inside a synovial joint, e.g. ACL/PCL): synovial fluid dilutes the clot,
  *  a synovial layer caps each stump, NO bridging scar forms and the stumps retract. */
-export const MICRO_VARIANTS = { nerve: ["immune", "immune-chronic", "inherited", "root-contact"], ligament: ["intra-articular"], tendon: ["intra-articular"], fascia: ["generic"], "brain-ischaemia": ["haemorrhage"], "neuromuscular-junction": ["antibody", "botulinum"], "vestibular-hair-cell": ["nerve"] };
+export const MICRO_VARIANTS = { nerve: ["immune", "immune-chronic", "inherited", "root-contact"], neurodegeneration: ["intracellular", "glial"], ligament: ["intra-articular"], tendon: ["intra-articular"], fascia: ["generic"], "brain-ischaemia": ["haemorrhage"], "neuromuscular-junction": ["antibody", "botulinum"], "vestibular-hair-cell": ["nerve"] };
 
 /** Stages that exist only inside certain variants (the plain tissue has no picture for them). */
 export const MICRO_VARIANT_STAGES = { nerve: { "immune-attack": ["immune", "immune-chronic"], remyelination: ["immune", "immune-chronic"], "cross-firing": ["root-contact"] } };

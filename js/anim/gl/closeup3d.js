@@ -249,6 +249,7 @@ function tubeState1(sc, P, sp, st, s, t, rm) {
 }
 /** Valve frame: centre, opening axis (pointing along forward flow) and radius. */
 function valveFrame(sc, q) {
+  const hv = sc.H.vf?.[q.id]; if (hv && !q.vf) q.vf = { c: hv.slice(0, 3), ax: hv.slice(3, 6), R: hv[6], semi: /aort|pulm/i.test(q.id), mo: q.mo }; // frame and closed → open shape stored in the scene file
   if (q.vf) return q.vf; const c = [0, 1, 2].map((i) => q.smp.reduce((s, [p]) => s + p[i], 0) / q.smp.length), M = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]; for (const [p] of q.smp) { const d = V.sub(p, c); for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) M[i][j] += d[i] * d[j]; } const tr = M[0][0] + M[1][1] + M[2][2]; let v = V.norm([0.31, 0.83, 0.46]); for (let k = 0; k < 60; k++) v = V.norm([0, 1, 2].map((i) => tr * v[i] - V.dot(M[i], v)));
   const S = sc.S, semi = /aort|pulm/i.test(q.id), an = sc.A[`${q.id}Centre`]; let cc = an || c;
   if (!semi) { const L = /mitral/i.test(q.id), vt = (L ? S.leftVentricleWall : S.rightVentricleWall)?.c, at = (L ? S.leftAtrium : S.rightAtrium)?.c; if (vt && at) { v = V.norm(V.sub(vt, at)); const h = q.smp.map(([p]) => [V.dot(V.sub(p, c), v), p]).sort((x, y) => x[0] - y[0]), k = Math.max(4, h.length >> 3); cc = V.mul(h.slice(0, k).reduce((s, x) => V.add(s, x[1]), [0, 0, 0]), 1 / k); } }
@@ -277,12 +278,14 @@ function medFinish(sc, P, st, sp, t, rm) {
     if (m.dil > 0.003 || (m.hyp > 0.01 && q.t === "organ" && /heart/.test(sc.H.id))) dil.push({ id: q.id, c: q.c, r: q.r * 1.1, k: m.dil + (sc.H.id === "heart-anterior" ? m.hyp / q.r : 0) });
     if (q.t === "vessel" || q.t === "airway") tubeState(sc, P, sp, st, s, t, rm);
     if (q.t === "space" && s.fluid && !s.fluid.air && /pleura|periton/i.test(q.id)) { const y = q.smp.map(([p]) => V.dot(p, W.up)), a = Math.min(...y), b = Math.max(...y), amt = clamp(finite(P.list.filter((x) => x.q === q && ["bleed", "effuse"].includes(x.do) && x.t <= t).pop()?.amount, 0.6)); m.lvl = lerp(a, b, s.fluid.k * (0.10 + 0.68 * amt)); s.fluid.a = Math.max(s.fluid.a, s.fluid.blood ? 0.86 : 0.84) * clamp(s.fluid.k * 3); }
-    if (q.t === "implant") { const ins = P.list.find((a) => a.do === "insert" && a.q === q); if (ins) { const e = m.ev.insert?.[0]; if (!e) s.op = 0; else { const k = ease(e.age / e.a.dur); s.op = clamp(k * 4); if (/lead|catheter|drain|wire/i.test(q.id)) m.rev = lerp(-0.02, 1.01, k); else { const ax = insAxis(sc, q, e.a); s.mv = V.add(s.mv, V.mul(ax, (q.r * 1.1 + 2.5) * (1 - k))); } } } m.loosF = m.loos; if (m.loos > 0.01) { for (const b of all) if (b.q.t === "bone") { let n = 0, lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (const [p] of b.q.smp) for (let i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], p[i]); hi[i] = Math.max(hi[i], p[i]); } for (const [p] of q.smp) if (p.every((v, i) => v > lo[i] && v < hi[i])) n++; if (n > q.smp.length * 0.4) b.op = Math.min(b.op, lerp(1, 0.32, clamp(m.loos * 2))); } const w = rm ? 0.5 : Math.sin(t * 5.2), sd = V.norm(V.cross(V.sub(q.at(0.9), q.at(0.1)), W.toward)); s.mv = V.add(s.mv, V.mul(sd, 0.10 * w * m.loos)); s.rot = { deg: (s.rot?.deg || 0) + 1.6 * w * m.loos }; } }
+    if (q.t === "implant") { const ins = P.list.find((a) => a.do === "insert" && a.q === q); if (ins) { const e = m.ev.insert?.[0]; if (!e) s.op = 0; else { const k = ease(e.age / e.a.dur); s.op = clamp(k * 4); if (/lead|catheter|drain|wire/i.test(q.id)) m.rev = lerp(-0.02, 1.01, k); else { const ax = insAxis(sc, q, e.a); s.mv = V.add(s.mv, V.mul(ax, (q.id === "headImplant" ? 2.8 : q.r * 1.1 + 2.5) * (1 - k))); } } } m.loosF = m.loos; if (m.loos > 0.01) { for (const b of all) if (b.q.t === "bone") { let n = 0, lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (const [p] of b.q.smp) for (let i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], p[i]); hi[i] = Math.max(hi[i], p[i]); } for (const [p] of q.smp) if (p.every((v, i) => v > lo[i] && v < hi[i])) n++; if (n > q.smp.length * 0.4) b.op = Math.min(b.op, lerp(1, 0.32, clamp(m.loos * 2))); } const w = rm ? 0.5 : Math.sin(t * 5.2), sd = V.norm(V.cross(V.sub(q.at(0.9), q.at(0.1)), W.toward)); s.mv = V.add(s.mv, V.mul(sd, 0.10 * w * m.loos)); s.rot = { deg: (s.rot?.deg || 0) + 1.6 * w * m.loos }; } }
     if (q.t === "valve") {
       const F = valveFrame(sc, q), v = m.val, ste = (v.stenose?.k || 0) * (v.stenose?.A || 0) / 0.7, o = (F.semi ? semiOpen : avOpen) * (1 - 0.8 * clamp(ste)); m.vo = o; m.vf = F; m.ste = clamp(ste);
-      if (v.replace?.k > 0.01) { const k = v.replace.k, off = V.mul(W.toward, 2.2 * (1 - k) + F.R * 0.8); s.op *= 1 - clamp(k * 2.5); const c = V.add(F.c, off), al = clamp(k * 3), oo = F.semi ? semiOpen : avOpen; solid(sp, 2, 7, c, F.ax, F.R * 0.92, F.R * 1.0, [0.86, 0.84, 0.78, al]); solid(sp, 2, 11, c, F.ax, F.R * 0.76, F.R * 0.75, [0.55, 0.58, 0.62, al]); const pr = V.norm(V.cross(F.ax, Math.abs(V.dot(F.ax, W.toward)) > 0.9 ? W.right : W.toward)), pz = V.cross(F.ax, pr); for (const g of [-1, 1]) { const th = lerp(0.18, 1.35, oo), n = V.add(V.mul(F.ax, Math.cos(th)), V.mul(pr, Math.sin(th) * g)), w = V.add(V.mul(pr, Math.cos(th) * g), V.mul(F.ax, -Math.sin(th))); md.inst.push({ g: 0, B: [...V.mul(w, F.R * 0.33), ...V.mul(n, F.R * 0.05), ...V.mul(pz, F.R * 0.62)], o: V.add(c, V.mul(pr, g * F.R * 0.33 * lerp(1, 0.55, oo))), c: [0.10, 0.11, 0.13, al], k: 11, x: 0, y: 0, h: 1 }); } }
+      if (F.mo && v.replace?.k > 0.01) { // cut-open valve: the frame sits in the annulus and thin new leaflets move inside it
+        const k = v.replace.k, al = clamp(k * 3), oo = F.semi ? semiOpen : avOpen; m.vo = lerp(o, oo, k); m.ste *= 1 - clamp(k * 2); const c = V.add(F.c, V.add(V.mul(F.ax, -F.R * 0.62), V.mul(W.toward, 2.2 * (1 - ease(k))))); solid(sp, 2, 7, c, F.ax, F.R * 0.98, F.R * 1.0, [0.86, 0.84, 0.78, al]); solid(sp, 2, 11, V.add(c, V.mul(F.ax, F.R * 0.24)), F.ax, F.R * 0.98, F.R * 0.6, [0.55, 0.58, 0.62, al]);
+      } else if (v.replace?.k > 0.01) { const k = v.replace.k, off = V.mul(W.toward, 2.2 * (1 - k) + F.R * 0.8); s.op *= 1 - clamp(k * 2.5); const c = V.add(F.c, off), al = clamp(k * 3), oo = F.semi ? semiOpen : avOpen; solid(sp, 2, 7, c, F.ax, F.R * 0.92, F.R * 1.0, [0.86, 0.84, 0.78, al]); solid(sp, 2, 11, c, F.ax, F.R * 0.76, F.R * 0.75, [0.55, 0.58, 0.62, al]); const pr = V.norm(V.cross(F.ax, Math.abs(V.dot(F.ax, W.toward)) > 0.9 ? W.right : W.toward)), pz = V.cross(F.ax, pr); for (const g of [-1, 1]) { const th = lerp(0.18, 1.35, oo), n = V.add(V.mul(F.ax, Math.cos(th)), V.mul(pr, Math.sin(th) * g)), w = V.add(V.mul(pr, Math.cos(th) * g), V.mul(F.ax, -Math.sin(th))); md.inst.push({ g: 0, B: [...V.mul(w, F.R * 0.33), ...V.mul(n, F.R * 0.05), ...V.mul(pz, F.R * 0.62)], o: V.add(c, V.mul(pr, g * F.R * 0.33 * lerp(1, 0.55, oo))), c: [0.10, 0.11, 0.13, al], k: 11, x: 0, y: 0, h: 1 }); } }
       if (v.vegetate) for (let i = 0; i < 8; i++) { const near = (q.vn ??= q.smp.filter(([p]) => V.len(V.sub(p, F.c)) < F.R * 1.25)), x = (near.length ? near : q.smp)[Math.floor(h1(i + 1) * (near.length || q.smp.length))][0]; lump(sp, 6, V.add(V.lerp(x, F.c, 0.2), V.mul(W.toward, F.R * 0.12)), F.R * (0.12 + 0.17 * h1(i + 4)) * v.vegetate.k * (0.6 + 0.6 * v.vegetate.A), [0.40, 0.27, 0.12, 1], 0.9, sc, [1, 1.2, 1]); }
-      if (v.leak?.k > 0.01) { const shut = bt ? (F.semi ? (ph > 0.62 || ph < 0.2 ? 1 : 0.06) : bump01(ph, 0.24, 0.66) > 0.02 ? 1 : 0.06) : 1, L = F.R * (0.8 + 0.95 * v.leak.A) * (0.35 + 0.65 * shut); solid(sp, 1, 5, V.add(F.c, V.add(V.mul(F.ax, -L * 0.92), V.mul(W.toward, F.R * 0.5))), V.mul(F.ax, -1), F.R * (0.28 + 0.4 * v.leak.A), L, [0.95, 0.20, 0.05, 1.0 * v.leak.k * shut], 0, 1); }
+      if (v.leak?.k > 0.01) { const shut = bt ? (F.semi ? (ph > 0.62 || ph < 0.2 ? 1 : 0.06) : bump01(ph, 0.24, 0.66) > 0.02 ? 1 : 0.06) : 1, L = F.R * (0.8 + 0.95 * v.leak.A) * (0.35 + 0.65 * shut); m.vmin = 0.30 * v.leak.k * v.leak.A; leakCells(sc, sp, F, v.leak, t, rm, shut); solid(sp, 1, 5, V.add(F.c, V.add(V.mul(F.ax, -L * 0.92), V.mul(W.toward, F.R * 0.5))), V.mul(F.ax, -1), F.R * (0.28 + 0.4 * v.leak.A), L, [0.95, 0.20, 0.05, 1.0 * v.leak.k * shut], 0, 1); }
     }
     if (q.t === "organ" && s.press) s.press = 0;
   }
@@ -294,7 +297,23 @@ function medFinish(sc, P, st, sp, t, rm) {
   U.uWv = md.wave ? [...md.wave.p, md.wave.r] : [0, 0, 0, 0]; U.uWvK = md.wave ? md.wave.k : 0; U.uStain = md.stain ? [...md.stain.p, md.stain.r] : [0, 0, 0, 1]; U.uStainK = md.stain ? md.stain.k : 0; U.uMdR = W.right; U.uMdT = W.toward; U.uMdU = W.up;
   if (md.cr && sc.H.id === "skin-layers") crater(sc, sp, st, U); else { U.uCr = [0, 0, 0, 1]; U.uCrD = 0; }
 }
-const INS = { stem: [0, 1, 0.05], cup: [-0.8, -0.35, 0.45], liner: [-0.8, -0.35, 0.45], headImplant: [-0.5, 0.65, 0.3], femoralComponent: [0, -1, 0.25], tibialTray: [0, 1, 0.25], polyethyleneInsert: [0, 0.35, 1], tracheostomyTube: [0, 0.15, 1], prosthesis: [0, -1, 0] };
+/** Red cells carried backwards through a valve that does not close: they start on the high-pressure side, squeeze through the gap and fan out. */
+function leakCells(sc, sp, F, lk, t, rm, shut) {
+  const n = 26, back = V.mul(F.ax, -1), a = V.norm(V.cross(F.ax, sc.W.toward)), b = sc.W.toward, len = F.R * (1.5 + 1.1 * lk.A), tm = rm ? 0.3 : t;
+  for (let i = 0; i < n; i++) { const u = (h1(i + 3) + tm * 0.9) % 1, x = lerp(-0.9 * F.R, len, u), g = x < 0 ? 0.18 + 0.35 * -x / F.R : 0.16 + 0.42 * (x / len), r = F.R * g * Math.sqrt(h1(i + 9)), an = h1(i + 21) * 6.283, k = lk.k * clamp(u * 8) * clamp((1 - u) * 5) * (0.3 + 0.7 * shut); if (k > 0.03) lump(sp, 3, V.add(F.c, V.add(V.mul(back, x), V.add(V.mul(a, Math.cos(an) * r), V.mul(b, Math.abs(Math.sin(an)) * r + F.R * 0.15)))), 0.12 * F.R * k, [0.95, 0.10, 0.06, 1], 0, sc, [1, 1, 1], V.norm([h1(i) - 0.5, h1(i + 5) - 0.5, 0.6]), i); }
+}
+const INS = { stem: [0, 1, 0.05], cup: [-0.8, -0.35, 0.45], liner: [-0.8, -0.35, 0.45], headImplant: [0.6, 0.65, 0.42], femoralComponent: [0, -1, 0.25], tibialTray: [0, 1, 0.25], polyethyleneInsert: [0, 0.35, 1], tracheostomyTube: [0, 0.15, 1], prosthesis: [0, -1, 0] };
+/** Joint replacement: the joint is opened before the first part goes in and closed after the last one, as at operation, so no part
+ * has to pass through a neighbouring bone. Hip: the femur is held out to the side. Knee: it is bent, with the tibia drawn forward. */
+const EXPOSE = {
+  "hip-replacement": { by: ["cup", "liner", "stem", "headImplant"], ids: ["femur", "stem", "headImplant"], soft: ["capsule"], stay: ["sciaticNerve"], at: ["neckCut", "greaterTrochanter", "femoralCanal", "calcar", "stemTip"], G: (k) => rigid(I3, [0, 0, 0], [-6.2 * k, -2 * k, 1.5 * k]) },
+  "knee-replacement": { by: ["femoralComponent", "tibialTray", "polyethyleneInsert"], ids: ["tibia", "fibula", "tibialTray", "polyethyleneInsert"], soft: ["mcl", "lcl", "patellarTendon", "jointSpace", "tibialCartilage"], at: ["tibialCut"], G: (k) => rigid(rotM([1, 0, 0], 90 * k), [0, 1.7, -0.4], [0, -3 * k - 1.6 * Math.sin(Math.PI * k), 0]) }
+};
+function exposure(sc, P, t) {
+  const E = EXPOSE[sc.H.id]; if (!E) return null;
+  const w = P.expose ??= (() => { const l = P.list.filter((a) => a.do === "insert" && a.q && E.by.includes(a.q.id)); return l.length ? [Math.min(...l.map((a) => a.t)), Math.max(...l.map((a) => a.t + a.dur))] : [1e9, 1e9]; })();
+  const k = ease((t - w[0] + 0.8) / 0.8) * (1 - ease((t - w[1]) / 1)); return k > 0.001 ? { ...E, G: E.G(k), k } : null;
+}
 function insAxis(sc, q, a) { if (a.dir !== undefined) return dir3(sc, a.dir); if (INS[q.id]) return V.norm(INS[q.id]); const d = V.sub(q.at(0), q.at(1)); return q.L > 3 * q.w ? V.norm(d) : V.norm(V.add(q.c, V.mul(sc.W.toward, q.r))); }
 function crater(sc, sp, st, U) {
   const c = sp.md.cr, up = sc.W.up, h = (p) => V.dot(p, up), near = (id) => { const q = sc.S[id]; if (!q) return null; let y = -1e9; for (const [p] of q.smp) { const d = V.sub(p, c.p), l = V.len(V.sub(d, V.mul(up, V.dot(d, up)))); if (l < Math.max(c.r, 1)) y = Math.max(y, h(p)); } return y > -1e8 ? y : null; };
@@ -317,7 +336,7 @@ function medUniforms(sc, S, s, t) {
   const cls = q.k0 === 19 || q.t === "airway" || q.t === "space" || (q.t === "vessel" && /pulm/i.test(q.id)) || /lobe|lung/i.test(q.id) ? 1 : /rib|sternum|intercost|clavic|wall|skin|pector|serrat/i.test(q.id) ? 2 : /diaphragm/i.test(q.id) ? 3 : q.t === "organ" && /abdomen/.test(id) ? 4 : /heart/i.test(q.id) ? 5 : 0;
   const F = m.vf, W1 = S.sp.md, own = W1.dil.findIndex((d) => d.id === q.id), tint = /nigra/i.test(q.id) ? V.lerp([0.15, 0.065, 0.045], [0.52, 0.36, 0.30], m.atr) : TINT[q.id], ds = m.dis;
   return { uTubeOn: (q.t === "vessel" || q.t === "airway") && !/trachea|main/i.test(q.id) ? 1 : 0, uHon: (hs && !["bone", "skin"].includes(q.t)) || /^heart$/i.test(q.id) ? 1 : 0, uBcl: cls, uVn: Math.min(4, m.ves.length), uVe: ve, uVa: va, uVk: vk, uVall: m.vall, uBead: m.bead ? 2.6 : 0, uGlass: m.glass, uSolid: 0, uPaleK: m.pale, uOrg: [m.shr, m.hyp, m.col, m.atr * (id === "brain-deep" ? 0.05 : 0.17)], uAnc: m.anc || q.c, uMN: L.length, uMP: mp, uMC: mc, uMQ: mq, uMB: mb, uDlOwn: own, uFldOn: ["bone", "implant"].includes(q.t) || /skull|mening/i.test(q.id) ? 0 : 1,
-    uVc: F ? [...F.c, F.R] : [0, 0, 0, 0], uVx: F ? F.ax : [0, 1, 0], uVo: F ? (S.sp.md.beat || F.semi ? m.vo : 1) : 0, uVs: F?.semi ? 1 : 0, uSte: F ? m.ste : 0, uDs: ds ? [ds.u1, ds.k] : [0, 0], uDsA: [0, 1, 2, 3].map((i) => (ds?.a === i ? 1 : 0)), uDsB: [0, 1, 2, 3].map((i) => (ds?.b === i ? 1 : 0)), uFire: m.fire ? [m.fire.k, t - m.fire.a.t, (m.blk || m.dgn || m.dmy)?.u ?? 2, (m.blk || m.dgn || m.dmy)?.k ?? 0] : [0, 0, 2, 0], uDmy: m.dmy ? [m.dmy.k, m.dmy.u, m.dmy.w] : [0, 0, 1], uDgn: m.dgn ? [m.dgn.k, m.dgn.u] : [0, 0], uHole: m.hole ? [...m.hole.p, m.hole.r * m.hole.k] : [0, 0, 0, 0], uHoleA: m.hole ? m.hole.ax : [0, 1, 0], uTint: tint ? [...tint, 1] : [0, 0, 0, 0], uLvC: m.lvl !== null && s.fluid ? [V.dot(q.c, sc.W.right), q.r * 0.14, q.w * 0.9] : [0, 0, 1], uLvl: m.lvl !== null && s.fluid ? [1, m.lvl] : [0, 0], uRev: m.rev, uCrOn: ["skin", "fatpad", "fascia", "muscle", "vessel", "nerve", "organ"].includes(q.t) && id === "skin-layers" ? 1 : 0, uSkin: q.t === "skin" ? 1 : 0, uWvOn: q.t === "brain" && !/cerebell|brainstem|pons|medulla|midbrain/i.test(q.id) ? 1 : 0, uAir: s.fluid?.air ? 1 : 0, uAtrF: m.atr, uFat: id === "heart-chambers" ? 0 : 1, uPulm: q.t === "vessel" && /pulmonaryArt/.test(q.id) ? 1 : 0, uLoosF: q.t === "implant" ? m.loosF || 0 : 0 };
+    uVc: F ? [...F.c, F.R] : [0, 0, 0, 0], uVx: F ? F.ax : [0, 1, 0], uVo: F ? (S.sp.md.beat || F.semi ? m.vo : 1) : 0, uVs: F?.semi ? 1 : 0, uMo: F?.mo ? 2 * F.mo * Math.max(m.vo, m.vmin || 0) : 0, uMoOn: F?.mo ? 1 : 0, uSte: F ? m.ste : 0, uDs: ds ? [ds.u1, ds.k] : [0, 0], uDsA: [0, 1, 2, 3].map((i) => (ds?.a === i ? 1 : 0)), uDsB: [0, 1, 2, 3].map((i) => (ds?.b === i ? 1 : 0)), uFire: m.fire ? [m.fire.k, t - m.fire.a.t, (m.blk || m.dgn || m.dmy)?.u ?? 2, (m.blk || m.dgn || m.dmy)?.k ?? 0] : [0, 0, 2, 0], uDmy: m.dmy ? [m.dmy.k, m.dmy.u, m.dmy.w] : [0, 0, 1], uDgn: m.dgn ? [m.dgn.k, m.dgn.u] : [0, 0], uHole: m.hole ? [...m.hole.p, m.hole.r * m.hole.k] : [0, 0, 0, 0], uHoleA: m.hole ? m.hole.ax : [0, 1, 0], uTint: tint ? [...tint, 1] : [0, 0, 0, 0], uLvC: m.lvl !== null && s.fluid ? [V.dot(q.c, sc.W.right), q.r * 0.14, q.w * 0.9] : [0, 0, 1], uLvl: m.lvl !== null && s.fluid ? [1, m.lvl] : [0, 0], uRev: m.rev, uCrOn: ["skin", "fatpad", "fascia", "muscle", "vessel", "nerve", "organ"].includes(q.t) && id === "skin-layers" ? 1 : 0, uSkin: q.t === "skin" ? 1 : 0, uWvOn: q.t === "brain" && !/cerebell|brainstem|pons|medulla|midbrain/i.test(q.id) ? 1 : 0, uAir: s.fluid?.air ? 1 : 0, uAtrF: m.atr, uFat: /^heart-(chambers|long)/.test(id) ? 0 : 1, uPulm: q.t === "vessel" && /pulmonaryArt/.test(q.id) ? 1 : 0, uLoosF: q.t === "implant" ? m.loosF || 0 : 0 };
 }
 function medMesh() {
   if (MI) return MI; const { gl } = getGL(), buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, 80, gl.DYNAMIC_DRAW);
@@ -373,6 +392,7 @@ function dir3(sc, d) {
 
 /* ------------------------------------------------------------- planning */
 const DUR = { _: 0.7, stress: 1.6, bleed: 1.8, effuse: 1.4, pressure: 1.4, scatter: 2.4, herniate: 1.6, haematoma: 1.3, degenerate: 1.2, swell: 1.1, inflame: 1.1, camera: 1.2, tear: 0.9, fracture: 0.7, move: 1, stretch: 1, impact: 1, pain: 0.5, label: 0.4, arrow: 0.5, separate: 1, ...MDUR };
+DUR.cleft = 1.2; DUR.sac = 1.6;
 const HOT = { blood: [0.30, 0.012, 0.010], inflame: [0.85, 0.13, 0.05], bruise: [0.32, 0.02, 0.035], chalk: [0.98, 0.96, 0.88], raw: [0.48, 0.10, 0.06], bone: [0.80, 0.70, 0.52], stress: [0.95, 0.20, 0.06] };
 function plan(sc, phase, warn) {
   let P = sc.prep.get(phase); if (P) return P;
@@ -399,7 +419,7 @@ function plan(sc, phase, warn) {
   for (const a of list) {
     if (a.q && a.fp && !["label", "highlight"].includes(a.do)) foc[a.q.id] = a.fp;
     const text = a.do === "label" ? a.text || a.label : !["arrow", "camera"].includes(a.do) ? a.label : null; if (!text) continue;
-    const L = { key: a.q ? a.q.id : `s${a.i}`, q: a.q, text: String(text), t0: a.t, t1: Infinity, p: (a.do === "label" && a.pt) || lobePt(sc, list, a) || (a.q && foc[a.q.id]) || a.pt || (a.q && ahead[a.q.id]) || (a.q?.t === "space" ? V.add(a.q.c, V.mul(sc.W.up, a.q.r * 0.45)) : null) || (a.q ? a.q.front(a.q.at(0.5)) : null) };
+    const L = { key: a.q ? a.q.id : `s${a.i}`, at: a.at, q: a.q, text: String(text), t0: a.t, t1: Infinity, p: (a.do === "label" && a.pt) || lobePt(sc, list, a) || (a.q && foc[a.q.id]) || a.pt || (a.q && ahead[a.q.id]) || (a.q?.t === "space" ? V.add(a.q.c, V.mul(sc.W.up, a.q.r * 0.45)) : null) || (a.q ? a.q.front(a.q.at(0.5)) : null) };
     const same = act.findIndex((x) => x.key === L.key); if (same >= 0) act.splice(same, 1)[0].t1 = L.t0; if (act.length >= 3) act.shift().t1 = L.t0; act.push(L); labels.push(L);
   }
   // structures buried behind bone are shown through a cutaway that opens as they become the subject
@@ -448,8 +468,10 @@ function stateAt(sc, P, t, rm) {
     if (a.med) { if (a.st !== false) medState(sc, P, a, s, sp, st, t, age, p, rm); continue; }
     if (a.do === "reset" && s?.m) medReset(s, p, 0);
     switch (a.do) {
-      case "camera": { const to = a.pt || (q ? q.at(0.5) : [0, 0, 0]), z = clamp(a.zoom ?? 1.4, 0.6, 3.2); sp.cam = { p: V.lerp(sp.cam.p, Math.abs(z - 1) <= 0.001 ? [0, 0, 0] : to, p), z: lerp(sp.cam.z, z, p) }; break; }
+      case "camera": { const to = a.pt || (q ? q.at(0.5) : [0, 0, 0]), z = clamp(a.zoom ?? 1.4, 0.6, 3.2); sp.cam = { p: V.lerp(sp.cam.p, Math.abs(z - 1) <= 0.001 ? [0, 0, 0] : to, p), z: lerp(sp.cam.z, z, p), yaw: lerp(sp.cam.yaw || 0, a.yaw ?? sp.cam.yaw ?? 0, p), pitch: lerp(sp.cam.pitch || 0, a.pitch ?? sp.cam.pitch ?? 0, p) }; break; }
       case "arrow": sp.arrows.push({ a, age, p: ease(age / 0.5) }); break;
+      case "cleft": s.cleft = { p: a.fp || q.c, r: (a.rad || 0.85) * clamp(0.4 + 0.6 * (a.amount ?? 1)) * p }; break;   // back of the vertebral ring left open (spina bifida)
+      case "sac": sp.extra.push({ k: "sac", p: a.fp || q.c, a: p, A: a.amount ?? 1 }); break;   // fluid-filled sac with nerve tissue bulging through the cleft
       case "impact": sp.impacts.push({ a, age }); if (age < 0.5 && !rm) sp.shake += Math.sin(age * 60) * (1 - age / 0.5) * 0.10; break;
       case "pain": sp.pains.push({ a, age }); break;
       case "highlight": s.glow = lerp(s.glow, 1, p); break;
@@ -509,9 +531,11 @@ function stateAt(sc, P, t, rm) {
   for (const b in link) if (T[b]) for (const c of link[b]) if (T[c]) { if (P.moved.has(b) || !P.moved.has(c)) { T[c] = T[b]; P.moved.delete(c); } else if (/^femoralHead$/.test(c)) T[b] = T[c]; }
   if (T.ulna && T.radius && P.list.some((a) => a.q?.id === "ulna" && a.tp)) T.radius = T.ulna;
   if (T.humeralCartilage && T.humerus === T.humeralCartilage) for (const c of LINK.humerus) if (T[c] && !P.moved.has(c)) T[c] = T.humerus;
+  const ex = P.med && exposure(sc, P, t); if (ex) { for (const id of ex.ids) if (T[id]) T[id] = compose(ex.G, T[id]); for (const id of ex.soft) if (st[id]) st[id].op *= 1 - ex.k; sp.expose = ex; }
   const boneT = (e) => { if (!e?.id) return ID; const s = st[e.id], base = T[e.id]; if (s?.frac?.T && sideOf(s.frac, e.p) < 0) return compose(base, s.frac.T); return base; };
   for (const id in st) { const f = st[id].frac; if (f) prepFrac(sc, st[id], f, up); }
   for (const id in st) { const s = st[id]; s.T0 = s.T1 = T[id]; if (s.q.att && !P.moved.has(id)) { s.T0 = boneT(s.q.att[0]); s.T1 = s.cut?.av === 1 ? s.T0 : boneT(s.q.att[1]); if (s.cut?.av === 0) s.T0 = s.T1; } }
+  for (const id of ex?.stay || []) if (st[id]) st[id].T0 = st[id].T1 = ID;
   let win = null; const mvd = P.list.find((a) => a.q?.t === "bone" && ["move", "rotate"].includes(a.do)), wk = mvd ? 1 - ease((t - mvd.t) / 0.5) : 1;
   for (const w of P.wins) { const k = ease((t - w.t0 + 0.5) / 0.9) * (1 - ease((t - w.t1 + 0.5) / 0.5)) * wk; if (k > 0.01) win = { q: w.q, k, u: w.u, r: w.r }; }
   return { st, sp, win, P, id: sc.H.id };
@@ -585,7 +609,7 @@ const MSHARE = `uniform vec2 uDs; uniform vec3 uDmy; uniform vec2 uDgn;
 float dmPatch(float u,float ul){ if(uDmy.x<=0.) return 0.; float a=smoothstep(uDmy.z,uDmy.z*.7,abs(u-uDmy.y)); return uDmy.x*a*(uDmy.z>.5?smoothstep(.40,.50,vnoise(vec3(ul*.75,3.,1.))):1.); }
 float dsBand(vec2 d){ return uDs.y<=0.?0.:uDs.y*smoothstep(.40,.60,d.x)*smoothstep(uDs.x+.01,uDs.x-.02,d.y); }
 `;
-const MEDVF = MFIELD + MSHARE + `uniform vec4 uDsA,uDsB; uniform vec3 uMdT; uniform float uHon,uVall,uBead,uGlass; uniform int uVn,uMN; uniform vec4 uVe[4],uVa[4],uVk[4],uPaleK,uOrg,uMP[6],uMC[6],uVc; uniform vec3 uAnc,uVx; uniform float uMB[6]; uniform float uVo,uSte,uVs; uniform vec4 uSwA[4],uSwB[4];
+const MEDVF = MFIELD + MSHARE + `uniform vec4 uDsA,uDsB; uniform vec3 uMdT; uniform float uHon,uVall,uBead,uGlass; uniform int uVn,uMN; uniform vec4 uVe[4],uVa[4],uVk[4],uPaleK,uOrg,uMP[6],uMC[6],uVc; uniform vec3 uAnc,uVx; uniform float uMB[6]; uniform float uVo,uSte,uVs,uMo,uMoOn; uniform vec4 uSwA[4],uSwB[4];
 vec3 medCol(int k,vec3 c){ return k==18?vec3(.200,.030,.022): k==19?vec3(.36,.145,.135): k==20?vec3(.56,.42,.35): k==21?vec3(.72,.60,.48): k==22?vec3(.27,.050,.030): k==23?vec3(.62,.34,.27): k==24?vec3(.50,.52,.55): k==25?vec3(.74,.78,.76): k==26?vec3(.68,.46,.30): k==27?vec3(.68,.42,.30): k==28?vec3(.70,.36,.30): k==29?vec3(.74,.66,.56): k==30?vec3(.54,.36,.31): k==15?vec3(.66,.41,.30): c; }
 vec3 medical(vec3 p,vec3 nn,float u){ float ul=u*uLen; vGl=uGlass; vPale=dot(aD,uPaleK); vDs=vec2(dot(aD,uDsA),dot(aD,uDsB)); vVl=0.;
  if(uVall!=0.) p+=nn*aR*uVall*(uBead>0.?.72+.38*sin(ul*uBead*2.4):1.);
@@ -594,7 +618,8 @@ vec3 medical(vec3 p,vec3 nn,float u){ float ul=u*uLen; vGl=uGlass; vPale=dot(aD,
  if(uOrg.w>0.) p=mix(p,uCen+(p-uCen)*.97,uOrg.w*3.)-nn*uOrg.w*(1.-smoothstep(.75,.95,dot(nn,uMdT))); if(uOrg.y!=0.) p+=nn*uOrg.y; if(uOrg.x>0.) p=uAnc+(p-uAnc)*(1.-uOrg.x)+nn*uOrg.x*(vnoise(vP*2.2)-.5)*.8;
  if(uOrg.z>0.){ vec3 q=uAnc+(p-uAnc)*vec3(.40,.50,.46)+nn*(vnoise(vP*1.4)-.5)*.9; p=mix(p,q,uOrg.z); }
  for(int i=0;i<6;i++){ if(i>=uMN) break; if(uMB[i]!=0.) p+=nn*uMB[i]*(.6+.8*vnoise(vP*2.5))*smoothstep(1.,.45,length(vP-uMP[i].xyz)/uMP[i].w); }
- if(uVc.w>0.){ vec3 d=vP-uVc.xyz; float a=dot(d,uVx),R=uVc.w; vec3 rr=d-uVx*a; float l=length(rr); vec3 ro=rr/(l+1e-3);
+ if(uMoOn>.5){ p+=(aX-.5)*uMo+nn*uSte*(.05+.13*vnoise(vP*4.)); }
+ else if(uVc.w>0.){ vec3 d=vP-uVc.xyz; float a=dot(d,uVx),R=uVc.w; vec3 rr=d-uVx*a; float l=length(rr); vec3 ro=rr/(l+1e-3);
   if(uVs>.5){ float f=smoothstep(-.7*R,.6*R,a)*smoothstep(R*1.15,R*.75,l); p+=ro*max(R*.92-l,0.)*.72*uVo*f+uVx*R*.18*uVo*f; }
   else { float sh=1.-uVo,f=smoothstep(-.1*R,.7*R,a)*smoothstep(2.6*R,1.1*R,a); p+=ro*(.16*R*uVo-.30*l*sh)*f-uVx*.34*R*sh*f; }
   p+=nn*uSte*(.04+.12*vnoise(vP*4.))*smoothstep(2.*R,1.*R,abs(a)); vVl=0.; }
@@ -725,7 +750,7 @@ float fsdf(vec3 p){ int m=int(uF0.w+.5); vec3 d=p-uF0.xyz; float j=(vnoise(p*3.4
 `;
 const FS = `
 in vec3 vW,vN,vP; in float vU,vAO; in vec2 vQ; flat in int vK; in vec3 vC; in float vG; out vec4 o;
-uniform vec3 uView,uKey,uKeyC,uSky,uGnd,uRim,uRimDir; uniform float uTime,uLen,uR,uOp; uniform vec4 uCut; uniform vec4 uSpot[6]; uniform vec4 uSpotC[6]; uniform int uNS; uniform float uGlow,uInfl,uDeg,uIrr,uOcc,uShear,uPress; uniform vec4 uCrack; uniform vec4 uLes; uniform float uLesD; uniform vec4 uCT; uniform float uCTp; uniform float uFrK; uniform vec3 uFluid; uniform float uFluidK; uniform float uStr; uniform vec3 uUp; uniform vec3 uCen; uniform vec4 uCutP; uniform vec4 uWin[9]; uniform float uWinR,uWinOn; uniform vec4 uWH,uWU,uWA,uWC;
+uniform vec3 uView,uKey,uKeyC,uSky,uGnd,uRim,uRimDir; uniform float uTime,uLen,uR,uOp; uniform vec4 uCut; uniform vec4 uSpot[6]; uniform vec4 uSpotC[6]; uniform int uNS; uniform float uGlow,uInfl,uDeg,uIrr,uOcc,uShear,uPress; uniform vec4 uCrack; uniform vec4 uLes; uniform float uLesD; uniform vec4 uCT; uniform float uCTp; uniform float uFrK; uniform vec3 uFluid; uniform float uFluidK; uniform float uStr; uniform vec3 uUp; uniform vec3 uCen; uniform vec4 uCutP; uniform vec4 uWin[9]; uniform float uWinR,uWinOn; uniform vec4 uWH,uWU,uWA,uWC,uCleft;
 ${NOISE}${TONEMAP}${SHADOW}${FRAC}
 #ifdef MED
 ${MEDF}
@@ -741,6 +766,7 @@ void main(){
  vec3 fq=vec3(vQ*ns*5.5,ul*.35); float fib=vnoise(fq*1.0)*.55+vnoise(vec3(vQ*ns*13.,ul*.6))*.45;
  bool fibrous=k==2||k==3||k==4||k==5||k==11;
  float we=0.; if(uWinOn>.5&&uWinR>0.){ float m=9.; for(int i=0;i<9;i++){ vec3 d=vW-uWin[i].xyz; float z=dot(d,uView); float l=length(d-uView*z)/uWinR; if(z>-.1) m=min(m,l); } if(uWinOn>1.5){ if(m>=1.||back) discard; al*=.05+.55*pow(1.-max(dot(n,v),0.),2.4); } else if(m<1.) discard; if(uWinOn<1.5) we=1.-smoothstep(1.,1.07,m); }
+ if(uCleft.w>0.&&vP.z<uCleft.z+.75){ float e=uCleft.w+(vnoise(vP*3.)-.5)*.18-abs(vP.x-uCleft.x); if(e>0.) discard; we=max(we,1.-smoothstep(.0,.07,-e)); }
  // ---- tears open between fibres
  if(uCut.x>0.){ float uLat=uCutP.w>0.?smoothstep(uCutP.w,uCutP.w*.45,length(vP-uCutP.xyz)):1.; float d=(vU-uCut.y)*uLen; float fr=(vnoise(vec3(vQ*ns*8.,3.))-.5)+(vnoise(vec3(vQ*ns*20.,7.))-.5)*.7; float amp=uCut.z>2.5? clamp(uR*.9,.2,1.) : clamp(uR*.8,.18,1.4); float w= uCut.z>2.5? .08 : (uCut.z>1.5? max(uR*.55,.14)*(uCutP.w>0.?1.5:smoothstep(-.15,.45,vQ.x*ns*.6+.25)) : max(uR*.22,.05)*step(.60,vnoise(vec3(vQ*ns*7.,1.)))); w*=uLat; bool hit=uCut.z>2.5? abs(d)<(.09+amp*.75*(.35+fr))*uCut.x : abs(d+fr*amp*uCut.x)<w*uCut.x; if(hit){ if(uCut.z>2.5||!back) discard; hole=1.; } float near=exp(-abs(d)/clamp(uR*1.1,.25,1.6))*uCut.x*uLat; c=mix(c,vec3(.33,.02,.015),near*.55*step(.35,fib)); }
  // ---- fracture surfaces
@@ -798,7 +824,7 @@ void main(){
  #ifdef MED
  al*=mix(1.,.16+.84*pow(1.-nv,1.7),clamp(vGl,0.,1.));
  #endif
- if(hole>.5) col=vec3(.085,.007,.005)*(.5+fib);
+ al=min(al,1.); if(hole>.5) col=vec3(.085,.007,.005)*(.5+fib);
  o=vec4(toSRGB(col*1.06)*al,al); }`;
 const FSD = `in vec3 vW,vN,vP; in float vU,vAO; in vec2 vQ; flat in int vK; in vec3 vC; in float vG; uniform float uFrK;
 ${NOISE}${FRAC}
@@ -828,7 +854,8 @@ void main(){ vec3 n=normalize(vN); if(dot(n,uView)<0.) n=-n; vec3 h=normalize(uK
 /* ---------------------------------------------------------------- frame */
 function camera(sc, S, t, dur, rm) {
   const W = sc.W, yaw = rm ? 0 : 0.17 * Math.sin((t / Math.max(dur, 4)) * Math.PI * 1.25 - 0.62), c = Math.cos(yaw), s = Math.sin(yaw);
-  const right = V.add(V.mul(W.right, c), V.mul(W.toward, -s)), toward = V.add(V.mul(W.toward, c), V.mul(W.right, s)), up = W.up;
+  let right = V.add(V.mul(W.right, c), V.mul(W.toward, -s)), toward = V.add(V.mul(W.toward, c), V.mul(W.right, s)), up = W.up;
+  const ty = S.sp.cam.yaw, tp = S.sp.cam.pitch; if (ty || tp) { const A = rotM([0, 1, 0], ty || 0); [right, up, toward] = [right, up, toward].map((v) => mv(A, v)); if (tp) { const B = rotM(right, tp); up = mv(B, up); toward = mv(B, toward); } } // camera action with yaw (about the body's long axis) and pitch
   const px = (800 / sc.H.width) * S.sp.cam.z; const ctr = S.sp.cam.p; const k = 1 - 1 / S.sp.cam.z; const cen = V.mul(ctr, S.sp.cam.z > 1 ? Math.min(1, 1.6 * k) : 1);
   const proj2 = (p) => { const d = V.sub(p, cen); return [400 + V.dot(d, right) * px + S.sp.shake * 40, 225 - V.dot(d, up) * px]; };
   return { right, up, toward, px, cen, proj2 };
@@ -848,10 +875,10 @@ function draw(sc, S, cam, t, w, h) {
     const gap = c ? (c.g > 2.5 ? clamp(0.12 * q.L, 0.35, 2.2) * (c.av !== undefined ? 1.2 : 1) : 0) : 0;
     if (s.m) { const mu = medUniforms(sc, S, s, t); mu.uSolid = P.solid ? 1 : 0; P.set(mu); P.set((S.lift ??= sc.H.id === "skin-layers" ? layerLift(S) : { uSwA: new Float32Array(16), uSwB: new Float32Array(16) })); }
     P.set({ uT0: mat(s.T0), uT1: mat(s.T1), uTF: mat((side < -1 ? f.Tm[-side - 2] : f?.T) || ID), uSc: sc.H.scale, uCL: rd ? rd.CL : q.CL, uMd: rd ? rd.md : [0, 1], uLen: q.L, uR: q.w, uCut: c ? [c.k, c.s, c.g, gap] : [0, 0, 0, 0], uCutP: c?.P || [0, 0, 0, 0], uShape: [(s.str + (rd?.s.str || 0)) * nar, (s.con + (rd?.s.con || 0)) * nar, (s.atr + (rd?.s.atr || 0) - (s.thick + (rd?.s.thick || 0)) * 0.9) * nar, sc.H.id === "skin-layers" ? 0 : s.swell + (s.press || 0) * 0.5], uPinch: [s.pinch, s.ps, 0, 0], uBul: s.bul ? [s.bul.k, s.bul.s, 0] : [0, 0, 0], uHer: s.her ? [...s.her.d, s.her.k] : [0, 0, 0, 0], uSq: s.squash || 0, uUp: sc.W.up && q.t === "disc" ? [0, 1, 0] : [0, 1, 0], uCen: q.c, uFragSide: side, uSpasm: s.spasm, uScat: s.scat ? [...s.scat.to, s.scat.k] : [0, 0, 0, 0],
-      uWinOn: S.win && S.win.q !== q ? (P.glass ? 2 : 1) : 0, uFrK: f ? f.k : 0, uF0: f ? [...f.p, f.m] : [0, 0, 0, 0], uFn: f ? f.n : [0, 1, 0], uFax: f ? f.ax : s.crack && sc.H.id === "hip-anterior" && q.id === "femur" ? NECK : s.crack ? V.norm(V.sub(q.at(proj(q, s.crack.p) + 0.05), q.at(proj(q, s.crack.p) - 0.05))) : [0, 1, 0], uFs: f ? f.side : [1, 0, 0], uFr: f ? f.r : 1, ...wedgeU(sc, S.sp.wedge), uWC: sc.wg?.id === q.id && S.sp.wedge ? [s.wcr || 0, s.whl || 0, sc.wg.H, sc.wg.D] : [0, 0, 1, 1] });
+      uWinOn: S.win && S.win.q !== q ? (P.glass ? 2 : 1) : 0, uFrK: f ? f.k : 0, uF0: f ? [...f.p, f.m] : [0, 0, 0, 0], uFn: f ? f.n : [0, 1, 0], uFax: f ? f.ax : s.crack && sc.H.id === "hip-anterior" && q.id === "femur" ? NECK : s.crack ? V.norm(V.sub(q.at(proj(q, s.crack.p) + 0.05), q.at(proj(q, s.crack.p) - 0.05))) : [0, 1, 0], uCleft: s.cleft ? [...s.cleft.p, s.cleft.r] : [0, 0, 0, 0], uFs: f ? f.side : [1, 0, 0], uFr: f ? f.r : 1, ...wedgeU(sc, S.sp.wedge), uWC: sc.wg?.id === q.id && S.sp.wedge ? [s.wcr || 0, s.whl || 0, sc.wg.H, sc.wg.D] : [0, 0, 1, 1] });
     if (depth) return;
     const sp = new Float32Array(24), sc2 = new Float32Array(24); const ls = s.spots.slice(-6); ls.forEach((x, i) => { sp.set([...x.p, x.r], i * 4); sc2.set([...x.c, x.a], i * 4); });
-    P.set({ uSpot: sp, uSpotC: sc2, uNS: ls.length, uGlow: s.glow * (0.75 + 0.25 * Math.sin(t * 2.4)) + s.pulse * (0.45 + 0.45 * Math.sin(t * 4)), uInfl: s.infl, uDeg: s.deg, uIrr: s.irr, uOcc: s.occ, uShear: s.shear, uPress: s.press, uCrack: s.crack ? [...s.crack.p, s.crack.k] : [0, 0, 0, 0], uLes: s.lesion ? [...s.lesion.p, s.lesion.k] : [0, 0, 0, 0], uLesD: s.lesion ? { partial: 0, full: 1, osteochondral: 2 }[s.lesion.d] ?? 0 : 0, uCT: s.ctear ? [...s.ctear.p, s.ctear.k] : [0, 0, 0, 0], uCTp: s.ctear && s.ctear.pat === "radial" ? 1 : 0, uFluid: s.fluid ? s.fluid.c : [0, 0, 0], uFluidK: s.fluid ? s.fluid.k : 0, uStr: s.str, uOp: s.op });
+    P.set({ uSpot: sp, uSpotC: sc2, uNS: ls.length, uGlow: s.glow * (0.75 + 0.25 * Math.sin(t * 2.4)) + s.pulse * (0.45 + 0.45 * Math.sin(t * 4)), uInfl: q.id === "meninges" ? s.infl * 1.45 : s.infl, uDeg: s.deg, uIrr: s.irr, uOcc: s.occ, uShear: s.shear, uPress: s.press, uCrack: s.crack ? [...s.crack.p, s.crack.k] : [0, 0, 0, 0], uLes: s.lesion ? [...s.lesion.p, s.lesion.k] : [0, 0, 0, 0], uLesD: s.lesion ? { partial: 0, full: 1, osteochondral: 2 }[s.lesion.d] ?? 0 : 0, uCT: s.ctear ? [...s.ctear.p, s.ctear.k] : [0, 0, 0, 0], uCTp: s.ctear && s.ctear.pat === "radial" ? 1 : 0, uFluid: s.fluid ? s.fluid.c : [0, 0, 0], uFluidK: s.fluid ? s.fluid.k : 0, uStr: s.str, uOp: q.id === "meninges" ? s.op * (1 + 3 * s.infl) : s.op });
   };
   if (S.sp.md.on) medBind(sc, S);
   const elems = (q) => gl.drawElements(gl.TRIANGLES, q.n, sc.m.itype, q.s * sc.m.isize);
@@ -875,10 +902,11 @@ function draw(sc, S, cam, t, w, h) {
   if (MD) medInst(S, { uVP: vp, ...E }, false);
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   for (const x of S.sp.extra) if (x.k === "ring") { const y = x.ax, u = V.norm(V.cross(Math.abs(y[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0], y)), z = V.cross(u, y), r = x.r * lerp(1.5, 0.78, x.a); drawX(RING, [...V.mul(u, r), ...V.mul(y, r), ...V.mul(z, r)], x.p, [0.70, 0.58, 0.44], x.a, 0.15); }
+  for (const x of S.sp.extra) if (x.k === "sac") { const g = ease(x.a), o = V.add(x.p, [0, -0.15, 0.15 - 0.62 * g]), r = 0.35 + 0.65 * g, e = [0.98 * r, 1.35 * r * (0.7 + 0.3 * x.A), 0.95 * r]; drawX(ICO, [0.30 * g, 0, 0, 0, e[1] * 0.62, 0, 0, 0, 0.10], V.add(o, [0, 0.12, -0.18 * g]), [0.50, 0.24, 0.17], Math.min(1, x.a * 2), 0.25); for (let i = 0; i < 6; i++) { const u = i - 2.5, y = V.norm([u * 0.10, 1, 0]), z = [0, 0, 1], w = V.cross(y, z); drawX(ICO, [...V.mul(w, 0.028), ...V.mul(y, e[1] * (0.50 - 0.04 * Math.abs(u))), ...V.mul(z, 0.028)], V.add(o, [u * 0.19 * g, -0.42 * g, -0.10 * g]), [0.52, 0.34, 0.08], Math.min(1, x.a * 2), 0.1); } drawX(ICO, [e[0], 0, 0, 0, e[1], 0, 0, 0, e[2]], o, [0.66, 0.40, 0.40], 0.46 * Math.min(1, x.a * 1.6), 0.04);}
   // translucent tissue: depth pre-pass per structure so inner faces do not show through, back → front
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); P.use(); gl.bindVertexArray(sc.m.vao);
   if (S.win) { P.glass = true; gl.depthMask(false); for (const s of all) if (!soft(s) && s.q !== S.win.q && ["bone", "cartilage"].includes(s.q.t)) pass(P, s, false); P.glass = false; gl.depthMask(true); }   // the cut-away part stays as a faint glass outline
-  const zf = (s) => (s.q.zf ??= Math.max(...s.q.smp.map(([p]) => V.dot(p, sc.W.toward)))), order = all.filter((x) => soft(x) && !(x.q.t === "space" && !(x.q.g > 0))), firm = (s) => s.op > 0.55;
+  const zf = (s) => (S.sp.cam.yaw ? Math.max(...s.q.smp.map(([p]) => V.dot(p, cam.toward))) : (s.q.zf ??= Math.max(...s.q.smp.map(([p]) => V.dot(p, sc.W.toward))))), order = all.filter((x) => soft(x) && !(x.q.t === "space" && !(x.q.g > 0))), firm = (s) => s.op > 0.55;
   // nearly solid tissue first (own depth pre-pass), then faint tissue back → front without writing depth, so a ghost never blanks what lies behind it
   for (const s of order.filter(firm).sort((a, b) => zf(a) - zf(b))) { gl.colorMask(false, false, false, false); pass(P, s, false); gl.colorMask(true, true, true, true); gl.depthMask(false); gl.depthFunc(gl.EQUAL); pass(P, s, false); gl.depthFunc(gl.LEQUAL); gl.depthMask(true); }
   gl.enable(gl.CULL_FACE); gl.depthMask(false); for (const s of order.filter((s) => !firm(s)).sort((a, b) => zf(a) - zf(b))) pass(P, s, false); gl.depthMask(true); gl.disable(gl.CULL_FACE);
@@ -896,7 +924,7 @@ function occupancy(sc, S, cam) {
 }
 function overlay(root, sc, P, S, cam, t, rm) {
   root.replaceChildren(); const fixed = [], pos = cam.proj2; const inView = (p) => p[0] > -20 && p[0] < 820 && p[1] > -20 && p[1] < 470;
-  const wp = (p) => wedgePt(sc, S.sp.wedge, p), tr = (q, p) => { p = wp(p); const s = q && S.st[q.id]; return s ? ap(s.T1 === s.T0 ? s.T0 : { R: s.T0.R, t: V.lerp(s.T0.t, s.T1.t, 0.5) }, p) : p; };
+  const wp = (p) => wedgePt(sc, S.sp.wedge, p), tr = (q, p, at) => { p = wp(p); if (S.sp.expose?.at.includes(at)) return ap(S.sp.expose.G, p); const s = q && S.st[q.id]; return s ? ap(s.T1 === s.T0 ? s.T0 : { R: s.T0.R, t: V.lerp(s.T0.t, s.T1.t, 0.5) }, p) : p; };
   for (const { a, age, p } of S.sp.arrows) {
     if (!a.pt) continue; const hold = a.hold ?? 4, op = p * (age > hold ? 1 - clamp((age - hold) / 0.6) : 1); if (op < 0.02) continue;
     const d3 = dir3(sc, a.dir ?? "down"), x = V.dot(d3, cam.right), y = -V.dot(d3, cam.up), l = Math.hypot(x, y), at = pos(wp(a.pt)), k = { s: 0.7, m: 1, l: 1.35 }[a.size] || 1; let lx, ly, anc = "middle";
@@ -907,7 +935,7 @@ function overlay(root, sc, P, S, cam, t, rm) {
   }
   for (const { a, age } of S.sp.impacts) { const u = age / 1; if (u >= 1 || !a.pt) continue; const p = pos(wp(a.pt)); F.cloud(root, p[0], p[1], 46 * (1 - u * 0.4), 46 * (1 - u * 0.4), "stage-ink", 0.7 * (1 - u) * (1 - u)); el("circle", { cx: p[0], cy: p[1], r: 10 + 70 * F.easeOut(u), fill: "none", stroke: C("fx-force"), "stroke-width": 3 * (1 - u) + 0.4, "stroke-opacity": 1 - u }, root); }
   for (const { a, age } of S.sp.pains) { if (!a.pt) continue; const fade = a.hold ? 1 - clamp((age - a.hold) / 0.5) : 1, p = pos(wp(painAt(sc, S, a.pt))), g = F.easeOut(age / 0.5) * fade, k = rm ? 1 : 1 + 0.14 * Math.sin(t * 6); if (g < 0.02) continue; F.cloud(root, p[0], p[1], 40 * k * g, 40 * k * g, "fx-pain", 0.75 * g); el("circle", { cx: p[0], cy: p[1], r: 5 * k, fill: C("fx-pain"), opacity: 0.95 * g }, root); }
-  const items = []; for (const L of P.labels) { if (L.t0 > t || !L.p) continue; const op = clamp((t - L.t0) / 0.35) * (t >= L.t1 ? 1 - clamp((t - L.t1) / 0.4) : 1); if (op < 0.02) continue; const p = pos(tr(L.q, L.p)); if (!inView(p)) continue; items.push({ pt: [clamp(p[0], 8, 792), clamp(p[1], 8, 380)], lines: F.wrapLabel(L.text, 26), fs: 14.5, op, target: L.key, key: L.key + L.t0 }); }
+  const items = []; for (const L of P.labels) { if (L.t0 > t || !L.p) continue; const op = clamp((t - L.t0) / 0.35) * (t >= L.t1 ? 1 - clamp((t - L.t1) / 0.4) : 1); if (op < 0.02) continue; const p = pos(tr(L.q, L.p, L.at)); if (!inView(p)) continue; items.push({ pt: [clamp(p[0], 8, 792), clamp(p[1], 8, 380)], lines: F.wrapLabel(L.text, 26), fs: 14.5, op, target: L.key, key: L.key + L.t0 }); }
   if (!items.length && !fixed.length) return;
   const occ = occupancy(sc, S, cam); const vb = [0, 40, 800, 345];
   const key = items.map((i) => i.key).join("|") + "#" + fixed.length + "@" + S.sp.cam.z.toFixed(2); let box = root.__k === key ? root.__b : null;

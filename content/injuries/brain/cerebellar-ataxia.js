@@ -352,7 +352,7 @@ export default {
         ]
       },
       {
-        type: "micro", label: "Neurone loss", duration: 9, tissue: "neurodegeneration",
+        type: "micro", label: "Neurone loss", duration: 9, tissue: "neurodegeneration", variant: "intracellular",
         stages: [
           { t: 0, stage: "healthy" }, { t: 1.6, stage: "tangles" }, { t: 3.2, stage: "synapse-loss" },
           { t: 4.8, stage: "neurone-loss" }, { t: 6.4, stage: "network-failure" }, { t: 7.8, stage: "reserve" }

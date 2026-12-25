@@ -322,7 +322,7 @@ export default {
         ]
       },
       {
-        type: "micro", label: "Protein build-up", duration: 9, tissue: "neurodegeneration",
+        type: "micro", label: "Protein build-up", duration: 9, tissue: "neurodegeneration", variant: "glial",
         stages: [
           { t: 0, stage: "healthy" }, { t: 1.5, stage: "tangles" },
           { t: 4.8, stage: "synapse-loss" }, { t: 6.2, stage: "neurone-loss" }, { t: 7.6, stage: "network-failure" }

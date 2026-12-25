@@ -329,14 +329,14 @@ export default {
     title: "How trigeminal neuralgia happens",
     phases: [
       {
-        type: "moi", label: "An attack", duration: 6, view: "lateral", environment: "home",
+        type: "moi", label: "An attack", duration: 6, view: "anterior", environment: "home",
         actors: [{ id: "patient", kit: "patient-older" }],
         keyframes: [
           { t: 0, pose: "stand", root: { x: 0 } },
-          { t: 1.8, pose: "stand", root: { x: 0 }, joints: { shoulderL: 40, elbowL: 130 } },
-          { t: 2.4, pose: "head-hold", root: { x: -4 }, ease: "in" },
-          { t: 4.0, pose: "head-hold", root: { x: -4 }, joints: { neck: 14 } },
-          { t: 6.0, pose: "stand", root: { x: -4 } }
+          { t: 1.8, pose: "hand-on-cheek-l", root: { x: 0 } },
+          { t: 2.4, pose: "head-hold", root: { x: 0 }, joints: { neck: 14 }, ease: "in" },
+          { t: 4.0, pose: "hand-on-cheek-l", root: { x: 0 }, joints: { neck: 16 } },
+          { t: 6.0, pose: "stand", root: { x: 0 } }
         ],
         impacts: [{ t: 2.4, at: "head" }],
         highlights: [{ t: [2.3, 4.8], at: "head" }],
