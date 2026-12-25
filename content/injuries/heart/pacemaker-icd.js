@@ -68,7 +68,7 @@ export default {
   },
 
   pathophysiology: {
-    tissueDamage: "Implantation makes a skin wound and a pocket and passes leads through a vein. Early risks include pocket haematoma, pneumothorax, heart perforation with tamponade and lead dislodgement; later ones include infection, venous thrombosis, lead fracture and inappropriate shocks.\n\nProtective arm holding can stiffen the shoulder. In a cross-sectional study of 176 device recipients, flexion, abduction and internal rotation were reduced on the implant side, more so within 3 months [r4].",
+    tissueDamage: "Implantation makes a skin wound and a pocket and passes leads through a vein. Early risks include pocket haematoma, pneumothorax, heart perforation with tamponade and lead dislodgement; later ones include infection, venous thrombosis, lead fracture and inappropriate shocks.\n\nProtective arm holding can stiffen the shoulder. In a cross-sectional study of 176 device recipients, flexion, abduction and internal rotation were reduced on the implant side compared with the other arm. Flexion, abduction and external rotation also differed between those implanted less than and more than 3 months earlier, with more limitation early on [r4].",
     structures: [
       { name: "Skin and pocket", effect: "Healing wound; haematoma, erosion or infection" },
       { name: "Leads and veins", effect: "Displacement, fracture, or arm vein thrombosis" },
@@ -175,6 +175,9 @@ export default {
     "Sudden breathlessness, chest pain, low blood pressure or muffled heart signs after implant: possible pneumothorax or tamponade; emergency.",
     "Rapidly enlarging, tense pocket swelling or bleeding: urgent device team review.",
     "Fever, redness, discharge, wound opening or visible device: same-day review for infection [r5].",
+    "Unexplained fever or rigors at any time after implant, even if the pocket looks normal: same-day medical review, with blood cultures before any antibiotics (device infection or endocarditis).",
+    "A single ICD shock with full, immediate recovery: stop activity and contact the device clinic the same day.",
+    "Collapse, unresponsive and not breathing normally: call an ambulance, start CPR and use a defibrillator, whether or not an ICD is fitted.",
     "Swollen, painful or discoloured arm or neck: urgent assessment for thrombosis.",
     "Persistent hiccups or twitching of the diaphragm, chest or pocket muscle: prompt device check."
   ],
@@ -191,7 +194,7 @@ export default {
       { name: "Physiotherapy and exercise education to prevent frozen shoulder", description: "A 62-person trial reported adhesive capsulitis in 2 of 28 with therapy and 9 of 34 without at 4 months [r10].", evidence: "limited", recommendation: "recommended", refs: ["r10"] },
       { name: "Prolonged sling or strict arm immobilisation", description: "Routine restriction has little supporting evidence; a large trial of lenient versus strict advice had only published its protocol at the time of searching [r11]. Keep short-term limits on heavy or forceful use that the team orders.", evidence: "limited", recommendation: "not-recommended", refs: ["r7", "r11"] },
       { name: "Cardiac rehabilitation with an ICD", description: "Exercise capacity rose slightly (very low-quality evidence), with no clear difference in shocks or serious adverse events [r8]. In 1053 heart failure patients with ICDs, training was not associated with more shocks [r12].", evidence: "moderate", recommendation: "recommended", refs: ["r12", "r8"] },
-      { name: "Electrotherapy near the device", description: "In a body-model study, one-sided stimulation caused no pacemaker interference, but bilateral set-ups did in 47.1% of configurations [r13]. A review suggested thigh and gluteal NMES may be possible in selected, checked ICD patients [r14]. Use only with cardiology approval; avoid across the chest.", evidence: "very-limited", recommendation: "consider", refs: ["r13", "r14"] },
+      { name: "Electrotherapy near the device", description: "In a body-model study, one-sided stimulation caused no pacemaker interference, but bilateral set-ups did in 47.1% of configurations [r13]; this says nothing about ICDs, which could read the signal as an arrhythmia. A review suggested thigh and gluteal NMES may be possible in selected, checked ICD patients [r14]. Use only with cardiology approval; avoid across the chest.", evidence: "very-limited", recommendation: "consider", refs: ["r13", "r14"] },
       { name: "Diathermy, and electrotherapy or ultrasound over the pocket", description: "Do not apply over or near the generator and leads; avoid shortwave and microwave diathermy altogether.", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
     ],
     education: [
@@ -199,6 +202,7 @@ export default {
       "Report swelling, redness, discharge, fever or a swollen arm straight away",
       "Know what to do after a shock: stop, sit, get help, and call an ambulance if unwell or shocked again",
       "Keep your device card with you and tell every clinician and scanner operator",
+      "Ask before driving after implant or any shock: non-driving periods apply, and commercial licences have stricter rules",
       "Exercise is usually encouraged; fear is worth talking about"
     ]
   },
@@ -289,13 +293,14 @@ export default {
       "Heart rate, rhythm, blood pressure, saturation"
     ],
     stopCriteria: [
-      "Shock delivered: stop, sit or lie the person down, stay and arrange device review; call an ambulance if unwell or a second shock occurs (clinical convention; follow local policy)",
+      "Shock delivered: stop, sit or lie the person down, stay and arrange same-day device review; call an ambulance if unwell or a second shock occurs, and start CPR if unresponsive and not breathing normally (clinical convention; follow local policy)",
       "Heart rate approaching the ICD zone: reduce or stop and let it settle (clinical convention)",
       "Fainting, chest pain, marked breathlessness, hiccups or twitching with the beat, or an irregular or unexpectedly slow pulse: stop and escalate (clinical convention; follow local policy)",
       "Wound bleeding, opening or expanding swelling: apply gentle pressure if bleeding and call the device team"
     ],
     precautions: [
-      "No diathermy; no electrotherapy, ultrasound or magnets over or near the device; other electrical stimulation only with cardiology approval [r13]",
+      "No shortwave or microwave diathermy; no electrotherapy, therapeutic ultrasound or magnets over or near the device; TENS, interferential and other stimulation elsewhere only with cardiology approval [r13]",
+      "No massage or deep soft tissue work over the pocket or new scar (clinical convention)",
       "Keep training heart rate at least 10–20 beats below the lowest ICD therapy zone (clinical convention)",
       "Protect new leads: avoid forceful, jerky or weight-bearing arm work early, without immobilising the shoulder",
       "A magnet placed over an ICD can suspend shocks; keep magnetic equipment away (clinical convention)",
