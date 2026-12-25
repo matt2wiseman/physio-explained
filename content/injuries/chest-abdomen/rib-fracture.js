@@ -18,7 +18,7 @@ export default {
     { label: "Typical recovery", value: "Pain often eases over several weeks; some people stay limited at 3 months" },
     { label: "Physio focus", value: "Analgesia-timed deep breathing, supported cough, early mobility" }
   ],
-  overview: "Rib fractures are common after blunt chest trauma. The break itself usually heals without surgery. The harm comes from pain: shallow breathing and a weak cough allow secretions to collect and lung units to close, which can lead to pneumonia. Age 65 or over, three or more fractures, pre-existing disease and pneumonia are linked with a higher risk of death [r1].\n\nA **flail chest** (several adjacent ribs each broken in two places, moving paradoxically) is a medical emergency (definition by convention). Pneumothorax and haemothorax can be present at the start or appear days later, even after a minor injury [r2,r3]. Physiotherapy works alongside pain management to keep the person breathing deeply, coughing and moving, while watching for deterioration.",
+  overview: "Rib fractures are common after blunt chest trauma. The break itself usually heals without surgery. The harm comes from pain: shallow breathing and a weak cough allow secretions to collect and lung units to close, which can lead to pneumonia. Age 65 or over, three or more fractures, pre-existing disease and pneumonia are linked with a higher risk of death [r1].\n\nA **flail chest** (usually three or more adjacent ribs each broken in two or more places, leaving a segment that moves paradoxically) is a medical emergency (definition by convention). Pneumothorax and haemothorax can be present at the start or appear days later, even after a minor injury [r2,r3]. Physiotherapy works alongside pain management to keep the person breathing deeply, coughing and moving, while watching for deterioration.",
 
   epidemiology: {
     text: "Rib fractures are a frequent result of minor thoracic injury seen in emergency departments: in one prospective cohort of 482 people with minor thoracic injury, 30.5% had at least one rib fracture on radiographs [r4]. In a systematic review, mortality risk after blunt chest wall trauma rose with age 65 or over, three or more fractures, pre-existing conditions (especially cardiopulmonary) and pneumonia, although study quality was variable [r1].",
@@ -168,11 +168,11 @@ export default {
   management: {
     principles: "Stratify risk early (age, number of fractures, pre-existing disease) [r1], give enough analgesia to let the person breathe deeply, cough and walk, and monitor for deterioration. Most fractures are treated without surgery. Decide admission level on the whole picture, and discharge only with clear return advice because delayed haemothorax occurs [r2].",
     medical: [
-      { name: "Multimodal analgesia", description: "Regular paracetamol and other non-opioid drugs where safe, with opioids as needed; timed before physiotherapy. A guideline conditionally recommends multimodal analgesia, on very low-quality evidence.", evidence: "very-limited", recommendation: "recommended", refs: ["r8"] },
+      { name: "Multimodal analgesia", description: "Regular paracetamol and other non-opioid drugs where safe, with opioids as needed; timed before physiotherapy. In older people, NSAIDs need screening for kidney, stomach, heart and bleeding risk (including anticoagulants), and opioids need watching for sedation, falls and constipation (clinical convention). A guideline conditionally recommends multimodal analgesia, on very low-quality evidence.", evidence: "very-limited", recommendation: "recommended", refs: ["r8"] },
       { name: "Epidural analgesia", description: "An option for selected people with multiple fractures. One guideline conditionally recommends it; a later guideline for older adults could not recommend for or against and found no effect on pneumonia or mortality.", evidence: "conflicting", recommendation: "consider", refs: ["r8", "r5"] },
       { name: "Other regional blocks (paravertebral, erector spinae, serratus anterior, intercostal)", description: "Used by pain teams; a guideline could not recommend for or against them in older adults.", evidence: "very-limited", recommendation: "consider", refs: ["r5"] },
       { name: "Non-invasive positive pressure ventilation", description: "For suitable patients with chest wall injury and no risk of airway loss; conditionally recommended for older adults. Exclude or drain a pneumothorax first (clinical convention).", evidence: "limited", recommendation: "consider", refs: ["r5"] },
-      { name: "Surgical stabilisation of rib fractures", description: "Considered for flail chest or severe displacement. Evidence is mixed: a non-flail trial showed less early pain, a randomised trial in severe non-clinical-flail injury showed longer stay and no quality-of-life gain, and in a flail chest trial surgery did not reduce pain or opioid use. A consensus paper sets out indications.", evidence: "conflicting", recommendation: "consider", refs: ["r9", "r10", "r11", "r12"] },
+      { name: "Surgical stabilisation of rib fractures", description: "Considered for flail chest or severe displacement. Evidence is mixed: a non-flail trial showed less early pain, a randomised trial in severe non-clinical-flail injury showed longer stay and no quality-of-life gain, and in a flail chest trial surgery did not reduce pain or opioid use, although the same trial had earlier reported more ventilator-free days for patients who were already ventilated. A consensus paper sets out indications.", evidence: "conflicting", recommendation: "consider", refs: ["r9", "r10", "r11", "r12"] },
       { name: "Chest drain", description: "For significant pneumothorax or haemothorax; see the pneumothorax page for drain care.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Rib belts or tight strapping", description: "Restrict chest expansion and are generally avoided (clinical convention).", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
     ],
@@ -186,7 +186,8 @@ export default {
     ],
     education: [
       "Pain relief is there so you can breathe deeply, cough and walk. Tell us if it is not enough.",
-      "Coughing will not push the rib out of place in ordinary fractures; support the area with a pillow or towel.",
+      "With most rib fractures, coughing is safe and important; support the area with a pillow or towel while you cough.",
+      "Do not strap or bind your chest: it limits breathing.",
       "Do your breathing exercises regularly and get up and walk often.",
       "Return urgently for new breathlessness, fever, coughing blood, dizziness or worsening pain, even weeks after the injury."
     ]
@@ -279,6 +280,7 @@ export default {
     ],
     precautions: [
       "No percussion, vibrations or manipulation over fractured ribs; no manual hyperinflation without medical clearance (clinical convention; follow local policy)",
+      "No rib belts, binders or tight strapping, which restrict breathing (clinical convention)",
       "Undrained pneumothorax: no positive pressure devices, including NIV, CPAP, IPPB and PEP (clinical convention; follow local policy)",
       "Avoid lifting or pulling on the arm of the injured side in transfers",
       "Chest drain: keep below chest level, do not clamp, check connections before and after moving (clinical convention; follow local policy)"

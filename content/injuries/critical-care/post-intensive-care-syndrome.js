@@ -125,7 +125,9 @@ export default {
       "Fatigue, breathlessness, pain, sleep and falls",
       "Memory, concentration, mood, nightmares, and family concerns",
       "Swallowing, voice and nutrition",
-      "Goals, driving, work, caring roles and home set-up"
+      "Goals, driving, work, caring roles and home set-up",
+      "Thoughts of self-harm or suicide: ask directly, as the HADS has no item for this (clinical convention)",
+      "How family and carers are coping: sleep, mood, distressing memories, grief and carer strain; offer referral [r3]"
     ],
     observation: ["Breathing pattern, work of breathing and speech in sentences", "Gait, balance and use of aids", "Muscle bulk, posture and pressure areas", "Tracheostomy or line scars and wound healing"],
     palpation: ["Muscle bulk and tenderness, shoulder joint pain and subluxation", "Calf swelling, warmth or tenderness (screen for DVT)", "Chest expansion"],
@@ -165,7 +167,7 @@ export default {
   redFlags: [
     "New breathlessness, chest pain, haemoptysis, syncope or one swollen, painful leg: call an ambulance.",
     "Stridor, noisy breathing or increasing difficulty breathing after intubation or tracheostomy (possible airway narrowing): call an ambulance.",
-    "Thoughts of self-harm or suicide: stay with the person, contact emergency services or a crisis line.",
+    "Thoughts of self-harm or suicide in the person or a family member: do not leave someone at immediate risk alone; call emergency services (000 in Australia) or a crisis line (Lifeline 13 11 14) and tell the treating team.",
     "Fever, new confusion or sudden drop in function (possible sepsis or new illness): same-day medical review.",
     "Coughing or choking when eating or drinking, or repeated chest infections: refer urgently to speech pathology and medical team."
   ],
@@ -173,7 +175,7 @@ export default {
   management: {
     principles: "Screen early and repeatedly, compare with life before ICU, set goals with the person and family, and coordinate medicine, physiotherapy, occupational therapy, psychology, speech pathology, dietetics and general practice. Exercise is one part of the plan.",
     medical: [
-      { name: "Follow-up clinic or coordinated GP review", description: "Review medicines, breathing, heart, pain, sleep, mood and nutrition. A nurse-led follow-up programme did not improve quality of life at 12 months in a UK trial [r11]; psychology-focused follow-up showed little or no effect on patient depression or PTSD, with low certainty [r12].", evidence: "limited", recommendation: "consider", refs: ["r11", "r12"] },
+      { name: "Follow-up clinic or coordinated GP review", description: "Review medicines, breathing, heart, pain, sleep, mood and nutrition. A nurse-led follow-up programme did not improve quality of life at 12 months in a UK trial [r11]; psychology-focused follow-up showed little or no effect on patient depression or PTSD, with low certainty, and very low certainty evidence of more depression among informal carers [r12].", evidence: "limited", recommendation: "consider", refs: ["r11", "r12"] },
       { name: "Screening for cognition, mood and physical function", description: "Serial assessment from 2–4 weeks after discharge for those at high risk, with referral from results [r2].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r2"] },
       { name: "ICU diaries", description: "A diary given during recovery reduced new post-traumatic stress disorder (5% versus 13% at 3 months) in a trial of 352 patients [r13].", evidence: "moderate", recommendation: "consider", refs: ["r13", "r8"] },
       { name: "Reducing delirium and deep sedation in ICU", description: "Minimise sedation, assess delirium and support sleep, following ICU guidelines [r14].", evidence: "moderate", recommendation: "recommended", refs: ["r14"] }

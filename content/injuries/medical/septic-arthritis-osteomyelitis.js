@@ -16,9 +16,9 @@ export default {
     { label: "Fever", value: "Absent in many: fever had a sensitivity of 57% in septic arthritis [r2]" },
     { label: "Key test", value: "Joint aspiration for cells, Gram stain and culture, ideally before antibiotics (clinical convention) [r1,r2]" },
     { label: "Imaging", value: "MRI is the usual test for suspected vertebral osteomyelitis (clinical convention); normal early radiographs do not exclude infection" },
-    { label: "Antibiotics", value: "In adults with complex bone or joint infection, oral follow-on was non-inferior to intravenous for the first 6 weeks [r7]" }
+    { label: "Antibiotics", value: "In adults with complex bone or joint infection, oral follow-on was non-inferior to intravenous for the first 6 weeks [r3]" }
   ],
-  overview: "**Septic arthritis** is infection inside a joint. **Osteomyelitis** is infection of bone, which may arise from nearby tissue (after trauma, surgery or a prosthesis), from poor blood supply (often a diabetic foot) or from the bloodstream [r3]. Vertebral osteomyelitis often involves the disc (discitis).\n\nBoth can destroy tissue quickly. A hot swollen joint is an emergency [r1]. Physiotherapists are often early contacts, so recognising infection and stopping treatment matters as much as later rehabilitation.\n\nLater, rehabilitation restores range, strength and walking within orthopaedic restrictions, while watching for relapse.",
+  overview: "**Septic arthritis** is infection inside a joint. **Osteomyelitis** is infection of bone, which may arise from nearby tissue (after trauma, surgery or a prosthesis), from poor blood supply (often a diabetic foot) or from the bloodstream [r4]. Vertebral osteomyelitis often involves the disc (discitis).\n\nBoth can destroy tissue quickly. A hot swollen joint is an emergency [r1]. Physiotherapists are often early contacts, so recognising infection and stopping treatment matters as much as later rehabilitation.\n\nLater, rehabilitation restores range, strength and walking within orthopaedic restrictions, while watching for relapse.",
   epidemiology: {
     text: "A review reports that septic arthritis in adults is becoming more frequent, with growing antibiotic resistance [r1]. Across 14 studies of 1008 people with pyogenic vertebral osteomyelitis, 62% were men, diabetes was the commonest underlying illness and the urinary tract the commonest source; *Staphylococcus aureus* was the commonest organism [r5].",
     riskFactors: {
@@ -37,11 +37,11 @@ export default {
     ],
     variants: [
       { name: "Native joint septic arthritis", description: "Usually one hot, painful, swollen joint [r2]." },
-      { name: "Osteomyelitis from contiguous spread", description: "After trauma, surgery or a prosthesis: the commonest group [r3]." },
-      { name: "Vascular or diabetic foot osteomyelitis", description: "Infection under an ulcer with poor circulation [r3,r10]." },
-      { name: "Haematogenous, including in children", description: "Seeded via the blood; may present with limp or refusal to bear weight; see paediatric guidelines [r8,r9]." },
-      { name: "Vertebral osteomyelitis and discitis", description: "Back or neck pain, sometimes with fever or neurological signs [r4,r5]." },
-      { name: "Prosthetic joint infection", description: "Early or late; diagnosis can be difficult [r6]." }
+      { name: "Osteomyelitis from contiguous spread", description: "After trauma, surgery or a prosthesis: the commonest group [r4]." },
+      { name: "Vascular or diabetic foot osteomyelitis", description: "Infection under an ulcer with poor circulation [r4,r6]." },
+      { name: "Haematogenous, including in children", description: "Seeded via the blood; may present with limp or refusal to bear weight; see paediatric guidelines [r7,r8]." },
+      { name: "Vertebral osteomyelitis and discitis", description: "Back or neck pain, sometimes with fever or neurological signs [r9,r5]." },
+      { name: "Prosthetic joint infection", description: "Early or late; diagnosis can be difficult [r10]." }
     ]
   },
   anatomy: {
@@ -56,10 +56,10 @@ export default {
     ]
   },
   pathophysiology: {
-    tissueDamage: "In septic arthritis the organisms and the host response damage cartilage. Host immune factors and bacterial proteins and toxins are important determinants in animal models [r1].\n\nIn chronic osteomyelitis, bone can lose its blood supply and form dead fragments (sequestrum); surgery is needed for cure in addition to antibiotics, while acute osteomyelitis can respond to antibiotics alone [r3].",
+    tissueDamage: "In septic arthritis the organisms and the host response damage cartilage. Host immune factors and bacterial proteins and toxins are important determinants in animal models [r1].\n\nIn chronic osteomyelitis, bone can lose its blood supply and form dead fragments (sequestrum); surgery is needed for cure in addition to antibiotics, while acute osteomyelitis can respond to antibiotics alone [r4].",
     structures: [
       { name: "Cartilage", effect: "Loss of matrix and chondrocytes; lasting stiffness or arthritis" },
-      { name: "Bone", effect: "Destruction, sequestrum and risk of pathological fracture or vertebral collapse [r3]" },
+      { name: "Bone", effect: "Destruction, sequestrum and risk of pathological fracture or vertebral collapse [r4]" },
       { name: "Spinal canal", effect: "Epidural abscess can compress cord or roots" },
       { name: "Growth plate", effect: "Growth disturbance in children" }
     ],
@@ -70,7 +70,7 @@ export default {
     cellular: [
       { phase: "Invasion", timing: "Hours to days", description: "Organisms colonise synovium or bone." },
       { phase: "Acute inflammation", timing: "Days", description: "Neutrophils and enzymes damage cartilage." },
-      { phase: "Bone damage", timing: "Days to weeks", description: "Blood supply fails; dead bone can form [r3]." },
+      { phase: "Bone damage", timing: "Days to weeks", description: "Blood supply fails; dead bone can form [r4]." },
       { phase: "Repair or chronicity", timing: "Weeks to months", description: "Healing and remodelling, or persistence, especially with implants." }
     ],
     systems: [
@@ -150,11 +150,11 @@ export default {
   management: {
     principles: "Diagnose fast, sample before antibiotics where the person is stable, control the source, then rehabilitate. Loading limits come from the orthopaedic or spinal team, based on stability of bone, joint and implant.",
     medical: [
-      { name: "Aspiration, cultures and antibiotics", description: "Guided by organism; length set by site and response [r1,r4].", evidence: "moderate", recommendation: "recommended", refs: ["r1", "r4"] },
-      { name: "Drainage, washout or debridement", description: "For septic joints, abscess, dead bone or instability [r1,r3].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r1", "r3"] },
-      { name: "Early switch to oral antibiotics in adults", description: "Non-inferior at 1 year in a trial of 1054 adults (failure 14.6% IV vs 13.2% oral), with fewer catheter complications [r7].", evidence: "strong", recommendation: "consider", refs: ["r7"] },
-      { name: "Prosthetic joint infection pathway", description: "Specialist diagnosis using a three-level definition [r6]; surgical options include debridement or revision.", evidence: "expert-opinion", recommendation: "recommended", refs: ["r6"] },
-      { name: "Paediatric guideline care", description: "Children need age-specific diagnosis and antibiotics [r8,r9].", evidence: "moderate", recommendation: "recommended", refs: ["r8", "r9"] }
+      { name: "Aspiration, cultures and antibiotics", description: "Guided by organism; length set by site and response [r1,r9].", evidence: "moderate", recommendation: "recommended", refs: ["r1", "r9"] },
+      { name: "Drainage, washout or debridement", description: "For septic joints, abscess, dead bone or instability [r1,r4].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r1", "r4"] },
+      { name: "Early switch to oral antibiotics in adults", description: "Non-inferior at 1 year in a trial of 1054 adults (failure 14.6% IV vs 13.2% oral), with fewer catheter complications [r3].", evidence: "strong", recommendation: "consider", refs: ["r3"] },
+      { name: "Prosthetic joint infection pathway", description: "Specialist diagnosis using a three-level definition [r10]; surgical options include debridement or revision.", evidence: "expert-opinion", recommendation: "recommended", refs: ["r10"] },
+      { name: "Paediatric guideline care", description: "Children need age-specific diagnosis and antibiotics [r7,r8].", evidence: "moderate", recommendation: "recommended", refs: ["r7", "r8"] }
     ],
     physio: [
       { name: "Early referral and stopping treatment", description: "Recognise infection and escalate the same day.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
@@ -228,7 +228,7 @@ export default {
     criteria: ["Infection considered controlled by the treating team", "No swelling or fever after loading", "Imaging or surgical clearance where there was bone or spine damage"],
     tests: ["Strength comparison with the other side", "Task-specific functional test"]
   },
-  prognosis: "Septic arthritis carries high morbidity and mortality, so speed matters [r1]. In a review of vertebral osteomyelitis (older studies) attributable mortality was 6%, and relapse and neurological deficit were each described in 32% [r5]. Outcomes in complex infections are tracked at least to 1 year [r7].",
+  prognosis: "Septic arthritis carries high morbidity and mortality, so speed matters [r1]. In a review of vertebral osteomyelitis (older studies) attributable mortality was 6%, and relapse and neurological deficit were each described in 32% [r5]. Outcomes in complex infections are tracked at least to 1 year [r3].",
   prevention: ["Good diabetic foot care and early ulcer treatment", "Treat skin and other infections promptly", "Aseptic technique for joint injections and lines; injection only after infection is excluded"],
   clinicalPearls: [
     "No fever does not rule it out [r2].",
@@ -261,14 +261,14 @@ export default {
   references: [
     { id: "r1", citation: "Mathews CJ, Weston VC, Jones A, et al. Bacterial septic arthritis in adults. Lancet. 2010;375(9717):846-55.", pmid: "20206778", doi: "10.1016/S0140-6736(09)61595-6", type: "narrative-review", year: 2010 },
     { id: "r2", citation: "Margaretten ME, Kohlwes J, Moore D, et al. Does this adult patient have septic arthritis? JAMA. 2007;297(13):1478-88.", pmid: "17405973", doi: "10.1001/jama.297.13.1478", type: "systematic-review", year: 2007 },
-    { id: "r3", citation: "Lew DP, Waldvogel FA. Osteomyelitis. Lancet. 2004;364(9431):369-79.", pmid: "15276398", doi: "10.1016/S0140-6736(04)16727-5", type: "narrative-review", year: 2004 },
-    { id: "r4", citation: "Berbari EF, Kanj SS, Kowalski TJ, et al. 2015 Infectious Diseases Society of America (IDSA) Clinical Practice Guidelines for the Diagnosis and Treatment of Native Vertebral Osteomyelitis in Adults. Clin Infect Dis. 2015;61(6):e26-46.", pmid: "26229122", doi: "10.1093/cid/civ482", type: "clinical-practice-guideline", year: 2015 },
+    { id: "r3", citation: "Li HK, Rombach I, Zambellas R, et al. Oral versus Intravenous Antibiotics for Bone and Joint Infection. N Engl J Med. 2019;380(5):425-436.", pmid: "30699315", doi: "10.1056/NEJMoa1710926", type: "rct", year: 2019 },
+    { id: "r4", citation: "Lew DP, Waldvogel FA. Osteomyelitis. Lancet. 2004;364(9431):369-79.", pmid: "15276398", doi: "10.1016/S0140-6736(04)16727-5", type: "narrative-review", year: 2004 },
     { id: "r5", citation: "Mylona E, Samarkos M, Kakalou E, et al. Pyogenic vertebral osteomyelitis: a systematic review of clinical characteristics. Semin Arthritis Rheum. 2009;39(1):10-7.", pmid: "18550153", doi: "10.1016/j.semarthrit.2008.03.002", type: "systematic-review", year: 2009 },
-    { id: "r6", citation: "McNally M, Sousa R, Wouthuyzen-Bakker M, et al. The EBJIS definition of periprosthetic joint infection. Bone Joint J. 2021;103-B(1):18-25.", pmid: "33380199", doi: "10.1302/0301-620X.103B1.BJJ-2020-1381.R1", type: "consensus-statement", year: 2021 },
-    { id: "r7", citation: "Li HK, Rombach I, Zambellas R, et al. Oral versus Intravenous Antibiotics for Bone and Joint Infection. N Engl J Med. 2019;380(5):425-436.", pmid: "30699315", doi: "10.1056/NEJMoa1710926", type: "rct", year: 2019 },
-    { id: "r8", citation: "Woods CR, Bradley JS, Chatterjee A, et al. Clinical Practice Guideline by the Pediatric Infectious Diseases Society (PIDS) and the Infectious Diseases Society of America (IDSA): 2023 Guideline on Diagnosis and Management of Acute Bacterial Arthritis in Pediatrics. J Pediatric Infect Dis Soc. 2024;13(1):1-59.", pmid: "37941444", doi: "10.1093/jpids/piad089", type: "clinical-practice-guideline", year: 2024 },
-    { id: "r9", citation: "Woods CR, Bradley JS, Chatterjee A, et al. Clinical Practice Guideline by the Pediatric Infectious Diseases Society and the Infectious Diseases Society of America: 2021 Guideline on Diagnosis and Management of Acute Hematogenous Osteomyelitis in Pediatrics. J Pediatric Infect Dis Soc. 2021;10(8):801-844.", pmid: "34350458", doi: "10.1093/jpids/piab027", type: "clinical-practice-guideline", year: 2021 },
-    { id: "r10", citation: "Senneville É, Albalawi Z, van Asten SA, et al. IWGDF/IDSA guidelines on the diagnosis and treatment of diabetes-related foot infections (IWGDF/IDSA 2023). Diabetes Metab Res Rev. 2024;40(3):e3687.", pmid: "37779323", doi: "10.1002/dmrr.3687", type: "clinical-practice-guideline", year: 2024 }
+    { id: "r6", citation: "Senneville É, Albalawi Z, van Asten SA, et al. IWGDF/IDSA guidelines on the diagnosis and treatment of diabetes-related foot infections (IWGDF/IDSA 2023). Diabetes Metab Res Rev. 2024;40(3):e3687.", pmid: "37779323", doi: "10.1002/dmrr.3687", type: "clinical-practice-guideline", year: 2024 },
+    { id: "r7", citation: "Woods CR, Bradley JS, Chatterjee A, et al. Clinical Practice Guideline by the Pediatric Infectious Diseases Society (PIDS) and the Infectious Diseases Society of America (IDSA): 2023 Guideline on Diagnosis and Management of Acute Bacterial Arthritis in Pediatrics. J Pediatric Infect Dis Soc. 2024;13(1):1-59.", pmid: "37941444", doi: "10.1093/jpids/piad089", type: "clinical-practice-guideline", year: 2024 },
+    { id: "r8", citation: "Woods CR, Bradley JS, Chatterjee A, et al. Clinical Practice Guideline by the Pediatric Infectious Diseases Society and the Infectious Diseases Society of America: 2021 Guideline on Diagnosis and Management of Acute Hematogenous Osteomyelitis in Pediatrics. J Pediatric Infect Dis Soc. 2021;10(8):801-844.", pmid: "34350458", doi: "10.1093/jpids/piab027", type: "clinical-practice-guideline", year: 2021 },
+    { id: "r9", citation: "Berbari EF, Kanj SS, Kowalski TJ, et al. 2015 Infectious Diseases Society of America (IDSA) Clinical Practice Guidelines for the Diagnosis and Treatment of Native Vertebral Osteomyelitis in Adults. Clin Infect Dis. 2015;61(6):e26-46.", pmid: "26229122", doi: "10.1093/cid/civ482", type: "clinical-practice-guideline", year: 2015 },
+    { id: "r10", citation: "McNally M, Sousa R, Wouthuyzen-Bakker M, et al. The EBJIS definition of periprosthetic joint infection. Bone Joint J. 2021;103-B(1):18-25.", pmid: "33380199", doi: "10.1302/0301-620X.103B1.BJJ-2020-1381.R1", type: "consensus-statement", year: 2021 }
   ],
   animation: {
     title: "How a joint infection takes hold",

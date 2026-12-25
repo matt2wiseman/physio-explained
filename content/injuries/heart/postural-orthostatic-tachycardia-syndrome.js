@@ -12,7 +12,7 @@ export default {
   urgency: "routine",
   summary: "A long-lasting disorder in which standing causes a large rise in heart rate and symptoms without a significant blood pressure fall. Education, fluid, salt, compression and graded recumbent exercise help.",
   keyFacts: [
-    { label: "Diagnostic heart rate rise", value: "At least 30 beats/min within 10 minutes of standing or tilt (at least 40 at ages 12–19), without orthostatic hypotension [r1]" },
+    { label: "Diagnostic heart rate rise", value: "Sustained rise of at least 30 beats/min within 10 minutes of standing or tilt (at least 40 at ages 12–19), without orthostatic hypotension [r1]" },
     { label: "Duration", value: "Symptoms for at least 3 months, with other causes excluded [r1]" },
     { label: "Typical person", value: "Female aged about 12–50, with a female to male ratio above 4:1 [r1]" },
     { label: "Key test", value: "Supine then 10-minute standing test with heart rate and blood pressure [r1]" },
@@ -152,7 +152,7 @@ export default {
       }
     ],
     clinicalRules: [
-      { name: "Consensus diagnostic criteria", description: "Heart rate rise, no orthostatic hypotension, frequent symptoms relieved by lying, at least 3 months, and no other explanation such as anaemia, hyperthyroidism, dehydration, fever, drugs, anorexia or severe deconditioning from bed rest [r1]. Criteria are not established under 12 years [r1]." }
+      { name: "Consensus diagnostic criteria", description: "Heart rate rise, no orthostatic hypotension, frequent symptoms relieved by lying, at least 3 months, and no other explanation such as anaemia, hyperthyroidism, phaeochromocytoma, dehydration, infection, fever, pain, drugs that raise heart rate, anorexia nervosa, a primary anxiety disorder or severe deconditioning from bed rest [r1]. Criteria are not established under 12 years [r1]." }
     ],
     outcomeMeasures: [
       { name: "Orthostatic symptom scale (for example the Vanderbilt Orthostatic Symptom Score)", use: "Track symptom burden" },
@@ -161,7 +161,7 @@ export default {
     ],
     imaging: [
       { modality: "12-lead ECG", indication: "All suspected cases [r1]", findings: "Excludes arrhythmia and pre-excitation" },
-      { modality: "Blood tests", indication: "All suspected cases: blood count, electrolytes, thyroid function [r1]", findings: "Excludes anaemia and thyroid disease" },
+      { modality: "Blood tests", indication: "All suspected cases: blood count, electrolytes, thyroid function [r1]", findings: "Excludes anaemia and thyroid disease. Iron studies are often added, and catecholamine testing if phaeochromocytoma is suspected (clinical convention)" },
       { modality: "Echocardiogram or Holter monitor", indication: "Exertional symptoms, syncope, abnormal ECG or murmur (clinical convention)", findings: "Structural disease or arrhythmia" }
     ]
   },
@@ -172,7 +172,7 @@ export default {
     { name: "Hypertrophic cardiomyopathy", id: "hypertrophic-cardiomyopathy", distinguishing: "Exertional syncope, family history, abnormal ECG." },
     { name: "Long COVID", id: "long-covid", distinguishing: "Wider symptom cluster after infection; POTS may be part of it [r2,r3]." },
     { name: "Vasovagal syncope", distinguishing: "Episodes with triggers and a fall in blood pressure and heart rate." },
-    { name: "Anaemia, hyperthyroidism, dehydration, medicines, anxiety disorder", distinguishing: "Explain the tachycardia and must be excluded [r1]." }
+    { name: "Anaemia, hyperthyroidism, phaeochromocytoma, dehydration, medicines, anxiety disorder", distinguishing: "Explain the tachycardia and must be excluded [r1]." }
   ],
   redFlags: [
     "Fainting during exercise, or while lying down: stop and arrange urgent cardiac assessment.",
@@ -186,14 +186,14 @@ export default {
     principles: "Start with a correct diagnosis and clear explanation [r1]. Reduce daily triggers, build blood volume where safe, support venous return and then train gradually from recumbent to upright. Medicines are added for persisting symptoms. Set goals around function, and plan for flares.",
     medical: [
       { name: "Review and withdraw exacerbating medicines", description: "Stimulants and noradrenaline reuptake inhibitors, among others, can worsen tachycardia [r1]. Changes are for the prescriber.", evidence: "expert-opinion", recommendation: "recommended", refs: ["r1"] },
-      { name: "Higher fluid and salt intake", description: "Consensus advice is 2–3 L of fluid a day with extra sodium [r1]. In a crossover trial of 14 patients, a high-sodium diet for 6 days raised plasma volume and reduced the standing heart rate rise, but did not normalise it [r6]. Not suitable without medical approval in hypertension, heart or kidney disease, liver disease, oedema or pregnancy (clinical convention).", evidence: "limited", recommendation: "consider", refs: ["r1", "r6"] },
+      { name: "Higher fluid and salt intake", description: "Consensus advice is 2–3 L of fluid a day with extra sodium [r1]. In a crossover trial of 14 patients, 6 days of a high-sodium diet compared with a low-sodium diet raised plasma volume and reduced the standing heart rate rise, but the rise stayed higher than in healthy controls [r6]. Not suitable without medical approval in hypertension, heart or kidney disease, liver disease, oedema or pregnancy (clinical convention).", evidence: "limited", recommendation: "consider", refs: ["r1", "r6"] },
       { name: "Medicines for symptoms (midodrine, fludrocortisone, low-dose beta-blocker, ivabradine)", description: "No medicine is approved by the US regulator for POTS and evidence is not robust [r1]. Physio relevance: beta-blockers and ivabradine lower heart rate; midodrine can raise supine blood pressure; fludrocortisone can lower potassium and cause oedema.", evidence: "very-limited", recommendation: "consider", refs: ["r1"] },
       { name: "Routine long-term intravenous saline", description: "Not recommended for routine care because of catheter complications [r1].", evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r1"] }
     ],
     physio: [
       { name: "Graded recumbent-to-upright exercise", description: "Recumbent bike, rowing or swimming plus leg strength, moving to upright over months. In one program 19 of 25 participants completed 3 months and 10 of those 19 no longer met POTS criteria [r4]. The studies are small and mostly uncontrolled, and completers may differ from those who stop.", evidence: "limited", recommendation: "recommended", refs: ["r1", "r4", "r7"] },
-      { name: "Exercise compared with propranolol", description: "In a study of 19 patients, exercise training after a drug phase improved upright haemodynamics and quality of life more than propranolol [r5]. It was sequential rather than a parallel randomised comparison.", evidence: "very-limited", recommendation: "consider", refs: ["r5"] },
-      { name: "Waist-high and abdominal compression", description: "In a crossover tilt study of 30 people, standing heart rate fell from 109 with no compression to 92 beats/min with full abdominal and leg compression, with fewer symptoms. Lower leg compression alone did little [r8]. Check arterial supply and skin before use (clinical convention).", evidence: "moderate", recommendation: "recommended", refs: ["r8", "r1"] },
+      { name: "Exercise compared with propranolol", description: "In a study of 19 patients who took propranolol or placebo for 4 weeks and then trained for 3 months, both propranolol and training lowered standing heart rate, but quality of life improved after training and not after propranolol [r5]. It was not a parallel randomised comparison of the two.", evidence: "very-limited", recommendation: "consider", refs: ["r5"] },
+      { name: "Waist-high and abdominal compression", description: "In a crossover tilt study of 30 people, heart rate during tilt was 109 beats/min with no compression and 92 beats/min with full abdominal and leg compression, with fewer symptoms. Lower leg compression alone did much less (103 beats/min). It measured immediate effects only [r8]. Check arterial supply and skin before use (clinical convention).", evidence: "limited", recommendation: "recommended", refs: ["r8", "r1"] },
       { name: "Education, pacing and trigger management", description: "Attention to heat, large meals and excessive exercise can prevent worsening [r1]. Counter-manoeuvres such as leg crossing and tensing, sitting before standing, and a cool environment are common advice (clinical convention).", evidence: "expert-opinion", recommendation: "recommended", refs: ["r1"] },
       { name: "Fixed incremental exercise in people with post-exertional symptom worsening", description: "If activity is followed by a delayed flare lasting a day or more, do not push a fixed progression; use energy management and medical review (clinical convention).", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] },
       { name: "Starting with upright treadmill running", description: "Often poorly tolerated early; begin recumbent [r1].", evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r1"] }
@@ -302,7 +302,8 @@ export default {
     ],
     precautions: [
       "Guard standing tests and early upright exercise; have a couch or chair behind (clinical convention).",
-      "Avoid hot rooms, hot pools and prolonged still standing [r1].",
+      "Avoid hot rooms; heat is a recognised aggravator [r1]. Take care with hot pools and prolonged still standing (clinical convention).",
+      "In pregnancy or when planning it, ask the doctor to review medicines (ivabradine is contraindicated) and salt advice, follow antenatal exercise guidance and avoid long periods flat on the back after mid-pregnancy (clinical convention; check product information).",
       "On midodrine, avoid lying flat for long soon after a dose without medical advice, because of supine hypertension (clinical convention).",
       "Do not use heart-rate targets alone; use perceived exertion, especially with beta-blockers or ivabradine (clinical convention)."
     ]

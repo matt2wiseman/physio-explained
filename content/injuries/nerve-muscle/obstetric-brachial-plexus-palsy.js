@@ -12,7 +12,7 @@ export default {
   urgency: "urgent",
   summary: "A stretch or tear of the brachial plexus around birth, seen as a floppy or weakly moving arm. Many babies recover, but refer to a specialist centre by 1 month so nerve surgery is not delayed.",
   keyFacts: [
-    { label: "Incidence", value: "About 1.6–2.6 per 1000 births in pooled population data" },
+    { label: "Incidence", value: "About 2 per 1000 births (pooled 2.1; 95% CI 1.6–2.6)" },
     { label: "Referral", value: "To a multidisciplinary brachial plexus centre by 1 month of age" },
     { label: "Surgery timing", value: "Centre criteria applied from 3 months; earlier for total palsy with signs of root avulsion" },
     { label: "Key sign", value: "Horner's syndrome or a paralysed hand points to severe injury" },
@@ -23,7 +23,7 @@ export default {
   epidemiology: {
     text: "A guideline meta-analysis put pooled incidence in population samples at 2.1 per 1000 births (95% CI 1.6 to 2.6) [r1]. United States inpatient data gave at least 1.51 per 1000 live births, falling over the study years [r2]. In that study 54% of affected babies had no known risk factor [r2].",
     riskFactors: {
-      intrinsic: ["Birth weight over 4.5 kg [r2]", "Large size for gestational age [r2]"],
+      intrinsic: ["Birth weight over 4.5 kg [r2]", "Large size for gestational age [r1]"],
       extrinsic: ["Shoulder dystocia, the strongest risk factor [r1,r2]", "Forceps delivery [r2]", "Accompanying humeral or clavicle fracture as markers of a difficult birth [r1]"]
     }
   },
@@ -139,13 +139,13 @@ export default {
       { name: "Canadian guideline referral", description: "Examine newborns with arm asymmetry, shoulder dystocia or humeral or clavicle fracture; refer those with the injury to a multidisciplinary centre by 1 month [r1]." }
     ],
     outcomeMeasures: [
-      { name: "Active Movement Scale", use: "At 1, 3, 6, 12 and 24 months then yearly [r1,r7]." },
+      { name: "Active Movement Scale", use: "At 1, 3, 6, 12 and 24 months then yearly [r1]." },
       { name: "Brachial Plexus Outcome Measure", use: "Activity and participation in older children [r1]." },
       { name: "Limb length and circumference", use: "Growth effects [r1]." }
     ],
     imaging: [
       { modality: "Chest X-ray or diaphragm ultrasound", indication: "Breathing or feeding difficulty", findings: "Raised or poorly moving hemidiaphragm; also shows clavicle fracture." },
-      { modality: "Shoulder ultrasound", indication: "Persistent palsy or loss of external rotation", findings: "Glenohumeral subluxation and dysplasia [r4]." },
+      { modality: "Shoulder ultrasound", indication: "Persistent palsy or loss of external rotation", findings: "Glenohumeral subluxation and dysplasia [r4]. Do not wait for stiffness: dysplasia can be present by about 3 months [r4]." },
       { modality: "MRI", indication: "Surgical planning or older child's shoulder", findings: "Root avulsion signs; glenoid and humeral head shape [r3]." },
       { modality: "Electrodiagnostic tests", indication: "Specialist use", findings: "Interpret with caution in infants; clinical serial examination leads decisions (clinical convention)." }
     ]
@@ -159,7 +159,8 @@ export default {
     { name: "Cervical spinal cord injury", id: "spinal-cord-injury", distinguishing: "Both arms or legs affected, poor breathing, low tone below the level." }
   ],
   redFlags: [
-    "Breathing distress, cyanosis, poor feeding or recurrent chest infection: possible diaphragm paralysis; urgent neonatal or paediatric review [r6].",
+    "Breathing distress or cyanosis: call an ambulance or the neonatal emergency team (clinical convention). Poor feeding or recurrent chest infection: possible diaphragm paralysis; urgent neonatal or paediatric review [r6].",
+    "Rapid loss of passive external rotation, a shoulder click, a humeral head felt at the back or an arm that looks shorter: possible posterior subluxation or dislocation; stop stretching and arrange urgent plexus team review and ultrasound (clinical convention).",
     "Drooping eyelid with a small pupil and a flail arm: tell the plexus team now; early surgery is indicated [r1].",
     "Weakness in the legs, both arms or the face, or poor responsiveness: urgent medical review for a cord or brain cause.",
     "A new loss of movement, fever, swelling or a hot joint: same-day emergency assessment.",
@@ -169,7 +170,7 @@ export default {
   management: {
     principles: "Refer early, measure repeatedly, protect the shoulder and support the family. Therapy keeps the limb ready for reinnervation and encourages use; it does not replace a timely surgical opinion [r1].",
     medical: [
-      { name: "Multidisciplinary centre care", description: "Refer by 1 month, with birth history and findings including Horner's syndrome; the team includes an experienced therapist and peripheral nerve surgeon [r1].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r1"] },
+      { name: "Multidisciplinary centre care", description: "Refer by 1 month, with birth history and findings including Horner's syndrome; do not delay referral to collect records. The team includes an experienced therapist and peripheral nerve surgeon, and it should advise therapy delivered elsewhere. A baby whose arm has fully recovered, confirmed by an experienced examiner, does not need referral [r1].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r1"] },
       { name: "Microsurgical nerve repair", description: "Offered for root avulsion, and for other injuries meeting centre criteria applied from 3 months [r1]. Pooled cohorts showed less impairment than non-operative care, but the evidence is low level with no randomised trials [r1,r9].", evidence: "limited", recommendation: "recommended", refs: ["r1", "r9"] },
       { name: "Secondary shoulder, tendon and bone procedures", description: "For contracture, subluxation or weak external rotation in older children; tendon transfer and humeral osteotomy improved Mallet scores in one series [r10].", evidence: "limited", recommendation: "consider", refs: ["r10"] },
       { name: "Botulinum toxin to internal rotators", description: "Sometimes used with shoulder immobilisation to treat early contracture, by specialist teams.", evidence: "expert-opinion", recommendation: "consider", refs: [] },
@@ -180,7 +181,7 @@ export default {
       { name: "Daily gentle passive range of motion taught to parents", description: "Especially shoulder external rotation with the scapula held, and forearm supination. No specific protocol has good evidence [r1].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r1"] },
       { name: "Active movement and developmental play", description: "Gravity-reduced reaching, hands to midline, weight-bearing and two-handed play, matched to AMS findings (clinical convention).", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Modified constraint-induced movement therapy", description: "To encourage use in older infants and children; studies are few and protocols differ [r11].", evidence: "very-limited", recommendation: "consider", refs: ["r11"] },
-      { name: "Splints, taping and electrical stimulation", description: "Used selectively under the team's advice; specific non-operative protocols cannot be recommended from the evidence [r1].", evidence: "very-limited", recommendation: "consider", refs: ["r1"] },
+      { name: "Splints, taping and electrical stimulation", description: "Used selectively under the team's advice; the evidence is insufficient to recommend any specific non-operative protocol [r1].", evidence: "very-limited", recommendation: "consider", refs: ["r1"] },
       { name: "Waiting for spontaneous recovery without referral", description: "Delays specialist assessment and possible surgery [r1].", evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r1"] },
       { name: "Forceful stretching or lifting under the armpits", description: "Risks pain and joint injury (clinical convention).", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
     ],
@@ -188,6 +189,7 @@ export default {
       "Many babies recover well, but we cannot tell on day one, so regular checks matter [r1].",
       "Dress the affected arm first and undress it last.",
       "Support the arm when lifting; do not lift your baby under the armpits.",
+      "Put your baby to sleep on their back with no rolls, wedges or positioning aids in the cot (safe sleep guidance).",
       "Call promptly for breathing or feeding trouble, or if the arm moves less than before.",
       "This injury is not caused by anything you did after the birth."
     ]
@@ -200,9 +202,9 @@ export default {
         name: "Newborn: protect and refer",
         timeframe: "Birth to about 1 month",
         goals: ["Specialist referral made [r1]", "Comfortable, safe handling", "Baseline movement recorded"],
-        precautions: ["Check for clavicle or humeral fracture before range exercises; if present, follow medical advice on immobilisation", "Monitor breathing and feeding"],
+        precautions: ["Check for clavicle or humeral fracture before range exercises; if present, follow medical advice on immobilisation", "Start passive movement, especially of the shoulder, when the team advises; practice varies between centres (clinical convention)", "Monitor breathing and feeding"],
         exercises: [
-          { name: "Supported positioning", dosage: "Throughout the day", cues: "Arm resting on the trunk or a small roll, never trapped." },
+          { name: "Supported positioning", dosage: "Throughout the day", cues: "Arm resting on the trunk, never trapped. A small roll only while awake and watched, never in the cot." },
           { name: "Gentle hand, wrist and elbow range", dosage: "5 slow reps each at some nappy changes", cues: "Stop if distressed." },
           { name: "Sensory play", dosage: "A few minutes often", cues: "Stroke the arm and bring the hand to the mouth and midline." }
         ],
@@ -215,8 +217,8 @@ export default {
         precautions: ["Report plateau in recovery or loss of external rotation promptly", "No forced end-range"],
         exercises: [
           { name: "Passive shoulder external rotation and elbow and forearm range", dosage: "5–10 reps, holding about 10 s, several times daily", cues: "Elbow at the side; hold the shoulder blade." },
-          { name: "Side-lying reach (gravity reduced)", dosage: "Short play bouts several times daily" },
-          { name: "Supported tummy time", dosage: "Short bouts, building up", cues: "Support the affected arm under the chest." }
+          { name: "Side-lying reach (gravity reduced)", dosage: "Short play bouts several times daily", cues: "Only while awake and watched." },
+          { name: "Supported tummy time", dosage: "Short bouts, building up", cues: "Only while awake and watched. Support the affected arm under the chest." }
         ],
         progressionCriteria: ["Antigravity movement emerging", "Range maintained", "Surgical plan agreed [r1]"]
       },

@@ -24,7 +24,7 @@ export default {
     text: "Orthostatic hypotension is common in older people and in neurological disease, and it can limit rehabilitation [r4]. In a meta-analysis of people with a mean or median age of 65 years or more, it was positively associated with falls (odds ratio 1.73, 95% CI 1.50–1.99) [r2]. Neurogenic forms may be an early sign of Parkinson disease or related disorders [r3].",
     riskFactors: {
       intrinsic: ["Older age (non-modifiable)", "Parkinson disease, multiple system atrophy, pure autonomic failure, Lewy body dementia [r1]", "Diabetic or amyloid neuropathy [r1]", "Spinal cord injury (clinical convention)"],
-      extrinsic: ["Medicines: beta-blockers, tricyclic antidepressants, alpha-blockers, antipsychotics and SGLT-2 inhibitors (modifiable by the prescriber) [r5]", "Low fluid intake, blood loss, vomiting, diarrhoea, diuretics (clinical convention)", "Prolonged bed rest and deconditioning (modifiable)", "Large carbohydrate meals, hot environments and alcohol (modifiable; clinical convention)"]
+      extrinsic: ["Medicines: beta-blockers, tricyclic antidepressants, alpha-blockers, antipsychotics and SGLT-2 inhibitors (modifiable by the prescriber) [r5]", "Also watch nitrates, opioids, levodopa and dopamine agonists (clinical convention)", "Low fluid intake, blood loss, vomiting, diarrhoea, diuretics (clinical convention)", "Prolonged bed rest and deconditioning (modifiable)", "Large carbohydrate meals, hot environments and alcohol (modifiable; clinical convention)"]
     }
   },
 
@@ -192,7 +192,8 @@ export default {
     { name: "Multiple system atrophy and Parkinson disease", id: "atypical-parkinsonism", distinguishing: "Look for motor and autonomic features behind neurogenic cases [r1]." }
   ],
   redFlags: [
-    "Fainting with no warning, during exercise or while lying: possible cardiac cause. Call for urgent medical help.",
+    "Fainting with no warning, during exercise or while lying, with palpitations or chest pain, or with known heart disease or a family history of sudden death at a young age: possible cardiac cause. Call for urgent medical help (clinical convention; cardiac red flags must be excluded before blaming posture [r3]).",
+    "A first-ever faint or unexplained blackout: do not assume it is orthostatic even if the standing pressure falls. Arrange same-day medical review with an ECG before further exercise (clinical convention).",
     "New hypotension with chest pain, breathlessness, black stools, bleeding, fever or confusion: activate the rapid response team or call an ambulance.",
     "Head strike, hip pain or new inability to bear weight after a fall: urgent medical assessment, more so on anticoagulants.",
     "New face, arm or speech change: possible stroke. Call an ambulance.",
@@ -211,7 +212,7 @@ export default {
     physio: [
       { name: "Education and staged position changes", description: "Sit on the edge of the bed before standing and avoid standing still in provoking settings [r3].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r3"] },
       { name: "Physical counter-manoeuvres", description: "Leg crossing, buttock and abdominal tensing, muscle pumping and bending forward. They can stop an episode or be used before standing; they need warning symptoms and enough balance [r3,r4].", evidence: "limited", recommendation: "recommended", refs: ["r3", "r4"] },
-      { name: "Bolus water drinking before triggers", description: "About 500 mL in 2–5 minutes raises blood pressure within minutes, for roughly 30–45 minutes [r3,r1]. Only if fluids are unrestricted and swallowing is safe.", evidence: "limited", recommendation: "consider", refs: ["r3", "r1", "r4"] },
+      { name: "Bolus water drinking before triggers", description: "About 500 mL drunk in 2–3 minutes raises blood pressure within 5–10 minutes, for roughly 30–45 minutes [r3]. Only if fluids are unrestricted and swallowing is safe.", evidence: "limited", recommendation: "consider", refs: ["r3", "r1", "r4"] },
       { name: "Abdominal binder and waist-high compression", description: "The abdomen is the most effective site; thigh-length stockings alone have a marginal effect [r3]. Compression bandaging of the lower limbs showed no significant pooled effect [r4].", evidence: "limited", recommendation: "consider", refs: ["r3", "r4", "r1"] },
       { name: "Recumbent, seated and water-based exercise", description: "Exercise that is not gravitationally challenging, such as a recumbent cycle or rower, is advised [r1]. A review found no significant pooled effect of resistance exercise on the blood pressure drop [r4], so train for strength and function rather than promising a pressure change. Watch getting out of the pool [r3].", evidence: "very-limited", recommendation: "consider", refs: ["r1", "r3", "r4"] },
       { name: "Head-up sleeping", description: "Raise the head of the whole bed by 15–23 cm; stacked pillows are not adequate [r1]. It was more effective combined with medicine than alone [r4].", evidence: "limited", recommendation: "consider", refs: ["r1", "r4"] },
@@ -321,6 +322,7 @@ export default {
     precautions: [
       "Do not leave an unassessed person standing alone; keep a seat behind (clinical convention).",
       "With supine hypertension, avoid flat lying and head-down positions when not treating an acute faint, and avoid supine rest for 4–5 hours after midodrine or droxidopa [r1].",
+      "Pressure can drop after exercise: cool down seated, watch closely for the first minutes after stopping, and take care getting out of a pool [r3].",
       "Salt and fluid loading only with medical approval, never against a fluid restriction (clinical convention; follow local policy).",
       "In spinal cord injury, watch for both hypotension and autonomic dysreflexia (clinical convention; follow local policy)."
     ]

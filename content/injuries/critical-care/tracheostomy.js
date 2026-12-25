@@ -156,7 +156,7 @@ export default {
   ],
 
   redFlags: [
-    "Tracheostomy, breathing difficulty (follow the bedside algorithm [r1]): call airway emergency help; look, listen and feel at mouth and stoma (capnography if available); high-flow oxygen to BOTH face and stoma; remove any speaking valve or cap, then the inner tube; try a suction catheter; if it will not pass, deflate the cuff and reassess; if still not improving, remove the tracheostomy tube and give oxygen to face and stoma [r1].",
+    "Tracheostomy, breathing difficulty (follow the bedside algorithm [r1]): call airway emergency help; look, listen and feel at mouth and stoma (capnography if available); high-flow oxygen to BOTH face and stoma; remove any speaking valve or cap, then the inner tube (some need a clean one refitted to connect a ventilator or bag); try a suction catheter; if it will not pass, deflate the cuff and reassess; if still not improving, remove the tracheostomy tube and give oxygen to face and stoma [r1].",
     "Not breathing or no signs of life: call the resuscitation team and start CPR. Trained staff oxygenate by mouth and nose with the stoma covered, or through the stoma with a small mask or airway device [r1].",
     "Laryngectomy: the neck stoma is the ONLY airway. Oxygen and breaths go to the neck (add face oxygen only while the airway type is uncertain); remove any stoma cover, button or inner tube, suction, deflate a cuff and remove a blocked tube. Do not pull out a voice prosthesis. Mouth or nose ventilation and oral intubation cannot work [r1].",
     "Do not give forceful breaths through a tube that may be displaced: it can cause surgical emphysema and serious harm [r13].",
