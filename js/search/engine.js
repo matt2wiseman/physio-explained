@@ -350,7 +350,7 @@ const SYNONYMS = [
   [["ms", "multiple sclerosis", "demyelinating", "rrms", "uhthoff"], ["multiple-sclerosis"]],
   [["ataxia", "friedreich", "sca", "cerebellar"], ["cerebellar-ataxia"]],
   [["alzheimer", "alzheimers", "lewy body", "cognitive impairment", "memory loss"], ["dementia", "delirium"]],
-  [["nph", "hydrocephalus"], ["normal-pressure-hydrocephalus"]],
+  [["nph", "hydrocephalus", "water on the brain"], ["normal-pressure-hydrocephalus"]],
   [["fnd", "functional weakness", "functional gait", "hoover sign", "conversion disorder"], ["functional-neurological-disorder"]],
   [["cp", "gmfcs", "spastic diplegia"], ["cerebral-palsy"]],
   [["seizure", "seizures", "fits", "convulsion"], ["epilepsy"]],
@@ -394,7 +394,7 @@ const SYNONYMS = [
   [["tetralogy of fallot", "fontan", "hole in the heart", "vsd", "asd"], ["congenital-heart-disease"]],
   [["htn", "high blood pressure", "bp"], ["hypertension"]],
   [["pots", "dysautonomia", "tilt table"], ["postural-orthostatic-tachycardia-syndrome", "orthostatic-hypotension"]],
-  [["postural hypotension", "low blood pressure", "postural drop", "dizzy on standing"], ["orthostatic-hypotension"]],
+  [["postural hypotension", "low blood pressure", "postural drop", "dizzy on standing", "dizzy when standing", "lightheaded standing up"], ["orthostatic-hypotension"]],
   // blood vessels & lymphatics
   [["dvt", "leg clot", "blood clot", "blood clot in leg", "wells score", "vte", "venous thromboembolism"], ["deep-vein-thrombosis", "pulmonary-embolism"]],
   [["pe", "clot in lung", "lung clot"], ["pulmonary-embolism", "deep-vein-thrombosis"]],
@@ -454,7 +454,7 @@ const SYNONYMS = [
   [["cirrhosis", "liver failure", "ascites"], ["cirrhosis-chronic-liver-disease"]],
   [["cfs", "chronic fatigue", "chronic fatigue syndrome", "myalgic encephalomyelitis", "post exertional malaise"], ["me-cfs", "long-covid"]],
   [["bone infection", "joint infection", "osteomyelitis"], ["septic-arthritis-osteomyelitis"]],
-  [["palliative", "palliative care", "terminal", "hospice"], ["end-of-life-care"]]
+  [["palliative", "palliative care", "terminal", "hospice", "dying", "end of life"], ["end-of-life-care"]]
 ];
 export const GLOSSARY_CATEGORIES = [
   ["anatomy", "Anatomy & tissue"], ["injury", "Injury & pathology"], ["healing", "Healing & biology"], ["nerve", "Nerve"],

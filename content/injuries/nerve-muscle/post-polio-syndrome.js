@@ -129,7 +129,7 @@ export default {
     neuro: ["Reflexes and sensation: sensory loss suggests another cause", "Fasciculation and wasting"],
     functional: ["Short walk test at comfortable speed", "Sit to stand and stairs", "Daily activity and fatigue diary"],
     specialTests: [
-      { name: "Halstead diagnostic criteria", purpose: "Confirm the clinical diagnosis", procedure: "Check prior paralytic polio, recovery and a long stable period, then new persisting weakness or fatigability, with other causes excluded.", positive: "All criteria met (criteria detail: clinical convention)", refs: ["r1"] },
+      { name: "Halstead diagnostic criteria", purpose: "Confirm the clinical diagnosis", procedure: "The European guideline recommends Halstead's 1991 definition [r1]. In summary: prior paralytic polio, recovery and a long stable period, then new weakness or abnormal fatigability, with other causes excluded.", positive: "All criteria met. Item wording and the stable period (commonly 15 years or more) are summarised here; many later versions also ask for symptoms to persist for at least a year (clinical convention; check the source definition).", refs: ["r1"] },
       { name: "Electromyography", purpose: "Show old motor neurone damage and exclude other disorders", procedure: "Needle EMG and nerve conduction by a neurophysiologist.", positive: "Chronic denervation and reinnervation; it does not prove PPS by itself", refs: ["r2"] },
       { name: "Respiratory and sleep screen", purpose: "Detect hypoventilation", procedure: "Seated and supine vital capacity, mouth pressures, peak cough flow; refer for sleep study with CO2 monitoring.", positive: "Low or falling values, supine drop or symptoms prompt referral (clinical convention)", refs: ["r5"] }
     ],
@@ -175,7 +175,7 @@ export default {
     ],
     physio: [
       { name: "Supervised submaximal aerobic and strength training", description: "The European guideline advises supervised aerobic, isokinetic and isometric training for moderate weakness [r1]. Cochrane judged strengthening evidence very low quality and limited to thumb muscles [r6].", evidence: "limited", recommendation: "consider", refs: ["r1", "r6"] },
-      { name: "Fatigue-targeted exercise programmes", description: "In 68 severely fatigued people a 4-month programme did not reduce fatigue more than usual care [r9]. Participants could not hold the high target intensity [r4].", evidence: "moderate", recommendation: "consider", refs: ["r9", "r4"] },
+      { name: "High-intensity aerobic training to treat severe fatigue", description: "In a trial of 68 severely fatigued people, 4 months of exercise therapy did not reduce fatigue more than usual care [r9]. Participants could not hold the high target intensity, and muscle function and fitness did not improve [r4]. Do not prescribe it to treat fatigue.", evidence: "limited", recommendation: "not-recommended", refs: ["r9", "r4"] },
       { name: "Energy conservation and pacing", description: "Plan rests, spread tasks, simplify and use aids before fatigue sets in.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Orthoses, footwear and mobility aids", description: "Support weak muscles and joints to reduce falls and energy cost [r10]. Change gradually, because some compensations are functional (clinical convention).", evidence: "expert-opinion", recommendation: "recommended", refs: ["r10", "r1"] },
       { name: "Warm-water exercise", description: "The European guideline favours warm settings and water exercise (non-swimming) [r1].", evidence: "limited", recommendation: "consider", refs: ["r1"] },
@@ -260,7 +260,8 @@ export default {
     precautions: [
       "No exhaustive, maximal or heavy eccentric work (clinical convention)",
       "Oxygen is not a substitute for ventilation in hypoventilation and can mask or worsen CO2 retention (clinical convention; follow local policy)",
-      "Sedatives, opioids, anaesthetic agents and muscle relaxants may have stronger effects; anaesthetic review before procedures [r7]",
+      "Sedatives, opioids, anaesthetic agents and muscle relaxants may have stronger effects (evidence is limited and debated); anaesthetic review of breathing and swallowing before procedures [r7]",
+      "Before pool therapy, check breathing and swallowing: immersion adds to the work of breathing and may not be safe with a low vital capacity or night ventilation needs (clinical convention; follow local policy)",
       "Cold intolerance: keep warm and take care with cryotherapy [r7]",
       "Lying flat may not be tolerated; position by symptoms"
     ]

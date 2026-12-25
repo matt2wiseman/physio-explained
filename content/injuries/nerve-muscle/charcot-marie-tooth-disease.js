@@ -16,7 +16,7 @@ export default {
     { label: "Cause", value: "Over 100 genes; PMP22 duplication (CMT1A) is one of the four most common causes [r1]" },
     { label: "Falls", value: "Falls or near falls reported by 86% of adults who answered one survey [r6]" },
     { label: "Exercise", value: "Progressive ankle strengthening was safe in a trial of children [r3]" },
-    { label: "Medicines", value: "Vincristine can cause severe worsening; check new medicines [r7]" }
+    { label: "Medicines", value: "Vincristine, and possibly paclitaxel, can cause severe worsening; check new medicines [r7,r14]" }
   ],
 
   overview: "Charcot-Marie-Tooth disease (CMT) is a group of inherited disorders of the peripheral nerves, and together they are the commonest inherited neurological condition [r1]. It often appears in childhood [r2]. Weakness and sensory loss usually start in the feet and lower legs and later affect the hands.\n\nThere is no approved disease-modifying medicine [r11]. Care focuses on strength, balance, walking, joint range, orthoses, symptoms and, for some people, foot surgery [r2,r11,r8].\n\nProgression is usually slow. A sudden or rapid change is not typical and needs medical review (clinical convention).",
@@ -25,7 +25,7 @@ export default {
     text: "Estimated prevalence is about 1 in 2500. More than 100 causative genes are known, although most people have a change in one of four: PMP22 duplication (CMT1A), MPZ, GJB1 or MFN2 [r1].",
     riskFactors: {
       intrinsic: ["A family history of CMT or of high arches and foot weakness [r1]", "Specific gene variants, which set the pattern and course [r1]"],
-      extrinsic: ["Neurotoxic medicines, especially vincristine, which can worsen the neuropathy [r7]", "Other causes of neuropathy on top of CMT, such as diabetes or heavy alcohol use (clinical convention)", "Ill-fitting footwear or orthoses on insensate skin (clinical convention)"]
+      extrinsic: ["Neurotoxic medicines, especially vincristine and possibly paclitaxel, which can worsen the neuropathy [r7,r14]", "Other causes of neuropathy on top of CMT, such as diabetes or heavy alcohol use (clinical convention)", "Ill-fitting footwear or orthoses on insensate skin (clinical convention)"]
     }
   },
 
@@ -171,12 +171,12 @@ export default {
     principles: "Care is individualised, multidisciplinary and lifelong [r2,r11]. Strengthen what can be trained without provoking lasting weakness, protect the feet, prevent falls and review every new medicine [r7].",
     medical: [
       { name: "Neuromuscular diagnosis and genetic counselling", description: "Nerve conduction studies and staged genetic testing [r11].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r11"] },
-      { name: "Medicine review", description: "Flag CMT in records; avoid vincristine where possible and weigh risk for other neurotoxic agents [r7].", evidence: "very-limited", recommendation: "recommended", refs: ["r7"] },
+      { name: "Medicine review", description: "Flag CMT in records. Use great caution with vincristine and caution with paclitaxel; a systematic review found no convincing evidence for the same advice about other drugs [r14]. The prescriber weighs risk against benefit so that effective cancer or other treatment is not withheld without good reason, and nerve function is monitored during any neurotoxic drug [r14]. Vincristine toxicity has appeared after only one or two doses, especially in undiagnosed demyelinating CMT [r7].", evidence: "very-limited", recommendation: "recommended", refs: ["r7", "r14"] },
       { name: "Symptom care", description: "Manage neuropathic pain, cramps and fatigue [r2].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r2"] },
       { name: "Orthopaedic surgery", description: "Soft-tissue release, tendon transfer and osteotomy for progressive cavovarus; early involvement of a foot and ankle surgeon is advised (expert opinion) [r8].", evidence: "expert-opinion", recommendation: "consider", refs: ["r8"] }
     ],
     physio: [
-      { name: "Progressive ankle dorsiflexor strengthening", description: "A 6-month trial in children aged 6 to 17 (3 days a week, 50 to 70% of one-repetition maximum) slowed loss of dorsiflexor strength at 24 months with no serious adverse events [r3]. A review rated this evidence as moderate [r4]. Adult dosing is extrapolated.", evidence: "moderate", recommendation: "recommended", refs: ["r3", "r4"] },
+      { name: "Progressive ankle dorsiflexor strengthening", description: "A 6-month trial in children aged 6 to 17 (3 days a week, 50 to 70% of one-repetition maximum) slowed loss of dorsiflexor strength at 24 months with no serious adverse events [r3]. A review rated the evidence for this in children with CMT1A as moderate [r4]. Adult dosing is extrapolated.", evidence: "moderate", recommendation: "recommended", refs: ["r3", "r4"] },
       { name: "General strength and aerobic activity", description: "Submaximal cycling, swimming or walking and whole-body strength. Trials of activity promotion in neuromuscular disease are uncertain but did not show more serious adverse events [r12].", evidence: "very-limited", recommendation: "consider", refs: ["r12"] },
       { name: "Balance training", description: "Graded standing and stepping tasks near support, matched to sensory loss and foot alignment [r5,r13].", evidence: "limited", recommendation: "recommended", refs: ["r5", "r13"] },
       { name: "Ankle-foot orthoses", description: "Custom to the person's weakness and alignment. Small studies show better ankle position and walking speed in some children [r10], but pooled effects were not significant [r9].", evidence: "limited", recommendation: "consider", refs: ["r9", "r10"] },
@@ -184,7 +184,7 @@ export default {
       { name: "Hand therapy, pacing and falls prevention", description: "Adapted tools, energy management, lighting and home hazards [r2,r6].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r2", "r6"] }
     ],
     education: [
-      "Tell every prescriber you have CMT and ask before any new medicine, especially chemotherapy [r7]",
+      "Tell every prescriber you have CMT and ask before any new medicine, especially chemotherapy; do not stop a prescribed medicine without advice [r7,r14]",
       "Check feet and skin daily, test water temperature with your elbow or hand, and do not walk barefoot (clinical convention)",
       "Muscle soreness that settles is expected; weakness or cramps that are worse for more than a day or two mean reduce the load (clinical convention)",
       "Plan rest, footwear and lighting to lower fall risk [r6]"
@@ -239,8 +239,8 @@ export default {
     tests: ["Single-leg stance", "Timed walk", "Sport-specific trial with skin check"]
   },
 
-  prognosis: "Usually slowly progressive and lifelong, with wide variation between subtypes and relatives [r1]. Many people walk throughout life, some need orthoses or a wheelchair for distance, and balance problems are common from childhood [r5].",
-  prevention: ["Genetic counselling for families [r11]", "Avoid known neurotoxic medicines where a safer option exists [r7]", "Daily foot care and well-fitted footwear to prevent ulcers (clinical convention)"],
+  prognosis: "Usually slowly progressive and lifelong, with wide variation between subtypes and relatives [r1]. Many people walk throughout life and some need orthoses or a wheelchair for distance. Balance problems are common from childhood [r5].",
+  prevention: ["Genetic counselling for families [r11]", "Avoid known neurotoxic medicines where an equally effective, safer option exists [r7,r14]", "Daily foot care and well-fitted footwear to prevent ulcers (clinical convention)"],
   clinicalPearls: [
     "High arches plus frequent ankle sprains with family history should prompt a sensory and reflex check",
     "Ask about falls: they are often under-reported [r6]",
@@ -252,7 +252,7 @@ export default {
   safety: {
     beforeTreatment: [
       "Inspect both feet, and skin under orthoses, for blisters, ulcers, swelling or heat (clinical convention; follow local policy)",
-      "Check current and planned medicines, especially chemotherapy [r7]",
+      "Check current and planned medicines, especially chemotherapy (vincristine, paclitaxel); report any faster change in strength or sensation to the prescriber [r7,r14]",
       "Ask about falls, new sprains, recent surgery and weight-bearing orders [r6]",
       "Screen for breathing, sleep, voice and swallowing symptoms [r2]",
       "Ask about diabetes or other added causes of neuropathy (clinical convention)"
@@ -285,7 +285,8 @@ export default {
     { id: "r10", citation: "Õunpuu S, Garibay E, Acsadi G, et al. The impact of orthoses on gait in children with Charcot-Marie-Tooth disease. Gait Posture. 2021;85:198-204.", pmid: "33610823", doi: "10.1016/j.gaitpost.2021.02.005", type: "cohort", year: 2021 },
     { id: "r11", citation: "Sivera Mascaró R, García Sobrino T, Horga Hernández A, et al. Clinical practice guidelines for the diagnosis and management of Charcot-Marie-Tooth disease. Neurologia (Engl Ed). 2025;40(3):290-305.", pmid: "38431252", doi: "10.1016/j.nrleng.2024.02.008", type: "clinical-practice-guideline", year: 2025 },
     { id: "r12", citation: "Jones K, Hawke F, Newman J, et al. Interventions for promoting physical activity in people with neuromuscular disease. Cochrane Database Syst Rev. 2021;5(5):CD013544.", pmid: "34027632", doi: "10.1002/14651858.CD013544.pub2", type: "systematic-review", year: 2021 },
-    { id: "r13", citation: "Ramdharry G. Peripheral nerve disease. Handb Clin Neurol. 2018;159:403-415.", pmid: "30482330", doi: "10.1016/B978-0-444-63916-5.00026-4", type: "narrative-review", year: 2018 }
+    { id: "r13", citation: "Ramdharry G. Peripheral nerve disease. Handb Clin Neurol. 2018;159:403-415.", pmid: "30482330", doi: "10.1016/B978-0-444-63916-5.00026-4", type: "narrative-review", year: 2018 },
+    { id: "r14", citation: "Cavaletti G, Forsey K, Alberti P. Toxic medications in Charcot-Marie-Tooth patients: a systematic review. J Peripher Nerv Syst. 2023;28(3):295-307.", pmid: "37249082", doi: "10.1111/jns.12566", type: "systematic-review", year: 2023 }
   ],
 
   animation: {

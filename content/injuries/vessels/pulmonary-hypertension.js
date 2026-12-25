@@ -6,7 +6,7 @@ export default {
   region: "vessels",
   tissues: ["vascular"],
   onset: "gradual",
-  mechanismType: ["inflammatory", "degenerative", "congenital", "metabolic"],
+  mechanismType: ["vascular", "genetic", "autoimmune", "insidious"],
   populations: ["adults with unexplained exertional breathlessness", "people with left heart or lung disease", "people with connective tissue disease, liver disease, HIV or congenital heart disease", "people with previous pulmonary embolism"],
   sports: [],
   urgency: "urgent",
@@ -42,7 +42,7 @@ export default {
       { name: "Group 1: pulmonary arterial hypertension", description: "Disease of the small pulmonary arteries [r1]." },
       { name: "Group 2: left heart disease", description: "Back-pressure from heart failure or valve disease [r1]." },
       { name: "Group 3: lung disease or hypoxia", description: "For example COPD or interstitial lung disease [r1]." },
-      { name: "Group 4: pulmonary artery obstruction", description: "Mainly chronic thromboembolic disease; may be surgically treatable [r1,r6]." },
+      { name: "Group 4: pulmonary artery obstruction", description: "Mainly chronic thromboembolic disease; may be surgically treatable (classification [r1]; treatability is clinical convention)." },
       { name: "Group 5: unclear or multifactorial", description: "Includes some blood and systemic disorders [r1]." }
     ]
   },
@@ -156,7 +156,7 @@ export default {
     ],
     imaging: [
       { modality: "Echocardiography", indication: "Screening and follow-up", findings: "Estimated pressure, right ventricle size and function" },
-      { modality: "Ventilation/perfusion scan", indication: "To look for chronic thromboembolic disease [r6]", findings: "Mismatched perfusion defects" },
+      { modality: "Ventilation/perfusion scan", indication: "To look for chronic thromboembolic disease (clinical convention)", findings: "Mismatched perfusion defects" },
       { modality: "ECG, chest CT, lung function, blood tests including natriuretic peptide", indication: "Cause and severity", findings: "Right heart strain, lung disease, associated conditions" }
     ]
   },
@@ -181,13 +181,13 @@ export default {
   management: {
     principles: "Specialist care directs treatment by group. Physiotherapy adds graded, supervised exercise for stable people already on appropriate therapy, with symptom and saturation monitoring. Avoid maximal effort, breath-holding and abrupt changes.",
     medical: [
-      { name: "Disease-targeted medicines", description: "For pulmonary arterial hypertension, endothelin, nitric oxide and prostacyclin pathway drugs; some prostacyclins need a continuous intravenous or subcutaneous pump [r5,r6].", evidence: "strong", recommendation: "recommended", refs: ["r5", "r6"] },
-      { name: "Treat the underlying cause", description: "Left heart or lung disease; surgery or balloon angioplasty assessment for chronic thromboembolic disease; anticoagulation where indicated [r6].", evidence: "moderate", recommendation: "recommended", refs: ["r6"] },
+      { name: "Disease-targeted medicines", description: "For pulmonary arterial hypertension, endothelin, nitric oxide and prostacyclin pathway drugs; some prostacyclins need a continuous intravenous or subcutaneous pump [r5].", evidence: "moderate", recommendation: "recommended", refs: ["r5"] },
+      { name: "Treat the underlying cause", description: "Left heart or lung disease; surgery or balloon angioplasty assessment for chronic thromboembolic disease; anticoagulation where indicated (clinical convention; follow specialist guidance).", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Long-term or overnight oxygen", description: "Prescribed for hypoxaemia. In one small crossover trial of people with exercise desaturation, overnight and daytime-rest oxygen at 3 L/min improved 6-minute walk distance by 18 m over placebo [r7].", evidence: "limited", recommendation: "consider", refs: ["r7"] },
-      { name: "Diuretics, fluid and salt advice", description: "For right heart failure; set by the treating team (clinical convention).", evidence: "expert-opinion", recommendation: "recommended", refs: ["r6"] }
+      { name: "Diuretics, fluid and salt advice", description: "For right heart failure; set by the treating team (clinical convention).", evidence: "expert-opinion", recommendation: "recommended", refs: [] }
     ],
     physio: [
-      { name: "Supervised exercise rehabilitation", description: "For stable, treated people, ideally with staff experienced in this condition. A statement concluded training improves capacity, muscle function and quality of life and appears safe [r8]. A multicentre trial found a 34 m walk gain over usual care [r9].", evidence: "moderate", recommendation: "recommended", refs: ["r2", "r8", "r9"] },
+      { name: "Supervised exercise rehabilitation", description: "For stable, treated people, ideally with staff experienced in this condition (clinical convention). A statement concluded training improves capacity, muscle function and quality of life and appears safe [r8]. A multicentre trial found a 34 m walk gain over usual care [r9].", evidence: "moderate", recommendation: "recommended", refs: ["r2", "r8", "r9"] },
       { name: "Low-load strength and breathing muscle training", description: "Light resistance with steady breathing and inspiratory muscle work as part of a monitored programme (clinical convention).", evidence: "limited", recommendation: "consider", refs: ["r8"] },
       { name: "Energy conservation and breathing strategies", description: "Pacing and rests to manage daily breathlessness (clinical convention).", evidence: "expert-opinion", recommendation: "consider", refs: [] },
       { name: "Maximal, heavy or breath-hold exercise", description: "Avoid; it may provoke syncope (clinical convention; follow specialist advice).", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
@@ -211,7 +211,8 @@ export default {
         precautions: ["No testing with recent syncope or worsening heart failure", "Know saturation target and oxygen prescription"],
         exercises: [
           { name: "Relaxed breathing and pacing practice", dosage: "5 minutes, twice daily", cues: "No breath-holding", figure: { pose: "ex-deep-breathing", view: "lateral", props: ["chair"] } },
-          { name: "Short monitored walk", dosage: "5–10 minutes with rests", cues: "Stop at dizziness or chest pain", figure: { pose: "walk-heel-strike", view: "lateral" } }
+          { name: "Short monitored walk", dosage: "5–10 minutes with rests", cues: "Stop at dizziness or chest pain", figure: { pose: "walk-heel-strike", view: "lateral" } },
+          { name: "Supported sit-to-stand check", dosage: "3–5 slow repetitions", cues: "Breathe out as you rise; rest between", figure: { pose: "ex-sit-to-stand", view: "lateral", props: ["chair"] } }
         ],
         progressionCriteria: ["Specialist clearance documented", "Stable observations at rest", "Understands stop signs"]
       },
@@ -246,9 +247,10 @@ export default {
         precautions: ["Pause and seek review for new symptoms"],
         exercises: [
           { name: "Daily walking", dosage: "Most days, within agreed limits", cues: "Carry a phone and emergency plan", figure: { pose: "walk-push-off", view: "lateral" } },
-          { name: "Light home strength", dosage: "2 days a week", cues: "No straining", figure: { pose: "ex-knee-extension", view: "lateral", props: ["chair"] } }
+          { name: "Light home strength", dosage: "2 days a week", cues: "No straining", figure: { pose: "ex-knee-extension", view: "lateral", props: ["chair"] } },
+          { name: "Relaxed breathing and recovery", dosage: "5 minutes after activity", cues: "Settle before standing", figure: { pose: "ex-deep-breathing", view: "lateral", props: ["chair"] } }
         ],
-        progressionCriteria: ["Stable at specialist review"]
+        progressionCriteria: ["Stable at specialist review", "Knows warning signs and when to stop"]
       }
     ]
   },
@@ -261,7 +263,7 @@ export default {
   prevention: [
     "Manage left heart and lung disease and hypoxia",
     "Screen at-risk groups such as people with systemic sclerosis (specialist advice)",
-    "Follow up persistent breathlessness after pulmonary embolism [r6]"
+    "Follow up persistent breathlessness after pulmonary embolism (clinical convention)"
   ],
   clinicalPearls: [
     "Exertional fainting is a danger sign, not poor fitness.",
@@ -273,7 +275,7 @@ export default {
 
   safety: {
     beforeTreatment: [
-      "Confirm specialist clearance, group, stable therapy and saturation target before exercise [r8] (specific limits: follow local policy).",
+      "Confirm specialist clearance, group, stable therapy and saturation target before exercise (clinical convention; follow local policy).",
       "Ask about syncope, presyncope, chest pain, palpitations and weight change since last session (clinical convention).",
       "Check any prostacyclin pump, line and battery and know the emergency plan; never stop or adjust it [r3].",
       "Ask about pregnancy possibility; refer urgently if possible pregnancy [r4].",

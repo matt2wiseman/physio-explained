@@ -51,8 +51,9 @@ The app must work inside a sandboxed iframe where only `#token` style hashes are
 |---|---|---|
 | `#home` (or empty) | `views/home.js` | |
 | `#library` / `#library.<region>` / `#library.<bodyArea>` | `views/library.js` | other filters kept in page state |
+| `#library.<category>` / `#library.<category>.<region or area>` | `views/library.js` | category = `musculoskeletal`, `neurological`, `cardiorespiratory` or `hospital`; opened by the Conditions menu (`components/conditions-menu.js`) |
 | `#search` / `#search.<terms-joined-by-hyphens>` | `views/search.js` | |
-| `#injury.<id>` / `#injury.<id>.<section>` | `views/injury.js` | section = anchor id e.g. `assessment` |
+| `#injury.<id>` / `#injury.<id>.<section>` | `views/injury.js` | section = anchor id e.g. `assessment`; medical pages also have `safety` |
 | `#bodymap` | `views/bodymap.js` | interactive body navigator |
 | `#compare` / `#compare.<id1>.<id2>` | `views/compare.js` | side-by-side compare (ids contain hyphens not dots) |
 | `#saved` | `views/saved.js` | favourites + recently viewed |

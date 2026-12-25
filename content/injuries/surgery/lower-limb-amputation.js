@@ -196,7 +196,7 @@ export default {
       { name: "Compression for limb shaping", description: "Elastic shrinker sock or figure-of-eight bandage once the team approves; avoid circular turns that constrict (clinical convention).", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Targeted gait, balance and strength exercise", description: "In a meta-analysis of 15 trials, specific exercise programmes improved walking speed and 2-minute walk distance more than traditional prosthetic training; balance findings were inconsistent [r7].", evidence: "moderate", recommendation: "recommended", refs: ["r7"] },
       { name: "Mirror therapy or virtual reality for phantom pain", description: "Mirror therapy reduced phantom pain within 1 month in a meta-analysis, with no evidence of a long-term effect [r9]. Another pooled analysis of before-and-after change found similar reductions with mirror therapy and virtual reality [r10].", evidence: "limited", recommendation: "consider", refs: ["r9", "r10"] },
-      { name: "Graded motor imagery for phantom pain", description: "Left/right limb recognition, then imagined movements, then mirror movements. Two small trials in upper and lower limb amputation found less phantom pain than with routine or current care [r13,r14]. Stop or step back a stage if it flares pain or distress (clinical convention).", evidence: "limited", recommendation: "consider", refs: ["r13", "r14"] },
+      { name: "Graded motor imagery for phantom pain", description: "Left/right limb recognition, then imagined movements, then mirror movements. Two small trials in upper and lower limb amputation found less phantom pain than with routine or current care [r11,r12]. Stop or step back a stage if it flares pain or distress (clinical convention).", evidence: "limited", recommendation: "consider", refs: ["r11", "r12"] },
       { name: "Relying on passive modalities alone", description: "Passive treatments without graded activity, education and skin care do not build the capacity needed to transfer or walk.", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
     ],
     education: [
@@ -273,17 +273,17 @@ export default {
   },
   prognosis: "Outcome depends on the cause, level, age, health and support. In a diabetic transtibial series, 64 of 102 people were walking with a prosthesis at final follow-up; calculated 5-year survival was 68.8% in those who walked and 30.1% in those who could not, and dialysis was linked to worse results [r4]. This association does not show that walking itself prolongs life. In the same series, contralateral foot problems occurred in 33 of 97 people and 10 had a transtibial amputation of the other leg [r4].",
   prevention: [
-    "Screen feet at least annually in diabetes for loss of protective sensation and arterial disease, more often at higher risk [r11]",
-    "Teach daily foot care and not walking without suitable protection; treat pre-ulcer lesions; therapeutic footwear for moderate to high risk [r11]",
+    "Screen feet at least annually in diabetes for loss of protective sensation and arterial disease, more often at higher risk [r13]",
+    "Teach daily foot care and not walking without suitable protection; treat pre-ulcer lesions; therapeutic footwear for moderate to high risk [r13]",
     "Stop smoking and manage glucose, blood pressure and lipids",
-    "Falls prevention at every stage of recovery [r12]"
+    "Falls prevention at every stage of recovery [r14]"
   ],
   clinicalPearls: [
     "The remaining foot is now the most important limb to protect: inspect its heel and toes at every visit.",
     "A pillow under the knee feels kind and causes contracture.",
     "People fall because the absent leg feels present on waking; plan for the night.",
     "Separate residual limb pain, phantom pain and phantom sensation: each points to different action.",
-    "Falls risk is raised at every stage, so re-assess whenever the setting or equipment changes [r12]."
+    "Falls risk is raised at every stage, so re-assess whenever the setting or equipment changes [r14]."
   ],
   related: ["diabetic-foot-disease", "peripheral-arterial-disease", "type-2-diabetes", "frailty-falls", "pressure-injury", "polytrauma"],
 
@@ -304,7 +304,7 @@ export default {
       "Fall or near-fall with limb impact: assess before moving on and report it"
     ],
     precautions: [
-      "Falls precautions at all times; risk is raised on the ward, in rehabilitation and at home [r12]",
+      "Falls precautions at all times; risk is raised on the ward, in rehabilitation and at home [r14]",
       "No weight bearing through a new residual limb without a surgical order; do not pull on it during transfers",
       "Protect the remaining foot: footwear for every stand and pivot, pressure relief for the heel in bed",
       "Infection control for open wounds",
@@ -323,10 +323,10 @@ export default {
     { id: "r8", citation: "Kwah LK, Webb MT, Goh L, et al. Rigid dressings versus soft dressings for transtibial amputations. Cochrane Database Syst Rev. 2019;6(6):CD012427.", pmid: "31204792", doi: "10.1002/14651858.CD012427.pub2", type: "systematic-review", year: 2019 },
     { id: "r9", citation: "Xie HM, Zhang KX, Wang S, et al. Effectiveness of mirror therapy for phantom limb pain: a systematic review and meta-analysis. Arch Phys Med Rehabil. 2022;103(5):988-997.", pmid: "34461084", doi: "10.1016/j.apmr.2021.07.810", type: "meta-analysis", year: 2022 },
     { id: "r10", citation: "Rajendram C, Ken-Dror G, Han T, et al. Efficacy of mirror therapy and virtual reality therapy in alleviating phantom limb pain: a meta-analysis and systematic review. BMJ Mil Health. 2022;168(2):173-177.", pmid: "35042760", doi: "10.1136/bmjmilitary-2021-002018", type: "meta-analysis", year: 2022 },
-    { id: "r11", citation: "Bus SA, Sacco ICN, Monteiro-Soares M, et al. Guidelines on the prevention of foot ulcers in persons with diabetes (IWGDF 2023 update). Diabetes Metab Res Rev. 2024;40(3):e3651.", pmid: "37302121", doi: "10.1002/dmrr.3651", type: "clinical-practice-guideline", year: 2024 },
-    { id: "r12", citation: "Steinberg N, Gottlieb A, Siev-Ner I, et al. Fall incidence and associated risk factors among people with a lower limb amputation during various stages of recovery - a systematic review. Disabil Rehabil. 2019;41(15):1778-1787.", pmid: "29540083", doi: "10.1080/09638288.2018.1449258", type: "systematic-review", year: 2019 },
-    { id: "r13", citation: "Limakatso K, Madden VJ, Manie S, et al. The effectiveness of graded motor imagery for reducing phantom limb pain in amputees: a randomised controlled trial. Physiotherapy. 2020;109:65-74.", pmid: "31992445", doi: "10.1016/j.physio.2019.06.009", type: "rct", year: 2020 },
-    { id: "r14", citation: "Rierola-Fochs S, Terradas-Monllor M, Grau-Carrión S, et al. Graded motor imagery (GRAMI protocol) for phantom limb pain: a randomised clinical trial of home-based intervention. Eur J Pain. 2026;30(1):e70167.", pmid: "41255083", doi: "10.1002/ejp.70167", type: "rct", year: 2026 }
+    { id: "r11", citation: "Limakatso K, Madden VJ, Manie S, et al. The effectiveness of graded motor imagery for reducing phantom limb pain in amputees: a randomised controlled trial. Physiotherapy. 2020;109:65-74.", pmid: "31992445", doi: "10.1016/j.physio.2019.06.009", type: "rct", year: 2020 },
+    { id: "r12", citation: "Rierola-Fochs S, Terradas-Monllor M, Grau-Carrión S, et al. Graded motor imagery (GRAMI protocol) for phantom limb pain: a randomised clinical trial of home-based intervention. Eur J Pain. 2026;30(1):e70167.", pmid: "41255083", doi: "10.1002/ejp.70167", type: "rct", year: 2026 },
+    { id: "r13", citation: "Bus SA, Sacco ICN, Monteiro-Soares M, et al. Guidelines on the prevention of foot ulcers in persons with diabetes (IWGDF 2023 update). Diabetes Metab Res Rev. 2024;40(3):e3651.", pmid: "37302121", doi: "10.1002/dmrr.3651", type: "clinical-practice-guideline", year: 2024 },
+    { id: "r14", citation: "Steinberg N, Gottlieb A, Siev-Ner I, et al. Fall incidence and associated risk factors among people with a lower limb amputation during various stages of recovery - a systematic review. Disabil Rehabil. 2019;41(15):1778-1787.", pmid: "29540083", doi: "10.1080/09638288.2018.1449258", type: "systematic-review", year: 2019 }
   ],
 
   animation: {

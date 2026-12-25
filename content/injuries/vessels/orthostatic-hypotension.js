@@ -147,8 +147,8 @@ export default {
         name: "Early reading immediately on standing",
         purpose: "Catch early drops that a later cuff reading may miss",
         procedure: "Start a cuff reading as soon as the person stands, then continue at 1 and 3 minutes. Beat-to-beat monitoring is needed to define true initial orthostatic hypotension [r3].",
-        positive: "In adults of mean age about 84, a drop measured immediately after standing was associated with more orthostatic symptoms and a higher fall rate [r8].",
-        refs: ["r8", "r3"]
+        positive: "In adults of mean age about 84, a drop measured immediately after standing was associated with more orthostatic symptoms and a higher fall rate [r7].",
+        refs: ["r7", "r3"]
       },
       {
         name: "Sit-to-stand measurement",
@@ -203,7 +203,7 @@ export default {
     principles: "Find and treat reversible causes first, especially medicines, then use lifestyle measures and add drugs only if needed [r3]. The aim is fewer symptoms and falls and better function, not a normal standing pressure. Balance against supine hypertension. Mobilise early and safely rather than keeping the person in bed.",
     medical: [
       { name: "Medicine review", description: "Stop or reduce pressure-lowering and other offending drugs where safe [r3]. Beta-blockers and tricyclic antidepressants had the highest odds in placebo-controlled trials; alpha-blockers, antipsychotics and SGLT-2 inhibitors up to 2-fold [r5]. Physiotherapists report symptoms and readings and do not stop medicines.", evidence: "moderate", recommendation: "recommended", refs: ["r3", "r5"] },
-      { name: "Continuing appropriate blood pressure treatment", description: "In trials of hypertensive adults, more intensive treatment slightly lowered the risk of orthostatic hypotension (odds ratio 0.93, seated-to-standing measurement) [r7]. A postural drop is not by itself a reason to stop antihypertensives; the prescriber weighs each drug and symptom.", evidence: "moderate", recommendation: "consider", refs: ["r7"] },
+      { name: "Continuing appropriate blood pressure treatment", description: "In trials of hypertensive adults, more intensive treatment slightly lowered the risk of orthostatic hypotension (odds ratio 0.93, seated-to-standing measurement) [r8]. A postural drop is not by itself a reason to stop antihypertensives; the prescriber weighs each drug and symptom.", evidence: "moderate", recommendation: "consider", refs: ["r8"] },
       { name: "Fluid and salt loading", description: "About 2–3 L of water a day and 2.3–4.6 g of added salt are suggested for neurogenic cases [r1]. Do not advise without medical approval in heart failure, severe oedema, kidney disease, liver disease with fluid retention, uncontrolled or supine hypertension, or a fluid restriction (heart failure and oedema caution from [r1]; the rest is clinical convention).", evidence: "expert-opinion", recommendation: "consider", refs: ["r1"] },
       { name: "Pressor and volume medicines (midodrine, droxidopa, fludrocortisone)", description: "Midodrine carries a risk of supine hypertension; avoid lying flat for 4–5 hours after a dose and do not take it within 5 hours of bed [r1]. Fludrocortisone at high dose long term increases risk of heart failure and kidney harm [r3].", evidence: "limited", recommendation: "consider", refs: ["r1", "r3"] },
       { name: "Lying flat by day in people with supine hypertension", description: "Avoid; rest reclined with the head up [r1,r3].", evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r1", "r3"] }
@@ -333,8 +333,8 @@ export default {
     { id: "r4", citation: "Logan A, Freeman J, Pooler J, et al. Effectiveness of non-pharmacological interventions to treat orthostatic hypotension in elderly people and people with a neurological condition: a systematic review. JBI Evid Synth. 2020;18(12):2556-617.", pmid: "32773495", doi: "10.11124/JBISRIR-D-18-00005", type: "systematic-review", year: 2020 },
     { id: "r5", citation: "Bhanu C, Nimmons D, Petersen I, et al. Drug-induced orthostatic hypotension: a systematic review and meta-analysis of randomised controlled trials. PLoS Med. 2021;18(11):e1003821.", pmid: "34752479", doi: "10.1371/journal.pmed.1003821", type: "meta-analysis", year: 2021 },
     { id: "r6", citation: "Montero-Odasso M, van der Velde N, Martin FC, et al. World guidelines for falls prevention and management for older adults: a global initiative. Age Ageing. 2022;51(9).", pmid: "36178003", doi: "10.1093/ageing/afac205", type: "clinical-practice-guideline", year: 2022 },
-    { id: "r7", citation: "Juraschek SP, Hu JR, Cluett JL, et al. Effects of intensive blood pressure treatment on orthostatic hypotension: a systematic review and individual participant-based meta-analysis. Ann Intern Med. 2021;174(1):58-68.", pmid: "32909814", doi: "10.7326/M20-4298", type: "meta-analysis", year: 2021 },
-    { id: "r8", citation: "Khan MM, Larbi Kwapong F, Col H, et al. Timing of orthostatic blood pressure changes and its association with orthostatic symptoms and falls at very old ages: findings from the ARIC study. Hypertension. 2026;83(10):e27053.", pmid: "42554057", doi: "10.1161/HYPERTENSIONAHA.126.27053", type: "cohort", year: 2026 }
+    { id: "r7", citation: "Khan MM, Larbi Kwapong F, Col H, et al. Timing of orthostatic blood pressure changes and its association with orthostatic symptoms and falls at very old ages: findings from the ARIC study. Hypertension. 2026;83(10):e27053.", pmid: "42554057", doi: "10.1161/HYPERTENSIONAHA.126.27053", type: "cohort", year: 2026 },
+    { id: "r8", citation: "Juraschek SP, Hu JR, Cluett JL, et al. Effects of intensive blood pressure treatment on orthostatic hypotension: a systematic review and individual participant-based meta-analysis. Ann Intern Med. 2021;174(1):58-68.", pmid: "32909814", doi: "10.7326/M20-4298", type: "meta-analysis", year: 2021 }
   ],
 
   animation: {

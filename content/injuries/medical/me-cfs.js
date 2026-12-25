@@ -209,7 +209,8 @@ export default {
         precautions: ["Change one thing at a time, small, and reversible; return to baseline at the first sign of PEM"],
         exercises: [
           { name: "Short walk or wheelchair outing", dosage: "Start well below the envelope", cues: "Stop while still comfortable", figure: { pose: "walk-heel-strike" } },
-          { name: "Light seated strength", dosage: "A few repetitions, if desired", figure: { pose: "ex-bird-dog" } }
+          { name: "Light floor or bed-based strength", dosage: "A few repetitions, if desired", figure: { pose: "ex-bird-dog" } },
+          { name: "Lying leg movements", dosage: "A few repetitions, lying down if upright time is limited", figure: { pose: "ex-heel-slide" } }
         ],
         progressionCriteria: ["No PEM in the following days", "Person chooses to continue"]
       },
@@ -220,7 +221,8 @@ export default {
         precautions: ["Infections, stress or travel may lower limits"],
         exercises: [
           { name: "Daily energy planning", dosage: "Priorities and rests written down", figure: { pose: "sit-desk" } },
-          { name: "Comfortable mobility", dosage: "Within limits", figure: { pose: "ex-cat-camel" } }
+          { name: "Comfortable mobility", dosage: "Within limits", figure: { pose: "ex-cat-camel" } },
+          { name: "Planned lying rest after effort", dosage: "Before symptoms build", figure: { pose: "lie-supine" } }
         ],
         progressionCriteria: ["Has a flare plan", "Knows when to seek medical review"]
       }

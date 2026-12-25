@@ -4,9 +4,9 @@ export default {
   shortName: "Cervical artery dissection",
   aka: ["CAD", "cervical artery dissection", "vertebral artery dissection", "internal carotid artery dissection", "craniocervical arterial dissection"],
   region: "cervical",
-  tissues: ["vessel"],
+  tissues: ["vascular"],
   onset: "acute",
-  mechanismType: ["traumatic", "vascular"],
+  mechanismType: ["vascular", "non-contact"],
   populations: ["young and middle-aged adults", "people with recent minor neck or head trauma", "people with connective tissue disorders"],
   sports: [],
   urgency: "emergency",
@@ -56,7 +56,7 @@ export default {
   },
 
   pathophysiology: {
-    tissueDamage: "Wall haematoma narrows or blocks the artery and damaged lining promotes clot. Ischaemia is attributed mainly to clot travelling from the dissection [r2].",
+    tissueDamage: "Wall haematoma narrows or blocks the artery and damaged lining promotes clot. Ischaemia is attributed mainly to clot travelling from the dissection [r2]. Some people have only local effects, such as pain, Horner's syndrome or cranial nerve palsy, while most have a stroke or transient ischaemic attack [r4].",
     structures: [
       { name: "Artery wall", effect: "Tear, intramural haematoma, stenosis or aneurysm." },
       { name: "Brain and retina", effect: "Embolic or low-flow ischaemia [r2]." },
@@ -80,7 +80,13 @@ export default {
     ]
   },
 
-  grading: { system: "No routine clinical grading", grades: [] },
+  grading: {
+    system: "No validated severity grading; presentation is grouped by whether the brain or retina is affected",
+    grades: [
+      { grade: "Local features only", description: "Head or neck pain, Horner's syndrome or cranial nerve palsy [r4].", prognosis: "Still an emergency, because ischaemia may follow (clinical convention)." },
+      { grade: "With ischaemia", description: "Transient ischaemic attack or stroke, the commoner presentation [r4].", prognosis: "Depends on stroke severity and age [r6]." }
+    ]
+  },
 
   timeframes: {
     summary: "Outcome is often good [r4,r6] but depends on whether and how severely the brain is affected. Phases below are a care pathway (clinical convention).",
@@ -92,7 +98,8 @@ export default {
     ],
     milestones: [
       { label: "Follow-up imaging", day: 90, note: "Timing per treating team (clinical convention)" },
-      { label: "Antithrombotic review", day: 180 }
+      { label: "Antithrombotic review", day: 180 },
+      { label: "Activity review with treating team", day: 365, note: "Clinical convention" }
     ],
     returnToSport: "No contact, collision, heavy straining or forceful neck movement until the treating stroke or neurology team clears it (clinical convention)."
   },
@@ -129,7 +136,7 @@ export default {
       { name: "Neck Disability Index", use: "Residual neck disability once cleared." }
     ],
     imaging: [
-      { modality: "CT angiography or MR angiography with fat-suppressed sequences", indication: "Suspected dissection", findings: "Wall haematoma, narrowing or aneurysm; no single test is a perfect gold standard [r2]." },
+      { modality: "CT angiography or MR imaging with MR angiography", indication: "Suspected dissection", findings: "Wall haematoma, narrowing or aneurysm; no single test is a perfect gold standard [r2]." },
       { modality: "Ultrasound", indication: "Supporting or follow-up test", findings: "A normal result does not exclude dissection [r2]." },
       { modality: "Brain MRI or CT", indication: "Neurological symptoms", findings: "Infarction or haemorrhage." }
     ]
@@ -160,7 +167,7 @@ export default {
     ],
     physio: [
       { name: "Screening, stopping and emergency referral", description: "Reason through history and examination before neck interventions [r9].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r9"] },
-      { name: "Cervical manipulation", description: "Contraindicated with suspected or recent dissection (clinical convention). Studies associate manipulation with vertebral artery dissection stroke in young people, although causation is unproven and pre-existing dissection pain may explain some of it [r2,r11].", evidence: "very-limited", recommendation: "not-recommended", refs: ["r2", "r11"] },
+      { name: "Cervical manipulation", description: "Contraindicated with suspected or recent dissection (clinical convention). Studies associate manipulation with vertebral artery dissection stroke in young people, although causation is unproven [r2]; a large case-control study found no excess risk over primary care visits and attributed the link to people seeking care for dissection pain [r11].", evidence: "very-limited", recommendation: "not-recommended", refs: ["r2", "r11"] },
       { name: "Neck mobilisation, traction, stretching, massage and positional testing", description: "Do not use while suspected, and not after diagnosis without specialist clearance (clinical convention).", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] },
       { name: "Stroke rehabilitation and graded activity after medical clearance", description: "Usual stroke rehabilitation for deficits; gradual fitness otherwise (clinical convention).", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Informed consent before any cervical manipulation", description: "Inform people of the statistical association with dissection before manipulation [r2].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r2"] }
@@ -207,7 +214,8 @@ export default {
         precautions: ["Specialist clearance for contact sport or heavy strength work"],
         exercises: [
           { name: "Brisk walking or cycling", dosage: "Build to 150 minutes weekly", figure: { pose: "walk-push-off", view: "lateral" } },
-          { name: "Moderate strength circuit", dosage: "2 sessions weekly, 2 × 10", figure: { pose: "ex-bodyweight-squat", view: "lateral" } }
+          { name: "Moderate strength circuit", dosage: "2 sessions weekly, 2 × 10", figure: { pose: "ex-squat", view: "lateral" } },
+          { name: "Balance and dual-task practice", dosage: "10 minutes, 3 times weekly", figure: { pose: "ex-reach-forward", view: "lateral" } }
         ],
         progressionCriteria: ["Team clearance", "Task demands met without symptoms"]
       }
