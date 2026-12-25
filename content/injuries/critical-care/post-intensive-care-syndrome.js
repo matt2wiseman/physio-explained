@@ -12,26 +12,26 @@ export default {
   urgency: "routine",
   summary: "New or worse physical, thinking or mental health problems after critical illness that persist beyond the hospital stay. Screen all three, compare with life before ICU, and set goals around what matters.",
   keyFacts: [
-    { label: "Typical recovery", value: "Months to years. In one cohort, 64% had at least one problem at 3 months and 56% at 12 months [r2]" },
-    { label: "Key test", value: "Serial screening from 2–4 weeks after discharge: MoCA, HADS, IES-R, 6-minute walk, EQ-5D-5L [r9]" },
-    { label: "Domains", value: "Physical, cognitive and mental health. The term also covers family members [r1]" },
-    { label: "Return to work", value: "Pooled 36% back at 1–3 months, 60% at 12 months and 68% at 42–60 months, among previously employed survivors [r7]" },
+    { label: "Typical recovery", value: "Months to years. In one cohort, 64% had at least one problem at 3 months and 56% at 12 months [r1]" },
+    { label: "Key test", value: "Serial screening from 2–4 weeks after discharge: MoCA, HADS, IES-R, 6-minute walk, EQ-5D-5L [r2]" },
+    { label: "Domains", value: "Physical, cognitive and mental health. The term also covers family members [r3]" },
+    { label: "Return to work", value: "Pooled 36% back at 1–3 months, 60% at 12 months and 68% at 42–60 months, among previously employed survivors [r4]" },
     { label: "Imaging", value: "None diagnoses PICS; investigate new focal or unexplained signs on their own merits" }
   ],
-  overview: "Post-intensive care syndrome (PICS) is the agreed term for new or worsening problems in physical, cognitive or mental health that arise after a critical illness and persist beyond acute hospital care. It can apply to the survivor or to a family member [r1].\n\nThe problems are common, often overlap and do not always resolve. In a multicentre cohort of 406 survivors of respiratory failure or shock, at least one problem was present in 64% at 3 months and 56% at 12 months, while problems in two or more domains were present in 25% and 21% [r2].\n\nPhysiotherapy is one part of a team response. Ask about thinking, mood, sleep, swallowing, voice, pain and work as well as strength and walking, and refer on [r9].",
+  overview: "Post-intensive care syndrome (PICS) is the agreed term for new or worsening problems in physical, cognitive or mental health that arise after a critical illness and persist beyond acute hospital care. It can apply to the survivor or to a family member [r3].\n\nThe problems are common, often overlap and do not always resolve. In a multicentre cohort of 406 survivors of respiratory failure or shock, at least one problem was present in 64% at 3 months and 56% at 12 months, while problems in two or more domains were present in 25% and 21% [r1].\n\nPhysiotherapy is one part of a team response. Ask about thinking, mood, sleep, swallowing, voice, pain and work as well as strength and walking, and refer on [r2].",
 
   epidemiology: {
-    text: "After critical illness with respiratory failure or shock, cognition is often impaired: at 3 months 40% of patients had global cognition scores 1.5 standard deviations below population means, and deficits persisted at 12 months in both older and younger people [r3]. Clinically important depressive symptoms (HADS depression 8 or more) affected 29% of survivors at 2–3 months and at 12–14 months [r4]. Anxiety symptoms affected 32% at 2–3 months and 34% at 12–14 months [r5]. Post-traumatic stress symptoms (Impact of Event Scale 35 or more) affected 25% at 1–6 months and 17% at 7–12 months [r6].",
+    text: "After critical illness with respiratory failure or shock, cognition is often impaired: at 3 months 40% of patients had global cognition scores 1.5 standard deviations below population means, and deficits persisted at 12 months in both older and younger people [r5]. Clinically important depressive symptoms (HADS depression 8 or more) affected 29% of survivors at 2–3 months and at 12–14 months [r6]. Anxiety symptoms affected 32% at 2–3 months and 34% at 12–14 months [r7]. Post-traumatic stress symptoms (Impact of Event Scale 35 or more) affected 25% at 1–6 months and 17% at 7–12 months [r8].",
     riskFactors: {
       intrinsic: [
-        "Frailty and functional impairment before the illness, which also help identify who to screen [r9,r2]",
-        "Fewer years of education were linked with a higher chance of having PICS problems [r2]",
-        "Psychological illness before ICU and distress during the stay are linked with later depression [r4]"
+        "Frailty and functional impairment before the illness, which also help identify who to screen [r2,r1]",
+        "Fewer years of education were linked with a higher chance of having PICS problems [r1]",
+        "Psychological illness before ICU and distress during the stay are linked with later depression [r6]"
       ],
       extrinsic: [
-        "Longer delirium, linked with worse cognition at 3 and 12 months (modifiable in part) [r3]",
-        "Sepsis and acute respiratory distress syndrome [r9]",
-        "Benzodiazepine exposure and frightening memories of ICU are linked with post-traumatic stress symptoms [r6]"
+        "Longer delirium, linked with worse cognition at 3 and 12 months (modifiable in part) [r5]",
+        "Sepsis and acute respiratory distress syndrome [r2]",
+        "Benzodiazepine exposure and frightening memories of ICU are linked with post-traumatic stress symptoms [r8]"
       ]
     }
   },
@@ -41,7 +41,7 @@ export default {
     sequence: [
       "A life-threatening illness, injury or major operation leads to ICU admission.",
       "Organ support, sedation and bed rest limit movement and normal sleep.",
-      "Muscle is broken down faster than it is built, mostly in the first week [r10].",
+      "Muscle is broken down faster than it is built, mostly in the first week [r9].",
       "Delirium, sleep loss and frightening or missing memories are common.",
       "The person leaves ICU and then hospital with weakness, breathlessness and fatigue.",
       "At home, problems with memory, mood, work and daily tasks become clearer."
@@ -50,7 +50,7 @@ export default {
       { name: "Physical", description: "Weakness, reduced exercise capacity, joint stiffness, pain, breathlessness and reduced function." },
       { name: "Cognitive", description: "Problems with memory, attention and executive function (planning and switching tasks)." },
       { name: "Mental health", description: "Anxiety, depression and post-traumatic stress symptoms." },
-      { name: "Family PICS", description: "Family members and carers can develop new mental health problems; the term covers them too [r1]." }
+      { name: "Family PICS", description: "Family members and carers can develop new mental health problems; the term covers them too [r3]." }
     ]
   },
 
@@ -67,11 +67,11 @@ export default {
   },
 
   pathophysiology: {
-    tissueDamage: "Muscle wasting starts early. In critically ill adults the rectus femoris cross-sectional area fell by 17.7% by day 10, more in multiorgan failure than single organ failure, and about half of biopsied patients had myofibre necrosis [r10]. Weakness from critical illness myopathy and neuropathy is covered on the ICU-acquired weakness page.\n\nThe causes of the cognitive and mental health effects are less well understood. Longer delirium is linked with worse later cognition, but the link is an association and does not prove that delirium causes the damage [r3].",
+    tissueDamage: "Muscle wasting starts early. In critically ill adults the rectus femoris cross-sectional area fell by 17.7% by day 10, more in multiorgan failure than single organ failure, and about half of biopsied patients had myofibre necrosis [r9]. Weakness from critical illness myopathy and neuropathy is covered on the ICU-acquired weakness page.\n\nThe causes of the cognitive and mental health effects are less well understood. Longer delirium is linked with worse later cognition, but the link is an association and does not prove that delirium causes the damage [r5].",
     structures: [
-      { name: "Skeletal muscle", effect: "Early, rapid loss of size and protein [r10]" },
+      { name: "Skeletal muscle", effect: "Early, rapid loss of size and protein [r9]" },
       { name: "Lungs and airway", effect: "Residual lung injury, deconditioning and, after intubation or tracheostomy, possible voice, swallow or airway narrowing problems" },
-      { name: "Brain", effect: "Deficits in global cognition and executive function [r3]" },
+      { name: "Brain", effect: "Deficits in global cognition and executive function [r5]" },
       { name: "Joints", effect: "Stiffness, contracture and pain after long immobility" }
     ],
     muscles: [
@@ -81,16 +81,16 @@ export default {
       { name: "Calf and ankle dorsiflexors", effect: "Stiff or weak ankles; check for foot drop" }
     ],
     cellular: [
-      { phase: "Acute catabolism", timing: "First week of critical illness", description: "Muscle protein synthesis is depressed early while breakdown stays high [r10]." },
-      { phase: "Injury and inflammation", timing: "Days to weeks", description: "Some fibres undergo necrosis [r10]." },
-      { phase: "Recovery and remodelling", timing: "Weeks to years", description: "Strength and endurance often return slowly and may not fully recover; a cohort of ARDS survivors still had reduced walking distance at 5 years [r8]." }
+      { phase: "Acute catabolism", timing: "First week of critical illness", description: "Muscle protein synthesis is depressed early while breakdown stays high [r9]." },
+      { phase: "Injury and inflammation", timing: "Days to weeks", description: "Some fibres undergo necrosis [r9]." },
+      { phase: "Recovery and remodelling", timing: "Weeks to years", description: "Strength and endurance often return slowly and may not fully recover; a cohort of ARDS survivors still had reduced walking distance at 5 years [r10]." }
     ],
     systems: [
       { system: "Musculoskeletal", effect: "Weakness, reduced exercise capacity, joint stiffness and pain" },
-      { system: "Nervous and cognitive", effect: "Memory and executive function deficits [r3]; possible neuropathy" },
-      { system: "Psychological", effect: "Anxiety, depression and post-traumatic stress symptoms [r4,r5,r6]" },
-      { system: "Cardiorespiratory", effect: "Deconditioning; ARDS survivors walked a median 76% of predicted distance at 5 years [r8]" },
-      { system: "Social and occupational", effect: "Delayed return to work and job change [r7]" },
+      { system: "Nervous and cognitive", effect: "Memory and executive function deficits [r5]; possible neuropathy" },
+      { system: "Psychological", effect: "Anxiety, depression and post-traumatic stress symptoms [r6,r7,r8]" },
+      { system: "Cardiorespiratory", effect: "Deconditioning; ARDS survivors walked a median 76% of predicted distance at 5 years [r10]" },
+      { system: "Social and occupational", effect: "Delayed return to work and job change [r4]" },
       { system: "Endocrine and nutritional", effect: "Weight and muscle loss, poor appetite and altered sleep often slow recovery" }
     ]
   },
@@ -98,19 +98,19 @@ export default {
   grading: null,
 
   timeframes: {
-    summary: "Recovery runs over months to years and differs between people. Early gains are common, but some problems persist at a year or longer [r2,r8].",
+    summary: "Recovery runs over months to years and differs between people. Early gains are common, but some problems persist at a year or longer [r1,r10].",
     healing: [
       { phase: "ICU and ward", startDay: 0, endDay: 30, description: "Illness, organ support, delirium and early mobilisation (typical range; varies widely)" },
-      { phase: "Early discharge", startDay: 30, endDay: 120, description: "Home or inpatient rehabilitation; first screening from 2–4 weeks after discharge [r9]" },
-      { phase: "Community recovery", startDay: 90, endDay: 365, description: "Progressive exercise, cognitive and psychological support; problems often persist at 12 months [r2]" },
-      { phase: "Long-term", startDay: 365, endDay: 1825, description: "Some survivors have lasting limits up to 5 years [r8]" }
+      { phase: "Early discharge", startDay: 30, endDay: 120, description: "Home or inpatient rehabilitation; first screening from 2–4 weeks after discharge [r2]" },
+      { phase: "Community recovery", startDay: 90, endDay: 365, description: "Progressive exercise, cognitive and psychological support; problems often persist at 12 months [r1]" },
+      { phase: "Long-term", startDay: 365, endDay: 1825, description: "Some survivors have lasting limits up to 5 years [r10]" }
     ],
     milestones: [
-      { label: "First follow-up screen", day: 45, note: "Aim for 2–4 weeks after discharge [r9]" },
-      { label: "3-month review", day: 90, note: "64% still had at least one PICS problem in one cohort [r2]" },
-      { label: "12-month review", day: 365, note: "56% still had at least one problem [r2]" }
+      { label: "First follow-up screen", day: 45, note: "Aim for 2–4 weeks after discharge [r2]" },
+      { label: "3-month review", day: 90, note: "64% still had at least one PICS problem in one cohort [r1]" },
+      { label: "12-month review", day: 365, note: "56% still had at least one problem [r1]" }
     ],
-    returnToSport: "Return to activity, work and driving is individual and staged. Among previously employed survivors, 60% had returned to work by 12 months [r7]. Follow local licensing rules for driving, especially with cognitive impairment, seizures or visual changes."
+    returnToSport: "Return to activity, work and driving is individual and staged. Among previously employed survivors, 60% had returned to work by 12 months [r4]. Follow local licensing rules for driving, especially with cognitive impairment, seizures or visual changes."
   },
 
   clinicalPresentation: {
@@ -120,7 +120,7 @@ export default {
 
   assessment: {
     subjective: [
-      "Function, work and activity before the illness, to compare now against then [r9]",
+      "Function, work and activity before the illness, to compare now against then [r2]",
       "ICU story: length of stay, ventilation, delirium, sepsis, ARDS, tracheostomy, operations and complications",
       "Fatigue, breathlessness, pain, sleep and falls",
       "Memory, concentration, mood, nightmares, and family concerns",
@@ -134,17 +134,17 @@ export default {
     neuro: ["Sensation, reflexes and foot and wrist strength to detect neuropathy, including compression nerve injury after proning", "Cognitive screen and orientation"],
     functional: ["6-minute walk test with SpO2, heart rate and symptoms", "Short Physical Performance Battery or gait speed", "Timed Up and Go", "Activities of daily living and stairs"],
     specialTests: [
-      { name: "Montreal Cognitive Assessment (MoCA)", purpose: "Screen for cognitive impairment", procedure: "Standardised brief test of memory, attention and executive function.", positive: "Score below the accepted cut-off for the version used; refer for fuller assessment.", refs: ["r9"] },
-      { name: "Hospital Anxiety and Depression Scale (HADS)", purpose: "Screen for anxiety and depression", procedure: "Self-report questionnaire with anxiety and depression subscales.", positive: "A subscale score of 8 or more was the threshold used in pooled prevalence studies.", refs: ["r4", "r5"] },
-      { name: "Impact of Event Scale-Revised (IES-R)", purpose: "Screen for post-traumatic stress symptoms", procedure: "Self-report questionnaire about the ICU experience.", positive: "Raised score; refer for psychological assessment and ask about safety.", refs: ["r9"] },
-      { name: "6-minute walk test", purpose: "Exercise capacity and desaturation", procedure: "Walk as far as possible in 6 minutes along a measured course, with rests allowed.", positive: "Distance below predicted or below the person's baseline, or desaturation.", refs: ["r9"] }
+      { name: "Montreal Cognitive Assessment (MoCA)", purpose: "Screen for cognitive impairment", procedure: "Standardised brief test of memory, attention and executive function.", positive: "Score below the accepted cut-off for the version used; refer for fuller assessment.", refs: ["r2"] },
+      { name: "Hospital Anxiety and Depression Scale (HADS)", purpose: "Screen for anxiety and depression", procedure: "Self-report questionnaire with anxiety and depression subscales.", positive: "A subscale score of 8 or more was the threshold used in pooled prevalence studies.", refs: ["r6", "r7"] },
+      { name: "Impact of Event Scale-Revised (IES-R)", purpose: "Screen for post-traumatic stress symptoms", procedure: "Self-report questionnaire about the ICU experience.", positive: "Raised score; refer for psychological assessment and ask about safety.", refs: ["r2"] },
+      { name: "6-minute walk test", purpose: "Exercise capacity and desaturation", procedure: "Walk as far as possible in 6 minutes along a measured course, with rests allowed.", positive: "Distance below predicted or below the person's baseline, or desaturation.", refs: ["r2"] }
     ],
     clinicalRules: [],
     outcomeMeasures: [
-      { name: "EQ-5D-5L", use: "Health-related quality of life and physical function [r9]" },
-      { name: "6-minute walk distance", use: "Exercise capacity over time [r9]" },
+      { name: "EQ-5D-5L", use: "Health-related quality of life and physical function [r2]" },
+      { name: "6-minute walk distance", use: "Exercise capacity over time [r2]" },
       { name: "Hand grip and MRC sum score", use: "Strength change" },
-      { name: "Return to work or usual roles", use: "Participation [r7]" }
+      { name: "Return to work or usual roles", use: "Participation [r4]" }
     ],
     imaging: [
       { modality: "Chest X-ray or CT", indication: "Persistent breathlessness, hypoxaemia or new chest signs, as ordered by medical staff", findings: "Residual lung disease, effusion or infection" },
@@ -173,15 +173,15 @@ export default {
   management: {
     principles: "Screen early and repeatedly, compare with life before ICU, set goals with the person and family, and coordinate medicine, physiotherapy, occupational therapy, psychology, speech pathology, dietetics and general practice. Exercise is one part of the plan.",
     medical: [
-      { name: "Follow-up clinic or coordinated GP review", description: "Review medicines, breathing, heart, pain, sleep, mood and nutrition. A nurse-led follow-up programme did not improve quality of life at 12 months in a UK trial [r15]; psychology-focused follow-up showed little or no effect on patient depression or PTSD, with low certainty [r16].", evidence: "limited", recommendation: "consider", refs: ["r15", "r16"] },
-      { name: "Screening for cognition, mood and physical function", description: "Serial assessment from 2–4 weeks after discharge for those at high risk, with referral from results [r9].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r9"] },
-      { name: "ICU diaries", description: "A diary given during recovery reduced new post-traumatic stress disorder (5% versus 13% at 3 months) in a trial of 352 patients [r12].", evidence: "moderate", recommendation: "consider", refs: ["r12", "r6"] },
-      { name: "Reducing delirium and deep sedation in ICU", description: "Minimise sedation, assess delirium and support sleep, following ICU guidelines [r11].", evidence: "moderate", recommendation: "recommended", refs: ["r11"] }
+      { name: "Follow-up clinic or coordinated GP review", description: "Review medicines, breathing, heart, pain, sleep, mood and nutrition. A nurse-led follow-up programme did not improve quality of life at 12 months in a UK trial [r11]; psychology-focused follow-up showed little or no effect on patient depression or PTSD, with low certainty [r12].", evidence: "limited", recommendation: "consider", refs: ["r11", "r12"] },
+      { name: "Screening for cognition, mood and physical function", description: "Serial assessment from 2–4 weeks after discharge for those at high risk, with referral from results [r2].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r2"] },
+      { name: "ICU diaries", description: "A diary given during recovery reduced new post-traumatic stress disorder (5% versus 13% at 3 months) in a trial of 352 patients [r13].", evidence: "moderate", recommendation: "consider", refs: ["r13", "r8"] },
+      { name: "Reducing delirium and deep sedation in ICU", description: "Minimise sedation, assess delirium and support sleep, following ICU guidelines [r14].", evidence: "moderate", recommendation: "recommended", refs: ["r14"] }
     ],
     physio: [
-      { name: "Enhanced mobilisation and rehabilitation in ICU", description: "A 2025 guideline update conditionally recommends enhanced mobilisation or rehabilitation over usual care in adults in ICU [r17]. Use local safety criteria: a large trial of increased early mobilisation during ventilation found no gain in days alive out of hospital and more adverse events [r18].", evidence: "moderate", recommendation: "consider", refs: ["r17", "r18"] },
-      { name: "Exercise rehabilitation after ICU discharge", description: "Individualised strength, aerobic and functional training. A Cochrane review of six trials could not determine an overall effect on exercise capacity or quality of life (very low quality evidence) [r13].", evidence: "very-limited", recommendation: "consider", refs: ["r13"] },
-      { name: "Increased ward therapy after ICU", description: "Two to three times more therapy on the ward with information and goal setting did not improve mobility or quality of life at 3 months, though satisfaction rose [r14].", evidence: "moderate", recommendation: "consider", refs: ["r14"] },
+      { name: "Enhanced mobilisation and rehabilitation in ICU", description: "A 2025 guideline update conditionally recommends enhanced mobilisation or rehabilitation over usual care in adults in ICU [r15]. Use local safety criteria: a large trial of increased early mobilisation during ventilation found no gain in days alive out of hospital and more adverse events [r16].", evidence: "moderate", recommendation: "consider", refs: ["r15", "r16"] },
+      { name: "Exercise rehabilitation after ICU discharge", description: "Individualised strength, aerobic and functional training. A Cochrane review of six trials could not determine an overall effect on exercise capacity or quality of life (very low quality evidence) [r17].", evidence: "very-limited", recommendation: "consider", refs: ["r17"] },
+      { name: "Increased ward therapy after ICU", description: "Two to three times more therapy on the ward with information and goal setting did not improve mobility or quality of life at 3 months, though satisfaction rose [r18].", evidence: "moderate", recommendation: "consider", refs: ["r18"] },
       { name: "Education and pacing", description: "Explain PICS, normalise common symptoms, pace activity and plan for good and bad days.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Breathing and inspiratory muscle training", description: "For breathlessness or weak inspiratory muscles when assessed; evidence in post-ICU survivors was not reviewed for this page.", evidence: "expert-opinion", recommendation: "consider", refs: [] }
     ],
@@ -247,9 +247,9 @@ export default {
   },
 
   returnToSport: { criteria: ["Tolerates daily activities and planned exercise without setbacks", "Cognition, mood and physical tolerance suit the task", "Medical clearance for driving, high-risk work or vigorous sport where relevant"], tests: ["6-minute walk", "Sit-to-stand repetitions", "Grip strength", "MoCA and HADS repeat"] },
-  prognosis: "Many people improve, but problems persist for a substantial proportion. At 12 months, 56% of survivors in one cohort had at least one PICS problem [r2]. Five years after ARDS, median 6-minute walk distance was 436 m, 76% of predicted, although lung function was near normal [r8]. Return to work rises over time but many experience job loss or change [r7].",
-  prevention: ["Manage pain first and keep sedation light where safe, assess delirium, support sleep and mobilise early with safety criteria [r11,r17]", "Offer an ICU diary where the unit provides one [r12]", "Involve family and plan follow-up before discharge"],
-  clinicalPearls: ["Ask what the person could do before ICU; the comparison is the clinical anchor [r9].", "A normal chest X-ray does not mean normal exercise tolerance or cognition.", "Short instructions, written plans and a family member help when memory is affected.", "Watch for voice change, stridor or swallow problems after tracheostomy or long intubation."],
+  prognosis: "Many people improve, but problems persist for a substantial proportion. At 12 months, 56% of survivors in one cohort had at least one PICS problem [r1]. Five years after ARDS, median 6-minute walk distance was 436 m, 76% of predicted, although lung function was near normal [r10]. Return to work rises over time but many experience job loss or change [r4].",
+  prevention: ["Manage pain first and keep sedation light where safe, assess delirium, support sleep and mobilise early with safety criteria [r14,r15]", "Offer an ICU diary where the unit provides one [r13]", "Involve family and plan follow-up before discharge"],
+  clinicalPearls: ["Ask what the person could do before ICU; the comparison is the clinical anchor [r2].", "A normal chest X-ray does not mean normal exercise tolerance or cognition.", "Short instructions, written plans and a family member help when memory is affected.", "Watch for voice change, stridor or swallow problems after tracheostomy or long intubation."],
   related: ["icu-acquired-weakness", "delirium", "mechanical-ventilation-weaning", "sepsis", "acute-respiratory-distress-syndrome", "hospital-associated-deconditioning"],
 
   safety: {
@@ -273,24 +273,24 @@ export default {
   },
 
   references: [
-    { id: "r1", citation: "Needham DM, Davidson J, Cohen H, et al. Improving long-term outcomes after discharge from intensive care unit: report from a stakeholders' conference. Crit Care Med. 2012;40(2):502-509.", pmid: "21946660", doi: "10.1097/CCM.0b013e318232da75", type: "consensus-statement", year: 2012 },
-    { id: "r2", citation: "Marra A, Pandharipande PP, Girard TD, et al. Co-occurrence of post-intensive care syndrome problems among 406 survivors of critical illness. Crit Care Med. 2018;46(9):1393-1401.", pmid: "29787415", doi: "10.1097/CCM.0000000000003218", type: "cohort", year: 2018 },
-    { id: "r3", citation: "Pandharipande PP, Girard TD, Jackson JC, et al. Long-term cognitive impairment after critical illness. N Engl J Med. 2013;369(14):1306-1316.", pmid: "24088092", doi: "10.1056/NEJMoa1301372", type: "cohort", year: 2013 },
-    { id: "r4", citation: "Rabiee A, Nikayin S, Hashem MD, et al. Depressive symptoms after critical illness: a systematic review and meta-analysis. Crit Care Med. 2016;44(9):1744-1753.", pmid: "27153046", doi: "10.1097/CCM.0000000000001811", type: "meta-analysis", year: 2016 },
-    { id: "r5", citation: "Nikayin S, Rabiee A, Hashem MD, et al. Anxiety symptoms in survivors of critical illness: a systematic review and meta-analysis. Gen Hosp Psychiatry. 2016;43:23-29.", pmid: "27796253", doi: "10.1016/j.genhosppsych.2016.08.005", type: "meta-analysis", year: 2016 },
-    { id: "r6", citation: "Parker AM, Sricharoenchai T, Raparla S, et al. Posttraumatic stress disorder in critical illness survivors: a metaanalysis. Crit Care Med. 2015;43(5):1121-1129.", pmid: "25654178", doi: "10.1097/CCM.0000000000000882", type: "meta-analysis", year: 2015 },
-    { id: "r7", citation: "Kamdar BB, Suri R, Suchyta MR, et al. Return to work after critical illness: a systematic review and meta-analysis. Thorax. 2020;75(1):17-27.", pmid: "31704795", doi: "10.1136/thoraxjnl-2019-213803", type: "meta-analysis", year: 2020 },
-    { id: "r8", citation: "Herridge MS, Tansey CM, Matté A, et al. Functional disability 5 years after acute respiratory distress syndrome. N Engl J Med. 2011;364(14):1293-1304.", pmid: "21470008", doi: "10.1056/NEJMoa1011802", type: "cohort", year: 2011 },
-    { id: "r9", citation: "Mikkelsen ME, Still M, Anderson BJ, et al. Society of Critical Care Medicine's international consensus conference on prediction and identification of long-term impairments after critical illness. Crit Care Med. 2020;48(11):1670-1679.", pmid: "32947467", doi: "10.1097/CCM.0000000000004586", type: "consensus-statement", year: 2020 },
-    { id: "r10", citation: "Puthucheary ZA, Rawal J, McPhail M, et al. Acute skeletal muscle wasting in critical illness. JAMA. 2013;310(15):1591-1600.", pmid: "24108501", doi: "10.1001/jama.2013.278481", type: "cohort", year: 2013 },
-    { id: "r11", citation: "Devlin JW, Skrobik Y, Gélinas C, et al. Clinical practice guidelines for the prevention and management of pain, agitation/sedation, delirium, immobility, and sleep disruption in adult patients in the ICU. Crit Care Med. 2018;46(9):e825-e873.", pmid: "30113379", doi: "10.1097/CCM.0000000000003299", type: "clinical-practice-guideline", year: 2018 },
-    { id: "r12", citation: "Jones C, Bäckman C, Capuzzo M, et al. Intensive care diaries reduce new onset post traumatic stress disorder following critical illness: a randomised, controlled trial. Crit Care. 2010;14(5):R168.", pmid: "20843344", doi: "10.1186/cc9260", type: "rct", year: 2010 },
-    { id: "r13", citation: "Connolly B, Salisbury L, O'Neill B, et al. Exercise rehabilitation following intensive care unit discharge for recovery from critical illness. Cochrane Database Syst Rev. 2015;2015(6):CD008632.", pmid: "26098746", doi: "10.1002/14651858.CD008632.pub2", type: "systematic-review", year: 2015 },
-    { id: "r14", citation: "Walsh TS, Salisbury LG, Merriweather JL, et al. Increased hospital-based physical rehabilitation and information provision after intensive care unit discharge: the RECOVER randomized clinical trial. JAMA Intern Med. 2015;175(6):901-910.", pmid: "25867659", doi: "10.1001/jamainternmed.2015.0822", type: "rct", year: 2015 },
-    { id: "r15", citation: "Cuthbertson BH, Rattray J, Campbell MK, et al. The PRaCTICaL study of nurse led, intensive care follow-up programmes for improving long term outcomes from critical illness: a pragmatic randomised controlled trial. BMJ. 2009;339:b3723.", pmid: "19837741", doi: "10.1136/bmj.b3723", type: "rct", year: 2009 },
-    { id: "r16", citation: "Yoshihiro S, Taito S, Yamauchi K, et al. Follow-up focused on psychological intervention initiated after intensive care unit in adult patients and informal caregivers: a systematic review and meta-analysis. PeerJ. 2023;11:e15260.", pmid: "37312876", doi: "10.7717/peerj.15260", type: "meta-analysis", year: 2023 },
-    { id: "r17", citation: "Lewis K, Balas MC, Stollings JL, et al. A focused update to the clinical practice guidelines for the prevention and management of pain, anxiety, agitation/sedation, delirium, immobility, and sleep disruption in adult patients in the ICU. Crit Care Med. 2025;53(3):e711-e727.", pmid: "39982143", doi: "10.1097/CCM.0000000000006574", type: "clinical-practice-guideline", year: 2025 },
-    { id: "r18", citation: "TEAM Study Investigators and the ANZICS Clinical Trials Group, Hodgson CL, Bailey M, et al. Early active mobilization during mechanical ventilation in the ICU. N Engl J Med. 2022;387(19):1747-1758.", pmid: "36286256", doi: "10.1056/NEJMoa2209083", type: "rct", year: 2022 }
+    { id: "r1", citation: "Marra A, Pandharipande PP, Girard TD, et al. Co-occurrence of post-intensive care syndrome problems among 406 survivors of critical illness. Crit Care Med. 2018;46(9):1393-1401.", pmid: "29787415", doi: "10.1097/CCM.0000000000003218", type: "cohort", year: 2018 },
+    { id: "r2", citation: "Mikkelsen ME, Still M, Anderson BJ, et al. Society of Critical Care Medicine's international consensus conference on prediction and identification of long-term impairments after critical illness. Crit Care Med. 2020;48(11):1670-1679.", pmid: "32947467", doi: "10.1097/CCM.0000000000004586", type: "consensus-statement", year: 2020 },
+    { id: "r3", citation: "Needham DM, Davidson J, Cohen H, et al. Improving long-term outcomes after discharge from intensive care unit: report from a stakeholders' conference. Crit Care Med. 2012;40(2):502-509.", pmid: "21946660", doi: "10.1097/CCM.0b013e318232da75", type: "consensus-statement", year: 2012 },
+    { id: "r4", citation: "Kamdar BB, Suri R, Suchyta MR, et al. Return to work after critical illness: a systematic review and meta-analysis. Thorax. 2020;75(1):17-27.", pmid: "31704795", doi: "10.1136/thoraxjnl-2019-213803", type: "meta-analysis", year: 2020 },
+    { id: "r5", citation: "Pandharipande PP, Girard TD, Jackson JC, et al. Long-term cognitive impairment after critical illness. N Engl J Med. 2013;369(14):1306-1316.", pmid: "24088092", doi: "10.1056/NEJMoa1301372", type: "cohort", year: 2013 },
+    { id: "r6", citation: "Rabiee A, Nikayin S, Hashem MD, et al. Depressive symptoms after critical illness: a systematic review and meta-analysis. Crit Care Med. 2016;44(9):1744-1753.", pmid: "27153046", doi: "10.1097/CCM.0000000000001811", type: "meta-analysis", year: 2016 },
+    { id: "r7", citation: "Nikayin S, Rabiee A, Hashem MD, et al. Anxiety symptoms in survivors of critical illness: a systematic review and meta-analysis. Gen Hosp Psychiatry. 2016;43:23-29.", pmid: "27796253", doi: "10.1016/j.genhosppsych.2016.08.005", type: "meta-analysis", year: 2016 },
+    { id: "r8", citation: "Parker AM, Sricharoenchai T, Raparla S, et al. Posttraumatic stress disorder in critical illness survivors: a metaanalysis. Crit Care Med. 2015;43(5):1121-1129.", pmid: "25654178", doi: "10.1097/CCM.0000000000000882", type: "meta-analysis", year: 2015 },
+    { id: "r9", citation: "Puthucheary ZA, Rawal J, McPhail M, et al. Acute skeletal muscle wasting in critical illness. JAMA. 2013;310(15):1591-1600.", pmid: "24108501", doi: "10.1001/jama.2013.278481", type: "cohort", year: 2013 },
+    { id: "r10", citation: "Herridge MS, Tansey CM, Matté A, et al. Functional disability 5 years after acute respiratory distress syndrome. N Engl J Med. 2011;364(14):1293-1304.", pmid: "21470008", doi: "10.1056/NEJMoa1011802", type: "cohort", year: 2011 },
+    { id: "r11", citation: "Cuthbertson BH, Rattray J, Campbell MK, et al. The PRaCTICaL study of nurse led, intensive care follow-up programmes for improving long term outcomes from critical illness: a pragmatic randomised controlled trial. BMJ. 2009;339:b3723.", pmid: "19837741", doi: "10.1136/bmj.b3723", type: "rct", year: 2009 },
+    { id: "r12", citation: "Yoshihiro S, Taito S, Yamauchi K, et al. Follow-up focused on psychological intervention initiated after intensive care unit in adult patients and informal caregivers: a systematic review and meta-analysis. PeerJ. 2023;11:e15260.", pmid: "37312876", doi: "10.7717/peerj.15260", type: "meta-analysis", year: 2023 },
+    { id: "r13", citation: "Jones C, Bäckman C, Capuzzo M, et al. Intensive care diaries reduce new onset post traumatic stress disorder following critical illness: a randomised, controlled trial. Crit Care. 2010;14(5):R168.", pmid: "20843344", doi: "10.1186/cc9260", type: "rct", year: 2010 },
+    { id: "r14", citation: "Devlin JW, Skrobik Y, Gélinas C, et al. Clinical practice guidelines for the prevention and management of pain, agitation/sedation, delirium, immobility, and sleep disruption in adult patients in the ICU. Crit Care Med. 2018;46(9):e825-e873.", pmid: "30113379", doi: "10.1097/CCM.0000000000003299", type: "clinical-practice-guideline", year: 2018 },
+    { id: "r15", citation: "Lewis K, Balas MC, Stollings JL, et al. A focused update to the clinical practice guidelines for the prevention and management of pain, anxiety, agitation/sedation, delirium, immobility, and sleep disruption in adult patients in the ICU. Crit Care Med. 2025;53(3):e711-e727.", pmid: "39982143", doi: "10.1097/CCM.0000000000006574", type: "clinical-practice-guideline", year: 2025 },
+    { id: "r16", citation: "TEAM Study Investigators and the ANZICS Clinical Trials Group, Hodgson CL, Bailey M, et al. Early active mobilization during mechanical ventilation in the ICU. N Engl J Med. 2022;387(19):1747-1758.", pmid: "36286256", doi: "10.1056/NEJMoa2209083", type: "rct", year: 2022 },
+    { id: "r17", citation: "Connolly B, Salisbury L, O'Neill B, et al. Exercise rehabilitation following intensive care unit discharge for recovery from critical illness. Cochrane Database Syst Rev. 2015;2015(6):CD008632.", pmid: "26098746", doi: "10.1002/14651858.CD008632.pub2", type: "systematic-review", year: 2015 },
+    { id: "r18", citation: "Walsh TS, Salisbury LG, Merriweather JL, et al. Increased hospital-based physical rehabilitation and information provision after intensive care unit discharge: the RECOVER randomized clinical trial. JAMA Intern Med. 2015;175(6):901-910.", pmid: "25867659", doi: "10.1001/jamainternmed.2015.0822", type: "rct", year: 2015 }
   ],
 
   animation: {

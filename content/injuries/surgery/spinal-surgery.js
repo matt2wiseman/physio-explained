@@ -158,10 +158,14 @@ export default {
     { name: "Peripheral nerve injury from positioning", id: "peripheral-nerve-injury", distinguishing: "Single-nerve pattern, such as ulnar or fibular, rather than a root." }
   ],
   redFlags: [
-    "New or worsening limb weakness, saddle numbness, bladder or bowel change: emergency; call the surgical team or rapid response now",
+    "New or worsening limb weakness, saddle numbness, bladder or bowel change (including new inability to pass urine or new incontinence): emergency; call the surgical team or rapid response now",
+    "Severe or rapidly rising back, neck, arm or leg pain, especially with new numbness: possible epidural haematoma; urgent surgical call without waiting for weakness",
     "After neck surgery: neck swelling, stridor, voice change or breathing or swallowing difficulty: emergency airway call. In a small series, neurological deterioration from epidural haematoma began 2–19 hours after anterior cervical surgery [r7]",
-    "Headache worse sitting or standing, with nausea, or clear fluid from the wound: suspect cerebrospinal fluid leak; lie flat and tell the surgeon",
-    "Fever, increasing wound pain, redness or discharge: possible infection; same-day surgical review",
+    "Headache worse sitting or standing, with nausea, or clear fluid or a soft swelling at the wound: suspect cerebrospinal fluid leak; after lumbar surgery lie flat (after neck or thoracic surgery position as the surgeon orders) and tell the surgeon",
+    "Fever with severe headache, neck stiffness, light sensitivity or new confusion: possible meningitis, especially with a leak; emergency medical review",
+    "Fever, increasing wound pain, redness or discharge, or new worsening spinal pain weeks later: possible wound or deep (disc space or implant) infection; same-day surgical review",
+    "After an anterior or side approach to the lumbar spine: a cold, pale or pulseless leg, or increasing abdominal pain or swelling: emergency surgical call",
+    "New blurred vision or loss of vision after surgery done face down: emergency medical call",
     "Calf swelling, chest pain or sudden breathlessness: possible clot; urgent medical response"
   ],
 
@@ -196,7 +200,7 @@ export default {
         name: "Hospital",
         timeframe: "Days 0–3",
         goals: ["Stable neurology", "Safe transfers and walking", "Clear chest and circulation"],
-        precautions: ["Check orders: brace, flat bed rest, drain, lifting limits", "Do not mobilise with a new deficit, positional headache or unstable observations", "Do not move a drain or lift the person under the arms"],
+        precautions: ["Check orders: brace, flat bed rest, drain, lifting limits", "Dural tear: follow the surgeon's position and activity orders; avoid slump and straining until cleared", "Do not mobilise with a new deficit, positional headache or unstable observations", "Do not move a drain or lift the person under the arms"],
         exercises: [
           { name: "Ankle pumps and deep breathing", dosage: "10 of each hourly when awake", figure: { pose: "ex-bed-ankle-pump", view: "lateral" } },
           { name: "Log roll to sit", dosage: "Practise at each transfer", cues: "Shoulders and pelvis move together", figure: { pose: "ex-bed-roll", view: "lateral", props: ["hospital-bed"] } },
@@ -212,8 +216,8 @@ export default {
         precautions: ["Surgeon's lifting and movement limits, especially after fusion", "Report wound change, fever or new symptoms"],
         exercises: [
           { name: "Progressive walking", dosage: "Daily, adding about 5 min every few days" },
-          { name: "Gentle trunk control: bridge", dosage: "2 × 8–10, daily", cues: "Lift only as far as comfortable", figure: { pose: "ex-bridge", view: "lateral", props: ["mat"] } },
-          { name: "Sciatic nerve glide", dosage: "1–2 × 10, gentle, if the surgeon agrees", cues: "Symptoms should settle immediately", figure: { pose: "ex-slump-glide", view: "lateral", props: ["chair"] } },
+          { name: "Gentle trunk control: bridge", dosage: "2 × 8–10, daily", cues: "Lift only as far as comfortable; after fusion, only if the surgeon allows", figure: { pose: "ex-bridge", view: "lateral", props: ["mat"] } },
+          { name: "Sciatic nerve glide", dosage: "1–2 × 10, gentle, if the surgeon agrees", cues: "Symptoms should settle immediately; omit after a dural tear until the surgeon clears it", figure: { pose: "ex-slump-glide", view: "lateral", props: ["chair"] } },
           { name: "Calf raises", dosage: "2–3 × 10", figure: { pose: "ex-calf-raise", view: "lateral" } }
         ],
         progressionCriteria: ["Wound healed", "Walking tolerance rising", "No new neurological signs; surgeon review where planned"]
@@ -274,8 +278,8 @@ export default {
     ],
     stopCriteria: [
       "New weakness, numbness, saddle or bladder change: stop and call the surgeon or rapid response immediately (clinical convention; follow local policy)",
-      "Breathing difficulty, stridor or expanding neck swelling: emergency call (clinical convention; follow local policy)",
-      "Positional headache or clear wound leakage: lie the person flat and inform the surgeon (clinical convention; follow local policy)",
+      "Breathing difficulty, stridor or expanding neck swelling: emergency call; keep the person sitting up, not lying flat (clinical convention; follow local policy)",
+      "Positional headache or clear wound leakage: stop; after lumbar surgery lie the person flat (otherwise follow surgical orders) and inform the surgeon (clinical convention; follow local policy)",
       "Chest pain, sudden breathlessness, syncope or marked drop in blood pressure or SpO2: stop and escalate (clinical convention; follow local policy)",
       "Wound dehiscence or sudden large drain output: cover and report (clinical convention; follow local policy)"
     ],

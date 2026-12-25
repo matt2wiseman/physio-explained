@@ -12,19 +12,19 @@ export default {
   urgency: "emergency",
   summary: "Sudden inflammatory injury of both lungs causing severe hypoxaemia and stiff, fluid-filled alveoli, usually after pneumonia or sepsis. Care is intensive-care based: lung protection, proning and later rehabilitation.",
   keyFacts: [
-    { label: "Key test", value: "Clinical diagnosis: acute, bilateral lung opacities with hypoxaemia not explained by heart failure or fluid overload alone" },
+    { label: "Key test", value: "Clinical diagnosis: onset within 1 week, bilateral opacities and hypoxaemia (PaO2/FiO2 ≤300, or SpO2/FiO2 ≤315 with SpO2 ≤97%) not mainly due to heart failure or fluid overload [r4]" },
     { label: "Incidence", value: "10.4% of ICU admissions in a 50-country cohort [r1]" },
-    { label: "Ventilation", value: "Low tidal volume, 4–8 mL/kg predicted body weight [r2]" },
+    { label: "Ventilation", value: "4–8 mL/kg predicted body weight [r2]; plateau pressure 30 cmH2O or less in the landmark trial [r6]" },
     { label: "Proning", value: "Recommended when PaO2/FiO2 is below 150 mmHg despite optimised ventilation [r2]" },
     { label: "Typical recovery", value: "Physical limitation can persist for 5 years even when lung function is near normal [r3]" }
   ],
-  overview: "Acute respiratory distress syndrome (ARDS) is an acute, diffuse, inflammatory lung injury. The alveolar–capillary barrier leaks, alveoli flood and collapse, and the lung becomes stiff and hypoxaemic. A 2024 global definition extends the earlier Berlin definition to people on high-flow nasal oxygen of at least 30 L/min, allows SpO2/FiO2 where blood gases are unavailable, and accepts ultrasound for imaging [r4].\n\nARDS is common in intensive care and often missed. In the LUNG SAFE cohort it accounted for 10.4% of ICU admissions and 23.4% of patients needing mechanical ventilation, and clinicians recognised only about half of mild cases [r1].\n\nPhysiotherapy sits inside an intensive care team: supporting positioning and proning, deciding when secretion clearance is truly needed without derecruiting the lung, screening for safe activity, and following the person through ward and community recovery.",
+  overview: "Acute respiratory distress syndrome (ARDS) is an acute, diffuse, inflammatory lung injury. The alveolar–capillary barrier leaks, alveoli flood and collapse, and the lung becomes stiff and hypoxaemic. A 2024 global definition extends the earlier Berlin definition to people on high-flow nasal oxygen of at least 30 L/min, allows SpO2/FiO2 in place of blood gases when SpO2 is 97% or less, and accepts ultrasound for imaging [r4].\n\nARDS is common in intensive care and often missed. In the LUNG SAFE cohort it accounted for 10.4% of ICU admissions and 23.4% of patients needing mechanical ventilation, and clinicians recognised only about half of mild cases [r1].\n\nPhysiotherapy sits inside an intensive care team: supporting positioning and proning, deciding when secretion clearance is truly needed without derecruiting the lung, screening for safe activity, and following the person through ward and community recovery.",
 
   epidemiology: {
     text: "In LUNG SAFE, 30.0% of ARDS was mild, 46.6% moderate and 23.4% severe by the Berlin bands. Hospital mortality was 34.9%, 40.3% and 46.1% respectively [r1]. In the dataset used to build the Berlin definition, mortality was 27%, 32% and 45% across the same bands [r5].",
     riskFactors: {
       intrinsic: [
-        "Older age, linked with slower physical recovery among survivors [r3]",
+        "Older age (among survivors, also linked with slower physical recovery [r3])",
         "Heavy alcohol use and chronic disease are commonly described (clinical convention)"
       ],
       extrinsic: [
@@ -88,13 +88,13 @@ export default {
       { system: "Cardiovascular", effect: "Positive pressure ventilation and sedation can lower blood pressure; pulmonary hypertension strains the right heart" },
       { system: "Neurological and psychological", effect: "Delirium, sleep disruption and later psychological problems in survivors and caregivers [r3]" },
       { system: "Musculoskeletal", effect: "Weakness and joint stiffness limit mobility and function" },
-      { system: "Skin and nerves", effect: "Pressure injury, and nerve injury from poor positioning, particularly when prone [r8]" },
+      { system: "Skin and nerves", effect: "Pressure injury, more common with prone positioning [r8]; nerve injury from poor positioning (clinical observation)" },
       { system: "Renal and metabolic", effect: "Sepsis and fluid balance affect the kidneys; catabolism accelerates muscle loss" }
     ]
   },
 
   grading: {
-    system: "Berlin severity bands (PaO2/FiO2, mmHg) with PEEP or CPAP of at least 5 cmH2O; the global definition also allows SpO2/FiO2",
+    system: "Berlin severity bands (PaO2/FiO2, mmHg) with PEEP or CPAP of at least 5 cmH2O; for intubated people the global definition also allows SpO2/FiO2 when SpO2 is 97% or less: mild above 235 to 315, moderate above 148 to 235, severe 148 or less [r4]",
     grades: [
       { grade: "Mild", description: "PaO2/FiO2 above 200 to 300 [r5]", prognosis: "Hospital mortality 34.9% in LUNG SAFE [r1]" },
       { grade: "Moderate", description: "Above 100 to 200 [r5]", prognosis: "40.3% [r1]" },
@@ -169,7 +169,7 @@ export default {
     principles: "Treat the cause, protect the lung from the ventilator, keep fluid balance lean where haemodynamics allow, and begin safe rehabilitation as early as physiology permits. Physiotherapy decisions are made with the ICU team and repeated at least daily, because stability changes quickly. Do not chase oxygen numbers with manoeuvres that lose end-expiratory lung volume.",
     medical: [
       { name: "Low tidal volume ventilation with limited plateau pressure", description: "4–8 mL/kg predicted body weight [r2]. The landmark trial compared 6 with 12 mL/kg and plateau pressure of 30 cmH2O or less, lowering mortality (31.0% vs 39.8%) [r6]. Physiotherapy must not override these settings.", evidence: "strong", recommendation: "recommended", refs: ["r6", "r2"] },
-      { name: "Prone positioning", description: "For moderate to severe ARDS with PaO2/FiO2 below 150 despite optimised ventilation [r2]. Sessions of at least 16 hours reduced 28-day mortality from 32.8% to 16.0% in severe ARDS [r10].", evidence: "strong", recommendation: "recommended", refs: ["r2", "r10"] },
+      { name: "Prone positioning", description: "For moderate to severe ARDS with PaO2/FiO2 below 150 despite optimised ventilation [r2]. Sessions of at least 16 hours reduced 28-day mortality from 32.8% to 16.0% in a trial of severe ARDS (PaO2/FiO2 below 150 with FiO2 at least 0.6) [r10].", evidence: "strong", recommendation: "recommended", refs: ["r2", "r10"] },
       { name: "Higher PEEP without recruitment manoeuvres", description: "The ATS suggests higher rather than lower PEEP in moderate to severe disease [r11]; the ESICM could not recommend for or against [r2].", evidence: "conflicting", recommendation: "consider", refs: ["r2", "r11"] },
       { name: "Prolonged high-pressure recruitment manoeuvres", description: "Both guidelines advise against them [r2,r11]. A strategy of recruitment plus PEEP titration increased mortality and pneumothorax [r7].", evidence: "moderate", recommendation: "not-recommended", refs: ["r2", "r11", "r7"] },
       { name: "Neuromuscular blockade", description: "The ATS suggests it in early severe ARDS [r11]; the ESICM advises against routine continuous infusion in non-COVID ARDS [r2]. It removes active movement and adds weakness concerns.", evidence: "conflicting", recommendation: "consider", refs: ["r2", "r11"] },
@@ -179,7 +179,7 @@ export default {
     ],
     physio: [
       { name: "Team-led positioning and proning support", description: "Help plan turns, protect airway and lines, pad pressure points and vary arm position. Prone care is linked with more pressure sores [r8].", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
-      { name: "Closed-circuit suction only when indicated", description: "Avoid ventilator disconnection, which lost far more lung volume than closed suction in a small physiological study [r13].", evidence: "limited", recommendation: "recommended", refs: ["r13"] },
+      { name: "Closed-circuit suction only when indicated", description: "Avoid ventilator disconnection, which lost far more lung volume than closed suction in a nine-patient physiological study; closed suction still lost some, so suction only when needed [r13].", evidence: "limited", recommendation: "recommended", refs: ["r13"] },
       { name: "Routine manual hyperinflation or percussion", description: "Not performed routinely: disconnection and large breaths risk derecruitment and barotrauma. Consider only for a specific secretion problem, after discussion with the intensivist.", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] },
       { name: "Safety-screened early activity", description: "Progress from passive care to sitting, standing and walking using daily criteria [r9]. Overview evidence shows short-term benefit of ICU rehabilitation in mixed critical illness [r14].", evidence: "moderate", recommendation: "recommended", refs: ["r9", "r14"] },
       { name: "Intensified mobilisation beyond usual care", description: "In 750 ventilated adults, more early active mobilisation did not add days alive out of hospital and caused more adverse events (9.2% vs 4.1%) [r15]. Dose to the person, not a target.", evidence: "moderate", recommendation: "not-recommended", refs: ["r15"] },
@@ -212,7 +212,7 @@ export default {
         name: "Waking and early mobilising",
         timeframe: "Improving ICU phase",
         goals: ["Sit on the edge of the bed", "Begin strengthening without desaturation"],
-        precautions: ["Secure airway and lines with enough staff", "Screen with traffic-light criteria each time [r9]"],
+        precautions: ["Secure airway and lines with enough staff", "Screen with traffic-light criteria each time [r9]", "Check line and ECMO cannula sites with the team before hip flexion or in-bed cycling (clinical convention; follow local policy)"],
         exercises: [
           { name: "Active-assisted limb exercise", dosage: "2 × 5–10 per movement, 1–2 times daily", cues: "Rest if respiratory rate climbs", figure: { pose: "ex-bed-ankle-pump", view: "lateral", props: ["hospital-bed"] } },
           { name: "In-bed cycling", dosage: "10–20 min at Borg 2–3 (0–10), as tolerated", figure: { pose: "ex-bed-cycle", view: "lateral", props: ["hospital-bed"] } },
@@ -262,7 +262,7 @@ export default {
     "Any circuit break costs lung volume; if you must disconnect, ask why and agree a plan first.",
     "After prone positioning, check shoulders, nerves and face; small injuries become long-term problems.",
     "A good day is not permission for a big one: increase one variable at a time.",
-    "Follow people beyond ICU; weakness, not lung function, often limits them [r3]."
+    "Follow people beyond ICU; exercise limitation can persist even when lung function is near normal [r3]."
   ],
   related: ["pneumonia", "sepsis", "icu-acquired-weakness", "mechanical-ventilation-weaning", "post-intensive-care-syndrome", "acute-respiratory-failure"],
 
@@ -273,6 +273,7 @@ export default {
       "Airway position and security; lines, drains, dialysis and ECMO cannulae; oxygen supply enough for the whole activity",
       "Recent chest imaging for pneumothorax or effusion, and whether an air leak is present",
       "Sedation score, delirium screen, pain, DVT status, platelets and anticoagulation, glucose",
+      "Pulse oximetry can miss hypoxaemia, particularly in darker skin and in shock; check a blood gas with the team if the picture does not fit [r4]",
       "Infection isolation and protective equipment, especially for aerosol-generating care"
     ],
     stopCriteria: [
@@ -285,8 +286,9 @@ export default {
     precautions: [
       "Keep lung-protective settings; avoid disconnection and unplanned manual hyperinflation (derecruitment and barotrauma risk)",
       "With pneumothorax, air leak or bronchopleural fistula, discuss any positive-pressure manoeuvre with the doctor first",
-      "Proning: check the unit protocol for contraindications such as unstable spine, pelvic or facial fractures, recent sternotomy or tracheal surgery, raised intracranial pressure, massive haemoptysis or haemodynamic instability (clinical convention; follow local policy)",
-      "Proning needs a trained team; monitor tube obstruction, pressure sores [r8], eye and brachial plexus injury",
+      "Proning: check the unit protocol for contraindications such as unstable spine, pelvic or facial fractures, recent sternotomy or tracheal surgery, recent pacemaker insertion, late pregnancy, raised intracranial pressure, massive haemoptysis or haemodynamic instability (clinical convention; follow local policy)",
+      "Proning needs a trained team; monitor for tube displacement or obstruction and pressure sores [r8], and protect the eyes and brachial plexus",
+      "Before any turn, know the plan for accidental extubation or line loss and for returning the person supine urgently for cardiac arrest (clinical convention; follow local policy)",
       "Do not use passive or active exercise while paralysed or highly unstable if it raises oxygen demand"
     ]
   },

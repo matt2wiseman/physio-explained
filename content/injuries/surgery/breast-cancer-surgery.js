@@ -164,11 +164,14 @@ export default {
     { name: "Recurrent or metastatic disease", id: "metastatic-spinal-cord-compression", distinguishing: "New unremitting bone or night pain, weight loss, neurological change." }
   ],
   redFlags: [
-    "Red, hot, painful breast, chest or arm with fever or feeling unwell: suspect cellulitis; same-day medical review",
+    "Red, hot, painful breast, chest or arm with fever or feeling unwell: suspect cellulitis or wound infection; same-day medical review (contact the surgeon the same day if there is an implant or expander)",
     "Rapidly enlarging, tense or bruised swelling after surgery: possible haematoma; urgent surgical review",
     "Sudden arm swelling or discolouration, calf swelling, chest pain or breathlessness: possible clot; urgent care or ambulance",
     "Dusky, pale or cold reconstruction flap, or sudden change in it: immediate surgical call",
-    "New severe back pain, leg weakness or bladder change in someone with breast cancer: emergency assessment for spinal cord compression",
+    "New severe back or neck pain, leg weakness, numbness or bladder change in someone with breast cancer: emergency assessment for spinal cord compression",
+    "New persistent bone pain (spine, ribs, pelvis, hip or thigh), especially at rest, at night or on weight-bearing: possible bone metastasis or impending fracture; stop loading that area and arrange urgent medical review",
+    "New or worsening breathlessness or persistent cough, even weeks or years later: possible pleural effusion, lung metastasis, radiotherapy lung injury or heart damage from treatment; medical review, emergency if sudden or severe",
+    "New persistent headache with vomiting, confusion, seizure, unsteadiness or marked thirst and constipation: possible brain metastasis or high blood calcium; urgent medical assessment",
     "Fever during chemotherapy: possible neutropenic sepsis; emergency assessment"
   ],
 
@@ -217,7 +220,7 @@ export default {
         name: "Restore range",
         timeframe: "Weeks 1–6",
         goals: ["Full or pre-operative shoulder range", "Manage cording and scar tightness", "Radiotherapy position comfortably"],
-        precautions: ["Watch for a new or enlarging seroma", "Protect reconstruction and donor sites as ordered"],
+        precautions: ["Watch for a new or enlarging seroma", "Protect reconstruction and donor sites as ordered", "Do not force or manually snap a cord"],
         exercises: [
           { name: "Wall slide", dosage: "10 × 5 s holds, 2–3 times daily", cues: "Ease to a comfortable stretch", figure: { pose: "ex-wall-slide", view: "lateral", props: ["wall"] } },
           { name: "Scaption raise", dosage: "2 × 10, daily", figure: { pose: "ex-scaption", view: "lateral" } },
@@ -231,7 +234,7 @@ export default {
         name: "Strength and fitness",
         timeframe: "Weeks 6 onwards",
         goals: ["Arm and trunk strength", "150 minutes a week of moderate activity", "Confidence loading the arm"],
-        precautions: ["Start light and add load slowly", "With lymphoedema, wear prescribed compression while lifting [r7]", "Adjust for blood counts, bone metastases and cardiac toxicity"],
+        precautions: ["Start light and add load slowly", "After reconstruction, start chest, back and abdominal loading only with surgical clearance", "With lymphoedema, wear prescribed compression while lifting [r7]", "Adjust for blood counts, bone metastases and cardiac toxicity"],
         exercises: [
           { name: "Row", dosage: "2–3 × 10–15, twice weekly", figure: { pose: "ex-row", view: "lateral", props: ["resistance-band"] } },
           { name: "Overhead press with light weight", dosage: "2–3 × 8–12, adding the smallest increment when easy", figure: { pose: "ex-overhead-press", view: "lateral", props: ["dumbbell"] } },
@@ -247,7 +250,7 @@ export default {
     criteria: ["Healed wounds and surgical clearance", "Range and strength sufficient for the task", "Stable arm volume and symptoms"],
     tests: ["DASH or QuickDASH", "Task-specific lifting or reaching"]
   },
-  prognosis: "Most people recover good arm function, but persistent pain is common [r3] and lymphoedema can develop later [r2]. Cording often settles [r5]. Whether cording raises lymphoedema risk is unclear: pooled evidence was of very low certainty [r9].",
+  prognosis: "Most people recover good arm function, but persistent pain is common [r3] and lymphoedema can develop later [r2]. Cording often settles [r5]. Whether cording raises lymphoedema risk is unclear: pooled evidence was of very low certainty, and the review authors advise treating it as a possible risk factor until better data exist [r9].",
   prevention: [
     "Baseline measures and education before surgery",
     "Early supported exercise for people at higher risk [r1]",
@@ -280,6 +283,10 @@ export default {
     precautions: [
       "Surgeon's limits after implant, expander or flap reconstruction",
       "No massage or compression over infection, suspected thrombosis or untreated local recurrence",
+      "Implant or expander: no chest-loading (push-ups, chest press, heavy resisted adduction) or lying on the front until the surgeon clears it (clinical convention)",
+      "Flap reconstruction: no pressure or tight clothing over the flap; protect the donor site (abdomen: avoid straining and heavy lifting; back: grade resisted shoulder extension and adduction) as the surgeon orders (clinical convention)",
+      "Many tissue expanders contain a magnetic port that is unsafe in MRI: make sure referrals for scans record it",
+      "Do not use therapeutic ultrasound, diathermy or electrical stimulation over the tumour site, nodal areas, implant or expander (clinical convention)",
       "Screen for bone metastases before loading if there is new bone pain",
       "Irradiated skin: avoid aggressive friction and heat"
     ]

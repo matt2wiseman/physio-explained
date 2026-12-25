@@ -13,15 +13,15 @@ export default {
   summary: "Skin and sometimes airway injury from heat, chemicals or electricity. Physiotherapy protects the lungs, positions and moves joints safely around grafts, and prevents contracture and deconditioning.",
   keyFacts: [
     { label: "First aid", value: "Cool running water for about 20 minutes, remove jewellery, cover, keep warm and seek care (first aid convention)" },
-    { label: "Contracture", value: "Scar contracture present in 38–54% at discharge in a systematic review [r4]" },
+    { label: "Contracture", value: "Scar contracture present in 38–54% at discharge in a systematic review [r1]" },
     { label: "Key check", value: "Inhalation injury, depth, percentage body surface area, graft orders and exposed tendon" },
-    { label: "Early walking", value: "Ambulation on day 1 after leg autograft did not increase graft loss in a small trial [r5]" },
+    { label: "Early walking", value: "Ambulation on day 1 after leg autograft did not increase graft loss in a small trial [r2]" },
     { label: "Typical recovery", value: "Weeks for small partial-thickness burns; scar and function change for a year or more (clinical convention)" }
   ],
-  overview: "A major burn, burn to the face or airway, electrical or chemical burn, circumferential burn or burn in a young child is an emergency. Call an ambulance, stop the burning, cool with running water (not ice) and keep the person warm (first aid convention).\n\nBurns damage skin and, if large, affect the whole body through fluid shifts, inflammation and a long hypermetabolic state [r3]. Care is led by a specialist burn team, and international guidelines exist for burn care [r1].\n\nPhysiotherapy starts early: lung care if smoke was inhaled, positioning to counter scar shortening, movement within graft and tendon orders, and progressive exercise.",
+  overview: "A major burn, burn to the face or airway, electrical or chemical burn, circumferential burn or burn in a young child is an emergency. Call an ambulance, stop the burning, cool with running water (not ice) and keep the person warm (first aid convention).\n\nBurns damage skin and, if large, affect the whole body through fluid shifts, inflammation and a long hypermetabolic state [r3]. Care is led by a specialist burn team, and international guidelines exist for burn care [r4].\n\nPhysiotherapy starts early: lung care if smoke was inhaled, positioning to counter scar shortening, movement within graft and tendon orders, and progressive exercise.",
 
   epidemiology: {
-    text: "Burns are a common cause of injury in children, mostly scalds, and in adults at home and work (clinical convention). Contracture is frequent: a systematic review found 38–54% of people had scar contracture at discharge, with lower prevalence later; contractures were more likely with more severe burns, flame burns, children, females, the cervical spine and the upper limb [r4].",
+    text: "Burns are a common cause of injury in children, mostly scalds, and in adults at home and work (clinical convention). Contracture is frequent: a systematic review found 38–54% of people had scar contracture at discharge, with lower prevalence later; contractures were more likely with more severe burns, flame burns, children, females, the cervical spine and the upper limb [r1].",
     riskFactors: {
       intrinsic: ["Young or old age", "Epilepsy, reduced sensation or mobility", "Alcohol or drug use (modifiable)"],
       extrinsic: ["Hot liquids, cooking and open flames (modifiable with home safety)", "Workplace heat, chemicals and electricity", "Faulty heaters and fires, including house fires with smoke"]
@@ -29,7 +29,7 @@ export default {
   },
 
   mechanism: {
-    summary: "Heat, chemicals or current damage skin and sometimes deeper tissue. Smoke and hot gases can injure the airway and lungs, and toxic gases can affect the whole body [r2].",
+    summary: "Heat, chemicals or current damage skin and sometimes deeper tissue. Smoke and hot gases can injure the airway and lungs, and toxic gases can affect the whole body [r5].",
     sequence: [
       "Skin contacts heat, liquid, flame, chemical or current.",
       "Proteins denature and cells die in the centre; surrounding tissue is at risk.",
@@ -58,11 +58,11 @@ export default {
   },
 
   pathophysiology: {
-    tissueDamage: "Burn depth decides healing. Superficial burns regrow from surviving cells; deep partial and full-thickness burns lose dermis and appendages and often need surgical excision and grafting (clinical convention). The wound can deepen if perfusion, fluid balance or infection are poor.\n\nInhalation injury affects the upper airway, the lower airway or the whole body. Lower airway injury increases bronchial blood flow, causing oedema, mucus, impaired mucociliary clearance and airway casts [r2]. Burns over a large area drive hypermetabolism and muscle breakdown that can continue after the wounds close [r3].",
+    tissueDamage: "Burn depth decides healing. Superficial burns regrow from surviving cells; deep partial and full-thickness burns lose dermis and appendages and often need surgical excision and grafting (clinical convention). The wound can deepen if perfusion, fluid balance or infection are poor.\n\nInhalation injury affects the upper airway, the lower airway or the whole body. Lower airway injury increases bronchial blood flow, causing oedema, mucus, impaired mucociliary clearance and airway casts [r5]. Burns over a large area drive hypermetabolism and muscle breakdown that can continue after the wounds close [r3].",
     structures: [
       { name: "Skin", effect: "Loss of barrier, sensation and heat control in the injured area" },
       { name: "Tendons and joints", effect: "Exposure, rupture or contracture, especially hands, neck and axilla" },
-      { name: "Airway", effect: "Swelling and obstruction; casts and mucus after smoke [r2]" },
+      { name: "Airway", effect: "Swelling and obstruction; casts and mucus after smoke [r5]" },
       { name: "Muscle", effect: "Catabolism, and compartment syndrome with circumferential or electrical burns" }
     ],
     muscles: [
@@ -74,13 +74,13 @@ export default {
     cellular: [
       { phase: "Coagulation and inflammation", timing: "Hours to days", description: "Cell death, capillary leak and swelling; large burns cause a systemic response." },
       { phase: "Proliferation", timing: "Days to weeks", description: "Granulation and epithelialisation, or graft take." },
-      { phase: "Remodelling and contraction", timing: "Months to years", description: "Collagen matures; scars can thicken and contract [r4]." }
+      { phase: "Remodelling and contraction", timing: "Months to years", description: "Collagen matures; scars can thicken and contract [r1]." }
     ],
     systems: [
       { system: "Cardiovascular and fluid", effect: "Shock from fluid loss in large burns" },
       { system: "Respiratory", effect: "Inhalation injury, pneumonia and restriction" },
-      { system: "Metabolic and endocrine", effect: "Raised catecholamines, glucocorticoids and glucagon with hypermetabolism [r12]" },
-      { system: "Thermoregulation", effect: "Grafted burns impair heat loss [r10]; large burns raise heat risk during exercise in hot conditions [r9]" },
+      { system: "Metabolic and endocrine", effect: "Raised catecholamines, glucocorticoids and glucagon with hypermetabolism [r6]" },
+      { system: "Thermoregulation", effect: "Grafted burns impair heat loss [r7]; large burns raise heat risk during exercise in hot conditions [r8]" },
       { system: "Immune", effect: "High infection and sepsis risk" },
       { system: "Psychological", effect: "Pain, anxiety, body image change and post-traumatic stress" }
     ]
@@ -105,7 +105,7 @@ export default {
       { phase: "Late maturation", startDay: 180, endDay: 730, description: "Scar softens; reconstruction may be needed" }
     ],
     milestones: [
-      { label: "First mobilisation", day: 1, note: "When the team allows, including after some grafts [r5]" },
+      { label: "First mobilisation", day: 1, note: "When the team allows, including after some grafts [r2]" },
       { label: "Graft check", day: 5, note: "First dressing inspection around this time (surgeon's order)" },
       { label: "Wound closure", day: 42, note: "Highly variable" },
       { label: "Scar review", day: 180, note: "Range, function and need for surgery" }
@@ -133,19 +133,19 @@ export default {
     neuro: ["Sensation and motor function, especially after electrical injury, compression by dressings or positioning"],
     functional: ["Bed mobility, transfers, gait", "Hand function, dressing, feeding and washing", "6-minute walk once able"],
     specialTests: [
-      { name: "Inhalation injury screen (with medical team)", purpose: "Identify airway and lung risk", procedure: "Ask about enclosed-space fire and smoke; look for soot, singed hair, hoarseness and stridor; bronchoscopy is used by doctors.", positive: "Any suspicious sign: urgent airway assessment. Stridor is an emergency [r2].", refs: ["r2"] },
+      { name: "Inhalation injury screen (with medical team)", purpose: "Identify airway and lung risk", procedure: "Ask about enclosed-space fire and smoke; look for soot, singed hair, hoarseness and stridor; bronchoscopy is used by doctors.", positive: "Any suspicious sign: urgent airway assessment. Stridor is an emergency [r5].", refs: ["r5"] },
       { name: "Compartment and perfusion check", purpose: "Detect pressure in circumferential or electrical burns", procedure: "Assess pain, colour, capillary refill, pulses, sensation and power of the distal limb.", positive: "Falling perfusion or increasing pain: urgent surgical review; escharotomy or fasciotomy may be needed.", refs: [] },
-      { name: "Scar assessment (Vancouver Scar Scale or POSAS)", purpose: "Track scar change", procedure: "Score pigment, vascularity, pliability and height, or use patient and observer scales.", positive: "Higher scores mean more problematic scar.", refs: ["r8"] }
+      { name: "Scar assessment (Vancouver Scar Scale or POSAS)", purpose: "Track scar change", procedure: "Score pigment, vascularity, pliability and height, or use patient and observer scales.", positive: "Higher scores mean more problematic scar.", refs: ["r9"] }
     ],
     clinicalRules: [{ name: "Burns centre referral", description: "Refer large burns, full-thickness burns, inhalation, electrical or chemical burns, burns to face, hands, feet, genitals or major joints, and at extremes of age (local criteria vary; clinical convention)." }],
     outcomeMeasures: [
-      { name: "Vancouver Scar Scale or POSAS", use: "Scar outcome [r8]" },
+      { name: "Vancouver Scar Scale or POSAS", use: "Scar outcome [r9]" },
       { name: "Burn Specific Health Scale-Brief", use: "Burn-related quality of life" },
       { name: "Range of motion and grip", use: "Impairment and contracture" },
       { name: "6-minute walk and sit-to-stand", use: "Fitness and function" }
     ],
     imaging: [
-      { modality: "Bronchoscopy", indication: "Suspected inhalation injury (medical)", findings: "Soot, oedema, mucosal damage and casts [r2]" },
+      { modality: "Bronchoscopy", indication: "Suspected inhalation injury (medical)", findings: "Soot, oedema, mucosal damage and casts [r5]" },
       { modality: "Chest X-ray", indication: "Respiratory symptoms or ventilation", findings: "Often normal early; later infection or ARDS" },
       { modality: "ECG and creatine kinase", indication: "Electrical burn or suspected muscle injury", findings: "Arrhythmia or muscle breakdown" }
     ]
@@ -160,8 +160,8 @@ export default {
   ],
 
   redFlags: [
-    "Stridor, hoarseness, drooling or rising breathing effort: airway emergency, call for help immediately [r2].",
-    "Headache, confusion or collapse after a fire: possible carbon monoxide or cyanide poisoning [r2]; emergency care, and do not be reassured by a normal pulse oximeter reading (clinical convention).",
+    "Stridor, hoarseness, drooling or rising breathing effort: airway emergency, call for help immediately [r5].",
+    "Headache, confusion or collapse after a fire: possible carbon monoxide or cyanide poisoning [r5]; emergency care, and do not be reassured by a normal pulse oximeter reading (clinical convention).",
     "Cold, pale or numb limb, or severe increasing pain: urgent surgical review.",
     "Fever, spreading redness, odour or graft breakdown: same-day burn team review.",
     "Chest pain, palpitations or dark urine after electrical injury: urgent medical review."
@@ -170,17 +170,17 @@ export default {
   management: {
     principles: "Work with the burn team. Time analgesia before sessions, respect graft and tendon orders, move early and often, position against the direction of contracture, and keep the person warm. Involve the person and family in scar care.",
     medical: [
-      { name: "Specialist resuscitation and wound care", description: "Fluids, dressings, excision and grafting, infection control and nutrition, following burn guidelines [r1].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r1"] },
-      { name: "Inhalation injury care", description: "Oxygen for carbon monoxide, hydroxocobalamin for cyanide, bronchoscopy, suctioning and nebulised agents; no consensus on diagnosis or grading [r2].", evidence: "limited", recommendation: "consider", refs: ["r2"] },
-      { name: "Nutrition and metabolic treatment", description: "Early adequate nutrition and, in selected large burns, anabolic or beta-blocking agents. Beta-blockade also lowers exercise heart rate (general pharmacology).", evidence: "limited", recommendation: "recommended", refs: ["r12"] },
-      { name: "Surgical contracture release", description: "For contractures limiting function; the evidence comparing techniques was too weak for firm conclusions [r11].", evidence: "very-limited", recommendation: "consider", refs: ["r11"] }
+      { name: "Specialist resuscitation and wound care", description: "Fluids, dressings, excision and grafting, infection control and nutrition, following burn guidelines [r4].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r4"] },
+      { name: "Inhalation injury care", description: "Oxygen for carbon monoxide, hydroxocobalamin for cyanide, bronchoscopy, suctioning and nebulised agents; no consensus on diagnosis or grading [r5].", evidence: "limited", recommendation: "consider", refs: ["r5"] },
+      { name: "Nutrition and metabolic treatment", description: "Early adequate nutrition and, in selected large burns, anabolic or beta-blocking agents. Beta-blockade also lowers exercise heart rate (general pharmacology).", evidence: "limited", recommendation: "recommended", refs: ["r6"] },
+      { name: "Surgical contracture release", description: "For contractures limiting function; the evidence comparing techniques was too weak for firm conclusions [r10].", evidence: "very-limited", recommendation: "consider", refs: ["r10"] }
     ],
     physio: [
-      { name: "Early mobilisation and walking after grafting", description: "In a trial of 31 people with leg autografts, walking from day 1 did not increase graft loss [r5]; an older trial found no graft difference between resuming dangling at day 6, 8 or 10 [r6]. Follow the surgeon's order.", evidence: "limited", recommendation: "consider", refs: ["r5", "r6"] },
-      { name: "Exercise training (strength and aerobic)", description: "Limited evidence suggests benefit for body composition, fewer contracture releases and quality of life; safety reporting was poor [r7].", evidence: "limited", recommendation: "recommended", refs: ["r7"] },
+      { name: "Early mobilisation and walking after grafting", description: "In a trial of 31 people with leg autografts, walking from day 1 did not increase graft loss [r2]; an older trial found no graft difference between resuming dangling at day 6, 8 or 10 [r11]. Follow the surgeon's order.", evidence: "limited", recommendation: "consider", refs: ["r2", "r11"] },
+      { name: "Exercise training (strength and aerobic)", description: "Limited evidence suggests benefit for body composition, fewer contracture releases and quality of life; safety reporting was poor [r12].", evidence: "limited", recommendation: "recommended", refs: ["r12"] },
       { name: "Positioning, splinting and range of motion", description: "Hold joints opposite to the likely contracture, for example neck extension, axilla abduction and hand in the position of safe immobilisation; move regularly within orders.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
-      { name: "Pressure garments and silicone", description: "Widely used, but the certainty of evidence that pressure therapy prevents hypertrophic scar is very low; let preference and tolerance guide [r8].", evidence: "very-limited", recommendation: "consider", refs: ["r8"] },
-      { name: "Chest physiotherapy after inhalation injury", description: "Deep breathing, mobility, secretion clearance and suction within medical direction.", evidence: "expert-opinion", recommendation: "consider", refs: ["r2"] },
+      { name: "Pressure garments and silicone", description: "Widely used, but the certainty of evidence that pressure therapy prevents hypertrophic scar is very low; let preference and tolerance guide [r9].", evidence: "very-limited", recommendation: "consider", refs: ["r9"] },
+      { name: "Chest physiotherapy after inhalation injury", description: "Deep breathing, mobility, secretion clearance and suction within medical direction.", evidence: "expert-opinion", recommendation: "consider", refs: ["r5"] },
       { name: "Forced stretching over fresh grafts or exposed tendons", description: "Do not. Shear can lift a graft and load can rupture a tendon.", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
     ],
     education: [
@@ -245,7 +245,7 @@ export default {
   },
 
   returnToSport: { criteria: ["Closed skin that tolerates friction", "Range and strength meet the task", "Heat tolerance tested gradually", "Surgeon clearance"], tests: ["Range of motion", "Grip strength", "Graded exercise in a cool environment"] },
-  prognosis: "Small superficial burns usually heal well. Deeper and larger burns can leave scar contracture, weakness, itch and pain; contracture is common at discharge and tends to reduce over time [r4]. Muscle breakdown can persist after wounds close [r3].",
+  prognosis: "Small superficial burns usually heal well. Deeper and larger burns can leave scar contracture, weakness, itch and pain; contracture is common at discharge and tends to reduce over time [r1]. Muscle breakdown can persist after wounds close [r3].",
   prevention: ["Hot water temperature limits, supervised kitchens and safe heaters", "Smoke alarms and escape plans", "Workplace controls and protective equipment", "Sun protection for healed burns"],
   clinicalPearls: ["Comfortable position is often the contracture position.", "Time sessions with analgesia and dressing changes so the graft can be seen.", "Pulse oximetry can look normal with carbon monoxide; trust the history.", "Measure range often, especially neck, axilla and hands."],
   related: ["acute-compartment-syndrome", "polytrauma", "sepsis", "acute-respiratory-distress-syndrome", "post-intensive-care-syndrome", "icu-acquired-weakness"],
@@ -261,7 +261,7 @@ export default {
     stopCriteria: [
       "Graft movement, new bleeding, tendon exposure or wound splitting: stop, cover and call the team",
       "SpO2 below the prescribed target or below 90%, stridor or marked breathing effort: emergency call (clinical convention; follow local policy)",
-      "Core temperature of 38.5 °C or more during exercise, which a laboratory study used as a marker of hyperthermia risk, or dizziness, confusion or flushing: stop and cool [r9]",
+      "Core temperature of 38.5 °C or more during exercise, which a laboratory study used as a marker of hyperthermia risk, or dizziness, confusion or flushing: stop and cool [r8]",
       "New numbness, pallor, loss of pulses or severe disproportionate pain: urgent surgical review",
       "Chest pain, arrhythmia or faint (clinical convention; follow local policy)"
     ],
@@ -269,24 +269,24 @@ export default {
       "Immobilise new grafts as ordered; avoid shear, friction and pressure",
       "Never load or stretch across an exposed tendon or joint until the surgeon approves; keep it moist and covered",
       "Position against contracture; watch pressure areas and nerves with splints",
-      "Keep the room warm in large burns; grafting impairs temperature control, so plan cooling in hot conditions [r9,r10]",
+      "Keep the room warm in large burns; grafting impairs temperature control, so plan cooling in hot conditions [r8,r7]",
       "Strict hand hygiene and barrier precautions"
     ]
   },
 
   references: [
-    { id: "r1", citation: "ISBI Practice Guidelines Committee. ISBI Practice Guidelines for Burn Care. Burns. 2016;42(5):953-1021.", pmid: "27542292", doi: "10.1016/j.burns.2016.05.013", type: "clinical-practice-guideline", year: 2016 },
-    { id: "r2", citation: "Foncerrada G, Culnan DM, Capek KD, et al. Inhalation injury in the burned patient. Ann Plast Surg. 2018;80(3 Suppl 2):S98-S105.", pmid: "29461292", doi: "10.1097/SAP.0000000000001377", type: "narrative-review", year: 2018 },
+    { id: "r1", citation: "Oosterwijk AM, Mouton LJ, Schouten H, et al. Prevalence of scar contractures after burn: a systematic review. Burns. 2017;43(1):41-49.", pmid: "27639820", doi: "10.1016/j.burns.2016.08.002", type: "systematic-review", year: 2017 },
+    { id: "r2", citation: "Lorello DJ, Peck M, Albrecht M, et al. Results of a prospective randomized controlled trial of early ambulation for patients with lower extremity autografts. J Burn Care Res. 2014;35(5):431-436.", pmid: "25100538", doi: "10.1097/BCR.0000000000000014", type: "rct", year: 2014 },
     { id: "r3", citation: "Knuth CM, Auger C, Jeschke MG. Burn-induced hypermetabolism and skeletal muscle dysfunction. Am J Physiol Cell Physiol. 2021;321(1):C58-C71.", pmid: "33909503", doi: "10.1152/ajpcell.00106.2021", type: "narrative-review", year: 2021 },
-    { id: "r4", citation: "Oosterwijk AM, Mouton LJ, Schouten H, et al. Prevalence of scar contractures after burn: a systematic review. Burns. 2017;43(1):41-49.", pmid: "27639820", doi: "10.1016/j.burns.2016.08.002", type: "systematic-review", year: 2017 },
-    { id: "r5", citation: "Lorello DJ, Peck M, Albrecht M, et al. Results of a prospective randomized controlled trial of early ambulation for patients with lower extremity autografts. J Burn Care Res. 2014;35(5):431-436.", pmid: "25100538", doi: "10.1097/BCR.0000000000000014", type: "rct", year: 2014 },
-    { id: "r6", citation: "Schmitt MA, French L, Kalil ET. How soon is safe? Ambulation of the patient with burns after lower-extremity skin grafting. J Burn Care Rehabil. 1991;12(1):33-37.", pmid: "2022677", doi: "10.1097/00004630-199101000-00008", type: "rct", year: 1991 },
-    { id: "r7", citation: "Flores O, Tyack Z, Stockton K, et al. Exercise training for improving outcomes post-burns: a systematic review and meta-analysis. Clin Rehabil. 2018;32(6):734-746.", pmid: "29320878", doi: "10.1177/0269215517751586", type: "meta-analysis", year: 2018 },
-    { id: "r8", citation: "Harris IM, Lee KC, Deeks JJ, et al. Pressure-garment therapy for preventing hypertrophic scarring after burn injury. Cochrane Database Syst Rev. 2024;1(1):CD013530.", pmid: "38189494", doi: "10.1002/14651858.CD013530.pub2", type: "systematic-review", year: 2024 },
-    { id: "r9", citation: "Belval LN, Cramer MN, Moralez G, et al. Burn size and environmental conditions modify thermoregulatory responses to exercise in burn survivors. J Burn Care Res. 2024;45(1):227-233.", pmid: "37615621", doi: "10.1093/jbcr/irad128", type: "other", year: 2024 },
-    { id: "r10", citation: "Atkins WC, Foster J, McKenna ZJ, et al. Exercise and heat stress in well-healed burn survivors: effects of cooling modalities on thermal and perceptual responses. Med Sci Sports Exerc. 2025;57(2):365-375.", pmid: "39283237", doi: "10.1249/MSS.0000000000003557", type: "rct", year: 2025 },
-    { id: "r11", citation: "Stekelenburg CM, Marck RE, Tuinebreijer WE, et al. A systematic review on burn scar contracture treatment: searching for evidence. J Burn Care Res. 2015;36(3):e153-e161.", pmid: "25051521", doi: "10.1097/BCR.0000000000000106", type: "systematic-review", year: 2015 },
-    { id: "r12", citation: "Shahrokhi S, Jeschke MG. Metabolic and nutritional support. Surg Clin North Am. 2023;103(3):473-482.", pmid: "37149383", doi: "10.1016/j.suc.2023.01.009", type: "narrative-review", year: 2023 }
+    { id: "r4", citation: "ISBI Practice Guidelines Committee. ISBI Practice Guidelines for Burn Care. Burns. 2016;42(5):953-1021.", pmid: "27542292", doi: "10.1016/j.burns.2016.05.013", type: "clinical-practice-guideline", year: 2016 },
+    { id: "r5", citation: "Foncerrada G, Culnan DM, Capek KD, et al. Inhalation injury in the burned patient. Ann Plast Surg. 2018;80(3 Suppl 2):S98-S105.", pmid: "29461292", doi: "10.1097/SAP.0000000000001377", type: "narrative-review", year: 2018 },
+    { id: "r6", citation: "Shahrokhi S, Jeschke MG. Metabolic and nutritional support. Surg Clin North Am. 2023;103(3):473-482.", pmid: "37149383", doi: "10.1016/j.suc.2023.01.009", type: "narrative-review", year: 2023 },
+    { id: "r7", citation: "Atkins WC, Foster J, McKenna ZJ, et al. Exercise and heat stress in well-healed burn survivors: effects of cooling modalities on thermal and perceptual responses. Med Sci Sports Exerc. 2025;57(2):365-375.", pmid: "39283237", doi: "10.1249/MSS.0000000000003557", type: "rct", year: 2025 },
+    { id: "r8", citation: "Belval LN, Cramer MN, Moralez G, et al. Burn size and environmental conditions modify thermoregulatory responses to exercise in burn survivors. J Burn Care Res. 2024;45(1):227-233.", pmid: "37615621", doi: "10.1093/jbcr/irad128", type: "other", year: 2024 },
+    { id: "r9", citation: "Harris IM, Lee KC, Deeks JJ, et al. Pressure-garment therapy for preventing hypertrophic scarring after burn injury. Cochrane Database Syst Rev. 2024;1(1):CD013530.", pmid: "38189494", doi: "10.1002/14651858.CD013530.pub2", type: "systematic-review", year: 2024 },
+    { id: "r10", citation: "Stekelenburg CM, Marck RE, Tuinebreijer WE, et al. A systematic review on burn scar contracture treatment: searching for evidence. J Burn Care Res. 2015;36(3):e153-e161.", pmid: "25051521", doi: "10.1097/BCR.0000000000000106", type: "systematic-review", year: 2015 },
+    { id: "r11", citation: "Schmitt MA, French L, Kalil ET. How soon is safe? Ambulation of the patient with burns after lower-extremity skin grafting. J Burn Care Rehabil. 1991;12(1):33-37.", pmid: "2022677", doi: "10.1097/00004630-199101000-00008", type: "rct", year: 1991 },
+    { id: "r12", citation: "Flores O, Tyack Z, Stockton K, et al. Exercise training for improving outcomes post-burns: a systematic review and meta-analysis. Clin Rehabil. 2018;32(6):734-746.", pmid: "29320878", doi: "10.1177/0269215517751586", type: "meta-analysis", year: 2018 }
   ],
 
   animation: {

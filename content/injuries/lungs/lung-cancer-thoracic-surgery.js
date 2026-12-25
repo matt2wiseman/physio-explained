@@ -151,10 +151,12 @@ export default {
   ],
   redFlags: [
     "Sudden breathlessness, falling SpO2, tracheal shift or a new large air leak: suspect tension pneumothorax and call for emergency help",
-    "After pneumonectomy, sudden cough with large amounts of thin or blood-stained fluid: suspect bronchopleural fistula; sit up with the operated side down and call the surgical team urgently (clinical convention)",
+    "After pneumonectomy, sudden cough with large amounts of thin or blood-stained fluid: suspect bronchopleural fistula; sit up, or lie with the operated side down, so fluid cannot run into the remaining lung, and call for emergency help (clinical convention)",
+    "New fever, persistent cough, foul or increasing sputum or a new air leak days to weeks after resection, including at home: possible bronchopleural fistula or empyema [r6]; arrange same-day surgical review",
+    "After pneumonectomy, new breathlessness, tracheal or apex beat shift, low blood pressure or arrhythmia: possible mediastinal shift or cardiac compromise; call for emergency help (clinical convention)",
     "New or heavier bleeding in the drain or haemoptysis: stop and escalate",
     "New irregular fast heart rate, chest pain or hypotension: stop and alert the medical team",
-    "New severe back pain, leg weakness, sensory change or bladder change: possible spinal cord compression, an emergency",
+    "New severe back pain, leg weakness, sensory change or bladder change: possible spinal cord compression, an emergency: do not mobilise and get medical help immediately",
     "Painful swollen calf or sudden pleuritic pain: possible venous thromboembolism"
   ],
 
@@ -171,7 +173,7 @@ export default {
       { name: "Preoperative exercise training", description: "Aerobic and strength training before resection reduces postoperative pulmonary complications and probably length of stay [r2].", evidence: "strong", recommendation: "recommended", refs: ["r2"] },
       { name: "Preoperative inspiratory and breathing training", description: "Associated with fewer complications and shorter stay, although most studies also included aerobic exercise [r10].", evidence: "moderate", recommendation: "consider", refs: ["r10"] },
       { name: "Early mobilisation and sitting out", description: "A core enhanced recovery element [r5].", evidence: "moderate", recommendation: "recommended", refs: ["r5"] },
-      { name: "Routine added respiratory physiotherapy after thoracotomy", description: "In a small trial with early mobilisation in both arms, adding targeted respiratory physiotherapy did not reduce complications [r11]. Target high-risk or deteriorating people instead.", evidence: "limited", recommendation: "not-recommended", refs: ["r11"] },
+      { name: "Routine added respiratory physiotherapy after thoracotomy", description: "In a small trial with early mobilisation in both arms, adding targeted respiratory physiotherapy did not reduce complications, which were uncommon in both groups; the authors caution against applying this to people with poor preoperative lung function [r11]. Target high-risk or deteriorating people instead.", evidence: "limited", recommendation: "not-recommended", refs: ["r11"] },
       { name: "Routine incentive spirometry", description: "No benefit over thoracic expansion exercises after thoracotomy in 180 people [r12].", evidence: "moderate", recommendation: "not-recommended", refs: ["r12"] },
       { name: "Shoulder and thoracic exercise after thoracotomy", description: "Supervised progressive exercise reduced shoulder pain at discharge and improved shoulder function at 3 months [r7].", evidence: "moderate", recommendation: "recommended", refs: ["r7"] },
       { name: "Exercise training after resection", description: "Aerobic and resistance training improves peak oxygen uptake, walking distance and quadriceps strength [r3].", evidence: "strong", recommendation: "recommended", refs: ["r3"] },
@@ -265,6 +267,7 @@ export default {
       "Operation, side, approach and surgeon orders for positioning, suction, pressure therapy and arm limits",
       "Chest drain type, suction setting, fluid, air leak (bubbling), tubing connections and whether it may be disconnected from suction to walk",
       "SpO2, oxygen prescription, heart rhythm, blood pressure (especially with epidural), pain score",
+      "With an epidural or nerve catheter, check leg power, sensation and sitting and standing blood pressure before walking; new or increasing leg weakness needs urgent anaesthetic review (clinical convention; follow local policy)",
       "Haemoglobin, platelets, neutrophils, anticoagulation and VTE status",
       "Bone or brain metastases and recent imaging"
     ],
@@ -273,13 +276,15 @@ export default {
       "New or marked increase in air leak, surgical emphysema, sudden breathlessness or chest pain",
       "Sudden increase or bright-red blood in the drain (surgical escalation; follow local thresholds)",
       "New arrhythmia, significant drop in blood pressure or dizziness",
-      "Accidental drain dislodgement: cover the site with an occlusive dressing and call for help (follow local policy)"
+      "Accidental drain dislodgement: cover the site as local policy directs (a fully sealed dressing can trap air if there was a leak), watch for tension pneumothorax and call for help (clinical convention)"
     ],
     precautions: [
       "Chest drain: keep upright and below the insertion site; do not clamp, pull or disconnect without an order; clamping an actively leaking drain can cause tension pneumothorax",
-      "Pneumonectomy: avoid lying with the remaining lung down unless the surgeon allows; drains may be clamped or managed differently, so follow the written order",
-      "Suction after lung resection: avoid deep nasotracheal or endotracheal suction; if essential, use only with surgeon approval and to a depth that stops short of the bronchial stump",
-      "No NIV, IPPB, hyperinflation or mechanical cough assist without surgical agreement, particularly with air leak or a fresh stump",
+      "Pneumonectomy: do not position in side-lying with the remaining lung down (operated side up), because fluid in the empty side can flood the remaining lung if the stump leaks; use upright sitting or the surgeon-ordered position (clinical convention; follow the written surgical order)",
+      "After pneumonectomy with the pericardium opened, the surgeon may also forbid lying on the operated side because the heart can herniate; confirm before any turn (clinical convention)",
+      "After pneumonectomy, drains may be clamped or managed differently: follow the written order",
+      "Suction after lung resection: avoid deep nasotracheal or endotracheal suction; if essential, use only with surgeon approval and to a depth that stops short of the bronchial stump (clinical convention; follow local policy)",
+      "No NIV, IPPB, hyperinflation or mechanical cough assist without surgical agreement, particularly with air leak or a fresh stump (clinical convention; follow local policy)",
       "Do not percuss or vibrate over wounds, drain sites, rib resection or possible bone metastases; modify resisted exercise for bone spread",
       "Infection protection during neutropenia"
     ]

@@ -132,7 +132,7 @@ export default {
     specialTests: [
       { name: "CHOP INTEND", purpose: "Motor function in infants with weak SMA", procedure: "Standardised handling items scored by a trained assessor.", positive: "Score out of 64; track change [r10].", refs: ["r10"] },
       { name: "Hammersmith Functional Motor Scale – Expanded (HFMSE)", purpose: "Function in sitters and walkers", procedure: "Timed and observed motor items, scored 0–66.", positive: "A change of 3 or more points was treated as clinically meaningful.", refs: ["r14"] },
-      { name: "Maximal inspiratory and expiratory pressures and peak cough flow", purpose: "Breathing and cough strength", procedure: "Mouthpiece or mask with a seated, rested patient.", positive: "Low or falling values prompt respiratory review and cough support.", refs: [] }
+      { name: "Maximal inspiratory and expiratory pressures and peak cough flow", purpose: "Breathing and cough strength", procedure: "Mouthpiece or mask with a seated, rested patient.", positive: "Low or falling values prompt respiratory review and cough support. There are no well-validated SMA-specific cut-offs: thresholds such as peak cough flow below 270 L/min are borrowed from Duchenne and adult neuromuscular practice and do not suit young children (clinical convention).", refs: [] }
     ],
     clinicalRules: [],
     outcomeMeasures: [
@@ -162,18 +162,19 @@ export default {
     "Cough too weak to clear secretions, or fever with a chest infection: urgent medical review and intensify airway clearance [r5]",
     "Choking, coughing with feeds, or weight loss: swallowing and nutrition review [r1]",
     "Pain, swelling or refusal to move a limb after handling or a fall: suspect fracture, do not mobilise until assessed [r13]",
-    "After gene therapy: jaundice, vomiting, bruising or unusual drowsiness needs urgent medical review (liver enzyme rise is a known effect) [r10,r15]"
+    "After gene therapy: jaundice, vomiting, bruising or unusual drowsiness needs urgent medical review (liver injury and low platelets are known effects) [r10,r15,r18]",
+    "In the first weeks after gene therapy: pallor, bruising, reduced urine, dark urine, swelling or unexpected drowsiness may be thrombotic microangiopathy, seen about 6–10 days after infusion: emergency [r19]"
   ],
 
   management: {
     principles: "Treat early and combine medicines with proactive multidisciplinary care [r2]. Plan by current ability rather than type label, prevent complications before they appear, and keep activity comfortable with rest [r1,r8]. Physiotherapy measures also help the team judge response to treatment.",
     medical: [
       { name: "Nusinersen (intrathecal antisense drug)", description: "Given by lumbar puncture. In infants more reached motor milestones and survived without permanent ventilation than with sham; in later-onset children motor scores improved versus sham [r3,r14]. Expect post-lumbar-puncture headache or back pain on some visits (clinical convention).", evidence: "strong", recommendation: "recommended", refs: ["r3", "r14", "r4"] },
-      { name: "Onasemnogene abeparvovec (gene therapy)", description: "Single intravenous dose; single-arm trials showed survival and milestones well beyond natural history. Liver enzyme rise needs monitoring and corticosteroid treatment [r10,r15].", evidence: "moderate", recommendation: "recommended", refs: ["r10", "r15"] },
+      { name: "Onasemnogene abeparvovec (gene therapy)", description: "Single intravenous dose; single-arm trials showed survival and milestones well beyond natural history. Liver enzyme rise is common and needs monitoring and corticosteroid treatment [r10,r15,r18]; low platelets also occur [r18]. Thrombotic microangiopathy is rare but can be fatal [r19]. Weight and age eligibility differ by country.", evidence: "moderate", recommendation: "recommended", refs: ["r10", "r15", "r18", "r19"] },
       { name: "Risdiplam (oral splicing modifier)", description: "One of the approved SMN-raising treatments; eligibility and funding vary by country [r2].", evidence: "moderate", recommendation: "consider", refs: ["r2"] },
       { name: "Muscle-targeting therapy (apitegromab)", description: "A phase 3 trial in non-walking people on SMN therapy showed a small motor gain; check approval status locally [r16].", evidence: "limited", recommendation: "consider", refs: ["r16"] },
       { name: "Non-invasive ventilation and secretion clearance", description: "Starting before daytime hypercapnia or in acute respiratory failure is widely agreed; combine with effective secretion clearance [r5].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r5", "r8"] },
-      { name: "Spinal surgery and orthoses", description: "Bracing may support sitting; surgery for progressive scoliosis [r1]. A small 8-week trial in type 1 reported less curve with a brace added to therapy [r11].", evidence: "very-limited", recommendation: "consider", refs: ["r1", "r11"] }
+      { name: "Spinal surgery and orthoses", description: "Bracing may support sitting; surgery for progressive scoliosis [r1]. A small 8-week trial in type 1 reported less curve with a brace added to therapy [r11]. Surgery uses growth-friendly rods (often magnetically controlled) in growing children or posterior spinal fusion [r20]. Before surgery the team should plan how intrathecal treatment will be given afterwards; after surgery follow the surgeon's movement, transfer and imaging or magnet restrictions (clinical convention).", evidence: "very-limited", recommendation: "consider", refs: ["r1", "r11", "r20"] }
     ],
     physio: [
       { name: "Airway clearance and cough assistance", description: "Manual and mechanical insufflation-exsufflation, positioning, and coordination with ventilation [r5,r8].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r5", "r8"] },
@@ -264,7 +265,8 @@ export default {
       "Check breathing effort, SpO2, secretions, ventilator settings and backup equipment (clinical convention; follow local policy)",
       "Check feeding time, swallow status and reflux risk before positioning (clinical convention; follow local policy)",
       "Ask about new pain, falls, fractures and hip or spine status [r13]",
-      "Ask about recent lumbar puncture or gene therapy, liver monitoring and steroid course [r10]",
+      "Ask about recent lumbar puncture or gene therapy, liver and platelet monitoring and steroid course; while on the steroid course, know the sick-day and adrenal plan [r10,r18]",
+      "After spinal surgery, read the operation note and movement restrictions, and check whether magnetically controlled rods are in place [r20]",
       "Know the person's ceiling of care and emergency plan"
     ],
     stopCriteria: [
@@ -298,7 +300,10 @@ export default {
     { id: "r14", citation: "Mercuri E, Darras BT, Chiriboga CA, et al. Nusinersen versus sham control in later-onset spinal muscular atrophy. N Engl J Med. 2018;378(7):625-635.", pmid: "29443664", doi: "10.1056/NEJMoa1710504", type: "rct", year: 2018 },
     { id: "r15", citation: "Day JW, Finkel RS, Chiriboga CA, et al. Onasemnogene abeparvovec gene therapy for symptomatic infantile-onset spinal muscular atrophy in patients with two copies of SMN2 (STR1VE): an open-label, single-arm, multicentre, phase 3 trial. Lancet Neurol. 2021;20(4):284-293.", pmid: "33743238", doi: "10.1016/S1474-4422(21)00001-6", type: "cohort", year: 2021 },
     { id: "r16", citation: "Crawford TO, Servais L, Mercuri E, et al. Safety and efficacy of apitegromab in nonambulatory type 2 or type 3 spinal muscular atrophy (SAPPHIRE): a phase 3, double-blind, randomised, placebo-controlled trial. Lancet Neurol. 2025;24(9):727-739.", pmid: "40818473", doi: "10.1016/S1474-4422(25)00225-X", type: "rct", year: 2025 },
-    { id: "r17", citation: "Kant-Smits K, Bartels B, van Eijk RPA, et al. The RESISTANT study (respiratory muscle training in patients with spinal muscular atrophy): results of a randomized controlled trial. Physiotherapy. 2025;129:101842.", pmid: "41075717", doi: "10.1016/j.physio.2025.101842", type: "rct", year: 2025 }
+    { id: "r17", citation: "Kant-Smits K, Bartels B, van Eijk RPA, et al. The RESISTANT study (respiratory muscle training in patients with spinal muscular atrophy): results of a randomized controlled trial. Physiotherapy. 2025;129:101842.", pmid: "41075717", doi: "10.1016/j.physio.2025.101842", type: "rct", year: 2025 },
+    { id: "r18", citation: "McMillan HJ, Baranello G, Farrar MA, et al. Safety and efficacy of IV onasemnogene abeparvovec for pediatric patients with spinal muscular atrophy: the phase 3b SMART study. Neurology. 2025;104(2):e210268.", pmid: "39804575", doi: "10.1212/WNL.0000000000210268", type: "cohort", year: 2025 },
+    { id: "r19", citation: "Camelo CG, Mendonça RH, Moreno CAM, et al. Thrombotic microangiopathy following gene therapy for 5q-spinal muscular atrophy. Gene Ther. 2025;32(6):594-598.", pmid: "40533496", doi: "10.1038/s41434-025-00545-6", type: "cohort", year: 2025 },
+    { id: "r20", citation: "Gaume M, Denamur S, Aubertin G, et al. Growth-friendly technique or posterior spinal fusion with T-construct pelvic fixation in nonambulatory spinal muscular atrophy with severe scoliosis. J Pediatr Orthop. 2025;45(9):525-530.", pmid: "40391594", doi: "10.1097/BPO.0000000000003008", type: "cohort", year: 2025 }
   ],
 
   animation: {

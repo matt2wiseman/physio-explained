@@ -169,7 +169,10 @@ export default {
   ],
   redFlags: [
     "Spreading redness, pus, foul odour, black edges, gaping wound or fever: same-day surgical review",
+    "Rising residual limb pain, or skin that turns pale, dusky, purple, mottled or cold: possible ischaemia; stop compression and call the surgical team urgently",
+    "Under a rigid dressing or cast: new or rising pain, fever, odour, staining, or a dressing that has slipped needs same-day removal and wound inspection by the team",
     "Fall onto the residual limb, with new bleeding, wound opening, sudden swelling or severe pain: stop, cover the wound, call the surgical team",
+    "Head strike in a fall, especially on anticoagulant or antiplatelet medicine: urgent medical assessment",
     "Cold, pale, painful or newly ulcerated remaining foot: urgent vascular or foot team review; a suddenly white, cold, numb foot is an emergency",
     "Chest pain, sudden breathlessness, collapse or coughing blood: call an ambulance or the rapid response team",
     "New calf or thigh swelling and pain: same-day medical review for deep vein thrombosis",
@@ -188,11 +191,12 @@ export default {
     ],
     physio: [
       { name: "Patient and carer education", description: "Positioning, skin and foot checks, falls, pain and what to expect with a prosthesis [r1].", evidence: "moderate", recommendation: "recommended", refs: ["r1"] },
-      { name: "Positioning and range of motion", description: "Keep the knee straight when resting (limb board when sitting), avoid pillows under the knee or between the thighs, and lie prone if tolerated to stretch the hip (clinical convention).", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
+      { name: "Positioning and range of motion", description: "Keep the knee straight when resting (limb board when sitting), avoid pillows under the knee or between the thighs, and lie prone if tolerated to stretch the hip. Do not use prone if lying flat causes breathlessness or the team has ruled it out (clinical convention).", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Early mobility and transfers", description: "Sit out and transfer when medically stable; wheelchair and hopping practice matched to the remaining foot and heart.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Compression for limb shaping", description: "Elastic shrinker sock or figure-of-eight bandage once the team approves; avoid circular turns that constrict (clinical convention).", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Targeted gait, balance and strength exercise", description: "In a meta-analysis of 15 trials, specific exercise programmes improved walking speed and 2-minute walk distance more than traditional prosthetic training; balance findings were inconsistent [r7].", evidence: "moderate", recommendation: "recommended", refs: ["r7"] },
       { name: "Mirror therapy or virtual reality for phantom pain", description: "Mirror therapy reduced phantom pain within 1 month in a meta-analysis, with no evidence of a long-term effect [r9]. Another pooled analysis of before-and-after change found similar reductions with mirror therapy and virtual reality [r10].", evidence: "limited", recommendation: "consider", refs: ["r9", "r10"] },
+      { name: "Graded motor imagery for phantom pain", description: "Left/right limb recognition, then imagined movements, then mirror movements. Two small trials in upper and lower limb amputation found less phantom pain than with routine or current care [r13,r14]. Stop or step back a stage if it flares pain or distress (clinical convention).", evidence: "limited", recommendation: "consider", refs: ["r13", "r14"] },
       { name: "Relying on passive modalities alone", description: "Passive treatments without graded activity, education and skin care do not build the capacity needed to transfer or walk.", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
     ],
     education: [
@@ -214,8 +218,8 @@ export default {
         precautions: ["No weight through the residual limb unless the surgeon orders it", "Check glucose, blood pressure and pain first", "Use a transfer belt and two staff if balance is unknown (clinical convention)"],
         exercises: [
           { name: "Breathing and ankle pumps (remaining leg)", dosage: "10 breaths and 10–20 pumps, hourly when awake", figure: { pose: "ex-bed-ankle-pump", view: "lateral" } },
-          { name: "Quadriceps sets on the residual limb", dosage: "10 × 5 s, 3–4 times daily", cues: "Press the back of the knee down", figure: { pose: "ex-quad-set", view: "lateral" } },
-          { name: "Bed mobility and bridging on the sound leg", dosage: "2 × 8, twice daily", cues: "Push through the remaining foot and elbows", figure: { pose: "ex-bed-bridge", view: "lateral", props: ["hospital-bed"] } },
+          { name: "Quadriceps sets on the residual limb", dosage: "10 × 5 s, 3–4 times daily", cues: "Below-knee limb only: press the back of the knee down, once the surgeon allows it", figure: { pose: "ex-quad-set", view: "lateral" } },
+          { name: "Bed mobility and bridging on the sound leg", dosage: "2 × 8, twice daily", cues: "Push through the elbows and remaining foot; protect its heel and skip the leg if the foot is ulcerated", figure: { pose: "ex-bed-bridge", view: "lateral", props: ["hospital-bed"] } },
           { name: "Sitting balance on the edge of the bed", dosage: "3–5 min, building up", figure: { pose: "ex-edge-sit-balance", view: "lateral", props: ["hospital-bed"] } }
         ],
         progressionCriteria: ["Medically stable and wound intact", "Transfers with no more than one assistant", "Sits unsupported safely"]
@@ -226,7 +230,7 @@ export default {
         goals: ["Full hip and knee extension", "Shape and de-sensitise the limb", "Strength and fitness for walking or wheelchair"],
         precautions: ["Stop compression if it causes pain, colour change or skin marks that do not fade", "Limit hopping if the remaining foot has neuropathy, ulcer or deformity, or with cardiac symptoms"],
         exercises: [
-          { name: "Hip extension over a towel roll", dosage: "3 × 10, 3–5 s hold, daily", cues: "Keep the pelvis flat and push the limb down", figure: { pose: "ex-residual-limb-extension", view: "lateral", props: ["mat"] } },
+          { name: "Hip extension over a towel roll", dosage: "3 × 10, 3–5 s hold, daily", cues: "Roll under the thigh, clear of the wound and limb end; keep the pelvis flat. Start when the surgeon allows", figure: { pose: "ex-residual-limb-extension", view: "lateral", props: ["mat"] } },
           { name: "Prone lying", dosage: "10–20 min, once or twice daily if tolerated", cues: "Turn the head either way; pillow under the chest if needed", figure: { pose: "ex-prone-lie", view: "lateral" } },
           { name: "Side-lying hip abduction and extension", dosage: "3 × 10 each side, 3 times a week", figure: { pose: "ex-clamshell", view: "lateral", props: ["mat"] } },
           { name: "Arm cycling", dosage: "10–20 min, 3–5 days a week at RPE 11–13", figure: { pose: "ex-arm-cycle", view: "lateral" } },
@@ -286,6 +290,7 @@ export default {
   safety: {
     beforeTreatment: [
       "Surgical orders: level, weight-bearing, dressing or cast, drains, when compression may start",
+      "Heart history and current symptoms: transfers, hopping and prosthetic walking are a high load; beta-blockers blunt heart rate, so use perceived exertion",
       "Observations, oxygen needs, blood glucose, haemoglobin, infection markers, dialysis timing and anticoagulation",
       "Pain, sedation, nerve block or epidural, and sensation and power of the remaining leg before standing",
       "Skin of the sacrum and remaining heel; wound drainage; symptoms of clot or chest problems"
@@ -293,6 +298,7 @@ export default {
     stopCriteria: [
       "Chest pain, new breathlessness, syncope or new arrhythmia: stop and activate emergency response (clinical convention; follow local policy)",
       "New wound bleeding, gaping or a sudden increase in drainage: cover and call the surgical team (clinical convention; follow local policy)",
+      "Residual limb turning dusky, mottled or cold, or pain rising sharply: remove compression and call the surgical team (clinical convention; follow local policy)",
       "Dizziness, pallor or a marked fall in blood pressure on sitting or standing; SpO2 below the prescribed target (clinical convention; follow local policy)",
       "Symptoms of low blood glucose: stop, check and treat by local protocol",
       "Fall or near-fall with limb impact: assess before moving on and report it"
@@ -301,7 +307,8 @@ export default {
       "Falls precautions at all times; risk is raised on the ward, in rehabilitation and at home [r12]",
       "No weight bearing through a new residual limb without a surgical order; do not pull on it during transfers",
       "Protect the remaining foot: footwear for every stand and pivot, pressure relief for the heel in bed",
-      "Infection control for open wounds; check fistula side before using the arms on dialysis patients"
+      "Infection control for open wounds",
+      "Dialysis fistula: find the side first; no blood pressure cuff or constriction on that arm, and check with the renal team before loading it through crutches or frames (clinical convention)"
     ]
   },
 
@@ -317,7 +324,9 @@ export default {
     { id: "r9", citation: "Xie HM, Zhang KX, Wang S, et al. Effectiveness of mirror therapy for phantom limb pain: a systematic review and meta-analysis. Arch Phys Med Rehabil. 2022;103(5):988-997.", pmid: "34461084", doi: "10.1016/j.apmr.2021.07.810", type: "meta-analysis", year: 2022 },
     { id: "r10", citation: "Rajendram C, Ken-Dror G, Han T, et al. Efficacy of mirror therapy and virtual reality therapy in alleviating phantom limb pain: a meta-analysis and systematic review. BMJ Mil Health. 2022;168(2):173-177.", pmid: "35042760", doi: "10.1136/bmjmilitary-2021-002018", type: "meta-analysis", year: 2022 },
     { id: "r11", citation: "Bus SA, Sacco ICN, Monteiro-Soares M, et al. Guidelines on the prevention of foot ulcers in persons with diabetes (IWGDF 2023 update). Diabetes Metab Res Rev. 2024;40(3):e3651.", pmid: "37302121", doi: "10.1002/dmrr.3651", type: "clinical-practice-guideline", year: 2024 },
-    { id: "r12", citation: "Steinberg N, Gottlieb A, Siev-Ner I, et al. Fall incidence and associated risk factors among people with a lower limb amputation during various stages of recovery - a systematic review. Disabil Rehabil. 2019;41(15):1778-1787.", pmid: "29540083", doi: "10.1080/09638288.2018.1449258", type: "systematic-review", year: 2019 }
+    { id: "r12", citation: "Steinberg N, Gottlieb A, Siev-Ner I, et al. Fall incidence and associated risk factors among people with a lower limb amputation during various stages of recovery - a systematic review. Disabil Rehabil. 2019;41(15):1778-1787.", pmid: "29540083", doi: "10.1080/09638288.2018.1449258", type: "systematic-review", year: 2019 },
+    { id: "r13", citation: "Limakatso K, Madden VJ, Manie S, et al. The effectiveness of graded motor imagery for reducing phantom limb pain in amputees: a randomised controlled trial. Physiotherapy. 2020;109:65-74.", pmid: "31992445", doi: "10.1016/j.physio.2019.06.009", type: "rct", year: 2020 },
+    { id: "r14", citation: "Rierola-Fochs S, Terradas-Monllor M, Grau-Carrión S, et al. Graded motor imagery (GRAMI protocol) for phantom limb pain: a randomised clinical trial of home-based intervention. Eur J Pain. 2026;30(1):e70167.", pmid: "41255083", doi: "10.1002/ejp.70167", type: "rct", year: 2026 }
   ],
 
   animation: {

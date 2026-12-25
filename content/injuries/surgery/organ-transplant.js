@@ -158,11 +158,16 @@ export default {
     { name: "Sepsis", id: "sepsis", distinguishing: "Unwell, hypotensive or confused, possibly without high fever." }
   ],
   redFlags: [
-    "Fever, chills, or feeling suddenly unwell: contact the transplant team the same day; immunosuppression can hide severity",
+    "Fever, chills, or feeling suddenly unwell: treat as an emergency and contact the transplant team at once, day or night; call an ambulance if very unwell, confused, breathless or faint. Immunosuppression can hide severity, so a low fever still counts",
     "New breathlessness, falling SpO2 or home spirometry, new cough: possible rejection or infection; urgent review",
     "Fainting, new arrhythmia, marked drop in exercise capacity or new oedema after heart transplant: possible rejection or vasculopathy; urgent cardiac review",
     "Jaundice, dark urine, abdominal pain or confusion after liver transplant: urgent review",
     "Sternal click or instability, wound discharge or redness: surgical review",
+    "New severe headache, visual disturbance, seizure or new confusion: possible drug neurotoxicity, infection or stroke; emergency assessment",
+    "New back pain (especially after minor strain) or hip or groin pain on weight-bearing: possible fracture or bone death from steroids; stop loading and arrange prompt review",
+    "Muscle pain with weakness or dark urine (statins with some immunosuppressants), or sudden tendon pain (steroids, fluoroquinolone antibiotics): stop and contact the team the same day",
+    "Vomiting, diarrhoea or missed immunosuppressant doses: contact the transplant team the same day, as drug levels and rejection risk are affected",
+    "Calf or arm swelling, warmth or pain: possible venous clot; same-day medical review",
     "Chest pain, collapse, stroke signs: call an ambulance or rapid response team (a denervated heart may not cause angina)"
   ],
 
@@ -187,6 +192,9 @@ export default {
       "Warm up and cool down longer if you have a new heart; its rate responds slowly.",
       "Check temperature, weight and (lung) home spirometry as your team asks.",
       "Wash hands, avoid sick contacts, and ask before pools, gardening or travel.",
+      "Ask the team before any vaccine: live vaccines are generally avoided after transplant (clinical convention).",
+      "Skin cancer risk is higher: cover up and use sunscreen when exercising outdoors, and have regular skin checks.",
+      "Tremor is a common effect of tacrolimus; report it if it is new or worse.",
       "Regular exercise helps counter steroid muscle and bone loss.",
       "Never stop or change immunosuppression yourself."
     ]
@@ -266,6 +274,7 @@ export default {
     stopCriteria: [
       "Chest pain, syncope, new arrhythmia or blood pressure fall: stop and call emergency or rapid response (clinical convention; follow local policy)",
       "SpO2 below the prescribed target or marked new breathlessness: stop and escalate (clinical convention; follow local policy)",
+      "Lung recipient with a sustained fall in home FEV1 (many centres use about 10% or more): hold training and contact the team that day (clinical convention; use the centre's threshold)",
       "Temperature rise, rigors or feeling suddenly unwell: stop and tell the transplant team (clinical convention; follow local policy)",
       "Sternal instability, wound bleeding or discharge, or a new abdominal bulge: stop and seek surgical review (clinical convention; follow local policy)",
       "Acute rejection under investigation: defer vigorous exercise until the team clears it (clinical convention)"
@@ -274,6 +283,8 @@ export default {
       "Protective isolation and equipment cleaning; staff with infections should not treat",
       "Do not use age-predicted heart rate targets after heart transplant [r2]",
       "Surgeon-specific sternal, thoracotomy or abdominal restrictions",
+      "After lung transplant: no head-down positioning (reflux and aspiration) and no deep suction without the team's approval (clinical convention)",
+      "After liver transplant: keep to the surgeon's lifting and abdominal loading limits to protect against incisional hernia (clinical convention)",
       "Steroid skin fragility, diabetes and osteoporosis: careful handling and falls prevention"
     ]
   },
