@@ -23,7 +23,7 @@ export default {
   epidemiology: {
     text: "The population is mixed. Road crashes and falls are common causes, with older people increasingly injured by low-height falls (clinical convention). Recovery of work is often slow or incomplete: in a population-based registry of 1086 working-age people, slightly more than half had early sustained return to work, and manual work, motor vehicle crashes, older age and compensation were linked with poorer patterns [r2].",
     riskFactors: {
-      intrinsic: ["Older age and frailty, with worse physiological reserve [r1]", "Alcohol or drug use (modifiable)", "Osteoporosis, anticoagulation and existing disease"],
+      intrinsic: ["Older age (70 or more counts as a physiological risk factor in the Berlin definition [r1]) and frailty", "Alcohol or drug use (modifiable)", "Osteoporosis, anticoagulation and existing disease"],
       extrinsic: ["High-speed road crashes, motorcycles and pedestrian injuries", "Falls from height, work and farm injuries (modifiable with safety systems)", "Violence and deliberate self-harm"]
     }
   },
@@ -134,7 +134,7 @@ export default {
       { name: "Tertiary survey (with the medical team)", purpose: "Find injuries missed initially", procedure: "Repeat head-to-toe examination and review all imaging after stabilisation and again once awake.", positive: "New pain, deformity, weakness or tenderness: stop, do not load, report.", refs: ["r3"] },
       { name: "Compartment check", purpose: "Detect acute compartment syndrome", procedure: "Ask about pain out of proportion, then gently stretch distal muscles and check sensation, power and tension.", positive: "Rising pain, pain on passive stretch or new numbness: urgent surgical call. Do not wait for absent pulses (clinical convention).", refs: [] }
     ],
-    clinicalRules: [{ name: "Spinal clearance", description: "Keep spinal precautions until the spine is documented as cleared. An EAST guideline conditionally supports collar removal in obtunded blunt trauma adults after a negative high-quality cervical CT [r9]." }],
+    clinicalRules: [{ name: "Spinal clearance", description: "Keep spinal precautions until each spinal region is documented as cleared or a fracture management plan is written. An EAST guideline conditionally supports collar removal in obtunded blunt trauma adults after a negative high-quality cervical CT [r9]; it does not clear the thoracic or lumbar spine. The decision belongs to the medical team." }],
     outcomeMeasures: [
       { name: "Glasgow Outcome Scale Extended", use: "Global recovery" },
       { name: "Functional Independence Measure or ward mobility score", use: "Inpatient function" },
@@ -158,10 +158,10 @@ export default {
   ],
 
   redFlags: [
-    "Unexplained desaturation, confusion or petechial rash after long-bone fracture: possible fat embolism, urgent medical review [r6].",
+    "Unexplained desaturation, confusion or petechial rash after long-bone or pelvic fracture: possible fat embolism, call the rapid response team [r6].",
     "Pain out of proportion, pain on passive stretch, numbness or a tense limb: call the surgical team immediately; do not elevate above heart level or keep exercising (clinical convention).",
-    "Sudden breathlessness, chest pain, haemoptysis or calf swelling: emergency response.",
-    "Falling blood pressure, rising heart rate, abdominal or flank pain or falling haemoglobin: possible ongoing bleeding.",
+    "Sudden breathlessness, chest pain, haemoptysis or collapse: emergency response. New calf or arm swelling: hold exercise of that limb and get same-day medical review for DVT.",
+    "Falling blood pressure, rising heart rate, new faintness, abdominal, flank or shoulder-tip pain or falling haemoglobin: possible ongoing or delayed bleeding (including spleen or liver); lay the person down and call for emergency help.",
     "New limb weakness, numbness or bladder or bowel change: assume spinal injury, keep still and escalate.",
     "Any new painful or swollen joint: possible missed injury; stop loading and report [r3]."
   ],
@@ -171,12 +171,12 @@ export default {
     medical: [
       { name: "Damage control and definitive surgery", description: "Haemorrhage control, fracture stabilisation and wound care; fasciotomy if compartment syndrome [r5].", evidence: "moderate", recommendation: "recommended", refs: ["r5"] },
       { name: "Venous thromboembolism prophylaxis", description: "Mechanical and drug prophylaxis timed to bleeding risk, following protocols such as the Western Trauma Association algorithm [r8].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r8"] },
-      { name: "Multimodal and regional analgesia for rib injury", description: "Epidural or regional analgesia for several rib fractures can help breathing and outcomes; a review found benefit with three or more rib fractures [r7]. Surgical fixation is used for selected flail chest [r7].", evidence: "moderate", recommendation: "consider", refs: ["r7", "r10"] },
+      { name: "Multimodal and regional analgesia for rib injury", description: "A review found epidural analgesia improved pain relief and lung function compared with intravenous opioids in people with three or more rib fractures [r7]; other regional blocks are also used [r10]. Surgical fixation helps selected flail chest [r7].", evidence: "moderate", recommendation: "consider", refs: ["r7", "r10"] },
       { name: "Tertiary survey", description: "Structured repeat examination reduced missed injuries in observational pooled data [r3].", evidence: "limited", recommendation: "recommended", refs: ["r3"] }
     ],
     physio: [
       { name: "Early mobilisation within orders", description: "In a trauma and burns ICU cohort, an early mobility programme had no reported related adverse events and fewer airway, lung and vascular complications after adjustment, though design limits causal inference [r11]. Use consensus safety checks for ventilated patients [r12].", evidence: "limited", recommendation: "recommended", refs: ["r11", "r12"] },
-      { name: "Chest physiotherapy in blunt chest injury", description: "Deep breathing, secretion clearance and mobility as part of a protocol with analgesia. An early activation bundle was linked with 4.8% less pneumonia in isolated blunt chest injury [r13].", evidence: "limited", recommendation: "recommended", refs: ["r13", "r10"] },
+      { name: "Chest physiotherapy in blunt chest injury", description: "Deep breathing, secretion clearance and mobility as part of a protocol with analgesia. An early activation protocol was linked with 4.8 percentage points less pneumonia in isolated blunt chest injury [r13].", evidence: "limited", recommendation: "recommended", refs: ["r13", "r10"] },
       { name: "Coordinated multidisciplinary rehabilitation", description: "Observational studies show improvement, but no trials were found and many did not return to pre-injury activity [r4].", evidence: "very-limited", recommendation: "recommended", refs: ["r4"] },
       { name: "Early weight-bearing after fixation", description: "Only when the surgeon orders it. In isolated ankle fracture, early weight-bearing probably improved function slightly; multi-trauma was excluded from that review [r14].", evidence: "limited", recommendation: "consider", refs: ["r14"] },
       { name: "Passive forceful stretching of injured or unstable limbs", description: "Do not force movement near fractures, repairs or grafts.", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
@@ -258,6 +258,7 @@ export default {
     ],
     stopCriteria: [
       "SpO2 below the prescribed target or below 90%, marked rise in work of breathing, or haemoptysis: stop and escalate (clinical convention; follow local policy)",
+      "New calf, thigh or arm swelling or pain suggesting DVT: stop exercising that limb until reviewed (follow local policy)",
       "Fall in blood pressure, new arrhythmia, faint or new bleeding, or chest drain output change: stop and call nurse or doctor (clinical convention)",
       "Disproportionate or rising limb pain, pain on passive stretch or new numbness: stop and call the surgical team at once",
       "New confusion, agitation, headache with vomiting or neurological change: stop and escalate",
@@ -268,7 +269,10 @@ export default {
       "Never exceed weight-bearing or range orders; ask if unclear",
       "Do not perform percussion or manual techniques over unstable ribs, flail segment or unstable fracture",
       "Pelvic and acetabular fractures, open abdomen and vascular repair need team-specific rules",
-      "Do not remove traction, fixator or splint without authority"
+      "Do not remove traction, fixator, collar, brace or splint without authority",
+      "Base of skull or facial fracture: no nasal suction, nasal airway or positive-pressure devices unless the medical team clears them (clinical convention)",
+      "Head injury: check blood pressure and intracranial pressure limits and anticoagulant plan before positioning or coughing work (clinical convention)",
+      "No positive-pressure lung techniques with an undrained pneumothorax; keep chest drains upright, below chest level and unclamped during mobility (clinical convention)"
     ]
   },
 

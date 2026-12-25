@@ -78,3 +78,5 @@ The 37 other unwritten musculoskeletal pages are NOT part of this request.
 - Written: C4 (audit running); glossary terms being added
 - Audited: N11 (96 pages)
 - Audited: C11 (100 pages)
+- Written: C12 (audit running). Glossary 157 → 246 terms
+- Written: H6 (audit running)

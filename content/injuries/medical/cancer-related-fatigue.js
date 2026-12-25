@@ -5,7 +5,7 @@ export default {
   aka: ["CRF", "cancer fatigue", "treatment-related fatigue", "cancer-related deconditioning"],
   region: "medical",
   tissues: ["muscle", "multiple"],
-  onset: "variable",
+  onset: "gradual",
   mechanismType: ["neoplastic", "immobility", "metabolic"],
   populations: ["people having chemotherapy, radiotherapy or other cancer treatment", "cancer survivors", "people with advanced cancer", "older adults"],
   sports: [],

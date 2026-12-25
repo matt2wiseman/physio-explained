@@ -18,7 +18,7 @@ export default {
     { label: "Exercise effect", value: "Resting systolic pressure falls with every main training type; isometric training had the largest pooled fall [r4]" },
     { label: "Typical course", value: "Long term. Usually controlled rather than cured, with lifestyle change and often medicines" }
   ],
-  overview: "Hypertension is a sustained rise in the pressure inside the systemic arteries. The National Heart Foundation of Australia guideline advises a treatment decision based on accurately measured pressure together with absolute cardiovascular disease risk, and offers ambulatory or home monitoring when clinic pressure is 140/90 mmHg or higher [r1]. European guidance published in 2024 also describes an \"elevated blood pressure\" category below the hypertension threshold, so wording differs between countries [r5].\n\nMost people feel well. The harm builds slowly in the heart, brain, kidneys, eyes and large arteries. Lowering pressure works: in a meta-analysis of large trials, each 10 mmHg fall in systolic pressure reduced major cardiovascular events by about 20% (relative risk 0.80) [r6].\n\nFor physiotherapists hypertension matters twice. It is often an unrecognised comorbidity in people referred for something else, and exercise is one of its treatments.",
+  overview: "Hypertension is a sustained rise in the pressure inside the systemic arteries. The National Heart Foundation of Australia guideline advises a treatment decision based on accurately measured pressure together with absolute cardiovascular disease risk, and offers ambulatory or home monitoring when clinic pressure is 140/90 mmHg or higher [r1]. That guideline dates from 2016; overall cardiovascular risk is now estimated in Australia with the 2023 guideline and its calculator [r13]. European guidance published in 2024 also describes an \"elevated blood pressure\" category below the hypertension threshold, so wording differs between countries [r5].\n\nMost people feel well. The harm builds slowly in the heart, brain, kidneys, eyes and large arteries. Lowering pressure works: in a meta-analysis of large trials, each 10 mmHg fall in systolic pressure reduced major cardiovascular events by about 20% (relative risk 0.80) [r6].\n\nFor physiotherapists hypertension matters twice. It is often an unrecognised comorbidity in people referred for something else, and exercise is one of its treatments.",
 
   epidemiology: {
     text: "From 1990 to 2019 the number of people aged 30–79 years with hypertension about doubled, while the age-standardised prevalence stayed stable [r2]. In 2019 only 59% of women and 49% of men with hypertension reported a previous diagnosis, and control was achieved in 23% of women and 18% of men [r2]. A single screening reading in clinic is therefore a useful thing for a physiotherapist to take. Body weight, sodium intake and alcohol are recognised modifiable influences [r7,r8,r9].",
@@ -179,7 +179,7 @@ export default {
       }
     ],
     clinicalRules: [
-      { name: "Absolute cardiovascular disease risk", description: "Australian guidance bases treatment on overall risk and organ damage as well as the pressure level [r1]." }
+      { name: "Cardiovascular disease risk (Aus CVD Risk Calculator)", description: "For people without known cardiovascular disease, usually aged 45–79 (35 with diabetes, 30 for First Nations people). High risk is 10% or more over 5 years; blood pressure medicine is advised for high risk and considered for intermediate risk [r13]. Very high pressure and organ damage also guide treatment [r1]." }
     ],
     outcomeMeasures: [
       { name: "Home or ambulatory blood pressure average", use: "Main measure of response" },
@@ -208,7 +208,7 @@ export default {
     "Very high reading with no symptoms or signs of organ damage: stop exercise, rest and repeat, then arrange same-day medical advice. This is usually managed with tablets rather than emergency admission [r12].",
     "Sudden tearing chest, back or abdominal pain: possible aortic dissection. Call an ambulance.",
     "Face droop, arm weakness or speech change: possible stroke. Call an ambulance and note the time.",
-    "Pregnancy or recent birth with raised pressure, headache, visual symptoms or upper abdominal pain: possible pre-eclampsia. Contact the maternity unit or call an ambulance now (clinical convention)."
+    "Pregnancy or the 6 weeks after birth: 140/90 mmHg or higher is hypertension, and 160/110 mmHg or higher is severe-range and needs emergency care, so the adult 180/110 figure does not apply [r14]. Headache, visual disturbance, pain under the right ribs or upper abdomen, breathlessness or fluid on the lungs suggest pre-eclampsia [r14]. Do not exercise; contact the maternity unit at once, and call an ambulance for severe-range readings, severe symptoms or a seizure (clinical convention)."
   ],
 
   management: {
@@ -222,7 +222,7 @@ export default {
     physio: [
       { name: "Aerobic exercise", description: "Walking, cycling, swimming or dancing at moderate intensity on most days, about 150 minutes a week (a common public health convention). Pooled resting fall 4.49/2.53 mmHg [r4]. With endurance training, falls were larger in people with hypertension than with normal pressure [r11].", evidence: "strong", recommendation: "recommended", refs: ["r4", "r11", "r15"] },
       { name: "Dynamic resistance training", description: "Two or more days a week of moderate loads with steady breathing. Pooled resting fall 4.55/3.04 mmHg [r4]. An American Heart Association statement judges resistance training safe and effective in adults with and without cardiovascular disease [r16].", evidence: "moderate", recommendation: "recommended", refs: ["r4", "r16", "r11"] },
-      { name: "Isometric exercise (wall squat, handgrip, leg extension)", description: "Pooled resting fall 8.24/4.00 mmHg, the largest of the training types [r4], though an earlier analysis had only five isometric groups [r11]. A common protocol is 4 holds of 2 minutes with rests, 3 times a week (clinical convention from trial protocols). A small 4-week home pilot used wall squats guided by perceived exertion [r17]. Breathe throughout; pressure rises during each hold.", evidence: "moderate", recommendation: "recommended", refs: ["r4", "r11", "r17"] },
+      { name: "Isometric exercise (wall squat, handgrip, leg extension)", description: "Pooled resting fall 8.24/4.00 mmHg, the largest of the training types [r4], though an earlier analysis had only five isometric groups [r11]. A common protocol is 4 holds of 2 minutes with rests, 3 times a week (clinical convention from trial protocols). A small 4-week home pilot in adults without established hypertension used wall squats guided by perceived exertion [r17]. Breathe throughout; pressure rises during each hold. Do not start with uncontrolled pressure, and get medical clearance first with aortic aneurysm or dissection, recent stroke or cardiac event, advanced retinopathy or pregnancy (clinical convention).", evidence: "moderate", recommendation: "recommended", refs: ["r4", "r11", "r17"] },
       { name: "Exercise matched to blood pressure level", description: "A European consensus proposes choosing the leading training type according to the starting pressure, while noting research gaps [r15].", evidence: "limited", recommendation: "consider", refs: ["r15"] },
       { name: "Weight reduction support", description: "About 5.1 kg of weight loss lowered pressure by 4.44/3.57 mmHg in trials [r7]. Refer to a dietitian.", evidence: "strong", recommendation: "recommended", refs: ["r7"] },
       { name: "Diet and alcohol advice", description: "A diet rich in fruit, vegetables and low-fat dairy lowered pressure by 11.4/5.5 mmHg more than a control diet in the trial subgroup with hypertension over 8 weeks [r8]. Cutting alcohol lowers pressure in people drinking more than two drinks a day [r9].", evidence: "strong", recommendation: "recommended", refs: ["r8", "r9"] },
@@ -239,7 +239,7 @@ export default {
   },
 
   rehab: {
-    overview: "Progression depends on resting pressure, symptoms and tolerance, not on the calendar. Prescribe intensity with rating of perceived exertion (about 11–14 out of 20 for moderate work, clinical convention) and the talk test. Heart-rate targets mislead on beta-blockers unless the person was tested on the same dose; perceived exertion should be used alongside [r18].",
+    overview: "Progression depends on resting pressure, symptoms and tolerance, not on the calendar. Prescribe intensity with rating of perceived exertion (about 11–14 out of 20 for moderate work, clinical convention) and the talk test. Beta-blockers lower exercising heart rate, so age-predicted targets mislead; in a study of healthy young adults, perceived exertion stayed a useful guide to relative intensity on a beta-blocker [r18]. Use heart-rate targets only from a test done on the same medicine and dose (clinical convention).",
     stages: [
       {
         name: "Screen and start",
@@ -299,7 +299,7 @@ export default {
       "Resting pressure controlled and stable (clinical convention)",
       "No exertional symptoms in graded exercise",
       "Target organ damage assessed and any limits set by the doctor",
-      "Athletes check that medicines are permitted under anti-doping rules (some diuretics and beta-blockers are restricted in sport)"
+      "Tested athletes check every medicine against the current Prohibited List: diuretics are banned at all times and beta-blockers in some sports, so a therapeutic use exemption may be needed (World Anti-Doping Agency rules; check before competing)"
     ],
     tests: ["Graded exercise with heart rate, perceived exertion and blood pressure", "Exercise ECG under medical supervision when risk is high"]
   },
@@ -335,7 +335,7 @@ export default {
     ],
     precautions: [
       "Avoid maximal lifts, maximal isometric efforts and breath-holding while pressure is uncontrolled (clinical convention; follow local policy).",
-      "With beta-blockers, do not prescribe from age-predicted heart rate; use perceived exertion, or heart rate from a test on the same dose [r18].",
+      "With beta-blockers, do not prescribe from age-predicted heart rate; use perceived exertion [r18], or heart rate from a test on the same dose (clinical convention).",
       "Rise slowly from the floor and cool down gradually, especially with vasodilators or diuretics; keep fluids up unless the doctor has set a fluid limit (clinical convention).",
       "Defer vigorous exercise and heavy lifting with uncontrolled pressure, known aortic aneurysm or advanced retinopathy until a doctor sets limits (clinical convention; follow local policy)."
     ]
@@ -354,10 +354,12 @@ export default {
     { id: "r10", citation: "Neal B, Wu Y, Feng X, et al. Effect of salt substitution on cardiovascular events and death. N Engl J Med. 2021;385(12):1067-77.", pmid: "34459569", doi: "10.1056/NEJMoa2105675", type: "rct", year: 2021 },
     { id: "r11", citation: "Cornelissen VA, Smart NA. Exercise training for blood pressure: a systematic review and meta-analysis. J Am Heart Assoc. 2013;2(1):e004473.", pmid: "23525435", doi: "10.1161/JAHA.112.004473", type: "meta-analysis", year: 2013 },
     { id: "r12", citation: "van den Born BH, Lip GYH, Brguljan-Hitij J, et al. ESC Council on hypertension position document on the management of hypertensive emergencies. Eur Heart J Cardiovasc Pharmacother. 2019;5(1):37-46.", pmid: "30165588", doi: "10.1093/ehjcvp/pvy032", type: "consensus-statement", year: 2019 },
+    { id: "r13", citation: "Nelson MR, Banks E, Brown A, et al. 2023 Australian guideline for assessing and managing cardiovascular disease risk. Med J Aust. 2024;220(9):482-90.", pmid: "38623719", doi: "10.5694/mja2.52280", type: "clinical-practice-guideline", year: 2024 },
+    { id: "r14", citation: "Garovic VD, Dechend R, Easterling T, et al. Hypertension in pregnancy: diagnosis, blood pressure goals, and pharmacotherapy: a scientific statement from the American Heart Association. Hypertension. 2022;79(2):e21-e41.", pmid: "34905954", doi: "10.1161/HYP.0000000000000208", type: "consensus-statement", year: 2022 },
     { id: "r15", citation: "Hanssen H, Boardman H, Deiseroth A, et al. Personalized exercise prescription in the prevention and treatment of arterial hypertension: a Consensus Document from the European Association of Preventive Cardiology (EAPC) and the ESC Council on Hypertension. Eur J Prev Cardiol. 2022;29(1):205-15.", pmid: "33758927", doi: "10.1093/eurjpc/zwaa141", type: "consensus-statement", year: 2022 },
     { id: "r16", citation: "Paluch AE, Boyer WR, Franklin BA, et al. Resistance exercise training in individuals with and without cardiovascular disease: 2023 update: a scientific statement from the American Heart Association. Circulation. 2024;149(3):e217-e231.", pmid: "38059362", doi: "10.1161/CIR.0000000000001189", type: "consensus-statement", year: 2024 },
     { id: "r17", citation: "Lea JWD, O'Driscoll JM, Wiles JD. The implementation of a home-based isometric wall squat intervention using ratings of perceived exertion to select and control exercise intensity: a pilot study in normotensive and pre-hypertensive adults. Eur J Appl Physiol. 2024;124(1):281-93.", pmid: "37458822", doi: "10.1007/s00421-023-05269-2", type: "rct", year: 2024 },
-    { id: "r16", citation: "Samitz G. [Aerobic training guidelines in beta blocker therapy. An update]. Wien Med Wochenschr. 1991;141(18-19):399-405.", pmid: "1685605", type: "narrative-review", year: 1991 }
+    { id: "r18", citation: "Mitchell BL, Davison K, Parfitt G, et al. Physiological and perceived exertion responses during exercise: effect of β-blockade. Med Sci Sports Exerc. 2019;51(4):782-91.", pmid: "30439785", doi: "10.1249/MSS.0000000000001845", type: "rct", year: 2019 }
   ],
 
   animation: {
