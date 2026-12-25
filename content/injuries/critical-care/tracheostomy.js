@@ -296,11 +296,11 @@ export default {
       {
         type: "moi", label: "In ICU", duration: 6, view: "lateral", environment: "icu",
         actors: [{ id: "patient", kit: "patient" }],
-        props: [{ id: "bed", type: "hospital-bed" }, { id: "mon", type: "monitor" }],
+        props: [{ id: "bed", type: "hospital-bed" }, { id: "mon", type: "monitor" }, { id: "trach", type: "tracheostomy" }],
         keyframes: [
-          { t: 0, pose: "bed-semi" },
-          { t: 3, pose: "bed-semi" },
-          { t: 5.8, pose: "bed-semi", joints: { neck: 10 } }
+          { t: 0, pose: "bed-semi", joints: { neck: -10 } },
+          { t: 3, pose: "bed-semi", joints: { neck: -10 } },
+          { t: 5.8, pose: "bed-semi", joints: { neck: -4 } }
         ],
         highlights: [{ t: [1, 6], at: "neck" }],
         captions: [

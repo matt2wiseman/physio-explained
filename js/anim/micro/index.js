@@ -97,7 +97,7 @@ export const STAGE_LABELS = {
 const KIND = {
   injury: ["endothelial-injury", "plaque", "plaque-rupture", "thrombosis", "downstream-ischaemia", "stasis", "thrombus", "propagation", "embolism", "valve-failure", "microthrombi", "hypoperfusion", "obstruction",
     "failing", "arrhythmia", "surfactant-loss", "collapse", "wall-destruction", "embolic-dead-space", "bronchospasm", "mucus-plug", "ciliary-loss", "dilatation", "occlusion", "energy-failure", "excitotoxicity",
-    "infarct-core", "conduction-block", "axon-loss", "neurone-loss", "dopamine-loss", "protein-clumping", "protein-build-up", "tangles", "synapse-loss", "network-failure", "spreading-depression", "sensitisation",
+    "infarct-core", "cross-firing", "conduction-block", "axon-loss", "neurone-loss", "dopamine-loss", "protein-clumping", "protein-build-up", "tangles", "synapse-loss", "network-failure", "spreading-depression", "sensitisation",
     "antibody-block", "reduced-transmission", "denervation", "fibre-atrophy", "hair-cell-loss", "asymmetry", "endolymph-pressure", "catabolism", "membrane-fragility", "atrophy", "fat-infiltration", "pressure", "burn",
     "arthritic", "loosening", "mutation", "invasion", "hyperfiltration", "scarring", "uraemia", "failed-constriction", "pooling", "schwann-overgrowth", "nerve-compression", "overload", "failure", "fracture", "tear", "impact", "microdamage", "eccentric-overstretch", "sarcomere-disruption",
     "microtears", "chondrocyte-death", "matrix-loss", "degeneration", "degenerative", "disrepair", "stress-fracture",
@@ -112,7 +112,16 @@ const KIND = {
     "hard-callus", "healing", "fibrocartilage-fill", "red-zone-healing", "thickening", "resorption", "resolution", "recovery",
     "decompression", "repositioned"]
 };
-export function stageLabel(id, mod) {
+/** Stage names that differ inside a variant (key: tissue:variant). */
+const VARIANT_LABELS = {
+  "nerve:immune": { "axonal-injury": "Axon damage (some forms)", remyelination: "Slow repair" },
+  "nerve:immune-chronic": { "axonal-injury": "Axon loss", remyelination: "Repair, often incomplete" },
+  "nerve:inherited": { healthy: "Healthy nerve, for comparison", demyelination: "Faulty myelin", "axonal-injury": "Slow axon loss" },
+  "nerve:root-contact": { healthy: "Healthy nerve root", compression: "Vessel touches the root", "cross-firing": "Overexcitable fibres" }
+};
+export function stageLabel(id, mod, key) {
+  const own = VARIANT_LABELS[key]; if (own?.[id]) return own[id];
+  if (own && STAGE_LABELS[id]) return STAGE_LABELS[id];
   if (mod?.labels?.[id]) return mod.labels[id];
   if (STAGE_LABELS[id]) return STAGE_LABELS[id];
   const s = String(id || "").replace(/-/g, " ");
@@ -756,7 +765,7 @@ function chip(g, x, y, text, { dot, align = "start", sub } = {}) {
 function overlays(g, info, mod, phase, t) {
   const og = el("g", { class: "micro-overlay", "pointer-events": "none" }, g);
   const kind = stageKind(info.stage);
-  const { x0, w } = chip(og, 14, 12, stageLabel(info.stage, mod), { dot: col(KIND_TOKEN[kind]) });
+  const { x0, w } = chip(og, 14, 12, stageLabel(info.stage, mod, `${phase?.tissue}:${phase?.variant}`), { dot: col(KIND_TOKEN[kind]) });
   // stage dots under the chip
   if (info.count > 1) {
     for (let i = 0; i < info.count; i++) {

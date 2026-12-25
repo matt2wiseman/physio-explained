@@ -120,7 +120,7 @@ export const PROPS = [
   "ball-soccer", "ball-basketball", "ball-rugby", "ball-cricket", "ball-tennis", "ball-volleyball", "racquet", "cricket-bat", "golf-club",
   "barbell", "dumbbell", "kettlebell", "box", "plyo-box", "step", "kerb", "hurdle", "skis", "bike", "car-seat", "chair", "desk", "bench",
   "resistance-band", "mat", "foam-roller", "wall", "climbing-hold", "stairs", "ice-patch", "hammer", "keyboard",
-  "hospital-bed", "walking-frame", "walking-stick", "crutches", "wheelchair", "drip-stand", "monitor", "ventilator", "pillow", "treadmill", "static-cycle", "table", "cup", "oxygen-mask", "parallel-bars"
+  "hospital-bed", "walking-frame", "walking-stick", "crutches", "wheelchair", "drip-stand", "monitor", "ventilator", "pillow", "treadmill", "static-cycle", "table", "cup", "oxygen-mask", "tracheostomy", "parallel-bars"
 ];
 export const FORCE_DIRS = ["up", "down", "forward", "backward", "medial", "lateral", "toward-viewer", "away-from-viewer"];
 
@@ -693,6 +693,15 @@ export const SCENES = {
       leftVentricleCentre: "centre of the left ventricle", rightVentricleCentre: "centre of the right ventricle", septumMid: "middle of the septum", atrialSeptum: "atrial septum", ventricularSeptum: "membranous ventricular septum (VSD site)", sinoatrialNode: "sinoatrial node", atrioventricularNode: "atrioventricular node", aorticValveCentre: "aortic valve opening", mitralValveCentre: "mitral valve opening", leftAtrialAppendage: "left atrial appendage", outflowTract: "left ventricular outflow tract"
     }
   },
+  "heart-long-axis": {
+    title: "Heart — cut lengthwise through the left ventricle, mitral valve and aortic valve", view: "oblique", side: "midline",
+    structures: {
+      leftVentricleWall: ["organ", "Left ventricular wall"], rightVentricleWall: ["organ", "Right ventricular wall"], septum: ["organ", "Interventricular septum"], leftAtrium: ["organ", "Left atrium"], aorta: ["vessel", "Aorta"], pulmonaryVeins: ["vessel", "Pulmonary veins"], mitralValve: ["valve", "Mitral valve"], aorticValve: ["valve", "Aortic valve"]
+    },
+    anchors: {
+      leftVentricleCentre: "centre of the left ventricle", rightVentricleCentre: "centre of the right ventricle", leftAtriumCentre: "centre of the left atrium", septumMid: "middle of the septum", mitralValveCentre: "mitral valve opening", aorticValveCentre: "aortic valve opening", outflowTract: "left ventricular outflow tract", apex: "apex of the left ventricle", posteriorWall: "posterior wall of the left ventricle"
+    }
+  },
   "lungs-anterior": {
     title: "Lungs, airways and pleura — front view", view: "anterior", side: "midline",
     structures: {
@@ -841,7 +850,7 @@ export const MICRO_TISSUES = {
   "bone-stress": { title: "Bone stress injury", stages: ["healthy", "loading", "microdamage", "resorption-exceeds-formation", "stress-reaction", "stress-fracture", "healing"] },
   "cartilage": { title: "Articular cartilage", stages: ["healthy", "impact", "chondrocyte-death", "matrix-loss", "fibrocartilage-fill", "degeneration"] },
   "meniscus": { title: "Meniscus (fibrocartilage)", stages: ["healthy", "loaded", "tear", "red-zone-healing", "white-zone-no-healing"] },
-  "nerve": { title: "Peripheral nerve", stages: ["healthy", "compression", "ischaemia", "demyelination", "axonal-injury", "wallerian-degeneration", "regeneration"] },
+  "nerve": { title: "Peripheral nerve", stages: ["healthy", "compression", "ischaemia", "immune-attack", "demyelination", "cross-firing", "axonal-injury", "wallerian-degeneration", "remyelination", "regeneration"] },
   "disc": { title: "Intervertebral disc", stages: ["healthy", "loaded", "annular-fissure", "nucleus-migration", "herniation", "inflammation", "resorption"] },
   "bursa": { title: "Bursa", stages: ["healthy", "friction", "inflammation", "effusion", "resolution"] },
   "capsule": { title: "Joint capsule (synovium)", stages: ["healthy", "inflammation", "fibrosis", "contracture", "remodelling"] },
@@ -877,7 +886,10 @@ export const MICRO_TISSUES = {
 /** Optional micro-phase `variant` values per tissue (passed to the tissue module).
  *  "intra-articular" (ligament/tendon inside a synovial joint, e.g. ACL/PCL): synovial fluid dilutes the clot,
  *  a synovial layer caps each stump, NO bridging scar forms and the stumps retract. */
-export const MICRO_VARIANTS = { ligament: ["intra-articular"], tendon: ["intra-articular"], fascia: ["generic"], "brain-ischaemia": ["haemorrhage"], "neuromuscular-junction": ["antibody", "botulinum"], "vestibular-hair-cell": ["nerve"] };
+export const MICRO_VARIANTS = { nerve: ["immune", "immune-chronic", "inherited", "root-contact"], ligament: ["intra-articular"], tendon: ["intra-articular"], fascia: ["generic"], "brain-ischaemia": ["haemorrhage"], "neuromuscular-junction": ["antibody", "botulinum"], "vestibular-hair-cell": ["nerve"] };
+
+/** Stages that exist only inside certain variants (the plain tissue has no picture for them). */
+export const MICRO_VARIANT_STAGES = { nerve: { "immune-attack": ["immune", "immune-chronic"], remyelination: ["immune", "immune-chronic"], "cross-firing": ["root-contact"] } };
 
 /** Helper used by the validator and engine. */
 export function listStructureActions(type) {

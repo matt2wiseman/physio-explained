@@ -351,6 +351,8 @@ export function validateAnimation(an, E, W) {
         if (idx < 0) E(`${P}.stages[${i}].stage`, `"${s.stage}" not a stage of ${ph.tissue} (${mt.stages.join(", ")})`);
         else if (idx < last) W(`${P}.stages[${i}]`, "stage out of natural order");
         last = Math.max(last, idx);
+        const only = A.MICRO_VARIANT_STAGES?.[ph.tissue]?.[s.stage];
+        if (only && !only.includes(ph.variant)) E(`${P}.stages[${i}].stage`, `"${s.stage}" needs variant ${only.join(" or ")}`);
       });
       if (!ph.stages?.length) E(`${P}.stages`, "micro needs stages");
       if (ph.variant !== undefined && !(A.MICRO_VARIANTS[ph.tissue] || []).includes(ph.variant)) E(`${P}.variant`, `"${ph.variant}" is not a variant of ${ph.tissue} (${(A.MICRO_VARIANTS[ph.tissue] || []).join(", ") || "none"})`);

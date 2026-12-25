@@ -37,7 +37,7 @@ function tag(g, x, y, text, { to, anchor, size = 14.5, color, opacity = 1 }) {
 
 /** → { paint3d, draw(g) } for one moment. info: { stage, prevStage, progress, since, dur }; tm: seconds for ambient motion */
 export function frame3D(tissue, info, phase, { still = false, tm = 0 } = {}) {
-  const S = SCENES[tissue]; if (!S || !getGL()) return null;
+  const S0 = SCENES[tissue], S = S0?.variants?.[phase?.variant] || S0; if (!S || !getGL()) return null; // a variant may bring its own scene
   const v = phase?.variant ?? null, E = (st) => ({ ...S.rest, ...((typeof S.ends[st] === "function" ? S.ends[st](v) : S.ends[st]) || {}) });
   const p = clamp(info.progress), span = S.span?.[info.stage] ?? 0.72, k = still && info.still !== false && p > 0.98 ? 1 : ease(clamp(p / span));
   const s = mix(E(info.prevStage || "healthy"), E(info.stage), k), time = still ? 2 : tm;

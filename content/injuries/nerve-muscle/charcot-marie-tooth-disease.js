@@ -333,14 +333,14 @@ export default {
         ]
       },
       {
-        type: "micro", label: "Nerve fibre", duration: 9, tissue: "nerve",
+        type: "micro", label: "Nerve fibre", duration: 9, tissue: "nerve", variant: "inherited",
         stages: [
           { t: 0, stage: "healthy" }, { t: 2.5, stage: "demyelination" }, { t: 5.5, stage: "axonal-injury" }
         ],
         captions: [
-          { t: 0, text: "Myelin wraps the axon and speeds signals." },
+          { t: 0, text: "In a healthy nerve, myelin wraps the axon and speeds signals." },
           { t: 2.5, text: "In demyelinating types, myelin is poorly formed or lost." },
-          { t: 5.5, text: "Axon loss, primary or secondary, drives weakness and numbness." }
+          { t: 5.5, text: "Over years, long axons are lost from the far end, causing weakness and numbness." }
         ]
       }
     ]

@@ -10,6 +10,7 @@
  *   wallerian-degen.  distal axon & myelin break into ovoids; macrophages clear debris; Schwann cells form bands of Büngner
  *   regeneration      growth cones advance along the Schwann tubes (~1 mm/day); new, thinner myelin with short internodes
  */
+import card from "./medical.js";
 import { el, rng, lerp, clamp, ease, fade, seg, col, mix, field, label, arrow, drawCell, capillary, smoothPath, linear, radial, def, f } from "./index.js";
 
 /* ---------------- geometry */
@@ -357,7 +358,8 @@ export default {
   id: "nerve",
   scale: { default: "≈ 25 µm", "wallerian-degeneration": "≈ 25 µm", regeneration: "≈ 25 µm" },
   labels: { "axonal-injury": "Axonal injury (axonotmesis)", demyelination: "Demyelination (neurapraxia)" },
-  render(g, { stage, progress = 0 }) {
+  render(g, { stage, progress = 0, variant }) {
+    if (variant) return card.render(g, { stage }); // disease variants exist in 3-D only; the flat drawing always shows a squeezed nerve
     const p = clamp(progress);
     const s = params(ORDER.includes(stage) ? stage : "healthy", p);
     field(g, { tint: "anat-nerve", tintAmount: 0.05 });

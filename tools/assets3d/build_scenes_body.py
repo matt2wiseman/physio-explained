@@ -138,6 +138,71 @@ def heart_chambers(s):
     s.add("pacingLead", band(lead, .16, .16, flare=0, n=90), kind="metal", axis=(lead[0], lead[-1]), target=.06, ghost=0.); c = lambda i: s.V(i).mean(0); cc = lambda k: G.lo + np.argwhere(cav[k]).mean(0) * G.h
     s.write(OUT, (.05, .03, 1), v(2.2, 131.2, 7), 32.5, dict(leftVentricleCentre=cc("LV"), rightVentricleCentre=cc("RV"), septumMid=s.on("septum", c("septum") + An), atrialSeptum=zf(.1, 130.3, -.4), ventricularSeptum=zf(1.9, 130.2, -.2), sinoatrialNode=zf(-2.6, 133.8), atrioventricularNode=zf(.1, 128.3, -.4), aorticValveCentre=c("aorticValve"), mitralValveCentre=c("mitralValve"), leftAtrialAppendage=s.on("leftAtrium", v(5.1, 132, 6)), outflowTract=v(2.1, 129.9, 7.6)))
 
+LAX = dict(n=unit(v(-.774, -.5517, .3107)), c=v(3.8, 129, 7.5))
+def leaflet(path0, path1, nu=26, ns=12, t=.085):
+    """Closed thin leaflet between a hinge (s 0) and a free edge (s 1). path(tau, s) → point; path0 = closed, path1 = open. → V, F, displacement"""
+    ta, S = np.meshgrid(np.linspace(0, 1, nu), np.linspace(0, 1, ns), indexing="ij"); out = []
+    for f in (path0, path1):
+        P = np.array([[f(a, b) for b in S[0]] for a in ta[:, 0]]); du, ds = np.gradient(P, axis=0), np.gradient(P, axis=1); N = np.cross(du, ds); N /= np.linalg.norm(N, axis=2, keepdims=True) + 1e-9; h = t * (.62 + .5 * np.exp(-((S - .93) / .10) ** 2)) * np.minimum(1, (1.04 - S) / .06) ** .5
+        out.append(np.concatenate([(P + N * (h / 2)[..., None]).reshape(-1, 3), (P - N * (h / 2)[..., None]).reshape(-1, 3)]))
+    n = nu * ns; q = lambda a, b, c, d: [[a, b, c], [a, c, d]]; F = []; i = lambda a, b: a * ns + b
+    for a in range(nu - 1):
+        for b in range(ns - 1): F += q(i(a, b), i(a + 1, b), i(a + 1, b + 1), i(a, b + 1)) + q(n + i(a, b), n + i(a, b + 1), n + i(a + 1, b + 1), n + i(a + 1, b))
+        for b, s in ((0, 0), (ns - 1, 1)): F += q(i(a, b), i(a + 1, b), n + i(a + 1, b), n + i(a, b))[::1 if s == 0 else -1]
+    for b in range(ns - 1):
+        for a in (0, nu - 1): F += q(i(a, b), i(a, b + 1), n + i(a, b + 1), n + i(a, b))
+    F = np.array(F); V = out[0]; F = outward(V, F) if False else F; return V, F, out[1] - out[0]
+@scene
+def heart_long_axis(s):
+    """Lengthwise cut (parasternal long axis): left atrium → two mitral leaflets → left ventricle → aortic valve → aorta, right ventricle in front."""
+    H = heart(); G, w, cav = H["G"], H["w"], H["cav"]; n, c = LAX["n"], LAX["c"]; R = unit(np.cross(Su, n)); U = np.cross(n, R); pt = lambda a, b, d=0.: c + a * R + b * U - d * n
+    fz = -((G.X - c[0]) * n[0] + (G.Y - c[1]) * n[1] + (G.Z - c[2]) * n[2]); D = {k: d.copy() for k, d in H["D"].items()}; dl, dr = G.edt(cav["LV"]), G.edt(cav["RV"])
+    # papillary muscles: cones that grow out of the free wall
+    P = np.stack(np.broadcast_arrays(G.X, G.Y, G.Z), -1); tips = [pt(.95, -1.55, .55), pt(1.35, -1.35, 2.1)]; base = [pt(2.0, -4.0, .75), pt(3.3, -3.5, 2.5)]; pap = np.full(G.n, -9.)
+    for a, b in zip(tips, base):
+        e = b - a; L = np.linalg.norm(e); u = np.clip(((P - a) @ e) / L ** 2, 0, 1); pap = np.maximum(pap, .30 + .30 * u - np.linalg.norm(P - a - u[..., None] * e, axis=-1))
+    w = np.maximum(w, np.where((dl < 6) & (H["one"]["LV"] < 5), pap, -9.))
+    sep = (dl < 1.35) & (dr < 1.35) & (G.Y < 131.2); keys = ["LV", "RV", "LA", "RA"]; lab = np.argmin([D[k] for k in keys], 0); lab[sep] = 4; lab[pap > -.15] = 0; soft = lambda m: (ndi.gaussian_filter(m.astype(float), 1.1) - .48) * .4
+    for i, (k, nm) in enumerate(dict(LV="leftVentricleWall", RV="rightVentricleWall", LA="leftAtrium", RA=None, SE="septum").items()):
+        if nm: s.add(nm, body(G, np.minimum(np.minimum(w, soft(lab == i)), fz)), kind="myocardium", target=.1, maxf=15000 if i == 0 else 8500)
+    s.add("aorta", body(G, np.minimum(.12 - G.dist(cut(geom("C:ascending_aorta", "C:aortic_arch", "C:brachiocephalic_trunk", "C:left_common_carotid_artery", "C:left_subclavian_artery", "C:thoracic_aorta"), (Su, (0, 121.2, 0)))), fz), it=4), kind="artery", axis=(v(1.2, 131, 8), v(1.8, 122, 2.5)), target=.1, maxf=9000)
+    s.add("pulmonaryVeins", cut(geom("C:left_superior_pulmonary_vein", "C:left_inferior_pulmonary_vein"), (-n, c)), kind="artery", target=.1)
+    # mitral valve: annulus ellipse; anterior leaflet hangs from the aortic side, posterior from the free wall
+    A0, P0 = np.array([-2.0, 1.0]), np.array([-3.25, -1.35]); M = (A0 + P0) / 2; ra = np.linalg.norm(A0 - P0) / 2; e2 = (A0 - P0) / (2 * ra); f2 = np.array([e2[1], -e2[0]]); rb_ = 1.35; mv = lambda e, f, d: pt(*(M + e2 * e + f2 * f), d); hh = np.pi * .56
+    hinge = lambda ph: (ra * np.cos(ph), rb_ * np.sin(ph)); kx = -.34; ce, cd = hinge(hh)
+    def lf(ant, op):
+        def f(tau, x):
+            ph = tau * hh if ant else np.pi - tau * (np.pi - hh); e, d = hinge(ph); th = tau * np.pi / 2; sg = 1 if ant else -1; ln = (1.95 if ant else 1.45) * (1 - tau) ** .6 + .25
+            if op: E = (e * .80 - sg * .06, ln * .97, d * .84); C = (e * .97, ln * .45, d * .98)
+            else: m = np.sin(th); E = (kx * (1 - m) + ce * m * .97, .25 + .85 * np.cos(th), d * (1 - .05 * np.cos(th))); C = (E[0] + sg * .10 + (e - E[0]) * .12, E[1] - .62 * np.cos(th) - .05, d)
+            q = [(1 - x) ** 2 * o + 2 * x * (1 - x) * a + x * x * b for o, a, b in zip((e * 1.06, 0., d * 1.06), C, E)]; return mv(*q)
+        return f
+    VV, FF, XX = [], [], []; o = 0
+    def put(V, F, X):
+        nonlocal o; VV.append(V); FF.append(F + o); XX.append(X); o += len(V)
+    for ant in (1, 0):
+        put(*leaflet(lf(ant, 0), lf(ant, 1)))
+        for j, tau in enumerate((.03, .16, .32, .5, .7)):   # tendinous cords: fixed to the papillary tip, follow the leaflet edge
+            a, b = lf(ant, 0)(tau, .97), lf(ant, 1)(tau, .97); tip = tips[0 if tau < .4 else 1] + (R * (.10 if ant else -.10) + n * .06 * (j % 3 - 1)); q = np.linspace(0, 1, 9)[:, None]; V, F = band(a * (1 - q) + tip * q, .055, .055, flare=0, n=14, m=6); k = np.clip(((V - tip) @ (a - tip)) / ((a - tip) @ (a - tip)), 0, 1); put(V, F, k[:, None] * (b - a))
+    disp = np.concatenate(XX); raw = (np.concatenate(VV), np.concatenate(FF)); mo = 2.4
+    def valve(i, raw, disp):
+        from scipy.spatial import cKDTree as KD; s.add(i, raw, kind="valve", target=9, maxf=99999); q = s.st[i]; q["x"] = np.clip(.5 + disp[KD(raw[0]).query(q["V"])[1]] / (2 * mo), 0, 1); q["mo"] = mo
+    valve("mitralValve", raw, disp)
+    # aortic valve: three cusps; the half behind the cut is kept
+    Ao = np.array([-.86, 2.62]); ax2 = unit(np.array([.10, 1.])); ex = np.array([ax2[1], -ax2[0]]); ar = 1.16; av = lambda e, f, d: pt(*(Ao + ex * e + ax2 * f), d - .12); VV, FF, XX, o = [], [], [], 0
+    for q0 in (20, 140):
+        def cu(op):
+            def f(tau, x):
+                ph = np.radians(q0 - 60 + 120 * tau); r = ar * 1.03; h0 = .08 + 1.0 * abs(2 * tau - 1) ** 2; e, d = r * np.cos(ph), r * np.sin(ph); cm = np.radians(q0 + (60 if tau > .5 else -60)); y = abs(2 * tau - 1)
+                if op: E = (e * .86, 1.14 + .10 * (1 - y), d * .86); C = (e * .97, .75, d * .97)
+                else: rr = .05 + .98 * ar * y; E = (rr * np.cos(cm), 1.08 - .16 * (1 - y), rr * np.sin(cm)); C = (E[0] * .72 + e * .28, h0 * .85 + .02, E[2] * .72 + d * .28)
+                return av(*[(1 - x) ** 2 * o_ + 2 * x * (1 - x) * a + x * x * b for o_, a, b in zip((e, h0, d), C, E)])
+            return f
+        V, F, X = leaflet(cu(0), cu(1), nu=40, ns=12, t=.08); keep = ((V[F].mean(1) - c) @ n) < .03; V2, F2, _ = compact(V, F[keep], np.zeros(len(V))); put(V2, F2, X[np.unique(F[keep])])
+    valve("aorticValve", (np.concatenate(VV), np.concatenate(FF)), np.concatenate(XX))
+    cc = lambda k: G.lo + np.argwhere(cav[k] & (fz > 0) & (fz < 1)).mean(0) * G.h
+    s.write(OUT, n, pt(-.3, 1.0, 1), 21, dict(leftVentricleCentre=pt(.6, -1.3), rightVentricleCentre=pt(2.6, 1.7, .5), leftAtriumCentre=pt(-3.6, .6, .5), septumMid=pt(2.2, .35), mitralValveCentre=mv(0, .35, 0), aorticValveCentre=av(0, .6, .1), outflowTract=pt(-.6, 1.7), apex=pt(3.6, -3.4), posteriorWall=pt(-.8, -4.0)), extra=dict(vf=dict(mitralValve=[*(mv(kx, .75, 0) - pt(-.3, 1.0, 1)).round(3).tolist(), *(f2[0] * R + f2[1] * U).round(4).tolist(), 1.25], aorticValve=[*(av(0, .75, .1) - pt(-.3, 1.0, 1)).round(3).tolist(), *(ax2[0] * R + ax2[1] * U).round(4).tolist(), 1.15])))
+
 # ---------------------------------------------------------------- lungs
 def names(sy, *words, no=()): return [sy + ":" + k.split(".")[1] for k in sorted(A.S) if k.startswith(SYS[sy] + ".") and any(w in k for w in words) and not any(w in k for w in no)]
 def both(*n): return [x + t for x in n for t in ("_r", "_l")]

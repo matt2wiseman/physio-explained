@@ -70,7 +70,7 @@ function supportPlace(type, body, target, view) {
  * One geometry for both renderers: placeClinic() finds the equipment's place in the room from the body, clinicPrims() returns boxes,
  * cylinders and ellipsoids in world cm { k: "box" | "cyl" | "sph", o: centre, b: [X, Y, Z] half axes, m: material name }.
  * gl/moi3d.js lights them; the SVG fallback and the exercise cards project them flat (drawClinic). */
-export const CLINIC = ["hospital-bed", "walking-frame", "walking-stick", "crutches", "wheelchair", "drip-stand", "monitor", "ventilator", "pillow", "treadmill", "static-cycle", "table", "cup", "oxygen-mask", "parallel-bars",
+export const CLINIC = ["hospital-bed", "walking-frame", "walking-stick", "crutches", "wheelchair", "drip-stand", "monitor", "ventilator", "pillow", "treadmill", "static-cycle", "table", "cup", "oxygen-mask", "tracheostomy", "parallel-bars",
   "_tilt", "_trainer", "_armcycle", "_bedcycle", "_towel", "_obstacle"];
 /** Equipment that stays where it is in the room; everything else goes with the person. */
 export const CLINIC_FIXED = ["hospital-bed", "drip-stand", "monitor", "ventilator", "treadmill", "static-cycle", "table", "cup", "parallel-bars", "_tilt", "_armcycle", "_bedcycle", "_towel", "_obstacle"];
@@ -136,6 +136,7 @@ export function placeClinic(type, body, hints = {}, opts = {}) {
       return { ...P, p: vA(ground(pel), vM(f, 46 * S), vM(r, 14 * S), [0, (pose.seat > 0.5 ? pel[1] + TABLE_UP * S : 74) + 5, 0]), up: [0, 1, 0] };
     }
     case "oxygen-mask": return { ...P, face, chest: body.place(body.world.chest) };
+    case "tracheostomy": { const o = W("neckBase"), u = vN(vS(W("headBase"), o)), l = d(hd.l), a0 = d(hd.a); return { ...P, neck: { o, u, l, a: vN(vS(a0, vM(u, vD(a0, u)))) }, hs: S }; }
     case "parallel-bars": { const g = pose.ik?.R?.some((e) => e.to === "bars") ? grip(body, "R") : null; return { ...P, c: ground(pel), y: (g ? g.p[1] + 0.5 : pel[1] + 1 * S) - 2.2, out: 27.5 * S }; }
     case "_tilt": return { ...P, c: pel, u: d(body.frames.pelvis.u), a: d(body.frames.pelvis.a), l: d(body.frames.pelvis.l), foot: ["R", "L"].map((s) => W("heel" + s)) };
     case "_trainer": { const g = grip(body, "R"); return { ...P, face, g }; }
@@ -147,6 +148,7 @@ export function placeClinic(type, body, hints = {}, opts = {}) {
   return null;
 }
 
+const TRACH = { u: -2.2, a: 9, c: 2.4, w: 6.8 }; // cm in the neck frame
 export function clinicPrims(pl, t = 0) {
   const out = [], { S, f, r } = pl, U = [0, 1, 0], N = (v) => vN(v);
   const box = (o, X, Y, Z, m) => out.push({ k: "box", o, b: [X, Y, Z], m });
@@ -216,6 +218,13 @@ export function clinicPrims(pl, t = 0) {
     }
     case "table": { const c = pl.c, y = pl.y; box(q(c, 0, y - 1.5, 0), vM(f, 30), [0, 1.5, 0], vM(r, 48), "wood"); for (const s of [-1, 1]) for (const g of [-1, 1]) cyl(q(c, g * 25, 0, s * 43), q(c, g * 25, y - 3, s * 43), 1.9, "steel"); break; }
     case "cup": { const a = vA(pl.p, vM(pl.up, -5)), b = vA(pl.p, vM(pl.up, 5)); cyl(a, b, 3.7, "cup"); cyl(vA(pl.p, vM(pl.up, 4.7)), vA(pl.p, vM(pl.up, 5.1)), 3.1, "tea"); break; }
+    case "tracheostomy": { // tube, neck flange and ties; the opening is in the midline just above the breastbone
+      const F = pl.neck, h = pl.hs, p = (u, a, l) => vA(F.o, vM(F.u, u * h), vM(F.a, a * h), vM(F.l, l * h)), A = N(vA(F.a, vM(F.u, -0.25))), B = N(vX(A, F.l)), c = p(TRACH.u, TRACH.a, 0);
+      for (const s of [-1, 1]) sph(vA(c, vM(F.l, s * 1.7 * h), vM(A, -0.25 * h)), vM(N(vA(F.l, vM(A, -s * 0.3))), 2.1 * h), vM(B, 1.15 * h), vM(A, 0.28 * h), "white");
+      cyl(vA(c, vM(A, -1.5 * h)), vA(c, vM(A, 1.7 * h)), 0.85 * h, "white"); cyl(vA(c, vM(A, 1.5 * h)), vA(c, vM(A, 2.5 * h)), 1.05 * h, "clear"); cyl(vA(c, vM(A, 2.5 * h)), vA(c, vM(A, 2.56 * h)), 0.7 * h, "rubber");
+      for (const s of [-1, 1]) { const q = []; for (let i = 0; i <= 10; i++) { const t = (0.2 + (0.8 * i) / 10) * Math.PI; q.push(p(TRACH.u + (i / 10) * 7.6, TRACH.c + Math.cos(t) * (TRACH.a - TRACH.c), s * Math.sin(t) * TRACH.w)); } q[0] = vA(c, vM(F.l, s * 3.3 * h), vM(A, -0.8 * h)); pipe(q, 0.42 * h, "hoseBlue"); }
+      break;
+    }
     case "oxygen-mask": { const F = pl.face, h = F.hs, p = (u, a, l) => vA(F.o, vM(F.u, u * h), vM(F.a, a * h), vM(F.l, l * h)); sph(p(-0.6, 8.6, 0), vM(F.l, 3.7 * h), vM(F.u, 4.4 * h), vM(F.a, 3.6 * h), "mask"); cyl(p(-2, 11.2, 0), p(-3.6, 13.8, 0), 1.2, "clear"); for (const s of [-1, 1]) pipe([p(-0.6, 9, s * 3.4), p(0.6, 5, s * 6.6), p(2, -1, s * 7.9), p(3.4, -7, s * 6), p(3.6, -9, 0)], 0.3, "band"); hose(p(-3.6, 13.8, 0), vA(pl.chest, vM(pl.f, 1)), 3, 0.5, "hoseGreen", 8); break; }
     case "parallel-bars": { const c = pl.c, y = pl.y; for (const s of [-1, 1]) { const o = s * pl.out; cyl(q(c, -130, y, o), q(c, 150, y, o), 2.1, "wood"); for (const g of [-105, 10 + 0, 125]) { cyl(q(c, g, 0, o + s * 5), q(c, g, y - 6, o + s * 5), 1.9, "steel"); cyl(q(c, g, y - 6, o + s * 5), q(c, g, y, o), 1.4, "steel"); } } for (const g of [-105, 125]) box(q(c, g, 0.8, 0), vM(f, 5), [0, 0.8, 0], vM(r, pl.out + 9), "steel"); break; }
     case "_tilt": { const at = (a, u, l) => vA(pl.c, vM(pl.a, a * S), vM(pl.u, u * S), vM(pl.l, l * S)); box(at(-13.2, -4, 0), vM(pl.a, 3), vM(pl.u, 94 * S), vM(pl.l, 30), "vinyl"); box(at(-17.4, -4, 0), vM(pl.a, 1.4), vM(pl.u, 92 * S), vM(pl.l, 24), "steel"); box(at(-2, -97, 0), vM(pl.a, 17), vM(pl.u, 1.2), vM(pl.l, 28), "steel"); for (const [u, w] of [[12, 21], [-44, 20]]) for (const s of [-1, 1]) { pipe([at(-14, u, s * (w + 1)), at(u > 0 ? 6 : 4, u, s * w), at(u > 0 ? 12.5 : 8.5, u, s * (w - 11)), at(u > 0 ? 13 : 8.5, u, 0)], 1.7, "strap"); }
@@ -229,7 +238,7 @@ export function clinicPrims(pl, t = 0) {
   return out;
 }
 const CMAT = {
-  sheet: [mx("--stage-ink", 72, "--anat-fluid"), 1], pillow: [mx("--stage-ink", 90, "--anat-fluid"), 1], vinyl: [mx("--fig-kit-far", 62, "--stage-ink-2"), 1], vinylDark: [mx("--fig-kit-far", 40, "--stage-bg"), 1], bedframe: [mx("--stage-ink-2", 62, "--stage-bg"), 1], board: [mx("--anat-fluid", 34, "--stage-ink-2"), 1],
+  white: ["var(--stage-ink)", 1], sheet: [mx("--stage-ink", 72, "--anat-fluid"), 1], pillow: [mx("--stage-ink", 90, "--anat-fluid"), 1], vinyl: [mx("--fig-kit-far", 62, "--stage-ink-2"), 1], vinylDark: [mx("--fig-kit-far", 40, "--stage-bg"), 1], bedframe: [mx("--stage-ink-2", 62, "--stage-bg"), 1], board: [mx("--anat-fluid", 34, "--stage-ink-2"), 1],
   steel: [mx("--stage-ink-2", 78, "--stage-bg"), 0], chrome: ["var(--stage-ink-2)", 0], rubber: [mx("--stage-ink-2", 30, "--stage-bg"), 0], wood: [C.wood, 1], woodDark: [mx("--anat-fat", 48, "--stage-bg"), 0], frameBlue: [mx("--fig-kit", 70, "--stage-bg"), 0], device: [mx("--stage-ink-2", 46, "--stage-bg-2"), 1], panel: [mx("--fig-kit", 40, "--stage-bg"), 1], ecg: ["var(--stage-bg)", 1],
   fluid: [mx("--anat-fluid", 70, "--stage-ink"), 1], clear: [mx("--anat-fluid", 60, "--stage-ink-2"), 0], hoseBlue: ["var(--fig-kit)", 0], hoseGreen: ["var(--fx-heal)", 0], mask: [mx("--fx-heal", 45, "--stage-ink"), 1], band: ["var(--fx-heal)", 0], cup: ["var(--fig-opponent)", 1], tea: [mx("--fig-opponent", 40, "--stage-bg"), 0], belt: [mx("--stage-ink-2", 26, "--stage-bg"), 1], strap: ["var(--fig-opponent)", 0], towel: [mx("--stage-ink", 70, "--fig-kit"), 1]
 };
@@ -237,7 +246,7 @@ const CMAT = {
 function drawClinic(g, pl, o) {
   const ax = pl.lat ? 0 : 2, dp = (p) => (pl.lat ? -p[2] : p[0]), P2 = (p) => [p[ax], -p[1]], mid = pl.mid ?? dp(pl.pel), list = clinicPrims(pl, o.t || 0);
   let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; const see = (x, y, r = 0) => { x0 = Math.min(x0, x - r); x1 = Math.max(x1, x + r); y0 = Math.min(y0, y - r); y1 = Math.max(y1, y + r); };
-  const small = pl.type === "cup" || pl.type === "oxygen-mask" || pl.type === "pillow" || pl.type === "_trainer";
+  const small = pl.type === "cup" || pl.type === "oxygen-mask" || pl.type === "tracheostomy" || pl.type === "pillow" || pl.type === "_trainer";
   for (const q of list.map((z) => ({ z, d: dp(z.o) })).sort((a, b) => a.d - b.d)) {
     const z = q.z, front = small || q.d > mid + 6; if (pl.part && (pl.part === "front") !== front) continue;
     const [fill, edge] = CMAT[z.m] || [C.metal, 0]; let d = "";
@@ -251,7 +260,7 @@ function drawClinic(g, pl, o) {
 }
 
 export function placeProp(type, body, hints = {}, opts = {}) {
-  if (CLINIC.includes(type)) { const pl = placeClinic(type, body, hints, opts); if (!pl) return null; pl.mid = body.depth === undefined ? undefined : (pl.lat ? -pl.pel[2] : pl.pel[0]); return ["oxygen-mask", "_trainer", "cup"].includes(type) ? { ...pl, front: true } : type === "pillow" && !pl.under ? { ...pl, front: true } : [{ ...pl, part: "back" }, { ...pl, part: "front", front: true }]; }
+  if (CLINIC.includes(type)) { const pl = placeClinic(type, body, hints, opts); if (!pl) return null; pl.mid = body.depth === undefined ? undefined : (pl.lat ? -pl.pel[2] : pl.pel[0]); return ["oxygen-mask", "tracheostomy", "_trainer", "cup"].includes(type) ? { ...pl, front: true } : type === "pillow" && !pl.under ? { ...pl, front: true } : [{ ...pl, part: "back" }, { ...pl, part: "front", front: true }]; }
   const view = opts.view || body.view, m = body.facing;
   const F = opts.frames || targetFrames(body);
   const attach = opts.attach;

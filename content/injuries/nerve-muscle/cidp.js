@@ -339,13 +339,14 @@ export default {
         ]
       },
       {
-        type: "micro", label: "Myelin & axon", duration: 9, tissue: "nerve",
-        stages: [{ t: 0, stage: "healthy" }, { t: 2, stage: "demyelination" }, { t: 4.6, stage: "axonal-injury" }, { t: 6.8, stage: "regeneration" }],
+        type: "micro", label: "Myelin & axon", duration: 9, tissue: "nerve", variant: "immune-chronic",
+        stages: [{ t: 0, stage: "healthy" }, { t: 1.6, stage: "immune-attack" }, { t: 3.2, stage: "demyelination" }, { t: 5, stage: "axonal-injury" }, { t: 6.8, stage: "remyelination" }],
         captions: [
           { t: 0, text: "Healthy Schwann cells wrap the axon in myelin." },
-          { t: 2, text: "Immune damage strips segments of myelin." },
-          { t: 4.6, text: "If activity continues, axons can be lost and recovery becomes limited." },
-          { t: 6.8, text: "Repair plus graded training helps rebuild strength and function." }
+          { t: 1.6, text: "The immune system attacks parts of the nerve." },
+          { t: 3.2, text: "Immune damage strips segments of myelin." },
+          { t: 5, text: "If activity continues, axons can be lost and recovery becomes limited." },
+          { t: 6.8, text: "Treatment lets Schwann cells repair myelin. Lost axons recover slowly or not at all." }
         ]
       }
     ]

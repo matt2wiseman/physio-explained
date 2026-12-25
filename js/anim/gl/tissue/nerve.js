@@ -1,7 +1,9 @@
 /** Peripheral nerve (compression, demyelination, axon loss and regrowth) and the injured brain axon. */
 import { T, C, V, P, clamp, lerp, seg, sm, L3, rnd, make, grow, shade, neutrophil, macrophage, vessel } from "./kit.js";
+import variants from "./nerve-variants.js";
 const h2 = (i) => ((i * 37) % 11) / 11, LX = 0.7, IN = 2.7, AX = [[1.42, 0.55], [0, 0.75], [-1.42, 0.55], [0.75, -0.75], [-0.75, -0.75], [2.1, -0.95], [-2.1, -0.95], [1.4, -2.1], [0, -2.2], [-1.4, -2.1]].map(([y, z], i) => ({ y, z, i, front: i < 3, off: (i * 1.13) % IN }));
 const nerve = {
+  variants, // immune, inherited and root-contact disease: no squeeze from outside
   rest: { comp: 0, isch: 0, demy: 0, cut: 0, wall: 0, clear: 0, regen: 0, flow: 1, bungner: 0 },
   ends: { healthy: {}, compression: { comp: 1, flow: 0.7 }, ischaemia: { comp: 1, isch: 1, flow: 0.12 }, demyelination: { comp: 1, isch: 0.7, demy: 1, flow: 0.2 }, "axonal-injury": { comp: 0.85, isch: 0.6, demy: 1, cut: 1, flow: 0.25 }, "wallerian-degeneration": { demy: 1, cut: 1, wall: 1, clear: 0.9, bungner: 1, flow: 0.7 }, regeneration: { demy: 0.3, cut: 1, wall: 1, clear: 1, bungner: 1, regen: 1, flow: 1 } },
   span: { regeneration: 0.95, "wallerian-degeneration": 0.9 },

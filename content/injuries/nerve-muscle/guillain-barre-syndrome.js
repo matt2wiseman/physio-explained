@@ -362,13 +362,14 @@ export default {
         ]
       },
       {
-        type: "micro", label: "Damage & repair", duration: 9, tissue: "nerve",
-        stages: [{ t: 0, stage: "healthy" }, { t: 2, stage: "demyelination" }, { t: 4.5, stage: "axonal-injury" }, { t: 6.8, stage: "regeneration" }],
+        type: "micro", label: "Damage & repair", duration: 9, tissue: "nerve", variant: "immune",
+        stages: [{ t: 0, stage: "healthy" }, { t: 1.6, stage: "immune-attack" }, { t: 3.2, stage: "demyelination" }, { t: 5.1, stage: "axonal-injury" }, { t: 7, stage: "remyelination" }],
         captions: [
           { t: 0, text: "Myelin lets the impulse jump quickly along the axon." },
-          { t: 2, text: "Immune cells strip myelin and conduction slows or blocks." },
-          { t: 4.5, text: "In some forms the axon itself is injured, and recovery is slower." },
-          { t: 6.8, text: "Repair takes weeks to years; graded activity rebuilds function without exhaustion." }
+          { t: 1.6, text: "Antibodies and immune cells attack the nerve." },
+          { t: 3.2, text: "Macrophages strip myelin and conduction slows or blocks." },
+          { t: 5.1, text: "In some forms the axon itself is injured, and recovery is slower." },
+          { t: 7, text: "Repair takes weeks to years; graded activity rebuilds function without exhaustion." }
         ]
       }
     ]

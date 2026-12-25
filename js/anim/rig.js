@@ -231,15 +231,17 @@ function lerpPose(a, b, u) {
   // getting in or out of bed: the legs swing over the edge first, the knees bend once they are clear, and the turn away from the bed waits until the person is up
   const inOut = a.bed && a.rest !== b.rest && a.side !== b.side ? (a.side ? 1 : -1) : 0, up = a.bed && a.rest === "edge" && b.rest === "" ? 1 : a.bed && b.rest === "edge" && a.rest === "" ? -1 : 0;
   const part = (p, q, dir) => { const v = clamp(((dir > 0 ? u : 1 - u) - p) / (q - p)), e = v * v * (3 - 2 * v); return dir > 0 ? e : 1 - e; };
-  const uTurn = inOut ? part(0, 0.62, inOut) : up ? part(0.45, 1, up) : u, uKnee = inOut ? part(0.5, 1, inOut) : u;
+  // side-lying to sitting (log roll): hips and knees bend and the shins clear the edge first, then the trunk comes up around the hip that rests on the mattress
+  const roll = inOut !== 0 && Math.abs((inOut > 0 ? a : b).root.roll) > 45;
+  const uTurn = roll ? part(0, 0.5, inOut) : inOut ? part(0, 0.62, inOut) : up ? part(0.45, 1, up) : u, uKnee = roll ? part(0, 0.42, inOut) : inOut ? part(0.5, 1, inOut) : u, uHip = roll ? uKnee : u, uRoot = roll ? part(0.32, 1, inOut) : u;
   const o = { lat: {}, ant: {}, x: {}, root: {}, flat: { lat: {}, ant: {} }, seat: lerp(a.seat, b.seat, u), hints: u < 0.5 ? a.hints : b.hints, name: u < 0.5 ? a.name : b.name,
     ik: mixIk(a.ik, b.ik, u), back: lerp(a.back || 0, b.back || 0, u), cyc: lerp(a.cyc || 0, b.cyc || 0, u), aid: lerp(a.aid || 0, b.aid || 0, u), amp: u < 0.5 ? a.amp : b.amp, side: u <= 0 ? a.side : u >= 1 ? b.side : a.side || b.side, rest: u < 0.5 ? a.rest : b.rest, upright: a.rest !== "lie" && b.rest !== "lie", bed: a.bed || b.bed || null, lift0: b.lift0 || 0,
     off: a.off || b.off ? [0, 1].map((i) => lerp(a.off?.[i] || 0, b.off?.[i] || 0, inOut ? uTurn : u)) : null };
-  for (const t of ["lat", "ant"]) { for (const k of JOINT_NAMES) o[t][k] = lerp(num(a[t][k], 0), num(b[t][k], 0), t === "lat" && k[0] === "k" ? uKnee : u); for (const s of ["L", "R"]) o.flat[t][s] = a.flat[t][s] && b.flat[t][s]; }
+  for (const t of ["lat", "ant"]) { for (const k of JOINT_NAMES) o[t][k] = lerp(num(a[t][k], 0), num(b[t][k], 0), t === "lat" && k[0] === "k" ? uKnee : k[0] === "h" ? uHip : u); for (const s of ["L", "R"]) o.flat[t][s] = a.flat[t][s] && b.flat[t][s]; }
   for (const k of X_KEYS) o.x[k] = lerp(num(a.x[k], X_DEFAULTS[k]), num(b.x[k], X_DEFAULTS[k]), u);
-  for (const k of ROOT_KEYS) o.root[k] = lerp(num(a.root[k], 0), num(b.root[k], 0), k === "yaw" ? uTurn : u);
+  for (const k of ROOT_KEYS) o.root[k] = lerp(num(a.root[k], 0), num(b.root[k], 0), k === "yaw" ? uTurn : k === "rot" || k === "roll" ? uRoot : u);
   // big turns while lying (rolling over, proning): interpolate the orientation itself, the pitch/roll/yaw route would tumble
-  if ((a.side || b.side) && (Math.abs(a.root.roll) > 45 || Math.abs(b.root.roll) > 45 || Math.abs(a.root.yaw - b.root.yaw) > 120)) o.root.q = slerp(rootQuat(a.root), rootQuat(b.root), u);
+  if ((a.side || b.side) && (Math.abs(a.root.roll) > 45 || Math.abs(b.root.roll) > 45 || Math.abs(a.root.yaw - b.root.yaw) > 120)) o.root.q = slerp(rootQuat(a.root), rootQuat(b.root), uRoot);
   return flatten(o);
 }
 

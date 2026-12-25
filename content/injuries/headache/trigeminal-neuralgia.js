@@ -369,12 +369,13 @@ export default {
         ]
       },
       {
-        type: "micro", label: "Myelin damage", duration: 8, tissue: "nerve",
-        stages: [{ t: 0, stage: "healthy" }, { t: 2.0, stage: "compression" }, { t: 4.5, stage: "demyelination" }],
+        type: "micro", label: "Myelin damage", duration: 8, tissue: "nerve", variant: "root-contact",
+        stages: [{ t: 0, stage: "healthy" }, { t: 1.6, stage: "compression" }, { t: 3.4, stage: "demyelination" }, { t: 5, stage: "cross-firing" }],
         captions: [
           { t: 0, text: "Healthy myelin keeps each signal in its own fibre." },
-          { t: 2.0, text: "Ongoing pressure distorts the root." },
-          { t: 4.5, text: "Bare patches make fibres overexcitable. Medicines calm them; surgery can move the vessel." }
+          { t: 1.6, text: "A blood vessel resting on the root distorts it." },
+          { t: 3.4, text: "Myelin is lost at that spot." },
+          { t: 5, text: "Bare fibres become overexcitable and fire in bursts. Medicines calm them; surgery can move the vessel." }
         ]
       }
     ]

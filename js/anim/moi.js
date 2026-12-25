@@ -274,7 +274,9 @@ export function renderMoiFrame(g, phase, t, ctx = {}) {
         if (pr.type === "ventilator") pl = { ...pl, face: placeClinic("oxygen-mask", cur, {}, { view }).face };
         if (pr.type === "static-cycle" || pr.type === "_bedcycle") pl = { ...pl, feet: placeClinic(pr.type, cur, {}, { view }).feet, still: pl.feet };
         if (pr.type === "hospital-bed") { // its pillow stays where the head lies
-          const a = P.actors[ai], lk = a.kfs.find((q) => q.pose.rest === "lie"); if (!pl.head && lk) { const b0 = a.pillowRef ||= placeClinic("hospital-bed", buildBody(lk.pose, view, { kit: a.kit, facing: a.facing }), {}, { view }).head; pl = { ...pl, head: { ...b0, y: 0 } }; }
+          const a = P.actors[ai], lk = a.kfs.find((q) => q.pose.rest === "lie"); if (pl.head && lk && !a.pillowRef) a.pillowRef = placeClinic("hospital-bed", buildBody(lk.pose, view, { kit: a.kit, facing: a.facing }), {}, { view }).head;
+          if (pl.head && lk && !cur.pose.back && pl.head.y > a.pillowRef.y + 3) pl = { ...pl, head: { ...a.pillowRef } };   // sitting up from lying: the pillow stays, it does not follow the head
+          if (!pl.head && lk) { const b0 = a.pillowRef ||= placeClinic("hospital-bed", buildBody(lk.pose, view, { kit: a.kit, facing: a.facing }), {}, { view }).head; pl = { ...pl, head: { ...b0, y: 0 } }; }
           const c = pl.bed; for (const s1 of [-c.Lh - 5, c.Lf + 5]) for (const n1 of [-c.hw, c.hw]) for (const y1 of [0, c.H + 16]) { const w = cur.pr3([c.o[0] + c.ax[0] * s1 + c.nx[0] * n1, y1, c.o[1] + c.ax[1] * s1 + c.nx[1] * n1]); grow({ x0: w[0], x1: w[0], y0: w[1], y1: w[1] }); }
         }
         if (g3) { props3d.push({ ...pl, actor: ai, attach: pr.attach }); continue; }

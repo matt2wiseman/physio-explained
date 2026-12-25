@@ -171,6 +171,7 @@ class Scene:
             I.append(q["F"] + o); r = np.linalg.norm(v - v.mean(0), axis=1)
             info[i] = dict(t=q["type"], s=io, n=int(q["F"].size), c=np.round(v.mean(0), 3).tolist(), r=round(float(np.percentile(r, 95)), 3), L=round(q["L"], 3), C=np.round(q["C"] - centre, 3).ravel().tolist(), w=round(float(np.percentile(np.linalg.norm(q["q"], axis=1), 80)), 3)); 
             if q["ghost"] is not None: info[i]["g"] = q["ghost"]
+            if "mo" in q: info[i]["mo"] = q["mo"]   # x holds a displacement (closed → open), ±mo cm
             io += q["F"].size; o += n
         I = np.concatenate(I).ravel(); I = I.astype("<u4" if nv > 65535 else "<u2")
         H = dict(v=1, id=s.name, view=dict(right=right.round(5).tolist(), up=upv.round(5).tolist(), toward=toward.round(5).tolist()), width=width, scale=sc, nv=nv, ni=int(I.size), i32=bool(nv > 65535), S=info, A={k: np.round(np.asarray(p) - centre, 3).tolist() for k, p in anchors.items()}, dirs={k: np.asarray(v).tolist() for k, v in (dirs or {}).items()}, **(extra or {}))
