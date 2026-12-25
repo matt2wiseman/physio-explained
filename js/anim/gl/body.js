@@ -8,7 +8,7 @@ const cache = new Map();
 /** Which body stands in for which kit. `sex` picks the athlete. */
 export function shapeFor(kit, sex = "m", person) {
   const who = personFor(kit, sex, person); if (who) return who.body;
-  return { athlete: sex === "f" ? "athlete-f" : "athlete-m", opponent: "athlete-m", worker: "worker", "older-adult": "older", "patient-older": "older", patient: sex === "f" ? "athlete-f" : "athlete-m", child: "child" }[kit] || "athlete-m";
+  return { athlete: sex === "f" ? "athlete-f" : "athlete-m", opponent: "athlete-m", worker: "worker", "older-adult": "older", "patient-older": "older", patient: sex === "f" ? "athlete-f" : "athlete-m", child: "child", infant: "infant" }[kit] || "athlete-m";
 }
 /**
  * Who the patient is on one page: chosen from the condition id, so a page always shows the same person and pages differ.
@@ -48,7 +48,7 @@ function parse(ab) {
   const rest = {};
   const FWD = [1, 0, 0], UP = [0, 1, 0];
   const orth = (u, ref) => V.norm(V.sub(ref, V.mul(u, V.dot(ref, u))));
-  for (const b of H.bones) {
+  if (!H.static) for (const b of H.bones) {
     const { o, u } = H.rest[b]; let a, l;
     const trunk = ["pelvis", "lumbar", "thorax", "neck", "head"].includes(b);
     if (/^(foot|toe)/.test(b)) { a = UP; l = [0, 0, 1]; }
@@ -152,10 +152,11 @@ function dualQuats(T, bones) {
 
 const VS = `
 layout(location=0) in vec3 aP; layout(location=1) in vec2 aM; layout(location=2) in vec4 aN; layout(location=3) in vec4 aC; layout(location=4) in uvec4 aB; layout(location=5) in vec4 aW;
-uniform vec4 uDQ[128]; uniform float uS; uniform mat4 uVP; uniform vec3 uMir; uniform vec3 uOff;
+uniform vec4 uDQ[128]; uniform float uS; uniform mat4 uVP; uniform vec3 uMir; uniform vec3 uOff; uniform vec4 uInf;
 out vec3 vW; out vec3 vN; out vec3 vR; out vec4 vC; flat out int vMat; out float vMask; out float vHead; out vec4 vQ;
 vec3 rot(vec4 q,vec3 v){return v+2.*cross(q.xyz,cross(q.xyz,v)+q.w*v);}
-void main(){ vec3 p=aP/250.; vMat=int(aM.x+.5); vMask=aM.y/255.; vHead=aN.w; vC=aC/250.; vR=p;
+void main(){ vec3 p=aP/250.;
+ if(uInf.x>.5){ float y=p.y-uInf.w, y1=(y+16.)/13., y2=(y-1.)/7., f=smoothstep(-6.,10.,p.x-uInf.z); p.x+=f*(1.5*exp(-y1*y1)-1.0*exp(-y2*y2))*uInf.y*smoothstep(26.,12.,abs(p.z)); } /* belly rises while the lower chest draws in */ vMat=int(aM.x+.5); vMask=aM.y/255.; vHead=aN.w; vC=aC/250.; vR=p;
  vec4 r0=uDQ[aB.x*2u],r=vec4(0),d=vec4(0);
  for(int i=0;i<4;i++){ uint b=aB[i]; float w=aW[i]; if(w<=0.) continue; vec4 q=uDQ[b*2u],e=uDQ[b*2u+1u]; float s=dot(q,r0)<0.?-1.:1.; r+=w*s*q; d+=w*s*e; }
  float l=length(r); r/=l; d/=l;
@@ -204,6 +205,12 @@ void main(){
    if(uAge>.5){ float wr=sin(vC.y*5.+vnoise(vR*1.2)*4.)*smoothstep(3.,5.,vC.y)+sin((zz+vC.y*.7)*6.+vnoise(vR)*3.)*smoothstep(4.4,6.2,zz)*smoothstep(3.,0.,abs(vC.y)); n=bump(n,vW,wr,.03); }
   } else { alb=mix(alb,alb*vec3(1.08,.86,.82),.5*smoothstep(.06,.0,abs(vC.y-1.))+.45*smoothstep(.05,0.,abs(vC.x-1.))+.35*smoothstep(1.95,2.4,vC.x));
    if(vC.y>uSock){ alb=(uBare>.5?uShoe:vec3(.80))*(.92+.08*sin(vC.y*900.)); sss=0.; rough=.9;} }
+ } else if(vMat==6){ // infant skin; aC = face coordinates (cm x3) from between the closed eyes
+  sss=1.; float blot=fbm(vR*.16+uSeed)*.6+fbm(vR*.8)*.4; alb=uSkin*(.92+.16*blot); alb*=mix(vec3(1.),vec3(1.12,.86,.82),smoothstep(.45,.75,fbm(vR*.11+3.))*.8); rough=.5; spec=.03; vec3 q=vC.xyz/3.; float hd=vC.w, zz=abs(q.z);
+  if(hd>.5){ alb=mix(alb,alb*vec3(1.14,.72,.70),vMask*.9); rough=mix(rough,.36,vMask); alb=mix(alb,alb*vec3(1.10,.84,.80),.7*smoothstep(1.9,.4,length(vec2(zz-2.1,q.y+1.9)))*step(0.,q.x+2.));
+   float ez=1.62; alb=mix(alb,uHair*.35,.8*smoothstep(.10,.02,abs(q.y+.16-.13*(zz-ez)*(zz-ez)))*smoothstep(.85,.6,abs(zz-ez))*step(-1.6,q.x)); alb=mix(alb,uHair,.25*smoothstep(.22,.05,abs(q.y-1.0+.12*(zz-1.7)*(zz-1.7)))*smoothstep(1.2,.7,abs(zz-1.8))*step(-1.6,q.x));
+   float line=q.x>-1.5?3.0:mix(3.0,-1.2,smoothstep(-1.5,-5.5,q.x)); float hr=smoothstep(line-.5,line+1.6,q.y+.6*(vnoise(vR*.7)-.5))*(1.-smoothstep(4.0,4.9,zz)*step(q.y,.8)); alb=mix(alb,uHair*(.6+.8*vnoise(vec3(vR.x*1.2,vR.y*1.2,vR.z*5.))),hr*.55); rough=mix(rough,.75,hr); }
+ } else if(vMat==7){ alb=uShirt; rough=.85; spec=.03; float w=vMask; alb*=.93+.07*sin(vR.y*2.2)*smoothstep(.1,.4,w); alb=mix(alb,uShirt2,.75*smoothstep(1.1,.7,abs(vC.y-4.1))*step(0.,vC.x)); vec3 g=GRADBUMP(fold2,vR*.09+2.,.12); n=normalize(n-rotq(g)*.5);
  } else if(vMat==1||vMat==2){
   bool top=vMat==1; alb=top?uShirt:uPants; rough=.82; spec=.03;
   vec3 q=vR; vec3 fq=top? vec3(q.x*.10+q.y*.045,q.y*.15,q.z*.10+q.y*.04)+uSeed : vec3(q.x*.20,q.y*.085,q.z*.20)+uSeed;
@@ -247,19 +254,31 @@ export const LOOKS = {
   patient: { skin: "#c29a80", shirt: "#8fb3c6", shirt2: "#dfeaf0", pants: "#7d9fb4", shoe: "#8a939b", hair: "#1c1210", sleeve: .55, leg: 1.955, sock: 1.93, bare: 1, beard: .55, seed: 23 },
   "patient-f": { skin: "#cda58c", shirt: "#8fb3c6", shirt2: "#dfeaf0", pants: "#7d9fb4", shoe: "#8a939b", hair: "#2a1a12", sleeve: .55, leg: 1.955, sock: 1.93, bare: 1, beard: 0, seed: 24 },
   "patient-older": { skin: "#d2b09b", shirt: "#8fb3c6", shirt2: "#dfeaf0", pants: "#7d9fb4", shoe: "#8a939b", hair: "#b9b7b4", sleeve: .55, leg: 1.955, sock: 1.93, bare: 1, beard: 0, seed: 25, age: 1 },
-  child: { skin: "#cba287", shirt: "#3f9a63", shirt2: "#f4f1de", pants: "#2c3b66", shoe: "#c74634", hair: "#2f1d12", sleeve: .52, leg: .62, sock: 1.80, beard: 0, seed: 19 }
+  child: { skin: "#cba287", shirt: "#3f9a63", shirt2: "#f4f1de", pants: "#2c3b66", shoe: "#c74634", hair: "#2f1d12", sleeve: .52, leg: .62, sock: 1.80, beard: 0, seed: 19 },
+  infant: { skin: "#d3a78f", shirt: "#e9eef0", shirt2: "#9fc3cf", pants: "#e9eef0", shoe: "#c98f7c", hair: "#5a3d2c", sleeve: .5, leg: .5, sock: 3, beard: 0, seed: 31 }
 };
 
 /**
  * Pose data for one frame. body: from rig.buildBody. mirror: { axis: "x"|"z", at } when the actor faces the other way.
  */
-export function prepareBody(body, D) {
+export function prepareBody(body, D, t = 0) {
+  if (D.H.static) return infant(body, D, t);
   const T = boneFrames(body, D);
   return { dq: dualQuats(T, D.H.bones), S: body.scale, body, D };
 }
+/** The infant lies as baked (on the back, limbs flexed) on the mattress; it only breathes and stirs a little. */
+function infant(body, D, t) {
+  const F = body.frames.pelvis, S = body.scale, bed = body.pose.bed, H = D.H, a = F.a, u = F.u, l = V.cross(a, u), R0 = [a[0], u[0], l[0], a[1], u[1], l[1], a[2], u[2], l[2]], T = {};
+  const o = body.pts.pelvis.slice(); if (bed) o[1] += bed.H - (body.place(body.pts.pelvis)[1] + app(R0, V.mul([H.back, 0, 0], S))[1]);
+  const mul3 = (A, B) => { const C = new Array(9); for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) C[i * 3 + j] = A[i * 3] * B[j] + A[i * 3 + 1] * B[3 + j] + A[i * 3 + 2] * B[6 + j]; return C; };
+  const part = (id, par, ax, deg, d = [0, 0, 0]) => { const p = V.mul(H.piv[id], S), P = T[par], E = [[1, 0, 0], [0, 1, 0], [0, 0, 1]].map((e) => rotAxis(e, ax, deg * Math.PI / 180)), L = [E[0][0], E[1][0], E[2][0], E[0][1], E[1][1], E[2][1], E[0][2], E[1][2], E[2][2]]; const R = mul3(P.R, L), q = V.add(V.sub(p, app(L, p)), d); T[id] = { R, t: V.add(app(P.R, q), P.t) }; };
+  T.trunk = { R: R0, t: o }; const w = (f, p) => Math.sin(t * f + p), kick = Math.max(0, Math.sin(t * 1.3)) ** 3;
+  part("head", "trunk", [0, 1, 0], 2.5 * w(0.7, 0)); for (const [s, g, p] of [["R", -1, 0], ["L", 1, 2]]) { part("arm" + s, "trunk", [0, 1, 0], g * (2.5 * w(1.1, p) - 2)); part("fore" + s, "arm" + s, [0, 0, 1], 5 * w(1.7, p + 1)); part("thigh" + s, "trunk", [0, 0, 1], s === "L" ? 5 * kick : 1.5 * w(0.9, 1)); part("shank" + s, "thigh" + s, [0, 0, 1], s === "L" ? 9 * kick : 2 * w(0.9, 2)); }
+  return { dq: dualQuats(T, H.bones), S, body, D, br: 0.5 + 0.5 * Math.sin(t * 5.2) };
+}
 function common(P, B, U) {
   const lk = B.look;
-  P.set({ uDQ: B.dq, uS: B.S, uVP: U.vp, uMir: B.mir, uOff: B.off, uSleeve: lk.sleeve, uLeg: lk.leg, uSock: lk.sock, uHairy: 1, uHB: B.D.H.rest.head.o, uEye: B.D.H.eye, uAmp: B.body.pose.amp || 0, uBare: lk.bare || 0 });
+  P.set({ uDQ: B.dq, uS: B.S, uVP: U.vp, uMir: B.mir, uOff: B.off, uSleeve: lk.sleeve, uLeg: lk.leg, uSock: lk.sock, uHairy: 1, uHB: B.D.H.rest.head?.o || [0, 0, 0], uEye: B.D.H.eye, uAmp: B.body.pose.amp || 0, uBare: lk.bare || 0, uInf: B.D.H.static ? [1, B.br, ...B.D.H.chest.slice(0, 2)] : [0, 0, 0, 0] });
 }
 export function drawBodyDepth(B, U) {
   const { gl } = getGL(), P = program("body-depth", VS, FS_DEPTH).use();

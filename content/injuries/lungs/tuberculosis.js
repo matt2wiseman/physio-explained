@@ -321,9 +321,12 @@ export default {
           { t: 0.3, do: "label", target: "rightUpperLobe", at: "peripheralNodule", text: "Right upper lobe" },
           { t: 1, do: "consolidate", target: "rightUpperLobe", at: "peripheralNodule", amount: 0.8, dur: 2 },
           { t: 2, do: "label", target: "rightUpperLobe", at: "peripheralNodule", text: "Infected upper lobe" },
+          { t: 3, do: "camera", at: "peripheralNodule", zoom: 2.2, dur: 1 },
+          { t: 3.1, do: "cavitate", target: "rightUpperLobe", at: "peripheralNodule", amount: 0.8, dur: 1.4 },
+          { t: 3.6, do: "label", target: "rightUpperLobe", at: "peripheralNodule", text: "Cavity" },
           { t: 5.5, do: "recover", target: "rightUpperLobe", dur: 1.5 },
           { t: 5.7, do: "fibrose", target: "rightUpperLobe", amount: 0.3, dur: 2 },
-          { t: 6, do: "label", target: "rightUpperLobe", at: "peripheralNodule", text: "Scarring" }
+          { t: 6, do: "label", target: "rightUpperLobe", at: "peripheralNodule", text: "Smaller, scarred cavity" }
         ],
         captions: [
           { t: 0, text: "Adult disease often involves the upper lobes." },

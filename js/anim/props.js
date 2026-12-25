@@ -110,15 +110,16 @@ export function placeClinic(type, body, hints = {}, opts = {}) {
     case "hospital-bed": {
       if (!bed) return null;
       let hn = null; if (pose.side) { const c = body.place(body.pts.cranium), q = (c[0] - bed.o[0]) * bed.ax[0] + (c[2] - bed.o[1]) * bed.ax[1]; hn = { s: q, y: c[1] - 9.2 * hs, low: Math.min(...["cranium", "face"].map((k) => body.place(body.pts[k])[1])) }; }
-      return { ...P, bed, back: pose.back || 0, head: hn, gown: !!opts.static };
+      return { ...P, bed, cot: !!bed.cot, back: pose.back || 0, head: hn, gown: !!opts.static };
     }
     case "walking-frame": { const held = pose.aid > 0.5 || opts.held, h = 80 * S; const g = held ? ["R", "L"].map((s) => grip(body, s).p) : [1, -1].map((k) => vA(ground(pel), vM(f, 36 * S), vM(r, k * 24 * S), [0, h, 0])); return { ...P, g }; }
     case "walking-stick": { const s = /R$/.test(opts.attach || "L") ? "R" : "L"; return { ...P, g: [grip(body, s)], side: s }; }
     case "crutches": return { ...P, g: [grip(body, "R"), grip(body, "L")], e: [W("elbowR"), W("elbowL")] };
     case "wheelchair": { const y = pel[1] - 14 * S; return { ...P, c: ground(pel), y }; }
     case "drip-stand": return { ...P, c: bed ? bedPt(-22, -(bed.hw + 17)) : vA(ground(pel), vM(f, -8), vM(TO, -40)), to: vA(W("wristL"), [0, 2.5, 0]) };
-    case "monitor": return { ...P, c: bed ? bedPt(bed.plinth ? -40 : -66, -(bed.hw + 26)) : vA(ground(pel), vM(RT, -62 * (body.facing || 1)), vM(TO, -58)), RT, TO, to: W("wristL") };
-    case "ventilator": return { ...P, c: bed ? bedPt(-(bed.Lh + 34), -6) : vA(ground(pel), vM(RT, -74 * (body.facing || 1)), vM(TO, -44)), RT, TO, face };
+    case "monitor": return { ...P, y: bed?.cot ? bed.H + 38 : 0, c: bed?.cot ? bedPt(16, -(bed.hw + 16)) : bed ? bedPt(bed.plinth ? -40 : -66, -(bed.hw + 26)) : vA(ground(pel), vM(RT, -62 * (body.facing || 1)), vM(TO, -58)), RT, TO, to: W("wristL") };
+    case "ventilator": if (bed?.cot) { const F = body.frames.pelvis, a = d(F.a), u = d(F.u), l = vN(d(vX(F.a, F.u))), v = (q) => vA(vM(a, q[0]), vM(u, q[1]), vM(l, q[2])), o = [pel[0], bed.H - NOSE.back * S, pel[2]]; return { ...P, cpap: true, c: bedPt(-(bed.Lh + 32), -14), RT, TO, face, nose: vA(o, vM(v(NOSE.p), S)), nf: vN(v(NOSE.f)), nl: vN(v(NOSE.l)), nu: u }; }
+      return { ...P, c: bed ? bedPt(-(bed.Lh + 34), -6) : vA(ground(pel), vM(RT, -74 * (body.facing || 1)), vM(TO, -44)), RT, TO, face };
     case "pillow": {
       if (hints.pillow === "hold" || !(pose.side || Math.abs(pose.root.rot) > 45)) { const t = body.frames.thorax; return { ...P, p: body.place(vA(t.o, vM(t.u, -1 * S), vM(t.a, 16.5 * S))), u: d(t.u), a: d(t.a), l: d(t.l) }; }
       if (bed) return null;                                     // the bed has its own
@@ -148,6 +149,15 @@ export function placeClinic(type, body, hints = {}, opts = {}) {
   return null;
 }
 
+/** Hospital cot for the infant: a low clear tub with a mattress on a wheeled stand. The viewer's side is only a rim, so nothing hides the baby. */
+function cotPrims(pl, { box, cyl, sph, pipe }) {
+  const b = pl.bed, H = b.H, ax = [b.ax[0], 0, b.ax[1]], nx = [b.nx[0], 0, b.nx[1]], hw = b.hw, mid = (b.Lf - b.Lh) / 2, hl = (b.Lf + b.Lh) / 2, at = (s, n, y) => [b.o[0] + ax[0] * (mid + s) + nx[0] * n, y, b.o[1] + ax[2] * (mid + s) + nx[2] * n];
+  box(at(0, 0, H - 3), vM(ax, hl - 1), [0, 3, 0], vM(nx, hw - 1), "sheet"); box(at(0, 0, H - 8), vM(ax, hl + 1), [0, 2, 0], vM(nx, hw + 1), "device");
+  for (const s of [-1, 1]) box(at(s * (hl + 0.6), 0, H + 5), vM(ax, 0.6), [0, 12, 0], vM(nx, hw + 1), "clear"); box(at(0, -hw - 0.6, H + 6), vM(ax, hl + 1), [0, 13, 0], vM(nx, 0.5), "clear"); box(at(0, hw + 0.4, H - 3), vM(ax, hl + 1), [0, 3.6, 0], vM(nx, 0.5), "clear");
+  pipe([at(-hl - 1, -hw - 1, H + 19), at(hl + 1, -hw - 1, H + 19)], 0.8, "chrome"); for (const s of [-1, 1]) { cyl(at(s * (hl - 8), 0, 8), at(s * (hl - 8), 0, H - 10), 2.4, "steel"); cyl(at(s * (hl - 8), -hw + 2, 8), at(s * (hl - 8), hw - 2, 8), 1.8, "steel"); for (const n of [-1, 1]) sph(at(s * (hl - 8), n * (hw - 2), 4), vM(ax, 4), [0, 4, 0], vM(nx, 1.6), "rubber"); } cyl(at(-hl + 8, 0, 22), at(hl - 8, 0, 22), 1.6, "steel"); box(at(0, 0, 40), vM(ax, hl - 9), [0, 7, 0], vM(nx, hw - 4), "board");
+}
+/** Nose of the lying infant (gl/body.js): place in rig units from the pelvis, forward and sideways directions; baked by tools/assets3d/build_infant.py. */
+const NOSE = { p: [21.8, 84.3, 11.6], f: [0.912, 0.052, 0.406], l: [-0.407, 0, 0.914], back: -16.75 };
 const TRACH = { u: -2.2, a: 9, c: 2.4, w: 6.8 }; // cm in the neck frame
 export function clinicPrims(pl, t = 0) {
   const out = [], { S, f, r } = pl, U = [0, 1, 0], N = (v) => vN(v);
@@ -162,6 +172,7 @@ export function clinicPrims(pl, t = 0) {
   const castor = (p) => { cyl([p[0], 7, p[2]], [p[0], 12, p[2]], 1.4, "steel"); out.push({ k: "cyl", o: [p[0], 4.5, p[2]], b: [vM(f, 4.5), vM(r, 1.4), [0, 4.5, 0]], m: "rubber", a: vA([p[0], 4.5, p[2]], vM(r, -1.4)), e: vA([p[0], 4.5, p[2]], vM(r, 1.4)), r: 4.5 }); };
   switch (pl.type) {
     case "hospital-bed": {
+      if (pl.cot) { cotPrims(pl, { box, cyl, sph, pipe }); break; }
       const b = pl.bed, H = b.H, ax = [b.ax[0], 0, b.ax[1]], nx = [b.nx[0], 0, b.nx[1]], at = (s, n, y) => [b.o[0] + ax[0] * s + nx[0] * n, y, b.o[1] + ax[2] * s + nx[2] * n];
       const th = b.plinth ? 7 : 12, hw = b.hw, L1 = b.Lf - b.hinge, L0 = b.Lh + b.hinge, be = (pl.back * Math.PI) / 180, bu = vA(vM(ax, -Math.cos(be)), [0, Math.sin(be), 0]), bn = vA(vM(ax, Math.sin(be)), [0, Math.cos(be), 0]);
       const mat = b.plinth ? "vinyl" : "sheet";
@@ -204,8 +215,11 @@ export function clinicPrims(pl, t = 0) {
     }
     case "drip-stand": { const c = pl.c, y = 188; for (let i = 0; i < 5; i++) { const a = i * 1.2566 + 0.3, e = vA(c, [Math.cos(a) * 24, 4, Math.sin(a) * 24]); cyl(vA(c, [0, 8, 0]), e, 1.2, "steel"); ball([e[0], 2.6, e[2]], 2.6, "rubber"); } cyl(vA(c, [0, 6, 0]), vA(c, [0, y, 0]), 1.2, "chrome"); const h = vA(c, vM(r, 11), [0, y, 0]), h2 = vA(c, vM(r, -11), [0, y, 0]); cyl(h, h2, 0.8, "chrome");
       const bag = vA(h, [0, -14, 0]); box(bag, vM(r, 5.5), [0, 9.5, 0], vM(f, 1.8), "fluid"); cyl(h, vA(h, [0, -5, 0]), 0.5, "chrome"); cyl(vA(bag, [0, -9, 0]), vA(bag, [0, -17, 0]), 1.5, "clear"); box(vA(c, [0, 112, 0], vM(r, 2)), vM(r, 7), [0, 9, 0], vM(f, 5), "device"); hose(vA(bag, [0, -17, 0]), pl.to, 26, 0.45, "clear", 14); break; }
-    case "monitor": { const c = pl.c, y = 138, R = pl.RT, T = pl.TO; box(vA(c, [0, 4, 0]), vM(R, 21), [0, 1.6, 0], vM(T, 21), "steel"); for (const i of [-1, 1]) for (const j of [-1, 1]) ball(vA(c, vM(R, i * 18), vM(T, j * 18), [0, 2.6, 0]), 2.6, "rubber"); cyl(vA(c, [0, 5, 0]), vA(c, [0, y - 14, 0]), 1.9, "chrome"); box(vA(c, [0, y, 0]), vM(R, 25), [0, 18, 0], vM(T, 4), "device"); box(vA(c, [0, y + 1, 0], vM(T, 4.2)), vM(R, 22.5), [0, 14.5, 0], vM(T, 0.4), "ecg"); box(vA(c, [0, 92, 0]), vM(R, 17), [0, 1.2, 0], vM(T, 13), "steel"); break; }
+    case "monitor": { const c = pl.c, y = pl.y || 138, R = pl.RT, T = pl.TO; box(vA(c, [0, 4, 0]), vM(R, 21), [0, 1.6, 0], vM(T, 21), "steel"); for (const i of [-1, 1]) for (const j of [-1, 1]) ball(vA(c, vM(R, i * 18), vM(T, j * 18), [0, 2.6, 0]), 2.6, "rubber"); cyl(vA(c, [0, 5, 0]), vA(c, [0, y - 14, 0]), 1.9, "chrome"); box(vA(c, [0, y, 0]), vM(R, 25), [0, 18, 0], vM(T, 4), "device"); box(vA(c, [0, y + 1, 0], vM(T, 4.2)), vM(R, 22.5), [0, 14.5, 0], vM(T, 0.4), "ecg"); if (!pl.y) box(vA(c, [0, 92, 0]), vM(R, 17), [0, 1.2, 0], vM(T, 13), "steel"); break; }
     case "ventilator": { const c = pl.c, R = pl.RT, T = pl.TO, fc = pl.face; box(vA(c, [0, 42, 0]), vM(R, 18), [0, 34, 0], vM(T, 19), "device"); box(vA(c, [0, 4, 0]), vM(R, 23), [0, 1.8, 0], vM(T, 23), "steel"); for (const i of [-1, 1]) for (const j of [-1, 1]) ball(vA(c, vM(R, i * 19), vM(T, j * 19), [0, 2.8, 0]), 2.8, "rubber"); box(vA(c, [0, 96, 0]), vM(R, 21), [0, 15, 0], vM(T, 4), "device"); box(vA(c, [0, 97, 0], vM(T, 4.2)), vM(R, 18.5), [0, 12, 0], vM(T, 0.4), "ecg"); cyl(vA(c, [0, 74, 0]), vA(c, [0, 84, 0]), 2.2, "steel"); box(vA(c, [0, 56, 0], vM(T, 19.2)), vM(R, 12), [0, 6, 0], vM(T, 0.4), "panel");
+      if (pl.cpap) { // short nasal prongs, two soft tubes and a strap: breathing support without a tube in the throat
+        const n0 = vA(pl.nose, vM(pl.nf, 0.5), vM(pl.nu, -0.7)); box(n0, vM(pl.nl, 1.5), vM(pl.nu, 0.35), vM(pl.nf, 0.45), "device"); for (const s of [-1, 1]) { const st = vA(c, vM(T, 12 + s * 3), [0, 72, 0], vM(R, vD(R, vS(pl.nose, c)) > 0 ? 18 : -18)), p1 = vA(n0, vM(pl.nl, s * 1.6), vM(pl.nf, 0.1)), p2 = vA(p1, vM(pl.nl, s * 2.1), vM(pl.nf, -1.6), vM(pl.nu, 1.2)), p3 = vA(p2, vM(pl.nf, -1.2), vM(pl.nl, s * 0.9), vM(pl.nu, 3.4)), p4 = vA(p3, vM(pl.nu, 6), vM(pl.nf, 0.6)), q = [p1, p2, p3, p4]; for (let i = 1; i <= 10; i++) { const u = i / 10; q.push(vA(vM(p4, 1 - u), vM(st, u), [0, 21 * Math.sin(Math.PI * u), 0])); } pipe(q, 0.42, s > 0 ? "hoseBlue" : "clear"); }
+        break; }
       const mouth = vA(fc.o, vM(fc.u, -1.6 * fc.hs), vM(fc.a, 10.6 * fc.hs)), y = vA(mouth, vM(fc.a, 9)); cyl(mouth, y, 1.1, "clear"); box(vA(mouth, vM(fc.a, 0.8)), vM(fc.l, 4.5), vM(fc.u, 1), vM(fc.a, 0.7), "device"); for (const s of [-1, 1]) { const st = vA(c, vM(T, 14 + s * 3.4), [0, 70, 0], vM(R, vD(R, vS(fc.o, c)) > 0 ? 18 : -18)); const mid = vA(vM(vA(st, y), 0.5), [0, Math.max(0, 14), 0], vM(T, s * 2)); const pts = []; for (let i = 0; i <= 14; i++) { const u = i / 14; pts.push(vA(vM(st, (1 - u) * (1 - u)), vM(mid, 2 * u * (1 - u)), vM(vA(y, vM(fc.l, s * 1.2)), u * u))); } pipe(pts, 1.25, s > 0 ? "hoseBlue" : "clear"); } break; }
     case "pillow": if (pl.under) sph(pl.p, vM(f, 16), [0, pl.h + 1.5, 0], vM(pl.l, 26), "pillow"); else sph(pl.p, vM(pl.l, 19 * S), vM(pl.u, 13.5 * S), vM(pl.a, 7.2 * S), "pillow"); break;
     case "treadmill": { const c = pl.c, H = TREAD_H; box(q(c, 0, H - 3.5, 0), vM(f, 82), [0, 3, 0], vM(r, 24), "belt"); for (const s of [-1, 1]) { box(q(c, 0, H - 3.5, s * 29), vM(f, 86), [0, 4, 0], vM(r, 5), "device"); cyl(q(c, 72, H, s * 31), q(c, 60, 122, s * 31), 2.6, "steel"); pipe([q(c, 62, 104, s * 31), q(c, 10, 98, s * 31), q(c, 6, H, s * 31)], 1.7, "rubber"); } box(q(c, 84, H + 1, 0), vM(f, 14), [0, 8, 0], vM(r, 33), "device"); box(q(c, 60, 124, 0), vM(N(vA(f, [0, 0.5, 0])), 3), vM(N(vA(U, vM(f, -0.5))), 11), vM(r, 33), "device"); box(vA(q(c, 60, 126, 0), vM(N(vA(f, [0, 0.5, 0])), -3.2)), vM(N(vA(f, [0, 0.5, 0])), 0.4), vM(N(vA(U, vM(f, -0.5))), 7), vM(r, 15), "panel"); break; }

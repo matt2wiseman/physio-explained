@@ -104,8 +104,8 @@ const KIND = {
     "stress-reaction", "resorption-exceeds-formation", "white-zone-no-healing", "compression", "ischaemia", "demyelination",
     "axonal-injury", "wallerian-degeneration", "annular-fissure", "nucleus-migration", "herniation", "friction",
     "axonal-stretch", "ionic-flux", "energy-crisis", "traction", "separation", "pressure-rise", "venous-occlusion",
-    "necrosis", "dislodged", "canal-migration", "endolymph-drag", "contracture"],
-  bleed: ["haemorrhage", "haematoma"],
+    "necrosis", "dislodged", "canal-migration", "endolymph-drag", "contracture", "wall-thickening", "narrowed"],
+  bleed: ["haemorrhage", "haematoma", "wall-tear", "wall-haematoma"],
   inflame: ["infection", "cytokine-storm", "capillary-leak", "protein-rich-oedema", "exudate", "oedema", "trigger", "mucus-hypersecretion", "immune-attack", "cgrp-release", "vessel-dilatation", "clot-and-inflammation", "inflammation", "reactive", "effusion", "swelling", "fibrosis"],
   heal: ["reperfusion", "stabilised", "anticoagulated", "recanalised", "training-adaptation", "decongestion", "recruitment", "airway-clearance", "bronchodilation", "plasticity", "remyelination", "levodopa",
     "exercise-plasticity", "reserve", "reinnervation", "treatment", "compensation", "resistance-training", "regrowth", "granulation", "epithelialisation", "woven-bone", "osseointegration", "dialysis", "compression-and-training", "proliferation", "remodelling", "load-adaptation", "satellite-activation", "regeneration", "scar", "soft-callus",
@@ -114,6 +114,8 @@ const KIND = {
 };
 /** Stage names that differ inside a variant (key: tissue:variant). */
 const VARIANT_LABELS = {
+  "artery:pulmonary": { healthy: "Small lung artery", "wall-thickening": "Wall thickens", narrowed: "Channel narrows" },
+  "artery:dissection": { "wall-tear": "Tear in the wall", "wall-haematoma": "Blood in the wall", thrombosis: "Clot at the tear", embolism: "Clot travels" },
   "nerve:immune": { "axonal-injury": "Axon damage (some forms)", remyelination: "Slow repair" },
   "nerve:immune-chronic": { "axonal-injury": "Axon loss", remyelination: "Repair, often incomplete" },
   "nerve:inherited": { healthy: "Healthy nerve, for comparison", demyelination: "Faulty myelin", "axonal-injury": "Slow axon loss" },

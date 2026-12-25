@@ -114,8 +114,21 @@ def heart_anterior(s):
     near = lambda p: np.array(p)
     s.add("leftAnteriorDescending", ["C:anterior_interventricular_artery", "C:left_coronary_artery"], kind="artery", axis=(v(2.2, 133, 7.6), v(6, 124.4, 12)), target=.06, maxf=12000, thick=.055); s.add("circumflexArtery", "C:circumflex_artery_of_heart", kind="artery", axis=(v(3.6, 132.6, 8), v(7.6, 126, 6)), target=.06, thick=.05); s.add("rightCoronaryArtery", "C:right_coronary_artery", kind="artery", axis=(v(.2, 132.5, 9.4), v(5.5, 124.3, 11)), target=.06, thick=.055, maxf=12000)
     sac = ndi.gaussian_filter(np.clip(.75 - G.edt(full), -1, 1), 3); s.add("pericardium", body(G, sac), kind="membrane", target=.25, maxf=8000, ghost=0.); s.add("sternum", ["S:manubrium_of_sternum", "S:body_of_sternum", "S:xiphoid_process"], ghost=0.)
+    # the breastbone after it has been divided: two halves that part sideways (x holds the way, ±SPL cm), its closing wires, and a bypass graft from the aorta to the LAD beyond the narrowing
+    B = s.V("sternum"); Gs = Grid(B.min(0) - .6, B.max(0) + .6, .11); sol = (Gs.solid(geom("S:manubrium_of_sternum", "S:body_of_sternum", "S:xiphoid_process")) - .5) * .25; hv = [body(Gs, np.minimum(sol, e * (Gs.X - B[:, 0].mean()) - .015)) for e in (1, -1)]
+    s.add("dividedSternum", stack([(*h, np.zeros((len(h[0]), 3))) for h in hv])[0], kind="bone", target=.13, maxf=14000, ghost=0.); q0 = s.st["dividedSternum"]; q0["x"] = np.full((len(q0["V"]), 3), .5); q0["x"][:, 0] = (q0["V"][:, 0] > B[:, 0].mean()); q0["mo"] = SPL
+    x0 = B[:, 0].mean(); wires = []
+    for y in (138.4, 136.6, 134.2, 132., 129.8, 127.6, 125.6):
+        L_ = B[np.abs(B[:, 1] - y) < .35]; hw = 1.25; X_ = np.linspace(-hw, hw, 9); face = lambda x, sg: (lambda z: z.max() + .09 if sg > 0 else z.min() - .09)(L_[np.abs(L_[:, 0] - x0 - x) < .45][:, 2])
+        lp = [v(x0 + x, y + .03 * np.sin(4 * x), face(x, 1)) for x in X_] + [v(x0 + x, y, face(x, -1)) for x in X_[::-1]]; lp.append(lp[0]); tw = [v(x0 + .02, y, face(0, 1) + .02), v(x0 + .12, y - .22, face(0, 1) + .12), v(x0 + .04, y - .45, face(0, 1) + .06)]
+        wires += [(*band(lp, .10, .10, flare=0, n=90, m=8), np.zeros((1, 3))), (*band(tw, .17, .17, flare=0, n=14, m=8), np.zeros((1, 3)))]
+    s.add("sternalWires", stack(wires)[0], kind="metal", target=.05, maxf=16000, ghost=0.)
+    top = np.concatenate([s.V(i) for i in ("leftVentricle", "rightVentricle", "rightAtrium", "leftAtrium", "aorta", "pulmonaryTrunk", "leftAnteriorDescending")]); lad = s.V("leftAnteriorDescending"); zt = lambda x, y, r=.45: top[np.hypot(top[:, 0] - x, top[:, 1] - y) < r][:, 2].max()
+    jn = lad[(np.abs(lad[:, 1] - 128.9) < .25)]; jn = jn[np.argmax(jn[:, 2])]; ao = s.V("aorta"); a0 = ao[(np.abs(ao[:, 1] - 135.2) < .2) & (np.abs(ao[:, 0] - .5) < .3)]; a0 = a0[np.argmax(a0[:, 2])]
+    way = [(1.3, 135.9), (2.4, 135.8), (3.6, 135.0), (4.6, 133.6), (5.1, 132.), (5.35, 130.4)]; gp = [a0 - v(0, 0, .12), a0 + v(.25, .3, .30)] + [v(x, y, zt(x, y) + .28) for x, y in way] + [jn + v(0, .45, .24), jn + v(0, 0, -.02)]
+    s.add("bypassGraft", band(gp, .46, .46, flare=0, n=110, m=16), kind="artery", axis=(gp[0], gp[-1]), target=.06, maxf=9000, ghost=0.)
     f = lambda i, p: s.on(i, v(*p)); lv = s.V("leftVentricle"); st = s.V("sternum"); front = lambda i, x, y: (lambda q: q[np.argmax(q[:, 2] - 4 * np.hypot(q[:, 0] - x, q[:, 1] - y))])(s.V(i))
-    s.write(OUT, (.12, .04, 1), v(2.2, 131.4, 8), 31, dict(proximalLAD=(lambda q: (lambda w: w[np.argmax(w[:, 2])])(q[(np.abs(q[:, 1] - 130.45) < .3) & (q[:, 0] > 5)]))(s.V("leftAnteriorDescending")), midRCA=front("rightCoronaryArtery", -.6, 128.6), proximalCircumflex=f("circumflexArtery", (4.2, 131.9, 7.8)), anteriorWall=front("leftVentricle", 5.9, 128.3), apex=s.ext("leftVentricle", unit(v(.55, -.6, .55))), inferiorWall=s.ext("leftVentricle", In), sinoatrialNode=front("rightAtrium", -2.2, 133.6), leftAtrialAppendage=s.ext("leftAtrium", unit(v(.5, .1, 1))),
+    s.write(OUT, (.12, .04, 1), v(2.2, 131.4, 8), 31, dict(graftJoin=jn, graftMid=s.on("bypassGraft", v(4.6, 133.6, zt(4.6, 133.6) + .6)), proximalLAD=(lambda q: (lambda w: w[np.argmax(w[:, 2])])(q[(np.abs(q[:, 1] - 130.45) < .3) & (q[:, 0] > 5)]))(s.V("leftAnteriorDescending")), midRCA=front("rightCoronaryArtery", -.6, 128.6), proximalCircumflex=f("circumflexArtery", (4.2, 131.9, 7.8)), anteriorWall=front("leftVentricle", 5.9, 128.3), apex=s.ext("leftVentricle", unit(v(.55, -.6, .55))), inferiorWall=s.ext("leftVentricle", In), sinoatrialNode=front("rightAtrium", -2.2, 133.6), leftAtrialAppendage=s.ext("leftAtrium", unit(v(.5, .1, 1))),
         aorticRoot=v(1.1, 131.6, 9.2), ascendingAorta=front("aorta", .3, 134), aorticArch=front("aorta", 1.7, 138.8), rightVentricleApex=front("rightVentricle", 4.4, 125.2), sternumMid=front("sternum", 0, 130.5)))
 
 CUT = [(-4, 136.6, 7.4), (-4, 131, 8), (-4, 125, 8), (-1.8, 136.6, 7.4), (-1.6, 133, 8), (-1.4, 129, 8.4), (-1.2, 125, 8.8), (.4, 133.6, 7.8), (.8, 131.4, 8.1), (.9, 129, 10), (1.2, 125, 10.8), (2.6, 134, 9.8), (2.7, 131.6, 10.3), (2.8, 128.6, 10.8), (3.6, 125.5, 10.4), (4.8, 131.8, 4.4), (5.6, 133.2, 4.6), (3.7, 134.2, 6.6), (5, 135.6, 6), (5, 129.9, 6.2), (5.3, 127.5, 8.6), (6, 125, 9), (7, 128, 8), (6.6, 131, 5.6), (9, 128, 7.4), (9, 134, 6), (1.2, 136.6, 7.4), (4, 137, 7), (-2, 139, 12), (1.5, 139, 12), (4, 139.5, 12), (0, 122, 9), (7, 122, 9)]
@@ -127,6 +140,9 @@ def heart_chambers(s):
     sep = (dl < 1.35) & (dr < 1.35) & (G.Y < 131.2); keys = ["LV", "RV", "LA", "RA"]; lab = np.argmin([D[k] for k in keys], 0); lab[sep] = 4; soft = lambda m: (ndi.gaussian_filter(m.astype(float), 1.1) - .48) * .4
     for i, (k, n) in enumerate(dict(LV="leftVentricleWall", RV="rightVentricleWall", LA="leftAtrium", RA="rightAtrium", SE="septum").items()):
         x = np.minimum(w, soft(lab == i)); x = np.maximum(x, pf[k]) if k in pf else x; s.add(n, body(G, np.minimum(x, fz)), kind="myocardium", target=.1, maxf=11500 if i < 2 else 7500)
+    # right ventricle: way of each inner-surface vertex towards the cavity when the free wall thickens (read by closeup3d.js as aX for hypertrophy, ±MO_RV cm)
+    q0 = s.st["rightVentricleWall"]; ix = lambda A_, V: ndi.map_coordinates(A_, ((V - G.lo) / G.h).T, order=1, mode="nearest"); oc = ndi.gaussian_filter(cav["RV"].astype(float), .45 / G.h); gr = np.stack([ix(g_, q0["V"]) for g_ in np.gradient(oc)], 1); gr[ix(fz, q0["V"]) < .12, 2] = 0
+    q0["x"] = np.clip(.5 + gr / (np.linalg.norm(gr, axis=1, keepdims=True) + 1e-3) * (MO_RV * np.clip(1 - ix(dr, q0["V"]) / .40, 0, 1) ** .7 * np.clip(ix(G.edt((lab != 1) & (w > 0)), q0["V"]) / .7 - .15, 0, 1))[:, None] / (2 * MO_RV), 0, 1); q0["mo"] = MO_RV
     shell = lambda g, t=.12: body(G, np.minimum(t - G.dist(g), fz), it=4)
     s.add("aorta", shell(cut(geom("C:ascending_aorta", "C:aortic_arch", "C:brachiocephalic_trunk", "C:left_common_carotid_artery", "C:left_subclavian_artery", "C:thoracic_aorta"), (Su, (0, 121.2, 0)))), kind="artery", axis=(v(1.2, 131, 8), v(1.8, 122, 2.5)), target=.1, maxf=11000)
     s.add("pulmonaryTrunk", shell(cut(geom("C:pulmonary_trunk", "C:bifurcation_of_pulmonary_trunk", "C:left_pulmonary_artery", "C:right_pulmonary_artery"), (v(-1, .35, 0), v(4.4, 134, 0)), (v(1, 0, 0), v(-3.6, 0, 0)))), kind="vein", axis=(v(2.8, 132.4, 10), v(3, 135, 5)), target=.1)
@@ -137,8 +153,10 @@ def heart_chambers(s):
     for k, n in (("LV", "leftVentricleCavity"), ("RV", "rightVentricleCavity")): s.add(n, body(G, np.minimum((ndi.gaussian_filter(cav[k].astype(float), 1.5) - .5) * .4, fz - .1)), kind="fluid", target=.2, maxf=6000, ghost=0.)
     zf = lambda x, y, o=0.: v(x, y, float(rb([[x, y]])[0]) + o); lead = [v(-1.8, 138, 7), v(-1.7, 135, 7.1), v(-1.5, 131.5, 7.4), v(-.7, 128.9, 8.2), v(.9, 127.4, 9.6), v(2.4, 126.2, 10.6), v(4.1, 125.2, 11.0)]
     s.add("pacingLead", band(lead, .16, .16, flare=0, n=90), kind="metal", axis=(lead[0], lead[-1]), target=.06, ghost=0.); c = lambda i: s.V(i).mean(0); cc = lambda k: G.lo + np.argwhere(cav[k]).mean(0) * G.h
-    s.write(OUT, (.05, .03, 1), v(2.2, 131.2, 7), 32.5, dict(leftVentricleCentre=cc("LV"), rightVentricleCentre=cc("RV"), septumMid=s.on("septum", c("septum") + An), atrialSeptum=zf(.1, 130.3, -.4), ventricularSeptum=zf(1.9, 130.2, -.2), sinoatrialNode=zf(-2.6, 133.8), atrioventricularNode=zf(.1, 128.3, -.4), aorticValveCentre=c("aorticValve"), mitralValveCentre=mv(0, .4, 0), leftAtrialAppendage=s.on("leftAtrium", v(5.1, 132, 6)), outflowTract=v(2.1, 129.9, 7.6)), extra=dict(vf=dict(mitralValve=[*(mc - O).round(3).tolist(), *mx.round(4).tolist(), 1.25], tricuspidValve=[*(To + unit(Tx) * .6 - O).round(3).tolist(), *unit(Tx).round(4).tolist(), 1.3])))
+    s.write(OUT, (.05, .03, 1), v(2.2, 131.2, 7), 32.5, dict(pulmonaryTrunkMid=s.on("pulmonaryTrunk", v(3.1, 134.5, 11)), rightVentricleFreeWall=s.on("rightVentricleWall", zf(1.0, 126.0)), leftVentricleCentre=cc("LV"), rightVentricleCentre=cc("RV"), septumMid=s.on("septum", c("septum") + An), atrialSeptum=zf(.1, 130.3, -.4), ventricularSeptum=zf(1.9, 130.2, -.2), sinoatrialNode=zf(-2.6, 133.8), atrioventricularNode=zf(.1, 128.3, -.4), aorticValveCentre=c("aorticValve"), mitralValveCentre=mv(0, .4, 0), leftAtrialAppendage=s.on("leftAtrium", v(5.1, 132, 6)), outflowTract=v(2.1, 129.9, 7.6)), extra=dict(vf=dict(mitralValve=[*(mc - O).round(3).tolist(), *mx.round(4).tolist(), 1.25], tricuspidValve=[*(To + unit(Tx) * .6 - O).round(3).tolist(), *unit(Tx).round(4).tolist(), 1.3])))
 
+SPL = 1.5
+MO_RV = .85
 LAX = dict(n=unit(v(-.774, -.5517, .3107)), c=v(3.8, 129, 7.5))
 def leaflet(path0, path1, nu=26, ns=12, t=.085):
     """Closed thin leaflet between a hinge (s 0) and a free edge (s 1). path(tau, s) → point; path0 = closed, path1 = open. → V, F, displacement"""
@@ -247,8 +265,17 @@ def lungs_anterior(s):
     s.add("diaphragm", "M:diaphragm", kind="muscle", axis=(v(0, 125, 5), v(-12, 112, 2)), target=.4, maxf=7500); s.add("ribs", ribs(), target=.3, maxf=16000, ghost=0.)
     s.add("intercostals", both("M:external_intercostal_muscles", "M:internal_intercostal_muscles"), kind="muscle", axis=(v(0, 143, 0), v(0, 112, 0)), target=.4, maxf=9000, ghost=0.)
     ap = lambda i: s.ext(i, Su); br = lambda n: A.get("V:" + n)[0].mean(0); D = s.V("diaphragm"); dome = D[D[:, 0] < -4]; dome = dome[np.argmax(dome[:, 1])]; cp = lambda i, t: s.ext(i, unit(v(t, -1.1, .1)), (v(t * 12, 118, 4), 6)); up = s.V("rightUpperLobe"); rb = A.get("S:sixth_rib")[0]
+    # which lobe each branch belongs to (x = index in LOBES + 1, 0 = shared trunk): branches follow a lobe that shrinks, collapses or is removed
+    def lobe(n):
+        n = n.split(":")[1]; r = "right" in n or n.endswith("_r")
+        if any(w in n for w in ("main", "intermediate", "trunk", "pulmonary", "bifurcation")): return 0
+        if "basal" in n or "inferior_lobar" in n or "superior_segmental" in n: return 3 if r else 5
+        if r and ("middle" in n or "lateral" in n or "medial" in n): return 2
+        return 1 if r else 4
+    for i, src in (("bronchialTree", names("V", "bronchus", no=("main", "intermediate"))), ("pulmonaryArteries", arts), ("pulmonaryVeins", names("C", "vein_of_left_lung", "vein_of_right_lung", "pulmonary_vein"))):
+        Q = [A.get(n)[0] for n in src]; ix = np.concatenate([np.full(len(q), lobe(n)) for q, n in zip(Q, src)]); q = s.st[i]; q["x"] = np.stack([ix[cKDTree(np.concatenate(Q)).query(q["V"])[1]] / 255.] + [np.zeros(len(q["V"]))] * 2, 1)
     s.write(OUT, (0, 0, 1), v(0, 130.6, 5), 56, dict(carina=v(0, 136.4, 3.9), rightLowerBronchus=br("right_inferior_lobar_bronchus"), leftLowerBronchus=br("left_inferior_lobar_bronchus"), rightBase=v(-7.5, 120.5, 4), leftBase=v(7.5, 120, 4), rightApex=ap("rightUpperLobe"), leftApex=ap("leftUpperLobe"), rightHilum=v(-3.2, 132.5, 4), leftHilum=v(4.2, 132.6, 4),
-        rightPulmonaryArtery=A.get("C:right_pulmonary_artery")[0].mean(0), leftPulmonaryArtery=v(4.6, 134.8, 5), saddle=v(2.4, 134.8, 7), rightCostophrenicAngle=cp("rightLowerLobe", -1), leftCostophrenicAngle=cp("leftLowerLobe", 1), rightDome=dome, peripheralNodule=v(-9.3, 136, 7), ribFractureSite=rb[np.argmin(rb[:, 0])]), budget=70000)
+        rightPulmonaryArtery=A.get("C:right_pulmonary_artery")[0].mean(0), leftPulmonaryArtery=v(4.6, 134.8, 5), saddle=v(2.4, 134.8, 7), rightCostophrenicAngle=cp("rightLowerLobe", -1), leftCostophrenicAngle=cp("leftLowerLobe", 1), rightDome=dome, peripheralNodule=v(-9.3, 136, 7), ribFractureSite=rb[np.argmin(rb[:, 0])]), budget=70000, extra=dict(lobes=list(LOBES)))
 
 # ---------------------------------------------------------------- throat
 NOSKIN = ("hair", "eyelash", "nail", "perionyx", "pubic", "eyebrow")

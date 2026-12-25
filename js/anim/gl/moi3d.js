@@ -80,7 +80,7 @@ void main(){
   else if(uEnv==2){ c=planks(q,7.,130.,vec3(.21,.115,.050),vec3(.31,.185,.085)); gloss=.5; float ln=smoothstep(2.6,2.3,abs(y+48.)); c=mix(c,vec3(.72),ln); float key=smoothstep(.0,.4,-(y+48.)); c=mix(c,vec3(.030,.090,.13)*(.8+.3*fbm(vec3(q*.05,1.))),key*.8); }
   else if(uEnv==3){ float g=mix(.5,vnoise(vec3(q*1.2,1.)),det); c=vec3(.30,.062,.032)*(.6+.75*g); float ln=0.; for(int i=0;i<4;i++) ln=max(ln,smoothstep(2.4,2.,abs(y-52.+float(i)*61.))); c=mix(c,vec3(.62),ln*.85); }
   else if(uEnv==4){ float g=mix(.5,vnoise(vec3(q*.8,1.)),det); c=vec3(.028,.030,.034)*(.7+.6*g); float fl=step(.86,h31(vec3(floor(q*.45),4.)))*det; c=mix(c,vec3(.10,.17,.20),fl*.5); c*=mix(.55,1.,(1.-max(grid(q.x+50.,.25,100.),grid(q.y+50.,.25,100.)))); gloss=.12; }
-  else if(uEnv==5){ float g=mix(.5,vnoise(vec3(q*.9,1.)),det); c=vec3(.062,.064,.068)*(.5+1.*g); float ln=smoothstep(5.5,5.,abs(y+74.))*step(.42,fract(q.x/230.)); c=mix(c,vec3(.55)*(.7+.4*g),ln*.8); c*=.86+.2*fbm(vec3(q*.02,3.)); }
+  else if(uEnv==5){ float g=mix(.5,vnoise(vec3(q*.9,1.)),det); c=vec3(.150,.152,.155)*(.72+.5*g); float ln=smoothstep(5.5,5.,abs(y+74.))*step(.42,fract(q.x/230.)); c=mix(c,vec3(.55)*(.7+.4*g),ln*.8); c*=.86+.2*fbm(vec3(q*.02,3.)); }
   else if(uEnv==6||uEnv==12){ c=planks(q,13.,170.,vec3(.17,.093,.045),vec3(.30,.18,.095)); gloss=.28; if(uEnv==6){ float rug=smoothstep(150.,148.,abs(x))*smoothstep(-86.,-84.,y); } else c=planks(q,6.,150.,vec3(.24,.165,.10),vec3(.32,.23,.145)); }
   else if(uEnv==7){ float g=mix(.5,vnoise(vec3(q*.8,1.)),det); vec2 k=floor(q/50.); c=vec3(.060,.072,.086)*(.6+.7*g)*(.9+.2*h31(vec3(k,1.))); }
   else if(uEnv==8){ float g=fbm(vec3(q*.05,1.)); c=vec3(.62,.70,.80)*(.55+.5*g); }
@@ -98,7 +98,11 @@ void main(){
    for(int i=0;i<4;i++){ vec2 lp=vec2(-420.+float(i)*280.+uCx*.7,232.); float d=length(vec2(x2,h)-lp); c+=vec3(.75,.85,1.)*(.50*exp(-d*d/420.)+.055*exp(-d/70.)); } }
   else if(uEnv==2){ c=mix(vec3(.040,.034,.030),vec3(.016,.022,.030),smoothstep(0.,190.,h)); c*=.8+.4*vnoise(vec3(x2*.03,h*.02,2.)); for(int i=0;i<5;i++){ vec2 lp=vec2(-520.+float(i)*260.+uCx*.7,240.); float d=length((vec2(x2,h)-lp)*vec2(.5,1.)); c+=vec3(1.,.92,.8)*.40*exp(-d*d/300.); } }
   else if(uEnv==8){ c=mix(vec3(.42,.52,.66),vec3(.10,.17,.30),smoothstep(0.,260.,h)); float r=60.+70.*fbm(vec3(x2*.008,1.,1.)); c=mix(c,vec3(.30,.38,.50),smoothstep(6.,-6.,h-r)); float tr=30.+22.*vnoise(vec3(x2*.09,1.,3.)); c=mix(c,vec3(.03,.06,.06),smoothstep(7.,-7.,h-tr)); c*=.55; }
-  else if(uEnv==5){ c=mix(vec3(.090,.075,.070),vec3(.018,.028,.046),smoothstep(0.,250.,h)); float b=60.+110.*h31(vec3(floor(x2/90.),2.,2.)); float m=smoothstep(8.,-8.,h-b); c=mix(c,vec3(.016,.019,.024),m); vec2 k=vec2(x2/22.,h/24.); float w=step(.72,h31(vec3(floor(k),5.)))*smoothstep(.45,.15,length(fract(k)-.5)); c+=vec3(.55,.38,.16)*w*m*.35; }
+  else if(uEnv==5){ // street in daylight: pale sky, soft clouds, house fronts and a hedge, out of focus
+   c=mix(vec3(.40,.47,.52),vec3(.13,.23,.38),smoothstep(20.,300.,h)); c=mix(c,vec3(.52,.55,.57),.55*smoothstep(.48,.72,fbm(vec3(x2*.006,h*.014,2.)))*smoothstep(60.,150.,h));
+   float bi=floor(x2/130.),fx=fract(x2/130.),b=105.+85.*h31(vec3(bi,2.,2.)),m=smoothstep(3.,-3.,h-b)*smoothstep(0.,.03,fx)*smoothstep(1.,.985,fx); vec3 wc=mix(vec3(.25,.17,.13),vec3(.31,.29,.25),h31(vec3(bi,7.,1.))); wc=mix(wc,vec3(.20,.22,.24),step(.72,h31(vec3(bi,4.,3.)))); wc*=.90+.16*fbm(vec3(x2*.02,h*.02,3.));
+   vec2 k=vec2(fx*4.,(h-22.)/42.),w=abs(fract(k)-.5); float wn=smoothstep(.27,.24,w.x)*smoothstep(.33,.30,w.y)*step(22.,h)*step(h,b-14.); wc=mix(wc,mix(vec3(.10,.14,.18),vec3(.26,.33,.38),fract(k.y)),wn); c=mix(c,wc,m);
+   float hd=26.+9.*vnoise(vec3(x2*.05,1.,3.)); c=mix(c,vec3(.040,.085,.030)*(.7+.7*fbm(vec3(x2*.07,h*.07,4.))),smoothstep(3.,-3.,h-hd)); c*=.62; }
   else if(uEnv>=13){ // clinical rooms
    float wx=x2-uCx; vec3 wc=uEnv==13?vec3(.175,.200,.200):uEnv==14?vec3(.050,.064,.080):vec3(.230,.235,.225); c=wc*(.94+.10*fbm(vec3(x2*.01,h*.01,1.))); float wash=exp(-pow((wx+60.)/300.,2.)-pow((h-150.)/180.,2.)); c*=mix(uEnv==15?.55:.38,1.,wash);
    c=mix(c,wc*vec3(.42,.60,.66),smoothstep(1.2,.6,abs(h-92.))*.8); if(uEnv!=15) c*=mix(1.,.86,step(h,92.)); c=mix(c,vec3(.10)*mix(.4,1.,wash),smoothstep(11.,10.,h));
@@ -240,7 +244,7 @@ export function drawMoi(sc, cam, w, h, { sex = "m", person } = {}) {
   const b0 = sc.bodies[0], ctr = b0.place(b0.pts.pelvis);
   const U = { vp, view: B.toward, key, keyC: [2.62, 2.50, 2.36], sky: [.34, .39, .45], gnd: [.15, .14, .13], rim: [.80, 1.0, 1.2], rimDir, lightM: lightMatrix(key, [ctr[0], 70, ctr[2]], 210), shadowUnit: 0 };
   const figs = sc.bodies.map((b, i) => {
-    const P = prepareBody(b, Ds[i]), mir = [1, 1, 1], off = [0, 0, 0]; mir[ax] = b.facing; off[ax] = b.rootX; off[2 - ax] = b.rootZ || 0;
+    const P = prepareBody(b, Ds[i], sc.t || 0), mir = [1, 1, 1], off = [0, 0, 0]; mir[ax] = b.facing; off[ax] = b.rootX; off[2 - ax] = b.rootZ || 0;
     const kit = /^(athlete|patient)$/.test(sc.kits[i]) && sex === "f" ? sc.kits[i] + "-f" : sc.kits[i];
     const spots = (sc.heat || []).filter((q) => q.actor === i).map((q) => ({ p: b.place(b.world[q.at]), r: 9.5 * b.scale, c: q.hot ? [1, .30, .12] : [.95, .10, .06], a: q.a }));
     return { ...P, mir, off, look: personFor(sc.kits[i], sex, person)?.look || LOOKS[kit] || LOOKS.athlete, spots };

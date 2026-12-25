@@ -338,7 +338,7 @@ export default {
           { t: 2.4, do: "fibrillate", target: "rightAtrium" },
           { t: 2.8, do: "label", target: "rightAtrium", at: "sinoatrialNode", text: "Quivering atria" },
           { t: 5.0, do: "camera", at: "leftAtrialAppendage", zoom: 2.2, dur: 1 },
-          { t: 5.4, do: "bleed", target: "leftAtrium", at: "leftAtrialAppendage", amount: 0.5, radius: 0.7 },
+          { t: 5.4, do: "clot", target: "leftAtrium", at: "leftAtrialAppendage", amount: 0.5 },
           { t: 5.6, do: "label", target: "leftAtrium", at: "leftAtrialAppendage", text: "Clot in the appendage" },
           { t: 7.0, do: "camera", zoom: 1, dur: 1 },
           { t: 7.2, do: "label", target: "aorta", text: "Route to the brain" },

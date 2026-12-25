@@ -342,7 +342,7 @@ export default {
           { t: 0, do: "fade", target: "pulmonaryVeins", to: 0.05 },
           { t: 0, do: "camera", at: "saddle", zoom: 1.8, dur: 1 },
           { t: 0, do: "label", target: "pulmonaryArteries", at: "rightHilum", text: "Lung arteries" },
-          { t: 1.8, do: "spasm", target: "pulmonaryArteries", at: "rightHilum", amount: 1, dur: 2 },
+          { t: 1.8, do: "spasm", target: "pulmonaryArteries", amount: 1, dur: 2 },
           { t: 2.2, do: "label", target: "pulmonaryArteries", at: "rightHilum", text: "Branches narrow or block" },
           { t: 4, do: "pulse", target: "pulmonaryArteries" }
         ],
@@ -352,15 +352,26 @@ export default {
         ]
       },
       {
+        type: "micro", label: "Small lung artery", duration: 8, tissue: "artery", variant: "pulmonary",
+        stages: [{ t: 0, stage: "healthy" }, { t: 2.2, stage: "wall-thickening" }, { t: 5, stage: "narrowed" }],
+        captions: [
+          { t: 0, text: "A small lung artery normally has a thin wall and a wide channel." },
+          { t: 2.2, text: "In some types, muscle and lining cells multiply and thicken the wall." },
+          { t: 5, text: "The channel narrows, so it takes more pressure to push blood through." }
+        ]
+      },
+      {
         type: "closeup", label: "Right heart", duration: 7, scene: "heart-chambers",
         actions: [
           { t: 0, do: "hide", target: "pacingLead" },
           { t: 0, do: "beat", target: "leftVentricleWall" },
           { t: 0, do: "camera", at: "rightVentricleCentre", zoom: 1.5, dur: 1 },
           { t: 0, do: "unhighlight", target: "rightVentricleWall", at: 0.9 },
-          { t: 0, do: "label", target: "rightVentricleWall", text: "Right ventricle" },
-          { t: 1.5, do: "hypertrophy", target: "rightVentricleWall", amount: 0.35, dur: 2 },
-          { t: 4.5, do: "dilate", target: "rightVentricleWall", amount: 0.6, dur: 2 }
+          { t: 0, do: "label", target: "rightVentricleWall", at: "rightVentricleFreeWall", text: "Right ventricle" },
+          { t: 1.5, do: "hypertrophy", target: "rightVentricleWall", amount: 1, dur: 2 },
+          { t: 2, do: "label", target: "rightVentricleWall", at: "rightVentricleFreeWall", text: "Wall thickens" },
+          { t: 4.5, do: "dilate", target: "rightVentricleWall", amount: 0.8, dur: 2 },
+          { t: 5, do: "label", target: "rightVentricleWall", at: "rightVentricleCentre", text: "Chamber stretches" }
         ],
         captions: [
           { t: 0, text: "The right ventricle normally works at low pressure." },

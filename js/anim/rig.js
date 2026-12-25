@@ -104,6 +104,10 @@ export const KIT_DEFS = {
     c: { skin: SKIN, shirt: [mixc("--fx-heal", 62, "--fig-kit"), mixc("--fx-heal", 38, "--fig-kit-far")], shorts: [mixc("--fig-opponent", 48, "--stage-bg"), mixc("--fig-opponent-far", 48, "--stage-bg")],
       shoe: [mixc("--fig-opponent", 70, "--stage-ink"), mixc("--fig-opponent-far", 70, "--stage-bg")], sole: ["var(--stage-bg)", "var(--stage-bg)"],
       hair: [mixc("--fig-opponent-far", 62, "--stage-bg"), mixc("--fig-opponent-far", 40, "--stage-bg")] } },
+  infant: { scale: 0.30, head: 1.3, legScale: 0.93   /* drawn from its own lying figure (gl/body.js); poses do not bend it */, sleeves: "short", legs: "shorts",
+    c: { skin: SKIN, shirt: [mixc("--fx-heal", 62, "--fig-kit"), mixc("--fx-heal", 38, "--fig-kit-far")], shorts: [mixc("--fig-opponent", 48, "--stage-bg"), mixc("--fig-opponent-far", 48, "--stage-bg")],
+      shoe: [mixc("--fig-opponent", 70, "--stage-ink"), mixc("--fig-opponent-far", 70, "--stage-bg")], sole: ["var(--stage-bg)", "var(--stage-bg)"],
+      hair: [mixc("--fig-opponent-far", 62, "--stage-bg"), mixc("--fig-opponent-far", 40, "--stage-bg")] } },
   worker: { scale: 1, sleeves: "long", legs: "trousers", vest: true, boots: true,
     c: { skin: SKIN, shirt: [mixc("--stage-ink-2", 58, "--stage-bg"), mixc("--stage-ink-2", 36, "--stage-bg")], shorts: [mixc("--fig-kit-far", 58, "--stage-bg"), mixc("--fig-kit-far", 36, "--stage-bg")],
       vest: [mixc("--fx-force", 82, "--fig-opponent"), mixc("--fx-force", 50, "--fig-opponent-far")], stripe: ["var(--stage-ink)", "var(--stage-ink-2)"],
@@ -398,8 +402,8 @@ export function attachBed(poses, view, kit, facing, opts = {}) {
   let ax, nx;
   if (hasLie) { ax = flatDir(b.pts.neckBase, b.pts.pelvis); nx = [-ax[1], ax[0]]; if (d2(nx, TO) < 0) nx = nx.map((v) => -v); }
   else { nx = flatDir(b.pts.pelvis, at(b.pts.pelvis, 10, b.frames.pelvis.l[1] > 0.9 ? [1, 0, 0] : b.frames.pelvis.a)); ax = [-nx[1], nx[0]]; if ((Math.abs(d2(ax, TO)) > 0.3 ? d2(ax, TO) : d2(ax, RT)) < 0) ax = ax.map((v) => -v); }
-  const hw = opts.plinth ? 32 : 43, nE = hw - 21 * S, nO = hw + 17 * S, base = hasLie ? 0 : nO, pc = b.place(b.pts.pelvis);
-  const bed = { o: [pc[0] - nx[0] * base, pc[2] - nx[1] * base], ax, nx, hw, H: opts.H || bedHeight(kit), hinge: -5 * S, Lh: opts.plinth ? 52 * S : 92, Lf: opts.plinth ? 112 : 117, S, plinth: !!opts.plinth, base, hasLie };
+  const hw = opts.plinth ? 32 : kit === "infant" ? 21 : 43, nE = hw - 21 * S, nO = hw + 17 * S, base = hasLie ? 0 : nO, pc = b.place(b.pts.pelvis);
+  const bed = { o: [pc[0] - nx[0] * base, pc[2] - nx[1] * base], ax, nx, hw, H: opts.H || (kit === "infant" ? 78 : bedHeight(kit)), hinge: -5 * S, Lh: opts.plinth ? 52 * S : kit === "infant" ? 40 : 92, Lf: opts.plinth ? 112 : kit === "infant" ? 30 : 117, cot: kit === "infant", S, plinth: !!opts.plinth, base, hasLie };
   // someone standing beside the bed stands clear of it: nothing below the knee may overlap the mattress
   const clear = (p) => {
     const q = buildBody({ ...p, off: null, bed: null }, view, { kit, facing }), c = q.place(q.pts.pelvis); let m = 0;

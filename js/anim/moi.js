@@ -431,5 +431,6 @@ export function renderMoiFrame(g, phase, t, ctx = {}) {
     if (i === 0) Object.assign(targets, o);
   });
   if (!isFinite(x0)) { x0 = -60; x1 = 60; y0 = -190; y1 = 0; }
-  return { bbox: { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }, targets, actors: actorsOut, pxPerCm: k, scene3d: g3 ? { view, bodies, props: props3d, heat, env: phase.environment || "plain", kits: P.actors.map((a) => a.kit), t } : null };
+  const cot = P.actors[0].kit === "infant" ? P.actors[0].kfs[0].pose.bed : null; if (cot) { x0 = Math.min(x0, -40); x1 = Math.max(x1, 34); y0 = -(cot.H + 46); y1 = -(cot.H - 9); }   // frame the cot, not the empty floor
+  return { bbox: { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }, ...(cot ? { close: { minW: 80, minH: 50 } } : {}), targets, actors: actorsOut, pxPerCm: k, scene3d: g3 ? { view, bodies, props: props3d, heat, env: phase.environment || "plain", kits: P.actors.map((a) => a.kit), t } : null };
 }

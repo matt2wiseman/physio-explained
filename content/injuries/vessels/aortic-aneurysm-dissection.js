@@ -376,13 +376,12 @@ export default {
         ]
       },
       {
-        type: "micro", label: "Artery wall", duration: 7, tissue: "artery",
-        stages: [{ t: 0, stage: "healthy" }, { t: 1.8, stage: "endothelial-injury" }, { t: 3.6, stage: "plaque" }, { t: 5.4, stage: "stabilised" }],
+        type: "micro", label: "Split artery wall", duration: 8, tissue: "artery", variant: "dissection",
+        stages: [{ t: 0, stage: "healthy" }, { t: 2.2, stage: "wall-tear" }, { t: 4.8, stage: "wall-haematoma" }],
         captions: [
           { t: 0, text: "The aortic wall has a lining, an elastic middle layer and a tough outer coat." },
-          { t: 1.8, text: "Smoking and high blood pressure injure the wall." },
-          { t: 3.6, text: "Inflammation and disease weaken the elastic layer over years." },
-          { t: 5.4, text: "Stopping smoking and controlling blood pressure protect the wall." }
+          { t: 2.2, text: "In a dissection the lining tears and blood enters the wall." },
+          { t: 4.8, text: "Blood forces a false channel along the wall and squeezes the true one." }
         ]
       }
     ]

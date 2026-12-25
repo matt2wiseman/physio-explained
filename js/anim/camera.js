@@ -100,6 +100,7 @@ export function normalizeMoiResult(raw, g) {
   const out = { bbox: null, targets: {} };
   if (!raw || typeof raw !== "object") return out;
   if (raw.scene3d) out.scene3d = raw.scene3d;
+  if (raw.close) out.close = raw.close;      // small subject (infant): smaller minimum frame
   const M = readMatrix(g);
   const tx = ([x, y]) => (M ? [M.a * x + M.c * y + M.e, M.b * x + M.d * y + M.f] : [x, y]);
   for (const [k, v] of Object.entries(raw.targets || {})) {
@@ -153,7 +154,7 @@ export function createMoiCamera(samples, duration, area = SAFE) {
   const union = unionBox(ok.map((s) => s.bbox));
   const maxW = Math.max(...ok.map((s) => s.bbox.w)), maxH = Math.max(...ok.map((s) => s.bbox.h));
   if (union.w <= 1.8 * maxW + 60) {
-    const cam = fitBox(union, area);
+    const cam = fitBox(union, area, ok[0].close || {});
     return { mode: "static", at: () => cam, union, finalTargets };
   }
   // tracking: fixed scale from the largest single frame (+ travel allowance), pan x along a smoothed path

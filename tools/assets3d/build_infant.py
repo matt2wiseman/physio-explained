@@ -20,16 +20,9 @@ for S_ in "RL":
     for b in ("shank", "foot", "toe"): J[b + S_] = o + (J[b + S_] - o) * np.array([.97, .86, 1.])
     Udir["shank" + S_] = unit(J["foot" + S_] - J["shank" + S_]); Udir["thigh" + S_] = unit(J["shank" + S_] - J["thigh" + S_])
 nrm = lambda p, T: (lambda N: N if (N[np.unique(T)] * (p[np.unique(T)] - p[vis].mean(0))).sum() > 0 else -N)(normals(p, T))
-# ---- nappy: a smoothed shell in the straight pose, carried by the same weights
-N0 = nrm(v, bodyT); y, legc = v[:, 1], np.zeros(len(v))
-for S_ in "RL": u = Udir["thigh" + S_]; L = np.linalg.norm(J["shank" + S_] - J["thigh" + S_]); m = used[:, [BI["thigh" + S_], BI["shank" + S_], BI["foot" + S_]]].sum(1) > .02; legc[m] = np.maximum(legc[m], ((v[m] - J["thigh" + S_]) @ u) / L)
+y, legc = v[:, 1], np.zeros(len(v))
+for S_ in "RL": u = Udir["thigh" + S_]; L = np.linalg.norm(J["shank" + S_] - J["thigh" + S_]); m = used[:, [BI["thigh" + S_], BI["shank" + S_], BI["foot" + S_], BI["toe" + S_]]].sum(1) > .02; legc[m] = np.maximum(legc[m], ((v[m] - J["thigh" + S_]) @ u) / L)
 armw = used[:, [i for b, i in BI.items() if b[:3] in ("arm", "for", "han", "thu", "ind", "mid", "rin", "pin")]].sum(1)
-sel = (y < 3.6) & (legc < .40) & (armw < .02); nT = bodyT[sel[bodyT].all(1)]; ids = np.unique(nT); re = -np.ones(len(v), int); re[ids] = np.arange(len(ids)); T2 = re[nT]; Lp = laplace(T2, len(ids)); base = v[ids]; nb = N0[ids]; q = base + nb * .75
-for _ in range(45): q = q + .6 * (Lp @ q - q); d = ((q - base) * nb).sum(1); q += nb * np.maximum(0, .55 - d)[:, None]
-edge = np.zeros(len(ids)); e = np.sort(np.concatenate([T2[:, [0, 1]], T2[:, [1, 2]], T2[:, [2, 0]]]), 1); ue, ct = np.unique(e, axis=0, return_counts=True); edge[ue[ct == 1].ravel()] = 1; near = edge.copy()
-for _ in range(2): near = np.maximum(near, .72 * (abs(laplace(T2, len(ids))) @ (near > .3)) .clip(0, 1) ** .4)
-q = q - nb * (edge * .42)[:, None]
-inner = np.zeros(len(v), bool); inner[ids[near < .25]] = True   # skin well under the nappy is not needed
 # ---- pose
 def rot(a, b):
     a, b = unit(a), unit(b); c = np.cross(a, b); d = a @ b; K = np.array([[0, -c[2], c[1]], [c[2], 0, -c[0]], [-c[1], c[0], 0]]); return np.eye(3) + K + K @ K / (1 + d + 1e-9)
@@ -61,14 +54,20 @@ def skin(p, w):
 wS = used.copy(); LB = laplace(bodyT, len(v))
 soft = 1 - np.clip(used[:, [i for b, i in BI.items() if b == "head" or b[-2:-1].isdigit() or b[:4] in ("hand", "foot", "toeR", "toeL")]].sum(1), 0, 1)
 for _ in range(4): wS = wS + .5 * soft[:, None] * (LB @ wS - wS) * (np.arange(len(v)) < 13380)[:, None]
-wS /= np.maximum(wS.sum(1, keepdims=True), 1e-9); p = skin(v, wS); q = skin(q, wS[ids])
+wS /= np.maximum(wS.sum(1, keepdims=True), 1e-9); p = skin(v, wS)
 for _ in range(5): p = p + (soft * .35)[:, None] * (LB @ p - p) * (np.arange(len(v)) < 13380)[:, None]
-for _ in range(3): q = q + .4 * (Lp @ q - q)
 # lying on a mattress: the lowest points of trunk, limbs and head settle onto one plane
 fl = np.percentile(p[vis][wS[vis][:, [BI["thorax"], BI["lumbar"]]].sum(1) > .8][:, 0], 3)
 def settle(a):
     a = a.copy(); x = a[:, 0] - fl; a[:, 0] = fl + np.where(x < .5, .5 * np.exp((x - .5) / .9) , x); return a
-p, q = settle(p), settle(q)
+p = settle(p)
+# ---- nappy: a smoothed shell over the posed skin, never closer than its padding
+front = np.clip((v[:, 0] - 1) / 5, 0, 1); sel = (y < 5.2 + .7 * np.cos(v[:, 2] * .55)) & (legc < .42) & (armw < .02); nT = bodyT[sel[bodyT].all(1)]; ids = np.unique(nT); re = -np.ones(len(v), int); re[ids] = np.arange(len(ids)); T2 = re[nT]; Lp = laplace(T2, len(ids)); base = p[ids]; nb = nrm(p, bodyT)[ids]
+e = np.sort(np.concatenate([T2[:, [0, 1]], T2[:, [1, 2]], T2[:, [2, 0]]]), 1); ue, ct = np.unique(e, axis=0, return_counts=True); edge = np.zeros(len(ids)); edge[ue[ct == 1].ravel()] = 1; near = edge.copy()
+for _ in range(6): near = np.maximum(near, .8 * (Lp @ near))
+pad = .62 - .40 * np.clip(near * 1.6, 0, 1); q = base + nb * pad[:, None]
+for _ in range(40): q = q + .55 * (Lp @ q - q) * (1 - .7 * edge)[:, None]; d = ((q - base) * nb).sum(1); q += nb * np.maximum(0, pad - d)[:, None]
+q[:, 0] = np.maximum(q[:, 0], fl - .25)
 # ---- groups that move a little in the player
 GRP = ["trunk", "head", "armR", "foreR", "armL", "foreL", "thighR", "shankR", "thighL", "shankL"]
 def grp(b):
@@ -79,7 +78,7 @@ for b, i in BI.items(): G[:, GRP.index(grp(b))] += wS[:, i]
 piv = {g: P[{"trunk": "pelvis", "head": "neck"}.get(g, g.replace("fore", "forearm"))] for g in GRP}
 k = LENGTH / np.ptp(v[vis][:, 1]) / SCALE; outp = []
 def add(mat, T, x, w, mask, cut): n_ = normals(x, T); outp.append((mat, T, x, n_ if ((n_ * (x - x.mean(0))).sum() > 0) else -n_, w, mask, cut))
-keepT = bodyT[~inner[bodyT].any(1)]; use = np.unique(keepT); r2 = -np.ones(len(v), int); r2[use] = np.arange(len(use)); nfull = nrm(p, bodyT)
+keepT = bodyT; use = np.unique(keepT); r2 = -np.ones(len(v), int); r2[use] = np.arange(len(use)); nfull = nrm(p, bodyT)
 hd = v - J["head"]; lipm = lipmask * (used[:, BI["head"]] > .5); eyeC = np.stack([(v[np.unique([a for f in groups[g] for a, _ in f])]).mean(0) for g in ("helper-l-eye", "helper-r-eye")]) - J["head"]
 cut4 = np.concatenate([(hd - eyeC.mean(0) * np.array([1, 1, 0])) * 3, (used[:, [BI["head"]]] > .5) * 1.], 1)   # face coordinates from between the eyes, ×3 for precision
 outp.append((6, r2[keepT], p[use], nfull[use], G[use], lipm[use], cut4[use])); add(7, T2, q, G[ids], near.clip(0, 1), np.concatenate([v[ids], edge[:, None]], 1))

@@ -295,7 +295,7 @@ export default {
           { t: 0, do: "fade", target: "spinalCord", to: 0.3 },
           { t: 0, do: "label", target: "vertebralArtery", text: "Vertebral artery" },
           { t: 0.2, do: "flow", target: "vertebralArtery" },
-          { t: 1, do: "camera", at: "c2c3Facet", zoom: 1.9, dur: 1.2 },
+          { t: 1, do: "camera", target: "vertebralArtery", zoom: 4, dur: 1.2 },
           { t: 2, do: "dissect", target: "vertebralArtery" },
           { t: 3.5, do: "label", target: "vertebralArtery", text: "Tear in the wall" },
           { t: 5, do: "narrow", target: "vertebralArtery" },
@@ -310,13 +310,14 @@ export default {
         ]
       },
       {
-        type: "micro", label: "Artery wall", duration: 9, tissue: "artery",
-        stages: [{ t: 0, stage: "healthy" }, { t: 2, stage: "endothelial-injury" }, { t: 4.5, stage: "thrombosis" }],
+        type: "micro", label: "Artery wall", duration: 11, tissue: "artery", variant: "dissection",
+        stages: [{ t: 0, stage: "healthy" }, { t: 2, stage: "wall-tear" }, { t: 4.4, stage: "wall-haematoma" }, { t: 6.8, stage: "thrombosis" }, { t: 9, stage: "embolism" }],
         captions: [
           { t: 0, text: "A smooth inner lining keeps blood flowing." },
-          { t: 2, text: "Damage to the lining exposes the wall." },
-          { t: 4.5, text: "Clot builds on the injured surface." },
-          { t: 6.8, text: "Tissue downstream is starved of blood; time matters." }
+          { t: 2, text: "The wall tears and blood tracks into it." },
+          { t: 4.4, text: "Blood collecting in the wall narrows the channel." },
+          { t: 6.8, text: "Clot forms on the damaged lining." },
+          { t: 9, text: "Clot may travel to the brain and cause a stroke. Time matters." }
         ]
       }
     ]

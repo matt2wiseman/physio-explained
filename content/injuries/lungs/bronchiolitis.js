@@ -279,8 +279,8 @@ export default {
     phases: [
       {
         type: "moi", label: "Onset", duration: 6, view: "lateral", environment: "hospital-ward",
-        actors: [{ id: "athlete", kit: "child" }],
-        keyframes: [{ t: 0, pose: "bed-supine" }, { t: 2.5, pose: "bed-semi" }, { t: 5.5, pose: "bed-semi" }],
+        actors: [{ id: "baby", kit: "infant" }],
+        keyframes: [{ t: 0, pose: "bed-supine" }, { t: 5.5, pose: "bed-supine" }],
         props: [{ id: "bed", type: "hospital-bed" }, { id: "mon", type: "monitor" }],
         highlights: [{ t: [1, 6], at: "chest" }],
         captions: [

@@ -166,7 +166,7 @@ Every phase may have `captions: [{ t, text }]` — each caption shows from its `
 | `scatter` | particles | `to` (anchor) | crystals drift to anchor (BPPV) |
 | `arrow` | scene | `at` (anchor), `dir` (scene direction keyword or angle), `label`, `size`: `"s"`\|`"m"`\|`"l"` | force/translation arrow |
 | `impact` | scene | `at` | flash ring at moment of injury |
-| `camera` | scene | `at` (anchor) **or** `target`, `zoom` 1–3, `dur` | in-scene zoom/pan; `{ do: "camera", zoom: 1 }` resets |
+| `camera` | scene | `at` (anchor) **or** `target`, `zoom` 1–4, `dur`, `yaw`, `pitch` (degrees) | in-scene zoom/pan; `{ do: "camera", zoom: 1 }` resets; `yaw: 180` looks from behind |
 | `pain` | scene | `at` | pain marker (pulsing jagged burst) — use for symptom location |
 
 **Medical actions (organ, brain, vessel, airway, valve, skin, implant scenes; drawn by `js/anim/gl/closeup3d.js`)**
@@ -180,8 +180,9 @@ Shared fields: `at` (anchor, or 0–1 along a vessel, airway or nerve; leave out
 | | `embolise` (1.8) | `to` anchor (else the far end) | clot travels from `at` along the centre line, across joined vessels, then lodges |
 | | `dilate` (1.4) | `type`: `"fusiform"` \| `"saccular"` | aneurysm; small arteries in brain scenes default to a berry sac |
 | | `rupture` (1.6) | | split wall and spreading blood; a small brain artery shows its berry sac from the start of the phase |
-| | `dissect` (1.6), `spasm` (0.6), `stent` (1.4) | | false-lumen band; beaded narrowing; mesh that opens a `narrow` at the same `at` |
+| | `dissect` (1.6), `spasm` (0.6), `stent` (1.4) | | false-lumen band (on small arteries also an opened wall with dark blood and a flap; a `narrow` on the same vessel then narrows it without plaque); beaded narrowing; mesh that opens a `narrow` at the same `at` |
 | | `flow` (continuous) | | moving blood cells, slowed or stopped by a narrowing or clot |
+| bone / capsule | `cleft` (1.2, bone) · `sac` (1.6, capsule) | | the back of a vertebral arch stays open in the midline · a translucent sac with neural tissue bulges backwards at `at` (spina bifida; use with camera `yaw`) |
 | organ | `infarct` (1.8), `fibrose` (1.6), `consolidate` (1.6), `oedema` (1.4) | | dusky patch that stops moving; scar (honeycomb in lung); solid lobe; froth in lung, worst at the bases while the lobe stays translucent (treat both lungs alike) |
 | | `collapse` (1.6) | | lobe darkens and shrinks to the hilum, carrying its vessels and airways; a `label` on it follows |
 | | `atrophy`, `dilate`, `hypertrophy` (1.6), `bleed`, `lesion`, `resect` (1.4) | | smaller; larger; thicker; blood; tumour; lifted out and faded (`resect` also works on bone) |
@@ -219,6 +220,20 @@ A `pain` marker whose anchor would float in empty space is moved on to the neare
 ```
 `tissue` ∈ MICRO_TISSUES and every `stage` must be in that tissue's list (any subset, in order).
 Optional `variant` (see MICRO_VARIANTS): `variant: "intra-articular"` for ligament/tendon inside a synovial joint (ACL, PCL, LHB) — the clot is diluted by synovial fluid, a synovial cap forms on each stump and **no bridging scar forms**; use it whenever your captions say the tissue does not heal across the gap. `variant: "generic"` on `fascia` swaps the plantar-fascia labels ("Calcaneus", "Heel fat pad", flexor digitorum brevis, calcaneal spur) for neutral ones ("Bone", "Fat", "Muscle", no spur); use it for any fascia or aponeurosis that is not the plantar fascia (e.g. the abdominal wall in groin pain). Each stage shows a clearly different, labelled microscopic state (e.g. *inflammation*: platelets → neutrophils → macrophages; *proliferation*: fibroblasts laying down disorganised type III collagen + new capillaries; *remodelling*: aligned type I collagen along the line of load). The engine shows the stage name as a small chip.
+
+Neuro and vessel variants (stages in *italics* exist only in the variants named: see `MICRO_VARIANT_STAGES`, checked by the validator):
+
+| Tissue | `variant` | Shows | Use for |
+|---|---|---|---|
+| `nerve` | `immune` | *`immune-attack`*: antibodies and white cells strip the myelin; `axonal-injury`; *`remyelination`* with thin new myelin. No squeezing masses | Guillain-Barré syndrome |
+| `nerve` | `immune-chronic` | the same with repeated damage: layered Schwann cells, lost axons, incomplete repair | CIDP |
+| `nerve` | `inherited` | thin patchy myelin, then slow axon loss from the far end; no immune cells | Charcot-Marie-Tooth disease |
+| `nerve` | `root-contact` | an artery dents the root; bare fibres; *`cross-firing`* sparks jump between fibres (no conduction-block chip) | trigeminal neuralgia |
+| `neurodegeneration` | `intracellular` | inclusions inside neurones, none between cells | Huntington's disease, cerebellar ataxia |
+| `neurodegeneration` | `glial` | tau in neurones and alpha-synuclein in oligodendrocytes | atypical parkinsonism |
+| `artery` | `dissection` | *`wall-tear`* → *`wall-haematoma`* → `thrombosis` → *`embolism`*; no LDL or plaque | cervical artery dissection (also fits an aortic dissection) |
+
+`nerve` without a variant still means outside compression (two masses). Tissue `muscle-nociceptor` (`healthy`, `nociceptor-activation`, `sensitisation`, `recovery`) shows a muscle, its pain endings and the relay neurone: use it for "muscle input", not `trigeminovascular`. A variant may be a whole scene of its own: `variants` in `tissue/*.js`, chip names in `VARIANT_LABELS` (micro/index.js).
 
 ---
 

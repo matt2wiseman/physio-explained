@@ -347,7 +347,7 @@ export default {
       },
       { type: "zoom", label: "Zoom to lower leg", duration: 1.5, to: "calfR", captions: [{ t: 0, text: "Look at the veins that carry blood back up the leg." }] },
       {
-        type: "closeup", label: "Leg veins", duration: 9, scene: "leg-vessels",
+        type: "closeup", label: "Leg veins", duration: 12, scene: "leg-vessels",
         actions: [
           { t: 0, do: "camera", at: "midCalf", zoom: 2.4, dur: 1 },
           { t: 0, do: "fade", target: "calfMuscles", to: 0.1 },
@@ -359,17 +359,17 @@ export default {
           { t: 2, do: "dilate", target: "calfVeins", amount: 0.8 },
           { t: 2, do: "dilate", target: "greatSaphenousVein", amount: 0.9 },
           { t: 2.3, do: "arrow", at: "calfVeinSinus", dir: "down", label: "Leaking valves: backflow" },
-          { t: 4.2, do: "camera", at: "medialMalleolus", zoom: 2.5, dur: 1 },
-          { t: 4.5, do: "swell", target: "skin", amount: 0.6 },
-          { t: 4.7, do: "label", target: "skin", at: "medialMalleolus", text: "Fluid leaks" },
-          { t: 6.4, do: "ulcerate", target: "skin", at: "medialMalleolus", amount: 0.8 },
-          { t: 6.8, do: "label", target: "skin", at: "medialMalleolus", text: "Venous ulcer" }
+          { t: 6.8, do: "camera", at: "medialMalleolus", zoom: 2.5, dur: 1 },
+          { t: 7.3, do: "swell", target: "skin", amount: 0.6 },
+          { t: 7.5, do: "label", target: "skin", at: "medialMalleolus", text: "Fluid leaks" },
+          { t: 9.2, do: "ulcerate", target: "skin", at: "medialMalleolus", amount: 0.8 },
+          { t: 9.6, do: "label", target: "skin", at: "medialMalleolus", text: "Venous ulcer" }
         ],
         captions: [
           { t: 0, text: "Calf muscles squeeze the veins and push blood towards the heart." },
           { t: 2, text: "Leaking valves let blood fall back, so ankle pressure stays high." },
-          { t: 4.5, text: "Fluid and cells leak into the tissues and the skin hardens." },
-          { t: 6.5, text: "An ulcer opens in the weakened skin, often above the inner ankle." }
+          { t: 7, text: "Fluid and cells leak into the tissues and the skin hardens." },
+          { t: 9.2, text: "An ulcer opens in the weakened skin, often above the inner ankle." }
         ]
       },
       {

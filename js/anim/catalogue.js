@@ -114,7 +114,7 @@ export const POSE_PRESETS = {
   "ex-gaze-stability": "Standing, eyes fixed on a thumb held out in front while the head turns", "ex-dix-hallpike": "Head-hanging position on a plinth", "ex-task-reach": "Sitting at a table, reaching for a cup with the right hand", "ex-prone-lie": "Prone lying for a hip flexor stretch", "ex-residual-limb-extension": "Supine hip extension over a towel roll (residual limb)"
 };
 
-export const KITS = ["athlete", "opponent", "older-adult", "child", "worker", "patient", "patient-older"];
+export const KITS = ["athlete", "opponent", "older-adult", "child", "infant", "worker", "patient", "patient-older"];
 export const ENVIRONMENTS = ["plain", "pitch", "court", "track", "gym", "road", "home", "stairs", "snow", "office", "car", "climbing-wall", "dance-studio", "pool", "hospital-ward", "icu", "rehab-gym"];
 export const PROPS = [
   "ball-soccer", "ball-basketball", "ball-rugby", "ball-cricket", "ball-tennis", "ball-volleyball", "racquet", "cricket-bat", "golf-club",
@@ -129,13 +129,13 @@ export const FORCE_DIRS = ["up", "down", "forward", "backward", "medial", "later
 export const GENERIC_ACTIONS = ["highlight", "unhighlight", "pulse", "label", "fade", "show", "hide", "swell", "inflame", "move", "rotate", "reset"];
 export const SCENE_ACTIONS = ["arrow", "impact", "camera", "pain"]; // no target; use `at`
 export const STRUCTURE_TYPES = {
-  bone:      ["fracture", "bruise", "stress", "cleft"],
+  bone:      ["fracture", "bruise", "stress", "cleft", "split"],
   ligament:  ["stretch", "tear", "avulse", "degenerate", "thicken"],
   tendon:    ["stretch", "tear", "avulse", "degenerate", "thicken", "calcify"],
   muscle:    ["contract", "stretch", "strain", "haematoma", "ossify", "atrophy", "spasm"],
   cartilage: ["tear", "compress", "lesion", "degenerate"],
   nerve:     ["compress", "stretch", "irritate", "entrap", "demyelinate", "degenerate", "fire"],
-  vessel:    ["compress", "tear", "occlude", "narrow", "clot", "embolise", "dilate", "rupture", "dissect", "spasm", "stent", "flow"],
+  vessel:    ["compress", "tear", "occlude", "narrow", "clot", "embolise", "dilate", "rupture", "dissect", "spasm", "stent", "flow", "insert"],
   bursa:     ["compress"],
   disc:      ["herniate", "degenerate", "fissure", "compress"],
   capsule:   ["tighten", "stretch", "tear", "sac"],
@@ -144,7 +144,7 @@ export const STRUCTURE_TYPES = {
   space:     ["bleed", "effuse", "pressure", "air"],
   physis:    ["separate", "fracture", "stress"],
   brain:     ["accelerate", "shear", "bruise", "infarct", "bleed", "atrophy", "lesion", "oedema", "wave", "activate"],
-  organ:     ["infarct", "consolidate", "collapse", "fibrose", "atrophy", "bleed", "oedema", "beat", "breathe", "dilate", "hypertrophy", "fibrillate", "lesion", "resect", "recover"],
+  organ:     ["infarct", "consolidate", "collapse", "fibrose", "atrophy", "bleed", "oedema", "beat", "breathe", "dilate", "hypertrophy", "fibrillate", "lesion", "resect", "recover", "cavitate", "clot", "defect"],
   airway:    ["constrict", "plug", "clear", "widen", "collapse", "aspirate"],
   valve:     ["stenose", "leak", "vegetate", "replace"],
   skin:      ["burn", "ulcerate", "incise", "graft", "heal"],
@@ -678,10 +678,10 @@ export const SCENES = {
   "heart-anterior": {
     title: "Heart and great vessels — front view", view: "anterior", side: "midline",
     structures: {
-      leftVentricle: ["organ", "Left ventricle"], rightVentricle: ["organ", "Right ventricle"], leftAtrium: ["organ", "Left atrium"], rightAtrium: ["organ", "Right atrium"], aorta: ["vessel", "Aorta"], pulmonaryTrunk: ["vessel", "Pulmonary trunk"], superiorVenaCava: ["vessel", "Superior vena cava"], inferiorVenaCava: ["vessel", "Inferior vena cava"], leftAnteriorDescending: ["vessel", "Left anterior descending artery"], circumflexArtery: ["vessel", "Circumflex artery"], rightCoronaryArtery: ["vessel", "Right coronary artery"], pericardium: ["space", "Pericardial sac"], sternum: ["bone", "Sternum"]
+      leftVentricle: ["organ", "Left ventricle"], rightVentricle: ["organ", "Right ventricle"], leftAtrium: ["organ", "Left atrium"], rightAtrium: ["organ", "Right atrium"], aorta: ["vessel", "Aorta"], pulmonaryTrunk: ["vessel", "Pulmonary trunk"], superiorVenaCava: ["vessel", "Superior vena cava"], inferiorVenaCava: ["vessel", "Inferior vena cava"], leftAnteriorDescending: ["vessel", "Left anterior descending artery"], circumflexArtery: ["vessel", "Circumflex artery"], rightCoronaryArtery: ["vessel", "Right coronary artery"], pericardium: ["space", "Pericardial sac"], sternum: ["bone", "Sternum"], dividedSternum: ["bone", "Divided breastbone"], sternalWires: ["implant", "Breastbone wires"], bypassGraft: ["vessel", "Bypass graft"]
     },
     anchors: {
-      proximalLAD: "proximal LAD (plaque and clot site)", midRCA: "middle of the right coronary artery", proximalCircumflex: "proximal circumflex", anteriorWall: "anterior wall of the left ventricle", apex: "apex of the heart", inferiorWall: "inferior wall", sinoatrialNode: "sinoatrial node", leftAtrialAppendage: "left atrial appendage (clot site in AF)", aorticRoot: "aortic root", ascendingAorta: "ascending aorta", aorticArch: "aortic arch", rightVentricleApex: "pacing lead tip site", sternumMid: "middle of the sternum (sternotomy)"
+      graftJoin: "where the bypass graft joins the LAD", graftMid: "middle of the bypass graft", proximalLAD: "proximal LAD (plaque and clot site)", midRCA: "middle of the right coronary artery", proximalCircumflex: "proximal circumflex", anteriorWall: "anterior wall of the left ventricle", apex: "apex of the heart", inferiorWall: "inferior wall", sinoatrialNode: "sinoatrial node", leftAtrialAppendage: "left atrial appendage (clot site in AF)", aorticRoot: "aortic root", ascendingAorta: "ascending aorta", aorticArch: "aortic arch", rightVentricleApex: "pacing lead tip site", sternumMid: "middle of the sternum (sternotomy)"
     }
   },
   "heart-chambers": {
@@ -690,7 +690,7 @@ export const SCENES = {
       leftVentricleWall: ["organ", "Left ventricular wall"], rightVentricleWall: ["organ", "Right ventricular wall"], septum: ["organ", "Interventricular septum"], leftAtrium: ["organ", "Left atrium"], rightAtrium: ["organ", "Right atrium"], aorticValve: ["valve", "Aortic valve"], mitralValve: ["valve", "Mitral valve"], tricuspidValve: ["valve", "Tricuspid valve"], pulmonaryValve: ["valve", "Pulmonary valve"], aorta: ["vessel", "Aorta"], pulmonaryTrunk: ["vessel", "Pulmonary trunk"], pulmonaryVeins: ["vessel", "Pulmonary veins"], venaCava: ["vessel", "Vena cavae"], leftVentricleCavity: ["space", "Left ventricular cavity"], rightVentricleCavity: ["space", "Right ventricular cavity"], pacingLead: ["implant", "Pacing lead"]
     },
     anchors: {
-      leftVentricleCentre: "centre of the left ventricle", rightVentricleCentre: "centre of the right ventricle", septumMid: "middle of the septum", atrialSeptum: "atrial septum", ventricularSeptum: "membranous ventricular septum (VSD site)", sinoatrialNode: "sinoatrial node", atrioventricularNode: "atrioventricular node", aorticValveCentre: "aortic valve opening", mitralValveCentre: "mitral valve opening", leftAtrialAppendage: "left atrial appendage", outflowTract: "left ventricular outflow tract"
+      pulmonaryTrunkMid: "pulmonary trunk", rightVentricleFreeWall: "outer wall of the right ventricle", leftVentricleCentre: "centre of the left ventricle", rightVentricleCentre: "centre of the right ventricle", septumMid: "middle of the septum", atrialSeptum: "atrial septum", ventricularSeptum: "membranous ventricular septum (VSD site)", sinoatrialNode: "sinoatrial node", atrioventricularNode: "atrioventricular node", aorticValveCentre: "aortic valve opening", mitralValveCentre: "mitral valve opening", leftAtrialAppendage: "left atrial appendage", outflowTract: "left ventricular outflow tract"
     }
   },
   "heart-long-axis": {
@@ -860,7 +860,7 @@ export const MICRO_TISSUES = {
   "compartment": { title: "Compartment pressure", stages: ["healthy", "swelling", "pressure-rise", "venous-occlusion", "ischaemia", "necrosis", "decompression"] },
   "vestibular": { title: "Otoconia in the semicircular canal", stages: ["healthy", "dislodged", "canal-migration", "head-movement", "endolymph-drag", "repositioned"] },
   // ---- medical tissues (3-D only) ----
-  "artery": { title: "Artery wall and atheroma", stages: ["healthy", "endothelial-injury", "fatty-streak", "plaque", "plaque-rupture", "thrombosis", "downstream-ischaemia", "reperfusion", "stabilised"] },
+  "artery": { title: "Artery wall and atheroma", stages: ["healthy", "endothelial-injury", "fatty-streak", "plaque", "plaque-rupture", "wall-tear", "wall-haematoma", "wall-thickening", "narrowed", "thrombosis", "embolism", "downstream-ischaemia", "reperfusion", "stabilised"] },
   "vein": { title: "Deep vein and valve", stages: ["healthy", "stasis", "thrombus", "propagation", "embolism", "anticoagulated", "recanalised", "valve-failure"] },
   "microcirculation": { title: "Capillary bed", stages: ["healthy", "infection", "cytokine-storm", "capillary-leak", "microthrombi", "hypoperfusion", "recovery", "training-adaptation"] },
   "lymphatic": { title: "Lymphatic vessel and tissue fluid", stages: ["healthy", "obstruction", "protein-rich-oedema", "inflammation", "fibrosis", "decongestion"] },
@@ -887,10 +887,10 @@ export const MICRO_TISSUES = {
 /** Optional micro-phase `variant` values per tissue (passed to the tissue module).
  *  "intra-articular" (ligament/tendon inside a synovial joint, e.g. ACL/PCL): synovial fluid dilutes the clot,
  *  a synovial layer caps each stump, NO bridging scar forms and the stumps retract. */
-export const MICRO_VARIANTS = { nerve: ["immune", "immune-chronic", "inherited", "root-contact"], neurodegeneration: ["intracellular", "glial"], ligament: ["intra-articular"], tendon: ["intra-articular"], fascia: ["generic"], "brain-ischaemia": ["haemorrhage"], "neuromuscular-junction": ["antibody", "botulinum"], "vestibular-hair-cell": ["nerve"] };
+export const MICRO_VARIANTS = { artery: ["dissection", "pulmonary"], nerve: ["immune", "immune-chronic", "inherited", "root-contact"], neurodegeneration: ["intracellular", "glial"], ligament: ["intra-articular"], tendon: ["intra-articular"], fascia: ["generic"], "brain-ischaemia": ["haemorrhage"], "neuromuscular-junction": ["antibody", "botulinum"], "vestibular-hair-cell": ["nerve"] };
 
 /** Stages that exist only inside certain variants (the plain tissue has no picture for them). */
-export const MICRO_VARIANT_STAGES = { nerve: { "immune-attack": ["immune", "immune-chronic"], remyelination: ["immune", "immune-chronic"], "cross-firing": ["root-contact"] } };
+export const MICRO_VARIANT_STAGES = { artery: { "wall-tear": ["dissection"], "wall-haematoma": ["dissection"], embolism: ["dissection"], "wall-thickening": ["pulmonary"], narrowed: ["pulmonary"] }, nerve: { "immune-attack": ["immune", "immune-chronic"], remyelination: ["immune", "immune-chronic"], "cross-firing": ["root-contact"] } };
 
 /** Helper used by the validator and engine. */
 export function listStructureActions(type) {

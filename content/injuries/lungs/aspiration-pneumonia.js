@@ -297,16 +297,16 @@ export default {
     title: "How aspiration leads to pneumonia",
     phases: [
       {
-        type: "moi", label: "Onset", duration: 6.5, view: "anterior", environment: "hospital-ward",
+        type: "moi", label: "Onset", duration: 6.5, view: "lateral", environment: "hospital-ward",
         actors: [{ id: "athlete", kit: "patient-older" }],
         keyframes: [
-          { t: 0, pose: "slump-right" },
-          { t: 2.0, pose: "slump-right", joints: { neck: -12 } },
+          { t: 0, pose: "slump-right", joints: { shoulderL: 16, elbowL: 102 } },
+          { t: 2.0, pose: "slump-right", joints: { shoulderL: 30, elbowL: 128, neck: 4 } },
           { t: 3.0, pose: "cough" },
           { t: 4.2, pose: "slump-right" },
           { t: 6.0, pose: "tripod-sit" }
         ],
-        props: [{ id: "chair", type: "chair" }],
+        props: [{ id: "chair", type: "chair" }, { id: "cup", type: "cup", attach: "handL" }],
         highlights: [{ t: [2.0, 3.6], at: "neck" }, { t: [4, 6.5], at: "chest" }],
         captions: [
           { t: 0, text: "A frail person with a weak side drinks while slumped in the chair." },
