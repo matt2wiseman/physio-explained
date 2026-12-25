@@ -185,7 +185,7 @@ function medState(sc, P, a, s, sp, st, t, age, p, rm) {
   if (T === "space" && d === "air") { s.fluid = { c: [0.022, 0.045, 0.075], a: 0.62 * p * (0.6 + 0.57 * A), k: p, air: 1 }; if (m.lvl) m.lvl = null; return; }
   if (T === "implant") { if (d === "insert") { ev("insert"); return; } if (d === "loosen") { m.loos = p * A; return; } }
   if (T === "skin") {
-    if (d === "burn") { patch(PT.burn, clamp(R * 0.35, 1, 3.5), { x: A, bump: A > 0.3 && A < 0.72 ? 0.10 : A >= 0.72 ? -0.05 : 0.02 }); s.infl = Math.max(s.infl, 0.10 * p); return; }
+    if (d === "burn") { patch(PT.burn, clamp(R * 0.35, 1, 3.5), { x: A, bump: sc.H.id === "skin-layers" && (q.id !== "epidermis" || A >= 0.72) ? 0 : A > 0.3 && A < 0.72 ? 0.10 : A >= 0.72 ? -0.05 : 0.02 }); s.infl = Math.max(s.infl, 0.10 * p); return; }
     if (d === "ulcerate") { const r = a.rad || clamp(R * 0.22, 0.9, 2.4); sp.md.cr = { p: site || front(), r: r * (0.55 + 0.45 * p), A: A * p, k: 1, id: q.id }; const S0 = sc.H.id === "skin-layers"; for (const o of S0 ? Object.values(st).filter((o) => o.q.t === "skin") : [s]) o.m.mp.push({ type: PT.ulcer, p: site || front(), r, k: p, x: S0 ? 0 : A, y: 0, b: S0 ? 0 : -0.22 * A * p, q: [0, 0, 0] }); return; }
     if (d === "incise") { const c = site || front(), h = a.rad || clamp(R * 0.4, 1.2, 5), e0 = a.tp ? c : V.add(c, V.mul(Math.abs(V.dot(sc.W.up, [0, 1, 0])) > 0.5 && sc.H.id === "skin-layers" ? sc.W.right : sc.W.up, h)), e1 = a.tp || V.add(c, V.sub(c, e0)); m.mp.push({ type: PT.incise, p: e0, r: 0.10 + 0.26 * A, k: 1, x: p, y: A, b: 0, q: V.lerp(e0, e1, ease(age / a.dur)) }); return; }
     if (d === "graft") { const c = sp.md.cr; patch(PT.graft, c ? c.r * 1.1 : clamp(R * 0.3, 1, 3.5), { at: site || c?.p, grow: false }); if (c) c.graft = p; return; }
@@ -526,12 +526,24 @@ function prepFrac(sc, s, f, up) {
   const side = V.norm(V.cross(ax, sc.W.toward)); f.ax = ax; f.r = r; f.side = side;
   const M = { transverse: 0, oblique: 1, spiral: 2, comminuted: 3, avulsion: 4, stress: 5, compression: 6, greenstick: 0, "hill-sachs": 7, osteochondral: 4, split: 8, physis: 0, buckle: 6, torus: 6, burst: 6, wedge: 6 }; f.m = M[f.pat] ?? 0;
   f.n = f.m === 1 && !neck ? V.norm(V.add(ax, V.mul(side, 0.85))) : f.m === 8 ? side : ax;
+  if (f.m === 3 && !neck && q.t === "bone") {   // shaft broken into five pieces: both shaft ends and three loose fragments between them
+    const u = proj(q, f.p), c = q.at(u), R = q.smp.map(([x]) => { const d = V.sub(x, c), h = V.dot(d, ax); return Math.abs(h) < 1.2 ? V.len(V.sub(d, V.mul(ax, h))) : 0; }).filter((x) => x > 0).sort((a, b) => a - b), rr = R[R.length >> 1];
+    if (rr > 0.15 && q.L > 9 * rr) {
+      f.m = 9; f.p = c; f.r = rr; f.T = null; const k = f.k, fwd = V.mul(sc.W.toward, 1);
+      if (f.disp) {
+        f.T = rigid(rotM(sc.W.toward, 8 * k), c, V.add(V.mul(side, 0.55 * rr * k), V.mul(ax, -0.45 * rr * k)));
+        const M = (o, a2, deg, d) => { const p0 = V.add(c, V.mul(o, rr * 0.8)); return rigid(rotM(a2, deg * k), p0, V.mul(V.add(V.mul(o, d), V.mul(ax, -0.2)), rr * k)); }, a1 = V.norm(V.add(V.mul(side, 0.9), V.mul(fwd, 0.55))), a3 = V.norm(V.add(V.mul(side, -0.95), V.mul(fwd, 0.45)));
+        f.Tm = [M(a1, V.norm(V.add(fwd, V.mul(ax, 0.4))), 19, 1.0), M(V.mul(fwd, -1), side, 12, 0.5), M(a3, V.norm(V.add(fwd, V.mul(ax, -0.5))), -15, 0.75)];
+      }
+      return;
+    }
+  }
   if (f.m === 4) { f.r = f.apo ? f.apo : f.tend ? Math.min(0.42, q.w * 0.5) : q.w < 1 ? Math.max(0.16, q.w * 0.55) : f.small ? 0.5 : 0.85; f.T = { R: I3, t: V.mul(f.along || V.norm(V.add(sc.W.toward, V.mul(up, 0.5))), (f.apo ? 0.3 : 0.25 + 0.6 * f.r) * f.k) }; }
   else if (neck && f.disp) f.T = f.pat === "physis" ? rigid(rotM(sc.W.toward, -5 * f.k), f.p, V.mul([-0.45, 0.75, 0.55], 1.0 * f.k)) : rigid(rotM(sc.W.toward, -7 * f.k), f.p, V.mul([-0.12, 1, 0], 1.25 * f.k));
   else if (f.disp && ![5, 6, 7].includes(f.m)) f.T = rigid(rotM(sc.W.toward, 9 * f.k * (f.m === 8 ? 0.4 : 1)), f.p, V.add(V.mul(side, 0.42 * r * f.k * (f.pat === "physis" ? 0.7 : 1)), V.mul(ax, (f.m === 3 ? 0.10 : -0.12) * r * f.k + 0.04)));
 }
 /** Same side test as the shader (without the jagged noise): < 0 = moving fragment. */
-function sideOf(f, p) { const d = V.sub(p, f.p); if (f.m === 4) return V.len(d) - f.r; if (f.m === 2) { const h = V.dot(d, f.ax), a = Math.atan2(V.dot(d, V.cross(f.ax, f.side)), V.dot(d, f.side)); return -(h - 1.3 * f.r * Math.sin(a)); } return -V.dot(d, f.n); }
+function sideOf(f, p) { const d = V.sub(p, f.p); if (f.m === 9) return -V.dot(d, f.ax); if (f.m === 4) return V.len(d) - f.r; if (f.m === 2) { const h = V.dot(d, f.ax), a = Math.atan2(V.dot(d, V.cross(f.ax, f.side)), V.dot(d, f.side)); return -(h - 1.3 * f.r * Math.sin(a)); } return -V.dot(d, f.n); }
 
 /* ---- vertebral wedge collapse (scenes baked with weights: header W, vertex attribute 8). k = share of the front height that is lost. */
 const wedgeU = (sc, k) => { const w = sc.wg; return w && k > 0 ? { uWH: [...w.hinge, Math.atan((k * w.H) / w.D)], uWU: [...w.up, 0.55 * k * w.H], uWA: [...w.ant, 0.42 * k] } : { uWH: [0, 0, 0, 0], uWU: [0, 1, 0, 0], uWA: [0, 0, 1, 0] }; };
@@ -558,11 +570,15 @@ vec3 field(vec3 p,float hon,float tm){ if(uTubeOn>.5){ float bw=0.; vec3 ba=p; f
  return r; }
 `;
 const MEDV = "";
+/* skin section: a swollen layer thickens and lifts everything above it as one block, so neighbouring layers, vessels, nerves and hairs stay in contact.
+   Interfaces are height = c + g·exp(-x²/2a² - z²/46) in scene coordinates (same surfaces as build_scenes_neuro.py skin_layers). */
+const LAYER = (() => { const o = -0.78, i = { yb: [-2.0 + o, 2.05, 2.5], yf: [0.35 + o, 0.75, 3.0], fa: [0.48 + o, 0.75, 3.0], yt: [2.10 + o, 0.42, 3.4], yd: [3.42 + o, 0.30, 3.6], ys: [3.78 + o, 0.30, 3.6] }; return { muscle: [i.yb, i.yf, 1.05], fascia: [i.yf, i.fa, 0.13], fat: [i.fa, i.yt, 1.4], dermis: [i.yt, i.yd, 1.2], epidermis: [i.yd, i.ys, 0.36] }; })();
+function layerLift(S) { const A = new Float32Array(16), B = new Float32Array(16); let n = 0; for (const id in LAYER) { const w = S.st[id]?.swell || 0; if (w < 0.004 || n > 3) continue; const [b, t, h] = LAYER[id]; A.set([w * (0.08 + 0.26 * h), ...b], n * 4); B.set([...t, 0], n * 4); n++; } return { uSwA: A, uSwB: B }; }
 const MSHARE = `uniform vec2 uDs; uniform vec3 uDmy; uniform vec2 uDgn;
 float dmPatch(float u,float ul){ if(uDmy.x<=0.) return 0.; float a=smoothstep(uDmy.z,uDmy.z*.7,abs(u-uDmy.y)); return uDmy.x*a*(uDmy.z>.5?smoothstep(.40,.50,vnoise(vec3(ul*.75,3.,1.))):1.); }
 float dsBand(vec2 d){ return uDs.y<=0.?0.:uDs.y*smoothstep(.40,.60,d.x)*smoothstep(uDs.x+.01,uDs.x-.02,d.y); }
 `;
-const MEDVF = MFIELD + MSHARE + `uniform vec4 uDsA,uDsB; uniform vec3 uMdT; uniform float uHon,uVall,uBead,uGlass; uniform int uVn,uMN; uniform vec4 uVe[4],uVa[4],uVk[4],uPaleK,uOrg,uMP[6],uMC[6],uVc; uniform vec3 uAnc,uVx; uniform float uMB[6]; uniform float uVo,uSte,uVs;
+const MEDVF = MFIELD + MSHARE + `uniform vec4 uDsA,uDsB; uniform vec3 uMdT; uniform float uHon,uVall,uBead,uGlass; uniform int uVn,uMN; uniform vec4 uVe[4],uVa[4],uVk[4],uPaleK,uOrg,uMP[6],uMC[6],uVc; uniform vec3 uAnc,uVx; uniform float uMB[6]; uniform float uVo,uSte,uVs; uniform vec4 uSwA[4],uSwB[4];
 vec3 medCol(int k,vec3 c){ return k==18?vec3(.200,.030,.022): k==19?vec3(.36,.145,.135): k==20?vec3(.56,.42,.35): k==21?vec3(.72,.60,.48): k==22?vec3(.27,.050,.030): k==23?vec3(.62,.34,.27): k==24?vec3(.50,.52,.55): k==25?vec3(.74,.78,.76): k==26?vec3(.68,.46,.30): k==27?vec3(.68,.42,.30): k==28?vec3(.70,.36,.30): k==29?vec3(.74,.66,.56): k==30?vec3(.54,.36,.31): k==15?vec3(.66,.41,.30): c; }
 vec3 medical(vec3 p,vec3 nn,float u){ float ul=u*uLen; vGl=uGlass; vPale=dot(aD,uPaleK); vDs=vec2(dot(aD,uDsA),dot(aD,uDsB)); vVl=0.;
  if(uVall!=0.) p+=nn*aR*uVall*(uBead>0.?.72+.38*sin(ul*uBead*2.4):1.);
@@ -575,6 +591,7 @@ vec3 medical(vec3 p,vec3 nn,float u){ float ul=u*uLen; vGl=uGlass; vPale=dot(aD,
   if(uVs>.5){ float f=smoothstep(-.7*R,.6*R,a)*smoothstep(R*1.15,R*.75,l); p+=ro*max(R*.92-l,0.)*.72*uVo*f+uVx*R*.18*uVo*f; }
   else { float sh=1.-uVo,f=smoothstep(-.1*R,.7*R,a)*smoothstep(2.6*R,1.1*R,a); p+=ro*(.16*R*uVo-.30*l*sh)*f-uVx*.34*R*sh*f; }
   p+=nn*uSte*(.04+.12*vnoise(vP*4.))*smoothstep(2.*R,1.*R,abs(a)); vVl=0.; }
+ for(int i=0;i<4;i++) if(uSwA[i].x>0.){ float gz=exp(-p.z*p.z/46.),b=uSwA[i].y+uSwA[i].z*exp(-p.x*p.x/(2.*uSwA[i].w*uSwA[i].w))*gz,t=uSwB[i].x+uSwB[i].y*exp(-p.x*p.x/(2.*uSwB[i].z*uSwB[i].z))*gz; p.y+=uSwA[i].x*clamp((vP.y-b)/(t-b),0.,1.); }
  return field(p,uHon,uTime); }
 `;
 const MEDD = MSHARE + `in float vGl,vPale,vVl; in vec2 vDs; uniform int uMN; uniform vec4 uMP[6],uMC[6],uHole,uTint,uWv,uStain,uCr,uFire; uniform vec3 uMQ[6],uHoleA,uMdR,uMdT,uMdU; uniform vec2 uLvl; uniform vec3 uLvC; uniform float uRev,uCrOn,uCrD,uWvK,uWvOn,uStainK,uSolid,uSte,uAir,uAtrF,uSkin; uniform vec4 uOrg;
@@ -692,6 +709,9 @@ void main(){ vec3 p=aP*uSc,n=aN; vP=p; vU=aU; vQ=aQ/500.; vK=int(aK+.5); vAO=aAO
  gl_Position=uVP*vec4(w,1.); if(k==2||k==3||k==5||k==6||k==7) gl_Position.z-=.0016; if(k==1) gl_Position.z-=.0012; }`;
 const FRAC = `
 uniform vec4 uF0; uniform vec3 uFn; uniform vec3 uFax; uniform vec3 uFs; uniform float uFr; uniform float uFragSide;
+int frid(vec3 p,out float e){ vec3 d=p-uF0.xyz; float h=dot(d,uFax)/uFr,a=atan(dot(d,cross(uFax,uFs)),dot(d,uFs)),n=(vnoise(p*1.7/uFr)-.5)*.7+(vnoise(p*6./uFr)-.5)*.14,t=-1.9-.95*sin(a+.5)+n,b=1.9+1.05*sin(a+2.4)+n; if(h<t){ e=(t-h)*uFr; return 1; } if(h>b){ e=(h-b)*uFr; return 2; }
+ float w=mod(a+h*.42+n*.7+1.75,6.2832); e=min(min(h-t,b-h),min(min(w,6.2832-w),min(abs(w-2.15),abs(w-4.05))))*uFr; return w<2.15?3:w<4.05?4:5; }
+bool fragOut(vec3 p){ float e; return frid(p,e)!=(uFragSide>0.?1:1+int(-uFragSide+.5)); }
 float fsdf(vec3 p){ int m=int(uF0.w+.5); vec3 d=p-uF0.xyz; float j=(vnoise(p*3.4)-.5)*.34*min(uFr,1.2)+(vnoise(p*9.)-.5)*.10*min(uFr,1.2);
  if(m==4) return length(d)-uFr+j; if(m==2){ float h=dot(d,uFax),a=atan(dot(d,cross(uFax,uFs)),dot(d,uFs)); return -(h-1.3*uFr*sin(a))+j*.5; }
  if(m==3) j*=2.2; return -dot(d,uFn)+j; }
@@ -717,7 +737,7 @@ void main(){
  // ---- tears open between fibres
  if(uCut.x>0.){ float uLat=uCutP.w>0.?smoothstep(uCutP.w,uCutP.w*.45,length(vP-uCutP.xyz)):1.; float d=(vU-uCut.y)*uLen; float fr=(vnoise(vec3(vQ*ns*8.,3.))-.5)+(vnoise(vec3(vQ*ns*20.,7.))-.5)*.7; float amp=uCut.z>2.5? clamp(uR*.9,.2,1.) : clamp(uR*.8,.18,1.4); float w= uCut.z>2.5? .08 : (uCut.z>1.5? max(uR*.55,.14)*(uCutP.w>0.?1.5:smoothstep(-.15,.45,vQ.x*ns*.6+.25)) : max(uR*.22,.05)*step(.60,vnoise(vec3(vQ*ns*7.,1.)))); w*=uLat; bool hit=uCut.z>2.5? abs(d)<(.09+amp*.75*(.35+fr))*uCut.x : abs(d+fr*amp*uCut.x)<w*uCut.x; if(hit){ if(uCut.z>2.5||!back) discard; hole=1.; } float near=exp(-abs(d)/clamp(uR*1.1,.25,1.6))*uCut.x*uLat; c=mix(c,vec3(.33,.02,.015),near*.55*step(.35,fib)); }
  // ---- fracture surfaces
- float fe=0.; if(uFrK>0.){ float s=fsdf(vP); if(uFragSide!=0.&&s*uFragSide<0.) discard; int m=int(uF0.w+.5); float lim= m==5? smoothstep(uFr*1.5,uFr*.4,length(vP-uF0.xyz)):1.; if(m==6) lim=0.; fe=(1.-smoothstep(.0,.055+.03*uFr,abs(s)))*uFrK*lim; if(m==3){ vec3 g=vP*1.5/max(uFr,.5); float cr=abs(vnoise(g*1.7)-.5); fe=max(fe,(1.-smoothstep(.0,.03,cr))*smoothstep(uFr*1.5,uFr*.5,length(vP-uF0.xyz))*uFrK); } if(m==6){ float q=abs(dot(vP-uF0.xyz,uFax)+(vnoise(vP*4.)-.5)*.4); fe=(1.-smoothstep(.02,.12,q))*uFrK*.9; } }
+ float fe=0.; if(uFrK>0.){ int m=int(uF0.w+.5); float s; if(m==9){ if(uFragSide!=0.&&fragOut(vP)) discard; frid(vP,s); } else { s=fsdf(vP); if(uFragSide!=0.&&s*uFragSide<0.) discard; } float lim= m==5? smoothstep(uFr*1.5,uFr*.4,length(vP-uF0.xyz)):1.; if(m==6) lim=0.; fe=(1.-smoothstep(.0,.055+.03*uFr,abs(s)))*uFrK*lim; if(m==3){ vec3 g=vP*1.5/max(uFr,.5); float cr=abs(vnoise(g*1.7)-.5); fe=max(fe,(1.-smoothstep(.0,.03,cr))*smoothstep(uFr*1.5,uFr*.5,length(vP-uF0.xyz))*uFrK); } if(m==6){ float q=abs(dot(vP-uF0.xyz,uFax)+(vnoise(vP*4.)-.5)*.4); fe=(1.-smoothstep(.02,.12,q))*uFrK*.9; } }
  if(uCrack.w>0.){ vec3 d=vP-uCrack.xyz; float l=length(d); float s=abs(dot(d,uFax)+(vnoise(vP*6.)-.5)*.22); fe=max(fe,(1.-smoothstep(.012,.05,s))*smoothstep(uR*.95,uR*.5,l)*uCrack.w); }
  #ifdef MED
  if(k>17&&k<31||k==15){ if(back) n=-n; medMat(k,back,ul,ns,fib,n,c,rough,spec,sss,metal); }
@@ -782,7 +802,7 @@ void main(){
 #ifdef MED
  medDiscard(false);
 #endif
- if(uFrK>0.&&uFragSide!=0.&&fsdf(vP)*uFragSide<0.) discard; }`;
+ if(uFrK>0.&&uFragSide!=0.&&(uF0.w>8.5?fragOut(vP):fsdf(vP)*uFragSide<0.)) discard; }`;
 const BVS = `layout(location=0) in vec2 aP; out vec2 vP; void main(){ vP=aP; gl_Position=vec4(aP,.9999,1.); }`;
 const BFS = `in vec2 vP; out vec4 o; uniform float uTime; ${NOISE} void main(){ float d=length(vP*vec2(.8,.9)-vec2(-.1,.15)); vec3 c=mix(vec3(.105,.135,.155),vec3(.018,.026,.034),smoothstep(0.,1.25,d)); c+=.012*fbm(vec3(vP*1.6,uTime*.03)); o=vec4(c+(h31(vec3(gl_FragCoord.xy,1.))-.5)/255.,1.); }`;
 
@@ -819,8 +839,8 @@ function draw(sc, S, cam, t, w, h) {
     const q = s.q, c = s.cut, f = s.frac;
     const nar = clamp(1 - (q.w - 2.5) / 2);   // sheets and cages must not shrink towards their middle
     const gap = c ? (c.g > 2.5 ? clamp(0.12 * q.L, 0.35, 2.2) * (c.av !== undefined ? 1.2 : 1) : 0) : 0;
-    if (s.m) { const mu = medUniforms(sc, S, s, t); mu.uSolid = P.solid ? 1 : 0; P.set(mu); }
-    P.set({ uT0: mat(s.T0), uT1: mat(s.T1), uTF: mat(f?.T || ID), uSc: sc.H.scale, uCL: q.CL, uLen: q.L, uR: q.w, uCut: c ? [c.k, c.s, c.g, gap] : [0, 0, 0, 0], uCutP: c?.P || [0, 0, 0, 0], uShape: [s.str * nar, s.con * nar, (s.atr - s.thick * 0.9) * nar, s.swell + (s.press || 0) * 0.5], uPinch: [s.pinch, s.ps, 0, 0], uBul: s.bul ? [s.bul.k, s.bul.s, 0] : [0, 0, 0], uHer: s.her ? [...s.her.d, s.her.k] : [0, 0, 0, 0], uSq: s.squash || 0, uUp: sc.W.up && q.t === "disc" ? [0, 1, 0] : [0, 1, 0], uCen: q.c, uFragSide: side, uSpasm: s.spasm, uScat: s.scat ? [...s.scat.to, s.scat.k] : [0, 0, 0, 0],
+    if (s.m) { const mu = medUniforms(sc, S, s, t); mu.uSolid = P.solid ? 1 : 0; P.set(mu); P.set((S.lift ??= sc.H.id === "skin-layers" ? layerLift(S) : { uSwA: new Float32Array(16), uSwB: new Float32Array(16) })); }
+    P.set({ uT0: mat(s.T0), uT1: mat(s.T1), uTF: mat((side < -1 ? f.Tm[-side - 2] : f?.T) || ID), uSc: sc.H.scale, uCL: q.CL, uLen: q.L, uR: q.w, uCut: c ? [c.k, c.s, c.g, gap] : [0, 0, 0, 0], uCutP: c?.P || [0, 0, 0, 0], uShape: [s.str * nar, s.con * nar, (s.atr - s.thick * 0.9) * nar, sc.H.id === "skin-layers" ? 0 : s.swell + (s.press || 0) * 0.5], uPinch: [s.pinch, s.ps, 0, 0], uBul: s.bul ? [s.bul.k, s.bul.s, 0] : [0, 0, 0], uHer: s.her ? [...s.her.d, s.her.k] : [0, 0, 0, 0], uSq: s.squash || 0, uUp: sc.W.up && q.t === "disc" ? [0, 1, 0] : [0, 1, 0], uCen: q.c, uFragSide: side, uSpasm: s.spasm, uScat: s.scat ? [...s.scat.to, s.scat.k] : [0, 0, 0, 0],
       uWinOn: S.win && S.win.q !== q ? (P.glass ? 2 : 1) : 0, uFrK: f ? f.k : 0, uF0: f ? [...f.p, f.m] : [0, 0, 0, 0], uFn: f ? f.n : [0, 1, 0], uFax: f ? f.ax : s.crack && sc.H.id === "hip-anterior" && q.id === "femur" ? NECK : s.crack ? V.norm(V.sub(q.at(proj(q, s.crack.p) + 0.05), q.at(proj(q, s.crack.p) - 0.05))) : [0, 1, 0], uFs: f ? f.side : [1, 0, 0], uFr: f ? f.r : 1, ...wedgeU(sc, S.sp.wedge), uWC: sc.wg?.id === q.id && S.sp.wedge ? [s.wcr || 0, s.whl || 0, sc.wg.H, sc.wg.D] : [0, 0, 1, 1] });
     if (depth) return;
     const sp = new Float32Array(24), sc2 = new Float32Array(24); const ls = s.spots.slice(-6); ls.forEach((x, i) => { sp.set([...x.p, x.r], i * 4); sc2.set([...x.c, x.a], i * 4); });
@@ -828,7 +848,7 @@ function draw(sc, S, cam, t, w, h) {
   };
   if (S.sp.md.on) medBind(sc, S);
   const elems = (q) => gl.drawElements(gl.TRIANGLES, q.n, sc.m.itype, q.s * sc.m.isize);
-  const pass = (P, s, depth) => { if (s.frac?.T) { for (const side of [1, -1]) { set(P, s, side, depth); elems(s.q); } } else { set(P, s, 0, depth); elems(s.q); } };
+  const pass = (P, s, depth) => { if (s.frac?.T) { for (const side of s.frac.Tm ? [1, -1, -2, -3, -4] : [1, -1]) { set(P, s, side, depth); elems(s.q); } } else { set(P, s, 0, depth); elems(s.q); } };
   const MD = S.sp.md.on;
   shadowPass(() => { const P = MD ? program("cu-depth-m", "#define MED\n" + VS, "#define MED\n" + FSD).use() : program("cu-depth", VS, FSD).use(); P.set({ uVP: lightM, uTime: t }); if (MD) P.set(S.sp.md.u); gl.bindVertexArray(sc.m.vao); for (const s of all) if (s.op > 0.85 && s.q.t !== "space") pass(P, s, true); });
   beginFrame(w, h); bindShadow(0);

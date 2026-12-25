@@ -409,7 +409,7 @@ function buildMethod(ctx) {
     h("div", { class: "callout callout--warn hm-method__box" },
       h("p", { class: "callout__title" }, icon("shield", { size: "1.1em" }), h("span", { id: "hm-method-h" }, "How this is made")),
       h("p", null,
-        "Content is written by AI agents to a fixed clinical schema, and every reference is retrieved from PubMed and checked by an automated QA pass. It is an education aid, not a substitute for clinical reasoning: have a qualified clinician review anything before it informs patient care."),
+        "Content is written by AI agents to a fixed clinical schema, and references are retrieved from PubMed (a few national guidelines are linked directly) and checked by an automated QA pass. It is an education aid, not a substitute for clinical reasoning: have a qualified clinician review anything before it informs patient care."),
       h("p", null, arrowLink("#about", "Methods, evidence levels and limits"))));
 }
 

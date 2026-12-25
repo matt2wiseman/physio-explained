@@ -88,3 +88,4 @@ The 37 other unwritten musculoskeletal pages are NOT part of this request.
 - Audited: H6. ALL 124 new pages evidence-checked. Left: QA1-3 animation checks, full smoke, scan-render, performance, docs, final push to both branches
 - QA3 done (32 hospital pages). E8 builder: vertebral wedge, comminuted femur, skin layers, tracheostomy tube, bed pivot, anchors
 - QA1 done (44 pages). E9 builder: mitral jet, infant, cavity, lobectomy vessels, aortic wall split, pulmonary artery narrowing, sternotomy/graft. Smoke 269 routes 0 failures at 05:5x UTC 25 Dec (re-run at end)
+- QA2 done (53 pages): all animation page checks complete. E10 builder: nerve demyelination variants, dissection cell view, inclusions, poses. Then: final view, full smoke, scan-render, docs, push both branches
