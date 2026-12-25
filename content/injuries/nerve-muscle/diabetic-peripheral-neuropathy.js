@@ -18,13 +18,13 @@ export default {
     { label: "Key danger", value: "Unfelt injury leading to foot ulcer, infection and amputation" },
     { label: "Exercise", value: "Weight-bearing activity can be built up after foot assessment, footwear and education" }
   ],
-  overview: "Diabetic peripheral neuropathy (DPN) is usually a distal symmetric polyneuropathy: the longest sensory fibres fail first, so symptoms begin in the toes and feet and later reach the hands [r1]. It accounts for about 75% of the diabetic neuropathies, and up to half of people with it may have no symptoms [r1]. It eventually affects nearly half of adults with diabetes [r2].\n\nThere is no treatment shown to restore lost sensation, so care centres on glucose and vascular risk factors, pain management, foot protection, balance and fitness [r1]. The physiotherapist's safety job is wider than the feet: autonomic neuropathy can blunt the warning signs of hypoglycaemia and of cardiac ischaemia and can upset heart rate and blood pressure responses [r1,r12].",
+  overview: "Diabetic peripheral neuropathy (DPN) is usually a distal symmetric polyneuropathy: the longest sensory fibres fail first, so symptoms begin in the toes and feet and later reach the hands [r1]. It accounts for about 75% of the diabetic neuropathies, and up to half of people with it may have no symptoms [r1]. It eventually affects nearly half of adults with diabetes [r2].\n\nThere is no treatment shown to restore lost sensation, so care centres on glucose and vascular risk factors, pain management, foot protection, balance and fitness [r1]. The physiotherapist's safety job is wider than the feet: autonomic neuropathy can blunt the warning signs of hypoglycaemia and of cardiac ischaemia and can upset heart rate and blood pressure responses [r1,r3].",
 
   epidemiology: {
     text: "Published prevalence among adults with diabetes ranges from 6% to 51%, depending on age, diabetes duration, glucose control and diabetes type [r2]. It may already be present in at least 10–15% of people newly diagnosed with type 2 diabetes, rising to 50% after 10 years [r1]. It is also reported in 10–30% of people with impaired glucose tolerance or metabolic syndrome [r1].",
     riskFactors: {
       intrinsic: ["Longer duration of diabetes [r2]", "Older age [r2]", "Type of diabetes [r2]"],
-      extrinsic: ["Poor glucose control (modifiable) [r2,r3]", "Vascular risk factors such as hypertension, dyslipidaemia and obesity (modifiable) [r1]", "Smoking (modifiable; clinical convention)"]
+      extrinsic: ["Poor glucose control (modifiable) [r2,r4]", "Vascular risk factors such as hypertension, dyslipidaemia and obesity (modifiable) [r1]", "Smoking (modifiable; clinical convention)"]
     }
   },
 
@@ -58,7 +58,7 @@ export default {
   },
 
   pathophysiology: {
-    tissueDamage: "High glucose and disordered lipid metabolism, together with impaired microvascular supply, produce oxidative and inflammatory stress in neurones and Schwann cells, with progressive loss of nerve fibres, longest first [r1].\n\nLoss of axons is slow to reverse. Glucose control mainly prevents or delays damage: in type 1 diabetes intensive control markedly lowers the risk of neuropathy, while in type 2 diabetes the effect is smaller, and intensive control raises the risk of severe hypoglycaemia [r3].",
+    tissueDamage: "High glucose and disordered lipid metabolism, together with impaired microvascular supply, produce oxidative and inflammatory stress in neurones and Schwann cells, with progressive loss of nerve fibres, longest first [r1].\n\nLoss of axons is slow to reverse. Glucose control mainly prevents or delays damage: in type 1 diabetes intensive control markedly lowers the risk of neuropathy, while in type 2 diabetes the effect is smaller, and intensive control raises the risk of severe hypoglycaemia [r4].",
     structures: [
       { name: "Distal axons", effect: "Length-dependent degeneration with sensory loss [r1]." },
       { name: "Myelin and Schwann cells", effect: "Secondary dysfunction and slowed conduction." },
@@ -68,7 +68,7 @@ export default {
     muscles: [
       { name: "Intrinsic foot muscles", effect: "Wasting and weakness with clawed toes and higher forefoot pressure (clinical convention)." },
       { name: "Ankle dorsiflexors and plantarflexors", effect: "Later weakness that adds to imbalance [r1]." },
-      { name: "Ankle and toe joint tissues", effect: "Stiffness; combined exercise programmes can gain some ankle range [r14]." }
+      { name: "Ankle and toe joint tissues", effect: "Stiffness; combined exercise programmes can gain some ankle range [r5]." }
     ],
     cellular: [
       { phase: "Metabolic stress", timing: "Years, often before symptoms", description: "Glucose and lipid overload stress neurones, Schwann cells and small vessels [r1]." },
@@ -77,11 +77,11 @@ export default {
       { phase: "Fibre drop-out", timing: "Late", description: "Widespread distal axon loss with limited regrowth." }
     ],
     systems: [
-      { system: "Nervous", effect: "Sensory ataxia, neuropathic pain, disturbed sleep and mood [r1,r7]." },
-      { system: "Cardiovascular", effect: "Cardiovascular autonomic neuropathy is linked to mortality, arrhythmia and silent ischaemia [r1,r13]." },
+      { system: "Nervous", effect: "Sensory ataxia, neuropathic pain, disturbed sleep and mood [r1,r6]." },
+      { system: "Cardiovascular", effect: "Cardiovascular autonomic neuropathy is linked to mortality, arrhythmia and silent ischaemia [r1,r7]." },
       { system: "Metabolic", effect: "Impaired awareness of hypoglycaemia in autonomic neuropathy [r1]." },
       { system: "Skin and musculoskeletal", effect: "Ulceration, infection and, less often, Charcot neuro-osteoarthropathy." },
-      { system: "Psychological", effect: "Fear of falling and reduced activity [r10]." }
+      { system: "Psychological", effect: "Fear of falling and reduced activity [r8]." }
     ]
   },
 
@@ -119,21 +119,21 @@ export default {
     subjective: [
       "Diabetes type, duration, recent HbA1c, medicines (insulin or sulfonylureas raise hypoglycaemia risk).",
       "Hypoglycaemia: frequency, awareness and usual treatment.",
-      "Previous ulcer, amputation, Charcot foot, vascular or kidney disease, eye disease and recent eye treatment [r12].",
+      "Previous ulcer, amputation, Charcot foot, vascular or kidney disease, eye disease and recent eye treatment [r3].",
       "Chest symptoms, unexplained breathlessness, palpitations, faintness on standing.",
       "Falls, near falls, pain, sleep, footwear and who checks the feet.",
       "B12 status, alcohol and other causes of neuropathy, especially if the pattern is atypical (clinical convention)."
     ],
     observation: ["Remove shoes and socks at the first visit and whenever load changes: ulcers, blisters, redness, callus, deformity, nail problems.", "Wear pattern and objects inside shoes.", "Gait, turning and reliance on vision."],
     palpation: ["Skin temperature side to side; a hot swollen foot needs urgent review for Charcot foot or infection.", "Dorsalis pedis and posterior tibial pulses and capillary refill."],
-    rangeOfMotion: ["Ankle dorsiflexion, subtalar and first metatarsophalangeal extension, which affect forefoot pressure [r14]."],
+    rangeOfMotion: ["Ankle dorsiflexion, subtalar and first metatarsophalangeal extension, which affect forefoot pressure [r5]."],
     strength: ["Toe flexors and extensors, ankle and hip muscle strength.", "Sit-to-stand repetitions as a functional strength measure."],
     neuro: ["Temperature or pinprick (small fibre) and 128 Hz tuning fork vibration (large fibre) [r1].", "10 g monofilament, ankle reflexes and joint position sense [r1].", "Lying and standing blood pressure and heart rate [r1]."],
     functional: ["Single-leg stance eyes open and closed.", "Timed Up and Go, 10 m walk and Berg Balance Scale.", "6-minute walk test once feet and heart are cleared."],
     specialTests: [
-      { name: "10 g monofilament", purpose: "Detect loss of protective sensation and screen for neuropathy", procedure: "Eyes closed; apply to plantar sites until the filament bends. Test the sites your foot protocol specifies, such as the hallux and first, third and fifth metatarsal heads [r1].", positive: "Sites not felt; a common research cut-off is five or more wrong of eight trials at the great toe [r4].", sensitivity: "0.53 pooled against nerve conduction studies (95% CI 0.32–0.74) [r5]", specificity: "0.88 (95% CI 0.78–0.94) [r5]", refs: ["r1", "r4", "r5"] },
-      { name: "128 Hz tuning fork (on–off method)", purpose: "Large-fibre sensation", procedure: "Apply to the bony dorsum of the great toe; the person reports when vibration starts and when it is stopped.", positive: "Five or more wrong of eight trials [r4].", lrPositive: "26.6 [r4]", lrNegative: "0.33 [r4]", refs: ["r4"] },
-      { name: "Superficial pain (pinprick)", purpose: "Small-fibre sensation", procedure: "Neurotip on the dorsum of the great toe, sharp versus dull, eyes closed.", positive: "Five or more wrong of eight trials [r4].", lrPositive: "9.2 [r4]", lrNegative: "0.50 [r4]", refs: ["r4"] },
+      { name: "10 g monofilament", purpose: "Detect loss of protective sensation and screen for neuropathy", procedure: "Eyes closed; apply to plantar sites until the filament bends. Test the sites your foot protocol specifies, such as the hallux and first, third and fifth metatarsal heads [r1].", positive: "Sites not felt; a common research cut-off is five or more wrong of eight trials at the great toe [r9].", sensitivity: "0.53 pooled against nerve conduction studies (95% CI 0.32–0.74) [r10]", specificity: "0.88 (95% CI 0.78–0.94) [r10]", refs: ["r1", "r9", "r10"] },
+      { name: "128 Hz tuning fork (on–off method)", purpose: "Large-fibre sensation", procedure: "Apply to the bony dorsum of the great toe; the person reports when vibration starts and when it is stopped.", positive: "Five or more wrong of eight trials [r9].", lrPositive: "26.6 [r9]", lrNegative: "0.33 [r9]", refs: ["r9"] },
+      { name: "Superficial pain (pinprick)", purpose: "Small-fibre sensation", procedure: "Neurotip on the dorsum of the great toe, sharp versus dull, eyes closed.", positive: "Five or more wrong of eight trials [r9].", lrPositive: "9.2 [r9]", lrNegative: "0.50 [r9]", refs: ["r9"] },
       { name: "Lying and standing blood pressure", purpose: "Orthostatic hypotension from autonomic neuropathy", procedure: "Measure after rest lying down and again after standing.", positive: "Fall of more than 20 mmHg systolic or 10 mmHg diastolic without an adequate heart rate rise [r1].", refs: ["r1"] }
     ],
     clinicalRules: [
@@ -141,8 +141,8 @@ export default {
     ],
     outcomeMeasures: [
       { name: "Michigan Neuropathy Screening Instrument", use: "Symptoms and foot examination score." },
-      { name: "Falls Efficacy Scale – International", use: "Fear of falling [r10]." },
-      { name: "Berg Balance Scale and Timed Up and Go", use: "Balance and mobility change [r8,r9]." },
+      { name: "Falls Efficacy Scale – International", use: "Fear of falling [r8]." },
+      { name: "Berg Balance Scale and Timed Up and Go", use: "Balance and mobility change [r11,r12]." },
       { name: "Numeric pain rating and sleep diary", use: "Painful neuropathy." }
     ],
     imaging: [
@@ -171,26 +171,26 @@ export default {
   ],
 
   management: {
-    principles: "Look after the whole person: glucose and vascular risk, pain and sleep, feet, balance and fitness. Keep people moving, with protection matched to their foot risk, rather than advising rest because sensation is reduced [r6,r11].",
+    principles: "Look after the whole person: glucose and vascular risk, pain and sleep, feet, balance and fitness. Keep people moving, with protection matched to their foot risk, rather than advising rest because sensation is reduced [r13,r14].",
     medical: [
-      { name: "Glucose control", description: "Prevents neuropathy clearly in type 1 diabetes and to a smaller degree in type 2; severe hypoglycaemia increases with intensive targets, so targets are individual [r3].", evidence: "strong", recommendation: "recommended", refs: ["r3", "r1"] },
-      { name: "Medicines for painful neuropathy", description: "Tricyclics, serotonin–noradrenaline reuptake inhibitors, gabapentinoids or sodium channel blockers, with a switch of class if ineffective or poorly tolerated [r7]. Physio note: sedation and dizziness can raise falls risk [r1].", evidence: "moderate", recommendation: "recommended", refs: ["r7", "r1"] },
-      { name: "Opioids for neuropathic pain", description: "The AAN guideline advises against them [r7].", evidence: "moderate", recommendation: "not-recommended", refs: ["r7"] },
-      { name: "Integrated foot care and therapeutic footwear", description: "Screening, treatment of pre-ulcer lesions and fitted footwear for moderate to high risk feet [r6].", evidence: "moderate", recommendation: "recommended", refs: ["r6"] },
-      { name: "Nerve decompression to prevent foot ulcers", description: "The IWGDF suggests not using it [r6].", evidence: "limited", recommendation: "not-recommended", refs: ["r6"] }
+      { name: "Glucose control", description: "Prevents neuropathy clearly in type 1 diabetes and to a smaller degree in type 2; severe hypoglycaemia increases with intensive targets, so targets are individual [r4].", evidence: "strong", recommendation: "recommended", refs: ["r4", "r1"] },
+      { name: "Medicines for painful neuropathy", description: "Tricyclics, serotonin–noradrenaline reuptake inhibitors, gabapentinoids or sodium channel blockers, with a switch of class if ineffective or poorly tolerated [r6]. Physio note: sedation and dizziness can raise falls risk [r1].", evidence: "moderate", recommendation: "recommended", refs: ["r6", "r1"] },
+      { name: "Opioids for neuropathic pain", description: "The AAN guideline advises against them [r6].", evidence: "moderate", recommendation: "not-recommended", refs: ["r6"] },
+      { name: "Integrated foot care and therapeutic footwear", description: "Screening, treatment of pre-ulcer lesions and fitted footwear for moderate to high risk feet [r13].", evidence: "moderate", recommendation: "recommended", refs: ["r13"] },
+      { name: "Nerve decompression to prevent foot ulcers", description: "The IWGDF suggests not using it [r13].", evidence: "limited", recommendation: "not-recommended", refs: ["r13"] }
     ],
     physio: [
-      { name: "Balance and sensorimotor training", description: "Improves balance measures and mobility tests [r8,r9]. Trial evidence has not yet shown that falls themselves are reduced [r10].", evidence: "moderate", recommendation: "recommended", refs: ["r8", "r9", "r10"] },
-      { name: "Combined aerobic and resistance training", description: "A combination of endurance and sensorimotor training is favoured in a meta-analysis [r8]; adults with type 2 diabetes are advised to do both aerobic and resistance exercise [r12].", evidence: "moderate", recommendation: "recommended", refs: ["r8", "r12"] },
-      { name: "Graded weight-bearing activity and walking", description: "In a 12-month trial of 79 people, promoting weight-bearing activity did not significantly increase foot ulcers [r11]. The IWGDF advises that an extra 1000 steps a day is likely safe for ulcer risk [r6].", evidence: "moderate", recommendation: "recommended", refs: ["r11", "r6"] },
-      { name: "Foot and ankle exercise programme", description: "Consider a supervised programme in low to moderate risk feet to reduce ulcer risk factors [r6]. It can gain ankle range [r14]; do not rely on it alone to prevent falls [r9].", evidence: "limited", recommendation: "consider", refs: ["r6", "r14", "r9"] },
-      { name: "Foot education and self-inspection", description: "Daily checks, never walking without suitable protection, and early reporting of lesions [r6].", evidence: "limited", recommendation: "recommended", refs: ["r6"] },
+      { name: "Balance and sensorimotor training", description: "Improves balance measures and mobility tests [r11,r12]. Trial evidence has not yet shown that falls themselves are reduced [r8].", evidence: "moderate", recommendation: "recommended", refs: ["r11", "r12", "r8"] },
+      { name: "Combined aerobic and resistance training", description: "A combination of endurance and sensorimotor training is favoured in a meta-analysis [r11]; adults with type 2 diabetes are advised to do both aerobic and resistance exercise [r3].", evidence: "moderate", recommendation: "recommended", refs: ["r11", "r3"] },
+      { name: "Graded weight-bearing activity and walking", description: "In a 12-month trial of 79 people, promoting weight-bearing activity did not significantly increase foot ulcers [r14]. The IWGDF advises that an extra 1000 steps a day is likely safe for ulcer risk [r13].", evidence: "moderate", recommendation: "recommended", refs: ["r14", "r13"] },
+      { name: "Foot and ankle exercise programme", description: "Consider a supervised programme in low to moderate risk feet to reduce ulcer risk factors [r13]. It can gain ankle range [r5]; do not rely on it alone to prevent falls [r12].", evidence: "limited", recommendation: "consider", refs: ["r13", "r5", "r12"] },
+      { name: "Foot education and self-inspection", description: "Daily checks, never walking without suitable protection, and early reporting of lesions [r13].", evidence: "limited", recommendation: "recommended", refs: ["r13"] },
       { name: "Walking aids, home safety and lighting", description: "Reduce reliance on failing foot sensation.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Hot packs, hot foot soaks or unsupervised heat on insensate feet", description: "Burns may not be felt; avoid (clinical convention).", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
     ],
     education: [
       "Check both feet every day; use a mirror or ask someone to help.",
-      "Do not walk barefoot, and check inside shoes before putting them on [r6].",
+      "Do not walk barefoot, and check inside shoes before putting them on [r13].",
       "Staying active is good for you; add steps gradually and look at your feet afterwards.",
       "Know your signs of low glucose and carry fast-acting carbohydrate if you use insulin or sulfonylureas.",
       "Numb feet can still be injured even when nothing hurts."
@@ -223,7 +223,7 @@ export default {
           { name: "Reaching and weight shifting", dosage: "2 × 10 each direction", figure: { pose: "ex-reach-forward", view: "lateral" } },
           { name: "Calf raises with support", dosage: "2–3 × 8–12, only with intact skin and suitable shoes", figure: { pose: "ex-calf-raise", view: "lateral" } },
           { name: "Step-ups", dosage: "2 × 8 each leg, rail available", figure: { pose: "ex-step-up", view: "lateral", props: ["step"] } },
-          { name: "Walking programme", dosage: "Short bouts, adding up to about 1000 extra steps a day as skin allows [r6]", figure: { pose: "walk-heel-strike", view: "lateral" } }
+          { name: "Walking programme", dosage: "Short bouts, adding up to about 1000 extra steps a day as skin allows [r13]", figure: { pose: "walk-heel-strike", view: "lateral" } }
         ],
         progressionCriteria: ["Balance tests improving", "No new skin lesions", "Walking increases tolerated"]
       },
@@ -231,9 +231,9 @@ export default {
         name: "Fitness and long-term activity",
         timeframe: "Week 12 onwards",
         goals: ["Meet activity guidance as able", "Self-managed foot and exercise routine"],
-        precautions: ["Low-impact options if foot risk is high; limit activities likely to cause foot trauma [r12]", "No swimming or aquatic exercise with an unhealed plantar ulcer [r12]"],
+        precautions: ["Low-impact options if foot risk is high; limit activities likely to cause foot trauma [r3]", "No swimming or aquatic exercise with an unhealed plantar ulcer [r3]"],
         exercises: [
-          { name: "Aerobic exercise (cycle, walk or swim)", dosage: "Build toward 150–300 minutes a week of moderate activity, on 3–7 days with no more than 2 days off in a row, as able [r12]", figure: { pose: "ex-static-cycle", view: "lateral", props: ["static-cycle"] } },
+          { name: "Aerobic exercise (cycle, walk or swim)", dosage: "Build toward 150–300 minutes a week of moderate activity, on 3–7 days with no more than 2 days off in a row, as able [r3]", figure: { pose: "ex-static-cycle", view: "lateral", props: ["static-cycle"] } },
           { name: "Resistance programme", dosage: "2–3 non-consecutive days a week, 8–12 reps for major muscle groups", figure: { pose: "ex-row", view: "lateral", props: ["resistance-band"] } },
           { name: "Obstacle and dual-task walking", dosage: "10 minutes, 2 days a week", figure: { pose: "ex-step-over", view: "lateral" } }
         ],
@@ -243,15 +243,15 @@ export default {
   },
 
   returnToSport: {
-    criteria: ["Feet intact with suitable footwear", "Heart symptoms assessed; medical clearance where autonomic neuropathy or vascular disease is present [r12]", "Glucose plan for activity", "Balance adequate for the chosen activity"],
+    criteria: ["Feet intact with suitable footwear", "Heart symptoms assessed; medical clearance where autonomic neuropathy or vascular disease is present [r3]", "Glucose plan for activity", "Balance adequate for the chosen activity"],
     tests: ["Foot inspection", "Single-leg stance", "6-minute walk test"]
   },
-  prognosis: "Usually slowly progressive. Prevention and slowing through risk-factor control matter most, especially early [r1,r3]. Loss of protective sensation carries a lasting risk of ulcer and amputation [r2].",
-  prevention: ["Individualised glucose control [r3]", "Lifestyle change and management of vascular risk factors [r1]", "Screening at least yearly to find loss of protective sensation early [r1,r6]"],
+  prognosis: "Usually slowly progressive. Prevention and slowing through risk-factor control matter most, especially early [r1,r4]. Loss of protective sensation carries a lasting risk of ulcer and amputation [r2].",
+  prevention: ["Individualised glucose control [r4]", "Lifestyle change and management of vascular risk factors [r1]", "Screening at least yearly to find loss of protective sensation early [r1,r13]"],
   clinicalPearls: [
-    "A normal monofilament does not exclude neuropathy [r5]; add vibration and pinprick or temperature.",
+    "A normal monofilament does not exclude neuropathy [r10]; add vibration and pinprick or temperature.",
     "Take the shoes off: the person may not know there is an ulcer.",
-    "In autonomic neuropathy heart rate may be high at rest and blunted at peak, so use rating of perceived exertion [r12].",
+    "In autonomic neuropathy heart rate may be high at rest and blunted at peak, so use rating of perceived exertion [r3].",
     "New unsteadiness is not automatically neuropathy: check reflexes, hands, eyes, medicines and blood pressure."
   ],
   related: ["diabetic-foot-disease", "type-2-diabetes", "peripheral-arterial-disease", "orthostatic-hypotension", "frailty-falls"],
@@ -260,21 +260,21 @@ export default {
     beforeTreatment: [
       "Inspect both feet and footwear: ulcer, blister, hot swollen area or new deformity.",
       "Glucose and recent hypoglycaemia; ask when insulin or sulfonylurea was taken and whether carbohydrate is at hand.",
-      "Screen for autonomic neuropathy and vascular disease; the ACSM advises medical pre-exercise screening where these are known or suspected [r12].",
+      "Screen for autonomic neuropathy and vascular disease; the ACSM advises medical pre-exercise screening where these are known or suspected [r3].",
       "Lying and standing blood pressure and resting heart rate if dizzy or autonomic neuropathy is suspected [r1].",
-      "Eye status: ask about proliferative retinopathy or recent laser treatment [r12]."
+      "Eye status: ask about proliferative retinopathy or recent laser treatment [r3]."
     ],
     stopCriteria: [
-      "Glucose above 13.9 mmol/L with moderate or high ketones: do not start exercise and contact the medical team [r12]. Above 16.7 mmol/L without excess ketones: proceed only with caution, hydrated and feeling well [r12].",
+      "Glucose above 13.9 mmol/L with moderate or high ketones: do not start exercise and contact the medical team [r3]. Above 16.7 mmol/L without excess ketones: proceed only with caution, hydrated and feeling well [r3].",
       "Glucose below 4 mmol/L or symptoms of hypoglycaemia: stop and treat (clinical convention; follow local policy). Insulin users starting below about 5 mmol/L should take carbohydrate first (clinical convention).",
       "Chest pain, unexplained breathlessness, sweating, nausea, faintness or new palpitations: stop and call for emergency help (clinical convention; follow local policy).",
       "Symptomatic fall in blood pressure on standing: sit or lie down and escalate if it persists (clinical convention).",
       "New blister, redness or broken skin: stop loading that foot and arrange foot review (clinical convention)."
     ],
     precautions: [
-      "Unstable or untreated proliferative retinopathy or recent panretinal photocoagulation is a contraindication to exercise; with severe retinopathy avoid breath-holding and heavy lifting [r12].",
+      "Unstable or untreated proliferative retinopathy or recent panretinal photocoagulation is a contraindication to exercise; with severe retinopathy avoid breath-holding and heavy lifting [r3].",
       "Insensate feet: no heat or ice on the feet, and no barefoot exercise (clinical convention).",
-      "Autonomic neuropathy: expect blunted heart rate, abnormal blood pressure responses, poor temperature control and more hypoglycaemia [r12].",
+      "Autonomic neuropathy: expect blunted heart rate, abnormal blood pressure responses, poor temperature control and more hypoglycaemia [r3].",
       "Guard balance exercises with a rail or bench."
     ]
   },
@@ -282,18 +282,18 @@ export default {
   references: [
     { id: "r1", citation: "Pop-Busui R, Boulton AJ, Feldman EL, et al. Diabetic Neuropathy: A Position Statement by the American Diabetes Association. Diabetes Care. 2017;40(1):136-154.", pmid: "27999003", doi: "10.2337/dc16-2042", type: "consensus-statement", year: 2017 },
     { id: "r2", citation: "Hicks CW, Selvin E. Epidemiology of Peripheral Neuropathy and Lower Extremity Disease in Diabetes. Curr Diab Rep. 2019;19(10):86.", pmid: "31456118", doi: "10.1007/s11892-019-1212-8", type: "narrative-review", year: 2019 },
-    { id: "r3", citation: "Callaghan BC, Little AA, Feldman EL, et al. Enhanced glucose control for preventing and treating diabetic neuropathy. Cochrane Database Syst Rev. 2012;2012(6):CD007543.", pmid: "22696371", doi: "10.1002/14651858.CD007543.pub2", type: "systematic-review", year: 2012 },
-    { id: "r4", citation: "Perkins BA, Olaleye D, Zinman B, et al. Simple screening tests for peripheral neuropathy in the diabetes clinic. Diabetes Care. 2001;24(2):250-6.", pmid: "11213874", doi: "10.2337/diacare.24.2.250", type: "diagnostic-accuracy", year: 2001 },
-    { id: "r5", citation: "Wang F, Zhang J, Yu J, et al. Diagnostic Accuracy of Monofilament Tests for Detecting Diabetic Peripheral Neuropathy: A Systematic Review and Meta-Analysis. J Diabetes Res. 2017;2017:8787261.", pmid: "29119118", doi: "10.1155/2017/8787261", type: "meta-analysis", year: 2017 },
-    { id: "r6", citation: "Bus SA, Sacco ICN, Monteiro-Soares M, et al. Guidelines on the prevention of foot ulcers in persons with diabetes (IWGDF 2023 update). Diabetes Metab Res Rev. 2024;40(3):e3651.", pmid: "37302121", doi: "10.1002/dmrr.3651", type: "clinical-practice-guideline", year: 2024 },
-    { id: "r7", citation: "Price R, Smith D, Franklin G, et al. Oral and Topical Treatment of Painful Diabetic Polyneuropathy: Practice Guideline Update Summary: Report of the AAN Guideline Subcommittee. Neurology. 2022;98(1):31-43.", pmid: "34965987", doi: "10.1212/WNL.0000000000013038", type: "clinical-practice-guideline", year: 2022 },
-    { id: "r8", citation: "Streckmann F, Balke M, Cavaletti G, et al. Exercise and Neuropathy: Systematic Review with Meta-Analysis. Sports Med. 2022;52(5):1043-1065.", pmid: "34964950", doi: "10.1007/s40279-021-01596-6", type: "meta-analysis", year: 2022 },
-    { id: "r9", citation: "Wang D, Pang X, Shen P, et al. Effectiveness of various exercise types in reducing fall risk among older adults with diabetic peripheral neuropathy: A systematic review and meta-analysis. J Exerc Sci Fit. 2025;23(3):157-166.", pmid: "40242133", doi: "10.1016/j.jesf.2025.03.005", type: "meta-analysis", year: 2025 },
-    { id: "r10", citation: "de Oliveira Lima RA, Piemonte GA, Nogueira CR, et al. Efficacy of exercise on balance, fear of falling, and risk of falls in patients with diabetic peripheral neuropathy: a systematic review and meta-analysis. Arch Endocrinol Metab. 2021;65(2):198-211.", pmid: "33905633", doi: "10.20945/2359-3997000000337", type: "meta-analysis", year: 2021 },
-    { id: "r11", citation: "Lemaster JW, Mueller MJ, Reiber GE, et al. Effect of weight-bearing activity on foot ulcer incidence in people with diabetic peripheral neuropathy: feet first randomized controlled trial. Phys Ther. 2008;88(11):1385-98.", pmid: "18801859", doi: "10.2522/ptj.20080019", type: "rct", year: 2008 },
-    { id: "r12", citation: "Kanaley JA, Colberg SR, Corcoran MH, et al. Exercise/Physical Activity in Individuals with Type 2 Diabetes: A Consensus Statement from the American College of Sports Medicine. Med Sci Sports Exerc. 2022;54(2):353-368.", pmid: "35029593", doi: "10.1249/MSS.0000000000002800", type: "consensus-statement", year: 2022 },
-    { id: "r13", citation: "Spallone V, Ziegler D, Freeman R, et al. Cardiovascular autonomic neuropathy in diabetes: clinical impact, assessment, diagnosis, and management. Diabetes Metab Res Rev. 2011;27(7):639-53.", pmid: "21695768", doi: "10.1002/dmrr.1239", type: "consensus-statement", year: 2011 },
-    { id: "r14", citation: "Lepesis V, Marsden J, Rickard A, et al. Systematic review and meta-analysis of the effects of foot and ankle physical therapy, including mobilisations and exercises, in people with diabetic peripheral neuropathy on range of motion, peak plantar pressures and balance. Diabetes Metab Res Rev. 2023;39(8):e3692.", pmid: "37431167", doi: "10.1002/dmrr.3692", type: "meta-analysis", year: 2023 }
+    { id: "r3", citation: "Kanaley JA, Colberg SR, Corcoran MH, et al. Exercise/Physical Activity in Individuals with Type 2 Diabetes: A Consensus Statement from the American College of Sports Medicine. Med Sci Sports Exerc. 2022;54(2):353-368.", pmid: "35029593", doi: "10.1249/MSS.0000000000002800", type: "consensus-statement", year: 2022 },
+    { id: "r4", citation: "Callaghan BC, Little AA, Feldman EL, et al. Enhanced glucose control for preventing and treating diabetic neuropathy. Cochrane Database Syst Rev. 2012;2012(6):CD007543.", pmid: "22696371", doi: "10.1002/14651858.CD007543.pub2", type: "systematic-review", year: 2012 },
+    { id: "r5", citation: "Lepesis V, Marsden J, Rickard A, et al. Systematic review and meta-analysis of the effects of foot and ankle physical therapy, including mobilisations and exercises, in people with diabetic peripheral neuropathy on range of motion, peak plantar pressures and balance. Diabetes Metab Res Rev. 2023;39(8):e3692.", pmid: "37431167", doi: "10.1002/dmrr.3692", type: "meta-analysis", year: 2023 },
+    { id: "r6", citation: "Price R, Smith D, Franklin G, et al. Oral and Topical Treatment of Painful Diabetic Polyneuropathy: Practice Guideline Update Summary: Report of the AAN Guideline Subcommittee. Neurology. 2022;98(1):31-43.", pmid: "34965987", doi: "10.1212/WNL.0000000000013038", type: "clinical-practice-guideline", year: 2022 },
+    { id: "r7", citation: "Spallone V, Ziegler D, Freeman R, et al. Cardiovascular autonomic neuropathy in diabetes: clinical impact, assessment, diagnosis, and management. Diabetes Metab Res Rev. 2011;27(7):639-53.", pmid: "21695768", doi: "10.1002/dmrr.1239", type: "consensus-statement", year: 2011 },
+    { id: "r8", citation: "de Oliveira Lima RA, Piemonte GA, Nogueira CR, et al. Efficacy of exercise on balance, fear of falling, and risk of falls in patients with diabetic peripheral neuropathy: a systematic review and meta-analysis. Arch Endocrinol Metab. 2021;65(2):198-211.", pmid: "33905633", doi: "10.20945/2359-3997000000337", type: "meta-analysis", year: 2021 },
+    { id: "r9", citation: "Perkins BA, Olaleye D, Zinman B, et al. Simple screening tests for peripheral neuropathy in the diabetes clinic. Diabetes Care. 2001;24(2):250-6.", pmid: "11213874", doi: "10.2337/diacare.24.2.250", type: "diagnostic-accuracy", year: 2001 },
+    { id: "r10", citation: "Wang F, Zhang J, Yu J, et al. Diagnostic Accuracy of Monofilament Tests for Detecting Diabetic Peripheral Neuropathy: A Systematic Review and Meta-Analysis. J Diabetes Res. 2017;2017:8787261.", pmid: "29119118", doi: "10.1155/2017/8787261", type: "meta-analysis", year: 2017 },
+    { id: "r11", citation: "Streckmann F, Balke M, Cavaletti G, et al. Exercise and Neuropathy: Systematic Review with Meta-Analysis. Sports Med. 2022;52(5):1043-1065.", pmid: "34964950", doi: "10.1007/s40279-021-01596-6", type: "meta-analysis", year: 2022 },
+    { id: "r12", citation: "Wang D, Pang X, Shen P, et al. Effectiveness of various exercise types in reducing fall risk among older adults with diabetic peripheral neuropathy: A systematic review and meta-analysis. J Exerc Sci Fit. 2025;23(3):157-166.", pmid: "40242133", doi: "10.1016/j.jesf.2025.03.005", type: "meta-analysis", year: 2025 },
+    { id: "r13", citation: "Bus SA, Sacco ICN, Monteiro-Soares M, et al. Guidelines on the prevention of foot ulcers in persons with diabetes (IWGDF 2023 update). Diabetes Metab Res Rev. 2024;40(3):e3651.", pmid: "37302121", doi: "10.1002/dmrr.3651", type: "clinical-practice-guideline", year: 2024 },
+    { id: "r14", citation: "Lemaster JW, Mueller MJ, Reiber GE, et al. Effect of weight-bearing activity on foot ulcer incidence in people with diabetic peripheral neuropathy: feet first randomized controlled trial. Phys Ther. 2008;88(11):1385-98.", pmid: "18801859", doi: "10.2522/ptj.20080019", type: "rct", year: 2008 }
   ],
 
   animation: {

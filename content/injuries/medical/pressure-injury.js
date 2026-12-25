@@ -98,7 +98,7 @@ export default {
   },
 
   grading: {
-    system: "NPUAP/NPIAP pressure injury staging [r1]. Stage after cleaning the wound bed; injuries do not necessarily progress from 1 to 4 [r1]. By convention a healing wound is not reverse-staged.",
+    system: "NPUAP/NPIAP pressure injury staging [r1]. Stage after cleaning the wound bed; injuries do not necessarily progress from 1 to 4 [r1]. By convention a healing wound is not reverse-staged. The 2019 international guideline (EPUAP, NPIAP, PPPIA) calls these categories or stages; a fourth edition has been released in parts from 2025, so check the current version [r15].",
     grades: [
       { grade: "Stage 1", description: "Intact skin with redness that does not blanch; in darker skin look for colour, temperature or firmness differences [r1]." },
       { grade: "Stage 2", description: "Partial-thickness loss with exposed dermis; pink or red moist base or a serum-filled blister [r1]." },
@@ -147,8 +147,8 @@ export default {
     neuro: ["Light touch and pinprick over contact areas", "Cognition and ability to notice or act on discomfort"],
     functional: ["Bed mobility and transfers", "Sitting tolerance and posture", "Walking with aids", "Ability to perform own pressure relief and skin checks"],
     specialTests: [
-      { name: "Blanch test", purpose: "Separate blanchable redness from early injury.", procedure: "Press gently on the red area and release.", positive: "Redness that does not blanch suggests at least stage 1 [r1].", refs: ["r1"] },
-      { name: "Risk assessment scale (for example Braden)", purpose: "Structure risk screening.", procedure: "Score on admission and when condition changes.", positive: "A Braden cut-off of 18 or less has been proposed; accuracy is moderate [r5].", sensitivity: "0.78", specificity: "0.72", refs: ["r5"] }
+      { name: "Blanch test", purpose: "Separate blanchable redness from early injury.", procedure: "Press gently on the red area and release.", positive: "Redness that does not blanch suggests at least stage 1 [r1]. Blanching is hard to see in darker skin, so a normal-looking result does not exclude injury: compare temperature, firmness, swelling, pain and colour with nearby skin.", refs: ["r1"] },
+      { name: "Risk assessment scale (for example Braden)", purpose: "Structure risk screening.", procedure: "Score on admission and when condition changes.", positive: "A Braden score of 18 or less has been proposed as the cut-off; accuracy is moderate. The figures below are pooled across studies that used different cut-offs [r5].", sensitivity: "0.78", specificity: "0.72", refs: ["r5"] }
     ],
     clinicalRules: [
       { name: "Scale plus judgement", description: "It is not clear that using a risk tool lowers pressure injury rates compared with clinical judgement [r6]. Use the score to prompt action, never to replace a skin check." }
@@ -175,19 +175,19 @@ export default {
   ],
 
   redFlags: [
-    "Fever, confusion, low blood pressure or fast heart rate with a wound: possible sepsis, emergency care.",
+    "Fever or low temperature, new confusion, fast breathing or heart rate, low blood pressure, mottled skin or much less urine with a wound: possible sepsis; call an ambulance or the medical emergency team. Older or immunosuppressed people may have no fever.",
     "Spreading redness, warmth, swelling or pus: urgent medical and wound review.",
     "Exposed or palpable bone, or a deep wound that fails to heal: assess for osteomyelitis.",
-    "Black, boggy or rapidly enlarging tissue, crepitus or severe pain out of proportion: urgent surgical review.",
-    "Purple or maroon area appearing quickly: deep injury that may evolve."
+    "Black, boggy or rapidly enlarging tissue, crepitus or severe pain out of proportion: possible necrotising infection; emergency surgical review.",
+    "Purple or maroon area appearing quickly (in darker skin, a darker, warmer, cooler or firmer patch): unload it now and arrange same-day wound review, as deep injury may evolve."
   ],
 
   management: {
     principles: "Remove or redistribute load, protect the skin from shear and moisture, keep the person moving as much as safely possible, feed them adequately, treat infection and the underlying causes, and review often. No dressing or device compensates for continued pressure.",
     medical: [
       { name: "Wound care and debridement by a trained clinician", description: "Match dressings to the wound. Stable, dry, adherent eschar on a heel or ischaemic limb should not be softened or removed [r1].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r1"] },
-      { name: "Nutrition assessment and supplements", description: "Energy, protein and micronutrient supplements may slightly increase healing (low certainty); no clear preventive effect [r9]. In malnourished people an enriched formula reduced wound area more than a control formula [r10].", evidence: "limited", recommendation: "recommended", refs: ["r9", "r10"] },
-      { name: "Infection and osteomyelitis management", description: "Antibiotics for sepsis or soft tissue infection. For bone beneath a pressure ulcer, a consensus review suggests avoiding routine antibiotics unless deep bone biopsy confirms infection and closure is planned [r7].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r7"] },
+      { name: "Nutrition assessment and supplements", description: "Energy, protein and micronutrient supplements may slightly increase healing (low certainty); no clear preventive effect [r9]. In malnourished people an enriched formula reduced wound area more than a control formula [r10]. In severe kidney disease the renal team or dietitian sets protein intake [r16]; in someone who has barely eaten or is severely malnourished, assess refeeding syndrome risk and monitor phosphate, potassium and magnesium before increasing intake [r17].", evidence: "limited", recommendation: "recommended", refs: ["r9", "r10", "r16", "r17"] },
+      { name: "Infection and osteomyelitis management", description: "Antibiotics for sepsis or soft tissue infection. For bone beneath a pressure ulcer, a consensus review suggests avoiding routine antibiotics unless deep bone biopsy confirms osteomyelitis and surgical closure is planned, or there is sepsis or local soft tissue infection [r7].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r7"] },
       { name: "Surgical flap closure", description: "Selected deep wounds after nutrition, infection and pressure causes are addressed [r7].", evidence: "expert-opinion", recommendation: "consider", refs: ["r7"] },
       { name: "Negative pressure wound therapy", description: "Effect on healing is uncertain (very low certainty) [r11].", evidence: "very-limited", recommendation: "consider", refs: ["r11"] },
       { name: "Routine antibiotics for colonised wounds", description: "Not indicated without infection (clinical convention) [r7].", evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r7"] }
@@ -203,7 +203,8 @@ export default {
     ],
     education: [
       "Move or be moved regularly; report pain, numbness or new marks.",
-      "Check skin daily, using a mirror or a carer.",
+      "Check skin daily, using a mirror or a carer. In darker skin, feel for warmth, coolness, hardness or swelling and look for darker or purple patches, not only redness.",
+      "Do not rub or massage red or sore areas, and do not sit on a ring cushion.",
       "Lift, do not drag, when changing position.",
       "Keep skin clean and dry, and tell us about poor appetite.",
       "Seek help quickly for fever, odour, spreading redness or confusion."
@@ -270,7 +271,7 @@ export default {
   safety: {
     beforeTreatment: [
       "Check the skin and the wound care plan; know the stage, site and any positions or loads that are forbidden.",
-      "Screen for infection, sepsis and suspected osteomyelitis; refer before continuing if present.",
+      "Screen for infection, sepsis and suspected osteomyelitis; if present, refer (sepsis: emergency) before continuing.",
       "Check circulation and sensation, especially for heel and leg wounds; do not compress an ischaemic limb.",
       "Confirm analgesia, continence, nutrition status, delirium or cognition, and blood pressure before mobilising.",
       "Before electrical stimulation, exclude malignancy, untreated osteomyelitis, pacemaker or other implanted electronics, pregnancy near the field and suspected deep vein thrombosis (clinical convention; follow local policy)."
@@ -283,7 +284,7 @@ export default {
     ],
     precautions: [
       "Use slide sheets or hoists; never drag.",
-      "Do not massage red or bony areas or apply heat to the injury.",
+      "Do not massage or rub red or bony areas, apply heat to the injury, or use ring or doughnut cushions.",
       "Respect spinal, fracture and surgical flap restrictions.",
       "Standard infection control for wounds."
     ]
@@ -303,7 +304,10 @@ export default {
     { id: "r11", citation: "Shi J, Gao Y, Tian J, et al. Negative pressure wound therapy for treating pressure ulcers. Cochrane Database Syst Rev. 2023;5(5):CD011334.", pmid: "37232410", doi: "10.1002/14651858.CD011334.pub3", type: "systematic-review", year: 2023 },
     { id: "r12", citation: "Shi C, Dumville JC, Cullum N, et al. Beds, overlays and mattresses for preventing and treating pressure ulcers: an overview of Cochrane Reviews and network meta-analysis. Cochrane Database Syst Rev. 2021;8(8):CD013761.", pmid: "34398473", doi: "10.1002/14651858.CD013761.pub2", type: "systematic-review", year: 2021 },
     { id: "r13", citation: "Coggrave MJ, Rose LS. A specialist seating assessment clinic: changing pressure relief practice. Spinal Cord. 2003;41(12):692-5.", pmid: "14639449", doi: "10.1038/sj.sc.3101527", type: "cohort", year: 2003 },
-    { id: "r14", citation: "Arora M, Harvey LA, Glinsky JV, et al. Electrical stimulation for treating pressure ulcers. Cochrane Database Syst Rev. 2020;1(1):CD012196.", pmid: "31962369", doi: "10.1002/14651858.CD012196.pub2", type: "systematic-review", year: 2020 }
+    { id: "r14", citation: "Arora M, Harvey LA, Glinsky JV, et al. Electrical stimulation for treating pressure ulcers. Cochrane Database Syst Rev. 2020;1(1):CD012196.", pmid: "31962369", doi: "10.1002/14651858.CD012196.pub2", type: "systematic-review", year: 2020 },
+    { id: "r15", citation: "European Pressure Ulcer Advisory Panel, National Pressure Injury Advisory Panel, Pan Pacific Pressure Injury Alliance. Prevention and treatment of pressure ulcers/injuries: clinical practice guideline. The international guideline. Haesler E, ed. EPUAP/NPIAP/PPPIA; 2019.", url: "https://internationalguideline.com", type: "clinical-practice-guideline", year: 2019 },
+    { id: "r16", citation: "Bauer J, Biolo G, Cederholm T, et al. Evidence-based recommendations for optimal dietary protein intake in older people: a position paper from the PROT-AGE Study Group. J Am Med Dir Assoc. 2013;14(8):542-59.", pmid: "23867520", doi: "10.1016/j.jamda.2013.05.021", type: "consensus-statement", year: 2013 },
+    { id: "r17", citation: "da Silva JSV, Seres DS, Sabino K, et al. ASPEN consensus recommendations for refeeding syndrome. Nutr Clin Pract. 2020;35(2):178-195.", pmid: "32115791", doi: "10.1002/ncp.10474", type: "consensus-statement", year: 2020 }
   ],
 
   animation: {

@@ -67,7 +67,7 @@ export default {
       { name: "Liver and kidneys", effect: "Fontan-related fibrosis and dysfunction [r7]" }
     ],
     muscles: [
-      { name: "Leg muscles", effect: "Smaller, weaker muscle reduces the venous pump in Fontan physiology [r8]" },
+      { name: "Leg muscles", effect: "In Fontan physiology filling depends on the muscle pump, so low leg muscle mass is thought to limit it [r8]" },
       { name: "Inspiratory muscles", effect: "Breathing helps fill the Fontan lungs" },
       { name: "Chest wall and trunk", effect: "Stiffness or scoliosis after childhood chest surgery" }
     ],
@@ -164,7 +164,10 @@ export default {
     "New stroke signs, severe headache or painful pale limb, particularly with cyanosis or a shunt: call emergency services (paradoxical embolism or abscess).",
     "Coughing up blood in someone with Eisenmenger syndrome or pulmonary hypertension: emergency.",
     "Saturation clearly below the person's usual, or new severe breathlessness or chest pain: stop and escalate.",
-    "Fever without clear cause in someone with a defect, shunt or prosthetic material: urgent review for endocarditis before antibiotics if possible [r13].",
+    "Fever without clear cause in someone with a defect, shunt or prosthetic material: same-day review for endocarditis, with blood cultures before any antibiotics [r13].",
+    "Fontan or other complex circulation with a new fast or irregular rhythm, even if the person looks well: emergency assessment (clinical convention).",
+    "Swollen, painful leg or sudden breathlessness, especially with cyanosis, a shunt or Fontan: urgent assessment for clot; a clot can cross to the brain.",
+    "Breathlessness lying flat, new swelling or rapid weight gain: possible heart failure; same-day medical review.",
     "Fontan: new swelling, diarrhoea, abdominal distension or coughing up casts: prompt specialist review [r7].",
     "Infant with poor feeding, grey or blue colour or fast breathing: emergency."
   ],
@@ -191,7 +194,8 @@ export default {
       "Know your usual oxygen level if you have cyanosis or a Fontan",
       "Drink regularly, especially in heat or illness, within any fluid limit",
       "Look after teeth and skin and report unexplained fever",
-      "Discuss pregnancy, travel, altitude, diving and new sports with your team"
+      "Discuss pregnancy, travel, altitude, diving and new sports with your team",
+      "Get specialist contraception and pregnancy advice early, especially with a Fontan circulation [r7], Eisenmenger syndrome or pulmonary hypertension, where pregnancy can be very dangerous"
     ]
   },
 
@@ -264,7 +268,8 @@ export default {
       "Usual saturation, heart rate, rhythm and blood pressure, and which limb to use",
       "Cyanosis, Fontan, pulmonary hypertension, obstruction or dilated aorta",
       "Anticoagulation, device, arrhythmia history, fainting",
-      "Temperature, hydration and recent illness"
+      "Temperature, hydration and recent illness",
+      "Pregnancy or recent birth: get specialist advice before exercise if the lesion is complex or pulmonary pressure is high"
     ],
     stopCriteria: [
       "Chest pain, fainting or near-fainting, sustained palpitations or irregular pulse (clinical convention; follow local policy)",
@@ -275,7 +280,11 @@ export default {
     precautions: [
       "Cyanotic or shunt lesions: use air filters and remove all bubbles on intravenous lines; watch for thrombosis and stroke (clinical convention; follow local policy)",
       "Eisenmenger or pulmonary hypertension: gentle effort only as advised; avoid strenuous and isometric work, hot pools, saunas and dehydration (clinical convention)",
-      "Fontan: avoid dehydration and long static standing; positive pressure can reduce venous return, so use airway pressure devices only with medical agreement",
+      "Fontan, other cavopulmonary circulations and pulmonary hypertension: positive pressure can reduce blood return and cardiac output, so use non-invasive ventilation, IPPB, manual hyperinflation or PEP only with medical agreement; never delay emergency ventilation or oxygen (clinical convention)",
+      "Fontan: avoid dehydration and long static standing",
+      "Continuous pulmonary hypertension infusion: never interrupt, flush or use that line, and protect it during mobilisation (clinical convention)",
+      "Infants at risk of pulmonary hypertensive crisis: suction and handling only with medical and nursing agreement (clinical convention)",
+      "No scuba diving with cyanosis or a shunt unless a specialist clears it (clinical convention)",
       "Anticoagulants: avoid falls and contact risk; check before soft tissue or needling techniques",
       "Device or prosthetic material: skin asepsis, endocarditis vigilance, and no diathermy or electrotherapy near devices"
     ]
