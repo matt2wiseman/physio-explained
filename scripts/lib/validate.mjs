@@ -322,6 +322,10 @@ export function validateAnimation(an, E, W) {
         if (!allowed.includes(ac.do)) return E(`${X}.do`, `"${ac.do}" not allowed on ${st[0]} (${allowed.join(", ")})`);
         if (["fracture", "bruise", "stress"].includes(ac.do) && st[0] === "bone" && !anchorOk(ac.at)) E(`${X}.at`, `"${ac.at}" must be an anchor of ${ph.scene}`);
         if (ac.do === "fracture" && !A.FRACTURE_PATTERNS.includes(ac.pattern)) E(`${X}.pattern`, `must be one of ${A.FRACTURE_PATTERNS}`);
+        if (ac.pattern === "vertebral-wedge") {
+          if (!A.WEDGE_BONES[ph.scene]?.includes(ac.target)) E(`${X}.target`, `"vertebral-wedge" works only on ${Object.entries(A.WEDGE_BONES).map(([k, v]) => `${k}: ${v}`).join("; ")}`);
+          if (ac.amount !== undefined && !(ac.amount >= 0.1 && ac.amount <= 0.6)) E(`${X}.amount`, "share of front height lost, 0.1–0.6");
+        }
         if (ac.do === "tear" && ["ligament", "tendon"].includes(st[0]) && ![1, 2, 3].includes(ac.grade)) E(`${X}.grade`, "1|2|3");
         if (ac.do === "tear" && st[0] === "cartilage" && !A.CARTILAGE_TEARS.includes(ac.pattern)) E(`${X}.pattern`, `must be one of ${A.CARTILAGE_TEARS}`);
         if (ac.do === "strain" && ![1, 2, 3].includes(ac.grade)) E(`${X}.grade`, "1|2|3");

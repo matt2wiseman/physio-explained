@@ -303,8 +303,8 @@ export default {
           { t: 1.8, do: "label", target: "whiteMatter", at: "leftHemisphere", text: "Tumour growing" },
           { t: 3.8, do: "oedema", target: "whiteMatter", at: "leftHemisphere", amount: 0.8 },
           { t: 4.2, do: "label", target: "whiteMatter", at: "leftHemisphere", text: "Surrounding swelling" },
-          { t: 5.8, do: "compress", target: "internalCapsule", at: "leftInternalCapsule" },
-          { t: 6.2, do: "label", target: "internalCapsule", at: "leftInternalCapsule", text: "Movement fibres pressed" },
+          { t: 5.8, do: "highlight", target: "internalCapsule" },
+          { t: 6.2, do: "label", target: "internalCapsule", at: "periventricularLeft", text: "Movement fibres pressed" },
           { t: 8, do: "highlight", target: "lateralVentricles" },
           { t: 8, do: "label", target: "lateralVentricles", at: "ventricleCentre", text: "Fluid spaces can be pushed" }
         ],

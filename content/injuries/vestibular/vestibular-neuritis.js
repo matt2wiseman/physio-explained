@@ -346,17 +346,17 @@ export default {
         actions: [
           { t: 0, do: "highlight", target: "vestibularNerve" },
           { t: 0.2, do: "label", target: "vestibularNerve", text: "Vestibular nerve" },
-          { t: 1.0, do: "label", target: "lateralCanal", text: "Lateral canal" },
-          { t: 2.0, do: "inflame", target: "vestibularNerve", amount: 0.9 },
-          { t: 2.0, do: "swell", target: "vestibularNerve", amount: 0.7 },
+          { t: 1.0, do: "label", target: "lateralCanal", at: "lateralCanalArm", text: "Lateral canal" },
+          { t: 2.0, do: "irritate", target: "vestibularNerve" },
+          { t: 4.0, do: "fade", target: "vestibularNerve", to: 0.5, dur: 1 },
           { t: 4.0, do: "fade", target: "lateralCanal", to: 0.45, dur: 1 },
           { t: 4.0, do: "fade", target: "anteriorCanal", to: 0.45, dur: 1 },
-          { t: 4.2, do: "label", target: "utricle", text: "Signal lost from this ear" },
+          { t: 4.2, do: "label", target: "vestibularNerve", text: "Signal lost from this ear" },
           { t: 6.5, do: "label", target: "cochlea", text: "Hearing is spared" }
         ],
         captions: [
           { t: 0, text: "The vestibular nerve carries balance signals from this ear to the brainstem." },
-          { t: 2.0, text: "Inflammation, probably from a reactivated virus, swells the nerve." },
+          { t: 2.0, text: "Inflammation, probably from a reactivated virus, affects the nerve." },
           { t: 4.0, text: "Signals drop, so the brain reads a false, constant turning from the other side." },
           { t: 6.5, text: "Hearing stays normal. New hearing loss points to another diagnosis." }
         ]

@@ -151,7 +151,9 @@ export const STRUCTURE_TYPES = {
   implant:   ["insert", "loosen"],
   particles: ["scatter"]
 };
-export const FRACTURE_PATTERNS = ["transverse", "oblique", "spiral", "comminuted", "avulsion", "stress", "compression", "greenstick", "buckle", "physeal", "impaction", "wedge"];
+export const FRACTURE_PATTERNS = ["transverse", "oblique", "spiral", "comminuted", "avulsion", "stress", "compression", "greenstick", "buckle", "physeal", "impaction", "wedge", "vertebral-wedge"];
+/** Bones that can take `fracture` pattern "vertebral-wedge" (front height lost for good, back wall kept): the scene file holds the weights for it. */
+export const WEDGE_BONES = { "thoracic-sagittal": ["vertebraT8"] };
 export const CARTILAGE_TEARS = ["longitudinal", "bucket-handle", "radial", "horizontal", "flap", "complex", "degenerative", "detachment"];
 export const HERNIATION_GRADES = ["bulge", "protrusion", "extrusion", "sequestration"];
 export const SALTER_HARRIS = ["I", "II", "III", "IV", "V"];
@@ -536,6 +538,19 @@ export const SCENES = {
     anchors: {
       posterolateralLeft: "posterolateral disc, left", posterolateralRight: "posterolateral disc, right", central: "central posterior disc", foraminalLeft: "left foramen", foraminalRight: "right foramen",
       lateralRecessLeft: "left lateral recess", lateralRecessRight: "right lateral recess", parsLeft: "left pars", parsRight: "right pars", nucleusCentre: "nucleus pulposus", annulusPosterior: "posterior annulus"
+    }
+  },
+  "thoracic-sagittal": {
+    title: "Mid-thoracic spine — midline section", view: "lateral", side: "midline",
+    structures: {
+      vertebraT6: ["bone", "T6"], vertebraT7: ["bone", "T7"], vertebraT8: ["bone", "T8"], vertebraT9: ["bone", "T9"], vertebraT10: ["bone", "T10"],
+      discT6T7: ["disc", "T6–7 disc"], discT7T8: ["disc", "T7–8 disc"], discT8T9: ["disc", "T8–9 disc"], discT9T10: ["disc", "T9–10 disc"],
+      anteriorLongitudinalLigament: ["ligament", "Anterior longitudinal ligament"], posteriorLongitudinalLigament: ["ligament", "Posterior longitudinal ligament"], ligamentumFlavum: ["ligament", "Ligamentum flavum"],
+      interspinousLigament: ["ligament", "Interspinous ligament"], supraspinousLigament: ["ligament", "Supraspinous ligament"], spinalCord: ["nerve", "Spinal cord"], erectorSpinae: ["muscle", "Erector spinae"]
+    },
+    anchors: {
+      t8Body: "centre of the T8 body", t8Anterior: "front wall of T8 (wedge collapse site)", t8SuperiorEndplate: "T8 upper endplate", t8PosteriorWall: "back wall of T8", t8SpinousProcess: "T8 spinous process",
+      t7Body: "centre of the T7 body", t9Body: "centre of the T9 body", cordT8: "spinal cord behind T8", t7T8Disc: "T7–8 disc", t8T9Disc: "T8–9 disc"
     }
   },
   "cervical-sagittal": {

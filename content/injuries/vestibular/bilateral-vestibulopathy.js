@@ -375,7 +375,7 @@ export default {
       {
         type: "closeup", label: "Inside the ear", duration: 9, scene: "inner-ear",
         actions: [
-          { t: 0, do: "label", target: "lateralCanal", text: "Canals sense turning" },
+          { t: 0, do: "label", target: "lateralCanal", at: "lateralCanalArm", text: "Canals sense turning" },
           { t: 0.8, do: "label", target: "utricle", text: "Utricle senses tilt" },
           { t: 1.6, do: "label", target: "vestibularNerve", text: "Vestibular nerve" },
           { t: 2.6, do: "highlight", target: "lateralCanal" },

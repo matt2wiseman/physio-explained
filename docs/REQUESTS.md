@@ -186,3 +186,23 @@ Append one line per request: `- [from <agent> → owner <agent/QC>] <what you ne
 - Walking frame: it is parked past the bed only when the actor has a `frame-walk-*` keyframe. `amputee-stand` should also count and should grip the frame. lower-limb-amputation works around this with a duplicate t:0 `frame-walk-r` keyframe that is never shown; please keep the first-of-duplicates behaviour or fix the parking rule.
 - Side-lying to `bed-edge` interpolation floats above the bed (spinal-surgery). The tracheostomy tube is not drawn on the person in the first phase.
 - total-hip/knee-replacement: implant parts fly in across neighbouring bone.
+
+## QA1 (heart, lungs and vessels animations) → animation engine owners
+- heart-chambers: no action draws a septal defect (`lesion` draws a tumour). congenital-heart-disease uses a small `bleed` on the septum plus an arrow. The mitral `leak` jet points up towards the aortic valve, not into the left atrium.
+- `resect` leaves the lobe's `lesion` floating, and `reset`/`hide` do not remove it. lung-cancer-thoracic-surgery works around this with two close-up phases. The vessels and bronchi of the removed lobe also stay.
+- Labels: numeric `at` on `label` is ignored; pages use `unhighlight` with a numeric `at` just before the label to set the point. Better default points are needed for leftVentricleWall, leftAtrium, pulmonaryVeins (heart-chambers), and diaphragm, bronchialTree, lower lobes (lungs-anterior). Anchor `rightDome` floats above the diaphragm; anchor labels drift when the structure is resected or collapses.
+- heart-anterior: `proximalLAD` sits at a branch junction (pages use `at: 0.42`). `inflame` on the pericardium is invisible without fluid.
+- lungs-anterior: no narrowing of small pulmonary arteries (`narrow` draws a yellow plaque, `spasm` is barely visible), so pulmonary-hypertension is weak. No TB cavity. `fibrose` shrinks the lobe so vessels and bronchi poke through.
+- Missing: midline sternotomy split and wires, bypass graft, vocal-fold closure (not visible in the side view), infant body and cot (bronchiolitis, preterm-lung-disease), a cup held in the hand (aspiration-pneumonia), a home bed, a daytime street. `sit-chest-clutch` pushes the thighs through a `desk`.
+- Micro `artery` has no aneurysm or dissection stage; aortic-aneurysm-dissection shows a plaque sequence.
+
+## QA2 requests (animation check: brain, headache, vestibular, spinal-cord, nerve-muscle, cervical neuro pages)
+- [QA2 → 3-D cell view] `nerve`: `demyelination`, `axonal-injury` and `ischaemia` always draw two masses squeezing the nerve. That is wrong for immune, inherited or metabolic disease (guillain-barre-syndrome, cidp, charcot-marie-tooth-disease). Please add a variant without the masses (`comp: 0`, no "neurapraxia" chip). For trigeminal-neuralgia the "Conduction block" chip contradicts the caption "overexcitable".
+- [QA2 → 3-D cell view] `neurodegeneration`: clumps labelled "between cells" also appear in the `tangles` stage. Please add an "intracellular" variant for huntingtons-disease, atypical-parkinsonism and cerebellar-ataxia.
+- [QA2 → 3-D cell view] `brain-ischaemia`: `reperfusion` shows "Core is lost". transient-ischaemic-attack now ends on a second `healthy` stage instead, which gives one harmless "out of natural order" warning. A "transient" variant would be better.
+- [QA2 → 3-D cell view] `artery`: `endothelial-injury` shows LDL cholesterol and plaque, and `downstream-ischaemia` shows muscle. cervical-arterial-dysfunction needs a dissection variant (blood in the wall, brain downstream).
+- [QA2 → 3-D cell view] tension-type-headache uses `trigeminovascular`, which shows a meningeal vessel under the heading "Muscle input". A muscle nociceptor view would fit better.
+- [QA2 → 3-D scenes] Anchors in the catalogue but missing in 3-D: head-brain `frontalPole`, cervical-sagittal `cordC5C6`. The anchor `corpusCallosumMid` sits below the corpus callosum. brain-deep needs `caudateLeft/Right` and a cerebellum anchor.
+- [QA2 → 3-D scenes] spinal-cord: no view from behind, so the open arch and sac in spina-bifida are seen only through faded bone.
+- [QA2 → 3-D actions] `inflame`/`swell` make thin nerves narrower (inner-ear `vestibularNerve`, spinal roots); `swell` breaks the cochlea into rings; `compress` on `internalCapsule` moves both sides even with a left-side anchor.
+- [QA2 → figures] `lie-side` floats above the floor without `lift: -10`; there is no infant body (obstetric-brachial-plexus-palsy shows an older child, now stated in the caption); no pose puts one hand on the cheek or chin (cervical-dystonia, bells-palsy, trigeminal-neuralgia).

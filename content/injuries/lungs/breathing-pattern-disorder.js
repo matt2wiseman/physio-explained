@@ -305,6 +305,7 @@ export default {
           { t: 4.5, do: "label", target: "diaphragm", text: "Diaphragm under-used" },
           { t: 7.2, do: "contract", target: "diaphragm", amount: 0.6, dur: 1.5 },
           { t: 7.2, do: "unhighlight", target: "diaphragm", at: 0.05 },
+          { t: 7.2, do: "label", target: "intercostals", at: "rightApex", text: "Upper chest relaxes" },
           { t: 7.2, do: "label", target: "diaphragm", text: "Diaphragm leads again" },
           { t: 7.2, do: "breathe", target: "rightLowerLobe" },
           { t: 7.2, do: "breathe", target: "leftLowerLobe" }

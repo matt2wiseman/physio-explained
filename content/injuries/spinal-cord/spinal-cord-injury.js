@@ -384,8 +384,8 @@ export default {
         keyframes: [
           { t: 0, pose: "stand", root: { x: -40 } },
           { t: 1.8, pose: "trip", root: { x: 0 } },
-          { t: 3.2, pose: "lie-prone", root: { x: 45 }, ease: "in" },
-          { t: 6, pose: "lie-prone", root: { x: 45 } }
+          { t: 3.2, pose: "lie-prone", joints: { neck: -35 }, root: { x: 45 }, ease: "in" },
+          { t: 6, pose: "lie-prone", joints: { neck: -12 }, root: { x: 45 } }
         ],
         forces: [{ t: [3.0, 4.2], at: "head", dir: "backward", label: "Neck forced back" }],
         highlights: [{ t: [3.2, 6], at: "neck" }],
@@ -405,12 +405,13 @@ export default {
           { t: 1.0, do: "arrow", at: "epiduralAnterior", dir: "posterior", label: "Compression" },
           { t: 1.0, do: "impact", at: "injuryLevel" },
           { t: 1.6, do: "herniate", target: "disc", grade: "extrusion", dir: "posterior" },
+          { t: 2.4, do: "camera", at: "cordCentre", zoom: 1.4, dur: 1.2 },
           { t: 2.8, do: "bleed", target: "greyMatter" },
-          { t: 2.8, do: "label", target: "greyMatter", text: "Bleeding in grey matter" },
+          { t: 2.8, do: "label", target: "greyMatter", at: "anteriorHornRight", text: "Bleeding in grey matter" },
           { t: 4.6, do: "oedema", target: "whiteMatter" },
-          { t: 4.6, do: "label", target: "whiteMatter", text: "Swelling spreads" },
+          { t: 4.6, do: "label", target: "whiteMatter", at: "dorsalColumnMid", text: "Swelling spreads" },
           { t: 6.4, do: "compress", target: "corticospinalTract" },
-          { t: 6.4, do: "label", target: "corticospinalTract", text: "Movement signals blocked" },
+          { t: 6.4, do: "label", target: "corticospinalTract", at: "corticospinalLeft", text: "Movement signals blocked" },
           { t: 8.0, do: "compress", target: "dorsalColumns" }
         ],
         captions: [

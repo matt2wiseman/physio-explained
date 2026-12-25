@@ -328,7 +328,7 @@ export default {
           { t: 5, do: "shear", target: "brainstem" },
           { t: 5.4, do: "label", target: "corpusCallosum", text: "Axons stretched" },
           { t: 7.2, do: "oedema", target: "brain", amount: 0.6 },
-          { t: 7.5, do: "pulse", target: "brain", at: 0.4 },
+          { t: 7.5, do: "pulse", target: "brain", at: 0.15 },
           { t: 7.6, do: "label", target: "brain", text: "Swelling raises pressure" }
         ],
         captions: [

@@ -315,7 +315,7 @@ export default {
           { t: 4.6, do: "highlight", target: "whiteMatter" },
           { t: 4.8, do: "label", target: "whiteMatter", at: "periventricularRight", text: "Stretched pathways" },
           { t: 6.8, do: "highlight", target: "internalCapsule" },
-          { t: 7.0, do: "label", target: "internalCapsule", at: "periventricularLeft", text: "Leg control fibres" }
+          { t: 7.0, do: "label", target: "internalCapsule", at: "striatumLeft", text: "Leg control fibres" }
         ],
         captions: [
           { t: 0, text: "Cerebrospinal fluid normally flows through and out of these spaces." },

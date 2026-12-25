@@ -348,12 +348,11 @@ export default {
         actions: [
           { t: 0, do: "highlight", target: "vastusLateralis" },
           { t: 0.3, do: "label", target: "rectusFemoris", text: "Quadriceps lacks dystrophin" },
-          { t: 2.0, do: "contract", target: "rectusFemoris", amount: 0.5 },
           { t: 2.4, do: "inflame", target: "vastusLateralis", amount: 0.5 },
           { t: 2.4, do: "label", target: "vastusLateralis", text: "Membranes damaged by use" },
-          { t: 4.6, do: "atrophy", target: "vastusLateralis", amount: 0.6, dur: 1.4 },
-          { t: 4.8, do: "atrophy", target: "vastusMedialis", amount: 0.6, dur: 1.4 },
-          { t: 5.0, do: "atrophy", target: "rectusFemoris", amount: 0.5, dur: 1.4 },
+          { t: 4.6, do: "atrophy", target: "vastusLateralis", amount: 0.95, dur: 1.4 },
+          { t: 4.8, do: "atrophy", target: "vastusMedialis", amount: 0.95, dur: 1.4 },
+          { t: 5.0, do: "atrophy", target: "rectusFemoris", amount: 0.95, dur: 1.4 },
           { t: 6.6, do: "label", target: "vastusMedialis", text: "Muscle is lost and replaced" }
         ],
         captions: [

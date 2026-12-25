@@ -379,12 +379,13 @@ export default {
         type: "closeup", label: "Base of the brain", duration: 9, scene: "brain-base",
         actions: [
           { t: 0, do: "highlight", target: "vestibulocochlearNerve" },
-          { t: 0.3, do: "label", target: "vestibulocochlearNerve", text: "Hearing and balance nerve" },
+          { t: 0.2, do: "camera", at: "cerebellopontineAngle", zoom: 1.9, dur: 1.2 },
+          { t: 0.3, do: "label", target: "vestibulocochlearNerve", at: "cerebellopontineAngle", text: "Hearing and balance nerve" },
           { t: 2.0, do: "lesion", target: "pons", at: "cerebellopontineAngle", type: "tumour", amount: 0.6, dur: 2 },
-          { t: 2.2, do: "arrow", at: "cerebellopontineAngle", dir: "up", label: "Tumour growth" },
+          { t: 2.4, do: "label", target: "vestibulocochlearNerve", at: "cerebellopontineAngle", text: "Benign tumour on nerve" },
           { t: 4.2, do: "compress", target: "vestibulocochlearNerve", at: "cerebellopontineAngle" },
-          { t: 5.0, do: "label", target: "facialNerve", text: "Facial nerve runs alongside" },
-          { t: 6.8, do: "label", target: "pons", text: "Brainstem: at risk if large" }
+          { t: 6.8, do: "highlight", target: "facialNerve" },
+          { t: 6.8, do: "label", target: "pons", at: "ponsCentre", text: "Brainstem: at risk if large" }
         ],
         captions: [
           { t: 0, text: "The hearing and balance nerve enters the brainstem at the cerebellopontine angle." },

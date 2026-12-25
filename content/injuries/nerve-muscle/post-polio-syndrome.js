@@ -292,7 +292,7 @@ export default {
         keyframes: [
           { t: 0, actor: "person", pose: "stick-walk", root: { x: -55 } },
           { t: 3.0, actor: "person", pose: "stick-walk", root: { x: -15 } },
-          { t: 5.0, actor: "person", pose: "stand", root: { x: 0 } }
+          { t: 5.0, actor: "person", pose: "stick-walk", joints: { trunk: 10 }, root: { x: 0 } }
         ],
         highlights: [{ t: [1.5, 6], at: "thighR" }, { t: [2.5, 6], at: "lowBack" }],
         captions: [
@@ -306,14 +306,15 @@ export default {
         type: "closeup", label: "Spinal cord", duration: 9, scene: "spinal-cord",
         actions: [
           { t: 0, do: "highlight", target: "anteriorHorn" },
-          { t: 0.4, do: "label", target: "anteriorHorn", text: "Motor neurones" },
+          { t: 0.2, do: "camera", at: "cordCentre", zoom: 1.3, dur: 1.2 },
+          { t: 0.4, do: "label", target: "anteriorHorn", at: "anteriorHornRight", text: "Motor neurones" },
           { t: 2.2, do: "atrophy", target: "anteriorHorn", amount: 0.5, dur: 1.4 },
-          { t: 2.4, do: "label", target: "anteriorHorn", text: "Polio destroys some neurones" },
-          { t: 4.6, do: "label", target: "ventralRoot", text: "Survivors supply extra fibres" },
+          { t: 2.4, do: "label", target: "anteriorHorn", at: "anteriorHornRight", text: "Polio destroys some neurones" },
+          { t: 4.6, do: "label", target: "ventralRoot", at: "rootExit", text: "Survivors supply extra fibres" },
           { t: 4.6, do: "fire", target: "ventralRoot" },
           { t: 6.6, do: "reset", target: "ventralRoot" },
           { t: 6.7, do: "degenerate", target: "ventralRoot" },
-          { t: 6.8, do: "label", target: "ventralRoot", text: "Late loss of connections" }
+          { t: 6.8, do: "label", target: "ventralRoot", at: "rootExit", text: "Late loss of connections" }
         ],
         captions: [
           { t: 0, text: "Motor neurones in the spinal cord drive muscle." },

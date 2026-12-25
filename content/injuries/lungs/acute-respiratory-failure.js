@@ -270,9 +270,9 @@ export default {
       {
         type: "closeup", label: "Lungs", duration: 9, scene: "lungs-anterior",
         actions: [
-          { t: 0, do: "label", target: "diaphragm", text: "Diaphragm" },
-          { t: 0.5, do: "contract", target: "diaphragm" },
-          { t: 0.5, do: "unhighlight", target: "diaphragm", at: 0.05 },
+          { t: 0.3, do: "contract", target: "diaphragm" },
+          { t: 0.4, do: "unhighlight", target: "diaphragm", at: 0.05 },
+          { t: 0.5, do: "label", target: "diaphragm", text: "Diaphragm" },
           { t: 2, do: "consolidate", target: "rightLowerLobe", amount: 0.9 },
           { t: 2.2, do: "label", target: "rightLowerLobe", at: "rightCostophrenicAngle", text: "Filled lung" },
           { t: 4.5, do: "oedema", target: "leftLowerLobe", amount: 0.6 },

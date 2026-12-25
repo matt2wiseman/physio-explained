@@ -53,7 +53,7 @@ function warner(ctx) {
 /* ================================================================== scene loading */
 /** Organ, brain and hospital scenes exist in 3-D only (assets/3d/scene-<id>.bin). */
 const MEDICAL_SCENES = new Set(["heart-anterior", "heart-chambers", "lungs-anterior", "upper-airway", "brain-lateral", "brain-deep", "brain-base", "head-trigeminal", "face-nerve", "spinal-cord", "leg-vessels", "residual-limb",
-  "skin-layers", "abdomen-anterior", "hip-replacement", "knee-replacement", "axilla-lymph"]);
+  "skin-layers", "abdomen-anterior", "hip-replacement", "knee-replacement", "axilla-lymph", "thoracic-sagittal"]);
 const SCENE_CACHE = new Map();
 export function registerScene(scene) { if (scene && scene.id) SCENE_CACHE.set(scene.id, { status: "ready", scene, promise: Promise.resolve(scene) }); }
 export function loadScene(id) {

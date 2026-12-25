@@ -289,7 +289,7 @@ export default {
         keyframes: [
           { t: 0, actor: "athlete", pose: "stand", root: { x: 0 } },
           { t: 2, actor: "athlete", pose: "stand", joints: { neck: 4 }, root: { x: 0 } },
-          { t: 4, actor: "athlete", pose: "stand", joints: { neck: 8, shoulderR: 35, elbowR: 140 }, root: { x: 0 } }
+          { t: 4, actor: "athlete", pose: "dizzy-sway", joints: { neck: 2, trunk: 0, shoulderL: 10, elbowL: 8, hipR: 4, hipL: 4 }, root: { x: 0, roll: 0 } }
         ],
         highlights: [{ t: [1.5, 5], at: "head" }],
         captions: [

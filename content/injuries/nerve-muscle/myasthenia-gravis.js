@@ -297,8 +297,8 @@ export default {
         type: "moi", label: "Through the day", duration: 7, view: "lateral", environment: "home",
         actors: [{ id: "person", kit: "patient" }],
         keyframes: [
-          { t: 0, actor: "person", pose: "stand", root: { x: -40 } },
-          { t: 2, actor: "person", pose: "walk-heel-strike", root: { x: -15 } },
+          { t: 0, actor: "person", pose: "stand", root: { x: 15 } },
+          { t: 2, actor: "person", pose: "walk-heel-strike", root: { x: 40 } },
           { t: 4, actor: "person", pose: "sit", root: { x: 0 } },
           { t: 5.5, actor: "person", pose: "sit-head-hold" },
           { t: 7, actor: "person", pose: "sit", joints: { neck: 28, trunk: 14 } }
@@ -320,8 +320,8 @@ export default {
           { t: 0.3, do: "label", target: "orbicularisOculi", text: "Eye muscles" },
           { t: 2.2, do: "highlight", target: "zygomaticus" },
           { t: 2.2, do: "label", target: "zygomaticus", text: "Smiling muscles" },
-          { t: 4.2, do: "fade", target: "orbicularisOculi", amount: 0.6 },
-          { t: 4.4, do: "fade", target: "zygomaticus", amount: 0.6 }
+          { t: 4.2, do: "fade", target: "orbicularisOculi", to: 0.75 },
+          { t: 4.4, do: "fade", target: "zygomaticus", to: 0.75 }
         ],
         captions: [
           { t: 0, text: "Muscles around the eyes are often affected early." },

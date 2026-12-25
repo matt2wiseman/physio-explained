@@ -313,11 +313,15 @@ export default {
         type: "closeup", label: "Lower leg", duration: 9, scene: "lower-leg-anterior",
         actions: [
           { t: 0, do: "highlight", target: "commonPeronealNerve" },
-          { t: 0.4, do: "label", target: "commonPeronealNerve", text: "Common peroneal nerve" },
+          { t: 0, do: "fade", target: "tibia", to: 0.4 },
+          { t: 0, do: "fade", target: "fibula", to: 0.4 },
+          { t: 0.1, do: "camera", at: "fibularNeck", zoom: 2.4, dur: 1.2 },
+          { t: 0.4, do: "label", target: "commonPeronealNerve", at: "fibularNeck", text: "Common peroneal nerve" },
           { t: 2.2, do: "highlight", target: "deepPeronealNerve" },
-          { t: 2.3, do: "label", target: "deepPeronealNerve", text: "Deep branch lifts the foot" },
+          { t: 2.3, do: "label", target: "deepPeronealNerve", at: "fibularNeck", text: "Deep branch lifts the foot" },
           { t: 4.4, do: "demyelinate", target: "deepPeronealNerve" },
-          { t: 4.6, do: "label", target: "deepPeronealNerve", text: "Signals slow or fail" },
+          { t: 4.6, do: "label", target: "deepPeronealNerve", at: "fibularNeck", text: "Signals slow or fail" },
+          { t: 5.8, do: "camera", zoom: 1, dur: 1 },
           { t: 6.4, do: "atrophy", target: "tibialisAnterior", amount: 0.7, dur: 1.4 },
           { t: 6.6, do: "label", target: "tibialisAnterior", text: "Tibialis anterior wastes" }
         ],

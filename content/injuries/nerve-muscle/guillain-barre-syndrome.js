@@ -323,9 +323,9 @@ export default {
         type: "moi", label: "Onset", duration: 7, view: "lateral", environment: "home",
         actors: [{ id: "person", kit: "patient" }],
         keyframes: [
-          { t: 0, actor: "person", pose: "walk-heel-strike", root: { x: -60 } },
-          { t: 1.8, actor: "person", pose: "foot-drop-walk", root: { x: -20 } },
-          { t: 3.4, actor: "person", pose: "stand", joints: { kneeR: 20, kneeL: 20, trunk: 14 }, root: { x: -6 } },
+          { t: 0, actor: "person", pose: "walk-heel-strike", root: { x: 15 } },
+          { t: 1.8, actor: "person", pose: "foot-drop-walk", root: { x: 35 } },
+          { t: 3.4, actor: "person", pose: "stand", joints: { kneeR: 20, kneeL: 20, trunk: 14 }, root: { x: 40 } },
           { t: 5, actor: "person", pose: "sit", root: { x: 0 } },
           { t: 7, actor: "person", pose: "sit", joints: { neck: 18, trunk: 12 } }
         ],
@@ -343,14 +343,15 @@ export default {
         type: "closeup", label: "Nerve roots", duration: 9, scene: "spinal-cord",
         actions: [
           { t: 0, do: "highlight", target: "ventralRoot" },
-          { t: 0.3, do: "label", target: "ventralRoot", text: "Motor root" },
-          { t: 1.6, do: "label", target: "dorsalRoot", text: "Sensory root" },
-          { t: 2.8, do: "inflame", target: "ventralRoot", amount: 0.8 },
-          { t: 2.8, do: "inflame", target: "dorsalRoot", amount: 0.5 },
+          { t: 0.3, do: "label", target: "ventralRoot", at: "rootExit", text: "Motor and sensory roots join" },
+          { t: 1.6, do: "highlight", target: "dorsalRoot" },
+          { t: 2.8, do: "irritate", target: "ventralRoot" },
+          { t: 2.8, do: "irritate", target: "dorsalRoot" },
+          { t: 2.8, do: "label", target: "ventralRoot", at: "rootExit", text: "Immune attack on the roots" },
           { t: 4.4, do: "demyelinate", target: "ventralRoot" },
-          { t: 4.4, do: "label", target: "ventralRoot", text: "Myelin stripped: signals fail" },
+          { t: 4.4, do: "label", target: "ventralRoot", at: "rootExit", text: "Myelin stripped: signals fail" },
           { t: 6.6, do: "irritate", target: "dorsalRoot" },
-          { t: 6.6, do: "label", target: "dorsalRoot", text: "Tingling and pain" }
+          { t: 6.6, do: "label", target: "ventralRoot", at: "rootExit", text: "Tingling and pain" }
         ],
         captions: [
           { t: 0, text: "Motor signals leave the cord through the front roots." },

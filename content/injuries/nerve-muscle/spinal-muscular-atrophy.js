@@ -331,14 +331,15 @@ export default {
         type: "closeup", label: "Spinal cord", duration: 9, scene: "spinal-cord",
         actions: [
           { t: 0, do: "highlight", target: "anteriorHorn" },
-          { t: 0.4, do: "label", target: "anteriorHorn", text: "Motor neurones" },
-          { t: 2.2, do: "label", target: "ventralRoot", text: "Motor root to muscle" },
+          { t: 0.2, do: "camera", at: "cordCentre", zoom: 1.3, dur: 1.2 },
+          { t: 0.4, do: "label", target: "anteriorHorn", at: "anteriorHornRight", text: "Motor neurones" },
+          { t: 2.2, do: "label", target: "ventralRoot", at: "rootExit", text: "Motor root to muscle" },
           { t: 2.2, do: "fire", target: "ventralRoot" },
           { t: 4.4, do: "atrophy", target: "anteriorHorn", amount: 0.7, dur: 1.4 },
-          { t: 4.6, do: "label", target: "anteriorHorn", text: "Too little SMN protein: cells are lost" },
+          { t: 4.6, do: "label", target: "anteriorHorn", at: "anteriorHornRight", text: "Too little SMN protein: cells are lost" },
           { t: 6.4, do: "reset", target: "ventralRoot" },
           { t: 6.5, do: "degenerate", target: "ventralRoot" },
-          { t: 6.6, do: "label", target: "ventralRoot", text: "Fewer signals reach muscle" }
+          { t: 6.6, do: "label", target: "ventralRoot", at: "rootExit", text: "Fewer signals reach muscle" }
         ],
         captions: [
           { t: 0, text: "Motor neurones sit in the front of the spinal cord." },
@@ -350,7 +351,7 @@ export default {
       {
         type: "micro", label: "Nerve to muscle", duration: 10, tissue: "neuromuscular-junction",
         stages: [
-          { t: 0, stage: "healthy" }, { t: 2.2, stage: "denervation" }, { t: 4.4, stage: "fibre-atrophy" }, { t: 6.4, stage: "reinnervation" }, { t: 8.2, stage: "treatment" }
+          { t: 0, stage: "healthy" }, { t: 2.2, stage: "denervation" }, { t: 4.4, stage: "fibre-atrophy" }, { t: 6.4, stage: "reinnervation" }
         ],
         captions: [
           { t: 0, text: "Each motor axon supplies a group of muscle fibres." },

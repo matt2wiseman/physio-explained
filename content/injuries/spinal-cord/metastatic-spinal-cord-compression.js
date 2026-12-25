@@ -341,12 +341,13 @@ export default {
         type: "closeup", label: "Cord compression", duration: 9, scene: "spinal-cord",
         actions: [
           { t: 0, do: "highlight", target: "vertebra" },
+          { t: 0.3, do: "camera", at: "epiduralAnterior", zoom: 1.4, dur: 1.2 },
           { t: 1.5, do: "fracture", target: "vertebra", at: "vertebralBody", pattern: "compression" },
-          { t: 1.5, do: "label", target: "vertebra", text: "Weakened by tumour" },
-          { t: 3.2, do: "pressure", target: "epiduralSpace" },
-          { t: 3.2, do: "label", target: "epiduralSpace", text: "Mass in epidural space" },
+          { t: 1.5, do: "label", target: "vertebra", at: "vertebralBody", text: "Weakened by tumour" },
+          { t: 3.2, do: "lesion", target: "whiteMatter", at: "epiduralAnterior", type: "tumour", amount: 0.5 },
+          { t: 3.2, do: "label", target: "epiduralSpace", at: "epiduralAnterior", text: "Mass in epidural space" },
           { t: 4.6, do: "compress", target: "corticospinalTract" },
-          { t: 4.6, do: "label", target: "corticospinalTract", text: "Movement signals blocked" },
+          { t: 4.6, do: "label", target: "corticospinalTract", at: "corticospinalLeft", text: "Movement signals blocked" },
           { t: 6.2, do: "oedema", target: "whiteMatter" },
           { t: 7.4, do: "infarct", target: "greyMatter" }
         ],
@@ -365,7 +366,7 @@ export default {
           { t: 5.4, stage: "invasion" }, { t: 7.2, stage: "treatment" }
         ],
         captions: [
-          { t: 0, text: "Healthy bone is remodelled in an orderly way." },
+          { t: 0, text: "Healthy cells divide in an orderly way." },
           { t: 1.8, text: "Metastatic cells multiply within the vertebra." },
           { t: 3.6, text: "New blood vessels feed the growing tumour." },
           { t: 5.4, text: "Tumour invades bone and the space around the cord." },

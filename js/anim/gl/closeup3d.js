@@ -336,20 +336,20 @@ function parse(ab) {
   const { gl } = getGL(), n = new DataView(ab).getUint32(0, true), H = JSON.parse(new TextDecoder().decode(new Uint8Array(ab, 4, n))), st = 20;
   const o = 4 + n, vb = new Uint8Array(ab, o, H.nv * st), dv = new DataView(ab, o, H.nv * st), I = H.i32 ? new Uint32Array(ab.slice(o + H.nv * st, o + H.nv * st + H.ni * 4)) : new Uint16Array(ab.slice(o + H.nv * st, o + H.nv * st + H.ni * 2));
   const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, vb, gl.STATIC_DRAW);
-  const m = mesh([{ loc: 0, buf, size: 3, type: gl.SHORT, stride: st, offset: 0 }, { loc: 1, buf, size: 1, type: gl.UNSIGNED_SHORT, norm: true, stride: st, offset: 6 }, { loc: 2, buf, size: 3, type: gl.BYTE, norm: true, stride: st, offset: 8 }, { loc: 3, buf, size: 1, type: gl.UNSIGNED_BYTE, stride: st, offset: 11 }, { loc: 4, buf, size: 2, type: gl.SHORT, stride: st, offset: 12 }, { loc: 5, buf, size: 1, type: gl.UNSIGNED_BYTE, norm: true, stride: st, offset: 16 }], I);
+  const m = mesh([{ loc: 0, buf, size: 3, type: gl.SHORT, stride: st, offset: 0 }, { loc: 1, buf, size: 1, type: gl.UNSIGNED_SHORT, norm: true, stride: st, offset: 6 }, { loc: 2, buf, size: 3, type: gl.BYTE, norm: true, stride: st, offset: 8 }, { loc: 3, buf, size: 1, type: gl.UNSIGNED_BYTE, stride: st, offset: 11 }, { loc: 4, buf, size: 2, type: gl.SHORT, stride: st, offset: 12 }, { loc: 5, buf, size: 1, type: gl.UNSIGNED_BYTE, norm: true, stride: st, offset: 16 }, { loc: 8, buf, size: 3, type: gl.UNSIGNED_BYTE, norm: true, stride: st, offset: 17 }], I);
   const pos = (i) => [dv.getInt16(i * st, true) * H.scale, dv.getInt16(i * st + 2, true) * H.scale, dv.getInt16(i * st + 4, true) * H.scale];
   const S = {}, T = H.view.toward;
   for (const id in H.S) {
     const q = { id, ...H.S[id] }; q.k0 = dv.getUint8(I[q.s] * st + 11); q.CL = new Float32Array(q.C); q.at = (u) => { const x = clamp(u) * 23, i = Math.min(22, Math.floor(x)), f = x - i; return [0, 1, 2].map((k) => lerp(q.CL[i * 3 + k], q.CL[i * 3 + 3 + k], f)); };
     // sample vertices for picking label points and attachments
-    const step = Math.max(1, Math.floor(q.n / 900)) | 0; q.smp = []; for (let k = q.s; k < q.s + q.n; k += step) { const vi = I[k]; q.smp.push([pos(vi), dv.getUint16(vi * st + 6, true) / 65535, V.dot([dv.getInt8(vi * st + 8), dv.getInt8(vi * st + 9), dv.getInt8(vi * st + 10)], T) / 127]); }
+    const step = Math.max(1, Math.floor(q.n / 900)) | 0; q.smp = []; for (let k = q.s; k < q.s + q.n; k += step) { const vi = I[k]; q.smp.push([pos(vi), dv.getUint16(vi * st + 6, true) / 65535, V.dot([dv.getInt8(vi * st + 8), dv.getInt8(vi * st + 9), dv.getInt8(vi * st + 10)], T) / 127, H.W ? vi : 0]); }
     q.front = (p) => { let best = p, bs = 1e9; for (const [x, , f] of q.smp) { const d = V.sub(x, p), z = V.dot(d, T), l2 = V.dot(d, d) - z * z; const c = l2 + (f < 0.15 ? 1.2 : 0) - 0.12 * z; if (c < bs) { bs = c; best = x; } } return best; };
     S[id] = q;
   }
   const bones = Object.values(S).filter((q) => q.t === "bone");
   for (const q of Object.values(S)) if (BANDS.has(q.t) || q.t === "bursa" || q.t === "fatpad") q.att = [0, 1].map((e) => { const p = q.at(e); let b = null, d = 1e9; for (const x of bones) for (const [y] of x.smp) { const l = V.len(V.sub(y, p)); if (l < d) { d = l; b = x.id; } } return { id: b, p }; });
-  const med = Object.values(S).some((q) => MEDT.has(q.t) || (q.k0 > 17));
-  return { H, m, S, A: H.A, W: H.view, prep: new WeakMap(), raw: { dv, I, st, scale: H.scale }, med };
+  const med = Object.values(S).some((q) => MEDT.has(q.t) || (q.k0 > 17 && q.k0 < 31));
+  return { H, m, S, A: H.A, W: H.view, prep: new WeakMap(), raw: { dv, I, st, scale: H.scale }, med, wg: H.W || null };
 }
 
 /* ------------------------------------------------------------ directions */
@@ -423,7 +423,7 @@ const mat = (T) => new Float32Array([T.R[0], T.R[3], T.R[6], 0, T.R[1], T.R[4], 
 
 /* ---------------------------------------------------------------- state */
 function stateAt(sc, P, t, rm) {
-  const st = {}, sp = { md: newMed(), arrows: [], impacts: [], pains: [], cam: { p: [0, 0, 0], z: 1 }, shake: 0, extra: [], flash: 0 };
+  const st = {}, sp = { md: newMed(), arrows: [], impacts: [], pains: [], cam: { p: [0, 0, 0], z: 1 }, shake: 0, extra: [], flash: 0, wedge: 0 };
   const { toward, up } = sc.W;
   for (const id in sc.S) {
     const q = sc.S[id], g = q.g; let op = g ?? 1;
@@ -455,7 +455,7 @@ function stateAt(sc, P, t, rm) {
       case "inflame": s.infl = lerp(s.infl, a.amount ?? 0.7, p); s.swell = Math.max(s.swell, 0.3 * p); break;
       case "move": { if (q.id === "femoralHead") break; const u = clamp((q.id === "patella" ? 4 : 2) * R, 0.8, 6); const d = a.tp ? V.sub(a.tp, a.pt || pivotOf(sc, q)) : V.mul(dir3(sc, a.dir), (a.amount ?? 0.3) * u); s.mv = a.tp ? V.lerp(s.mv, d, p) : V.add(s.mv, V.mul(d, p)); break; }
       case "rotate": s.rot = { deg: (s.rot?.deg || 0) + (a.deg || 0) * p }; break;
-      case "reset": { const k = 1 - p; s.mv = V.mul(s.mv, k); if (s.rot) s.rot.deg *= k; for (const n of ["str", "con", "spasm", "pinch", "irr", "swell", "infl", "glow", "pulse", "press"]) s[n] *= k; if (s.frac) s.frac.k *= k; if (s.her) s.her.k *= k; if (s.fluid) s.fluid.a *= k; for (const x of s.spots) x.a *= 0.35 + 0.65 * k; break; }
+      case "reset": { const k = 1 - p; s.mv = V.mul(s.mv, k); if (s.rot) s.rot.deg *= k; for (const n of ["str", "con", "spasm", "pinch", "irr", "swell", "infl", "glow", "pulse", "press"]) s[n] *= k; if (s.frac) s.frac.k *= k; if (s.wcr) { s.wcr *= k; s.whl = p; } if (s.her) s.her.k *= k; if (s.fluid) s.fluid.a *= k; for (const x of s.spots) x.a *= 0.35 + 0.65 * k; break; }
       case "stretch": s.str = lerp(s.str, a.amount ?? 0.4, p); break;
       case "contract": s.con = lerp(s.con, a.amount ?? 0.5, p); break;
       case "atrophy": s.atr = lerp(s.atr, a.amount ?? 0.4, p); break;
@@ -475,7 +475,7 @@ function stateAt(sc, P, t, rm) {
         s.cut = { s: a.s, g, k: p, P: g < 3 && (q.w > 2.4 || SITE[`${sc.H.id}:${q.id}`]) ? [...q.front(a.pt || q.at(a.s)), 3.2] : null }; if (vas) spot(q.at(a.s), Math.max(0.35, Math.min(q.t === "muscle" ? 2.6 : 1.1, R * (q.t === "muscle" ? 1.0 : 1.7))), HOT.blood, g === 1 ? 0.55 : 0.85); break;
       }
       case "avulse": s.cut = { s: a.end === "from" ? 0.03 : 0.97, g: 3, k: p, av: a.end === "from" ? 0 : 1 }; spot(q.at(a.end === "from" ? 0.04 : 0.96), 0.6, HOT.blood, 0.8); { const b = q.att?.[a.end === "from" ? 0 : 1], bs = b && st[b.id]; if (bs) bs.frac = { pat: "avulsion", tend: 1, p: b.p, k: p, disp: true, along: V.norm(V.sub(q.at(a.end === "from" ? 0.3 : 0.7), b.p)) }; } break;
-      case "fracture": s.frac = { pat: a.pattern || "transverse", p: a.pt || (q.t === "physis" ? q.at(0.5) : q.at(0.5)), k: p, disp: !!a.displaced }; if (q.t === "physis") physisBone(sc, st, q, s, a, p, "I"); else spot(a.pt || q.at(0.5), Math.min(1.6, R * 0.8), HOT.blood, 0.75); break;
+      case "fracture": if (a.pattern === "vertebral-wedge") { if (sc.wg?.id !== q.id) { s.glow = Math.max(s.glow, p); break; } sp.wedge = lerp(sp.wedge, clamp(a.amount ?? 0.35, 0.1, 0.6), p); s.wcr = p; spot(V.add(V.add(sc.wg.hinge, V.mul(sc.wg.ant, sc.wg.D * 0.8)), V.mul(sc.wg.up, -0.36 * sc.wg.H)), 1.05, HOT.blood, 0.5); break; } s.frac = { pat: a.pattern || "transverse", p: a.pt || (q.t === "physis" ? q.at(0.5) : q.at(0.5)), k: p, disp: !!a.displaced }; if (q.t === "physis") physisBone(sc, st, q, s, a, p, "I"); else spot(a.pt || q.at(0.5), Math.min(1.6, R * 0.8), HOT.blood, 0.75); break;
       case "separate": physisBone(sc, st, q, s, a, p, a.grade || "II"); break;
       case "lesion": s.lesion = { p: a.pt || q.front(q.at(a.s)), k: p, d: a.depth || "partial" }; break;
       case "compress": if (["nerve", "vessel"].includes(q.t)) { s.pinch = (q.id === "caudaEquina" ? 0.34 : 0.62) * p * (a.amount ?? 1); s.ps = a.s; if (q.t === "nerve") s.irr = Math.max(s.irr, 0.7 * p); } else { s.squash = 0.4 * p * (a.amount ?? 1); } break;
@@ -532,6 +532,15 @@ function prepFrac(sc, s, f, up) {
 }
 /** Same side test as the shader (without the jagged noise): < 0 = moving fragment. */
 function sideOf(f, p) { const d = V.sub(p, f.p); if (f.m === 4) return V.len(d) - f.r; if (f.m === 2) { const h = V.dot(d, f.ax), a = Math.atan2(V.dot(d, V.cross(f.ax, f.side)), V.dot(d, f.side)); return -(h - 1.3 * f.r * Math.sin(a)); } return -V.dot(d, f.n); }
+
+/* ---- vertebral wedge collapse (scenes baked with weights: header W, vertex attribute 8). k = share of the front height that is lost. */
+const wedgeU = (sc, k) => { const w = sc.wg; return w && k > 0 ? { uWH: [...w.hinge, Math.atan((k * w.H) / w.D)], uWU: [...w.up, 0.55 * k * w.H], uWA: [...w.ant, 0.42 * k] } : { uWH: [0, 0, 0, 0], uWU: [0, 1, 0, 0], uWA: [0, 0, 1, 0] }; };
+function wedgePt(sc, k, p) {
+  if (!sc.wg || !(k > 0) || !p) return p; const w = sc.wg, C = (sc.wgc ??= new Map()), key = p.map((x) => x.toFixed(2)).join(); let x = C.get(key);
+  if (!x) { let b = 0, d = 1e9; for (const q of Object.values(sc.S)) if (q.g !== 0) for (const m of q.smp) { const l = V.len(V.sub(m[0], p)); if (l < d) { d = l; b = m[3]; } } x = [0, 1, 2].map((i) => sc.raw.dv.getUint8(b * sc.raw.st + 17 + i) / 255); C.set(key, x); }
+  const U = wedgeU(sc, k), a = (x[0] - 0.25) * U.uWH[3], d = V.sub(p, w.hinge), h = V.dot(d, w.up), f = V.dot(d, w.ant), c = Math.cos(a), s = Math.sin(a);
+  return V.add(p, V.add(V.mul(w.up, h * c - f * s - h - U.uWU[3] * x[1]), V.mul(w.ant, h * s + f * c - f + U.uWA[3] * x[2])));
+}
 
 /* ---- medical shader chunks */
 const MFIELD = `uniform vec4 uHv,uHa,uHk,uHi,uBr; uniform float uHiK; uniform int uBcl,uDlOwn; uniform float uFldOn; uniform vec4 uDl[3]; uniform float uDlK[3]; uniform vec4 uMs[3]; uniform float uMk[3]; uniform vec4 uCl[3]; uniform vec3 uClA[3]; uniform float uClK[3],uTubeOn;
@@ -645,7 +654,7 @@ void main(){ int k=int(vK.x+.5); vec3 n=normalize(vN); float f0=dot(n,uView); ve
 
 /* -------------------------------------------------------------- shaders */
 const VS = `
-layout(location=0) in vec3 aP; layout(location=1) in float aU; layout(location=2) in vec3 aN; layout(location=3) in float aK; layout(location=4) in vec2 aQ; layout(location=5) in float aAO;
+layout(location=0) in vec3 aP; layout(location=1) in float aU; layout(location=2) in vec3 aN; layout(location=3) in float aK; layout(location=4) in vec2 aQ; layout(location=5) in float aAO; layout(location=8) in vec3 aX; uniform vec4 uWH,uWU,uWA;
 #ifdef MED
 layout(location=6) in vec4 aD; layout(location=7) in float aR; out float vGl,vPale,vVl; out vec2 vDs;
 ${MEDV}
@@ -672,6 +681,7 @@ void main(){ vec3 p=aP*uSc,n=aN; vP=p; vU=aU; vQ=aQ/500.; vK=int(aK+.5); vAO=aAO
  #ifdef MED
  p=medical(p,normalize(aN+1e-5),u);
  #endif
+ if(uWH.w>0.){ float a=(aX.x-.25)*uWH.w,cs=cos(a),sn=sin(a); vec3 d=p-uWH.xyz; float h=dot(d,uWU.xyz),f=dot(d,uWA.xyz); p+=uWU.xyz*(h*cs-f*sn-h-uWU.w*aX.y)+uWA.xyz*(h*sn+f*cs-f+uWA.w*aX.z); float nh=dot(n,uWU.xyz),nf=dot(n,uWA.xyz); n+=uWU.xyz*(nh*cs-nf*sn-nh)+uWA.xyz*(nh*sn+nf*cs-nf); }
  float m=smoothstep(.04,.96,u); if(uCut.x>0.&&uCut.z>2.5) m=mix(m,step(uCut.y,u),uCut.x); mat4 T0=uT0,T1=uT1; vec3 a0=(T0*vec4(p,1.)).xyz,a1=(T1*vec4(p,1.)).xyz; vec3 w=mix(a0,a1,m); n=mix(mat3(T0)*n,mat3(T1)*n,m);
  if(uFragSide<0.){ w=mat3(T0)*(uTF*vec4(p,1.)).xyz+T0[3].xyz; n=mat3(T0)*(mat3(uTF)*n); }
  vW=w; vN=n;
@@ -688,7 +698,7 @@ float fsdf(vec3 p){ int m=int(uF0.w+.5); vec3 d=p-uF0.xyz; float j=(vnoise(p*3.4
 `;
 const FS = `
 in vec3 vW,vN,vP; in float vU,vAO; in vec2 vQ; flat in int vK; in vec3 vC; in float vG; out vec4 o;
-uniform vec3 uView,uKey,uKeyC,uSky,uGnd,uRim,uRimDir; uniform float uTime,uLen,uR,uOp; uniform vec4 uCut; uniform vec4 uSpot[6]; uniform vec4 uSpotC[6]; uniform int uNS; uniform float uGlow,uInfl,uDeg,uIrr,uOcc,uShear,uPress; uniform vec4 uCrack; uniform vec4 uLes; uniform float uLesD; uniform vec4 uCT; uniform float uCTp; uniform float uFrK; uniform vec3 uFluid; uniform float uFluidK; uniform float uStr; uniform vec3 uUp; uniform vec3 uCen; uniform vec4 uCutP; uniform vec4 uWin[9]; uniform float uWinR,uWinOn;
+uniform vec3 uView,uKey,uKeyC,uSky,uGnd,uRim,uRimDir; uniform float uTime,uLen,uR,uOp; uniform vec4 uCut; uniform vec4 uSpot[6]; uniform vec4 uSpotC[6]; uniform int uNS; uniform float uGlow,uInfl,uDeg,uIrr,uOcc,uShear,uPress; uniform vec4 uCrack; uniform vec4 uLes; uniform float uLesD; uniform vec4 uCT; uniform float uCTp; uniform float uFrK; uniform vec3 uFluid; uniform float uFluidK; uniform float uStr; uniform vec3 uUp; uniform vec3 uCen; uniform vec4 uCutP; uniform vec4 uWin[9]; uniform float uWinR,uWinOn; uniform vec4 uWH,uWU,uWA,uWC;
 ${NOISE}${TONEMAP}${SHADOW}${FRAC}
 #ifdef MED
 ${MEDF}
@@ -710,11 +720,15 @@ void main(){
  float fe=0.; if(uFrK>0.){ float s=fsdf(vP); if(uFragSide!=0.&&s*uFragSide<0.) discard; int m=int(uF0.w+.5); float lim= m==5? smoothstep(uFr*1.5,uFr*.4,length(vP-uF0.xyz)):1.; if(m==6) lim=0.; fe=(1.-smoothstep(.0,.055+.03*uFr,abs(s)))*uFrK*lim; if(m==3){ vec3 g=vP*1.5/max(uFr,.5); float cr=abs(vnoise(g*1.7)-.5); fe=max(fe,(1.-smoothstep(.0,.03,cr))*smoothstep(uFr*1.5,uFr*.5,length(vP-uF0.xyz))*uFrK); } if(m==6){ float q=abs(dot(vP-uF0.xyz,uFax)+(vnoise(vP*4.)-.5)*.4); fe=(1.-smoothstep(.02,.12,q))*uFrK*.9; } }
  if(uCrack.w>0.){ vec3 d=vP-uCrack.xyz; float l=length(d); float s=abs(dot(d,uFax)+(vnoise(vP*6.)-.5)*.22); fe=max(fe,(1.-smoothstep(.012,.05,s))*smoothstep(uR*.95,uR*.5,l)*uCrack.w); }
  #ifdef MED
- if(k>17||k==15){ if(back) n=-n; medMat(k,back,ul,ns,fib,n,c,rough,spec,sss,metal); }
+ if(k>17&&k<31||k==15){ if(back) n=-n; medMat(k,back,ul,ns,fib,n,c,rough,spec,sss,metal); }
  else
  #endif
- if(back){ n=-n; if(k==0||k==16){ float ca=vnoise(vP*11.)*.6+vnoise(vP*23.)*.4; c=mix(vec3(.34,.13,.08),vec3(.62,.43,.27),smoothstep(.36,.60,ca)); rough=.45; } else if(k==4){ c=vec3(.30,.03,.022)*(.6+.8*fib); } else if(fibrous) c*=.55+.5*fib; else c*=.7; }
- else if(k==0){ float a=fbm(vP*1.3),b=vnoise(vP*9.); c*=.80+.30*a+.10*b; c=mix(c,vec3(.55,.30,.20),smoothstep(.55,.8,fbm(vP*.8+4.))*.28); rough=.56-.1*a; n=normalize(n+(vec3(vnoise(vP*6.),vnoise(vP*6.+9.),vnoise(vP*6.+17.))-.5)*.05); c*=mix(vec3(.62,.44,.34),vec3(1.),vAO); }
+ if(k==31){ if(back) n=-n; vec3 q=vP*vec3(10.,4.2,12.5); q.xz+=(vnoise(vP*3.)-.5)*1.4; float tr=abs(vnoise(q)-.5)*2., t2=abs(vnoise(vP*vec3(7.,15.,7.)+5.)-.5)*2.; float bone=max(smoothstep(.40,.12,tr),.8*smoothstep(.26,.06,t2)); c=mix(vec3(.40,.20,.10)*(.75+.5*vnoise(vP*5.)),vec3(.66,.54,.37),bone); n=normalize(n+(vec3(vnoise(q),vnoise(q+9.),vnoise(q+17.))-.5)*.5); rough=.5;
+  if(uWC.x+uWC.y>0.){ vec3 d=vP-uWH.xyz; float f=dot(d,uWA.xyz)/uWC.w,h=1.+dot(d,uWU.xyz)/uWC.z; float ln=.63+.09*sin(f*9.)+(vnoise(vP*3.1)-.5)*.22-.10*(1.-f); float in1=smoothstep(.30,.52,f+(vnoise(vP*2.)-.5)*.15); float e=abs(h-ln)*uWC.z; float bd=smoothstep(.30,.05,abs(h-ln-.09)*uWC.z)*in1; c=mix(c,vec3(.80,.70,.54)*(.75+.4*vnoise(vP*12.)),bd*(.55*uWC.x+.8*uWC.y)); float sp2=smoothstep(.20,.60,f)*smoothstep(.62,.05,e); c=mix(c,vec3(.40,.03,.02)*(.6+.7*vnoise(vP*7.)),sp2*.55*uWC.x*(1.-.6*bd)); float ck=smoothstep(.075,.03,e)*in1; ck=max(ck,smoothstep(.045,.015,abs(f-.60-.12*sin(h*8.)-(vnoise(vP*5.)-.5)*.12)*uWC.w)*smoothstep(ln-.05,ln+.05,h)); c=mix(c,vec3(.05,.004,.004),ck*uWC.x); } }
+ else if(k==32){ if(back) n=-n; vec3 d=vP-uCen; float z=abs(d.z+d.y*.18)/1.6,y=d.y/.5; float co=smoothstep(.66,.44,length(vec2(z,y*.42))+(vnoise(vP*4.)-.5)*.1); float la=sin(z*30.+y*y*3.2*(z-.3))*.5+.5; c=mix(vec3(.56,.50,.38)*(.72+.34*la),vec3(.60,.62,.56)*(.85+.25*vnoise(vP*5.)),co); rough=mix(.4,.18,co); sss=.5; }
+ else if(back){ n=-n; if(k==0||k==16){ float ca=vnoise(vP*11.)*.6+vnoise(vP*23.)*.4; c=mix(vec3(.34,.13,.08),vec3(.62,.43,.27),smoothstep(.36,.60,ca)); rough=.45; } else if(k==4){ c=vec3(.30,.03,.022)*(.6+.8*fib); } else if(fibrous) c*=.55+.5*fib; else c*=.7; }
+ else if(k==0){ float a=fbm(vP*1.3),b=vnoise(vP*9.); c*=.80+.30*a+.10*b; c=mix(c,vec3(.55,.30,.20),smoothstep(.55,.8,fbm(vP*.8+4.))*.28); rough=.56-.1*a; n=normalize(n+(vec3(vnoise(vP*6.),vnoise(vP*6.+9.),vnoise(vP*6.+17.))-.5)*.05); c*=mix(vec3(.62,.44,.34),vec3(1.),vAO);
+  if(uWC.x+uWC.y>0.){ vec3 d=vP-uWH.xyz; float f=dot(d,uWA.xyz)/uWC.w,h=1.+dot(d,uWU.xyz)/uWC.z,ln=.63+(vnoise(vP*3.1)-.5)*.22; float e=abs(h-ln)*uWC.z,g=smoothstep(.45,.75,f)*step(f,1.4); c=mix(c,vec3(.42,.03,.02),smoothstep(.55,.08,e)*g*.5*uWC.x); c=mix(c,vec3(.05,.004,.004),smoothstep(.07,.03,e)*g*uWC.x); } }
  else if(k==1||k==16){ rough=.20; spec=.05; sss=.6; c*=.92+.12*vnoise(vP*3.); if(k==16) c*=.9+.08*sin(dot(vP,uUp)*22.); }
  else if(k==2||k==3){ c*=.62+.72*fib; rough=.36; spec=.055; sss=.25; float wv=sin(ul*(k==3?9.:7.)+vQ.x*ns*3.)*.5+.5; c*=1.-.16*wv*(1.-uStr*1.6); }
  else if(k==4){ float bun=vnoise(vec3(vQ*ns*3.2,ul*.22)); c*=.50+.60*fib+.45*bun; float fat=smoothstep(.70,.80,vnoise(vec3(vQ*ns*7.,ul*.25+3.))); c=mix(c,vec3(.50,.25,.18),fat*.22); rough=.40; spec=.05; sss=.5; float e=smoothstep(.07,.0,vU)+smoothstep(.93,1.,vU); c=mix(c,vec3(.70,.60,.48)*(.6+.7*fib),clamp(e,0.,1.)*.75); }
@@ -807,7 +821,7 @@ function draw(sc, S, cam, t, w, h) {
     const gap = c ? (c.g > 2.5 ? clamp(0.12 * q.L, 0.35, 2.2) * (c.av !== undefined ? 1.2 : 1) : 0) : 0;
     if (s.m) { const mu = medUniforms(sc, S, s, t); mu.uSolid = P.solid ? 1 : 0; P.set(mu); }
     P.set({ uT0: mat(s.T0), uT1: mat(s.T1), uTF: mat(f?.T || ID), uSc: sc.H.scale, uCL: q.CL, uLen: q.L, uR: q.w, uCut: c ? [c.k, c.s, c.g, gap] : [0, 0, 0, 0], uCutP: c?.P || [0, 0, 0, 0], uShape: [s.str * nar, s.con * nar, (s.atr - s.thick * 0.9) * nar, s.swell + (s.press || 0) * 0.5], uPinch: [s.pinch, s.ps, 0, 0], uBul: s.bul ? [s.bul.k, s.bul.s, 0] : [0, 0, 0], uHer: s.her ? [...s.her.d, s.her.k] : [0, 0, 0, 0], uSq: s.squash || 0, uUp: sc.W.up && q.t === "disc" ? [0, 1, 0] : [0, 1, 0], uCen: q.c, uFragSide: side, uSpasm: s.spasm, uScat: s.scat ? [...s.scat.to, s.scat.k] : [0, 0, 0, 0],
-      uWinOn: S.win && S.win.q !== q ? (P.glass ? 2 : 1) : 0, uFrK: f ? f.k : 0, uF0: f ? [...f.p, f.m] : [0, 0, 0, 0], uFn: f ? f.n : [0, 1, 0], uFax: f ? f.ax : s.crack && sc.H.id === "hip-anterior" && q.id === "femur" ? NECK : s.crack ? V.norm(V.sub(q.at(proj(q, s.crack.p) + 0.05), q.at(proj(q, s.crack.p) - 0.05))) : [0, 1, 0], uFs: f ? f.side : [1, 0, 0], uFr: f ? f.r : 1 });
+      uWinOn: S.win && S.win.q !== q ? (P.glass ? 2 : 1) : 0, uFrK: f ? f.k : 0, uF0: f ? [...f.p, f.m] : [0, 0, 0, 0], uFn: f ? f.n : [0, 1, 0], uFax: f ? f.ax : s.crack && sc.H.id === "hip-anterior" && q.id === "femur" ? NECK : s.crack ? V.norm(V.sub(q.at(proj(q, s.crack.p) + 0.05), q.at(proj(q, s.crack.p) - 0.05))) : [0, 1, 0], uFs: f ? f.side : [1, 0, 0], uFr: f ? f.r : 1, ...wedgeU(sc, S.sp.wedge), uWC: sc.wg?.id === q.id && S.sp.wedge ? [s.wcr || 0, s.whl || 0, sc.wg.H, sc.wg.D] : [0, 0, 1, 1] });
     if (depth) return;
     const sp = new Float32Array(24), sc2 = new Float32Array(24); const ls = s.spots.slice(-6); ls.forEach((x, i) => { sp.set([...x.p, x.r], i * 4); sc2.set([...x.c, x.a], i * 4); });
     P.set({ uSpot: sp, uSpotC: sc2, uNS: ls.length, uGlow: s.glow * (0.75 + 0.25 * Math.sin(t * 2.4)) + s.pulse * (0.45 + 0.45 * Math.sin(t * 4)), uInfl: s.infl, uDeg: s.deg, uIrr: s.irr, uOcc: s.occ, uShear: s.shear, uPress: s.press, uCrack: s.crack ? [...s.crack.p, s.crack.k] : [0, 0, 0, 0], uLes: s.lesion ? [...s.lesion.p, s.lesion.k] : [0, 0, 0, 0], uLesD: s.lesion ? { partial: 0, full: 1, osteochondral: 2 }[s.lesion.d] ?? 0 : 0, uCT: s.ctear ? [...s.ctear.p, s.ctear.k] : [0, 0, 0, 0], uCTp: s.ctear && s.ctear.pat === "radial" ? 1 : 0, uFluid: s.fluid ? s.fluid.c : [0, 0, 0], uFluidK: s.fluid ? s.fluid.k : 0, uStr: s.str, uOp: s.op });
@@ -855,17 +869,17 @@ function occupancy(sc, S, cam) {
 }
 function overlay(root, sc, P, S, cam, t, rm) {
   root.replaceChildren(); const fixed = [], pos = cam.proj2; const inView = (p) => p[0] > -20 && p[0] < 820 && p[1] > -20 && p[1] < 470;
-  const tr = (q, p) => { const s = q && S.st[q.id]; return s ? ap(s.T1 === s.T0 ? s.T0 : { R: s.T0.R, t: V.lerp(s.T0.t, s.T1.t, 0.5) }, p) : p; };
+  const wp = (p) => wedgePt(sc, S.sp.wedge, p), tr = (q, p) => { p = wp(p); const s = q && S.st[q.id]; return s ? ap(s.T1 === s.T0 ? s.T0 : { R: s.T0.R, t: V.lerp(s.T0.t, s.T1.t, 0.5) }, p) : p; };
   for (const { a, age, p } of S.sp.arrows) {
     if (!a.pt) continue; const hold = a.hold ?? 4, op = p * (age > hold ? 1 - clamp((age - hold) / 0.6) : 1); if (op < 0.02) continue;
-    const d3 = dir3(sc, a.dir ?? "down"), x = V.dot(d3, cam.right), y = -V.dot(d3, cam.up), l = Math.hypot(x, y), at = pos(a.pt), k = { s: 0.7, m: 1, l: 1.35 }[a.size] || 1; let lx, ly, anc = "middle";
+    const d3 = dir3(sc, a.dir ?? "down"), x = V.dot(d3, cam.right), y = -V.dot(d3, cam.up), l = Math.hypot(x, y), at = pos(wp(a.pt)), k = { s: 0.7, m: 1, l: 1.35 }[a.size] || 1; let lx, ly, anc = "middle";
     if (l < 0.42) { F.oopMarker(root, at[0], at[1], 11 * k, V.dot(d3, cam.toward) > 0, op); lx = at[0] + 18; ly = at[1] + 5; anc = "start"; }
     else { const u = [x / l, y / l], wob = rm ? 0 : 3 * Math.sin(t * 4), tip = [at[0] - u[0] * (8 - wob), at[1] - u[1] * (8 - wob)], tl = [tip[0] - u[0] * 66 * k, tip[1] - u[1] * 66 * k], d = F.arrowD(tl, tip, 11 * k); el("path", { d, fill: "#000", opacity: 0.45 * op, transform: "translate(1.5 2.5)" }, root); el("path", { d, fill: C("fx-force"), stroke: mix("fx-force", "stage-bg", 60), "stroke-width": 0.8, opacity: op, "stroke-linejoin": "round" }, root); anc = Math.abs(u[0]) < 0.4 ? "middle" : u[0] > 0 ? "end" : "start"; lx = tl[0] - u[0] * 8; ly = tl[1] + (Math.abs(u[1]) > 0.7 ? (u[1] > 0 ? -5 : 15) : 5); }
     if (a.label) { const lines = F.wrapLabel(a.label, 24), w = Math.max(...lines.map((s) => tw(s, 13.5))), h = lines.length * 16; const bx = clamp(anc === "end" ? lx - w : anc === "middle" ? lx - w / 2 : lx, 6, 794 - w), by = clamp(anc === "middle" && ly < at[1] ? ly - h : ly - 13, 44, 380 - h); let yy = by; for (let n = 0; n < 6; n++) { const o = fixed.find((f) => bx < f.box.x + f.box.w + 6 && bx + w + 6 > f.box.x && yy < f.box.y + f.box.h + 4 && yy + h + 4 > f.box.y); if (!o) break; yy = o.box.y + o.box.h + 6 + h < 380 ? o.box.y + o.box.h + 6 : o.box.y - h - 6; }
       fixed.push({ box: { x: bx, y: yy, w, h }, lines, fs: 13.5, op, col: "fx-force" }); }
   }
-  for (const { a, age } of S.sp.impacts) { const u = age / 1; if (u >= 1 || !a.pt) continue; const p = pos(a.pt); F.cloud(root, p[0], p[1], 46 * (1 - u * 0.4), 46 * (1 - u * 0.4), "stage-ink", 0.7 * (1 - u) * (1 - u)); el("circle", { cx: p[0], cy: p[1], r: 10 + 70 * F.easeOut(u), fill: "none", stroke: C("fx-force"), "stroke-width": 3 * (1 - u) + 0.4, "stroke-opacity": 1 - u }, root); }
-  for (const { a, age } of S.sp.pains) { if (!a.pt) continue; const fade = a.hold ? 1 - clamp((age - a.hold) / 0.5) : 1, p = pos(painAt(sc, S, a.pt)), g = F.easeOut(age / 0.5) * fade, k = rm ? 1 : 1 + 0.14 * Math.sin(t * 6); if (g < 0.02) continue; F.cloud(root, p[0], p[1], 40 * k * g, 40 * k * g, "fx-pain", 0.75 * g); el("circle", { cx: p[0], cy: p[1], r: 5 * k, fill: C("fx-pain"), opacity: 0.95 * g }, root); }
+  for (const { a, age } of S.sp.impacts) { const u = age / 1; if (u >= 1 || !a.pt) continue; const p = pos(wp(a.pt)); F.cloud(root, p[0], p[1], 46 * (1 - u * 0.4), 46 * (1 - u * 0.4), "stage-ink", 0.7 * (1 - u) * (1 - u)); el("circle", { cx: p[0], cy: p[1], r: 10 + 70 * F.easeOut(u), fill: "none", stroke: C("fx-force"), "stroke-width": 3 * (1 - u) + 0.4, "stroke-opacity": 1 - u }, root); }
+  for (const { a, age } of S.sp.pains) { if (!a.pt) continue; const fade = a.hold ? 1 - clamp((age - a.hold) / 0.5) : 1, p = pos(wp(painAt(sc, S, a.pt))), g = F.easeOut(age / 0.5) * fade, k = rm ? 1 : 1 + 0.14 * Math.sin(t * 6); if (g < 0.02) continue; F.cloud(root, p[0], p[1], 40 * k * g, 40 * k * g, "fx-pain", 0.75 * g); el("circle", { cx: p[0], cy: p[1], r: 5 * k, fill: C("fx-pain"), opacity: 0.95 * g }, root); }
   const items = []; for (const L of P.labels) { if (L.t0 > t || !L.p) continue; const op = clamp((t - L.t0) / 0.35) * (t >= L.t1 ? 1 - clamp((t - L.t1) / 0.4) : 1); if (op < 0.02) continue; const p = pos(tr(L.q, L.p)); if (!inView(p)) continue; items.push({ pt: [clamp(p[0], 8, 792), clamp(p[1], 8, 380)], lines: F.wrapLabel(L.text, 26), fs: 14.5, op, target: L.key, key: L.key + L.t0 }); }
   if (!items.length && !fixed.length) return;
   const occ = occupancy(sc, S, cam); const vb = [0, 40, 800, 345];

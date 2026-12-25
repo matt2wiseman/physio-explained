@@ -346,7 +346,7 @@ export default {
           { t: 0, do: "highlight", target: "cochlea" },
           { t: 0.2, do: "label", target: "cochlea", text: "Cochlea: hearing" },
           { t: 1.0, do: "label", target: "utricle", text: "Balance organs" },
-          { t: 2.2, do: "swell", target: "cochlea", amount: 0.7 },
+          { t: 2.2, do: "effuse", target: "cochlea", amount: 0.7 },
           { t: 2.2, do: "swell", target: "saccule", amount: 0.8 },
           { t: 2.6, do: "swell", target: "utricle", amount: 0.6 },
           { t: 2.8, do: "label", target: "saccule", text: "Excess endolymph" },

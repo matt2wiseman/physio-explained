@@ -272,7 +272,7 @@ export default {
           { t: 3.6, pose: "sit-head-hold", ease: "inOut" },
           { t: 6.5, pose: "sit-head-hold" }
         ],
-        props: [{ id: "chair", type: "chair" }],
+        props: [{ id: "chair", type: "chair" }, { type: "table" }],
         highlights: [{ t: [3, 6.5], at: "head" }],
         captions: [
           { t: 0, text: "Working at a desk, a person notices yawning and tiredness before any pain." },
@@ -283,15 +283,16 @@ export default {
       { type: "closeup", label: "Pain pathway", duration: 10, scene: "head-trigeminal",
         actions: [
           { t: 0, do: "highlight", target: "cerebrum" },
-          { t: 0.4, do: "pulse", target: "cerebrum" },
-          { t: 0.6, do: "label", target: "cerebrum", text: "Aura: a slow wave across cortex" },
+          { t: 0.4, do: "wave", target: "cerebrum", at: "occipitalCortex" },
+          { t: 0.6, do: "label", target: "cerebrum", at: "occipitalCortex", text: "Aura: a slow wave across cortex" },
+          { t: 2.7, do: "fade", target: "cerebrum", to: 0.25 },
           { t: 2.8, do: "highlight", target: "ophthalmicNerve" },
           { t: 2.8, do: "irritate", target: "ophthalmicNerve" },
           { t: 3, do: "label", target: "ophthalmicNerve", text: "Trigeminal endings activate" },
           { t: 4.6, do: "dilate", target: "meningealArtery" },
-          { t: 4.8, do: "label", target: "meningealArtery", text: "Meningeal vessel" },
+          { t: 4.8, do: "label", target: "meningealArtery", at: "meningealBranch", text: "Meningeal vessel" },
           { t: 6.2, do: "highlight", target: "brainstem" },
-          { t: 6.3, do: "label", target: "brainstem", text: "Brainstem relay sensitised" },
+          { t: 6.3, do: "label", target: "brainstem", at: "trigeminalNucleus", text: "Brainstem relay sensitised" },
           { t: 7.6, do: "pain", at: "orbit" },
           { t: 8, do: "highlight", target: "upperCervicalSpine" }
         ],

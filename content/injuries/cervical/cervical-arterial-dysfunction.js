@@ -285,11 +285,22 @@ export default {
       {
         type: "closeup", label: "Artery tear", duration: 9, scene: "cervical-sagittal",
         actions: [
+          { t: 0, do: "fade", target: "atlas", to: 0.25 },
+          { t: 0, do: "fade", target: "axis", to: 0.25 },
+          { t: 0, do: "fade", target: "vertebraC3", to: 0.25 },
+          { t: 0, do: "fade", target: "vertebraC4", to: 0.25 },
+          { t: 0, do: "fade", target: "vertebraC5", to: 0.25 },
+          { t: 0, do: "fade", target: "vertebraC6", to: 0.25 },
+          { t: 0, do: "fade", target: "vertebraC7", to: 0.25 },
+          { t: 0, do: "fade", target: "spinalCord", to: 0.3 },
           { t: 0, do: "label", target: "vertebralArtery", text: "Vertebral artery" },
+          { t: 0.2, do: "flow", target: "vertebralArtery" },
+          { t: 1, do: "camera", at: "c2c3Facet", zoom: 1.9, dur: 1.2 },
           { t: 2, do: "dissect", target: "vertebralArtery" },
           { t: 3.5, do: "label", target: "vertebralArtery", text: "Tear in the wall" },
           { t: 5, do: "narrow", target: "vertebralArtery" },
-          { t: 6.5, do: "clot", target: "vertebralArtery" }
+          { t: 6.5, do: "clot", target: "vertebralArtery" },
+          { t: 6.7, do: "label", target: "vertebralArtery", text: "Clot at the tear" }
         ],
         captions: [
           { t: 0, text: "This artery carries blood to the back of the brain." },
@@ -300,7 +311,7 @@ export default {
       },
       {
         type: "micro", label: "Artery wall", duration: 9, tissue: "artery",
-        stages: [{ t: 0, stage: "healthy" }, { t: 2, stage: "endothelial-injury" }, { t: 4.5, stage: "thrombosis" }, { t: 6.8, stage: "downstream-ischaemia" }],
+        stages: [{ t: 0, stage: "healthy" }, { t: 2, stage: "endothelial-injury" }, { t: 4.5, stage: "thrombosis" }],
         captions: [
           { t: 0, text: "A smooth inner lining keeps blood flowing." },
           { t: 2, text: "Damage to the lining exposes the wall." },

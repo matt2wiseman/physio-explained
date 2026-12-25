@@ -233,7 +233,7 @@ export default {
           { t: 4.8, pose: "sit-desk", root: { x: -40 } },
           { t: 6, pose: "sit-head-hold", root: { x: -40 } }
         ],
-        props: [{ id: "chair", type: "chair" }],
+        props: [{ id: "chair", type: "chair" }, { type: "table" }],
         highlights: [{ t: [1.6, 3.4], at: "head" }, { t: [5, 6], at: "head" }],
         captions: [
           { t: 0, text: "A person with a headache disorder is working at a desk." },

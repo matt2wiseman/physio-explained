@@ -291,9 +291,9 @@ export default {
         type: "moi", label: "Onset", duration: 7, view: "lateral", environment: "home",
         actors: [{ id: "person", kit: "patient-older" }],
         keyframes: [
-          { t: 0, actor: "person", pose: "walk-heel-strike", root: { x: -55 } },
-          { t: 1.8, actor: "person", pose: "ataxic-walk-r", root: { x: -30 } },
-          { t: 3.2, actor: "person", pose: "ataxic-walk-l", root: { x: -10 } },
+          { t: 0, actor: "person", pose: "walk-heel-strike", root: { x: 15 } },
+          { t: 1.8, actor: "person", pose: "ataxic-walk-r", root: { x: 30 } },
+          { t: 3.2, actor: "person", pose: "ataxic-walk-l", root: { x: 45 } },
           { t: 4.8, actor: "person", pose: "sit-desk", root: { x: 0 } },
           { t: 7, actor: "person", pose: "sit-desk", joints: { neck: 25 } }
         ],
@@ -308,12 +308,21 @@ export default {
       {
         type: "closeup", label: "Cord compression", duration: 9, scene: "cervical-sagittal",
         actions: [
+          { t: 0, do: "fade", target: "vertebraC3", to: 0.25 },
+          { t: 0, do: "fade", target: "vertebraC4", to: 0.25 },
+          { t: 0, do: "fade", target: "vertebraC5", to: 0.25 },
+          { t: 0, do: "fade", target: "vertebraC6", to: 0.25 },
+          { t: 0, do: "fade", target: "vertebraC7", to: 0.25 },
+          { t: 0, do: "fade", target: "ligamentumNuchae", to: 0.25 },
+          { t: 0, do: "pulse", target: "spinalCord", at: 0.55 },
           { t: 0, do: "label", target: "spinalCord", text: "Spinal cord" },
+          { t: 0.2, do: "camera", at: "posteriorDiscC5C6", zoom: 1.9, dur: 1.2 },
           { t: 1.2, do: "label", target: "discC5C6", text: "C5–6 disc" },
           { t: 2.2, do: "degenerate", target: "discC5C6" },
           { t: 3.6, do: "herniate", target: "discC5C6", grade: "protrusion" },
-          { t: 4.8, do: "compress", target: "spinalCord", at: "cordC5C6", amount: 0.8 },
-          { t: 4.8, do: "label", target: "spinalCord", at: "cordC5C6", text: "Cord squeezed" },
+          { t: 4.8, do: "compress", target: "spinalCord", at: "posteriorDiscC5C6", amount: 0.8 },
+          { t: 4.8, do: "label", target: "spinalCord", at: "posteriorDiscC5C6", text: "Cord squeezed" },
+          { t: 6.8, do: "highlight", target: "posteriorLongitudinalLigament" },
           { t: 6.8, do: "label", target: "posteriorLongitudinalLigament", text: "Ligament may thicken" }
         ],
         captions: [

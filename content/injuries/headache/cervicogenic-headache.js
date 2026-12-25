@@ -367,9 +367,9 @@ export default {
           { t: 5.6, pose: "sit-desk", joints: { neck: 40, trunk: 22 }, root: { x: 0 } }
         ],
         forces: [
-          { t: [1.8, 4.2], at: "neck", dir: "forward", label: "Sustained forward head posture" },
-          { t: [4.0, 5.8], at: "head", dir: "up", label: "Pain felt in the head" }
+          { t: [1.8, 4.2], at: "neck", dir: "forward", label: "Sustained forward head posture" }
         ],
+        props: [{ type: "chair" }, { type: "table" }],
         highlights: [{ t: [3.0, 6], at: "neck" }, { t: [4.2, 6], at: "head" }],
         captions: [
           { t: 0, text: "A person works at a screen for hours, with the head forward." },

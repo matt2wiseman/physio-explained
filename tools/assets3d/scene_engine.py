@@ -7,7 +7,7 @@ from scipy.sparse.csgraph import dijkstra
 from scipy.spatial import cKDTree
 Lt, Md, An, Po, Su, In = map(np.array, ([-1., 0, 0], [1., 0, 0], [0, 0, 1.], [0, 0, -1.], [0, 1., 0], [0, -1., 0]))
 KIND = {"bone": 0, "cartilage": 1, "ligament": 2, "tendon": 3, "muscle": 4, "nerve": 5, "artery": 6, "vein": 7, "annulus": 8, "nucleus": 9, "fat": 10, "membrane": 11, "bursa": 12, "fluid": 13, "brain": 14, "skin": 15, "physis": 16, "crystal": 17,
-        "myocardium": 18, "lung": 19, "airway": 20, "valve": 21, "liver": 22, "bowel": 23, "metal": 24, "plastic": 25, "gland": 26, "epidermis": 27, "dermis": 28, "white-matter": 29, "grey-matter": 30}
+        "myocardium": 18, "lung": 19, "airway": 20, "valve": 21, "liver": 22, "bowel": 23, "metal": 24, "plastic": 25, "gland": 26, "epidermis": 27, "dermis": 28, "white-matter": 29, "grey-matter": 30, "cancellous": 31, "disc-section": 32}
 SYS = {"S": "skeletal", "J": "joints", "M": "muscular", "N": "nervous", "C": "cardiovascular", "R": "regions", "I": "insertions", "V": "visceral", "L": "lymphoid"}
 unit = lambda a: np.asarray(a, float) / (np.linalg.norm(a) + 1e-12)
 
@@ -137,14 +137,14 @@ class Scene:
     def on(s, i, p): v = s.V(i); return v[np.argmin(np.linalg.norm(v - p, axis=1))]
     def at(s, i, u): C = s.st[i]["C"]; x = np.clip(u * 23, 0, 23); j = min(22, int(x)); return C[j] + (C[j + 1] - C[j]) * (x - j)
     # ---- output
-    def write(s, out, view, centre, width, anchors, up=Su, ctx=None, dirs=None, budget=60000, ao_len=3.5, clip=1., occ_types=("bone", "cartilage", "ligament", "disc", "tendon")):
+    def write(s, out, view, centre, width, anchors, up=Su, ctx=None, dirs=None, extra=None, budget=60000, ao_len=3.5, clip=1., occ_types=("bone", "cartilage", "ligament", "disc", "tendon")):
         toward = unit(view); right = unit(np.cross(up, toward)); upv = np.cross(toward, right); hw = width / 2; hh = hw * 9 / 16; centre = np.array(centre, float)
         # clip far-away geometry
         for i in list(s.order):
             q = s.st[i]; r = q["V"] - centre; ins = (np.abs(r @ right) < hw * 1.5 * clip + 1) & (np.abs(r @ upv) < hh * 1.7 * clip + 1); m = ins[q["F"]].any(1)
             if not m.any(): print("   ! outside frame:", i); s.order.remove(i); del s.st[i]; continue
             ids, inv = np.unique(q["F"][m], return_inverse=True); q["F"] = inv.reshape(-1, 3); 
-            for k in ("V", "k", "u", "q", *(["N0"] if "N0" in q else [])): q[k] = q[k][ids]
+            for k in ("V", "k", "u", "q", *(x for x in ("N0", "x") if x in q)): q[k] = q[k][ids]
         for i in s.order: s.st[i]["N"] = s.st[i]["N0"] if "N0" in s.st[i] else np.nan_to_num(normals(s.st[i]["V"], s.st[i]["F"]))
         # outward normals for closed-ish shapes (atlas winding is outward already; procedural bands checked here)
         occ = [i for i in s.order if s.st[i]["type"] in ("bone", "cartilage", "ligament", "disc", "tendon", "organ", "airway", "valve", "implant", "brain") and not s.st[i]["ghost"] == 0]
@@ -167,12 +167,13 @@ class Scene:
         nv = sum(len(s.st[i]["V"]) for i in s.order); arr = np.zeros(nv, dt); I = []; o = 0; info = {}; io = 0
         for i in s.order:
             q = s.st[i]; n = len(q["V"]); sl = slice(o, o + n); v = q["V"] - centre; arr["p"][sl] = np.round(v / sc); arr["u"][sl] = np.round(q["u"] * 65535); arr["n"][sl] = np.round(q["N"] * 127); arr["k"][sl] = q["k"]; arr["q"][sl] = np.clip(np.round(q["q"] * 500), -32767, 32767); arr["ao"][sl] = np.round(AO[i] * 255)
+            if "x" in q: arr["x"][sl] = np.round(np.clip(q["x"], 0, 1) * 255)   # per-vertex weights of the vertebral wedge collapse
             I.append(q["F"] + o); r = np.linalg.norm(v - v.mean(0), axis=1)
             info[i] = dict(t=q["type"], s=io, n=int(q["F"].size), c=np.round(v.mean(0), 3).tolist(), r=round(float(np.percentile(r, 95)), 3), L=round(q["L"], 3), C=np.round(q["C"] - centre, 3).ravel().tolist(), w=round(float(np.percentile(np.linalg.norm(q["q"], axis=1), 80)), 3)); 
             if q["ghost"] is not None: info[i]["g"] = q["ghost"]
             io += q["F"].size; o += n
         I = np.concatenate(I).ravel(); I = I.astype("<u4" if nv > 65535 else "<u2")
-        H = dict(v=1, id=s.name, view=dict(right=right.round(5).tolist(), up=upv.round(5).tolist(), toward=toward.round(5).tolist()), width=width, scale=sc, nv=nv, ni=int(I.size), i32=bool(nv > 65535), S=info, A={k: np.round(np.asarray(p) - centre, 3).tolist() for k, p in anchors.items()}, dirs={k: np.asarray(v).tolist() for k, v in (dirs or {}).items()})
+        H = dict(v=1, id=s.name, view=dict(right=right.round(5).tolist(), up=upv.round(5).tolist(), toward=toward.round(5).tolist()), width=width, scale=sc, nv=nv, ni=int(I.size), i32=bool(nv > 65535), S=info, A={k: np.round(np.asarray(p) - centre, 3).tolist() for k, p in anchors.items()}, dirs={k: np.asarray(v).tolist() for k, v in (dirs or {}).items()}, **(extra or {}))
         h = json.dumps(H, separators=(",", ":")).encode(); h += b" " * ((4 - (len(h) + 4) % 4) % 4); raw = struct.pack("<I", len(h)) + h + arr.tobytes() + I.tobytes(); open(f"{out}/scene-{s.name}.bin", "wb").write(raw)
         for i in s.order:
             u = [k for k, p in anchors.items() if not np.isfinite(p).all()]

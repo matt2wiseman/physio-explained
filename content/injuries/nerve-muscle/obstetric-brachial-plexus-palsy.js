@@ -315,7 +315,7 @@ export default {
         props: [{ id: "bed", type: "hospital-bed" }],
         highlights: [{ t: [1.5, 6.5], at: "armR" }],
         captions: [
-          { t: 0, text: "After a difficult birth, one arm lies still while the other moves." },
+          { t: 0, text: "After a difficult birth, one arm lies still while the other moves (older child shown)." },
           { t: 2.6, text: "Mild and severe injuries can look alike at first, so repeated checks matter." }
         ]
       },
@@ -325,7 +325,7 @@ export default {
         actions: [
           { t: 0, do: "label", target: "upperTrunk", text: "Upper trunk (C5–6)" },
           { t: 0.8, do: "label", target: "clavicle", text: "Clavicle" },
-          { t: 2, do: "arrow", at: "headSide", dir: "up", label: "Head tilted away" },
+          { t: 2, do: "arrow", at: "headSide", dir: 30, label: "Head tilted away" },
           { t: 2, do: "arrow", at: "shoulderTip", dir: "down", label: "Shoulder held back" },
           { t: 3.2, do: "stretch", target: "upperTrunk", amount: 0.9 },
           { t: 5, do: "stretch", target: "middleTrunk", amount: 0.6 },
@@ -341,7 +341,7 @@ export default {
       },
       {
         type: "micro", label: "Injury & repair", duration: 9, tissue: "nerve",
-        stages: [{ t: 0, stage: "healthy" }, { t: 2, stage: "axonal-injury" }, { t: 4.5, stage: "wallerian-degeneration" }, { t: 6.8, stage: "regeneration" }],
+        stages: [{ t: 0, stage: "healthy" }, { t: 2, stage: "wallerian-degeneration" }, { t: 6.8, stage: "regeneration" }],
         captions: [
           { t: 0, text: "Healthy nerve fibres run inside supporting tubes." },
           { t: 2, text: "A severe stretch breaks fibres inside the nerve." },

@@ -369,14 +369,19 @@ export default {
       {
         type: "closeup", label: "Open spine", duration: 9, scene: "spinal-cord",
         actions: [
+          { t: 0, do: "fade", target: "disc", to: 0.15 },
+          { t: 0, do: "fade", target: "whiteMatter", to: 0.35 },
           { t: 0, do: "highlight", target: "vertebra" },
-          { t: 0.8, do: "label", target: "vertebra", text: "Arch normally closes the back" },
-          { t: 2.6, do: "arrow", at: "posteriorArch", dir: "posterior", label: "Open arch" },
-          { t: 2.8, do: "move", target: "dura", dir: "posterior", amount: 0.5 },
-          { t: 2.8, do: "label", target: "dura", text: "Sac bulges out" },
+          { t: 0.3, do: "camera", at: "posteriorArch", zoom: 1.3, dur: 1 },
+          { t: 0.8, do: "label", target: "vertebra", at: "posteriorArch", text: "Arch normally closes the back" },
+          { t: 2.6, do: "fade", target: "vertebra", to: 0.2 },
+          { t: 2.6, do: "label", target: "vertebra", at: "posteriorArch", text: "Arch stays open" },
+          { t: 2.8, do: "show", target: "dura" },
+          { t: 2.8, do: "move", target: "dura", dir: "posterior", amount: 0.8 },
+          { t: 3.2, do: "label", target: "dura", text: "Sac bulges out" },
           { t: 4.8, do: "degenerate", target: "corticospinalTract" },
           { t: 4.8, do: "degenerate", target: "dorsalColumns" },
-          { t: 4.8, do: "label", target: "corticospinalTract", text: "Movement signals affected" },
+          { t: 4.8, do: "label", target: "corticospinalTract", at: "corticospinalRight", text: "Movement signals affected" },
           { t: 6.6, do: "degenerate", target: "ventralRoot" }
         ],
         captions: [

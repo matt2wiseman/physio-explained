@@ -238,7 +238,7 @@ export default {
           { t: 4, pose: "sit-head-hold" },
           { t: 6, pose: "sit-head-hold" }
         ],
-        props: [{ id: "chair", type: "chair" }],
+        props: [{ id: "chair", type: "chair" }, { type: "table" }],
         highlights: [{ t: [2.5, 6], at: "neck" }],
         captions: [
           { t: 0, text: "A long, stressful day sitting at work after a short night." },

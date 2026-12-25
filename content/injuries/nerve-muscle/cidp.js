@@ -305,8 +305,8 @@ export default {
           { t: 0, actor: "person", pose: "walk-heel-strike", root: { x: -70 } },
           { t: 2, actor: "person", pose: "foot-drop-walk", root: { x: -30 } },
           { t: 3.8, actor: "person", pose: "stick-walk", root: { x: 0 } },
-          { t: 5.5, actor: "person", pose: "stand", joints: { trunk: 10, neck: 14 }, root: { x: 10 } },
-          { t: 7, actor: "person", pose: "stand", joints: { trunk: 10, neck: 20 } }
+          { t: 5.5, actor: "person", pose: "stick-walk", joints: { trunk: 10, neck: 14 }, root: { x: 10 } },
+          { t: 7, actor: "person", pose: "stick-walk", joints: { trunk: 10, neck: 20 } }
         ],
         props: [{ id: "stick", type: "walking-stick" }],
         highlights: [{ t: [1.5, 7], at: "calfR" }, { t: [3.8, 7], at: "handR" }],
@@ -322,13 +322,14 @@ export default {
         type: "closeup", label: "The nerve", duration: 9, scene: "peripheral-nerve",
         actions: [
           { t: 0, do: "highlight", target: "nerve" },
-          { t: 0.4, do: "label", target: "nerve", text: "Myelinated nerve" },
+          { t: 0.2, do: "camera", at: "distalNerve", zoom: 1.4, dur: 1.2 },
+          { t: 0.4, do: "label", target: "nerve", at: "distalNerve", text: "Myelinated nerve" },
           { t: 2.2, do: "inflame", target: "nerve", amount: 0.7 },
-          { t: 2.2, do: "label", target: "nerve", text: "Immune attack" },
+          { t: 2.2, do: "label", target: "nerve", at: "distalNerve", text: "Immune attack" },
           { t: 4.2, do: "demyelinate", target: "nerve" },
-          { t: 4.2, do: "label", target: "nerve", text: "Signals slow or block" },
+          { t: 4.2, do: "label", target: "nerve", at: "distalNerve", text: "Signals slow or block" },
           { t: 6.6, do: "reset", target: "nerve", dur: 1.5 },
-          { t: 6.6, do: "label", target: "nerve", text: "Treatment allows repair" }
+          { t: 6.6, do: "label", target: "nerve", at: "distalNerve", text: "Treatment allows repair" }
         ],
         captions: [
           { t: 0, text: "Myelin lets signals travel quickly to and from the legs." },

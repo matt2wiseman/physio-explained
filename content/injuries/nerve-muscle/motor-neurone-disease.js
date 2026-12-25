@@ -299,9 +299,9 @@ export default {
         type: "moi", label: "Onset", duration: 7, view: "lateral", environment: "home",
         actors: [{ id: "person", kit: "patient-older" }],
         keyframes: [
-          { t: 0, actor: "person", pose: "walk-heel-strike", root: { x: -70 } },
-          { t: 2, actor: "person", pose: "foot-drop-walk", root: { x: -35 } },
-          { t: 4, actor: "person", pose: "stick-walk", root: { x: -5 } },
+          { t: 0, actor: "person", pose: "walk-heel-strike", root: { x: 15 } },
+          { t: 2, actor: "person", pose: "foot-drop-walk", root: { x: 30 } },
+          { t: 4, actor: "person", pose: "stick-walk", root: { x: 45 } },
           { t: 5.5, actor: "person", pose: "sit", root: { x: 0 } },
           { t: 7, actor: "person", pose: "sit", joints: { neck: 30, trunk: 16 } }
         ],
@@ -319,12 +319,14 @@ export default {
         type: "closeup", label: "Motor neurones", duration: 9, scene: "spinal-cord",
         actions: [
           { t: 0, do: "highlight", target: "corticospinalTract" },
-          { t: 0.3, do: "label", target: "corticospinalTract", text: "Upper motor neurone path" },
-          { t: 1.8, do: "label", target: "anteriorHorn", text: "Lower motor neurone cells" },
+          { t: 0.2, do: "camera", at: "cordCentre", zoom: 1.5, dur: 1.2 },
+          { t: 0.3, do: "label", target: "corticospinalTract", at: "corticospinalLeft", text: "Upper motor neurone path" },
+          { t: 1.8, do: "label", target: "anteriorHorn", at: "anteriorHornRight", text: "Lower motor neurone cells" },
           { t: 3.4, do: "degenerate", target: "corticospinalTract" },
-          { t: 3.4, do: "label", target: "corticospinalTract", text: "Stiffness, brisk reflexes" },
+          { t: 3.4, do: "label", target: "corticospinalTract", at: "corticospinalLeft", text: "Stiffness, brisk reflexes" },
           { t: 5.4, do: "atrophy", target: "anteriorHorn", amount: 0.8 },
-          { t: 5.4, do: "label", target: "anteriorHorn", text: "Weakness and wasting" },
+          { t: 5.4, do: "label", target: "anteriorHorn", at: "anteriorHornRight", text: "Weakness and wasting" },
+          { t: 7.0, do: "camera", zoom: 1, dur: 1 },
           { t: 7.2, do: "degenerate", target: "ventralRoot" }
         ],
         captions: [

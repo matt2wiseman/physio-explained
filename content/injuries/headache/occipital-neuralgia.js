@@ -354,7 +354,8 @@ export default {
           { t: 0.3, do: "label", target: "greaterOccipitalNerve", text: "Greater occipital" },
           { t: 1.5, do: "label", target: "suboccipitals", text: "Deep neck muscles" },
           { t: 2.5, do: "highlight", target: "upperTrapezius" },
-          { t: 3.4, do: "compress", target: "greaterOccipitalNerve", at: 0.3 },
+          { t: 2.6, do: "camera", at: "greaterOccipitalExit", zoom: 1.7, dur: 1.2 },
+          { t: 3.4, do: "compress", target: "greaterOccipitalNerve", at: "greaterOccipitalExit" },
           { t: 5.2, do: "irritate", target: "greaterOccipitalNerve" },
           { t: 6.6, do: "fire", target: "greaterOccipitalNerve" },
           { t: 6.6, do: "pain", at: "occiput" }

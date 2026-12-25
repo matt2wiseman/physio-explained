@@ -489,6 +489,7 @@ export default {
           { t: 5.4, pose: "sit-desk", joints: { neck: -28 }, root: { x: 0 } },
           { t: 6.6, pose: "sit-desk", joints: { neck: 10 }, root: { x: 0 } }
         ],
+        props: [{ type: "chair" }, { type: "table" }],
         forces: [
           { t: [4.0, 5.6], at: "neck", dir: "backward", label: "Neck extended: dizziness is provoked", size: "m" }
         ],
@@ -514,7 +515,7 @@ export default {
           { t: 2.2, do: "spasm", target: "suboccipitals" },
           { t: 2.6, do: "irritate", target: "greaterOccipitalNerve" },
           { t: 3.4, do: "pain", at: "occiputBase", hold: 4 },
-          { t: 3.6, do: "arrow", at: "c2c3Facet", dir: "posterior", label: "Altered signals to the brainstem", size: "m" },
+          { t: 3.6, do: "arrow", at: "c2c3Facet", dir: "up", label: "Altered signals to the brainstem", size: "m" },
           { t: 5.4, do: "unhighlight", target: "facetC2C3" },
           { t: 5.4, do: "unhighlight", target: "suboccipitals" },
           { t: 5.6, do: "highlight", target: "vertebralArtery" },

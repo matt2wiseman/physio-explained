@@ -333,7 +333,7 @@ export default {
         actors: [{ id: "patient", kit: "patient-older" }],
         keyframes: [
           { t: 0, pose: "stand", root: { x: 0 } },
-          { t: 1.8, pose: "stand", root: { x: 0 }, joints: { shoulderR: 40, elbowR: 130 } },
+          { t: 1.8, pose: "stand", root: { x: 0 }, joints: { shoulderL: 40, elbowL: 130 } },
           { t: 2.4, pose: "head-hold", root: { x: -4 }, ease: "in" },
           { t: 4.0, pose: "head-hold", root: { x: -4 }, joints: { neck: 14 } },
           { t: 6.0, pose: "stand", root: { x: -4 } }
@@ -351,8 +351,9 @@ export default {
         type: "closeup", label: "Vessel on nerve", duration: 9, scene: "brain-base",
         actions: [
           { t: 0, do: "highlight", target: "trigeminalNerve" },
-          { t: 0.3, do: "label", target: "trigeminalNerve", text: "Trigeminal nerve" },
-          { t: 1.2, do: "label", target: "pons", text: "Brainstem (pons)" },
+          { t: 0.3, do: "label", target: "trigeminalNerve", at: "trigeminalRoot", text: "Trigeminal nerve" },
+          { t: 0.6, do: "camera", at: "trigeminalRoot", zoom: 1.9, dur: 1.2 },
+          { t: 1.2, do: "label", target: "pons", at: "ponsCentre", text: "Brainstem (pons)" },
           { t: 2.4, do: "pulse", target: "basilarArtery" },
           { t: 2.6, do: "arrow", at: "trigeminalRoot", dir: "lateral", label: "Vessel pulsing on root" },
           { t: 3.8, do: "compress", target: "trigeminalNerve", at: "trigeminalRoot" },

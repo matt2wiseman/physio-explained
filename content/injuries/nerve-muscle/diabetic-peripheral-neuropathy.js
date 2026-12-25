@@ -305,9 +305,9 @@ export default {
         type: "moi", label: "Onset", duration: 7, view: "lateral", environment: "home",
         actors: [{ id: "person", kit: "patient-older" }],
         keyframes: [
-          { t: 0, actor: "person", pose: "walk-heel-strike", root: { x: -50 } },
-          { t: 2, actor: "person", pose: "walk-push-off", root: { x: -25 } },
-          { t: 3.8, actor: "person", pose: "stand", joints: { neck: 28, trunk: 8 }, root: { x: -10 } },
+          { t: 0, actor: "person", pose: "walk-heel-strike", root: { x: 15 } },
+          { t: 2, actor: "person", pose: "walk-push-off", root: { x: 35 } },
+          { t: 3.8, actor: "person", pose: "stand", joints: { neck: 28, trunk: 8 }, root: { x: 45 } },
           { t: 5.4, actor: "person", pose: "sit", root: { x: 0 } },
           { t: 7, actor: "person", pose: "sit", joints: { neck: 30, trunk: 25 } }
         ],
@@ -323,9 +323,10 @@ export default {
       {
         type: "closeup", label: "Nerve", duration: 9, scene: "peripheral-nerve",
         actions: [
-          { t: 0, do: "label", target: "nerve", text: "Long nerve" },
+          { t: 0, do: "label", target: "nerve", at: "distalNerve", text: "Long nerve" },
           { t: 1.5, do: "label", target: "vasaNervorum", text: "Small blood vessels" },
           { t: 2.8, do: "narrow", target: "vasaNervorum" },
+          { t: 3.8, do: "camera", at: "distalNerve", zoom: 1.6, dur: 1.2 },
           { t: 4.6, do: "degenerate", target: "nerve", at: "distalNerve", amount: 0.8 },
           { t: 4.6, do: "label", target: "nerve", at: "distalNerve", text: "Far ends fail first" },
           { t: 7, do: "irritate", target: "nerve", at: "distalNerve" }
@@ -339,7 +340,7 @@ export default {
       },
       {
         type: "micro", label: "Fibre damage", duration: 9, tissue: "nerve",
-        stages: [{ t: 0, stage: "healthy" }, { t: 2.2, stage: "ischaemia" }, { t: 4.4, stage: "axonal-injury" }, { t: 6.8, stage: "wallerian-degeneration" }],
+        stages: [{ t: 0, stage: "healthy" }, { t: 3.6, stage: "wallerian-degeneration" }],
         captions: [
           { t: 0, text: "Healthy axons carry signals, fed by small vessels." },
           { t: 2.2, text: "Poor supply and metabolic stress weaken the fibres." },

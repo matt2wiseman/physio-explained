@@ -345,9 +345,9 @@ export default {
         type: "moi", label: "Onset", duration: 6, view: "lateral", environment: "home",
         actors: [{ id: "athlete", kit: "patient" }],
         keyframes: [
-          { t: 0, pose: "stand", root: { x: -20 } },
-          { t: 2, pose: "walk-heel-strike", root: { x: 0 } },
-          { t: 3.8, pose: "dizzy-sway", root: { x: 5 } },
+          { t: 0, pose: "stand", root: { x: 40 } },
+          { t: 2, pose: "walk-heel-strike", root: { x: 55 } },
+          { t: 3.8, pose: "stand", joints: { kneeR: 22, kneeL: 18, trunk: 14 }, root: { x: 45 } },
           { t: 6, pose: "sit", root: { x: 5 } }
         ],
         props: [{ id: "chair", type: "chair" }],
@@ -363,11 +363,12 @@ export default {
         type: "closeup", label: "Inflamed cord", duration: 9, scene: "spinal-cord",
         actions: [
           { t: 0, do: "highlight", target: "whiteMatter" },
+          { t: 1.0, do: "camera", at: "cordCentre", zoom: 1.4, dur: 1.2 },
           { t: 1.4, do: "inflame", target: "whiteMatter", amount: 0.8 },
           { t: 2.6, do: "oedema", target: "greyMatter" },
-          { t: 2.6, do: "label", target: "greyMatter", text: "Swelling across the cord" },
+          { t: 2.6, do: "label", target: "greyMatter", at: "anteriorHornRight", text: "Swelling across the cord" },
           { t: 4.4, do: "demyelinate", target: "corticospinalTract" },
-          { t: 4.4, do: "label", target: "corticospinalTract", text: "Movement signals slowed" },
+          { t: 4.4, do: "label", target: "corticospinalTract", at: "corticospinalLeft", text: "Movement signals slowed" },
           { t: 6.0, do: "demyelinate", target: "spinothalamicTract" },
           { t: 6.0, do: "label", target: "spinothalamicTract", text: "Sensation altered" }
         ],

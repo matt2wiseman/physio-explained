@@ -494,15 +494,15 @@ export default {
         type: "moi", label: "Provocation", duration: 7, view: "lateral", environment: "plain",
         actors: [{ id: "patient", kit: "athlete" }],
         keyframes: [
-          { t: 0, pose: "long-sit", root: { x: 0, lift: 53 } },
-          { t: 1.5, pose: "long-sit", root: { x: 0, lift: 53 } },
+          { t: 0, pose: "long-sit", root: { x: 0, lift: 48 } },
+          { t: 1.5, pose: "long-sit", root: { x: 0, lift: 48 } },
           { t: 3.0, pose: "lie-supine", joints: { neck: -20 }, root: { x: 0, lift: 53 }, ease: "inOut" },
           { t: 4.6, pose: "lie-supine", joints: { neck: -20 }, root: { x: 0, lift: 53 } },
-          { t: 6.0, pose: "long-sit", root: { x: 0, lift: 53 }, ease: "inOut" }
+          { t: 6.0, pose: "long-sit", root: { x: 0, lift: 48 }, ease: "inOut" }
         ],
         props: [{ id: "plinth", type: "bench", h: 56, keyframes: [{ t: 0, x: 8, y: 0 }] }],
         forces: [
-          { t: [3.0, 4.6], at: "head", dir: "backward", label: "Head back and turned (Dix-Hallpike)", size: "m" }
+          { t: [3.0, 4.6], at: "head", dir: "down", label: "Head tipped back", size: "m" }
         ],
         highlights: [{ t: [3.0, 7], at: "head" }],
         captions: [
@@ -521,15 +521,17 @@ export default {
         actions: [
           { t: 0, do: "highlight", target: "posteriorCanal" },
           { t: 0.2, do: "label", target: "posteriorCanal", text: "Posterior canal" },
-          { t: 0.8, do: "label", target: "otoconia", text: "Otoconia on the utricle" },
+          { t: 0.8, do: "label", target: "otoconia", at: "utricleMacula", text: "Otoconia on the utricle" },
           { t: 1.6, do: "arrow", at: "utricleMacula", dir: "down", size: "m" },
           { t: 2.0, do: "scatter", target: "otoconia", to: "posteriorCanalLongArm" },
+          { t: 4.0, do: "label", target: "otoconia", at: "posteriorCanalLongArm", text: "Crystals in the canal" },
           { t: 4.4, do: "arrow", at: "posteriorCanalLongArm", dir: "down", label: "Head moves: crystals fall", size: "m" },
           { t: 4.6, do: "scatter", target: "otoconia", to: "posteriorCanalAmpulla" },
           { t: 5.6, do: "irritate", target: "vestibularNerve" },
           { t: 5.8, do: "label", target: "vestibularNerve", text: "False rotation signal: vertigo" },
           { t: 7.0, do: "arrow", at: "commonCrus", dir: "up", label: "Epley: crystals return", size: "m" },
-          { t: 7.2, do: "scatter", target: "otoconia", to: "utricleMacula" },
+          { t: 7.2, do: "scatter", target: "otoconia", to: "utricleMacula", dur: 1.6 },
+          { t: 8.8, do: "label", target: "otoconia", at: "utricleMacula", text: "Back in the utricle" },
           { t: 9.0, do: "reset", target: "vestibularNerve" }
         ],
         captions: [

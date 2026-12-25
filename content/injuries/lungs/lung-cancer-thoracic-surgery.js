@@ -327,28 +327,32 @@ export default {
       },
       { type: "zoom", label: "To the lung", duration: 1.4, to: "chest", captions: [{ t: 0, text: "Looking inside the right lung." }] },
       {
-        type: "closeup", label: "Tumour and surgery", duration: 10, scene: "lungs-anterior",
+        type: "closeup", label: "Tumour", duration: 4.5, scene: "lungs-anterior",
         actions: [
           { t: 0.2, do: "label", target: "rightUpperLobe", at: "peripheralNodule", text: "Right upper lobe" },
           { t: 1.2, do: "lesion", target: "rightUpperLobe", at: "peripheralNodule", amount: 0.5 },
           { t: 2.0, do: "label", target: "rightUpperLobe", at: "peripheralNodule", text: "Tumour" },
-          { t: 4.0, do: "resect", target: "rightUpperLobe" },
-          { t: 4.6, do: "label", target: "rightUpperLobe", at: "rightHilum", text: "Upper lobe removed" },
-          { t: 4.9, do: "hide", target: "rightUpperLobe" },
-          { t: 4.9, do: "lesion", target: "rightUpperLobe", at: "peripheralNodule", amount: 0.01, radius: 0.01, dur: 0.1 },
-          { t: 4.95, do: "hide", target: "rightUpperLobe" },
-          { t: 5.4, do: "air", target: "rightPleuralSpace", amount: 0.5 },
-          { t: 5.6, do: "label", target: "rightPleuralSpace", at: "rightApex", text: "Air and fluid drain" },
-          { t: 7.5, do: "dilate", target: "rightMiddleLobe", amount: 0.6, dur: 1.5 },
-          { t: 7.5, do: "recover", target: "rightLowerLobe" },
-          { t: 7.6, do: "label", target: "rightMiddleLobe", text: "Remaining lung expands" }
+          { t: 2.2, do: "camera", at: "peripheralNodule", zoom: 1.5, dur: 1 }
         ],
         captions: [
           { t: 0, text: "Each lobe has its own airway and blood supply." },
-          { t: 1.3, text: "A tumour grows, often without early symptoms." },
-          { t: 4.0, text: "A lobectomy removes the affected lobe and seals its airway." },
-          { t: 5.5, text: "A chest drain removes air and fluid from the space." },
-          { t: 7.5, text: "Deep breathing and walking help the remaining lung expand." }
+          { t: 1.3, text: "A tumour grows, often without early symptoms." }
+        ]
+      },
+      {
+        type: "closeup", label: "Surgery", duration: 7, scene: "lungs-anterior",
+        actions: [
+          { t: 0.4, do: "resect", target: "rightUpperLobe" },
+          { t: 0.6, do: "label", target: "rightUpperLobe", at: "rightHilum", text: "Upper lobe removed" },
+          { t: 2.2, do: "air", target: "rightPleuralSpace", amount: 0.5 },
+          { t: 2.4, do: "label", target: "rightPleuralSpace", at: "rightApex", text: "Air and fluid drain" },
+          { t: 4.3, do: "dilate", target: "rightMiddleLobe", amount: 0.6, dur: 1.5 },
+          { t: 4.4, do: "label", target: "rightMiddleLobe", text: "Remaining lung expands" }
+        ],
+        captions: [
+          { t: 0, text: "A lobectomy removes the affected lobe and seals its airway." },
+          { t: 2.2, text: "A chest drain removes air and fluid from the space." },
+          { t: 4.3, text: "Deep breathing and walking help the remaining lung expand." }
         ]
       },
       {

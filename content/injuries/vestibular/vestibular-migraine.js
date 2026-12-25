@@ -369,7 +369,7 @@ export default {
           { t: 2.0, do: "label", target: "trigeminalGanglion", text: "Trigeminal system" },
           { t: 2.4, do: "highlight", target: "trigeminalGanglion" },
           { t: 4.0, do: "dilate", target: "meningealArtery", amount: 0.5 },
-          { t: 4.2, do: "label", target: "meningealArtery", text: "Meningeal vessel" },
+          { t: 4.2, do: "label", target: "meningealArtery", at: "meningealBranch", text: "Meningeal vessel" },
           { t: 5.8, do: "pulse", target: "brainstem" },
           { t: 6.0, do: "pain", at: "temple" },
           { t: 8.0, do: "reset", target: "ophthalmicNerve" }

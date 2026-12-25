@@ -315,28 +315,29 @@ export default {
           { t: 4.6, text: "Pain follows, and the posture becomes more stooped." }
         ]
       },
-      { type: "zoom", label: "Zoom in", duration: 1.4, to: "upperBack", captions: [{ t: 0, text: "One vertebra seen from the front and above, with the spinal cord behind it." }] },
+      { type: "zoom", label: "Zoom in", duration: 1.4, to: "upperBack", captions: [{ t: 0, text: "The middle of the back, cut down the midline and seen from the side. The front is on the right." }] },
       {
-        type: "closeup", label: "Vertebra", duration: 10, scene: "spinal-cord",
+        type: "closeup", label: "Vertebra", duration: 12, scene: "thoracic-sagittal",
         actions: [
-          { t: 0, do: "highlight", target: "vertebra" },
-          { t: 0.3, do: "label", target: "vertebra", at: "vertebralBody", text: "Weakened vertebral body" },
-          { t: 0.4, do: "camera", at: "injuryLevel", zoom: 1.2, dur: 1 },
-          { t: 1.5, do: "arrow", at: "vertebralBody", dir: "down", label: "Flexion load", hold: 2.4 },
-          { t: 2.6, do: "unhighlight", target: "vertebra" },
-          { t: 2.8, do: "fracture", target: "vertebra", pattern: "wedge", at: "vertebralBody" },
-          { t: 2.8, do: "impact", at: "vertebralBody" },
-          { t: 4, do: "bruise", target: "vertebra", at: "vertebralBody" },
-          { t: 4.4, do: "label", target: "vertebra", at: "vertebralBody", text: "Front collapses; back wall often intact" },
-          { t: 5.7, do: "pain", at: "vertebralBody", hold: 2 },
-          { t: 8, do: "pulse", target: "whiteMatter" },
-          { t: 8.1, do: "label", target: "whiteMatter", at: "cordCentre", text: "Spinal cord in the canal" }
+          { t: 0.3, do: "label", target: "vertebraT8", at: "t8Body", text: "T8: thin, weak spongy bone" },
+          { t: 0.4, do: "camera", at: "t8Body", zoom: 1.2, dur: 1 },
+          { t: 1.4, do: "arrow", at: "t8SuperiorEndplate", dir: "down", label: "Bending load", hold: 2.2 },
+          { t: 2.8, do: "fracture", target: "vertebraT8", pattern: "vertebral-wedge", at: "t8Anterior", amount: 0.4, dur: 1.2 },
+          { t: 2.8, do: "impact", at: "t8Anterior" },
+          { t: 4, do: "label", target: "vertebraT8", at: "t8Anterior", text: "Front crushed: height lost" },
+          { t: 5.6, do: "pain", at: "t8Anterior", hold: 1.6 },
+          { t: 5.8, do: "label", target: "vertebraT8", at: "t8PosteriorWall", text: "Back wall keeps its height" },
+          { t: 7.4, do: "pulse", target: "spinalCord" },
+          { t: 7.5, do: "label", target: "spinalCord", at: "cordT8", text: "Spinal cord behind the body" },
+          { t: 9.6, do: "reset", target: "vertebraT8", dur: 1.4 },
+          { t: 9.8, do: "label", target: "vertebraT8", at: "t8Anterior", text: "Healed, still wedge-shaped" }
         ],
         captions: [
           { t: 0, text: "Osteoporosis leaves little spare strength inside the vertebra." },
-          { t: 2.8, text: "The front collapses into a wedge shape." },
+          { t: 2.8, text: "The front collapses into a wedge and the spine above tilts forward." },
           { t: 5.5, text: "The area becomes very sore and the back muscles guard." },
-          { t: 8, text: "New leg or bladder symptoms mean the canal may be involved: emergency." }
+          { t: 7.4, text: "New leg or bladder symptoms mean the canal may be involved: emergency." },
+          { t: 9.6, text: "The bone heals over weeks, but the lost height does not come back." }
         ]
       },
       {
