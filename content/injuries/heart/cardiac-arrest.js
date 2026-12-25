@@ -13,7 +13,7 @@ export default {
   summary: "The heart suddenly stops pumping. Survivors may have brain, chest wall, heart and emotional effects, so rehabilitation covers thinking, fatigue and confidence as well as fitness.",
   keyFacts: [
     { label: "Survival", value: "About 8.8% survive to hospital discharge after out-of-hospital arrest treated with CPR (global pooled)" },
-    { label: "Thinking problems", value: "Common; 59% of tested survivors at 6 months in one large trial group" },
+    { label: "Thinking problems", value: "Common; 59% of tested survivors at 6 months in one trial of people comatose on admission" },
     { label: "Fatigue", value: "29% of survivors 1–5 years later in a Danish survey" },
     { label: "First action", value: "Call an ambulance or arrest team, start CPR, use a defibrillator" },
     { label: "Screen", value: "Cognition, mood, fatigue and function, not only the heart" }
@@ -183,7 +183,9 @@ export default {
     "Unresponsive and not breathing normally: call for help or an ambulance, start CPR and attach a defibrillator.",
     "Chest pain at rest, fainting, new palpitations or breathlessness: stop and summon emergency help.",
     "A shock from an implanted defibrillator with symptoms, or repeated shocks: call an ambulance.",
+    "A single shock with full, immediate recovery: stop, and contact the device clinic or cardiology the same day.",
     "New sudden breathlessness or one-sided chest pain after CPR: possible pneumothorax; urgent medical review.",
+    "New abdominal or shoulder-tip pain, expanding bruising or falling haemoglobin after CPR, especially on anticoagulants: possible internal bleeding; urgent medical review.",
     "New neurological deficit, seizure or falling conscious level: rapid response.",
     "Thoughts of self-harm or severe distress: same-day mental health escalation."
   ],
@@ -200,13 +202,14 @@ export default {
       { name: "Exercise-based cardiac rehabilitation", description: "A review of 3 trials and 11 observational studies could not determine effectiveness; two small studies reported no adverse events [r11]. Guidelines still support offering rehabilitation [r1,r2].", evidence: "limited", recommendation: "recommended", refs: ["r1", "r2", "r11"] },
       { name: "Neurological rehabilitation for brain injury", description: "Task practice, balance and mobility with cognitive support; very low-quality evidence of better neurological function with inpatient rehabilitation [r11].", evidence: "very-limited", recommendation: "recommended", refs: ["r11"] },
       { name: "Fatigue management", description: "Education, pacing and graded activity within a team; a one-arm feasibility study of a residential program showed promise only [r12].", evidence: "very-limited", recommendation: "consider", refs: ["r12"] },
-      { name: "Exercise training with an implanted defibrillator", description: "Small gain in peak VO2 (very low-quality evidence), with no clear difference in shocks [r13].", evidence: "limited", recommendation: "recommended", refs: ["r13"] },
+      { name: "Exercise training with an implanted defibrillator", description: "Small gain in peak VO2 (very low-quality evidence), with no clear difference in shocks [r13].", evidence: "very-limited", recommendation: "recommended", refs: ["r13"] },
       { name: "Assessing the heart only", description: "Do not clear someone on exercise capacity alone; unnoticed cognitive problems affect safety and participation.", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] },
       { name: "Manual chest techniques over recent CPR injury", description: "Avoid vigorous percussion, vibrations or springing over fractures.", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
     ],
     education: [
       "Memory gaps, tiredness and worry are common after arrest and worth reporting",
       "Chest pain from CPR usually settles over weeks, but new or exertional pain must be checked",
+      "Do not drive until a doctor has cleared you: there is usually a non-driving period after arrest or a new defibrillator, with stricter rules for commercial licences",
       "Build activity steadily; pace rather than push through exhaustion",
       "Family members can learn CPR and should be offered support too",
       "Ask before driving, swimming alone or returning to hazardous work"
@@ -244,7 +247,7 @@ export default {
         name: "Outpatient cardiac and neuro rehabilitation",
         timeframe: "Months 1–4",
         goals: ["Raise fitness and strength", "Manage fatigue and confidence"],
-        precautions: ["Cardiology clearance, ideally after symptom-limited exercise test", "Heart rate at least 10–20 beats below the defibrillator threshold"],
+        precautions: ["Cardiology clearance, ideally after symptom-limited exercise test", "Heart rate at least 10–20 beats below the defibrillator threshold", "Newly implanted device: follow the implant team's arm and wound advice"],
         exercises: [
           { name: "Cycle or treadmill", dosage: "20–40 minutes, 2–5 days weekly, rating 11–14", figure: { pose: "ex-static-cycle", view: "lateral", props: ["static-cycle"] } },
           { name: "Squat pattern", dosage: "2–3 × 10–12, 2 days weekly", figure: { pose: "ex-squat", view: "lateral" } },
@@ -303,6 +306,9 @@ export default {
     ],
     precautions: [
       "Rib or sternal fractures: support the chest, avoid traction under the arms, and watch breathing",
+      "Before positive-pressure techniques (non-invasive ventilation, IPPB, manual hyperinflation, PEP), check that pneumothorax has been excluded or drained after CPR, and get medical agreement",
+      "Cause not yet known, or inherited or heart muscle disease: no vigorous or competitive exercise until cardiology has set limits",
+      "Seizure: protect the head, do not restrain or put anything in the mouth, time it and call for help; if unresponsive and not breathing normally, start CPR",
       "With a defibrillator, keep training heart rate at least 10–20 beats below the lowest therapy zone (clinical convention)",
       "Cognitive impairment: supervise, simplify and write instructions",
       "Falls and seizure precautions with hypoxic brain injury; driving per local licensing rules"

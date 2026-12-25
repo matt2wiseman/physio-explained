@@ -125,8 +125,8 @@ export default {
     neuro: ["Arousal, ability to follow commands, swallow and gag reflexes as part of airway readiness"],
     functional: ["Highest level of mobility", "Sitting balance and sit to stand"],
     specialTests: [
-      { name: "Spontaneous breathing trial", purpose: "Test readiness for extubation", procedure: "Run on minimal pressure support or a T-piece for about 30 minutes, ordered and monitored by the ICU team [r1].", positive: "Tolerated without distress, desaturation or haemodynamic change (local protocol).", refs: ["r1", "r9"] },
-      { name: "Rapid shallow breathing index (f/VT)", purpose: "Predict weaning failure", procedure: "Respiratory rate divided by tidal volume in litres during unsupported breathing.", positive: "A high value predicts failure; 105 breaths/min/L is a commonly quoted threshold (clinical convention).", sensitivity: "97%", specificity: "64%", refs: ["r10"] },
+      { name: "Spontaneous breathing trial", purpose: "Test readiness for extubation", procedure: "Run on minimal pressure support or a T-piece for about 30 minutes, ordered and monitored by the ICU team [r1].", positive: "Passed if tolerated without distress, desaturation or haemodynamic change. Commonly used failure signs are respiratory rate above 35/min, SpO2 below 90%, heart rate above 140/min or changed by more than 20%, systolic pressure above 180 or below 90 mm Hg, agitation, sweating, drowsiness or increased work of breathing (clinical convention; follow the unit protocol).", refs: ["r1", "r9"] },
+      { name: "Rapid shallow breathing index (f/VT)", purpose: "Help predict weaning outcome; not a decision rule on its own", procedure: "Respiratory rate divided by tidal volume in litres during unsupported breathing.", positive: "Below about 105 breaths/min/L favours successful weaning and higher values favour failure (commonly quoted threshold). The accuracy figures are for predicting success.", sensitivity: "97%", specificity: "64%", refs: ["r10"] },
       { name: "Cuff leak test", purpose: "Screen for post-extubation stridor in high-risk patients", procedure: "Done by the medical or respiratory team: the cuff is deflated and the leak around the tube is assessed.", positive: "Little or no leak; guidelines advise steroids before extubation [r4].", refs: ["r4"] }
     ],
     clinicalRules: [
@@ -170,9 +170,10 @@ export default {
     ],
     physio: [
       { name: "Protocolised early mobilisation", description: "Guideline suggests protocolised rehabilitation aimed at early mobility; screen safety first.", evidence: "moderate", recommendation: "recommended", refs: ["r3", "r4", "r13"] },
-      { name: "Inspiratory muscle training", description: "Threshold loading for weak or difficult-to-wean cooperative patients. Improved inspiratory pressure and weaning success in reviews; heterogeneity is high.", evidence: "limited", recommendation: "consider", refs: ["r11", "r14"] },
+      { name: "Higher-dose early mobilisation as a routine target", description: "In the TEAM trial of ventilated adults, more daily mobilisation did not improve days alive and out of hospital and caused more adverse events that may have been due to it. Mobilise to tolerance; this does not support bed rest.", evidence: "moderate", recommendation: "not-recommended", refs: ["r17"] },
+      { name: "Inspiratory muscle training", description: "Threshold loading for weak or difficult-to-wean cooperative and stable patients. Improved inspiratory pressure and weaning success in reviews; heterogeneity is high.", evidence: "limited", recommendation: "consider", refs: ["r11", "r14"] },
       { name: "Inspiratory muscle training after weaning", description: "After at least 7 days of ventilation, training improved strength and quality of life; a possible excess of in-hospital deaths could not be ruled out, so select and monitor patients.", evidence: "limited", recommendation: "consider", refs: ["r7"] },
-      { name: "Manual or ventilator hyperinflation for secretions", description: "May briefly improve compliance, oxygenation and clearance; no clear effect on outcomes. Use for a specific problem, with a trained operator.", evidence: "limited", recommendation: "consider", refs: ["r15"] },
+      { name: "Manual or ventilator hyperinflation for secretions", description: "Manual hyperinflation may briefly improve compliance, oxygenation and clearance, with no clear effect on outcomes; it can lower cardiac output and change heart rate. Use for a specific problem, with a trained operator, after checking contraindications.", evidence: "limited", recommendation: "consider", refs: ["r15"] },
       { name: "Artificial airway suction", description: "When indicated (breath sounds, visible secretions, sawtooth waveform): preoxygenate, avoid routine saline, catheter under 50% of tube lumen in adults, suction pressure no more negative than −200 mm Hg and each pass no longer than 15 s.", evidence: "expert-opinion", recommendation: "recommended", refs: ["r8"] },
       { name: "Routine chest physiotherapy to prevent ventilator-associated pneumonia", description: "A meta-analysis found no reduction in pneumonia, though hospital mortality was lower; trials were few and mixed. Do not apply it to everyone as pneumonia prevention.", evidence: "conflicting", recommendation: "not-recommended", refs: ["r16"] },
       { name: "Positioning (head-up, side lying, sitting)", description: "Aids lung expansion, secretion drainage and reduces aspiration risk. Prone positioning for severe ARDS is a team procedure.", evidence: "expert-opinion", recommendation: "consider", refs: [] }
@@ -202,7 +203,7 @@ export default {
       {
         name: "Waking and weaning", timeframe: "While on spontaneous modes",
         goals: ["Active movement and upright posture", "Improve inspiratory strength"],
-        precautions: ["Stop if the trial or session causes distress, desaturation or instability", "A second person manages the airway during mobility (clinical convention)"],
+        precautions: ["Stop if the trial or session causes distress, desaturation or instability (clinical convention; follow local policy)", "A second person manages the airway during mobility (clinical convention)"],
         exercises: [
           { name: "Edge-of-bed sitting and reaching", dosage: "5–15 min (clinical convention)", figure: { pose: "ex-edge-sit-balance", view: "lateral", props: ["hospital-bed"] } },
           { name: "Sit to stand and marching", dosage: "1–3 sets of 3–5 stands, then 20–60 s marching (clinical convention)", figure: { pose: "ex-sit-to-stand", view: "lateral", props: ["chair"] } },
@@ -258,17 +259,21 @@ export default {
       "For mobilisation: FiO2 below 0.6, SpO2 above 90% and respiratory rate below 30 are consensus safe values with no other contraindication [r3]",
       "Haemodynamics, rhythm and vasopressor trend; there is no consensus safe vasopressor dose [r3]",
       "PEEP level, ventilation mode, platelets and clotting before suction or manual techniques",
-      "Chest drains, lines, recent surgery, rib or spinal injury, raised intracranial pressure, feeding paused if required by local policy"
+      "Chest drains, lines, recent surgery, rib or spinal injury, raised intracranial pressure, feeding paused if required by local policy",
+      "Potassium, magnesium, phosphate and glucose (arrhythmia and weakness); no active mobilisation under neuromuscular blockade (clinical convention; follow local policy)",
+      "Femoral venous, arterial or dialysis catheters are not in themselves a barrier; intra-aortic balloon pumps carried more risk [r18]"
     ],
     stopCriteria: [
-      "SpO2 below the prescribed target or below 90% and not recovering: stop, restore settings, call nurse or doctor (clinical convention; follow local policy)",
-      "Marked rise in respiratory rate, distress, asynchrony, sweating or agitation: stop and return to previous support (clinical convention)",
+      "SpO2 below the prescribed target (often 90%; lower for some people who retain carbon dioxide) and not recovering: stop, call the nurse or doctor and return to previous support as authorised (clinical convention; follow local policy)",
+      "During a breathing trial, respiratory rate above 35/min, SpO2 below 90%, heart rate above 140/min or changed by more than 20%, systolic pressure above 180 or below 90 mm Hg, distress, drowsiness or rising work of breathing: tell the nurse or doctor at once so support is restored (clinical convention; follow the unit protocol)",
+      "Marked rise in respiratory rate, distress, asynchrony, sweating or agitation: stop and return to previous support (clinical convention; follow local policy)",
       "Significant change in blood pressure, heart rate or new arrhythmia: stop and escalate (clinical convention; follow local policy)",
-      "Tube or line displaced, loss of capnography trace, bleeding or suspected pneumothorax: emergency call"
+      "Tube or line displaced, unplanned extubation, loss of capnography trace, bleeding or suspected pneumothorax: emergency call (clinical convention; follow local policy)"
     ],
     precautions: [
-      "Manual hyperinflation is usually avoided with undrained pneumothorax, bullae, recent lung resection or airway surgery, severe bronchospasm, high PEEP or lung-protective ventilation for ARDS, haemodynamic instability or raised intracranial pressure (clinical convention; follow local policy)",
-      "Inspiratory muscle training: defer with instability, severe hypoxaemia, undrained pneumothorax, unstable rib or sternal injury (clinical convention)",
+      "Manual hyperinflation is usually avoided with undrained pneumothorax, bullae, recent lung resection or airway surgery, severe bronchospasm, high PEEP (often quoted as above 10 cm H2O) or lung-protective ventilation for ARDS, unexplained haemoptysis, acute pulmonary oedema, haemodynamic instability or raised intracranial pressure; limit peak pressure with a manometer, commonly to 40 cm H2O or less (clinical convention; follow local policy)",
+      "Airway security during movement: check tube depth, securement and cuff before and after, support the ventilator tubing and give one person sole charge of the airway (clinical convention; follow local policy)",
+      "Inspiratory muscle training: defer with instability, severe hypoxaemia, undrained pneumothorax, unstable rib or sternal injury (clinical convention; follow local policy)",
       "Brain injury: avoid head-down positions and prolonged suction that raise intracranial pressure (clinical convention)",
       "Spinal or surgical precautions take priority over mobility goals",
       "Aerosol-generating procedures need the local infection-control protective equipment"
@@ -291,7 +296,9 @@ export default {
     { id: "r13", citation: "Schweickert WD, Pohlman MC, Pohlman AS, et al. Early physical and occupational therapy in mechanically ventilated, critically ill patients: a randomised controlled trial. Lancet. 2009;373(9678):1874-1882.", pmid: "19446324", doi: "10.1016/S0140-6736(09)60658-9", type: "rct", year: 2009 },
     { id: "r14", citation: "Elkins M, Dentice R. Inspiratory muscle training facilitates weaning from mechanical ventilation among patients in the intensive care unit: a systematic review. J Physiother. 2015;61(3):125-134.", pmid: "26092389", doi: "10.1016/j.jphys.2015.05.016", type: "systematic-review", year: 2015 },
     { id: "r15", citation: "Paulus F, Binnekade JM, Vroom MB, et al. Benefits and risks of manual hyperinflation in intubated and mechanically ventilated intensive care unit patients: a systematic review. Crit Care. 2012;16(4):R145.", pmid: "22863373", doi: "10.1186/cc11457", type: "systematic-review", year: 2012 },
-    { id: "r16", citation: "Wang MY, Pan L, Hu XJ. Chest physiotherapy for the prevention of ventilator-associated pneumonia: a meta-analysis. Am J Infect Control. 2019;47(7):755-760.", pmid: "30642672", doi: "10.1016/j.ajic.2018.12.015", type: "meta-analysis", year: 2019 }
+    { id: "r16", citation: "Wang MY, Pan L, Hu XJ. Chest physiotherapy for the prevention of ventilator-associated pneumonia: a meta-analysis. Am J Infect Control. 2019;47(7):755-760.", pmid: "30642672", doi: "10.1016/j.ajic.2018.12.015", type: "meta-analysis", year: 2019 },
+    { id: "r17", citation: "TEAM Study Investigators and the ANZICS Clinical Trials Group, Hodgson CL, Bailey M, et al. Early active mobilization during mechanical ventilation in the ICU. N Engl J Med. 2022;387(19):1747-1758.", pmid: "36286256", doi: "10.1056/NEJMoa2209083", type: "rct", year: 2022 },
+    { id: "r18", citation: "Caceres-Parra AV, Martini S, Medeiros AR, et al. Femoral catheter-related adverse events during physical rehabilitation of patients with critical illness: a systematic review. Nurs Crit Care. 2026;31(2):e70397.", pmid: "41693357", doi: "10.1111/nicc.70397", type: "systematic-review", year: 2026 }
   ],
 
   animation: {

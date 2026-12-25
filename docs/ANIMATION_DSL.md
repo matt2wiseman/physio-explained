@@ -180,8 +180,8 @@ Shared fields: `at` (anchor, or 0–1 along a vessel, airway or nerve; leave out
 | | `rupture` (1.6) | | split wall and spreading blood; a small brain artery shows its berry sac from the start of the phase |
 | | `dissect` (1.6), `spasm` (0.6), `stent` (1.4) | | false-lumen band; beaded narrowing; mesh that opens a `narrow` at the same `at` |
 | | `flow` (continuous) | | moving blood cells, slowed or stopped by a narrowing or clot |
-| organ | `infarct` (1.8), `fibrose` (1.6), `consolidate` (1.6), `oedema` (1.4) | | dusky patch that stops moving; scar (honeycomb in lung); solid lobe; froth in lung |
-| | `collapse` (1.6) | | lung shrinks to the hilum, carrying its vessels and airways |
+| organ | `infarct` (1.8), `fibrose` (1.6), `consolidate` (1.6), `oedema` (1.4) | | dusky patch that stops moving; scar (honeycomb in lung); solid lobe; froth in lung, worst at the bases while the lobe stays translucent (treat both lungs alike) |
+| | `collapse` (1.6) | | lobe darkens and shrinks to the hilum, carrying its vessels and airways; a `label` on it follows |
 | | `atrophy`, `dilate`, `hypertrophy` (1.6), `bleed`, `lesion`, `resect` (1.4) | | smaller; larger; thicker; blood; tumour; lifted out and faded (`resect` also works on bone) |
 | | `beat`, `breathe`, `fibrillate` (continuous) | | one shared rhythm for the scene: atria before ventricles, valves in step; ribs and diaphragm follow the lungs |
 | brain | `infarct`, `bleed`, `oedema`, `atrophy` | | pale core with a pink penumbra; haematoma pushing its surroundings; swelling; wider sulci and ventricles |
@@ -195,7 +195,7 @@ Shared fields: `at` (anchor, or 0–1 along a vessel, airway or nerve; leave out
 | | `incise` (1.2), `graft` (1), `heal` (2) | `incise`: `to` anchor | cut line; meshed graft; closes to a scar |
 | implant | `insert` (1.4) | `dir` | slides in along its axis. Hidden before its `insert`; leads and drains thread in |
 | | `loosen` (0.6) | | rocks slightly in ghosted bone, with a dark line at its edge |
-| space | `air` (1.4) | | dark translucent gas. `effuse` and `bleed` in a pleural space fill from the bottom with a level; `bleed` in `subarachnoidSpace` pools around the circle of Willis |
+| space | `air` (1.4) | | dark translucent gas. `pressure` on `lateralVentricles` widens the ventricles (hydrocephalus). `effuse` and `bleed` in a pleural space fill from the bottom to a curved level; `bleed` in `subarachnoidSpace` pools around the circle of Willis |
 
 A `pain` marker whose anchor would float in empty space is moved on to the nearest visible structure.
 

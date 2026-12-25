@@ -134,7 +134,7 @@ export default {
     functional: ["Bed mobility", "Transfers", "Walking distance and aid", "Stairs before discharge if needed at home", "Gait speed"],
     specialTests: [
       { name: "De Morton Mobility Index (DEMMI)", purpose: "Mobility from bed to dynamic balance in older acute medical patients.", procedure: "15 items scored from bed mobility through to jumping, converted to a 100-point scale.", positive: "Low scores; a change of about 10 points was the minimal clinically important difference [r8].", refs: ["r8"] },
-      { name: "Lying and standing blood pressure", purpose: "Check orthostatic tolerance before mobilising.", procedure: "Measure lying, then on standing over 3 minutes.", positive: "A commonly used definition is a drop of 20 mmHg systolic or 10 mmHg diastolic, or symptoms (consensus definition; follow local policy).", refs: [] },
+      { name: "Lying and standing blood pressure", purpose: "Check orthostatic tolerance before mobilising.", procedure: "Measure after at least 5 minutes lying, then repeatedly on standing for up to 3 minutes.", positive: "A sustained fall of 20 mmHg or more systolic or 10 mmHg or more diastolic within 3 minutes of standing (consensus definition [r17]; follow local policy). Note symptoms even without this drop.", refs: ["r17"] },
       { name: "4AT or Confusion Assessment Method", purpose: "Screen for delirium, which changes how to treat and needs medical review.", procedure: "Brief bedside test of alertness, orientation, attention and acute change.", positive: "A positive screen or new inattention.", refs: [] }
     ],
     clinicalRules: [],
@@ -161,9 +161,11 @@ export default {
 
   redFlags: [
     "Sudden one-sided weakness, facial droop or speech change: call for emergency stroke response.",
-    "Calf swelling and pain, chest pain, sudden breathlessness, low oxygen saturation or collapse: stop and seek urgent medical review for DVT or pulmonary embolism.",
-    "New confusion or drowsiness: screen for delirium and escalate, as it often signals infection or another medical problem [r9].",
-    "Rapidly progressive weakness, new bladder or bowel change or saddle numbness: urgent medical review.",
+    "Calf swelling and pain: do not exercise or massage the leg; arrange same-day medical review for DVT.",
+    "Chest pain, sudden breathlessness, low oxygen saturation or collapse: stop and call the medical emergency team (or an ambulance at home) for possible pulmonary embolism or cardiac event.",
+    "New confusion or drowsiness: screen for delirium and escalate the same day, as it usually has a medical cause such as infection, a medicine or a metabolic disturbance [r9].",
+    "Rapidly progressive weakness, new bladder or bowel change or saddle numbness: emergency medical review the same day for spinal cord or nerve compression or Guillain-Barré syndrome.",
+    "A fall with head strike or possible head strike, especially on an anticoagulant or antiplatelet, or hip, neck or back pain afterwards: do not move or lift until assessed; urgent medical assessment and neurological observations.",
     "Fever, rising oxygen need or low blood pressure: follow the hospital's deteriorating patient pathway."
   ],
 
@@ -172,7 +174,7 @@ export default {
     medical: [
       { name: "Review bed rest orders, lines and catheters", description: "Remove restrictions and tethers as soon as safe; many bed rest episodes had no documented medical reason [r4].", evidence: "limited", recommendation: "recommended", refs: ["r4"] },
       { name: "Multicomponent delirium prevention", description: "Orientation, sleep, mobility, vision, hearing, hydration and food. In a meta-analysis it cut the odds of delirium (OR 0.47) and of falls [r10].", evidence: "moderate", recommendation: "recommended", refs: ["r10"] },
-      { name: "Nutrition", description: "Screen on admission; dietitian referral. Older people with acute illness generally need about 1.2–1.5 g protein per kg body weight a day, with caution in severe kidney disease [r11].", evidence: "limited", recommendation: "recommended", refs: ["r11"] },
+      { name: "Nutrition", description: "Screen on admission; dietitian referral. Most older people with acute or chronic illness are advised about 1.2–1.5 g protein per kg body weight a day; people with severe kidney disease (eGFR below 30) who are not on dialysis may need to limit protein, so their renal team or dietitian sets the target [r11]. In someone who has eaten very little or is malnourished, restarting nutrition can cause refeeding syndrome (falls in phosphate, potassium or magnesium, or thiamine deficiency), so the medical team and dietitian assess risk and monitor bloods [r16].", evidence: "limited", recommendation: "recommended", refs: ["r11", "r16"] },
       { name: "Acute geriatric care and early discharge planning", description: "Team-based review of function, cognition and home supports [r1].", evidence: "moderate", recommendation: "recommended", refs: ["r1"] },
       { name: "Drug treatment for deconditioning", description: "There is no established medicine for this; review sedatives and antihypertensives that limit mobility.", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
     ],
@@ -256,7 +258,8 @@ export default {
     beforeTreatment: [
       "Read the notes and ask the nurse: diagnosis, restrictions, weight-bearing and surgical precautions, falls in hospital and overnight events.",
       "Check observations (heart rate, blood pressure, oxygen saturation, respiratory rate, temperature, early warning score) and relevant results (haemoglobin, potassium, glucose).",
-      "Check anticoagulation and any suspected or new deep vein thrombosis or pulmonary embolism before mobilising.",
+      "Check anticoagulation and any suspected or new deep vein thrombosis or pulmonary embolism; if suspected or newly diagnosed, confirm the medical team has cleared mobilising.",
+      "If nutrition has just restarted after very poor intake, check phosphate, potassium and magnesium; delay exercise and ask the medical team if they are low (clinical convention) [r16].",
       "Check lines, drains, catheter and oxygen supply; secure them and plan the route.",
       "Screen for delirium and orthostatic symptoms; check footwear, aid and pain."
     ],
@@ -264,7 +267,7 @@ export default {
       "Faintness, symptomatic blood pressure drop or marked change in heart rate: sit or lie down and escalate (clinical convention; follow local policy).",
       "Oxygen saturation below the prescribed target, or new breathlessness or chest pain (clinical convention; follow local policy).",
       "New confusion, neurological signs, or a rise in early warning score: stop and notify nursing and medical staff.",
-      "Fall, line dislodgement, bleeding or wound problem."
+      "Fall, line dislodgement, bleeding or wound problem. After a fall, check for head strike and hip or spine injury before any lift, and get urgent medical assessment, particularly on an anticoagulant."
     ],
     precautions: [
       "Do not mobilise against a documented medical restriction without discussing it with the treating team.",
@@ -289,7 +292,9 @@ export default {
     { id: "r12", citation: "Martínez-Velilla N, Casas-Herrero A, Zambom-Ferraresi F, et al. Effect of exercise intervention on functional decline in very elderly patients during acute hospitalization: a randomized clinical trial. JAMA Intern Med. 2019;179(1):28-36.", pmid: "30419096", doi: "10.1001/jamainternmed.2018.4869", type: "rct", year: 2019 },
     { id: "r13", citation: "Valenzuela PL, Morales JS, Castillo-García A, et al. Effects of exercise interventions on the functional status of acutely hospitalised older adults: a systematic review and meta-analysis. Ageing Res Rev. 2020;61:101076.", pmid: "32330558", doi: "10.1016/j.arr.2020.101076", type: "meta-analysis", year: 2020 },
     { id: "r14", citation: "Hartley P, Keating JL, Jeffs KJ, et al. Exercise for acutely hospitalised older medical patients. Cochrane Database Syst Rev. 2022;11(11):CD005955.", pmid: "36355032", doi: "10.1002/14651858.CD005955.pub3", type: "systematic-review", year: 2022 },
-    { id: "r15", citation: "Brown CJ, Foley KT, Lowman JD, et al. Comparison of posthospitalization function and community mobility in hospital mobility program and usual care patients: a randomized clinical trial. JAMA Intern Med. 2016;176(7):921-7.", pmid: "27243899", doi: "10.1001/jamainternmed.2016.1870", type: "rct", year: 2016 }
+    { id: "r15", citation: "Brown CJ, Foley KT, Lowman JD, et al. Comparison of posthospitalization function and community mobility in hospital mobility program and usual care patients: a randomized clinical trial. JAMA Intern Med. 2016;176(7):921-7.", pmid: "27243899", doi: "10.1001/jamainternmed.2016.1870", type: "rct", year: 2016 },
+    { id: "r16", citation: "da Silva JSV, Seres DS, Sabino K, et al. ASPEN consensus recommendations for refeeding syndrome. Nutr Clin Pract. 2020;35(2):178-195.", pmid: "32115791", doi: "10.1002/ncp.10474", type: "consensus-statement", year: 2020 },
+    { id: "r17", citation: "Freeman R, Wieling W, Axelrod FB, et al. Consensus statement on the definition of orthostatic hypotension, neurally mediated syncope and the postural tachycardia syndrome. Clin Auton Res. 2011;21(2):69-72.", pmid: "21431947", doi: "10.1007/s10286-011-0119-5", type: "consensus-statement", year: 2011 }
   ],
 
   animation: {

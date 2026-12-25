@@ -114,8 +114,8 @@ export default {
     neuro: ["Face, arm and speech check for stroke", "New focal weakness, neck stiffness or pupil change are emergencies"],
     functional: ["Bed mobility, transfers, walking and balance with the usual aid"],
     specialTests: [
-      { name: "4AT", purpose: "Rapid delirium detection in older adults", procedure: "Four items: alertness, short orientation questions, months backwards and acute or fluctuating change; under 2 minutes.", positive: "A score of 4 or more is the usual cut-off for possible delirium (clinical convention).", sensitivity: "88%", specificity: "88%", refs: ["r8"] },
-      { name: "CAM-ICU", purpose: "Delirium assessment in ICU, including ventilated patients", procedure: "Checks acute change or fluctuation, inattention, level of consciousness and disorganised thinking; about 2 minutes.", positive: "Features positive as per the tool; not assessable if too deeply sedated (clinical convention).", sensitivity: "93–100%", specificity: "98–100%", refs: ["r4"] }
+      { name: "4AT", purpose: "Rapid delirium detection in older adults", procedure: "Four items: alertness, short orientation questions, months backwards and acute or fluctuating change; under 2 minutes.", positive: "A score of 4 or more indicates delirium is likely [r1]; a lower score does not exclude fluctuating delirium, so repeat if behaviour changes.", sensitivity: "88%", specificity: "88%", refs: ["r1", "r8"] },
+      { name: "CAM-ICU", purpose: "Delirium assessment in ICU, including ventilated patients", procedure: "Checks acute change or fluctuation, inattention, level of consciousness and disorganised thinking; about 2 minutes.", positive: "Acute change or fluctuation and inattention, plus either altered level of consciousness or disorganised thinking [r1]. Not assessable if the person responds only to physical stimulation or not at all (RASS −4 or −5); reassess later.", sensitivity: "93–100%", specificity: "98–100%", refs: ["r1", "r4"] }
     ],
     clinicalRules: [
       { name: "Assume delirium until shown otherwise", description: "Treat a new change in thinking as delirium and escalate, even in someone with dementia (clinical convention)." }
@@ -140,6 +140,7 @@ export default {
     { name: "Non-convulsive seizures", distinguishing: "Fluctuating responsiveness, subtle twitching; needs EEG." }
   ],
   redFlags: [
+    "New or worsening confusion or drowsiness, including a quiet withdrawn change, can be the first sign of sepsis, hypoxia, hypoglycaemia or another acute illness: escalate through the deteriorating patient or rapid response process the same day, urgently if observations are abnormal.",
     "Sudden face, arm or speech change: call emergency services or the stroke team immediately.",
     "Reduced or falling consciousness, seizure, new oxygen need or low blood pressure: rapid response or emergency call.",
     "Head strike, especially on blood thinners: urgent medical review.",
@@ -149,18 +150,18 @@ export default {
   ],
 
   management: {
-    principles: "Find and treat the cause, make the person safe, and apply non-drug care consistently: orientation, sleep, glasses and hearing aids, fluids and food, pain relief, family presence and movement [r1]. The 2018 ICU guideline addresses delirium, sedation, immobility and sleep together [r9]. Avoid restraints. Speak calmly, one instruction at a time.",
+    principles: "Find and treat the cause, make the person safe, and apply non-drug care consistently: orientation, sleep, glasses and hearing aids, fluids and food, pain relief, family presence and movement [r1]. The 2018 ICU guideline addresses delirium, sedation, immobility and sleep together [r9]. Involve family and carers, who often notice the change first and help with orientation [r14]. Avoid restraints [r14]. Speak calmly, one instruction at a time. In ICU, delirium care sits within a bundle that also covers awakening and breathing trials, early mobility and family engagement [r1].",
     medical: [
       { name: "Identify and treat precipitating causes", description: "Infection, drugs, withdrawal, pain, retention, constipation, hypoxia and metabolic upset.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
       { name: "Review medicines", description: "Reduce or stop deliriogenic drugs where possible; benzodiazepines raise risk, but are needed for alcohol withdrawal.", evidence: "limited", recommendation: "recommended", refs: ["r1"] },
-      { name: "Routine antipsychotics to treat delirium", description: "In critical illness, haloperidol or ziprasidone did not increase days free of delirium or coma; the 2025 ICU guideline could not recommend for or against. Short-term use for severe distress is a medical decision.", evidence: "moderate", recommendation: "not-recommended", refs: ["r6", "r10"] },
+      { name: "Routine antipsychotics to treat delirium", description: "In critical illness, haloperidol or ziprasidone did not increase days free of delirium or coma; the 2025 ICU guideline could not recommend for or against. The Australian standard does not recommend them to treat delirium. Short-term use for severe distress or risk of harm, after non-drug measures, is a medical decision. Use with caution or not at all in Parkinson's disease or dementia with Lewy bodies. Watch for drowsiness, falls, low blood pressure and new stiffness.", evidence: "moderate", recommendation: "not-recommended", refs: ["r6", "r10", "r14", "r15"] },
       { name: "Lighter sedation; dexmedetomidine preferred over propofol in ICU", description: "Conditional ICU guideline recommendation for sedation choice.", evidence: "limited", recommendation: "consider", refs: ["r10"] },
       { name: "Melatonin in ICU", description: "Conditionally suggested in the 2025 ICU guideline update.", evidence: "limited", recommendation: "consider", refs: ["r10"] }
     ],
     physio: [
       { name: "Multicomponent non-drug prevention", description: "Orientation, mobility, sleep, sensory aids, hydration and nutrition delivered as a team.", evidence: "moderate", recommendation: "recommended", refs: ["r3", "r5"] },
       { name: "Early mobilisation", description: "Reduced delirium in pooled ICU studies, but high-quality analyses were not significant. One trial with sedation breaks shortened delirium.", evidence: "conflicting", recommendation: "recommended", refs: ["r11", "r12"] },
-      { name: "Physical restraints to stop wandering or pulling", description: "Avoid; use one-to-one supervision, family and environment changes.", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] },
+      { name: "Physical restraints to stop wandering or pulling", description: "Avoid; treat causes of distress such as pain or retention, and use supervision, family and environment changes.", evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r14"] },
       { name: "Falls prevention and safe mobility plan", description: "Low bed, aid within reach, supervised walking, toileting routine.", evidence: "expert-opinion", recommendation: "recommended", refs: [] }
     ],
     education: [
@@ -235,13 +236,14 @@ export default {
       "For ventilated patients use ICU mobility safety criteria [r13]"
     ],
     stopCriteria: [
-      "Sudden drop in consciousness, new focal sign or seizure: stop, lower to safety and call an emergency response",
+      "Sudden drop in consciousness, new focal sign or seizure: stop, lower to safety and call an emergency response (clinical convention; follow local policy)",
       "Chest pain, marked breathlessness, SpO2 below target, faintness or unstable observations: stop and tell the nurse or doctor (clinical convention; follow local policy)",
-      "Escalating agitation, aggression or attempts to remove lines: stop, give space, call for help",
-      "A fall or new pain: do not move until assessed per local falls protocol"
+      "Escalating agitation, aggression or attempts to remove lines: stop, give space, call for help (clinical convention; follow local policy)",
+      "A fall or new pain: do not move until assessed per local falls protocol (clinical convention; follow local policy)"
     ],
     precautions: [
-      "Do not rely on the patient to remember instructions, weight-bearing limits or call bells",
+      "Do not rely on the patient to remember instructions, weight-bearing limits or call bells, or to report pain or breathlessness; watch them",
+      "Physical restraint is not a mobility or falls strategy; escalate any use to the nurse in charge and follow the restrictive practice policy [r14]",
       "Never leave an unsteady or confused person alone sitting on the edge of bed or standing",
       "Alcohol or sedative withdrawal and very severe agitation need medical stabilisation first (clinical convention)",
       "Swallow risk when drowsy: check before giving food or drink (clinical convention)"
@@ -261,7 +263,9 @@ export default {
     { id: "r10", citation: "Lewis K, Balas MC, Stollings JL, et al. A focused update to the clinical practice guidelines for the prevention and management of pain, anxiety, agitation/sedation, delirium, immobility, and sleep disruption in adult patients in the ICU. Crit Care Med. 2025;53(3):e711-e727.", pmid: "39982143", doi: "10.1097/CCM.0000000000006574", type: "clinical-practice-guideline", year: 2025 },
     { id: "r11", citation: "Nydahl P, Jeitziner MM, Vater V, et al. Early mobilisation for prevention and treatment of delirium in critically ill patients: systematic review and meta-analysis. Intensive Crit Care Nurs. 2023;74:103334.", pmid: "37440187", doi: "10.1016/j.iccn.2022.103334", type: "meta-analysis", year: 2023 },
     { id: "r12", citation: "Schweickert WD, Pohlman MC, Pohlman AS, et al. Early physical and occupational therapy in mechanically ventilated, critically ill patients: a randomised controlled trial. Lancet. 2009;373(9678):1874-1882.", pmid: "19446324", doi: "10.1016/S0140-6736(09)60658-9", type: "rct", year: 2009 },
-    { id: "r13", citation: "Hodgson CL, Stiller K, Needham DM, et al. Expert consensus and recommendations on safety criteria for active mobilization of mechanically ventilated critically ill adults. Crit Care. 2014;18(6):658.", pmid: "25475522", doi: "10.1186/s13054-014-0658-y", type: "consensus-statement", year: 2014 }
+    { id: "r13", citation: "Hodgson CL, Stiller K, Needham DM, et al. Expert consensus and recommendations on safety criteria for active mobilization of mechanically ventilated critically ill adults. Crit Care. 2014;18(6):658.", pmid: "25475522", doi: "10.1186/s13054-014-0658-y", type: "consensus-statement", year: 2014 },
+    { id: "r14", citation: "Australian Commission on Safety and Quality in Health Care. Delirium Clinical Care Standard. Sydney: ACSQHC; 2021.", url: "https://www.safetyandquality.gov.au/sites/default/files/resources/attachments/delirium_clinical_care_standard_2021.pdf", type: "clinical-practice-guideline", year: 2021 },
+    { id: "r15", citation: "National Institute for Health and Care Excellence. Delirium: prevention, diagnosis and management in hospital and long-term care. NICE guideline CG103. London: NICE; 2010 (updated 2023).", url: "https://www.nice.org.uk/guidance/cg103/chapter/Recommendations", type: "clinical-practice-guideline", year: 2023 }
   ],
 
   animation: {

@@ -164,7 +164,7 @@ export default {
     principles: "Confirm the diagnosis, start immunotherapy, measure response objectively and use the lowest effective treatment. The guideline supports multidisciplinary care for pain [r1]. Physiotherapy sits alongside medical treatment and does not replace it.",
     medical: [
       { name: "Intravenous immunoglobulin (IVIg)", description: "Strongly recommended as initial treatment in typical CIDP and variants, and advised first line for motor CIDP [r1]. In a trial of 117 people, 54% on IVIg versus 21% on placebo improved and maintained it to week 24; headache, fever and raised blood pressure were common adverse events [r8].", evidence: "strong", recommendation: "recommended", refs: ["r1", "r8"] },
-      { name: "Corticosteroids", description: "Strongly recommended as an initial option [r1]. Monitor blood glucose, blood pressure, bone health, mood, sleep and proximal muscle weakness.", evidence: "moderate", recommendation: "recommended", refs: ["r1"] },
+      { name: "Corticosteroids", description: "Strongly recommended as an initial option [r1]. Monitor blood glucose, blood pressure, bone health, mood, sleep and proximal muscle weakness. The guideline favours immunoglobulin first for motor CIDP [r1], so report any new weakness after steroids start. Long-term corticosteroids must not be stopped suddenly (clinical convention).", evidence: "moderate", recommendation: "recommended", refs: ["r1"] },
       { name: "Plasma exchange", description: "Strongly recommended if immunoglobulin and corticosteroids are ineffective [r1].", evidence: "moderate", recommendation: "recommended", refs: ["r1"] },
       { name: "Subcutaneous immunoglobulin for maintenance", description: "In a trial of 172 people, relapse or withdrawal over 24 weeks was 39% and 33% on two doses versus 63% on placebo [r10].", evidence: "strong", recommendation: "recommended", refs: ["r1", "r10"] },
       { name: "Efgartigimod", description: "Among responders to open-label treatment, relapse occurred in 28% versus 54% on placebo in a phase 2 withdrawal trial [r4]. Availability and funding vary by country.", evidence: "moderate", recommendation: "consider", refs: ["r4", "r7"] },
@@ -260,13 +260,14 @@ export default {
   safety: {
     beforeTreatment: [
       "Ask about change since the last session, timing of the last infusion or tablet and any new breathing or swallowing symptom.",
+      "Screen for relapse or wearing-off: falling grip or MRC score, more trips, harder stairs or rising from a chair, spreading numbness or poorer balance; report a clear change to the neurology team before progressing (clinical convention).",
       "Check for headache, fever, chest pain or calf swelling after immunoglobulin, and blood glucose and blood pressure for people on corticosteroids (clinical convention; follow local policy).",
       "Note apheresis or central line sites after plasma exchange and protect them.",
       "Review falls, foot skin and orthosis fit."
     ],
     stopCriteria: [
       "Chest pain, new breathlessness, new neurological signs or a swollen painful calf: stop and seek emergency care (clinical convention).",
-      "New or rapidly increasing weakness, difficulty swallowing or breathlessness lying flat: stop and contact the medical team urgently (clinical convention; follow local policy).",
+      "New or rapidly increasing weakness, difficulty swallowing or breathlessness lying flat: stop and contact the medical team urgently (clinical convention; follow local policy). If breathing or swallowing is affected, check vital capacity and cough; a normal SpO2 does not exclude respiratory muscle weakness (clinical convention).",
       "Dizziness, faintness or excessive breathlessness during exercise: stop, sit and reassess (clinical convention).",
       "Loss of strength or marked fatigue the next day: reduce load and tell the neurology team (clinical convention)."
     ],

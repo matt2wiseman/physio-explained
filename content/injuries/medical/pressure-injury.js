@@ -4,13 +4,13 @@ export default {
   shortName: "Pressure injury",
   aka: ["pressure ulcer", "pressure sore", "bedsore", "decubitus ulcer", "deep tissue pressure injury", "device-related pressure injury"],
   region: "medical",
-  tissues: ["skin", "fat", "muscle"],
-  onset: "either",
-  mechanismType: ["immobility", "compression", "traumatic"],
+  tissues: ["skin", "fat-pad", "muscle"],
+  onset: "acute-or-gradual",
+  mechanismType: ["immobility", "compression"],
   populations: ["people confined to bed or chair", "older adults", "intensive care patients", "people with spinal cord injury or reduced sensation", "people wearing medical devices"],
   sports: [],
-  urgency: "prompt",
-  summary: "Damage to skin and the tissue beneath from sustained pressure, or pressure with shear, usually over a bone or under a device. Deep damage can begin before the skin breaks. Prevention centres on reducing and redistributing load and checking skin often.",
+  urgency: "urgent",
+  summary: "Damage to skin and deeper tissue from sustained pressure and shear, usually over bone or under a device. Deep damage can start before skin breaks. Prevention means relieving load and checking skin often.",
   keyFacts: [
     { label: "Common sites", value: "Sacrum, heels and hips" },
     { label: "Cause", value: "Sustained deformation of tissue from pressure and shear" },
@@ -98,7 +98,7 @@ export default {
   },
 
   grading: {
-    system: "NPUAP/NPIAP pressure injury staging [r1]. Stage after cleaning the wound bed; do not reverse-stage a healing wound, and injuries do not necessarily progress 1 to 4 [r1].",
+    system: "NPUAP/NPIAP pressure injury staging [r1]. Stage after cleaning the wound bed; injuries do not necessarily progress from 1 to 4 [r1]. By convention a healing wound is not reverse-staged.",
     grades: [
       { grade: "Stage 1", description: "Intact skin with redness that does not blanch; in darker skin look for colour, temperature or firmness differences [r1]." },
       { grade: "Stage 2", description: "Partial-thickness loss with exposed dermis; pink or red moist base or a serum-filled blister [r1]." },
@@ -166,7 +166,7 @@ export default {
   },
 
   differentials: [
-    { name: "Incontinence-associated or other moisture dermatitis", distinguishing: "Diffuse, irregular, in skin folds or perineum, not necessarily over bone [r1]." },
+    { name: "Incontinence-associated or other moisture dermatitis", distinguishing: "Diffuse, irregular, in skin folds or perineum, not necessarily over bone." },
     { name: "Arterial ulcer", id: "peripheral-arterial-disease", distinguishing: "Cold foot, absent pulses, painful punched-out ulcer." },
     { name: "Venous ulcer", id: "chronic-venous-insufficiency", distinguishing: "Gaiter area with oedema and skin staining." },
     { name: "Diabetic foot ulcer", id: "diabetic-foot-disease", distinguishing: "Neuropathic plantar site; uses its own classification [r1]." },
@@ -256,7 +256,7 @@ export default {
     criteria: ["Skin healed and stable", "Sitting or lying tolerance built up with skin checks", "Equipment reviewed", "Person or carer independent in prevention"],
     tests: ["Skin inspection after timed sitting", "Transfer assessment", "Ability to do pressure relief"]
   },
-  prognosis: "Many superficial injuries heal with offloading; stage 3 and 4 injuries can take months and may recur, especially over scar tissue [r2]. Infection, poor perfusion, malnutrition and continued loading delay healing.",
+  prognosis: "Many superficial injuries heal with offloading; stage 3 and 4 injuries can take months (clinical estimate). Recurrence over scar tissue is a particular risk [r2]. Infection, poor perfusion, malnutrition and continued loading delay healing.",
   prevention: ["Assess risk and skin on admission and with any change", "Reposition and mobilise to an individual plan [r4]", "Suitable support surfaces and cushions [r12]", "Manage moisture, friction and device fit [r2]", "Screen nutrition", "Protect heels and prone contact points"],
   clinicalPearls: [
     "The skin opening can be much smaller than the damage beneath.",
@@ -293,17 +293,17 @@ export default {
     { id: "r1", citation: "Edsberg LE, Black JM, Goldberg M, et al. Revised National Pressure Ulcer Advisory Panel Pressure Injury Staging System. J Wound Ostomy Continence Nurs. 2016;43(6):585-597.", pmid: "27749790", doi: "10.1097/WON.0000000000000281", type: "consensus-statement", year: 2016 },
     { id: "r2", citation: "Gefen A, Brienza DM, Cuddigan J, et al. Our contemporary understanding of the aetiology of pressure ulcers/pressure injuries. Int Wound J. 2022;19(3):692-704.", pmid: "34382331", doi: "10.1111/iwj.13667", type: "narrative-review", year: 2022 },
     { id: "r3", citation: "Li Z, Lin F, Thalib L, et al. Global prevalence and incidence of pressure injuries in hospitalised adult patients: a systematic review and meta-analysis. Int J Nurs Stud. 2020;105:103546.", pmid: "32113142", doi: "10.1016/j.ijnurstu.2020.103546", type: "meta-analysis", year: 2020 },
-    { id: "r4", citation: "Latimer SL, Chaboyer WP, Probst S, et al. Repositioning for pressure injury prevention in adults. Cochrane Database Syst Rev. 2026;6(6):CD009958.", pmid: "42240176", doi: "10.1002/14651858.CD009958.pub4", type: "cochrane", year: 2026 },
+    { id: "r4", citation: "Latimer SL, Chaboyer WP, Probst S, et al. Repositioning for pressure injury prevention in adults. Cochrane Database Syst Rev. 2026;6(6):CD009958.", pmid: "42240176", doi: "10.1002/14651858.CD009958.pub4", type: "systematic-review", year: 2026 },
     { id: "r5", citation: "Huang C, Ma Y, Wang C, et al. Predictive validity of the Braden scale for pressure injury risk assessment in adults: a systematic review and meta-analysis. Nurs Open. 2021;8(5):2194-2207.", pmid: "33630407", doi: "10.1002/nop2.792", type: "meta-analysis", year: 2021 },
-    { id: "r6", citation: "Moore ZE, Patton D. Risk assessment tools for the prevention of pressure ulcers. Cochrane Database Syst Rev. 2019;1(1):CD006471.", pmid: "30702158", doi: "10.1002/14651858.CD006471.pub4", type: "cochrane", year: 2019 },
+    { id: "r6", citation: "Moore ZE, Patton D. Risk assessment tools for the prevention of pressure ulcers. Cochrane Database Syst Rev. 2019;1(1):CD006471.", pmid: "30702158", doi: "10.1002/14651858.CD006471.pub4", type: "systematic-review", year: 2019 },
     { id: "r7", citation: "Spellberg B, Aggrey G, Brennan MB, et al. Use of novel strategies to develop guidelines for management of pyogenic osteomyelitis in adults: a WikiGuidelines Group consensus statement. JAMA Netw Open. 2022;5(5):e2211321.", pmid: "35536578", doi: "10.1001/jamanetworkopen.2022.11321", type: "consensus-statement", year: 2022 },
     { id: "r8", citation: "Chicco M, Singh P, Beitverda Y, et al. Diagnosing pelvic osteomyelitis in patients with pressure ulcers: a systematic review comparing bone histology with alternative diagnostic modalities. J Bone Jt Infect. 2020;6(1):21-32.", pmid: "32983845", doi: "10.5194/jbji-6-21-2020", type: "systematic-review", year: 2020 },
-    { id: "r9", citation: "Langer G, Wan CS, Fink A, et al. Nutritional interventions for preventing and treating pressure ulcers. Cochrane Database Syst Rev. 2024;2(2):CD003216.", pmid: "38345088", doi: "10.1002/14651858.CD003216.pub3", type: "cochrane", year: 2024 },
+    { id: "r9", citation: "Langer G, Wan CS, Fink A, et al. Nutritional interventions for preventing and treating pressure ulcers. Cochrane Database Syst Rev. 2024;2(2):CD003216.", pmid: "38345088", doi: "10.1002/14651858.CD003216.pub3", type: "systematic-review", year: 2024 },
     { id: "r10", citation: "Cereda E, Klersy C, Serioli M, et al. A nutritional formula enriched with arginine, zinc, and antioxidants for the healing of pressure ulcers: a randomized trial. Ann Intern Med. 2015;162(3):167-74.", pmid: "25643304", doi: "10.7326/M14-0696", type: "rct", year: 2015 },
-    { id: "r11", citation: "Shi J, Gao Y, Tian J, et al. Negative pressure wound therapy for treating pressure ulcers. Cochrane Database Syst Rev. 2023;5(5):CD011334.", pmid: "37232410", doi: "10.1002/14651858.CD011334.pub3", type: "cochrane", year: 2023 },
-    { id: "r12", citation: "Shi C, Dumville JC, Cullum N, et al. Beds, overlays and mattresses for preventing and treating pressure ulcers: an overview of Cochrane Reviews and network meta-analysis. Cochrane Database Syst Rev. 2021;8(8):CD013761.", pmid: "34398473", doi: "10.1002/14651858.CD013761.pub2", type: "cochrane", year: 2021 },
+    { id: "r11", citation: "Shi J, Gao Y, Tian J, et al. Negative pressure wound therapy for treating pressure ulcers. Cochrane Database Syst Rev. 2023;5(5):CD011334.", pmid: "37232410", doi: "10.1002/14651858.CD011334.pub3", type: "systematic-review", year: 2023 },
+    { id: "r12", citation: "Shi C, Dumville JC, Cullum N, et al. Beds, overlays and mattresses for preventing and treating pressure ulcers: an overview of Cochrane Reviews and network meta-analysis. Cochrane Database Syst Rev. 2021;8(8):CD013761.", pmid: "34398473", doi: "10.1002/14651858.CD013761.pub2", type: "systematic-review", year: 2021 },
     { id: "r13", citation: "Coggrave MJ, Rose LS. A specialist seating assessment clinic: changing pressure relief practice. Spinal Cord. 2003;41(12):692-5.", pmid: "14639449", doi: "10.1038/sj.sc.3101527", type: "cohort", year: 2003 },
-    { id: "r14", citation: "Arora M, Harvey LA, Glinsky JV, et al. Electrical stimulation for treating pressure ulcers. Cochrane Database Syst Rev. 2020;1(1):CD012196.", pmid: "31962369", doi: "10.1002/14651858.CD012196.pub2", type: "cochrane", year: 2020 }
+    { id: "r14", citation: "Arora M, Harvey LA, Glinsky JV, et al. Electrical stimulation for treating pressure ulcers. Cochrane Database Syst Rev. 2020;1(1):CD012196.", pmid: "31962369", doi: "10.1002/14651858.CD012196.pub2", type: "systematic-review", year: 2020 }
   ],
 
   animation: {

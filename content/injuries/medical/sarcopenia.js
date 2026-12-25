@@ -142,7 +142,7 @@ export default {
     specialTests: [
       { name: "Grip strength", purpose: "Identify probable sarcopenia.", procedure: "Calibrated dynamometer, standardised posture, best of several trials.", positive: "Below 27 kg (men) or 16 kg (women) [r1].", refs: ["r1"] },
       { name: "Five times sit-to-stand", purpose: "Proxy for leg strength.", procedure: "Time five rises from a chair without using arms.", positive: "Over 15 s [r1].", refs: ["r1"] },
-      { name: "SARC-F", purpose: "Case finding.", procedure: "Five self-report items.", positive: "A score of 4 or more is the usual cut-off (clinical convention).", refs: ["r7"] },
+      { name: "SARC-F", purpose: "Case finding.", procedure: "Five self-report items.", positive: "4 or more out of 10 [r13]; a lower score does not exclude sarcopenia [r7].", refs: ["r13", "r7"] },
       { name: "Gait speed", purpose: "Severity.", procedure: "Usual-pace 4 m walk.", positive: "0.8 m/s or less [r1].", refs: ["r1"] }
     ],
     clinicalRules: [
@@ -174,14 +174,16 @@ export default {
     "Rapidly progressive, asymmetrical or bulbar weakness (swallowing, speech, breathing): urgent medical review.",
     "Unexplained weight loss, night sweats or new pain: refer to look for malignancy or other serious disease.",
     "Dark urine with severe muscle pain or swelling after exercise or a long lie: emergency assessment for rhabdomyolysis.",
-    "New falls with head strike, or hip pain and inability to weight bear: urgent assessment."
+    "A fall with head strike or possible head strike, especially on an anticoagulant or antiplatelet: same-day emergency assessment and neurological observations.",
+    "After a fall, hip or groin pain or inability to weight bear, or new neck or back pain: do not stand or move them; call an ambulance or the medical team.",
+    "Sudden weakness of the face, arm or leg, or new speech change: call an ambulance (stroke)."
   ],
 
   management: {
     principles: "Treat strength as a measurable target. Combine progressive resistance training with enough protein and energy, treat contributing diseases, and add balance and aerobic work for function and safety. Adherence matters more than the perfect programme.",
     medical: [
       { name: "Find and treat causes", description: "Review disease, medicines, endocrine problems and depression [r1].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r1"] },
-      { name: "Protein-rich diet or supplement", description: "Conditionally recommended [r8]. Older adults with chronic or acute illness generally need about 1.2–1.5 g/kg a day, with caution in severe kidney disease [r9]. Dietitian referral when intake is poor.", evidence: "limited", recommendation: "recommended", refs: ["r8", "r9"] },
+      { name: "Protein-rich diet or supplement", description: "Conditionally recommended [r8]. Most older adults with chronic or acute illness are advised about 1.2–1.5 g/kg a day; people with severe kidney disease (eGFR below 30) who are not on dialysis may need to limit protein, so their renal team or dietitian sets the target [r9]. Dietitian referral when intake is poor; in someone malnourished or who has barely eaten, the medical team and dietitian assess refeeding syndrome risk before intake is increased [r14].", evidence: "limited", recommendation: "recommended", refs: ["r8", "r9", "r14"] },
       { name: "Protein added to resistance training", description: "In healthy adults supplements added small gains in strength and lean mass; the effect on lean mass lessened with age [r10].", evidence: "moderate", recommendation: "consider", refs: ["r10"] },
       { name: "Vitamin D or anabolic hormones", description: "The guideline made no recommendation for either; correct true deficiency in the usual way [r8].", evidence: "very-limited", recommendation: "not-recommended", refs: ["r8"] },
       { name: "Medicines specifically for sarcopenia", description: "None established [r8].", evidence: "very-limited", recommendation: "not-recommended", refs: ["r8"] }
@@ -196,7 +198,7 @@ export default {
     education: [
       "Weakness with age is not something you simply have to accept; muscles respond to training at any age.",
       "Effort matters: the last few repetitions should feel hard but controlled.",
-      "Include protein at meals and tell us about weight loss or poor appetite.",
+      "Include protein at meals and tell us about weight loss or poor appetite. If you have kidney disease, check with your doctor or dietitian before eating much more protein.",
       "Keep training, because gains fade when you stop."
     ]
   },
@@ -276,11 +278,11 @@ export default {
       "Screen for unstable angina, recent heart attack, uncontrolled arrhythmia or heart failure, aortic aneurysm and uncontrolled hypertension before heavy loading; seek medical clearance (clinical convention; follow local policy).",
       "Check blood pressure, heart rate and symptoms, including postural dizziness.",
       "Check recent fractures, surgery, hernia, eye surgery or retinopathy and weight-bearing restrictions.",
-      "Check blood glucose in people using insulin or sulfonylureas, and nutrition and swallowing status.",
+      "Check blood glucose in people using insulin or sulfonylureas, and nutrition and swallowing status; if nutrition has just restarted after very poor intake, check phosphate, potassium and magnesium results first [r14].",
       "Screen falls risk and cognition; set up support."
     ],
     stopCriteria: [
-      "Chest pain, unusual breathlessness, palpitations or faintness: stop, sit or lie down and seek urgent help (clinical convention; follow local policy).",
+      "Chest pain, unusual breathlessness, palpitations or faintness: stop, sit or lie down; call an ambulance or medical emergency team for chest pain or symptoms that do not settle promptly (clinical convention; follow local policy).",
       "Blood pressure or heart rate outside agreed limits (follow local policy).",
       "New joint or muscle pain that does not settle, or sudden weakness or neurological symptoms.",
       "Signs of hypoglycaemia in people with diabetes."
@@ -304,7 +306,9 @@ export default {
     { id: "r9", citation: "Bauer J, Biolo G, Cederholm T, et al. Evidence-based recommendations for optimal dietary protein intake in older people: a position paper from the PROT-AGE Study Group. J Am Med Dir Assoc. 2013;14(8):542-59.", pmid: "23867520", doi: "10.1016/j.jamda.2013.05.021", type: "consensus-statement", year: 2013 },
     { id: "r10", citation: "Morton RW, Murphy KT, McKellar SR, et al. A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults. Br J Sports Med. 2018;52(6):376-384.", pmid: "28698222", doi: "10.1136/bjsports-2017-097608", type: "meta-analysis", year: 2018 },
     { id: "r11", citation: "Hurst C, Robinson SM, Witham MD, et al. Resistance exercise as a treatment for sarcopenia: prescription and delivery. Age Ageing. 2022;51(2):afac003.", pmid: "35150587", doi: "10.1093/ageing/afac003", type: "narrative-review", year: 2022 },
-    { id: "r12", citation: "Bernabei R, Landi F, Calvani R, et al. Multicomponent intervention to prevent mobility disability in frail older adults: randomised controlled trial (SPRINTT project). BMJ. 2022;377:e068788.", pmid: "35545258", doi: "10.1136/bmj-2021-068788", type: "rct", year: 2022 }
+    { id: "r12", citation: "Bernabei R, Landi F, Calvani R, et al. Multicomponent intervention to prevent mobility disability in frail older adults: randomised controlled trial (SPRINTT project). BMJ. 2022;377:e068788.", pmid: "35545258", doi: "10.1136/bmj-2021-068788", type: "rct", year: 2022 },
+    { id: "r13", citation: "Malmstrom TK, Miller DK, Simonsick EM, et al. SARC-F: a symptom score to predict persons with sarcopenia at risk for poor functional outcomes. J Cachexia Sarcopenia Muscle. 2016;7(1):28-36.", pmid: "27066316", doi: "10.1002/jcsm.12048", type: "cohort", year: 2016 },
+    { id: "r14", citation: "da Silva JSV, Seres DS, Sabino K, et al. ASPEN consensus recommendations for refeeding syndrome. Nutr Clin Pract. 2020;35(2):178-195.", pmid: "32115791", doi: "10.1002/ncp.10474", type: "consensus-statement", year: 2020 }
   ],
 
   animation: {

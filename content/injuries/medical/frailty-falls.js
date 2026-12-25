@@ -32,6 +32,7 @@ export default {
       ],
       extrinsic: [
         "Opioids, antiepileptics and polypharmacy [r5]",
+        "Psychotropic medicines such as sedatives, antidepressants and antipsychotics (ask a prescriber to review) [r3]",
         "Loop diuretics [r6]",
         "Home hazards, unsuitable footwear and poorly fitted walking aids [r3]",
         "Physical inactivity and bed rest (modifiable)",
@@ -143,7 +144,7 @@ export default {
     specialTests: [
       { name: "Gait speed", purpose: "Falls risk stratification.", procedure: "Time usual-pace walking over 4 m with the usual aid.", positive: "Below 0.8 m/s [r3].", refs: ["r3"] },
       { name: "Timed Up and Go", purpose: "Mobility screen; poor at ruling falls out.", procedure: "Rise from a chair, walk 3 m, turn, return and sit.", positive: "The guideline uses more than 15 s; a meta-analysis used 13.5 s or more.", sensitivity: "31% (95% CI 13–57%) at 13.5 s", specificity: "74% (95% CI 52–88%) at 13.5 s", refs: ["r3", "r10"] },
-      { name: "Lying and standing blood pressure", purpose: "Detect orthostatic hypotension.", procedure: "Measure after at least 5 minutes lying, then repeatedly on standing for up to 3 minutes [r3].", positive: "A commonly used definition is a fall of 20 mmHg or more systolic or 10 mmHg or more diastolic (consensus definition; follow local policy), or symptoms on standing.", refs: ["r3"] }
+      { name: "Lying and standing blood pressure", purpose: "Detect orthostatic hypotension.", procedure: "Measure after at least 5 minutes lying, then repeatedly on standing for up to 3 minutes [r3].", positive: "A sustained fall of 20 mmHg or more systolic or 10 mmHg or more diastolic within 3 minutes of standing (consensus definition [r19]; follow local policy). Note symptoms on standing even without this drop.", refs: ["r3", "r19"] }
     ],
     clinicalRules: [
       { name: "Features of high falls risk", description: "A fall with injury, 2 or more falls in 12 months, known frailty, unable to get up without help for at least an hour, or suspected loss of consciousness: offer a multifactorial assessment [r3]." }
@@ -174,9 +175,11 @@ export default {
 
   redFlags: [
     "Head strike, new confusion, drowsiness, vomiting, severe headache, seizure or focal weakness after a fall: urgent medical review or ambulance. Intracranial bleeding was found in about 5% of older people attending emergency departments after a fall [r11].",
-    "A normal first impression does not exclude a bleed in someone on blood-thinning medicine: follow the local head injury protocol. In one meta-analysis of older people with head injury, dual antiplatelet therapy raised the odds, while pooled anticoagulant use did not, so neither finding should be used to skip assessment [r12].",
-    "Hip, groin or thigh pain, a shortened or externally rotated leg, or inability to weight bear: do not stand them; arrange urgent imaging.",
-    "Neck or back pain or new limb weakness or numbness after a fall: keep still and call for help.",
+    "Head strike or possible head strike in anyone taking an anticoagulant or antiplatelet medicine: arrange same-day emergency assessment and start neurological observations, even if they seem well. A normal first impression does not exclude a bleed. NICE advises considering a CT head scan within 8 hours of injury for people on these medicines, other than aspirin alone [r18].",
+    "Do not be reassured by study averages: one meta-analysis of older emergency department patients with head injury found raised odds of bleeding with dual antiplatelet therapy but no significant rise with anticoagulants [r12]. This is observational evidence and does not replace urgent assessment.",
+    "Unwitnessed fall, head strike or new confusion: neurological observations, repeated at the frequency set by the medical team and local policy [r17].",
+    "Hip, groin or thigh pain, a shortened or externally rotated leg, or inability to weight bear: suspect a hip or pelvic fracture. Do not stand, sit or walk them; keep them still and warm and call an ambulance (on a ward, urgent medical review) for imaging.",
+    "Neck or back pain, or new limb weakness or numbness after a fall: suspect spinal injury. Do not move them unless in immediate danger; keep the head and neck still and call an ambulance or the medical emergency team.",
     "Collapse with loss of consciousness, chest pain, palpitations or unexplained breathlessness: call an ambulance.",
     "Long lie (an hour or more on the floor): medical review for dehydration, kidney injury, hypothermia, pressure damage and pneumonia [r3]."
   ],
@@ -207,7 +210,7 @@ export default {
       "Balance has to be challenged to improve. Keep practising for months, not weeks.",
       "Stand up in stages if you feel dizzy, and tell your doctor.",
       "Keep a phone or alarm on your body, not across the room.",
-      "Tell someone about any fall, even without injury, and get checked if you hit your head."
+      "Tell someone about any fall, even without injury. If you hit your head, get medical care the same day, and urgently if you take blood-thinning medicine or feel drowsy, confused or sick."
     ]
   },
 
@@ -286,7 +289,7 @@ export default {
   safety: {
     beforeTreatment: [
       "After any recent fall, confirm a post-fall assessment has been done: conscious state, head strike, pain, fracture signs, neurological changes and observations (local post-fall policy).",
-      "Check anticoagulant or antiplatelet use, head strike and whether imaging and neurological observations are complete.",
+      "Check anticoagulant or antiplatelet use, head strike (or unwitnessed fall) and whether medical review, any imaging and neurological observations are complete; delay exercise until they are.",
       "Check lying and standing blood pressure, heart rate, oxygen saturation and temperature; ask about dizziness.",
       "Screen for delirium (for example 4AT) and note cognition and ability to follow instructions.",
       "Check weight-bearing orders, lines, catheter, footwear, aid and skin, and recent food and fluid intake and blood glucose if diabetic."
@@ -295,10 +298,12 @@ export default {
       "Faintness, loss of consciousness, a significant blood pressure drop with symptoms: sit or lie them down and call for help (clinical convention; follow local policy).",
       "Chest pain, new irregular pulse, marked breathlessness or oxygen saturation below the person's target (clinical convention; follow local policy).",
       "New confusion, drowsiness, headache, vomiting or focal weakness: stop and escalate urgently.",
-      "New pain on weight bearing or a fall during the session: do not lift until assessed."
+      "New pain on weight bearing or a fall during the session: do not lift until assessed.",
+      "Any head strike during a session, particularly on an anticoagulant or antiplatelet: stop and arrange same-day medical assessment and neurological observations [r18]."
     ],
     precautions: [
-      "Never lift a person from the floor before checking for head, spine, hip and other injury; use a lifting device where needed (follow local policy).",
+      "Never lift a person from the floor before checking conscious state, breathing, head, neck, spine, hip and other injury. If spinal injury or hip fracture is possible, do not sit or stand them or use a sitting lifter; wait for trained help and suitable equipment (follow local policy).",
+      "While they wait on the floor, keep them warm, reassure them and record how long they have been down.",
       "Use a gait belt and a second person when balance or weight bearing is uncertain (clinical convention).",
       "Do not use restraints or enforced bed rest to prevent falls; they add to deconditioning (clinical consensus).",
       "Respect fracture, sternal, spinal or hip precautions."
@@ -321,7 +326,10 @@ export default {
     { id: "r13", citation: "Cameron ID, Dyer SM, Panagoda CE, et al. Interventions for preventing falls in older people in care facilities and hospitals. Cochrane Database Syst Rev. 2018;9(9):CD005465.", pmid: "30191554", doi: "10.1002/14651858.CD005465.pub4", type: "systematic-review", year: 2018 },
     { id: "r14", citation: "Swarnalatha C, Wood L, Newell P, et al. Multifactorial and multiple component interventions for preventing falls in older people living in the community. Cochrane Database Syst Rev. 2026;9(9):CD012221.", pmid: "42764178", doi: "10.1002/14651858.CD012221.pub3", type: "systematic-review", year: 2026 },
     { id: "r15", citation: "Hill AM, McPhail SM, Waldron N, et al. Fall rates in hospital rehabilitation units after individualised patient and staff education programmes: a pragmatic, stepped-wedge, cluster-randomised controlled trial. Lancet. 2015;385(9987):2592-9.", pmid: "25865864", doi: "10.1016/S0140-6736(14)61945-0", type: "rct", year: 2015 },
-    { id: "r16", citation: "Fleming J, Brayne C, Cambridge City over-75s Cohort (CC75C) study collaboration. Inability to get up after falling, subsequent time on floor, and summoning help: prospective cohort study in people over 90. BMJ. 2008;337:a2227.", pmid: "19015185", doi: "10.1136/bmj.a2227", type: "cohort", year: 2008 }
+    { id: "r16", citation: "Fleming J, Brayne C, Cambridge City over-75s Cohort (CC75C) study collaboration. Inability to get up after falling, subsequent time on floor, and summoning help: prospective cohort study in people over 90. BMJ. 2008;337:a2227.", pmid: "19015185", doi: "10.1136/bmj.a2227", type: "cohort", year: 2008 },
+    { id: "r17", citation: "Australian Commission on Safety and Quality in Health Care. Preventing falls and harm from falls in older people: best practice guidelines for Australian residential aged care services. Sydney: ACSQHC; 2025.", url: "https://www.safetyandquality.gov.au/sites/default/files/2025-06/falls-guidelines-for-racs.pdf", type: "clinical-practice-guideline", year: 2025 },
+    { id: "r18", citation: "National Institute for Health and Care Excellence. Head injury: assessment and early management. NICE guideline NG232. London: NICE; 2023.", url: "https://www.nice.org.uk/guidance/ng232", type: "clinical-practice-guideline", year: 2023 },
+    { id: "r19", citation: "Freeman R, Wieling W, Axelrod FB, et al. Consensus statement on the definition of orthostatic hypotension, neurally mediated syncope and the postural tachycardia syndrome. Clin Auton Res. 2011;21(2):69-72.", pmid: "21431947", doi: "10.1007/s10286-011-0119-5", type: "consensus-statement", year: 2011 }
   ],
 
   animation: {

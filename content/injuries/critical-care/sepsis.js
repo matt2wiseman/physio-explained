@@ -18,7 +18,7 @@ export default {
     { label: "Imaging", value: "Chosen to find the source of infection; it must not delay treatment" },
     { label: "Global burden", value: "An estimated 48.9 million cases and 11.0 million related deaths in 2017" }
   ],
-  overview: "Sepsis is life-threatening organ dysfunction caused by a dysregulated host response to infection. Septic shock is the subset with profound circulatory and metabolic disturbance: vasopressors are needed to keep mean arterial pressure at 65 mm Hg or more, and lactate is above 2 mmol/L despite no hypovolaemia; hospital mortality is above 40% [r1].\n\nIt is a medical emergency. Guidelines advise antimicrobials immediately, ideally within 1 hour, when septic shock is possible or sepsis is highly likely, with fluids, vasopressors and control of the source [r2]. The Surviving Sepsis Campaign updated its guideline in 2026, including graded certainty of diagnosis and a lower blood pressure target option for people aged 65 and over [r3,r4]. Local hospital protocols take priority.\n\nPhysiotherapy is not a treatment for the infection. Its role is to support lung clearance and positioning, to prevent and treat weakness, and to guide recovery after discharge [r5].",
+  overview: "Sepsis is life-threatening organ dysfunction caused by a dysregulated host response to infection. Septic shock is the subset with profound circulatory and metabolic disturbance: vasopressors are needed to keep mean arterial pressure at 65 mm Hg or more, and lactate is above 2 mmol/L despite no hypovolaemia; hospital mortality is above 40% [r1].\n\nIt is a medical emergency. Guidelines advise antimicrobials immediately, ideally within 1 hour, when septic shock is possible or sepsis is highly likely, with fluids, vasopressors and control of the source [r2]. The Surviving Sepsis Campaign updated its guideline in 2026, including graded certainty of diagnosis and a lower blood pressure target option for people aged 65 and over [r3,r4]. In Australia, the Sepsis Clinical Care Standard asks clinicians to consider sepsis in any acute illness or deterioration that may be due to infection, and to take family or carer concern seriously [r13]. Local hospital protocols take priority.\n\nPhysiotherapy is not a treatment for the infection. Its role is to support lung clearance and positioning, to prevent and treat weakness, and to guide recovery after discharge [r5].",
 
   epidemiology: {
     text: "A Global Burden of Disease analysis estimated 48.9 million incident cases and 11.0 million sepsis-related deaths worldwide in 2017, about 20% of all global deaths [r6]. Survivors often face further illness: about 40% were rehospitalised within 90 days, often with infection [r7].",
@@ -129,7 +129,9 @@ export default {
       { name: "Capillary refill time", purpose: "Quick bedside sign of perfusion, used with other measures", procedure: "Press the fingertip until it blanches, release and time the return of colour (local standard).", positive: "Prolonged refill suggests poor perfusion; follow the local cut-off [r2].", refs: ["r2"] }
     ],
     clinicalRules: [
-      { name: "qSOFA is not a stand-alone screen", description: "Guidelines advise against using qSOFA alone to screen for sepsis; use the local early warning system and clinical judgement [r2]." }
+      { name: "qSOFA is not a stand-alone screen", description: "qSOFA (respiratory rate 22/min or more, altered mentation, systolic pressure 100 mm Hg or less) flags a higher risk of poor outcome [r1]. A negative score does not exclude sepsis; guidelines advise against using it rather than SIRS, NEWS or MEWS as a single screening tool [r2]." },
+      { name: "Lactate supports but does not make the diagnosis", description: "A raised or normal lactate shifts the likelihood of sepsis, but lactate alone cannot rule it in or out [r2]. Do not wait for it before escalating." },
+      { name: "Sepsis Clinical Care Standard (Australia)", description: "Use a locally agreed tool with clinical judgement; older people may lack the usual signs, and family or carer concern warrants assessment [r13]." }
     ],
     outcomeMeasures: [
       { name: "Physical Function in ICU Test or ICU Mobility Scale", use: "Function during critical illness" },
@@ -152,7 +154,7 @@ export default {
     { name: "Pneumonia without sepsis", id: "pneumonia", distinguishing: "Infection without new organ dysfunction; can progress." }
   ],
   redFlags: [
-    "Suspected sepsis (infection plus new confusion, fast breathing, low blood pressure, mottled skin or very little urine): call emergency services (000, 111, 999 or local number) or the hospital rapid response team now. Do not exercise.",
+    "Suspected sepsis (infection plus new confusion, fast breathing, low blood pressure, mottled skin or very little urine): call emergency services (000, 111, 999 or local number) or the hospital rapid response team now. Do not exercise, and do not wait for a lactate or a score. Fever may be absent, especially in older people [r13].",
     "Rising vasopressor or oxygen requirement, new fever or falling consciousness during recovery: stop and escalate.",
     "New sepsis after discharge: survivors are at risk of further infection, so seek urgent care early.",
     "Non-blanching rash, severe limb pain or cold discoloured limbs: emergency."
@@ -161,7 +163,7 @@ export default {
   management: {
     principles: "Recognise early, treat urgently and follow the sepsis protocol. Physiotherapy starts with the question of whether it is safe and useful today. Once stabilising, screen safety and progress mobility; after discharge, follow up physical, cognitive and emotional problems [r2,r5].",
     medical: [
-      { name: "Urgent antimicrobials", description: "Immediately, ideally within 1 hour, when septic shock is possible or sepsis highly likely.", evidence: "limited", recommendation: "recommended", refs: ["r2"] },
+      { name: "Urgent antimicrobials", description: "Immediately, ideally within 1 hour, when septic shock is possible or sepsis highly likely. For possible sepsis without shock, rapid assessment, then antimicrobials within 3 hours if concern persists. The Australian standard sets 60 minutes when there are signs of infection-related organ dysfunction.", evidence: "limited", recommendation: "recommended", refs: ["r2", "r13"] },
       { name: "Fluids, vasopressors and blood pressure target", description: "The 2021 guideline sets an initial MAP target of 65 mm Hg; the 2026 update allows 60–65 mm Hg for people aged 65 and over. Noradrenaline is first line.", evidence: "moderate", recommendation: "recommended", refs: ["r2", "r3", "r4"] },
       { name: "Source control", description: "Drain, debride or remove the infected source promptly; the 2026 update suggests within 6 hours.", evidence: "limited", recommendation: "recommended", refs: ["r3", "r4"] },
       { name: "ICU admission and organ support", description: "Admit to ICU within 6 hours when needed.", evidence: "limited", recommendation: "recommended", refs: ["r2"] },
@@ -222,7 +224,7 @@ export default {
       {
         name: "Community recovery", timeframe: "Months",
         goals: ["Endurance, strength, participation", "Manage fatigue"],
-        precautions: ["Medical clearance after heart, kidney or lung injury", "No training with fever or active infection"],
+        precautions: ["Medical clearance after heart, kidney or lung injury", "No training with fever or active infection (clinical convention)"],
         exercises: [
           { name: "Walking or cycling", dosage: "10 min building to 30 min, Borg 3–4 of 10 (clinical convention)", figure: { pose: "ex-static-cycle", view: "lateral", props: ["static-cycle"] } },
           { name: "Band rows", dosage: "2 sets of 10, 2 days a week (clinical convention)", figure: { pose: "ex-row", view: "lateral", props: ["resistance-band"] } },
@@ -253,16 +255,18 @@ export default {
       "Confirm with nurse and doctor that today's plan allows therapy; review observations, early warning score, lactate and trends",
       "Vasopressor dose and direction, fluid status and signs of perfusion; there is no agreed safe dose [r11]",
       "Oxygen or ventilator settings: for ventilated adults FiO2 below 0.6, SpO2 above 90% and respiratory rate below 30 are consensus safe values with no other contraindication [r11]",
-      "Platelets, clotting, DVT/PE status, lines, drains and dialysis",
+      "Platelets, clotting, DVT/PE status, lines, drains and dialysis; femoral venous, arterial or dialysis catheters are not in themselves a barrier, but intra-aortic balloon pumps carried more risk [r14]",
+      "Glucose, potassium, magnesium and phosphate, especially with arrhythmia, kidney injury or steroids (no consensus cut-offs; follow local policy)",
+      "On vasoactive drugs, a structured risk assessment can support the team decision but gives no validated dose threshold [r15]",
       "Conscious state and delirium",
       "Infection-control precautions for the organism"
     ],
     stopCriteria: [
       "Fall in mean arterial pressure below the prescribed target, dizziness or fainting: return to lying, call nurse or doctor (clinical convention; follow local policy)",
-      "SpO2 below target or below 90% and not recovering, or marked rise in work of breathing: stop and escalate (clinical convention)",
-      "New arrhythmia, chest pain or marked heart rate change: stop and escalate (clinical convention)",
-      "New confusion, reduced consciousness, mottling or cold clammy skin: rapid response call",
-      "Line or airway displacement or bleeding: emergency call"
+      "SpO2 below the prescribed target (often 90%) and not recovering, or marked rise in work of breathing: stop and escalate (clinical convention; follow local policy)",
+      "New arrhythmia, chest pain or marked heart rate change: stop and escalate (clinical convention; follow local policy)",
+      "New confusion, reduced consciousness, mottling or cold clammy skin: rapid response call (clinical convention; follow local policy)",
+      "Line or airway displacement or bleeding: emergency call (clinical convention; follow local policy)"
     ],
     precautions: [
       "Defer active mobilisation with escalating vasopressor or ventilator support, uncontrolled source of infection, active bleeding or active cardiac ischaemia (clinical convention; follow local policy)",
@@ -284,7 +288,10 @@ export default {
     { id: "r9", citation: "Iwashyna TJ, Ely EW, Smith DM, et al. Long-term cognitive impairment and functional disability among survivors of severe sepsis. JAMA. 2010;304(16):1787-1794.", pmid: "20978258", doi: "10.1001/jama.2010.1553", type: "cohort", year: 2010 },
     { id: "r10", citation: "Kayambu G, Boots R, Paratz J. Early physical rehabilitation in intensive care patients with sepsis syndromes: a pilot randomised controlled trial. Intensive Care Med. 2015;41(5):865-874.", pmid: "25851383", doi: "10.1007/s00134-015-3763-8", type: "rct", year: 2015 },
     { id: "r11", citation: "Hodgson CL, Stiller K, Needham DM, et al. Expert consensus and recommendations on safety criteria for active mobilization of mechanically ventilated critically ill adults. Crit Care. 2014;18(6):658.", pmid: "25475522", doi: "10.1186/s13054-014-0658-y", type: "consensus-statement", year: 2014 },
-    { id: "r12", citation: "TEAM Study Investigators and the ANZICS Clinical Trials Group, Hodgson CL, Bailey M, et al. Early active mobilization during mechanical ventilation in the ICU. N Engl J Med. 2022;387(19):1747-1758.", pmid: "36286256", doi: "10.1056/NEJMoa2209083", type: "rct", year: 2022 }
+    { id: "r12", citation: "TEAM Study Investigators and the ANZICS Clinical Trials Group, Hodgson CL, Bailey M, et al. Early active mobilization during mechanical ventilation in the ICU. N Engl J Med. 2022;387(19):1747-1758.", pmid: "36286256", doi: "10.1056/NEJMoa2209083", type: "rct", year: 2022 },
+    { id: "r13", citation: "Australian Commission on Safety and Quality in Health Care. Sepsis Clinical Care Standard. Sydney: ACSQHC; 2022.", url: "https://www.safetyandquality.gov.au/sites/default/files/2022-06/sepsis_clinical_care_standard_2022.pdf", type: "clinical-practice-guideline", year: 2022 },
+    { id: "r14", citation: "Caceres-Parra AV, Martini S, Medeiros AR, et al. Femoral catheter-related adverse events during physical rehabilitation of patients with critical illness: a systematic review. Nurs Crit Care. 2026;31(2):e70397.", pmid: "41693357", doi: "10.1111/nicc.70397", type: "systematic-review", year: 2026 },
+    { id: "r15", citation: "Woodbridge HR, McCarthy CJ, Jones M, et al. Assessing the safety of physical rehabilitation in critically ill patients: a Delphi study. Crit Care. 2024;28(1):144.", pmid: "38689372", doi: "10.1186/s13054-024-04919-x", type: "consensus-statement", year: 2024 }
   ],
 
   animation: {

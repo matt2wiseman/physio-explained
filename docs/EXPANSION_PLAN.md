@@ -63,3 +63,6 @@ The 37 other unwritten musculoskeletal pages are NOT part of this request.
 - Audited: H3 (72 pages). H6 started
 - Written: C3 (audit running); C4 started
 - Written: N10 (audit running); N12 started
+- Written: H5 (audit running); C12 started. Only H7 not started
+- Audited: H1 (76 pages). H7 started (last writer batch)
+- E3 done (close-up actions, 9 page fixes); docs ANIMATION_DSL §1.3

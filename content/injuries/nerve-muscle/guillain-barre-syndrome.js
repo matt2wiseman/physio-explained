@@ -170,6 +170,7 @@ export default {
     "Breathlessness at rest or when talking, inability to count to 15 on one breath, accessory muscle use or vital capacity under 15–20 mL/kg or under 1 L: activate the medical emergency team for possible ICU care [r1].",
     "Arrhythmia or marked swings in blood pressure or heart rate: urgent medical review and ICU consideration [r1].",
     "Choking, wet voice or weak cough: stop oral intake and get urgent speech pathology and medical review (clinical convention).",
+    "Worsening after stabilising or improving on treatment: urgent neurology review, as this can be a treatment-related fluctuation or acute-onset CIDP [r1,r3]; recheck breathing and swallow.",
     "Rapidly progressing weakness in someone at home: call an ambulance.",
     "Calf swelling, or sudden chest pain or breathlessness: possible venous thromboembolism; call for emergency review."
   ],
@@ -265,7 +266,7 @@ export default {
   prognosis: "About 60–80% walk independently 6 months after onset, and most recover extensively, especially in the first year, even after ventilation [r1]. About 40% do not improve in the first 4 weeks after immunotherapy, which does not necessarily mean it failed [r1]. Death occurs in an estimated 3–10%, with older age and severe disease at onset as risk factors [r1]. Fatigue unrelated to residual weakness is reported in 60–80%, and severe pain in at least one-third at 1 year [r1].",
   prevention: ["No proven way to prevent GBS; good food hygiene reduces Campylobacter infection (general public health advice)", "Prevent complications: pressure care, thromboprophylaxis, airway and swallow monitoring [r1]"],
   clinicalPearls: [
-    "Trend vital capacity; oxygen saturation and blood gases can stay normal until late (clinical convention).",
+    "Trend vital capacity; oxygen saturation and blood gases can stay normal until late, so a normal SpO2 is not reassurance (clinical convention).",
     "Severe back and limb pain may come before weakness and can be mistaken for a musculoskeletal problem [r1].",
     "Facial weakness can spoil the mouthpiece seal and give falsely low spirometry; use a mask.",
     "Passive movements and turns can trigger blood pressure or heart rate swings in unstable people (clinical convention).",
@@ -275,21 +276,24 @@ export default {
 
   safety: {
     beforeTreatment: [
-      "Latest vital capacity, MIP/MEP or single breath count and their trend; agree an escalation threshold with the medical team [r1,r4].",
+      "Latest vital capacity, MIP/MEP or single breath count and their trend; agree an escalation threshold with the medical team [r1,r4]. Do not be reassured by a normal SpO2: oxygen levels and blood gases can change late (clinical convention).",
       "Heart rhythm, heart rate and blood pressure, including lability over the past day [r1].",
       "Swallow status, oral intake orders, airway, tracheostomy, lines (including apheresis or central line) and ventilator settings.",
-      "DVT prophylaxis and any signs of thrombosis; skin and eye protection.",
+      "DVT prophylaxis and any signs of thrombosis [r1]; skin and eye protection.",
+      "Do not relax monitoring once the person improves or leaves ICU: up to two-thirds of deaths occur in the recovery phase, mostly from cardiovascular and respiratory causes [r1].",
       "Pain level, analgesia timing and whether strength has changed since the last session."
     ],
     stopCriteria: [
       "Vital capacity under 20 mL/kg, MIP under 30 cmH2O, MEP under 40 cmH2O or a fall of more than 30%: stop loading and call the medical team urgently [r1,r4].",
       "Breathlessness at rest, accessory muscle use, inability to count to 15 on one breath, new bulbar weakness or weak cough: activate the rapid response team [r1].",
       "New arrhythmia, marked swing in blood pressure or heart rate, faintness or pallor: lie flat if safe and call for help (clinical convention; follow local policy).",
-      "SpO2 below the prescribed target or a fall of 4 points or more from baseline: stop and escalate (clinical convention; follow local policy).",
+      "SpO2 below the prescribed target or a fall of 4 points or more from baseline: stop and escalate (clinical convention; follow local policy). This is a late sign; act on falling vital capacity or distress even if SpO2 is normal.",
+      "New calf swelling or pain, chest pain, sudden breathlessness or unexplained tachycardia: do not exercise or massage the limb; arrange urgent review for DVT or pulmonary embolism (clinical convention; follow local policy).",
       "New loss of strength, or increased weakness and fatigue the next day: reduce the dose and report it (clinical convention)."
     ],
     precautions: [
-      "Autonomic instability: change position slowly, monitor continuously when unstable, and expect exaggerated responses to suction and handling (clinical convention).",
+      "Autonomic instability: change position slowly, monitor continuously when unstable, and expect exaggerated responses to suction and handling, including sudden bradycardia or hypotension; suction only with cardiac monitoring and staff able to respond (clinical convention; follow local policy).",
+      "Do not use non-invasive ventilation or a cough-assist device to delay escalation or intubation; with bulbar weakness or unstable blood pressure these need a medical decision (clinical convention).",
       "Aspiration risk: keep the head up for and after feeding; follow the speech pathology plan.",
       "Support flaccid shoulders and avoid pulling on the arms during transfers.",
       "Avoid fatiguing or eccentric-heavy exercise while weakness is progressing (clinical convention).",
@@ -331,7 +335,7 @@ export default {
           { t: 0, text: "Days to weeks after an infection, walking starts to feel heavy." },
           { t: 1.8, text: "The feet drag and tingle as the legs weaken." },
           { t: 3.6, text: "Over days the weakness climbs, and standing up becomes hard." },
-          { t: 5.4, text: "This needs hospital assessment the same day: breathing muscles can weaken too." }
+          { t: 5.4, text: "This is an emergency: go to hospital now, because breathing muscles can weaken too." }
         ]
       },
       { type: "zoom", label: "Zoom in", duration: 1.5, to: "lowBack", captions: [{ t: 0, text: "Zooming in to where the nerve roots leave the spinal cord." }] },

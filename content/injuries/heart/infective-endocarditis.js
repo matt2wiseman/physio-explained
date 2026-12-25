@@ -7,7 +7,7 @@ export default {
   tissues: ["heart", "vascular", "immune"],
   onset: "acute-or-gradual",
   mechanismType: ["infective", "vascular"],
-  populations: ["older adults", "people with prosthetic valves or previous endocarditis", "people with cardiac devices or transcatheter valves", "people with valve or congenital heart disease", "people who inject drugs"],
+  populations: ["older adults", "people with prosthetic valves or previous endocarditis", "people with cardiac devices or transcatheter valves", "people with valve or congenital heart disease", "Aboriginal and Torres Strait Islander people with rheumatic heart disease", "people who inject drugs"],
   sports: [],
   urgency: "emergency",
   summary: "Infection of the heart lining, valves or a cardiac device. Pieces of the growth can break off to the brain and other organs, so physiotherapy starts with screening and agreed activity limits.",
@@ -26,7 +26,8 @@ export default {
       intrinsic: [
         "Previous endocarditis [r4]",
         "Prosthetic or transcatheter valve, or endovascular cardiac device [r4]",
-        "Valve disease, including rheumatic heart disease, and some congenital heart disease",
+        "Valve disease and some congenital heart disease",
+        "Rheumatic heart disease, which causes significant illness among Aboriginal and Torres Strait Islander peoples in Australia [r5]",
         "Older age [r3]"
       ],
       extrinsic: [
@@ -68,7 +69,7 @@ export default {
   },
 
   pathophysiology: {
-    tissueDamage: "Injured endothelium or foreign material collects fibrin and platelets. Circulating bacteria attach, multiply inside this meshwork and may form a biofilm. The growing vegetation can perforate leaflets, rupture cords or extend into the valve ring as an abscess.\n\nSize matters for embolism: in a meta-analysis of 21 studies, vegetations larger than 10 mm were associated with higher odds of embolic events (OR 2.28) and death (OR 1.63) [r5]. Stroke risk is highest early. In 1437 people with left-sided disease it fell from 4.82 per 1000 patient-days in the first week of effective antibiotics to 1.71 in the second, and kept falling [r6].",
+    tissueDamage: "Injured endothelium or foreign material collects fibrin and platelets. Circulating bacteria attach, multiply inside this meshwork and may form a biofilm. The growing vegetation can perforate leaflets, rupture cords or extend into the valve ring as an abscess.\n\nSize matters for embolism: in a meta-analysis of 21 studies, vegetations larger than 10 mm were associated with higher odds of embolic events (OR 2.28) and death (OR 1.63) [r6]. Stroke risk is highest early. In 1437 people with left-sided disease it fell from 4.82 per 1000 patient-days in the first week of effective antibiotics to 1.71 in the second, and kept falling [r7].",
     structures: [
       { name: "Valve leaflets", effect: "Vegetation, perforation, cord rupture and regurgitation" },
       { name: "Valve ring and conduction tissue", effect: "Abscess; new heart block" },
@@ -91,8 +92,8 @@ export default {
       { system: "Cardiovascular", effect: "Acute valve regurgitation, heart failure, heart block and arrhythmia." },
       { system: "Nervous", effect: "Stroke, confusion, delirium, headache." },
       { system: "Immune", effect: "Sepsis and immune-complex effects including kidney inflammation." },
-      { system: "Musculoskeletal", effect: "Back, joint and muscle pain; associated infective endocarditis was found in 37% of people aged 75 or over with pyogenic vertebral osteomyelitis, against 14% of younger people, in one trial population [r7]." },
-      { system: "Psychological", effect: "In a Danish survey 25% had signs of anxiety and 22% of depression after discharge [r8]." }
+      { system: "Musculoskeletal", effect: "Back, joint and muscle pain; associated infective endocarditis was found in 37% of people aged 75 or over with pyogenic vertebral osteomyelitis, against 14% of younger people, in one trial population [r8]." },
+      { system: "Psychological", effect: "In a Danish survey 25% had signs of anxiety and 22% of depression after discharge [r9]." }
     ]
   },
 
@@ -106,7 +107,7 @@ export default {
   },
 
   timeframes: {
-    summary: "Antibiotic treatment usually lasts weeks; left-sided disease is often treated intravenously for up to 6 weeks [r9]. Deconditioning and fatigue can last months. Days below are typical clinical ranges.",
+    summary: "Antibiotic treatment usually lasts weeks; left-sided disease is often treated intravenously for up to 6 weeks [r10]. Deconditioning and fatigue can last months. Days below are typical clinical ranges.",
     healing: [
       { phase: "Acute, unstable", startDay: 0, endDay: 14, description: "Highest embolic and surgical risk" },
       { phase: "Continued antimicrobial therapy", startDay: 14, endDay: 42, description: "In hospital, at home with a line, or oral step-down for selected stable people" },
@@ -162,9 +163,9 @@ export default {
       { name: "2023 Duke-ISCVID criteria", description: "Medical diagnostic criteria combining microbiology, imaging, surgical findings and clinical features [r4]." }
     ],
     outcomeMeasures: [
-      { name: "SF-36", use: "Physical and mental health after endocarditis [r10]" },
-      { name: "Peak VO2 or maximal cycle power", use: "Exercise capacity [r10]" },
-      { name: "Hospital Anxiety and Depression Scale", use: "Mood screening [r8]" }
+      { name: "SF-36", use: "Physical and mental health after endocarditis [r11]" },
+      { name: "Peak VO2 or maximal cycle power", use: "Exercise capacity [r11]" },
+      { name: "Hospital Anxiety and Depression Scale", use: "Mood screening [r9]" }
     ],
     imaging: [
       { modality: "Blood cultures", indication: "Before antibiotics whenever endocarditis is suspected", findings: "Organism and clearance of bacteraemia" },
@@ -181,7 +182,7 @@ export default {
     { name: "Myocarditis or pericarditis", id: "myocarditis-pericarditis", distinguishing: "Chest pain, viral prodrome, muscle or sac inflammation without vegetation." },
     { name: "Vertebral osteomyelitis or septic arthritis", id: "septic-arthritis-osteomyelitis", distinguishing: "Focal spine or joint signs; check the heart too." },
     { name: "Mechanical back pain", distinguishing: "No fever or systemic illness, mechanical pattern; be suspicious in anyone with risk factors." },
-    { name: "Non-bacterial thrombotic endocarditis", distinguishing: "Sterile vegetations, often with cancer, frequently presenting as stroke [r11]." }
+    { name: "Non-bacterial thrombotic endocarditis", distinguishing: "Sterile vegetations, often with cancer, frequently presenting as stroke [r12]." }
   ],
   redFlags: [
     "New face, arm, leg, speech, vision or balance change, sudden severe headache or reduced consciousness: stop and activate the stroke or rapid response team.",
@@ -190,30 +191,33 @@ export default {
     "New slow pulse, fainting or blackout: possible conduction block from abscess; emergency response.",
     "Breathlessness at rest, falling saturation or low blood pressure: acute valve failure or sepsis; emergency.",
     "New back pain, weakness, sensory change or bladder or bowel change: urgent spine assessment.",
-    "Fever returning during or after treatment: medical review and repeat cultures before further exercise."
+    "Fever returning during or after treatment: medical review and repeat cultures before further exercise.",
+    "Unexplained fever, sweats or feeling unwell with a prosthetic or transcatheter valve, cardiac device or past endocarditis, even months later: same-day medical assessment, with blood cultures before any antibiotics.",
+    "Signs of heart failure (new breathlessness lying flat or at night, ankle or sacral swelling, rapid weight gain, falling exercise tolerance): stop exercise and get urgent medical review."
   ],
 
   management: {
-    principles: "An endocarditis team treats the infection, protects the heart and decides on surgery [r1]. Physiotherapy limits deconditioning without adding risk: screen at every session, agree an activity ceiling with the team, mobilise gently once stable and build up after the infection is controlled.",
+    principles: "An endocarditis team treats the infection, protects the heart and decides on surgery [r1]. Physiotherapy limits deconditioning without adding risk: screen at every session, agree an activity ceiling with the team, mobilise gently once stable and build up after the infection is controlled. With Aboriginal and Torres Strait Islander people, especially those with rheumatic heart disease, plan culturally safe care with Aboriginal health staff [r5].",
     medical: [
-      { name: "Prolonged targeted antimicrobials", description: "Chosen by organism and valve. In stable left-sided disease, switching to oral antibiotics was non-inferior to continued intravenous treatment in the 400-person POET trial [r9]. Watch for aminoglycoside-related dizziness.", evidence: "strong", recommendation: "recommended", refs: ["r1", "r9"] },
-      { name: "Cardiac surgery when indicated", description: "For heart failure, uncontrolled infection or high embolic risk [r1]. In a small trial with severe valve disease and large vegetations, early surgery cut in-hospital death or embolism at 6 weeks from 23% to 3% [r12].", evidence: "moderate", recommendation: "recommended", refs: ["r1", "r12"] },
+      { name: "Prolonged targeted antimicrobials", description: "Chosen by organism and valve. In stable left-sided disease, switching to oral antibiotics was non-inferior to continued intravenous treatment in the 400-person POET trial [r10]. Watch for aminoglycoside-related dizziness.", evidence: "strong", recommendation: "recommended", refs: ["r1", "r10"] },
+      { name: "Cardiac surgery when indicated", description: "For heart failure, uncontrolled infection or high embolic risk [r1]. In a small trial with severe valve disease and large vegetations, early surgery cut in-hospital death or embolism at 6 weeks from 23% to 3% [r13].", evidence: "moderate", recommendation: "recommended", refs: ["r1", "r13"] },
       { name: "Device and lead removal", description: "Usual for infected cardiac devices; arm and activity advice then follows the new plan [r1].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r1"] },
       { name: "Monitoring and complication care", description: "Cultures, ECG, echocardiogram, kidney function and drug levels; stroke and spine care as needed.", evidence: "expert-opinion", recommendation: "recommended", refs: [] }
     ],
     physio: [
       { name: "Gentle early mobility once stable", description: "Sitting out, breathing, limb exercises and short walks within the agreed limit. No study we found tests whether mobilising changes embolic risk, including with large vegetations.", evidence: "expert-opinion", recommendation: "consider", refs: [] },
-      { name: "Comprehensive cardiac rehabilitation after endocarditis", description: "A 117-person trial of 12 weeks of training plus psycho-education found no effect on the SF-36 mental score or peak VO2; maximal power and fatigue favoured rehab on exploratory analysis. It was underpowered and adherence was 28% [r10].", evidence: "very-limited", recommendation: "consider", refs: ["r10"] },
-      { name: "Interval training after surgery for endocarditis", description: "A feasibility study (11 completers, no control group) reported gains and no serious adverse events [r13]. Not proof of effect or safety.", evidence: "very-limited", recommendation: "consider", refs: ["r13"] },
+      { name: "Comprehensive cardiac rehabilitation after endocarditis", description: "A 117-person trial of 12 weeks of training plus psycho-education found no effect on the SF-36 mental score or peak VO2; maximal power and fatigue favoured rehab on exploratory analysis. It was underpowered and adherence was 28% [r11].", evidence: "very-limited", recommendation: "consider", refs: ["r11"] },
+      { name: "Interval training after surgery for endocarditis", description: "A feasibility study (11 completers, no control group) reported gains and no serious adverse events [r14]. Not proof of effect or safety.", evidence: "very-limited", recommendation: "consider", refs: ["r14"] },
       { name: "Sternal and chest care after surgery", description: "Breathing, cough support, progressive walking and local sternal precautions.", evidence: "expert-opinion", recommendation: "recommended", refs: [] },
-      { name: "Vestibular rehabilitation if gentamicin has damaged balance", description: "Screen early and refer. In a series, 40% of vestibular toxicity was delayed up to 10 days after stopping and often occurred without kidney injury [r14].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r14"] },
-      { name: "Manipulating or vigorously loading new unexplained back pain", description: "Do not treat as mechanical pain in someone at risk until infection is excluded [r7].", evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r7"] },
+      { name: "Vestibular rehabilitation if gentamicin has damaged balance", description: "Screen early and refer. In a series, 40% of vestibular toxicity was delayed up to 10 days after stopping and often occurred without kidney injury [r15].", evidence: "expert-opinion", recommendation: "recommended", refs: ["r15"] },
+      { name: "Manipulating or vigorously loading new unexplained back pain", description: "Do not treat as mechanical pain in someone at risk until infection is excluded [r8].", evidence: "expert-opinion", recommendation: "not-recommended", refs: ["r8"] },
       { name: "Hard or resisted exercise while infection is active", description: "Avoid maximal effort and breath-holding until the team clears it.", evidence: "expert-opinion", recommendation: "not-recommended", refs: [] }
     ],
     education: [
       "Report fever, sweats or new tiredness early, even after treatment ends",
       "Call emergency services for stroke signs, a cold limb, fainting or sudden breathlessness",
       "Look after teeth, gums and skin, and tell every clinician you have had endocarditis",
+      "With a prosthetic valve, device or past endocarditis, see a doctor the same day for unexplained fever, and do not start leftover antibiotics before blood cultures",
       "Ask whether you need antibiotic cover before dental procedures",
       "Fatigue and low mood are common; recovery takes months"
     ]
@@ -280,7 +284,7 @@ export default {
     tests: ["Supervised exercise test if cardiology requests it", "Six-minute walk test"]
   },
 
-  prognosis: "Outcomes remain serious. Predictors of in-hospital death in EURO-ENDO included comorbidity, kidney impairment, heart failure, vegetations longer than 10 mm, brain complications, abscess and not operating when indicated [r2]. In a Danish national cohort, one-year mortality after discharge was 18% and 65% were readmitted; almost half had not been offered cardiac rehabilitation [r8]. Recurrence is possible, so prevention is lifelong [r1].",
+  prognosis: "Outcomes remain serious. Predictors of in-hospital death in EURO-ENDO included comorbidity, kidney impairment, heart failure, vegetations longer than 10 mm, brain complications, abscess and not operating when indicated [r2]. In a Danish national cohort, one-year mortality after discharge was 18% and 65% were readmitted; almost half had not been offered cardiac rehabilitation [r9]. Recurrence is possible, so prevention is lifelong [r1].",
   prevention: [
     "Good oral and skin hygiene and regular dental care [r1]",
     "Antibiotic prophylaxis before certain dental procedures for high-risk groups [r1]",
@@ -298,6 +302,7 @@ export default {
   safety: {
     beforeTreatment: [
       "Today's temperature, heart rate and rhythm, blood pressure, saturation and latest ECG",
+      "Heart failure check: breathlessness lying flat, oedema, weight trend, oxygen need",
       "Latest echocardiogram: vegetation size and mobility, abscess, valve leak; activity limit from the team",
       "Embolic screen: neurological, vision, limbs, chest, abdomen, back",
       "Anticoagulant use, haemoglobin, platelets, kidney function and aminoglycoside exposure",
@@ -306,10 +311,11 @@ export default {
     stopCriteria: [
       "Any new neurological sign, limb colour change or sudden pain: stop, keep the person safe and call the rapid response team (clinical convention; follow local policy)",
       "New slow or irregular pulse, fainting, chest pain or marked breathlessness: stop and call for emergency help (clinical convention; follow local policy)",
-      "Fever, rigors or feeling acutely unwell: stop and inform nursing or medical staff (clinical convention; follow local policy)"
+      "Fever, rigors or feeling acutely unwell: stop and inform nursing or medical staff (clinical convention; follow local policy)",
+      "New breathlessness lying flat, rising oxygen need, crackles, new swelling or rapid weight gain: stop and request same-day medical review for heart failure (clinical convention; follow local policy)"
     ],
     precautions: [
-      "Vegetation over 10 mm carries higher embolic odds [r5]; with large or mobile vegetations or a recent embolus, keep to the activity the endocarditis team agrees and avoid straining (clinical convention)",
+      "Vegetation over 10 mm carries higher embolic odds [r6]; with large or mobile vegetations or a recent embolus, keep to the activity the endocarditis team agrees and avoid straining (clinical convention)",
       "After embolic stroke or brain bleeding, follow neurology limits on blood pressure and mobilisation",
       "No spinal manipulation or heavy spinal loading with possible vertebral infection",
       "Sternal precautions after surgery; falls care with anticoagulants or vestibular loss; standard and line-care infection control"
@@ -321,16 +327,17 @@ export default {
     { id: "r2", citation: "Habib G, Erba PA, Iung B, et al. Clinical presentation, aetiology and outcome of infective endocarditis. Results of the ESC-EORP EURO-ENDO registry: a prospective cohort study. Eur Heart J. 2019;40(39):3222-3232.", pmid: "31504413", doi: "10.1093/eurheartj/ehz620", type: "cohort", year: 2019 },
     { id: "r3", citation: "Yang X, Chen H, Zhang D, et al. Global magnitude and temporal trend of infective endocarditis, 1990-2019: results from the Global Burden of Disease Study. Eur J Prev Cardiol. 2022;29(8):1277-1286.", pmid: "34739047", doi: "10.1093/eurjpc/zwab184", type: "cross-sectional", year: 2022 },
     { id: "r4", citation: "Fowler VG, Durack DT, Selton-Suty C, et al. The 2023 Duke-International Society for Cardiovascular Infectious Diseases Criteria for Infective Endocarditis: Updating the Modified Duke Criteria. Clin Infect Dis. 2023;77(4):518-526.", pmid: "37138445", doi: "10.1093/cid/ciad271", type: "consensus-statement", year: 2023 },
-    { id: "r5", citation: "Mohananey D, Mohadjer A, Pettersson G, et al. Association of Vegetation Size With Embolic Risk in Patients With Infective Endocarditis: A Systematic Review and Meta-analysis. JAMA Intern Med. 2018;178(4):502-510.", pmid: "29459947", doi: "10.1001/jamainternmed.2017.8653", type: "meta-analysis", year: 2018 },
-    { id: "r6", citation: "Dickerman SA, Abrutyn E, Barsic B, et al. The relationship between the initiation of antimicrobial therapy and the incidence of stroke in infective endocarditis: an analysis from the ICE Prospective Cohort Study (ICE-PCS). Am Heart J. 2007;154(6):1086-94.", pmid: "18035080", doi: "10.1016/j.ahj.2007.07.023", type: "cohort", year: 2007 },
-    { id: "r7", citation: "Courjon J, Lemaignen A, Ghout I, et al. Pyogenic vertebral osteomyelitis of the elderly: Characteristics and outcomes. PLoS One. 2017;12(12):e0188470.", pmid: "29206837", doi: "10.1371/journal.pone.0188470", type: "cohort", year: 2017 },
-    { id: "r8", citation: "Rasmussen TB, Zwisler AD, Thygesen LC, et al. High readmission rates and mental distress after infective endocarditis - Results from the national population-based CopenHeart IE survey. Int J Cardiol. 2017;235:133-140.", pmid: "28262341", doi: "10.1016/j.ijcard.2017.02.077", type: "cohort", year: 2017 },
-    { id: "r9", citation: "Iversen K, Ihlemann N, Gill SU, et al. Partial Oral versus Intravenous Antibiotic Treatment of Endocarditis. N Engl J Med. 2019;380(5):415-424.", pmid: "30152252", doi: "10.1056/NEJMoa1808312", type: "rct", year: 2019 },
-    { id: "r10", citation: "Rasmussen TB, Zwisler AD, Risom SS, et al. Comprehensive cardiac rehabilitation for patients following infective endocarditis: results of the randomized CopenHeartIE trial. Eur J Cardiovasc Nurs. 2022;21(3):261-270.", pmid: "34089600", doi: "10.1093/eurjcn/zvab047", type: "rct", year: 2022 },
-    { id: "r11", citation: "Alhuarrat MAD, Garg V, Borkowski P, et al. Epidemiologic and Clinical Characteristics of Marantic Endocarditis: A Systematic Review and Meta-analysis of 416 Reports. Curr Probl Cardiol. 2024;49(1 Pt A):102027.", pmid: "37557941", doi: "10.1016/j.cpcardiol.2023.102027", type: "systematic-review", year: 2024 },
-    { id: "r12", citation: "Kang DH, Kim YJ, Kim SH, et al. Early surgery versus conventional treatment for infective endocarditis. N Engl J Med. 2012;366(26):2466-73.", pmid: "22738096", doi: "10.1056/NEJMoa1112843", type: "rct", year: 2012 },
-    { id: "r13", citation: "Müller M, Hanssen TA, Johansen D, et al. Feasibility of early interval training in patients recovering from heart valve surgery due to infective endocarditis. Pilot Feasibility Stud. 2026;12(1).", pmid: "42116217", doi: "10.1186/s40814-026-01830-w", type: "cohort", year: 2026 },
-    { id: "r14", citation: "Fu TS, Carr SD, Douglas-Jones P, et al. Gentamicin Vestibulotoxicity: Further Insights From a Large Clinical Series. Otol Neurotol. 2020;41(7):e864-e872.", pmid: "32569143", doi: "10.1097/MAO.0000000000002698", type: "cohort", year: 2020 }
+    { id: "r5", citation: "Ralph AP, Noonan S, Wade V, et al. The 2020 Australian guideline for prevention, diagnosis and management of acute rheumatic fever and rheumatic heart disease. Med J Aust. 2021;214(5):220-227.", pmid: "33190309", doi: "10.5694/mja2.50851", type: "clinical-practice-guideline", year: 2021 },
+    { id: "r6", citation: "Mohananey D, Mohadjer A, Pettersson G, et al. Association of Vegetation Size With Embolic Risk in Patients With Infective Endocarditis: A Systematic Review and Meta-analysis. JAMA Intern Med. 2018;178(4):502-510.", pmid: "29459947", doi: "10.1001/jamainternmed.2017.8653", type: "meta-analysis", year: 2018 },
+    { id: "r7", citation: "Dickerman SA, Abrutyn E, Barsic B, et al. The relationship between the initiation of antimicrobial therapy and the incidence of stroke in infective endocarditis: an analysis from the ICE Prospective Cohort Study (ICE-PCS). Am Heart J. 2007;154(6):1086-94.", pmid: "18035080", doi: "10.1016/j.ahj.2007.07.023", type: "cohort", year: 2007 },
+    { id: "r8", citation: "Courjon J, Lemaignen A, Ghout I, et al. Pyogenic vertebral osteomyelitis of the elderly: Characteristics and outcomes. PLoS One. 2017;12(12):e0188470.", pmid: "29206837", doi: "10.1371/journal.pone.0188470", type: "cohort", year: 2017 },
+    { id: "r9", citation: "Rasmussen TB, Zwisler AD, Thygesen LC, et al. High readmission rates and mental distress after infective endocarditis - Results from the national population-based CopenHeart IE survey. Int J Cardiol. 2017;235:133-140.", pmid: "28262341", doi: "10.1016/j.ijcard.2017.02.077", type: "cohort", year: 2017 },
+    { id: "r10", citation: "Iversen K, Ihlemann N, Gill SU, et al. Partial Oral versus Intravenous Antibiotic Treatment of Endocarditis. N Engl J Med. 2019;380(5):415-424.", pmid: "30152252", doi: "10.1056/NEJMoa1808312", type: "rct", year: 2019 },
+    { id: "r11", citation: "Rasmussen TB, Zwisler AD, Risom SS, et al. Comprehensive cardiac rehabilitation for patients following infective endocarditis: results of the randomized CopenHeartIE trial. Eur J Cardiovasc Nurs. 2022;21(3):261-270.", pmid: "34089600", doi: "10.1093/eurjcn/zvab047", type: "rct", year: 2022 },
+    { id: "r12", citation: "Alhuarrat MAD, Garg V, Borkowski P, et al. Epidemiologic and Clinical Characteristics of Marantic Endocarditis: A Systematic Review and Meta-analysis of 416 Reports. Curr Probl Cardiol. 2024;49(1 Pt A):102027.", pmid: "37557941", doi: "10.1016/j.cpcardiol.2023.102027", type: "systematic-review", year: 2024 },
+    { id: "r13", citation: "Kang DH, Kim YJ, Kim SH, et al. Early surgery versus conventional treatment for infective endocarditis. N Engl J Med. 2012;366(26):2466-73.", pmid: "22738096", doi: "10.1056/NEJMoa1112843", type: "rct", year: 2012 },
+    { id: "r14", citation: "Müller M, Hanssen TA, Johansen D, et al. Feasibility of early interval training in patients recovering from heart valve surgery due to infective endocarditis. Pilot Feasibility Stud. 2026;12(1).", pmid: "42116217", doi: "10.1186/s40814-026-01830-w", type: "cohort", year: 2026 },
+    { id: "r15", citation: "Fu TS, Carr SD, Douglas-Jones P, et al. Gentamicin Vestibulotoxicity: Further Insights From a Large Clinical Series. Otol Neurotol. 2020;41(7):e864-e872.", pmid: "32569143", doi: "10.1097/MAO.0000000000002698", type: "cohort", year: 2020 }
   ],
 
   animation: {
